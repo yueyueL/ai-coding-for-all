@@ -1,0 +1,2652 @@
+{
+  "key": "foundation-models",
+  "label": "Models & model hubs",
+  "group": "models-inference",
+  "intents": {
+    "restLabel": "Other models",
+    "groups": [
+      {
+        "key": "open-weights",
+        "question": "Download weights and choose where inference runs",
+        "hint": "Open-weight families still differ in license, hardware needs and downstream hosting terms.",
+        "match": {
+          "track": [
+            "open-weight-families"
+          ]
+        },
+        "starts": [
+          "llama-model",
+          "qwen-model",
+          "mistral-model"
+        ]
+      },
+      {
+        "key": "hosted",
+        "question": "Use a provider-hosted model family",
+        "hint": "The provider controls availability, retention terms, quotas and model retirement.",
+        "match": {
+          "track": [
+            "hosted-model-families"
+          ]
+        },
+        "starts": [
+          "gpt-model",
+          "claude-model",
+          "gemini-model"
+        ]
+      },
+      {
+        "key": "code",
+        "question": "Use a model specialized for code",
+        "hint": "Model families trained or adapted specifically for programming tasks.",
+        "match": {
+          "track": [
+            "code-specialised-models"
+          ]
+        },
+        "starts": [
+          "starcoder2",
+          "opencoder-inf-technology"
+        ]
+      },
+      {
+        "key": "hubs",
+        "question": "Find and download a model",
+        "hint": "Registries where open models and datasets are published, and a calculator for how much memory a model needs.",
+        "match": {
+          "track": [
+            "model-registries"
+          ]
+        },
+        "starts": [
+          "hugging-face-hub"
+        ]
+      }
+    ],
+    "note": "Grouped by how you get the model. Models built for one language or region have their own shelf, next to this one."
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "claude-model",
+      "name": "Claude Model Family",
+      "homepage": "https://platform.claude.com/docs/en/about-claude/models/overview",
+      "summary": "Anthropic's proprietary hosted model family for coding, reasoning and agents, available through Claude products, direct APIs and supported clouds.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "The family is active, but every model ID has an independent Active, Legacy, Deprecated or Retired state. First-party schedules can differ from Amazon Bedrock and Google Cloud schedules, and current prices or capabilities can change.",
+      "lifecycleEvidence": {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "checked": "2026-11-11"
+      },
+      "openness": "proprietary",
+      "modelOpenness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "community": "https://claude.com/community",
+        "changelog": "https://platform.claude.com/docs/en/release-notes/overview",
+        "status": "https://status.claude.com/",
+        "security": "https://trust.anthropic.com/",
+        "privacy": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Public model documentation has no account gate. Consumer use requires an Anthropic account, a supported location and age at least 18 or the higher local age of consent. API organizations must be in a supported region; Mythos access comes through the Cyber Verification Program.",
+          "url": "https://www.anthropic.com/legal/supported-regions",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "application",
+          "value": "Use Claude Free without a card, or create an eligible Console organization and API credential for metered direct access. AWS, Google Cloud and Microsoft routes have separate accounts, permissions, regions and billing. No public weight download or Mythos self-serve signup exists.",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Current Claude models accept text and images, produce text, support multilingual and vision work, and span generally available Fable, Opus, Sonnet and Haiku versions plus limited Mythos variants. Context, output, tools, price and availability differ by model and surface.",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Hosted execution requires an account, available model, credentials, permissions, sufficient plan allowance or credit, supported geography and policy-compliant use. It includes no downloadable weights, user-controlled GPU or VM, persistent notebook or guaranteed throughput.",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Claude models and services are proprietary. Commercial Customer Content is not used to train models; consumer chats have separate opt-out, feedback and safety-review rules. No-training is not zero retention: Covered Models override otherwise-ZDR access for 30 days.",
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no family enrollment deadline. Every model ID is a pinned snapshot with its own lifecycle; Claude Opus 4.1 retired on 5 August 2026, and Sonnet 5’s introductory $2 / $10 API pricing became permanent on 10 August 2026.",
+          "url": "https://www.anthropic.com/news/claude-sonnet-5",
+          "checked": "2026-08-20"
+        },
+        {
+          "kind": "region",
+          "value": "Anthropic's Supported Regions Policy (effective 2026-11-12) has one list for apps, API and partner clouds. Direct API inference is global by default; first-party geography controls and partner global, multi-region or regional endpoints differ in routing, availability and price.",
+          "url": "https://www.anthropic.com/legal/supported-regions",
+          "checked": "2026-10-22"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/opportunities/model-apis/anthropic-api",
+        "map-only:claude-platform-docs"
+      ],
+      "track": "hosted-model-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "command-model",
+      "name": "Command (Cohere)",
+      "homepage": "https://docs.cohere.com/docs/models",
+      "summary": "Cohere's Command model family for enterprise text, RAG, and agents, with a free rate-limited trial API key.",
+      "cost": "free-tier",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://cohere.com/pricing",
+        "checked": "2026-08-05"
+      },
+      "sharesDomainWith": [
+        "/docs/opportunities/model-apis/cohere",
+        "map-only:cohere-documentation"
+      ],
+      "links": {
+        "pricing": "https://cohere.com/pricing",
+        "documentation": "https://docs.cohere.com/",
+        "community": "https://discord.com/invite/co-mmunity",
+        "changelog": "https://docs.cohere.com/changelog",
+        "status": "https://status.cohere.com/",
+        "security": "https://cohere.com/security",
+        "privacy": "https://cohere.com/privacy"
+      },
+      "linksChecked": "2026-08-05",
+      "topics": [
+        "llm-foundations",
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Account holders receive a trial API key for evaluation; trial use is not permitted for production or commercial workloads.",
+          "url": "https://cohere.com/pricing",
+          "checked": "2026-08-05"
+        },
+        {
+          "kind": "benefit",
+          "value": "Free trial keys are capped at 1,000 calls per month; current Command Chat models are listed at 20 trial requests per minute.",
+          "url": "https://docs.cohere.com/docs/rate-limits",
+          "checked": "2026-08-05"
+        },
+        {
+          "kind": "commitment",
+          "value": "Production API keys are paid on a pay-as-you-go basis; current availability and limits vary by model and deployment route.",
+          "url": "https://cohere.com/pricing",
+          "checked": "2026-08-05"
+        }
+      ],
+      "track": "hosted-model-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "deepseek-model",
+      "name": "DeepSeek (model family)",
+      "homepage": "https://www.deepseek.com/en/",
+      "summary": "DeepSeek's MIT-licensed open-weight Mixture-of-Experts language models, downloadable for your own hardware and also sold through its prepaid API.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "checked": "2026-08-10"
+      },
+      "modelOpenness": "open-weights",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "V4-Flash-0731 and V4-Pro are active. Legacy deepseek-chat and deepseek-reasoner aliases retired 24 July 2026; prices, features and jurisdictional availability can change.",
+      "links": {
+        "documentation": "https://api-docs.deepseek.com/",
+        "pricing": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "repository": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+        "changelog": "https://api-docs.deepseek.com/updates/",
+        "privacy": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Hosted services require an email or supported third-party account and primarily target adults; minors need guardian consent. Availability varies by jurisdiction, and sanctions restrictions apply.",
+          "url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Chat uses the shared DeepSeek account. API use additionally requires a secret key and topped-up or granted balance. Weight downloads and self-hosting follow the model host, MIT licence and chosen runtime.",
+          "url": "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Hosted V4-Flash-0731 and V4-Pro support thinking and non-thinking modes, 1M context and up to 384K output. JSON, tools and interface support differ by model and can change.",
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "API concurrency is currently 2,500 for Flash and 500 for Pro. Self-hosting the 284B or 1.6T full models needs user-supplied storage, accelerator capacity and runtime; no compute is included.",
+          "url": "https://api-docs.deepseek.com/quick_start/rate_limit/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Official V4 repository code and weights are MIT-licensed, but training data and hosted services are not thereby open source. Older or distilled variants can retain different upstream licences and restrictions.",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "The V4 service is active with no closing date. Old chat/reasoner aliases are retired; DeepSeek warns of a significant API price increase and may change models, features, terms or access.",
+          "url": "https://api-docs.deepseek.com/updates/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Service availability and features are not guaranteed in every jurisdiction, and sanctioned locations or parties are excluded. Hosted personal data is directly processed and stored in China.",
+          "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "gemini-model",
+      "name": "Gemini Model Family",
+      "homepage": "https://deepmind.google/models/gemini/",
+      "summary": "Google DeepMind's proprietary hosted multimodal model family for coding, reasoning and agents across Gemini products, APIs and supported cloud services.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "The family is active, but each stable, preview, latest or experimental endpoint has its own availability, price, limits and shutdown schedule. Latest aliases hot-swap, previews can receive short notice, and some older endpoints are already shut down.",
+      "lifecycleEvidence": {
+        "url": "https://aistudio.google.com/docs/deprecations.md",
+        "checked": "2026-11-11"
+      },
+      "openness": "proprietary",
+      "modelOpenness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://ai.google.dev/gemini-api/docs/models",
+        "pricing": "https://ai.google.dev/gemini-api/docs/pricing",
+        "privacy": "https://ai.google.dev/gemini-api/terms"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Public model documentation has no account gate. Gemini API and AI Studio use requires a Google account and project where applicable, age at least 18, a supported country or territory, and professional or business rather than consumer use.",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Use eligible unpaid quota with a project and API key, or link Cloud Billing for paid access. Product, API and cloud surfaces have separate accounts, permissions, models and billing. No official Gemini weight download is offered; Gemma is Google's separate open-model family.",
+          "url": "https://deepmind.google/models/gemini/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Current GA 3.6 Flash and 3.5 Flash-Lite endpoints support agentic and multimodal work, one-million-token context, up to 64k output, thinking and built-in tools. Models, modalities, limits and features differ across the broader family and access surfaces.",
+          "url": "https://ai.google.dev/gemini-api/docs/latest-model",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Hosted execution needs an eligible account, project, credentials, supported region, available endpoint, sufficient unpaid quota or paid balance, and policy-compliant use. It includes no user-controlled GPU or VM, persistent notebook, weight access or guaranteed capacity.",
+          "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Gemini models are proprietary. Unpaid-service content can support product and model improvement with human review; paid prompts and responses are not used for product improvement. No-training is not zero retention, and feature-specific storage exceptions apply.",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "No family enrollment deadline; each endpoint has its own lifecycle. Gemini 4, 3.8 Flash, 3.6 Flash and 3.5 Flash-Lite have no announced shutdown. 3.5 Flash now routes to 3.6 Flash; 2.5 Pro and 2.5 Flash reroute from 1 December 2026; 3.1 Flash-Lite may shut down from 7 May 2027.",
+          "url": "https://aistudio.google.com/docs/deprecations.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "Google publishes a current Gemini API and AI Studio country-and-territory list. Colab restrictions follow the instance region. EEA, Swiss and UK end-user API clients may use only Paid Services; unsupported locations should check the enterprise platform route.",
+          "url": "https://ai.google.dev/gemini-api/docs/available-regions",
+          "checked": "2026-08-10"
+        }
+      ],
+      "sharesDomainWith": "map-only:gemma-model",
+      "track": "hosted-model-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "gemma-model",
+      "name": "Gemma (Google)",
+      "homepage": "https://deepmind.google/models/gemma/",
+      "summary": "Google open-weight model family for local, edge or chosen-cloud use; Gemma 4 is Apache-2.0 while older checkpoints can retain different terms.",
+      "cost": "free",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://deepmind.google/models/gemma/",
+        "checked": "2026-11-11"
+      },
+      "openness": "unknown",
+      "modelOpenness": "open-weights",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "Gemma is an active multi-generation family. Pin a checkpoint, runtime and licence; model sizes, context, modalities and distributor requirements are version-specific.",
+      "sharesDomainWith": "map-only:gemini-model",
+      "links": {
+        "documentation": "https://ai.google.dev/gemma/docs/core",
+        "repository": "https://github.com/google-deepmind/gemma",
+        "community": "https://discuss.ai.google.dev/c/gemma",
+        "changelog": "https://deepmind.google/models/gemma/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Public checkpoints are available subject to the exact model licence, distributor account rules, export controls and acceptable-use obligations.",
+          "url": "https://ai.google.dev/gemma/docs/get_started",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Choose a Gemma checkpoint and download it through a supported distributor such as Kaggle or Hugging Face, or use a documented runtime or host.",
+          "url": "https://ai.google.dev/gemma/docs/get_started",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Gemma 4 supplies multimodal open weights in multiple sizes with model-specific context windows, deployment guidance, model cards and evaluation results.",
+          "url": "https://ai.google.dev/gemma/docs/core/model_card_4",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply storage, a compatible runtime, CPU or accelerator memory and any rented cloud compute; the model release includes no hardware, GPU or service credit.",
+          "url": "https://ai.google.dev/gemma/docs/core",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Gemma 4 artifacts use Apache-2.0, while older checkpoints can use Gemma Terms. Open weights do not expose the complete training data or pipeline and do not guarantee safety or fitness.",
+          "url": "https://ai.google.dev/gemma/docs/core/model_card_4",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. Releases and retained older checkpoints change independently, so pin the version, hash, runtime and licence.",
+          "url": "https://deepmind.google/models/gemma/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The public family page has no institution gate; model hosts, cloud vendors, export controls, sanctions, age rules and service regions can impose separate limits.",
+          "url": "https://ai.google.dev/gemma/terms",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "open-weight-families",
+      "landmark": "Multimodal open weights in several sizes with model cards and eval results, from Kaggle or Hugging Face; you supply memory or a GPU.",
+      "recommendedFor": "Running an open model on your own machine or an edge device",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "glm-model",
+      "name": "GLM (Z.ai)",
+      "homepage": "https://z.ai/",
+      "summary": "Z.ai GLM model family with model-specific free hosted APIs, paid token pricing and separately downloadable open-weight releases.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://docs.z.ai/guides/overview/pricing",
+        "checked": "2026-08-10"
+      },
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding"
+      ],
+      "modelOpenness": "open-weights",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "GLM APIs and open-weight releases remain active; GLM-5.2 was released June 16, 2026. Prices, context, availability and lifecycle are model-specific.",
+      "links": {
+        "documentation": "https://docs.z.ai/guides/overview/quick-start",
+        "repository": "https://github.com/zai-org/GLM-5",
+        "pricing": "https://docs.z.ai/guides/overview/pricing",
+        "privacy": "https://docs.z.ai/legal-agreement/privacy-policy",
+        "changelog": "https://docs.z.ai/release-notes/new-released"
+      },
+      "linksChecked": "2026-08-10",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Core API use requires a Z.ai account and API key. Minors under local law should review the terms with a guardian; no exhaustive country list is published.",
+          "url": "https://docs.z.ai/legal-agreement/terms-of-use",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Register, create an API key and call the hosted API, or download a separately licensed open-weight release and deploy it on your own infrastructure.",
+          "url": "https://docs.z.ai/guides/overview/quick-start",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash currently list free tokens; GLM-5.2 costs $1.40 input and $4.40 output per million tokens.",
+          "url": "https://docs.z.ai/guides/overview/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Hosted use needs an account, key and network; self-hosting GLM-5.2 needs substantial user-supplied compute, storage, serving software and model compliance.",
+          "url": "https://huggingface.co/zai-org/GLM-5.2",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Paid services require billing and are normally non-refundable; optional renewal can charge automatically. Data terms differ for individual and API routes.",
+          "url": "https://docs.z.ai/legal-agreement/subscription-terms",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "The Flash prices have no published closing date but are model-specific and mutable. Releases and API models can change independently.",
+          "url": "https://docs.z.ai/guides/overview/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The service controller is in Singapore and API customer data is generally processed there; laws, transfers, sanctions and model availability still vary.",
+          "url": "https://docs.z.ai/legal-agreement/privacy-policy",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "gpt-model",
+      "name": "GPT (OpenAI)",
+      "homepage": "https://developers.openai.com",
+      "summary": "OpenAI's GPT model family behind ChatGPT and the OpenAI API, covering chat, coding, reasoning, and multimodal use.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://learn.chatgpt.com/docs/pricing",
+        "checked": "2026-08-05"
+      },
+      "links": {
+        "documentation": "https://developers.openai.com/api/docs",
+        "pricing": "https://developers.openai.com/api/docs/pricing",
+        "community": "https://community.openai.com/",
+        "changelog": "https://developers.openai.com/api/docs/changelog",
+        "status": "https://status.openai.com/"
+      },
+      "linksChecked": "2026-08-05",
+      "sharesDomainWith": [
+        "map-only:openai-api-docs",
+        "map-only:openai-codex-meetups",
+        "/docs/opportunities/students/openai-codex-for-students",
+        "/docs/opportunities/funding-grants/openai-codex-for-open-source",
+        "/docs/opportunities/fellowships-mentorships/openai-codex-ambassadors",
+        "/docs/opportunities/competitions-hackathons/openai-hackathon-support"
+      ],
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "ChatGPT offers a $0/month Free plan with limited Codex use. Direct API model use is separately metered and priced per token; promotional or awarded credits are exceptions rather than a standing free API-inference tier.",
+          "url": "https://learn.chatgpt.com/docs/pricing",
+          "checked": "2026-08-05"
+        }
+      ],
+      "track": "hosted-model-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "gpt-oss-openai-open-weight-models",
+      "name": "gpt-oss (OpenAI open-weight models)",
+      "homepage": "https://github.com/openai/gpt-oss",
+      "summary": "OpenAI's Apache-2.0 open-weight 20b and 120b text-reasoning models for self-hosted or provider-hosted inference.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://openai.com/index/introducing-gpt-oss/",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "modelOpenness": "open-weights",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://openai.com/open-models/",
+        "repository": "https://github.com/openai/gpt-oss"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "ai-safety-security"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The public repository and linked weights have no OpenAI application, selection, institution, employment or stated residence gate. Users must still follow Apache-2.0, applicable law and any downstream host or provider rules.",
+          "url": "https://github.com/openai/gpt-oss/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Choose 20b or 120b, download the weights, select a compatible local runtime or third-party provider, and use OpenAI's Harmony format for reasoning, tool calls and final responses. OpenAI does not currently serve the original models through its API.",
+          "url": "https://openai.com/index/introducing-gpt-oss/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Both text-only mixture-of-experts models expose low, medium and high reasoning effort and support structured output, function calling and agentic tool workflows. OpenAI publishes reference implementations and verification guidance.",
+          "url": "https://openai.com/index/introducing-gpt-oss/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply storage, memory, drivers and compute. OpenAI's Transformers path gives about 16 GB VRAM for 20b and at least 60 GB for 120b in native MXFP4; other precisions or unoptimized implementations can require far more.",
+          "url": "https://developers.openai.com/cookbook/articles/gpt-oss/run-transformers",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0 permits use, modification and distribution subject to its conditions. Open weights do not disclose the full training corpus; raw chain of thought can contain unsafe material or sensitive instructions and should not be exposed to end users.",
+          "url": "https://developers.openai.com/cookbook/articles/gpt-oss/handle-raw-cot",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "The 20b and 120b releases remain listed in OpenAI's current open-model catalog with no application deadline. Runtimes, provider availability, weights and safety guidance can evolve, so use current model cards and release documentation.",
+          "url": "https://openai.com/open-models/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "OpenAI publishes no country list for reading the public repository or downloading linked weights. Git hosting, model hubs, third-party inference, cloud hardware and legal availability remain provider- and jurisdiction-specific.",
+          "url": "https://github.com/openai/gpt-oss/blob/main/USAGE_POLICY",
+          "checked": "2026-08-10"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/learn/external-guides/openai-cookbook",
+        "/docs/tools/terminal-agents/openai-codex",
+        "map-only:gpt-oss-safeguard-openai-safety-models",
+        "map-only:openai-privacy-filter",
+        "map-only:openai-whisper"
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 20321,
+        "evidence": {
+          "url": "https://github.com/openai/gpt-oss",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "grok-model",
+      "name": "Grok models",
+      "homepage": "https://docs.x.ai/",
+      "summary": "Grok model family exposed through xAI APIs and third-party clouds for text, tool and image work, with separately downloadable open-weight releases.",
+      "cost": "paid",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://docs.x.ai/developers/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.x.ai/",
+        "pricing": "https://docs.x.ai/developers/pricing",
+        "privacy": "https://docs.x.ai/developers/faq/security"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding"
+      ],
+      "lifecycle": "open",
+      "modelOpenness": "open-weights",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "xAI publishes downloadable weights for grok-1 and grok-2 on its Hugging Face organisation; the current API models are not among them, so the family is open-weight in part rather than throughout.",
+          "url": "https://huggingface.co/xai-org",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "API use requires an xAI account, team, key and funded billing route; consumer Grok usage is separate.",
+          "url": "https://docs.x.ai/developers/faq/billing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Default API content retention is 30 days; zero-data-retention removes storage-dependent features.",
+          "url": "https://docs.x.ai/developers/faq/security",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "hosted-model-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "ibm-granite",
+      "name": "IBM Granite",
+      "homepage": "https://www.ibm.com/granite",
+      "summary": "IBM model family spanning language, code, safety and other modalities, with Granite 4.1 weights and model cards under Apache-2.0.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.ibm.com/granite/docs/models/granite4-1",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://www.ibm.com/granite/docs/models/granite4-1",
+        "repository": "https://github.com/ibm-granite",
+        "privacy": "https://www.ibm.com/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "ai-safety-security"
+      ],
+      "lifecycle": "open",
+      "modelOpenness": "open-weights",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Granite 4.1 publishes 3B, 8B and 30B base and instruct weights under Apache-2.0.",
+          "url": "https://www.ibm.com/granite/docs/models/granite4-1",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "kimi-model",
+      "name": "Kimi models (Moonshot AI)",
+      "homepage": "https://www.moonshot.ai/",
+      "summary": "Moonshot AI model family available through a metered hosted API and downloadable K2.5 and K3 open weights under modified model terms.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://platform.kimi.com/docs/pricing/chat-k25",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://platform.kimi.com/docs/models"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "openness": "source-available",
+      "modelOpenness": "open-weights",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "llama-model",
+      "name": "Llama models",
+      "homepage": "https://dev.meta.ai/llama/",
+      "summary": "Meta open-weight model family with downloadable Llama 2–4 checkpoints for text, code generation and multimodal self-hosted or provider-hosted inference.",
+      "cost": "free",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "The current official catalog lists Llama 4 Scout and Maverick as the latest released generation from 2025-04-05. Meta's Llama 4 launch post describes Behemoth as still training, so it is not presented as downloadable.",
+      "modelOpenness": "open-weights",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md",
+        "repository": "https://github.com/meta-llama/llama-models"
+      },
+      "linksChecked": "2026-08-10",
+      "sharesDomainWith": "map-only:muse-code",
+      "topics": [
+        "llm-foundations",
+        "machine-learning",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Llama 4 users must be old enough to consent and authorized to bind any represented entity. Direct Meta access requires licence acceptance, approval and an emailed signed URL; the Hugging Face gate asks for legal name, date of birth and full organization.",
+          "url": "https://github.com/meta-llama/llama-models",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Choose the exact version and checkpoint, read its model card, licence and Use Policy, then request direct access or use the official Hugging Face gate. The form says identity data is collected, stored, processed and shared under Meta's privacy policy.",
+          "url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The catalog spans Llama 2, 3, 3.1, 3.2 text/Vision, 3.3 and 4. Released Llama 4 Scout and Maverick accept multilingual text/images and output text/code with 10M/1M contexts; Behemoth is a preview, not released weights.",
+          "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Llama 4 Scout is 109B total parameters and Maverick 400B total; 17B is only active per token. Meta's single-H100 claim for Scout assumes Int4, while Maverick needs one H100 host. Hardware, storage, serving, safeguards and evaluations are user supplied.",
+          "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Llama 4 uses a custom, non-OSI Community License. Redistribution needs the licence, Built with Llama display and Notice; distributed derivative AI models trained from its materials or outputs need Llama-prefixed names. Licensees above 700M MAU need Meta approval.",
+          "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing family with no download deadline. Latest released generation is Llama 4 Scout/Maverick from 2025-04-05; Behemoth remains unreleased. The static models have an August 2024 cutoff and use public, licensed and Meta-product data, including Meta AI interactions.",
+          "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Use is subject to law and trade controls. Llama 4 multimodal rights are not granted to EU-domiciled individuals or companies principally based in the EU; the policy excepts end users of an incorporating product. Earlier versions have separate terms.",
+          "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/USE_POLICY.md",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "minicpm",
+      "name": "MiniCPM",
+      "homepage": "https://github.com/OpenBMB/MiniCPM",
+      "summary": "Apache-2.0 open-weight language-model family with local inference and fine-tuning routes across several runtimes.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://github.com/OpenBMB/MiniCPM/blob/main/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "modelOpenness": "open-weights",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "lifecycle": "check",
+      "lifecycleNote": "Release 5.0 introduced MiniCPM5-1B on May 26, 2026, and MiniCPM5-2B followed on September 7, 2026, while earlier families remain in the repository. Pin an exact checkpoint, quantization and runtime; hardware and model terms are checkpoint-specific.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/OpenBMB/MiniCPM",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://huggingface.co/openbmb/MiniCPM5-1B",
+        "repository": "https://github.com/OpenBMB/MiniCPM",
+        "changelog": "https://github.com/OpenBMB/MiniCPM/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "machine-learning",
+        "devops-deployment"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "dependency-and-supply-chain-safety",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may use covered repository code and released model weights under Apache-2.0, subject to the exact model-host and dependency terms.",
+          "url": "https://github.com/OpenBMB/MiniCPM/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Download an exact checkpoint and choose a documented inference or fine-tuning backend. XTuner is one independent optional backend, not a MiniCPM application or grant.",
+          "url": "https://github.com/OpenBMB/MiniCPM/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The project supplies downloadable weights, deployment recipes, quantization routes, fine-tuning integrations, model cards and evaluation results for several MiniCPM generations.",
+          "url": "https://github.com/OpenBMB/MiniCPM/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply model storage, a compatible runtime, CPU or accelerator memory, local or cloud compute and any training data. The project provides no hardware or service credit.",
+          "url": "https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/transformers.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Downloadable weights are recorded as open-weights, not complete open-source AI. Benchmark images do not establish safety, fitness, data provenance or performance on another device.",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-1B",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. Release 5.0 published MiniCPM5-1B on May 26, 2026, and MiniCPM5-2B followed on September 7, 2026; retained older families have different checkpoints and runtime needs.",
+          "url": "https://github.com/OpenBMB/MiniCPM",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The public repository states no country, age or institution gate. Model hubs, compute vendors, export controls and sanctions can impose separate regional access rules.",
+          "url": "https://github.com/OpenBMB/MiniCPM",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "minimax",
+      "name": "MiniMax Models and API",
+      "homepage": "https://platform.minimax.io/docs/",
+      "summary": "MiniMax text, audio, image, video and music platform with metered hosted APIs and separately licensed open-weight M-series repositories.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://platform.minimax.io/docs/pricing/overview",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://platform.minimax.io/docs/guides/text-generation",
+        "pricing": "https://platform.minimax.io/docs/pricing/overview",
+        "repository": "https://github.com/MiniMax-AI",
+        "privacy": "https://platform.minimax.io/protocol/privacy-policy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "llm-foundations"
+      ],
+      "lifecycle": "open",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Hosted access spans text, audio, image, video and music through subscriptions, prepaid credits or pay-as-you-go.",
+          "url": "https://platform.minimax.io/docs/pricing/overview",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "API use needs a MiniMax account and funded plan or credits; local weights require compatible hardware and repository access.",
+          "url": "https://platform.minimax.io/docs/guides/text-generation",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Each downloaded model keeps its own licence and operational limits; hosted data follows the platform privacy policy.",
+          "url": "https://platform.minimax.io/protocol/privacy-policy",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "hosted-model-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "mistral-model",
+      "name": "Mistral models",
+      "homepage": "https://mistral.ai/",
+      "summary": "Mistral AI model family spanning open-weight and commercial text, code, reasoning, multimodal, speech and OCR models for hosted or self-deployed use.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "The versioned model catalog, hosted APIs and deployment documentation are active with no family-wide application deadline. Individual models, endpoints, aliases, licences, prices and provider availability can change.",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "sharesDomainWith": [
+        "map-only:mistral-education-plan",
+        "map-only:mistral-vibe",
+        "map-only:mistral-vibe-cli"
+      ],
+      "links": {
+        "pricing": "https://mistral.ai/pricing/api/",
+        "documentation": "https://docs.mistral.ai/models/",
+        "repository": "https://github.com/mistralai",
+        "community": "https://discord.com/invite/mistralai",
+        "changelog": "https://mistral.ai/news/?categories=research",
+        "status": "https://status.mistral.ai/",
+        "privacy": "https://legal.mistral.ai/terms/privacy-policy"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read the public model catalog. Studio use needs a Mistral account; the legal center separates EU and rest-of-world consumer terms from commercial, partner and customer-infrastructure terms.",
+          "url": "https://legal.mistral.ai/terms",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Choose an exact model, version and licence. For hosted access, create and securely store a scoped Studio API key. For open weights, obtain the model files and deploy on compatible local or provider infrastructure.",
+          "url": "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The catalog spans text, reasoning, coding, agents, multimodal and OCR, speech, transcription, embeddings and classifiers. Versioned cards include Apache 2.0, Modified MIT, CC BY-NC 4.0, Premier and Labs labels; the family is not uniformly open.",
+          "url": "https://docs.mistral.ai/models/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-deployment needs user-supplied GPUs, memory, storage, drivers and serving software; examples range from an RTX 4090 to clusters of four or more H100s. Hosted and provider routes need their own account, quota and network access.",
+          "url": "https://docs.mistral.ai/models/deployment",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Studio Free inputs and outputs may be used for model training unless opted out; Scale data is not used for training. Most API inputs and outputs are retained for 30 rolling days for abuse monitoring unless zero-data retention is active.",
+          "url": "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing model catalog with no family application deadline. Current pages list releases through 2026; model versions, `latest` aliases, prices, trial limits, provider routes and endpoints can change or be retired.",
+          "url": "https://mistral.ai/news/?categories=research",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Mistral publishes separate EU and rest-of-world consumer terms plus commercial routes. Supported cloud regions, regional inference endpoints, export obligations and provider availability remain service-specific.",
+          "url": "https://legal.mistral.ai/terms",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "nova-model",
+      "name": "Amazon Nova",
+      "homepage": "https://aws.amazon.com/nova/",
+      "summary": "Proprietary Amazon foundation-model family for multimodal, speech, embedding and reasoning workloads, served through Amazon Bedrock at usage-based prices.",
+      "cost": "paid",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://aws.amazon.com/bedrock/pricing/",
+        "checked": "2026-08-10"
+      },
+      "topics": [
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "sharesDomainWith": "map-only:build-on-trainium",
+      "openness": "proprietary",
+      "modelOpenness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "check",
+      "lifecycleNote": "Nova 2 models are active, while Nova Canvas, Nova Reel and Nova Sonic v1 reached end of life in September 2026 and requests to them now fail. Bedrock lifecycle, price, quota and Region are model-specific; migration is not automatic.",
+      "lifecycleEvidence": {
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+        "pricing": "https://aws.amazon.com/bedrock/pricing/",
+        "security": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
+        "privacy": "https://aws.amazon.com/privacy/",
+        "status": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html"
+      },
+      "linksChecked": "2026-08-10",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "An AWS account with Amazon Bedrock access in a supported model Region, suitable IAM permissions, quotas and acceptance of AWS service terms.",
+          "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Enable the required AWS account and Bedrock access, select a supported Nova model and Region, then call it through the Bedrock console, SDK or API.",
+          "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Hosted text, image, video, document, speech and embedding models with up to one-million-token context on documented Nova 2 variants and no serving infrastructure to manage.",
+          "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Customers supply application code, IAM, data controls, quotas, supported Region and evaluation. Model artifacts are proprietary and Restricted Model Packages cannot be exported or viewed.",
+          "url": "https://docs.aws.amazon.com/nova/latest/userguide/nova-rmp.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Inference is metered by model and tokens or modality. Legacy models can enter higher-priced extended access and must be migrated before EOL; customer data follows AWS shared responsibility.",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "No enrollment deadline exists, but model versions have individual Legacy and EOL dates; Nova Canvas, Nova Reel and Nova Sonic v1 already reached EOL in September 2026.",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "Availability, quotas and features vary by model and AWS Region. Check the current Bedrock model table rather than treating the family as globally uniform.",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "hosted-model-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "nvidia-nemotron",
+      "name": "NVIDIA Nemotron",
+      "homepage": "https://www.nvidia.com/en-us/ai-data-science/foundation-models/nemotron/",
+      "summary": "NVIDIA open-weight model family for agentic reasoning, multimodal understanding, retrieval, speech and safety, with released data and recipes.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.nvidia.com/en-us/ai-data-science/foundation-models/nemotron/",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "modelOpenness": "open-weights",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "sharesDomainWith": [
+        "/docs/learn/courses/ai-and-ml/nvidia-deep-learning-institute",
+        "map-only:nvidia-inception",
+        "map-only:nvidia-teaching-kits",
+        "map-only:nvidia-nim-free-tier",
+        "map-only:nvidia-nemo-retriever"
+      ],
+      "links": {
+        "documentation": "https://developer.nvidia.com/topics/ai/nemotron",
+        "repository": "https://github.com/NVIDIA-NeMo/Nemotron",
+        "community": "https://forums.developer.nvidia.com/c/ai-data-science/nvidia-nemotron/669",
+        "privacy": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Read public cards freely. Downloads and hosted use remain subject to each model or dataset gate, licence, legal-age, account, export and platform terms. Checked Nano, Super and Ultra API cards label deployment geography global.",
+          "url": "https://developer.nvidia.com/legal/terms",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Choose the exact checkpoint, precision and model card, then download from NVIDIA's Hugging Face collection or use a supported local runtime. NVIDIA-hosted NIM testing separately requires Developer Program membership and an API key.",
+          "url": "https://developer.nvidia.com/topics/ai/nemotron",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Current resources cover Nano, Super and Ultra reasoning tiers plus Nano Omni, Retriever, Parse, Speech and Safety models. NVIDIA publishes weights and selected data, recipes, reports, cookbooks and examples for evaluation and customization.",
+          "url": "https://developer.nvidia.com/topics/ai/nemotron",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting requires user-supplied GPUs, memory, storage, drivers and serving software. Requirements vary by checkpoint and precision; the Ultra card lists a minimum of four B200-class GPUs or eight H100s, and long context raises memory use.",
+          "url": "https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-ultra-550b-a55b",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Licences vary: checked Nano and Super weights use the NVIDIA Nemotron licence, the Ultra card names OpenMDW-1.1, and repository code is Apache-2.0. Dataset, base-model, dependency, NIM and API terms must be reviewed separately.",
+          "url": "https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-ultra-550b-a55b",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing family with no download deadline. Nano, Super and Ultra cards show releases from December 2025 through June 2026, and the official collection and repository remained active in July-August 2026; service endpoints can change or end.",
+          "url": "https://huggingface.co/collections/nvidia/nvidia-nemotron-v3",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The checked flagship API cards say global deployment. NVIDIA account access still requires legal age of majority, authority to bind an entity where applicable, no residence in a US-embargoed country or region, and compliance with export law.",
+          "url": "https://developer.nvidia.com/legal/terms",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "olmo",
+      "name": "Olmo 3 (Ai2)",
+      "homepage": "https://allenai.org/olmo",
+      "summary": "Ai2 language-model family publishing weights, training and post-training data, checkpoints, reports and reproducible training code.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://allenai.org/blog/olmo3",
+        "checked": "2026-08-12"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "modelOpenness": "open-source-ai",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://allenai.org/blog/olmo3",
+        "repository": "https://github.com/allenai/OLMo-core",
+        "privacy": "https://allenai.org/privacy-policy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Public model cards, weights, checkpoints, code and data can be inspected without an Ai2 application; hosted playgrounds or downstream providers can require accounts and separate terms.",
+          "url": "https://allenai.org/blog/olmo3",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Choose an exact Olmo 3 checkpoint and obtain its model card, weights and compatible runtime, or use a separately governed hosted provider. No enrollment is needed for the public artifacts.",
+          "url": "https://huggingface.co/allenai/Olmo-3-1125-32B",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Olmo 3 exposes base, mid-trained, long-context and post-trained flows at 7B and 32B, plus coding, reasoning, tool-use and instruction variants, data mixes, reports and intermediate checkpoints; capability and safety depend on the exact checkpoint and runtime.",
+          "url": "https://allenai.org/blog/olmo3",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosters provide storage, memory, accelerators, drivers and serving or training software. Reproducing large runs can require clusters far beyond ordinary learner hardware.",
+          "url": "https://github.com/allenai/OLMo-core",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Checked OLMo-core code and the 32B model use Apache-2.0, but dataset, dependency, tokenizer and hosted-provider rights remain separate; open artifacts do not guarantee accuracy, safety, support, an endpoint, compute, a credential or production suitability.",
+          "url": "https://huggingface.co/allenai/Olmo-3-1125-32B",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "region",
+          "value": "Public downloads have no published country list; Hugging Face, package hosts, hosted providers, export law and local rules can affect access.",
+          "url": "https://huggingface.co/allenai/Olmo-3-1125-32B",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "phi-model",
+      "name": "Phi Open Model Family (Microsoft)",
+      "homepage": "https://azure.microsoft.com/en-us/products/phi",
+      "summary": "Microsoft's MIT-licensed open-weight family for compact text, reasoning, audio and vision workloads, self-hosted or served through Foundry.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://azure.microsoft.com/en-us/products/phi",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "The family is active, but exact model cards control capabilities, licences, runtime requirements and release state. The Azure family FAQ still calls older Phi-4 Mini and Multimodal variants newest despite Microsoft's 4 March 2026 reasoning-vision release.",
+      "lifecycleEvidence": {
+        "url": "https://azure.microsoft.com/en-us/products/phi",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "modelOpenness": "open-weights",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://github.com/microsoft/PhiCookBook",
+        "repository": "https://huggingface.co/collections/microsoft/phi-4",
+        "pricing": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/",
+        "privacy": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Public Microsoft model cards, weights and repository material have no stated application, institution, residence or payment gate. Hosted Foundry use requires an eligible Azure account and subscription, permissions, supported model and region, accepted terms and quota or billing.",
+          "url": "https://azure.microsoft.com/en-us/products/phi",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Choose an exact Phi release and download its weights for a compatible local runtime, or create a supported Foundry deployment. Check the exact model card rather than relying only on the aggregate Azure page, which does not yet list the March 2026 reasoning-vision model.",
+          "url": "https://www.microsoft.com/en-us/research/blog/phi-4-reasoning-vision-and-the-lessons-of-training-a-multimodal-reasoning-model/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The family spans compact text, reasoning, code, audio and vision variants. Phi-4-Reasoning-Vision-15B, released 4 March 2026, accepts text and images, supports document and GUI grounding, and has a 16,384-token context; other variants have different limits.",
+          "url": "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosters supply compatible storage, memory, accelerators, drivers, runtimes and safeguards. Foundry users instead need an Azure resource, roles, supported deployment type and paid or promotional capacity; public weights do not bundle a GPU, VM, notebook, endpoint or SLA.",
+          "url": "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Microsoft labels model artifacts MIT-licensed, but users must assess model-card risks and dependencies. Foundry says hosted prompts and outputs do not train foundation models without permission; stateful features and flagged abuse samples can still be stored or reviewed.",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no family download or enrollment deadline. Static releases, Foundry catalog availability, pricing, regions and runtime support change independently; the family page currently lags the 4 March 2026 release, so recheck the selected model card and endpoint.",
+          "url": "https://www.microsoft.com/en-us/research/blog/phi-4-reasoning-vision-and-the-lessons-of-training-a-multimodal-reasoning-model/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Public weights have no Microsoft country list, but model hubs and law can vary. Foundry support is deployment-specific: Global can process globally, Data Zone within a zone, and supported Standard or Regional deployments pin processing to one region.",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types",
+          "checked": "2026-08-10"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/opportunities/students/microsoft-azure-for-students",
+        "map-only:azure-for-students-starter",
+        "map-only:azure-free-account",
+        "map-only:microsoft-foundry"
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "poolside",
+      "name": "Poolside",
+      "homepage": "https://poolside.ai/",
+      "summary": "Coding-model platform with open-weight Laguna models, a free developer route, agent CLI and enterprise self-managed inference.",
+      "cost": "free-tier",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://docs.poolside.ai/get-started/quickstart",
+        "checked": "2026-08-12"
+      },
+      "openness": "source-available",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.poolside.ai/",
+        "repository": "https://huggingface.co/poolsideai",
+        "privacy": "https://poolside.ai/legal/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anonymous browser chat is available without sign-up; the free developer API route requires Poolside sign-in, while enterprise access is organisation-managed.",
+          "url": "https://docs.poolside.ai/get-started/quickstart",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Install the Poolside Agent CLI and choose Poolside Platform, an organisation deployment, OpenRouter or another OpenAI-compatible endpoint. Approve file or command actions when needed.",
+          "url": "https://docs.poolside.ai/get-started/quickstart",
+          "checked": "2026-08-22"
+        },
+        {
+          "kind": "benefit",
+          "value": "Current Laguna S 2.1, XS 2.1 and M.1 models support coding workflows with published weights, CLI, editor and OpenAI-compatible API access.",
+          "url": "https://docs.poolside.ai/get-started/supported-models",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-managed inference requires user-supplied Kubernetes, storage, host memory and supported GPUs.",
+          "url": "https://docs.poolside.ai/deployment/supported-configurations",
+          "checked": "2026-08-22"
+        },
+        {
+          "kind": "commitment",
+          "value": "Laguna S and XS use OpenMDW-1.1 while Laguna M.1 uses Apache-2.0; platform software, third-party providers and model variants keep separate terms.",
+          "url": "https://docs.poolside.ai/get-started/supported-models",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "region",
+          "value": "Hosted personal data may be processed across the United States and other provider locations, and the policy permits service-improvement model training unless the user opts out.",
+          "url": "https://poolside.ai/legal/privacy",
+          "checked": "2026-08-22"
+        }
+      ],
+      "track": "code-specialised-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "qwen-model",
+      "landmark": "Open-weight families, many Apache-2.0, to run locally or fine-tune; the hosted API needs an Alibaba Cloud account and key.",
+      "name": "Qwen (Alibaba)",
+      "homepage": "https://qwen.ai/",
+      "summary": "Alibaba's Qwen family mixes open-weight and proprietary models for text, code, reasoning, multimodal, image, speech and agent workloads.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "The versioned open-weight repositories, publisher stream and hosted Model Studio catalog are active with no family-wide application deadline. Individual weights, licences, model IDs, aliases, regions, quotas, prices and endpoints can change or retire.",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "pricing": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        "documentation": "https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio",
+        "repository": "https://github.com/QwenLM",
+        "community": "https://discord.com/invite/CV4E9rpNSD",
+        "changelog": "https://qwen.ai/research",
+        "privacy": "https://www.alibabacloud.com/help/en/model-studio/qwen-and-wan-training-data-disclosure"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Public repositories and research posts are readable without an application. Hosted use requires an Alibaba Cloud account, regional Model Studio activation, service agreement, API key and an eligible model; account and RAM users share quota.",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Choose an exact model and route. Download compatible open weights under their stated licence, or activate Model Studio in the intended region and create a regional API key. There is no competitive family-wide application.",
+          "url": "https://github.com/QwenLM/Qwen3.6",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Qwen covers text, reasoning, code, agents, vision, image, speech, translation, embeddings and reranking. Qwen3.6 open weights (27B, 35B-A3B) use Apache 2.0; Qwen3.8 weights vary by model, so check each card. Proprietary hosted models coexist.",
+          "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-deployment needs user-supplied accelerators, memory, storage and a compatible runtime such as Transformers, llama.cpp, MLX, SGLang or vLLM. Hosted APIs need a supported regional model, workspace, key, network and billing setup where applicable.",
+          "url": "https://github.com/QwenLM/Qwen3.6",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Follow the exact model licence and service terms and use data you may lawfully process. Model Studio says customer business data is not used to develop or improve models without explicit consent; Qwen training sources include public, partner, contracted and synthetic data.",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-and-wan-training-data-disclosure",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing family with no application deadline. Hosted snapshots receive 30 days' sunset notice and mainline models three months; retired inference calls fail, so pin versions and monitor replacement notices.",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "New-user free quota is limited to eligible international-scope models in Singapore. Model Studio also lists Virginia, Beijing, Hong Kong, Tokyo and Frankfurt; supported models, prices, keys, endpoints and service scope differ by region.",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "open-weight-families",
+      "recommendedFor": "Choosing one model family you can run locally, fine-tune or call by API",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "starcoder2",
+      "name": "StarCoder2",
+      "homepage": "https://huggingface.co/bigcode/starcoder2-15b",
+      "summary": "BigCode open-weight code-generation model family with transparent training-data releases, in 3B, 7B and 15B sizes under OpenRAIL-M.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://huggingface.co/bigcode/starcoder2-15b",
+        "checked": "2026-08-12"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "modelOpenness": "open-weights",
+      "license": "BigCode-OpenRAIL-M",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://huggingface.co/docs/transformers/model_doc/starcoder2",
+        "repository": "https://github.com/bigcode-project/starcoder2"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Weights are publicly downloadable subject to BigCode OpenRAIL-M; this is not an unrestricted open-source software licence.",
+          "url": "https://huggingface.co/bigcode/starcoder2-15b",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Download a model size and run it through a compatible Transformers or serving stack on user-supplied infrastructure.",
+          "url": "https://huggingface.co/docs/transformers/model_doc/starcoder2",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "The family provides code-focused base models across three sizes, while BigCode publishes The Stack v2 training data, processing and training code.",
+          "url": "https://huggingface.co/blog/starcoder2",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply sufficient CPU or GPU memory, storage, model-serving controls and any hosted-provider account used for deployment.",
+          "url": "https://huggingface.co/docs/transformers/model_doc/starcoder2",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "The base model is not instruction-tuned and can reproduce training code; downstream output review and source-licence compliance remain necessary.",
+          "url": "https://huggingface.co/bigcode/starcoder2-15b",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "code-specialised-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "falcon-tii",
+      "name": "Falcon (TII)",
+      "homepage": "https://falconllm.tii.ae/",
+      "summary": "Open-weight Falcon model family from Abu Dhabi's Technology Innovation Institute, released royalty-free with a hosted chat playground.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://falconllm.tii.ae/falcon-terms-and-conditions.html",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://falconllm.tii.ae/",
+        "repository": "https://huggingface.co/tiiuae"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The family spans Falcon 3, Falcon-H1 (0.5B to 34B across 18 languages), Falcon-E, Falcon Mamba 7B, Falcon-Arabic, Falcon-OCR and Falcon 180B. The TII Hugging Face organisation lists 137 models.",
+          "url": "https://huggingface.co/tiiuae",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The Falcon LLM licence states \"Your copyright license to use the Work shall be royalty free and without charge\", requires compliance with the Acceptable Use Policy, and requires attribution to TII in public statements about a derivative work.",
+          "url": "https://falconllm.tii.ae/falcon-terms-and-conditions.html",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Falcon 180B carries a hosting carve-out: \"You are not licensed to use the Work or Derivative Work under this license for Hosting Use\" without separate permission from TII. Other Falcon models are not restricted this way.",
+          "url": "https://falconllm.tii.ae/falcon-terms-and-conditions.html",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Weights download from the TII Hugging Face organisation. The Falcon home page links a hosted chat at chat.falconllm.tii.ae and a vision/OCR demo, and model cards document transformers, vLLM and llama.cpp use with quantized builds for Ollama and LM Studio.",
+          "url": "https://falconllm.tii.ae/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "seed-coder-bytedance-seed",
+      "name": "Seed-Coder (ByteDance Seed)",
+      "homepage": "https://github.com/ByteDance-Seed/Seed-Coder",
+      "summary": "MIT-licensed open-weight 8B code model family from ByteDance Seed, in base, instruct and reasoning variants with 32K to 64K context.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/ByteDance-Seed/Seed-Coder/blob/master/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "modelOpenness": "open-weights",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/ByteDance-Seed/Seed-Coder",
+        "documentation": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-assisted-coding",
+        "llm-foundations"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The repository carries a plain MIT License file granting permission free of charge to any person obtaining a copy, with no acceptable-use addendum, territory clause or download gate.",
+          "url": "https://github.com/ByteDance-Seed/Seed-Coder/blob/master/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Three 8B checkpoints are published: Seed-Coder-8B-Base and -Instruct at 32,768-token context and -Reasoning at 65,536. The instruct card names code generation, code reasoning, code editing and software-engineering tasks.",
+          "url": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "The project states it \"predominantly leverages LLMs instead of hand-crafted rules for code data filtering\" and publishes its method for curating GitHub data, commits data and code-related web data. Released 2025-05-08.",
+          "url": "https://github.com/ByteDance-Seed/Seed-Coder",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Seed-Coder-8B-Base is a pretrained base model trained on 6 trillion tokens and is not instruction-tuned; the instruct and reasoning variants are separate downloads.",
+          "url": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Base",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The reasoning variant is reinforcement-learning trained and extends context to 65,536 tokens. Benchmark tables on the card are the project's own and do not establish behaviour on a given codebase.",
+          "url": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Reasoning",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "code-specialised-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "opencoder-inf-technology",
+      "name": "OpenCoder (INF Technology)",
+      "homepage": "https://opencoder-llm.github.io/",
+      "summary": "Open-weight code LLM in 1.5B and 8B sizes, released with its training corpus, data-cleaning pipeline and intermediate checkpoints.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://huggingface.co/infly/OpenCoder-8B-Instruct/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "modelOpenness": "open-weights",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/OpenCoder-llm/OpenCoder-llm",
+        "documentation": "https://huggingface.co/infly/OpenCoder-8B-Instruct"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-assisted-coding",
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Weights ship under a bespoke INF agreement, not an SPDX licence: the Hugging Face tag is license: other / license_name: inf, and the grant is \"perpetual, global, non-exclusive, free of charge, and royalty-free, and are subject to revocation\".",
+          "url": "https://huggingface.co/infly/OpenCoder-8B-Instruct/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The project page states it releases \"model weights and inference code, but also the reproducible training data, the complete data processing pipeline, rigorous experimental ablation results, and detailed training protocols\".",
+          "url": "https://opencoder-llm.github.io/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Four checkpoints are published, 1.5B and 8B in base and instruct form, with 4K sequence length at 1.5B and 8K at 8B, for English and Chinese.",
+          "url": "https://huggingface.co/infly/OpenCoder-8B-Instruct",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Released datasets include fineweb-code-corpus (148 GB), fineweb-math-corpus (10 GB), opc-annealing-corpus (24 GB) and two SFT stages (4.21M and 375K rows); the README says remaining data is still being organised and uploaded progressively.",
+          "url": "https://github.com/OpenCoder-llm/OpenCoder-llm",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "code-specialised-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "ornith-deepreinforce",
+      "name": "Ornith (DeepReinforce)",
+      "homepage": "https://github.com/ornith-ai/Ornith-1",
+      "summary": "DeepReinforce's MIT-licensed open-weight models for coding agents, in a 9B dense size and 35B and 397B mixture-of-experts sizes, with GGUF builds.",
+      "cost": "free",
+      "added": "2026-10-16",
+      "costEvidence": {
+        "url": "https://github.com/ornith-ai/Ornith-1/blob/main/LICENSE",
+        "checked": "2026-10-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "modelOpenness": "open-weights",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/ornith-ai/Ornith-1",
+        "documentation": "https://huggingface.co/ornith-ai/Ornith-1.5-9B"
+      },
+      "linksChecked": "2026-10-16",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "llm-foundations"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The repository's license file is the standard MIT License text, copyright deepreinforce.ai, with no acceptable-use, field-of-use or territory clause added.",
+          "url": "https://github.com/ornith-ai/Ornith-1/blob/main/LICENSE",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Ornith-1.5 ships a dense 9B model and 35B-A3B and 397B mixture-of-experts models in bf16, FP8, NVFP4, GGUF and MLX builds (not every size in every format); Ornith-1.0 has the same three sizes. All support a 256K-token context.",
+          "url": "https://github.com/ornith-ai/Ornith-1",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Ollama's library lists ornith-1.5 downloads of 6.6 GB for the 9b tag, 23 GB for 35b and 242 GB for 397b, each with a 256K context window.",
+          "url": "https://ollama.com/library/ornith-1.5",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "application",
+          "value": "Run the 9B with ollama run ornith-1.5:9b, or serve it through llama.cpp, vLLM or SGLang as an OpenAI-compatible endpoint for a coding CLI; the card names Transformers 5.8.1, vLLM 0.19.1 and SGLang 0.5.9 as minimum versions.",
+          "url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "It is a reasoning model: by default each reply opens with a think block before the final answer. The card's Ornith scores come from the team's own evaluations, averaged over five runs with harnesses it describes, and do not establish behavior on your codebase.",
+          "url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "region",
+          "value": "The README says both generations are \"MIT licensed, globally accessible, and free from regional limitations\"; the weights are published on Hugging Face under ornith-ai.",
+          "url": "https://github.com/ornith-ai/Ornith-1",
+          "checked": "2026-10-16"
+        }
+      ],
+      "track": "code-specialised-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "hugging-face-hub",
+      "landmark": "Browse open models and datasets with their cards and licenses, and try many in Spaces demos before you download anything.",
+      "name": "Hugging Face Hub",
+      "homepage": "https://huggingface.co",
+      "summary": "Model and dataset repositories with cards, licences, gated downloads and Spaces demos for finding and sharing ML artifacts.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://huggingface.co/pricing",
+        "checked": "2026-10-22"
+      },
+      "links": {
+        "documentation": "https://huggingface.co/docs",
+        "pricing": "https://huggingface.co/pricing",
+        "community": "https://discuss.huggingface.co/",
+        "changelog": "https://huggingface.co/changelog",
+        "status": "https://status.huggingface.co/",
+        "privacy": "https://huggingface.co/privacy"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "machine-learning",
+        "llm-foundations"
+      ],
+      "track": "model-registries",
+      "recommendedFor": "Checking a model's license and card, or trying a demo, before downloading it",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "modelscope-model-and-dataset-hub",
+      "name": "ModelScope",
+      "homepage": "https://www.modelscope.cn/",
+      "summary": "Alibaba-operated registry for machine-learning models and datasets, with a Python client for public downloads and caching.",
+      "cost": "unknown",
+      "added": "2026-09-01",
+      "costNote": "The README states that most models are public and can be downloaded directly, but carries no price statement.",
+      "lifecycle": "open",
+      "topics": [
+        "machine-learning",
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "model-registries",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/modelscope/modelscope",
+        "documentation": "https://modelscope.cn/docs"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Covers the latest development in areas such as NLP, CV, Audio, Multi-modality and AI for Science.",
+          "url": "https://github.com/modelscope/modelscope/blob/master/README.md",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "application",
+          "value": "Most models on ModelScope are public and can be downloaded directly from the website; the library installs with pip install modelscope.",
+          "url": "https://github.com/modelscope/modelscope/blob/master/README.md",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "benefit",
+          "value": "The client library backing the hub is Apache-2.0 licensed and provides the Model-Hub and Dataset-Hub interactions — lookup, version control and cache management — from Python.",
+          "url": "https://github.com/modelscope/modelscope/blob/master/README.md",
+          "checked": "2026-09-01"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://github.com/modelscope/modelscope/blob/master/README.md",
+        "checked": "2026-09-02"
+      }
+    },
+    {
+      "kind": "map-only",
+      "id": "aikosh-indiaai",
+      "name": "AIKosh (IndiaAI)",
+      "homepage": "https://aikosh.indiaai.gov.in/",
+      "summary": "Government of India AI artifact hub with item-specific licences and account-gated free CPU/GPU notebooks whose sessions and files are quota-bound.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://aikosh.indiaai.gov.in/home/notebook",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "The platform was reachable and its footer showed a 5 November 2026 deployment date (checked 2026-11-11). Artifact inventory, access classes, licences, notebook accelerator slices, capacity, booking windows, quotas, contest listings and service terms are live state and must be rechecked.",
+      "lifecycleEvidence": {
+        "url": "https://aikosh.indiaai.gov.in/home/user-manual",
+        "checked": "2026-11-11"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://aikosh.indiaai.gov.in/home/user-manual",
+        "privacy": "https://aikosh.indiaai.gov.in/home/privacy-policy"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "rag-and-data",
+        "machine-learning",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Public artifacts can be browsed without sign-in. Contribution and interactive services use MeriPehchaan for individuals or Entity Locker for organizations; item access may be open, restricted or private, and Advanced GPU needs approval.",
+          "url": "https://aikosh.indiaai.gov.in/home/user-manual",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Sign in with the applicable government identity route, complete the requested role or organization details, and book notebook capacity where required. Each contributed artifact or contest can add approval, licence, end-use, geography and data conditions.",
+          "url": "https://aikosh.indiaai.gov.in/home/user-manual",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Catalogs cover datasets, models, use cases and toolkits, with tutorials, competitions and ephemeral notebooks. CPU is 3.2 cores/7 GB; Basic GPU offers a four-hour 5-GB A100 MIG slice; approved Advanced GPU offers a 22-hour 20-GB slice.",
+          "url": "https://aikosh.indiaai.gov.in/home/notebook",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Notebook capacity, daily slots and weekly booking limits apply. Advanced GPU must be booked at least three working days ahead. Use the same browser/device session, upload in the copy window and download results before termination.",
+          "url": "https://aikosh.indiaai.gov.in/home/notebook",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Notebook files and environments are permanently deleted when the allocation ends, with no recovery. Users must avoid prohibited or sensitive uploads, follow platform and artifact licences, and assess contributor quality, privacy, security and end-use restrictions.",
+          "url": "https://aikosh.indiaai.gov.in/home/terms-n-conditions",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "The parent platform is standing with no common closing date. Notebook slots, approvals and quotas are live; every competition and restricted artifact has its own availability and deadline.",
+          "url": "https://aikosh.indiaai.gov.in/home/competitions/all",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The service is operated by IndiaAI and MeitY. No universal global-eligibility promise was found; government identity availability, law, artifact licences, contributors, contests and service capacity can impose separate regional limits.",
+          "url": "https://aikosh.indiaai.gov.in/home/terms-n-conditions",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "model-registries"
+    },
+    {
+      "kind": "map-only",
+      "id": "hf-model-memory-utility",
+      "name": "Model Memory Utility",
+      "homepage": "https://huggingface.co/spaces/hf-accelerate/model-memory-usage",
+      "summary": "Hugging Face Space that estimates how much memory a model needs to load and to train, in float32, float16, int8, and int4.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://huggingface.co/spaces/hf-accelerate/model-memory-usage/tree/main",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "documentation": "https://huggingface.co/docs/accelerate/en/usage_guides/model_size_estimator",
+        "repository": "https://huggingface.co/spaces/hf-accelerate/model-memory-usage/tree/main"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "track": "model-registries"
+    },
+    {
+      "kind": "map-only",
+      "id": "liquid-lfm2-5",
+      "name": "LFM2.5 (Liquid AI)",
+      "homepage": "https://huggingface.co/LiquidAI",
+      "links": {
+        "documentation": "https://huggingface.co/LiquidAI/LFM2.5-2.6B",
+        "pricing": "https://huggingface.co/LiquidAI/LFM2.5-2.6B/raw/main/LICENSE"
+      },
+      "linksChecked": "2026-09-25",
+      "summary": "Liquid AI model family for local tool use and extraction; its LFM2.5-2.6B card explicitly advises against agentic coding and knowledge-heavy tasks.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B/raw/main/LICENSE",
+        "checked": "2026-09-25"
+      },
+      "costNote": "Free, including commercial use, until your organisation's annual revenue reaches $10 million.",
+      "openness": "source-available",
+      "modelOpenness": "open-weights",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "track": "open-weight-families",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "LFM2.5-2.6B runs at 113 tokens a second on an AMD Ryzen CPU in under 2.5 GB of memory, per the card, with a 128K context and training for tool use.",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The LFM 1.0 licence allows free commercial use below $10 million in annual revenue; above that threshold commercial use needs a separate agreement.",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B/raw/main/LICENSE",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "region",
+          "value": "Trained for 16 languages, among them Arabic, Hindi, Indonesian, Polish, Thai and Vietnamese.",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Liquid recommends LFM2.5-2.6B for agents, tool use, data extraction and RAG, and says it is not recommended for agentic coding or knowledge-heavy tasks.",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B",
+          "checked": "2026-09-25"
+        }
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "xiaomi-mimo-models",
+      "name": "MiMo models (Xiaomi)",
+      "homepage": "https://huggingface.co/XiaomiMiMo",
+      "summary": "Xiaomi's MIT-licensed open-weight models: MiMo-V2.6 Pro and Flash take text, image, video and audio, and a 9B distilled model suits smaller GPUs.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "modelOpenness": "open-weights",
+      "links": {
+        "documentation": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md",
+        "repository": "https://huggingface.co/XiaomiMiMo"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "MiMo-V2.6-Flash is a 309B mixture-of-experts model with 15B active parameters and a 1M-token context, trained with reinforcement learning across coding and agent tasks.",
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "For smaller hardware, MiMo-V2.6-Distill-Qwen-9B is a 9B agentic model fine-tuned from Qwen3.5-9B, also MIT-licensed.",
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Download the weights from Hugging Face, or use Xiaomi's own MiMo API platform; its prices are not on the model cards.",
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "longcat-models",
+      "name": "LongCat models (Meituan)",
+      "homepage": "https://huggingface.co/meituan-longcat",
+      "summary": "Meituan's MIT-licensed open-weight models; LongCat-2.0 is a 1.6-trillion-parameter mixture-of-experts for coding and agent work with a 1M-token context.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/meituan-longcat/LongCat-2.0/raw/main/README.md",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "modelOpenness": "open-weights",
+      "links": {
+        "documentation": "https://huggingface.co/meituan-longcat/LongCat-2.0/raw/main/README.md",
+        "repository": "https://github.com/meituan-longcat/LongCat-2.0"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "LongCat-2.0 has 1.6 trillion total parameters with about 48 billion active per token, and was trained on 1M-token-context data.",
+          "url": "https://huggingface.co/meituan-longcat/LongCat-2.0/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Meituan says it works with coding-agent harnesses such as Claude Code, OpenClaw and Hermes for repository-level edits.",
+          "url": "https://huggingface.co/meituan-longcat/LongCat-2.0/raw/main/README.md",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "stepfun-step-models",
+      "name": "Step models (StepFun)",
+      "homepage": "https://huggingface.co/stepfun-ai",
+      "summary": "StepFun's open-weight models: Step 3.5 and 3.7 Flash under Apache-2.0, and Step 5 Preview (600B) for agentic work under StepFun's own licence.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/stepfun-ai/Step-5-Preview/raw/main/LICENSE.txt",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "modelOpenness": "open-weights",
+      "links": {
+        "documentation": "https://huggingface.co/stepfun-ai/Step-5-Preview/raw/main/README.md"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Step 5 Preview has 600B total and 27B active parameters with up to 1M tokens of context; StepFun calls it its flagship for agentic work.",
+          "url": "https://huggingface.co/stepfun-ai/Step-5-Preview/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Serving Step 5 Preview in FP8 with vLLM takes one 8-GPU H200 node or a 4-GPU B300 node.",
+          "url": "https://huggingface.co/stepfun-ai/Step-5-Preview/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The StepFun Model License 1.0 is no-charge, but hardware makers and model-as-a-service businesses above US$20 million revenue need a separate commercial licence, and very large products must show \"Powered by StepFun AI\".",
+          "url": "https://huggingface.co/stepfun-ai/Step-5-Preview/raw/main/LICENSE.txt",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Step 3.7 Flash, which activates about 11B parameters per token, is Apache-2.0.",
+          "url": "https://huggingface.co/stepfun-ai/Step-3.7-Flash/raw/main/README.md",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "inception-mercury-models",
+      "name": "Mercury models (Inception)",
+      "homepage": "https://www.inceptionlabs.ai/",
+      "summary": "Inception's hosted diffusion language models: Mercury 3 for chat and tool use, and Mercury Edit 2 for code autocomplete and next-edit suggestions.",
+      "cost": "paid",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://docs.inceptionlabs.ai/get-started/models",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "modelOpenness": "proprietary",
+      "links": {
+        "documentation": "https://docs.inceptionlabs.ai/get-started/models"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Mercury 3 lists $0.20 per million input tokens and $0.70 per million output tokens, halved during its launch offer, with a 1M-token context; Mercury Edit 2 lists $0.25 in and $0.75 out.",
+          "url": "https://docs.inceptionlabs.ai/get-started/models",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Mercury Edit 2 serves fill-in-the-middle and next-edit endpoints with a 32K context, for autocomplete in editors.",
+          "url": "https://docs.inceptionlabs.ai/get-started/models",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "hosted-model-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "reflection-beam",
+      "name": "Beam (Reflection AI)",
+      "homepage": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+      "summary": "Reflection AI's Apache-2.0 open-weight model for coding and agents: a 501B mixture-of-experts with 23B active parameters and a 1M-token context.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/raw/main/README.md",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "modelOpenness": "open-weights",
+      "links": {
+        "documentation": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/raw/main/README.md",
+        "repository": "https://huggingface.co/reflection/Beam-1.0-501B-A23B"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Built for resolving GitHub issues, working in CLI and DevOps environments and running inside agentic coding harnesses, with MCP-based tool use.",
+          "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "region",
+          "value": "Developed predominantly for English; weights come in BF16, FP8 and NVFP4.",
+          "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/raw/main/README.md",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "thinking-machines-inkling",
+      "name": "Inkling (Thinking Machines Lab)",
+      "homepage": "https://huggingface.co/thinkingmachines/Inkling",
+      "summary": "Thinking Machines Lab's Apache-2.0 open-weight multimodal model that reads text, images and audio, intended for coding assistants and tool-using agents.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/thinkingmachines/Inkling/raw/main/README.md",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "modelOpenness": "open-weights",
+      "links": {
+        "documentation": "https://huggingface.co/thinkingmachines/Inkling/raw/main/README.md",
+        "repository": "https://huggingface.co/thinkingmachines/Inkling"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Accepts text, image and audio input and writes text; the card names agentic and tool-use systems, coding assistants, chatbots and RAG as intended uses.",
+          "url": "https://huggingface.co/thinkingmachines/Inkling/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Run it locally with SGLang or other listed libraries, try it in the Tinker Playground, or call it through third-party inference providers.",
+          "url": "https://huggingface.co/thinkingmachines/Inkling/raw/main/README.md",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "arcee-trinity-models",
+      "name": "Trinity models (Arcee AI)",
+      "homepage": "https://huggingface.co/arcee-ai",
+      "summary": "Arcee AI's open-weight models under the permissive OpenMDW-1.1 licence; Trinity-Large-Thinking is a 398B mixture-of-experts reasoning model for agents.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/raw/main/LICENSE",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "OpenMDW-1.1",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "modelOpenness": "open-weights",
+      "links": {
+        "documentation": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/raw/main/README.md",
+        "repository": "https://huggingface.co/arcee-ai"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Trinity-Large-Thinking has 398B parameters with about 13B active per token and a 512K context.",
+          "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Its reasoning text must stay in the conversation history: chat apps and tool-calling loops have to keep the thinking blocks between turns.",
+          "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "OpenMDW-1.1 grants permission, free of charge, to use the model materials without restriction.",
+          "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/raw/main/LICENSE",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "tencent-hy-models",
+      "name": "Hy models (Tencent)",
+      "homepage": "https://huggingface.co/tencent/Hy3",
+      "summary": "Tencent Hy team's Apache-2.0 open-weight model Hy3: a 295B mixture-of-experts with 21B active parameters, released after the Hy3 Preview.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/tencent/Hy3/raw/main/README.md",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "modelOpenness": "open-weights",
+      "links": {
+        "documentation": "https://huggingface.co/tencent/Hy3/raw/main/README.md",
+        "repository": "https://huggingface.co/tencent/Hy3"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Hy3 is a 295B mixture-of-experts model with 21B active parameters, a post-trained successor to Hy3 Preview.",
+          "url": "https://huggingface.co/tencent/Hy3/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Tencent recommends 8 H20-3e or larger-memory GPUs to serve it, with vLLM or SGLang for production.",
+          "url": "https://huggingface.co/tencent/Hy3/raw/main/README.md",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "open-weight-families"
+    },
+    {
+      "kind": "map-only",
+      "id": "muse-model",
+      "name": "Muse models (Meta)",
+      "homepage": "https://dev.meta.ai/docs/models",
+      "summary": "Meta's Muse family: hosted Muse Wonder, Spark and Ember on Meta Model API, plus open weights Muse Glimmer (30B, Apache 2.0) and Muse Spark Open.",
+      "cost": "freemium",
+      "added": "2026-11-11",
+      "costEvidence": {
+        "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://dev.meta.ai/docs/overview",
+        "pricing": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "repository": "https://huggingface.co/meta-models"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Hosted Muse Wonder (in preview), Muse Spark and Muse Ember take text, image, video, audio and PDF input for agentic work, coding and reasoning. Muse Glimmer (30B, text and image input) and Muse Spark Open (816B, 42B active) are open-weight.",
+          "url": "https://dev.meta.ai/docs/models",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Meta Model API is pay-as-you-go with no minimums. Standard mode per 1M tokens: Muse Wonder $4.00 input and $20.00 output; Muse Spark $1.25 and $4.25; Muse Ember $0.10 and $0.50 for requests up to 200K input tokens.",
+          "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Meta Model API terms say you and your end users must be at least 18 years of age to use the services.",
+          "url": "https://dev.meta.ai/legal/terms-of-service",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Muse Glimmer downloads from Hugging Face with no API key and no gated access. The bf16 checkpoint is around 60 GB; quantized GGUF builds are about 17 GB (fits under 24 GB VRAM) or 20 GB (for 32 GB VRAM). Muse Spark Open needs 537 GB to 1.65 TB of weights.",
+          "url": "https://dev.meta.ai/docs/muse-glimmer/get-the-model",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "In Standard mode your content is not used to train Meta models. Contributor mode gives lower prices in exchange for permission to train on your prompts, code, files and responses; Muse Code subscriptions default to Contributor mode.",
+          "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "Meta Model API is not available in all jurisdictions. Restricted territories include China (with Hong Kong and Macau), Russia, Belarus, Iran, Iraq, Pakistan, Ethiopia, Myanmar, Cuba, Syria and Venezuela; the policy lists more.",
+          "url": "https://dev.meta.ai/legal/geographic-use-policy",
+          "checked": "2026-11-11"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:llama-model",
+        "map-only:meta-developer-docs-resources",
+        "map-only:muse-code"
+      ],
+      "track": "open-weight-families",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "ernie-models",
+      "name": "ERNIE models (Baidu)",
+      "homepage": "https://github.com/PaddlePaddle/ERNIE",
+      "summary": "Baidu's Apache-2.0 open-weight ERNIE 4.5 and 5.5 language and vision-language models, with the ERNIEKit training and deployment toolkit.",
+      "cost": "free",
+      "added": "2026-11-18",
+      "costEvidence": {
+        "url": "https://github.com/PaddlePaddle/ERNIE",
+        "checked": "2026-11-18"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://huggingface.co/baidu"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Ten open-weight ERNIE 4.5 text and vision-language models (0.3B dense up to 21B-A3B, 28B-A3B, 300B-A47B and 424B-A47B MoE with 128K context) plus ERNIE-5.5-Flash-Base, with ERNIEKit for SFT, LoRA, DPO, function-call training and quantization.",
+          "url": "https://github.com/PaddlePaddle/ERNIE",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Released under the Apache-2.0 license with pre-trained and post-trained weights downloadable from Hugging Face and AI Studio.",
+          "url": "https://github.com/PaddlePaddle/ERNIE",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "ERNIEKit training and compression workflows build on the PaddlePaddle framework and GPU containers; Baidu also publishes weights on Hugging Face under the baidu organization.",
+          "url": "https://huggingface.co/baidu",
+          "checked": "2026-11-18"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:paddleocr",
+        "map-only:paddlepaddle"
+      ],
+      "track": "open-weight-families",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "jetbrains-mellum",
+      "name": "Mellum (JetBrains)",
+      "homepage": "https://huggingface.co/JetBrains/Mellum2-12B-A2.5B-Instruct",
+      "summary": "JetBrains' Apache-2.0 open-weight models for code completion, code assistance and tool use, spanning 4B dense and 12B-A2.5B MoE checkpoints.",
+      "cost": "free",
+      "added": "2026-11-18",
+      "costEvidence": {
+        "url": "https://huggingface.co/JetBrains/Mellum-4b-base",
+        "checked": "2026-11-18"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://huggingface.co/JetBrains"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "ai-assisted-coding",
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Includes Mellum-4b (4B dense code completion/infilling) and Mellum2 12B-A2.5B Mixture-of-Experts (2.5B active parameters, 131,072-token context, Base, Instruct and Thinking checkpoints) trained with RLVR on executable coding and tool use.",
+          "url": "https://huggingface.co/JetBrains/Mellum2-12B-A2.5B-Instruct",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Published ungated on Hugging Face under the Apache-2.0 license.",
+          "url": "https://huggingface.co/JetBrains/Mellum-4b-base",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "application",
+          "value": "Run locally or on a GPU server with Hugging Face Transformers, vLLM, SGLang, Docker Model Runner, or quantized builds in llama.cpp, Ollama and LM Studio.",
+          "url": "https://huggingface.co/JetBrains/Mellum2-12B-A2.5B-Instruct",
+          "checked": "2026-11-18"
+        }
+      ],
+      "track": "code-specialised-models",
+      "madeBy": "product-company"
+    }
+  ],
+  "overview": [
+    "gpt-model",
+    "claude-model",
+    "gemini-model",
+    "llama-model",
+    "deepseek-model",
+    "mistral-model",
+    "gpt-oss-openai-open-weight-models",
+    "glm-model",
+    "kimi-model",
+    "phi-model",
+    "ibm-granite",
+    "nvidia-nemotron",
+    "olmo",
+    "grok-model",
+    "minimax",
+    "starcoder2",
+    "seed-coder-bytedance-seed",
+    "falcon-tii",
+    "xiaomi-mimo-models",
+    "modelscope-model-and-dataset-hub"
+  ]
+}

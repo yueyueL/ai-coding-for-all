@@ -1,0 +1,18 @@
+{
+  "comment": "Entries on a tracked shelf that carry no track, each with the reason it has none. A shelf that groups its entries must not quietly grow an ungrouped tail: without this file a new entry added with no track lands in 'Not yet grouped' and nobody notices, which is exactly how the hand-written sections went stale in the first place. Most of these are not a missing vocabulary key but an entry on the wrong shelf — a competitions shelf holding conferences, a communities shelf holding affiliate schemes. Fixing that is a placement decision for the maintainer; recording it is not. Each entry names the shelf KEY the row sat on when its reason was written (re-keyed from shelf labels on 2026-09-24, when 7 of 95 named a label that no longer existed and 1 named a shelf the row had left). validate-landscape checks it against the row's current shelf, so a row that moves has its reason re-read rather than carried silently.",
+  "checked": "2026-08-24",
+  "items": {
+    "access-to-work": {
+      "shelf": "funding-grants",
+      "reason": "Live GOV.UK (2026-08-22, https://www.gov.uk/access-to-work): grant “to get or stay in work” (assistive software, support workers, travel). Workplace support, no"
+    },
+    "poe-creator-monetization-program": {
+      "shelf": "funding-grants",
+      "reason": "Live FAQ (2026-08-22, https://help.poe.com/hc/en-us/articles/21921312368020-Poe-Creator-Monetization-FAQs): set a price per message; payout via Stripe at $10+."
+    },
+    "rwaq": {
+      "shelf": "learning-platforms",
+      "reason": "Retired source row, absent from the generated shelf. Placement not settled."
+    }
+  }
+}

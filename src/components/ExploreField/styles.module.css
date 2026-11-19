@@ -1,0 +1,467 @@
+/* The field map on /explore's stage (2026-11-11): two columns of area tiles
+   placed by the compact layout's shares, the lines drawn only for an area
+   pointed at, focused or chosen, and one dossier per area for the stage's
+   card. Colours are the shared --hub-explore-* tokens and the ledger's
+   selected tint; the generated lighting rules (fieldCss) speak these names.
+
+   Layouts:  760px and up  tiles placed by the layout, lines in the gutter
+             under 760px   a two-column grid of short tiles, no lines */
+
+.field {
+  --field-ink: var(--hub-explore-text);
+  --field-muted: var(--hub-explore-muted);
+  /* Chosen is the ledger's selected tint with its 2px edge, never a blue
+     fill; the areas it connects to keep a 1px blue edge on a white tile, so
+     the two never read alike. */
+  --field-chosen-ring: var(--hub-selected-border);
+  --field-chosen-bg: var(--hub-selected-bg);
+  --field-chosen-ink: var(--hub-selected-ink);
+  --field-near-ring: var(--hub-explore-link);
+  --field-near-bg: var(--hub-explore-near-bg);
+  --field-point-edge: var(--hub-explore-link);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.field [data-zh='0'] {--zone-bg: var(--hub-explore-hue-0-bg); --zone-ink: var(--hub-explore-hue-0-ink);}
+.field [data-zh='1'] {--zone-bg: var(--hub-explore-hue-1-bg); --zone-ink: var(--hub-explore-hue-1-ink);}
+.field [data-zh='2'] {--zone-bg: var(--hub-explore-hue-2-bg); --zone-ink: var(--hub-explore-hue-2-ink);}
+.field [data-zh='3'] {--zone-bg: var(--hub-explore-hue-3-bg); --zone-ink: var(--hub-explore-hue-3-ink);}
+.field [data-zh='4'] {--zone-bg: var(--hub-explore-hue-4-bg); --zone-ink: var(--hub-explore-hue-4-ink);}
+.field [data-zh='5'] {--zone-bg: var(--hub-explore-hue-5-bg); --zone-ink: var(--hub-explore-hue-5-ink);}
+
+/* ---- The map --------------------------------------------------------------- */
+
+.map {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+}
+
+.edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* No line at rest: thirty lines nobody can follow. An area pointed at,
+   focused or chosen draws its own (fieldCss sets the opacity). */
+.edge {
+  fill: none;
+  stroke: var(--edge, var(--field-point-edge));
+  stroke-width: calc(var(--edge-w, 1.5) * 1px);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+.zone {
+  margin: 0;
+}
+
+.zoneLabel {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--col-w);
+  margin: 0;
+  color: var(--zone-ink);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.2;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+}
+
+.nodes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nodeItem {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: flex;
+  width: var(--col-w);
+  height: var(--tile-h);
+  margin: 0;
+}
+
+.node {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--hub-space-1);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0 var(--hub-space-2);
+  border: 1px solid var(--node-ring, var(--hub-explore-border));
+  border-radius: var(--hub-radius-sm);
+  background: var(--node-bg, var(--hub-explore-card));
+  box-shadow: inset 0 0 0 var(--node-ring-w, 0) var(--node-ring, transparent);
+  color: var(--node-ink, var(--field-ink));
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.1;
+  text-decoration: none;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-7));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .node {
+    transition: border-color var(--hub-motion-fast) var(--hub-ease), background-color var(--hub-motion-fast) var(--hub-ease), opacity var(--hub-motion-fast) var(--hub-ease);
+  }
+
+  .edge {
+    transition: opacity var(--hub-motion-base) var(--hub-ease);
+  }
+}
+
+.node:hover {
+  --node-ring: var(--field-near-ring);
+  background: var(--node-bg, var(--hub-explore-surface));
+  color: var(--node-ink, var(--field-ink));
+  text-decoration: none;
+}
+
+.node:focus-visible {
+  outline: 2px solid var(--hub-explore-link);
+  outline-offset: 2px;
+}
+
+.node[aria-current='true'] {
+  --node-ring-w: 1px;
+}
+
+.nodeIcon {
+  flex: none;
+  color: var(--node-icon, var(--zone-ink));
+}
+
+.nodeName {
+  min-width: 0;
+  text-wrap: balance;
+}
+
+/* The word open in the cloud: the areas it sits in, in the preview's
+   colours. A chosen area's own tint still wins (fieldCss comes later). */
+.node[data-lit] {
+  --node-ring: var(--field-near-ring);
+  --node-bg: var(--field-near-bg);
+  --node-ring-w: 1px;
+}
+
+/* While an area is chosen the areas it does not connect to step back; their
+   names stay readable (muted ink is AA on the tile). */
+[data-field]:is([data-sel], :not([data-sel]):has([data-dossier]:target)) .node {
+  --node-ink: var(--field-muted);
+}
+
+/* The map's key: the one mark it uses, and what it means, in the pane's
+   head. */
+.beginKey {
+  display: flex;
+  align-items: center;
+  gap: var(--hub-space-2);
+  margin: 0;
+  color: var(--field-muted);
+  font-size: var(--hub-type-meta);
+  line-height: 1.4;
+}
+
+.beginKey a {
+  font-weight: var(--hub-weight-strong);
+}
+
+.beginMark {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--hub-explore-link);
+}
+
+.node .beginMark {
+  margin-left: auto;
+}
+
+/* ---- The thumbnail at the top of the stage's card ------------------------- */
+
+.thumb {
+  display: block;
+  width: 100%;
+  height: 7rem;
+  overflow: visible;
+}
+
+/* A short laptop screen keeps the card's name and guide on the first
+   screen: the map drawn small gives up a little of its height. */
+@media (max-height: 820px) {
+  .thumb {
+    height: 4.5rem;
+  }
+}
+
+.thumbNode {
+  fill: var(--thumb-fill, var(--hub-explore-surface));
+  stroke: var(--thumb-ring, var(--hub-explore-border));
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.thumbNode[data-lit] {
+  --thumb-fill: var(--field-near-bg);
+  --thumb-ring: var(--field-near-ring);
+}
+
+/* ---- One area's dossier ------------------------------------------------------ */
+
+/* One per area; the chosen one shows (fieldCss). */
+.dossier {
+  display: none;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+}
+
+.dossierZone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hub-space-3);
+  margin: 0 0 var(--hub-space-2);
+  color: var(--zone-ink);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+}
+
+.close {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--hub-radius-sm);
+  color: var(--field-muted);
+  font-size: var(--hub-type-subsection);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.close:hover {
+  background: var(--hub-explore-surface);
+  color: var(--field-ink);
+  text-decoration: none;
+}
+
+/* With scripting the trail's Back and Escape step back: one way out. */
+[data-field][data-js] .close {
+  display: none;
+}
+
+.dossierTitleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--hub-space-3);
+}
+
+.dossierTitleRow > .dossierName {
+  flex: 1;
+  min-width: 0;
+}
+
+.dossierName {
+  display: flex;
+  align-items: center;
+  gap: var(--hub-space-3);
+  margin: 0 0 var(--hub-space-2);
+  font-size: var(--hub-type-subsection);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.25;
+  /* "customization" alone is wider than a 320px phone's title line at 200%
+     text: it breaks with a hyphen rather than push the page sideways. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+}
+
+.dossierName:focus {
+  outline: none;
+}
+
+.dossierName:focus-visible {
+  outline: 2px solid var(--hub-explore-link);
+  outline-offset: 3px;
+  border-radius: var(--hub-radius-sm);
+}
+
+.dossierIcon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--hub-radius-sm);
+  background: var(--zone-bg);
+  color: var(--zone-ink);
+}
+
+.dossierMeaning {
+  margin: 0 0 var(--hub-space-3);
+  font-size: var(--hub-type-small);
+  line-height: 1.55;
+}
+
+.openGuide {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hub-space-2);
+  min-height: 2.5rem;
+  margin: 0 0 var(--hub-space-2);
+  padding: 0 var(--hub-space-4);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-explore-chip-border);
+  color: #ffffff;
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+  text-decoration: none;
+}
+
+.openGuide:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.openGuide:focus-visible {
+  outline: 2px solid var(--hub-explore-link);
+  outline-offset: 2px;
+}
+
+.facts {
+  display: grid;
+  gap: var(--hub-space-3);
+  margin: 0 0 var(--hub-space-4);
+  padding: var(--hub-space-3) 0 0;
+  border-top: 1px solid var(--hub-explore-border);
+}
+
+.fact {
+  display: grid;
+  gap: var(--hub-space-1);
+}
+
+.fact dt,
+.factLabel {
+  color: var(--field-muted);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+}
+
+.fact dd {
+  margin: 0;
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.factNote {
+  color: var(--field-muted);
+}
+
+.dossierWords {
+  margin: 0 0 var(--hub-space-4);
+  font-size: var(--hub-type-small);
+  line-height: 1.6;
+}
+
+.nearBlock {
+  padding-top: var(--hub-space-3);
+  border-top: 1px solid var(--hub-explore-border);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+}
+
+.nearHead {
+  margin: 0 0 var(--hub-space-2);
+  color: var(--field-muted);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+}
+
+.near {
+  display: grid;
+  gap: var(--hub-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nearItem {
+  margin: 0;
+}
+
+.nearName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hub-space-2);
+  min-height: 1.75rem;
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+}
+
+.nearText {
+  margin: 0;
+  color: var(--field-ink);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+/* ---- Phones: a two-column grid of short tiles, no lines --------------------- */
+
+@media (max-width: 759.98px) {
+  .map {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--hub-space-2);
+    height: auto;
+  }
+
+  .edges {
+    display: none;
+  }
+
+  .zone,
+  .nodes {
+    display: contents;
+  }
+
+  .zoneLabel {
+    position: static;
+    grid-column: 1 / -1;
+    width: auto;
+    margin-top: var(--hub-space-2);
+  }
+
+  .zone:first-of-type .zoneLabel {
+    margin-top: 0;
+  }
+
+  .nodeItem {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+
+  .node {
+    min-height: 44px;
+    padding: var(--hub-space-1) var(--hub-space-2);
+  }
+
+}

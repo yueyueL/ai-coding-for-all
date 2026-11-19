@@ -1,0 +1,708 @@
+{
+  "comment": "Every old URL that must keep working, and the live page it forwards to — read by docusaurus.config.ts for @docusaurus/plugin-client-redirects, which writes a one-hop redirect page at each `from`. Add an entry when a page moves or is removed: `from` is the old path (or a list of old paths with the same destination), `to` is the live page, optionally with a #anchor that page renders, and `note` says why, so nobody later mistakes a nearest-successor for an equivalence. A destination must be a live page, never another redirect: npm run validate:redirects fails on a chain, a missing target or a missing anchor, and npm run landscape:diff names the redirect a moved or removed hub page still needs. Moves that follow a rule are not listed here but derived in createRedirects in docusaurus.config.ts: the old /sw and /zh-Hans copy of every live page (locales removed 2026-07-25), entries moved out of flat section folders, and the Tools hosting-deployment and backend-data folders that left Opportunities on 2026-07-25. scripts/fixtures/redirect-contract.json pins the 2026-07 canonical merges this list must keep. Since 2026-11-01; until then this list was written inside docusaurus.config.ts, so a page move meant a code edit.",
+  "redirects": [
+    {
+      "from": [
+        "/docs/opportunities/model-apis/github-models",
+        "/sw/docs/opportunities/model-apis/github-models",
+        "/zh-Hans/docs/opportunities/model-apis/github-models"
+      ],
+      "to": "/docs/opportunities/model-apis/google-ai-studio",
+      "note": "GitHub Models was fully retired on 2026-07-30, confirmed against GitHub's own changelog on 2026-07-31. Its entry carried a dated transition plan for exactly that day; this is the historical redirect that plan called for. Google AI Studio is the destination its own \"use instead\" section named first."
+    },
+    {
+      "from": [
+        "/docs/tools/editors/cursor-hobby",
+        "/sw/docs/tools/editors/cursor-hobby",
+        "/zh-Hans/docs/tools/editors/cursor-hobby"
+      ],
+      "to": "/docs/tools/editors/cursor",
+      "note": "The Cursor page slug dropped the plan name. Keep the old learner URLs working."
+    },
+    {
+      "from": [
+        "/docs/tutorials/setup/gemini-cli-first-session",
+        "/sw/docs/tutorials/setup/gemini-cli-first-session",
+        "/zh-Hans/docs/tutorials/setup/gemini-cli-first-session"
+      ],
+      "to": "/docs/tutorials/projects/steer-a-coding-agent-through-a-small-change",
+      "note": "Retired 2026-09-23: Google's 2026-06-18 transition left the walkthrough's unpaid API-key route unconfirmed (\"will remain accessible via paid Gemini … API keys\"), so its auth step probably failed for every reader it was written for. The steer tutorial carries its two best moves and a free agent route."
+    },
+    {
+      "from": [
+        "/docs/tools/editors/windsurf",
+        "/sw/docs/tools/editors/windsurf",
+        "/zh-Hans/docs/tools/editors/windsurf"
+      ],
+      "to": "/docs/tools/editors/devin-desktop",
+      "note": "Windsurf was renamed Devin Desktop. Keep the old learner URLs working."
+    },
+    {
+      "from": [
+        "/docs/start-here/paths/complete-beginner",
+        "/sw/docs/start-here/paths/complete-beginner",
+        "/zh-Hans/docs/start-here/paths/complete-beginner"
+      ],
+      "to": "/docs/start-here/paths/the-full-path#complete-beginner-start",
+      "note": "2026-07 canonical consolidation: the retired canonical, its historical flat route and its former fallback-locale URLs point directly at the merged answer, never through a chain (scripts/fixtures/redirect-contract.json pins these)."
+    },
+    {
+      "from": [
+        "/docs/learn/collections/working-adult-evenings",
+        "/sw/docs/learn/collections/working-adult-evenings",
+        "/zh-Hans/docs/learn/collections/working-adult-evenings",
+        "/docs/learn/working-adult-evenings"
+      ],
+      "to": "/docs/start-here/paths/the-full-path#thirty-to-sixty-minutes",
+      "note": "2026-07 canonical consolidation: the retired canonical, its historical flat route and its former fallback-locale URLs point directly at the merged answer, never through a chain (scripts/fixtures/redirect-contract.json pins these)."
+    },
+    {
+      "from": [
+        "/docs/learn/collections/learn-on-a-phone",
+        "/sw/docs/learn/collections/learn-on-a-phone",
+        "/zh-Hans/docs/learn/collections/learn-on-a-phone",
+        "/docs/learn/learn-on-a-phone"
+      ],
+      "to": "/docs/start-here/paths/limited-device#phone-lane",
+      "note": "2026-07 canonical consolidation: the retired canonical, its historical flat route and its former fallback-locale URLs point directly at the merged answer, never through a chain (scripts/fixtures/redirect-contract.json pins these)."
+    },
+    {
+      "from": [
+        "/docs/handbook/practice/prompting-and-context-for-code",
+        "/sw/docs/handbook/practice/prompting-and-context-for-code",
+        "/zh-Hans/docs/handbook/practice/prompting-and-context-for-code"
+      ],
+      "to": "/docs/skills/prompting-and-context#advanced-context",
+      "note": "2026-07 canonical consolidation: the retired canonical, its historical flat route and its former fallback-locale URLs point directly at the merged answer, never through a chain (scripts/fixtures/redirect-contract.json pins these)."
+    },
+    {
+      "from": [
+        "/docs/skills/reading-and-verifying-ai-code",
+        "/sw/docs/skills/reading-and-verifying-ai-code",
+        "/zh-Hans/docs/skills/reading-and-verifying-ai-code"
+      ],
+      "to": "/docs/handbook/practice/verify-everything#paper-trace-and-invariants",
+      "note": "2026-07 canonical consolidation: the retired canonical, its historical flat route and its former fallback-locale URLs point directly at the merged answer, never through a chain (scripts/fixtures/redirect-contract.json pins these)."
+    },
+    {
+      "from": [
+        "/docs/skills/security-habits",
+        "/sw/docs/skills/security-habits",
+        "/zh-Hans/docs/skills/security-habits"
+      ],
+      "to": "/docs/handbook/practice/security-basics-for-ai-coding#practice-the-six-reflexes",
+      "note": "2026-07 canonical consolidation: the retired canonical, its historical flat route and its former fallback-locale URLs point directly at the merged answer, never through a chain (scripts/fixtures/redirect-contract.json pins these)."
+    },
+    {
+      "from": [
+        "/docs/skills/working-with-agents",
+        "/sw/docs/skills/working-with-agents",
+        "/zh-Hans/docs/skills/working-with-agents"
+      ],
+      "to": "/docs/handbook/grow/understanding-agents#manage-one-safely",
+      "note": "2026-07 canonical consolidation: the retired canonical, its historical flat route and its former fallback-locale URLs point directly at the merged answer, never through a chain (scripts/fixtures/redirect-contract.json pins these)."
+    },
+    {
+      "from": [
+        "/docs/opportunities/student-support-guide",
+        "/sw/docs/opportunities/student-support-guide",
+        "/zh-Hans/docs/opportunities/student-support-guide"
+      ],
+      "to": "/docs/opportunities/students",
+      "note": "2026-07 canonical consolidation: the retired canonical, its historical flat route and its former fallback-locale URLs point directly at the merged answer, never through a chain (scripts/fixtures/redirect-contract.json pins these)."
+    },
+    {
+      "from": [
+        "/docs/opportunities/smart-budget",
+        "/sw/docs/opportunities/smart-budget",
+        "/zh-Hans/docs/opportunities/smart-budget",
+        "/docs/opportunities/smart-budget/free-tools-without-a-credit-card",
+        "/sw/docs/opportunities/smart-budget/free-tools-without-a-credit-card",
+        "/zh-Hans/docs/opportunities/smart-budget/free-tools-without-a-credit-card",
+        "/docs/tips/free-tools-without-a-credit-card"
+      ],
+      "to": "/docs/handbook/practice/what-ai-coding-costs#stay-free",
+      "note": "2026-07 canonical consolidation: the retired canonical, its historical flat route and its former fallback-locale URLs point directly at the merged answer, never through a chain (scripts/fixtures/redirect-contract.json pins these)."
+    },
+    {
+      "from": [
+        "/docs/opportunities/smart-budget/making-the-most-of-free-tiers",
+        "/sw/docs/opportunities/smart-budget/making-the-most-of-free-tiers",
+        "/zh-Hans/docs/opportunities/smart-budget/making-the-most-of-free-tiers",
+        "/docs/opportunities/making-the-most-of-free-tiers",
+        "/docs/tips/making-the-most-of-free-tiers"
+      ],
+      "to": "/docs/handbook/practice/what-ai-coding-costs#stretch-free-allowances",
+      "note": "2026-07 canonical consolidation: the retired canonical, its historical flat route and its former fallback-locale URLs point directly at the merged answer, never through a chain (scripts/fixtures/redirect-contract.json pins these)."
+    },
+    {
+      "from": [
+        "/docs/opportunities/smart-budget/your-first-paid-dollar",
+        "/sw/docs/opportunities/smart-budget/your-first-paid-dollar",
+        "/zh-Hans/docs/opportunities/smart-budget/your-first-paid-dollar",
+        "/docs/opportunities/your-first-paid-dollar"
+      ],
+      "to": "/docs/handbook/practice/what-ai-coding-costs#when-paying-is-worth-it",
+      "note": "2026-07 canonical consolidation: the retired canonical, its historical flat route and its former fallback-locale URLs point directly at the merged answer, never through a chain (scripts/fixtures/redirect-contract.json pins these)."
+    },
+    {
+      "from": [
+        "/docs/tools/app-builders/google-ai-studio-build",
+        "/sw/docs/tools/app-builders/google-ai-studio-build",
+        "/zh-Hans/docs/tools/app-builders/google-ai-studio-build",
+        "/docs/tools/google-ai-studio-build",
+        "/docs/learn/google-ai-studio-build",
+        "/docs/learn/tools/google-ai-studio-build"
+      ],
+      "to": "/docs/opportunities/model-apis/google-ai-studio#build-and-deploy",
+      "note": "2026-07 canonical consolidation: the retired canonical, its historical flat route and its former fallback-locale URLs point directly at the merged answer, never through a chain (scripts/fixtures/redirect-contract.json pins these)."
+    },
+    {
+      "from": [
+        "/docs/opportunities/watchlist",
+        "/sw/docs/opportunities/watchlist",
+        "/zh-Hans/docs/opportunities/watchlist"
+      ],
+      "to": "/docs/opportunities#when-an-opportunity-is-closed",
+      "note": "2026-07 canonical consolidation: the retired canonical, its historical flat route and its former fallback-locale URLs point directly at the merged answer, never through a chain (scripts/fixtures/redirect-contract.json pins these)."
+    },
+    {
+      "from": ["/docs/learn/tools/google-colab", "/docs/learn/google-colab"],
+      "to": "/docs/opportunities/cloud-compute/google-colab",
+      "note": "A cross-section move the generic rule (createRedirects in docusaurus.config.ts) cannot infer."
+    },
+    {
+      "from": "/docs/learn/courses/exercism",
+      "to": "/docs/learn/practice-platforms/exercism",
+      "note": "A cross-section move the generic rule (createRedirects in docusaurus.config.ts) cannot infer."
+    },
+    {
+      "from": "/docs/opportunities/credits/google-ai-studio",
+      "to": "/docs/opportunities/model-apis/google-ai-studio",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/credits/aws-free-tier",
+      "to": "/docs/opportunities/cloud-compute/aws-free-tier",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/credits/google-cloud-free-program",
+      "to": "/docs/opportunities/cloud-compute/google-cloud-free-program",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/credits/digitalocean-open-source-credits",
+      "to": "/docs/opportunities/funding-grants/digitalocean-open-source-credits",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/credits/hugging-face-community-gpu-grants",
+      "to": "/docs/opportunities/funding-grants/hugging-face-community-gpu-grants",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/paid-programs/google-summer-of-code",
+      "to": "/docs/opportunities/fellowships-mentorships/google-summer-of-code",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/paid-programs/outreachy",
+      "to": "/docs/opportunities/fellowships-mentorships/outreachy",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/paid-programs/lfx-mentorship-linux-foundation",
+      "to": "/docs/opportunities/fellowships-mentorships/lfx-mentorship-linux-foundation",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/paid-programs/mlh-fellowship",
+      "to": "/docs/opportunities/fellowships-mentorships/mlh-fellowship",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/community-competitions/zindi",
+      "to": "/docs/opportunities/competitions-hackathons/zindi",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/community-competitions/devpost",
+      "to": "/docs/opportunities/competitions-hackathons/devpost",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/community-competitions/omdena",
+      "to": "/docs/opportunities/competitions-hackathons/omdena",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/community-competitions/pyladies",
+      "to": "/docs/opportunities/communities/pyladies",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/community-competitions/she-code-africa",
+      "to": "/docs/opportunities/communities/she-code-africa",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/opportunities/community-competitions/deep-learning-indaba-2026-indabax",
+      "to": "/docs/opportunities/communities/deep-learning-indaba-2026-indabax",
+      "note": "Opportunities: an original subcategory URL, sent to its final home."
+    },
+    {
+      "from": "/docs/learn/communities",
+      "to": "/docs/opportunities/communities",
+      "note": "Communities are participation routes, so their canonical pages now live beside the rest of Opportunities. Every previously published Resources URL is preserved without a Markdown stub."
+    },
+    {
+      "from": "/docs/learn/communities/data-science-nigeria-dsn",
+      "to": "/docs/opportunities/communities/data-science-nigeria-dsn",
+      "note": "Communities are participation routes, so their canonical pages now live beside the rest of Opportunities. Every previously published Resources URL is preserved without a Markdown stub."
+    },
+    {
+      "from": "/docs/learn/communities/deep-learning-indaba-2026-indabax",
+      "to": "/docs/opportunities/communities/deep-learning-indaba-2026-indabax",
+      "note": "Communities are participation routes, so their canonical pages now live beside the rest of Opportunities. Every previously published Resources URL is preserved without a Markdown stub."
+    },
+    {
+      "from": "/docs/learn/communities/django-girls",
+      "to": "/docs/opportunities/communities/django-girls",
+      "note": "Communities are participation routes, so their canonical pages now live beside the rest of Opportunities. Every previously published Resources URL is preserved without a Markdown stub."
+    },
+    {
+      "from": "/docs/learn/communities/google-developer-groups",
+      "to": "/docs/opportunities/communities/google-developer-groups",
+      "note": "Communities are participation routes, so their canonical pages now live beside the rest of Opportunities. Every previously published Resources URL is preserved without a Markdown stub."
+    },
+    {
+      "from": "/docs/learn/communities/masakhane",
+      "to": "/docs/opportunities/communities/masakhane",
+      "note": "Communities are participation routes, so their canonical pages now live beside the rest of Opportunities. Every previously published Resources URL is preserved without a Markdown stub."
+    },
+    {
+      "from": "/docs/learn/communities/pyladies",
+      "to": "/docs/opportunities/communities/pyladies",
+      "note": "Communities are participation routes, so their canonical pages now live beside the rest of Opportunities. Every previously published Resources URL is preserved without a Markdown stub."
+    },
+    {
+      "from": "/docs/learn/communities/python-discord",
+      "to": "/docs/opportunities/communities/python-discord",
+      "note": "Communities are participation routes, so their canonical pages now live beside the rest of Opportunities. Every previously published Resources URL is preserved without a Markdown stub."
+    },
+    {
+      "from": "/docs/learn/communities/she-code-africa",
+      "to": "/docs/opportunities/communities/she-code-africa",
+      "note": "Communities are participation routes, so their canonical pages now live beside the rest of Opportunities. Every previously published Resources URL is preserved without a Markdown stub."
+    },
+    {
+      "from": "/docs/tips",
+      "to": "/docs/skills",
+      "note": "Tips dissolved into skills, external guides and budget guides."
+    },
+    {
+      "from": "/docs/tips/prompting-basics-for-code",
+      "to": "/docs/skills/prompting-and-context",
+      "note": "Tips dissolved into skills, external guides and budget guides."
+    },
+    {
+      "from": "/docs/tips/ai-in-code-review",
+      "to": "/docs/skills/ai-assisted-code-review",
+      "note": "Tips dissolved into skills, external guides and budget guides."
+    },
+    {
+      "from": "/docs/tips/learn-with-ai-not-through-it",
+      "to": "/docs/skills/studying-with-ai",
+      "note": "Tips dissolved into skills, external guides and budget guides."
+    },
+    {
+      "from": "/docs/tips/anthropic-prompt-engineering-tutorial",
+      "to": "/docs/learn/external-guides/anthropic-prompt-engineering-tutorial",
+      "note": "Tips dissolved into skills, external guides and budget guides."
+    },
+    {
+      "from": "/docs/tips/copilot-best-practices",
+      "to": "/docs/learn/external-guides/copilot-best-practices",
+      "note": "Tips dissolved into skills, external guides and budget guides."
+    },
+    {
+      "from": "/docs/tips/claude-code-best-practices",
+      "to": "/docs/learn/external-guides/claude-code-best-practices",
+      "note": "Tips dissolved into skills, external guides and budget guides."
+    },
+    {
+      "from": "/docs/tips/owasp-llm-top-10",
+      "to": "/docs/learn/external-guides/owasp-llm-top-10",
+      "note": "Tips dissolved into skills, external guides and budget guides."
+    },
+    {
+      "from": [
+        "/docs/tips/verify-your-student-status",
+        "/docs/opportunities/smart-budget/verify-your-student-status"
+      ],
+      "to": "/docs/opportunities/students/verify-your-student-status",
+      "note": "2026-07 question-first restructure: student verification moved beside the student offers it unlocks, and the slow-connection guide merged into the offline/low-bandwidth collection (one page now answers \"what still works on my connection/device?\"). The old tips/* URLs skip the intermediate homes and go direct."
+    },
+    {
+      "from": [
+        "/docs/tips/working-on-a-slow-connection",
+        "/docs/opportunities/smart-budget/working-on-a-slow-connection",
+        "/docs/opportunities/working-on-a-slow-connection"
+      ],
+      "to": "/docs/learn/collections/offline-and-low-bandwidth",
+      "note": "2026-07 question-first restructure: student verification moved beside the student offers it unlocks, and the slow-connection guide merged into the offline/low-bandwidth collection (one page now answers \"what still works on my connection/device?\"). The old tips/* URLs skip the intermediate homes and go direct."
+    },
+    {
+      "from": "/docs/start-here/paths",
+      "to": "/docs/start-here/paths/the-full-path",
+      "note": "The old paths landing page goes directly to the canonical curriculum instead of chaining through another chooser."
+    },
+    {
+      "from": "/docs/start-here/your-first-conversation-with-an-ai",
+      "to": "/docs/tutorials/first-steps/your-first-conversation-with-an-ai",
+      "note": "Hands-on activities moved from Start Here to Tutorials."
+    },
+    {
+      "from": "/docs/start-here/save-and-run-your-first-page",
+      "to": "/docs/tutorials/first-steps/save-and-run-your-first-page",
+      "note": "Hands-on activities moved from Start Here to Tutorials."
+    },
+    {
+      "from": "/docs/learn/collections/learn-to-build-agents",
+      "to": "/docs/learn/learn-to-build-agents",
+      "note": "2026-08-03 constraint-drawer reclassification: three pages that never answered \"what is your constraint?\" moved to the shelf that answers their real question; the folder label now keeps the promise its index makes."
+    },
+    {
+      "from": "/docs/learn/collections/retrieval-and-grounded-generation",
+      "to": "/docs/learn/retrieval-and-grounded-generation",
+      "note": "2026-08-03 constraint-drawer reclassification: three pages that never answered \"what is your constraint?\" moved to the shelf that answers their real question; the folder label now keeps the promise its index makes."
+    },
+    {
+      "from": "/docs/learn/collections/build-and-run-a-real-project-for-free",
+      "to": "/docs/start-here/paths/build-and-run-a-real-project-for-free",
+      "note": "2026-08-03 constraint-drawer reclassification: three pages that never answered \"what is your constraint?\" moved to the shelf that answers their real question; the folder label now keeps the promise its index makes."
+    },
+    {
+      "from": "/docs/tags/by-vendor",
+      "to": "/docs/tags/by-product-company",
+      "note": "2026-08-03 Plan A PR5: the retired 4-value made_by tag routes. Nearest-successor redirects, imperfect by nature (the old 'community' drawer split four ways): not equivalences."
+    },
+    {
+      "from": "/docs/tags/by-community",
+      "to": "/docs/tags/by-open-project",
+      "note": "2026-08-03 Plan A PR5: the retired 4-value made_by tag routes. Nearest-successor redirects, imperfect by nature (the old 'community' drawer split four ways): not equivalences."
+    },
+    {
+      "from": ["/docs/learn/media/tldr", "/docs/learn/media/the-batch"],
+      "to": "/docs/learn/media",
+      "note": "2026-08-03 Plan A PR4: five entry pages merged into their shelf indexes; their facts live on the landscape map cards (same names)."
+    },
+    {
+      "from": [
+        "/docs/learn/external-guides/easy-vibe",
+        "/docs/learn/external-guides/vibe-vibe",
+        "/docs/learn/external-guides/vibe-coding-guide"
+      ],
+      "to": "/docs/learn/external-guides",
+      "note": "2026-08-03 Plan A PR4: five entry pages merged into their shelf indexes; their facts live on the landscape map cards (same names)."
+    },
+    {
+      "from": "/docs/learn/courses/freecodecamp",
+      "to": "/docs/learn/courses/coding-foundations/freecodecamp",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/the-odin-project",
+      "to": "/docs/learn/courses/coding-foundations/the-odin-project",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/harvard-cs50x",
+      "to": "/docs/learn/courses/coding-foundations/harvard-cs50x",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/full-stack-open",
+      "to": "/docs/learn/courses/coding-foundations/full-stack-open",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/cmu-oli-python",
+      "to": "/docs/learn/courses/coding-foundations/cmu-oli-python",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/mit-opencourseware-6-100l-introduction-to-cs-and-programming-using-python",
+      "to": "/docs/learn/courses/coding-foundations/mit-opencourseware-6-100l-introduction-to-cs-and-programming-using-python",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/university-helsinki-python-mooc",
+      "to": "/docs/learn/courses/coding-foundations/university-helsinki-python-mooc",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/openlearn-simple-coding",
+      "to": "/docs/learn/courses/coding-foundations/openlearn-simple-coding",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/w3c-digital-accessibility-foundations",
+      "to": "/docs/learn/courses/coding-foundations/w3c-digital-accessibility-foundations",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/prompt-engineering-guide",
+      "to": "/docs/learn/courses/ai-assisted-development/prompt-engineering-guide",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/microsoft-generative-ai-for-beginners",
+      "to": "/docs/learn/courses/ai-assisted-development/microsoft-generative-ai-for-beginners",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/openclassrooms-ai-coding-agents",
+      "to": "/docs/learn/courses/ai-assisted-development/openclassrooms-ai-coding-agents",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/hugging-face-ai-agents-course",
+      "to": "/docs/learn/courses/ai-assisted-development/hugging-face-ai-agents-course",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/openai-academy",
+      "to": "/docs/learn/courses/ai-assisted-development/openai-academy",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/elements-of-ai",
+      "to": "/docs/learn/courses/ai-and-ml/elements-of-ai",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/fast-ai",
+      "to": "/docs/learn/courses/ai-and-ml/fast-ai",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/google-machine-learning-crash-course",
+      "to": "/docs/learn/courses/ai-and-ml/google-machine-learning-crash-course",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/kaggle-learn",
+      "to": "/docs/learn/courses/ai-and-ml/kaggle-learn",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/hugging-face-llm-course",
+      "to": "/docs/learn/courses/ai-and-ml/hugging-face-llm-course",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/nvidia-deep-learning-institute",
+      "to": "/docs/learn/courses/ai-and-ml/nvidia-deep-learning-institute",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/ibm-skillsbuild",
+      "to": "/docs/learn/courses/career-and-regional/ibm-skillsbuild",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/cisco-networking-academy",
+      "to": "/docs/learn/courses/career-and-regional/cisco-networking-academy",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/microsoft-learn-localized-editions",
+      "to": "/docs/learn/courses/career-and-regional/microsoft-learn-localized-editions",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/mahara-tech-egypt-iti",
+      "to": "/docs/learn/courses/career-and-regional/mahara-tech-egypt-iti",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/digiskills-pk",
+      "to": "/docs/learn/courses/career-and-regional/digiskills-pk",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/swayam-nptel",
+      "to": "/docs/learn/courses/career-and-regional/swayam-nptel",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/edraak-ai-for-employment",
+      "to": "/docs/learn/courses/career-and-regional/edraak-ai-for-employment",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/ai-skills-coalition",
+      "to": "/docs/learn/courses/career-and-regional/ai-skills-coalition",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/freecodecamp-spanish-portuguese-chinese",
+      "to": "/docs/learn/courses/career-and-regional/freecodecamp-spanish-portuguese-chinese",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": "/docs/learn/courses/ai-singapore-learnai",
+      "to": "/docs/learn/courses/career-and-regional/ai-singapore-learnai",
+      "note": "2026-07 courses re-categorization into four goal-based subfolders."
+    },
+    {
+      "from": [
+        "/docs/tools/editors/amazon-q-developer",
+        "/docs/learn/tools/amazon-q-developer",
+        "/docs/learn/amazon-q-developer"
+      ],
+      "to": "/docs/tools/editors",
+      "note": "Amazon Q Developer reached end-of-support (new sign-ups blocked May 2026), so its entry was removed; old URLs land on the Editors overview, which explains the status."
+    },
+    {
+      "from": "/docs/learn/courses/career-and-regional/rwaq",
+      "to": "/docs/learn/courses/career-and-regional",
+      "note": "Rwaq's page was live from 2026-07-24 to 2026-07-29 and was deleted when its host stopped passing public TLS verification (data/retired-ids.json records the reason and no successor). There is nothing to name instead, so the old URL lands on the shelf that still lists what is catalogued for that audience, as the Amazon Q removal does."
+    },
+    {
+      "from": "/docs/opportunities/free-training/code-first-girls-cfgdegree",
+      "to": "/docs/opportunities/bootcamps/code-first-girls-cfgdegree",
+      "note": "2026-09-24 taxonomy review: bootcamps, coding schools and apprenticeships split off Free & funded training into their own shelf and folder, so their entry pages moved with them."
+    },
+    {
+      "from": "/docs/opportunities/free-training/codeyourfuture",
+      "to": "/docs/opportunities/bootcamps/codeyourfuture",
+      "note": "2026-09-24 taxonomy review: bootcamps, coding schools and apprenticeships split off Free & funded training into their own shelf and folder, so their entry pages moved with them."
+    },
+    {
+      "from": "/docs/opportunities/free-training/generation-bootcamps",
+      "to": "/docs/opportunities/bootcamps/generation-bootcamps",
+      "note": "2026-09-24 taxonomy review: bootcamps, coding schools and apprenticeships split off Free & funded training into their own shelf and folder, so their entry pages moved with them."
+    },
+    {
+      "from": "/docs/opportunities/free-training/per-scholas",
+      "to": "/docs/opportunities/bootcamps/per-scholas",
+      "note": "2026-09-24 taxonomy review: bootcamps, coding schools and apprenticeships split off Free & funded training into their own shelf and folder, so their entry pages moved with them."
+    },
+    {
+      "from": "/docs/opportunities/free-training/reprograma-brazil",
+      "to": "/docs/opportunities/bootcamps/reprograma-brazil",
+      "note": "2026-09-24 taxonomy review: bootcamps, coding schools and apprenticeships split off Free & funded training into their own shelf and folder, so their entry pages moved with them."
+    },
+    {
+      "from": "/docs/opportunities/free-training/school-of-code",
+      "to": "/docs/opportunities/bootcamps/school-of-code",
+      "note": "2026-09-24 taxonomy review: bootcamps, coding schools and apprenticeships split off Free & funded training into their own shelf and folder, so their entry pages moved with them."
+    },
+    {
+      "from": "/docs/opportunities/free-training/youcode-morocco",
+      "to": "/docs/opportunities/bootcamps/youcode-morocco",
+      "note": "2026-09-24 taxonomy review: bootcamps, coding schools and apprenticeships split off Free & funded training into their own shelf and folder, so their entry pages moved with them."
+    },
+    {
+      "from": "/updates/2025/05/07/cursor-free-for-students",
+      "to": "/docs/tools/editors/cursor",
+      "note": "Two backfilled Updates posts whose headlines stopped being true were deleted on 2026-09-23 (\"Cursor gives students a free year of Pro\": closed to new sign-ups; \"Gemini 2.0 Flash … free to try\": retired). The entries they announced carry the current facts."
+    },
+    {
+      "from": "/updates/2025/02/05/gemini-2-flash-free-in-ai-studio",
+      "to": "/docs/opportunities/model-apis/google-ai-studio",
+      "note": "Two backfilled Updates posts whose headlines stopped being true were deleted on 2026-09-23 (\"Cursor gives students a free year of Pro\": closed to new sign-ups; \"Gemini 2.0 Flash … free to try\": retired). The entries they announced carry the current facts."
+    },
+    {
+      "from": "/learn",
+      "to": "/learning",
+      "note": "A short URL a reader guesses. Measured 2026-09-10 by walking the site as a newcomer: /learn and /tools both 404'd while /docs/learn and /docs/tools are real pages, and /glossary 404'd while the glossary sits at /docs/start-here/glossary. A guessed URL is a reader telling you what they expected the site to be called, so these point at the front doors the navbar advertises (the maps), not at the docs overviews."
+    },
+    {
+      "from": "/tools",
+      "to": "/docs/tools",
+      "note": "A short URL a reader guesses. Retargeted 2026-11-11 from /landscape: the header now has a Tools item whose front door is the first-tool chooser at /docs/tools, and a guessed URL should open the door its word names in the bar. /landscape answered \"tools\" with every tool, learning resource and opportunity on one page (4,041 rows); the tools alone are one tab from the chooser (All tools)."
+    },
+    {
+      "from": "/opportunities",
+      "to": "/opportunity-navigator",
+      "note": "A short URL a reader guesses, added 2026-11-11 with the navigation by subject (src/data/siteNav.ts): the plain word for a subject or one of its tabs now opens that page instead of a 404 (/opportunities, /communities, /courses, /tutorials and /help all 404'd; same precedent as /learn, /tools and /glossary on 2026-09-10). Each points at the live page the header or its tab row gives that word."
+    },
+    {
+      "from": "/communities",
+      "to": "/docs/opportunities/communities",
+      "note": "A short URL a reader guesses, added 2026-11-11 with the navigation by subject (src/data/siteNav.ts): the plain word for a subject or one of its tabs now opens that page instead of a 404 (/opportunities, /communities, /courses, /tutorials and /help all 404'd; same precedent as /learn, /tools and /glossary on 2026-09-10). Each points at the live page the header or its tab row gives that word."
+    },
+    {
+      "from": "/courses",
+      "to": "/docs/learn/courses",
+      "note": "A short URL a reader guesses, added 2026-11-11 with the navigation by subject (src/data/siteNav.ts): the plain word for a subject or one of its tabs now opens that page instead of a 404 (/opportunities, /communities, /courses, /tutorials and /help all 404'd; same precedent as /learn, /tools and /glossary on 2026-09-10). Each points at the live page the header or its tab row gives that word."
+    },
+    {
+      "from": "/tutorials",
+      "to": "/docs/tutorials",
+      "note": "A short URL a reader guesses, added 2026-11-11 with the navigation by subject (src/data/siteNav.ts): the plain word for a subject or one of its tabs now opens that page instead of a 404 (/opportunities, /communities, /courses, /tutorials and /help all 404'd; same precedent as /learn, /tools and /glossary on 2026-09-10). Each points at the live page the header or its tab row gives that word."
+    },
+    {
+      "from": "/help",
+      "to": "/docs/help",
+      "note": "A short URL a reader guesses, added 2026-11-11 with the navigation by subject (src/data/siteNav.ts): the plain word for a subject or one of its tabs now opens that page instead of a 404 (/opportunities, /communities, /courses, /tutorials and /help all 404'd; same precedent as /learn, /tools and /glossary on 2026-09-10). Each points at the live page the header or its tab row gives that word."
+    },
+    {
+      "from": "/made-by/anthropic",
+      "to": "/made-by/anthropic-and-claude",
+      "note": "A short URL a reader guesses, added 2026-11-11 with the organization pages (tools \u00a74.6): /made-by/anthropic and /made-by/amazon 404'd because the pages are named for the whole registry entry (anthropic-and-claude, aws). Each name a reader would type opens that organization's page; the registry's slugs stay the canonical addresses."
+    },
+    {
+      "from": "/made-by/claude",
+      "to": "/made-by/anthropic-and-claude",
+      "note": "A short URL a reader guesses, added 2026-11-11 with the organization pages (tools \u00a74.6): /made-by/anthropic and /made-by/amazon 404'd because the pages are named for the whole registry entry (anthropic-and-claude, aws). Each name a reader would type opens that organization's page; the registry's slugs stay the canonical addresses."
+    },
+    {
+      "from": "/made-by/amazon",
+      "to": "/made-by/aws",
+      "note": "A short URL a reader guesses, added 2026-11-11 with the organization pages (tools \u00a74.6): /made-by/anthropic and /made-by/amazon 404'd because the pages are named for the whole registry entry (anthropic-and-claude, aws). Each name a reader would type opens that organization's page; the registry's slugs stay the canonical addresses."
+    },
+    {
+      "from": "/made-by/mistral",
+      "to": "/made-by/mistral-ai",
+      "note": "A short URL a reader guesses, added 2026-11-11 with the organization pages (tools \u00a74.6): /made-by/anthropic and /made-by/amazon 404'd because the pages are named for the whole registry entry (anthropic-and-claude, aws). Each name a reader would type opens that organization's page; the registry's slugs stay the canonical addresses."
+    },
+    {
+      "from": "/made-by/huggingface",
+      "to": "/made-by/hugging-face",
+      "note": "A short URL a reader guesses, added 2026-11-11 with the organization pages (tools \u00a74.6): /made-by/anthropic and /made-by/amazon 404'd because the pages are named for the whole registry entry (anthropic-and-claude, aws). Each name a reader would type opens that organization's page; the registry's slugs stay the canonical addresses."
+    },
+    {
+      "from": "/glossary",
+      "to": "/docs/start-here/glossary",
+      "note": "A short URL a reader guesses. Measured 2026-09-10 by walking the site as a newcomer: /learn and /tools both 404'd while /docs/learn and /docs/tools are real pages, and /glossary 404'd while the glossary sits at /docs/start-here/glossary. A guessed URL is a reader telling you what they expected the site to be called, so these point at the front doors the navbar advertises (the maps), not at the docs overviews."
+    },
+    {
+      "from": ["/docs/start-here", "/sw/docs/start-here", "/zh-Hans/docs/start-here"],
+      "to": "/",
+      "note": "2026-07 decision-cost consolidation: the homepage is the one question-first entrance, /docs/tools the one first-tool chooser, and the guided path supplies the beginner default. Every formerly served English and fallback-locale URL keeps working without a redirect chain."
+    },
+    {
+      "from": [
+        "/docs/start-here/choose-your-first-ai-coding-tool",
+        "/sw/docs/start-here/choose-your-first-ai-coding-tool",
+        "/zh-Hans/docs/start-here/choose-your-first-ai-coding-tool"
+      ],
+      "to": "/docs/tools",
+      "note": "2026-07 decision-cost consolidation: the homepage is the one question-first entrance, /docs/tools the one first-tool chooser, and the guided path supplies the beginner default. Every formerly served English and fallback-locale URL keeps working without a redirect chain."
+    },
+    {
+      "from": [
+        "/docs/learn/collections/best-free-for-complete-beginners",
+        "/sw/docs/learn/collections/best-free-for-complete-beginners",
+        "/zh-Hans/docs/learn/collections/best-free-for-complete-beginners"
+      ],
+      "to": "/",
+      "note": "2026-07 decision-cost consolidation: the homepage is the one question-first entrance, /docs/tools the one first-tool chooser, and the guided path supplies the beginner default. Every formerly served English and fallback-locale URL keeps working without a redirect chain."
+    }
+  ]
+}

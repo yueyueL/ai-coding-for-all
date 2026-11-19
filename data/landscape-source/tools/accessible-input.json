@@ -1,0 +1,1669 @@
+{
+  "key": "accessible-input",
+  "label": "Voice, screen readers & alternative input",
+  "group": "work-surfaces",
+  "intents": {
+    "restLabel": "Other access tools",
+    "groups": [
+      {
+        "key": "voice",
+        "question": "Write and move through code by voice",
+        "hint": "Voice command systems, their community command sets and the editor and browser add-ons built on them, for coding hands-free.",
+        "match": {
+          "track": [
+            "voice-control"
+          ]
+        },
+        "starts": [
+          "talon",
+          "cursorless"
+        ]
+      },
+      {
+        "key": "screen",
+        "question": "Hear or read the screen in speech or braille",
+        "hint": "Screen readers for Windows, macOS, Linux, Android and ChromeOS, a braille console driver and offline speech output.",
+        "match": {
+          "track": [
+            "screen-readers"
+          ]
+        },
+        "starts": [
+          "nvda",
+          "voiceover",
+          "orca-screen-reader"
+        ]
+      },
+      {
+        "key": "dictation",
+        "question": "Turn speech into text for prompts, notes and prose",
+        "hint": "Dictation apps and the offline speech engines behind them; they type what you say into any window.",
+        "match": {
+          "track": [
+            "dictation-and-transcription"
+          ]
+        },
+        "starts": [
+          "handy-speech-to-text",
+          "nerd-dictation"
+        ]
+      },
+      {
+        "key": "devices",
+        "question": "Use eye gaze, a switch or another input device",
+        "hint": "Software that turns eye gaze, head movement or switches into keyboard and mouse input.",
+        "match": {
+          "track": [
+            "alternative-input-devices"
+          ]
+        },
+        "starts": [
+          "optikey"
+        ]
+      },
+      {
+        "key": "language",
+        "question": "Read right-to-left languages in an agent chat",
+        "hint": "Fixes for reading Arabic, Hebrew or Persian prose beside left-to-right code.",
+        "match": {
+          "track": [
+            "language-and-text-access"
+          ]
+        },
+        "starts": [
+          "rtl-for-vscode-agents"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/editors/cursorless",
+      "links": {
+        "documentation": "https://www.cursorless.org/docs/user/installation/",
+        "repository": "https://github.com/cursorless-dev/cursorless",
+        "security": "https://github.com/cursorless-dev/cursorless/blob/main/SECURITY.md",
+        "changelog": "https://www.cursorless.org/docs/user/release-notes/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "coding-with-a-disability",
+        "software-engineering-practice",
+        "building-accessible-software"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "track": "voice-control"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/editors/talon",
+      "landmark": "Voice and noise control, plus eye tracking with a tracker you supply; free with no account, and community command sets for code.",
+      "topics": [
+        "coding-with-a-disability",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "track": "voice-control",
+      "recommendedFor": "Writing code by voice or eye tracking when typing hurts or is impossible",
+      "landmarkReviewed": "2026-09-23"
+    },
+    {
+      "kind": "map-only",
+      "id": "nvda",
+      "landmark": "Runs installed or portable on 64-bit Windows 10 or 11, translated into 50+ languages, with OCR; paid training is optional.",
+      "name": "NVDA",
+      "homepage": "https://www.nvaccess.org/about-nvda/",
+      "summary": "Free GPL screen reader for Windows with local speech, braille, portable operation, add-ons and an open contributor community.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.nvaccess.org/about-nvda/",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "GPL-2.0-or-later",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://download.nvaccess.org/documentation/userGuide.html",
+        "repository": "https://github.com/nvaccess/nvda",
+        "community": "https://www.nvaccess.org/get-help/",
+        "privacy": "https://www.nvaccess.org/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "coding-with-a-disability",
+        "building-accessible-software",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can download and use NVDA globally; current supported systems are 64-bit Windows 10, Windows 11 and supported Windows Server releases.",
+          "url": "https://www.nvaccess.org/about-nvda/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Download an installer or create a portable copy; donations are optional and are not a condition of software access.",
+          "url": "https://www.nvaccess.org/download/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Core features include local speech, braille input and output, OCR, application access, portable operation and an add-on store.",
+          "url": "https://www.nvaccess.org/about-nvda/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users provide a compatible Windows device; third-party voices, add-ons, remote support and AI-description services can add separate licences and network flows.",
+          "url": "https://download.nvaccess.org/documentation/userGuide.html",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The public user guide, community help and English-only Expert exam are free; official training formats, telephone support and the optional certificate or public expert listing are separately priced.",
+          "url": "https://www.nvaccess.org/shop/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The software is translated into more than 50 languages, while paid training formats, support and certification language availability vary.",
+          "url": "https://www.nvaccess.org/about-nvda/",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "screen-readers",
+      "recommendedFor": "Blind or low-vision developers on Windows, and anyone testing pages by ear",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "orca-screen-reader",
+      "name": "Orca",
+      "homepage": "https://orca.gnome.org/",
+      "summary": "LGPL-licensed local screen reader for Linux and Solaris desktops, using AT-SPI to provide speech and refreshable-braille access.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://orca.gnome.org/",
+        "checked": "2026-08-10"
+      },
+      "topics": [
+        "coding-with-a-disability"
+      ],
+      "openness": "open-source",
+      "license": "LGPL-2.1-or-later",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "lifecycleNote": "Stable 50.2 was released May 26, 2026. Version 51.beta is a prerelease, not the stable line; main development remained active in August 2026.",
+      "links": {
+        "documentation": "https://gnome.pages.gitlab.gnome.org/orca/help/",
+        "repository": "https://gitlab.gnome.org/GNOME/orca",
+        "changelog": "https://gitlab.gnome.org/GNOME/orca/-/releases/50.2",
+        "community": "https://orca.gnome.org/get-involved.html"
+      },
+      "linksChecked": "2026-08-10",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Works with applications and toolkits that support AT-SPI, which the documentation describes as the primary assistive-technology infrastructure for Linux and Solaris. The page makes no claim about other operating systems.",
+          "url": "https://gnome.pages.gitlab.gnome.org/orca/help/introduction.html",
+          "checked": "2026-09-12"
+        },
+        {
+          "kind": "application",
+          "value": "Install through a distribution or from source, enable the screen-reader accessibility setting and configure speech or braille output as needed.",
+          "url": "https://gnome.pages.gitlab.gnome.org/orca/help/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Local screen reading through speech, refreshable braille or both for accessible GNOME and other AT-SPI applications, including web and office software.",
+          "url": "https://orca.gnome.org/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A compatible desktop, Python and AT-SPI stack are required; speech engines, braille services and optional hardware are user-supplied.",
+          "url": "https://gitlab.gnome.org/GNOME/orca",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Orca is LGPL-2.1-or-later. It reads local accessibility-tree content; explicit debug output is local and should be treated as sensitive.",
+          "url": "https://gitlab.gnome.org/GNOME/orca/-/blob/main/COPYING",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no enrollment deadline. Stable 50.2 remains current while 51.beta is prerelease; distribution updates follow their own schedules.",
+          "url": "https://gitlab.gnome.org/GNOME/orca/-/releases/50.2",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The software licence has no country gate; distribution packages, languages, speech engines, braille hardware and application accessibility vary by region.",
+          "url": "https://orca.gnome.org/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "screen-readers"
+    },
+    {
+      "kind": "map-only",
+      "id": "voiceover",
+      "name": "VoiceOver for Mac",
+      "homepage": "https://support.apple.com/guide/voiceover/welcome/mac",
+      "summary": "Screen reader built into macOS, controlled by keyboard, trackpad or supported braille displays, with an interactive practice tutorial.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://support.apple.com/guide/voiceover/welcome/mac",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://support.apple.com/guide/voiceover/welcome/mac",
+        "privacy": "https://www.apple.com/legal/privacy/en-ww/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "coding-with-a-disability",
+        "building-accessible-software"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "macOS includes VoiceOver, its interactive tutorial, Keyboard Practice and braille-display support.",
+          "url": "https://support.apple.com/guide/voiceover/welcome/mac",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Use requires compatible Apple hardware and a supported macOS release; third-party app accessibility varies.",
+          "url": "https://support.apple.com/guide/voiceover/welcome/mac",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Learners practise navigation commands and configure speech, verbosity, trackpad or braille behavior for their workflow.",
+          "url": "https://support.apple.com/guide/voiceover/learn-and-practice-voiceover-mchlp2687/mac",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "screen-readers"
+    },
+    {
+      "kind": "map-only",
+      "id": "talkback",
+      "name": "TalkBack",
+      "homepage": "https://support.google.com/accessibility/android/answer/6283677",
+      "summary": "Free screen reader built into Android for eyes-free control; use it to check your own apps and follow phone coding tutorials.",
+      "cost": "free",
+      "added": "2026-08-27",
+      "costEvidence": {
+        "url": "https://support.google.com/accessibility/android/answer/6283677",
+        "checked": "2026-08-27"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://support.google.com/accessibility/android/answer/6283677"
+      },
+      "linksChecked": "2026-08-27",
+      "topics": [
+        "coding-with-a-disability",
+        "building-accessible-software"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Google documents TalkBack as the screen reader included on Android devices, giving eyes-free control and a first-run tutorial for gestures, menus and web browsing in Chrome.",
+          "url": "https://support.google.com/accessibility/android/answer/6283677",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone with a compatible Android device can turn TalkBack on from Accessibility settings. No separate purchase is required for the built-in screen reader.",
+          "url": "https://support.google.com/accessibility/android/answer/6283677",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Open Android Settings → Accessibility → TalkBack (wording varies by OEM), turn it on, complete or revisit the TalkBack tutorial from TalkBack settings, then practice gestures described in Google’s help pages.",
+          "url": "https://support.google.com/accessibility/android/answer/6283677",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A supported Android device. Setup differs by manufacturer and Android version; multi-finger gestures need newer TalkBack builds on some devices.",
+          "url": "https://support.google.com/accessibility/android/answer/6283677",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "TalkBack is proprietary Google/Android software bundled with the device; behaviour and menus can differ across OEM skins.",
+          "url": "https://support.google.com/accessibility/android/answer/6283677",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Help pages stay on support.google.com.",
+          "url": "https://support.google.com/accessibility/android/answer/6283677",
+          "checked": "2026-08-27"
+        }
+      ],
+      "sharesDomainWith": "/docs/tools/chat-assistants/gemini",
+      "track": "screen-readers"
+    },
+    {
+      "kind": "map-only",
+      "id": "handy-speech-to-text",
+      "name": "Handy",
+      "homepage": "https://handy.computer/",
+      "summary": "MIT-licensed desktop dictation: press a shortcut, speak, and a local Whisper or Parakeet model types the text into any focused field.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://handy.computer/",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://handy.computer/docs",
+        "repository": "https://github.com/cjpais/Handy"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "coding-with-a-disability"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can download and run Handy. Builds are published for Windows, macOS and Linux, and the project describes no account, licence key or sign-up step.",
+          "url": "https://github.com/cjpais/Handy",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Download an installer from handy.computer or the GitHub releases page, install it, grant microphone and accessibility permissions, then set a push-to-talk or toggle shortcut in Settings.",
+          "url": "https://github.com/cjpais/Handy",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Transcribed speech is pasted into whatever text field has focus, so editors, terminals, chat windows and issue trackers accept voice input without any per-application integration.",
+          "url": "https://handy.computer/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply a desktop computer and microphone and download a speech model: Whisper Small, Medium, Turbo or Large with GPU acceleration where available, or the CPU-optimised Parakeet V3.",
+          "url": "https://github.com/cjpais/Handy",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licensed and funded by donations and sponsors. The site states: 'Your voice stays on your computer. Get transcriptions without sending audio to the cloud.' No support SLA is offered.",
+          "url": "https://handy.computer/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "region",
+          "value": "No country restriction is published. Transcription runs on-device, so beyond reaching the download there is no regional service availability to check.",
+          "url": "https://handy.computer/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 29978,
+        "evidence": {
+          "url": "https://github.com/cjpais/Handy",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "dictation-and-transcription"
+    },
+    {
+      "kind": "map-only",
+      "id": "numen-voice-control",
+      "name": "Numen",
+      "homepage": "https://numenvoice.org/",
+      "summary": "AGPL-3.0 voice control for Linux: type by speaking syllables and run phrase commands hands-free, with Vosk recognition running on your machine.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://numenvoice.org/",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "AGPL-3.0-only",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://git.sr.ht/~geb/numen",
+        "community": "https://lists.sr.ht/~geb/numen"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "coding-with-a-disability"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone on Linux with a microphone can install it. Packages exist for Alpine, Arch (AUR) and a Nix flake, and it builds from source. There is no macOS or Windows build.",
+          "url": "https://git.sr.ht/~geb/numen",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install a distribution package, or build from source with go and scdoc after installing the Vosk speech library, an English model of about 40MB, and the dotool input simulator.",
+          "url": "https://git.sr.ht/~geb/numen",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Types text from spoken syllables and literal words and runs configurable phrase commands system-wide on Linux, so keyboard-driven programs such as an editor can be driven without hands.",
+          "url": "https://numenvoice.org/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "dotool needs access to /dev/uinput, granted by a udev rule to members of group input. The default model is Vosk small-en-us; default phrases live in /etc/numen/phrases and can be copied to ~/.config/numen.",
+          "url": "https://git.sr.ht/~geb/numen",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "AGPLv3-only, copyright 2022-2025 John Gebbie. Support is a sourcehut mailing list and a Matrix channel, and the author is funded by Liberapay donations; there is no service agreement.",
+          "url": "https://git.sr.ht/~geb/numen",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "region",
+          "value": "No country restriction is published. Site, source repository and package sources are publicly reachable and recognition runs locally, so no regional service gate applies.",
+          "url": "https://numenvoice.org/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "voice-control"
+    },
+    {
+      "kind": "map-only",
+      "id": "serenade-voice-coding",
+      "name": "Serenade",
+      "homepage": "https://serenade.ai/",
+      "summary": "Apache-2.0 voice-coding app for macOS, Windows and Linux with editor plugins and a choice of cloud or fully local speech recognition.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://serenade.ai/",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "Downloads are live at v2.0.2 and the site is up, but the public repository looks dormant: its most recent commit on the default branch is dated 2022-07-23. Test both the cloud and the local speech server before depending on it.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/serenadeai/serenade",
+        "checked": "2026-08-16"
+      },
+      "links": {
+        "documentation": "https://serenade.ai/docs",
+        "repository": "https://github.com/serenadeai/serenade"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "coding-with-a-disability",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can download the desktop app for macOS (x64), Windows (x64) or Linux (x64). The download page lists no account, licence key or payment step, and the homepage says 'Download Serenade for free'.",
+          "url": "https://serenade.ai/download",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Download the installer for your platform from serenade.ai/download, install the app, then add the plugin for the editor or browser you use.",
+          "url": "https://serenade.ai/download",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Speech-to-code turns spoken English into code edits, with plugins for VS Code, IntelliJ, Chrome and Hyper and a scripting API for adding your own voice commands.",
+          "url": "https://serenade.ai/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Local recognition is selected under Settings > Server, and on Windows the local server requires WSL with Ubuntu. Installers are large: the macOS disk image is about 780 MB and the Linux AppImage about 940 MB.",
+          "url": "https://serenade.ai/docs",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0 licensed. Cloud mode sends voice commands and source code to Serenade's servers while local mode keeps both on-device, so pick the mode before using it on confidential code.",
+          "url": "https://serenade.ai/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "voice-control"
+    },
+    {
+      "kind": "map-only",
+      "id": "brltty",
+      "name": "BRLTTY",
+      "homepage": "https://brltty.app/",
+      "summary": "LGPL daemon that gives refreshable braille displays access to the Linux/Unix text console, with screen review, contracted braille and an API.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://brltty.app/download.html",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "LGPL-2.1-or-later",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://brltty.app/documentation.html",
+        "repository": "https://github.com/brltty/brltty"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "coding-with-a-disability"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone with a supported refreshable braille display can install it. The download page publishes Linux RPMs, Windows installers, an Android APK and DOS archives, alongside the source package.",
+          "url": "https://brltty.app/download.html",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install a distribution package or a build from the download page, then configure the braille driver, device and text table. The daemon can be launched at system startup so it is present at login.",
+          "url": "https://brltty.app/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Drives the braille display and provides complete screen review of the text console: contracted braille tables for English, French and German, cursor routing, cut and paste, an on-line help facility and an API.",
+          "url": "https://brltty.app/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply the braille display, and a speech synthesizer for the basic speech support. The homepage scopes BRLTTY to the Linux/Unix console in text mode, so graphical desktops need separate assistive software.",
+          "url": "https://brltty.app/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Free software under the GNU Lesser General Public License, version 2.1 or any later version, copyright 1995-2026 by The BRLTTY Developers, and supplied with no warranty.",
+          "url": "https://brltty.app/download.html",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "deadline",
+          "value": "No enrollment deadline. Release 6.9.1 is dated 6 April 2026 and the public repository had commits on 4 August 2026, so the project was active when checked.",
+          "url": "https://brltty.app/download.html",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "screen-readers"
+    },
+    {
+      "kind": "map-only",
+      "id": "talon-community-command-set",
+      "name": "Talon community command set",
+      "homepage": "https://github.com/talonhub/community",
+      "summary": "Community-supported voice command set for Talon, usable on its own and designed to combine with Cursorless for code editing.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/talonhub/community/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "coding-with-a-disability",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/talonhub/community"
+      },
+      "linksChecked": "2026-08-29",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone running Talon can use it. The README lists the prerequisites as Talon, a Mac, Windows or Linux machine, and Talon's built-in Conformer speech engine (recommended) or Dragon NaturallySpeaking.",
+          "url": "https://github.com/talonhub/community",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with git: 'cd ~/.talon/user' then 'git clone https://github.com/talonhub/community community'. Downloading a zip into the same folder also works. There is no account, approval or sign-up step.",
+          "url": "https://github.com/talonhub/community",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Ready-made commands for text, code in many languages, applications, files, terminal and browser, and it is designed to combine with Cursorless for editing, Rango for browser navigation and gaze-ocr for eye-tracking cursor control.",
+          "url": "https://github.com/talonhub/community",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply a microphone and install Talon separately. The README states that commands for an eye tracker are included but that an eye tracker 'is not required'.",
+          "url": "https://github.com/talonhub/community",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licensed, copyright 2021 Jeff Knaus, Ryan Hileman, Zach Dwiel, Michael Arntzenius and others. It is volunteer-maintained with no support agreement, and command wording changes as the set evolves.",
+          "url": "https://github.com/talonhub/community/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The repository is publicly readable and installation is a git clone; no country restriction is published on the repository page.",
+          "url": "https://github.com/talonhub/community",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "voice-control"
+    },
+    {
+      "kind": "map-only",
+      "id": "rango-browser-voice-control",
+      "name": "Rango",
+      "homepage": "https://github.com/david-tejada/rango",
+      "summary": "Browser extension that draws short letter hints next to links and controls so they can be clicked, hovered or copied by speaking, using Talon.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/david-tejada/rango/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "coding-with-a-disability",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/david-tejada/rango"
+      },
+      "linksChecked": "2026-08-29",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone using Talon on a supported browser. The README publishes store links for Firefox, Chrome, Edge and Safari; Safari additionally needs the extension enabled in preferences and set to 'Always Allow on Every Website'.",
+          "url": "https://github.com/david-tejada/rango",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install the extension from your browser's store, then clone or download the separate rango-talon repository into your Talon user folder. The README warns to clone rango-talon and not the extension repository.",
+          "url": "https://github.com/david-tejada/rango",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Lets you click, hover, copy link addresses, scroll, open multiple links in new tabs and close multiple tabs by voice, so web reading and code review do not require a mouse.",
+          "url": "https://github.com/david-tejada/rango",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "It works through Talon, and the README assumes you have also installed the talonhub/community command set into your Talon user folder.",
+          "url": "https://github.com/david-tejada/rango",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licensed, copyright 2023 David Martinez Tejada. The README states it is 'almost entirely the work of one developer' funded by optional sponsorship, so there is no support guarantee.",
+          "url": "https://github.com/david-tejada/rango",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "voice-control"
+    },
+    {
+      "kind": "map-only",
+      "id": "caster-voice-programming",
+      "name": "Caster",
+      "homepage": "https://caster.readthedocs.io/en/latest/",
+      "summary": "Voice programming toolkit for Windows built on the Dragonfly framework, with commands for letters, numbers, punctuation, window and text manipulation.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/dictation-toolbox/Caster/blob/master/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "coding-with-a-disability",
+        "software-engineering-practice",
+        "programming-foundations"
+      ],
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://caster.readthedocs.io/en/latest/"
+      },
+      "linksChecked": "2026-08-29",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Windows users. The docs state: 'Caster currently supports the following speech recognition engines on Microsoft Windows Vista through Windows 10.'",
+          "url": "https://caster.readthedocs.io/en/latest/readthedocs/Getting_Started/Choose_Recognition_Engine/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "The docs describe it as letting you 'Take control of your applications, games, mouse and keyboard to augment your workflow for every day activities or as an accessibility tool to develop applications entirely by voice built upon the Dragonfly framework.'",
+          "url": "https://caster.readthedocs.io/en/latest/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Choose a supported speech engine: the guide lists Kaldi, Windows Speech Recognition and paid Dragon. Its OS and engine notes are dated; verify compatibility with your current Windows and recognition-engine version.",
+          "url": "https://caster.readthedocs.io/en/latest/readthedocs/Getting_Started/Choose_Recognition_Engine/",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "Original code is under the GNU Lesser General Public License version 3; it is a volunteer project with a public code of conduct and no support agreement.",
+          "url": "https://github.com/dictation-toolbox/Caster/blob/master/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "Documentation and code are publicly reachable with no country restriction published; the free Kaldi and Windows Speech Recognition paths avoid any purchase.",
+          "url": "https://caster.readthedocs.io/en/latest/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "voice-control"
+    },
+    {
+      "kind": "map-only",
+      "id": "nerd-dictation",
+      "name": "nerd-dictation",
+      "homepage": "https://github.com/ideasman42/nerd-dictation",
+      "summary": "Command-line dictation for Linux that runs speech recognition offline through VOSK and types the result into whichever window has focus.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/ideasman42/nerd-dictation/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "coding-with-a-disability"
+      ],
+      "lifecycle": "check",
+      "lifecycleNote": "The repository has had no push since October 10, 2025; the script still runs locally, but test it on your Linux setup before relying on it.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/ideasman42/nerd-dictation/commits/main",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "repository": "https://github.com/ideasman42/nerd-dictation"
+      },
+      "linksChecked": "2026-08-29",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone on desktop Linux. The project describes itself as providing 'simple access speech to text for using in Linux without being tied to a desktop environment, using the excellent VOSK-API'.",
+          "url": "https://github.com/ideasman42/nerd-dictation",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Clone the repository and download a VOSK model separately; the instructions reference 'vosk-model-small-en-us-0.15.zip' and note that larger models are available for more accurate dictation.",
+          "url": "https://github.com/ideasman42/nerd-dictation",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Speech is transcribed on your own machine and typed into the focused window, so any editor, terminal or text box accepts dictation without per-application integration.",
+          "url": "https://github.com/ideasman42/nerd-dictation",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3.6 or newer, the VOSK-API, an audio recording utility (parec, sox or pw-cat) and an input simulation utility (xdotool, ydotool, dotool or wtype).",
+          "url": "https://github.com/ideasman42/nerd-dictation",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "GPL-3.0 licensed and maintained by one developer; there is no support agreement and configuration is done by editing Python.",
+          "url": "https://github.com/ideasman42/nerd-dictation/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "dictation-and-transcription"
+    },
+    {
+      "kind": "map-only",
+      "id": "speech-note",
+      "name": "Speech Note",
+      "homepage": "https://github.com/mkiol/dsnote",
+      "summary": "Linux desktop application that transcribes speech to text, reads text aloud and translates, with all processing running locally on the machine.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/mkiol/dsnote",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "coding-with-a-disability"
+      ],
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/mkiol/dsnote"
+      },
+      "linksChecked": "2026-08-29",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone on Linux desktop or Sailfish OS. Flathub lists the price as 'Free' and offers a one-click install of the Flatpak.",
+          "url": "https://flathub.org/apps/net.mkiol.SpeechNote",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install the Flatpak from Flathub, then download the models you need: 'Speech Note installation package does not include checkpoint files for supported models, but instead they can be easily downloaded using the graphical model browser built into the application.'",
+          "url": "https://github.com/mkiol/dsnote",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Offline engines in one UI: Whisper, Vosk, April-ASR and Coqui for speech-to-text; Piper, espeak-ng, RHVoice and others for speech out; Bergamot for translation. Language table covers far beyond English, including Amharic, Arabic, Bengali and more.",
+          "url": "https://github.com/mkiol/dsnote",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "Mozilla Public License 2.0. The project states: 'Text and voice processing take place entirely offline, locally on your computer, without using a network connection. Your privacy is always respected. No data is sent to the Internet.'",
+          "url": "https://github.com/mkiol/dsnote",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "No country restriction is published; models are downloaded on demand and everything runs on-device, so there is no regional service to check beyond reaching Flathub.",
+          "url": "https://flathub.org/apps/net.mkiol.SpeechNote",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "dictation-and-transcription"
+    },
+    {
+      "kind": "map-only",
+      "id": "vosk-speech-recognition",
+      "name": "Vosk",
+      "homepage": "https://alphacephei.com/vosk/",
+      "summary": "Offline speech recognition toolkit with small per-language models, used as the engine behind several free voice-input tools.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/alphacep/vosk-api/blob/master/COPYING",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "coding-with-a-disability",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://alphacephei.com/vosk/"
+      },
+      "linksChecked": "2026-08-29",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can install it; the site states it 'Installs with simple pip3 install vosk' and that it 'Works offline, even on lightweight devices - Raspberry Pi, Android, iOS'.",
+          "url": "https://alphacephei.com/vosk/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Models listed for English (incl. Indian), German, French, Spanish, Portuguese, Chinese, Russian, Turkish, Vietnamese, Italian, Dutch, Catalan, Arabic, Greek, Farsi, Filipino, Ukrainian, plus Japanese, Korean, Hindi, Czech, Polish and others (full table on site).",
+          "url": "https://alphacephei.com/vosk/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Models are downloaded separately: 'Portable per-language models are only 50Mb each, but there are much bigger server models available.' Wiring it into an editor takes code or a front end such as nerd-dictation or Numen.",
+          "url": "https://alphacephei.com/vosk/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache License 2.0, so it can be used and modified without payment, and recognition runs locally rather than through a service.",
+          "url": "https://github.com/alphacep/vosk-api/blob/master/COPYING",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "No country restriction is published; the breadth of language models is what determines whether it is usable where you are.",
+          "url": "https://alphacephei.com/vosk/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "dictation-and-transcription"
+    },
+    {
+      "kind": "map-only",
+      "id": "windows-voice-access",
+      "name": "Voice access (Windows 11)",
+      "homepage": "https://support.microsoft.com/en-us/topic/use-voice-access-to-control-your-pc-author-text-with-your-voice-4dcd23ee-f1b9-4fd1-bacc-862ab611f55d",
+      "summary": "Voice control built into Windows 11 that lets you move around the desktop.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://support.microsoft.com/en-us/topic/use-voice-access-to-control-your-pc-author-text-with-your-voice-4dcd23ee-f1b9-4fd1-bacc-862ab611f55d",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "coding-with-a-disability"
+      ],
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://support.microsoft.com/en-us/topic/use-voice-access-to-control-your-pc-author-text-with-your-voice-4dcd23ee-f1b9-4fd1-bacc-862ab611f55d"
+      },
+      "linksChecked": "2026-08-29",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The page states: 'Voice access is available in Windows 11, version 22H2 and later.' No purchase, licence key or account step is described.",
+          "url": "https://support.microsoft.com/en-us/topic/use-voice-access-to-control-your-pc-author-text-with-your-voice-4dcd23ee-f1b9-4fd1-bacc-862ab611f55d",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Speech is processed locally: 'Voice access uses modern, on-device speech recognition to accurately recognize speech and works even without the internet.'",
+          "url": "https://support.microsoft.com/en-us/topic/use-voice-access-to-control-your-pc-author-text-with-your-voice-4dcd23ee-f1b9-4fd1-bacc-862ab611f55d",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "It is switched on inside Windows; the page links to a separate 'Set up voice access' article for the activation steps rather than requiring a download.",
+          "url": "https://support.microsoft.com/en-us/topic/use-voice-access-to-control-your-pc-author-text-with-your-voice-4dcd23ee-f1b9-4fd1-bacc-862ab611f55d",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You need a Windows 11 device on version 22H2 or newer and a microphone. The page does not list which display languages are supported, so check that your language is offered before relying on it.",
+          "url": "https://support.microsoft.com/en-us/topic/use-voice-access-to-control-your-pc-author-text-with-your-voice-4dcd23ee-f1b9-4fd1-bacc-862ab611f55d",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "It is part of the operating system, so it changes with Windows updates rather than being versioned by you; no separate agreement is described.",
+          "url": "https://support.microsoft.com/en-us/topic/use-voice-access-to-control-your-pc-author-text-with-your-voice-4dcd23ee-f1b9-4fd1-bacc-862ab611f55d",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "voice-control",
+      "sharesDomainWith": "map-only:windows-narrator"
+    },
+    {
+      "kind": "map-only",
+      "id": "macos-voice-control",
+      "name": "Voice Control on Mac",
+      "homepage": "https://support.apple.com/guide/mac-help/use-voice-control-commands-mh40719/mac",
+      "summary": "Voice control built into macOS that lets you navigate apps, click what is on screen and dictate and edit text by speaking.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://support.apple.com/guide/mac-help/use-voice-control-commands-mh40719/mac",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "coding-with-a-disability"
+      ],
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://support.apple.com/guide/mac-help/use-voice-control-commands-mh40719/mac"
+      },
+      "linksChecked": "2026-08-29",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone with a Mac running a supported macOS release; the guide offers version selectors from Catalina through the current release and describes no purchase or account step.",
+          "url": "https://support.apple.com/guide/mac-help/use-voice-control-commands-mh40719/mac",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Configured under Apple menu > System Settings > Accessibility > Voice Control, where the full command list is available under Commands.",
+          "url": "https://support.apple.com/guide/mac-help/use-voice-control-commands-mh40719/mac",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Spoken commands drive the interface directly, with examples such as 'Open Mail', 'Scroll Down' or 'Click Done', and 'Show commands' displays the commands available in the current app.",
+          "url": "https://support.apple.com/guide/mac-help/use-voice-control-commands-mh40719/mac",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "It replaces the standard dictation path: 'When Voice Control is on, you use Voice Control to dictate text; standard macOS Dictation isn't available.' Apple also advises pausing about half a second between commands.",
+          "url": "https://support.apple.com/guide/mac-help/use-voice-control-commands-mh40719/mac",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "It ships with macOS and is documented in Apple's own user guide, so it changes with system updates rather than being separately installed or licensed.",
+          "url": "https://support.apple.com/guide/mac-help/use-voice-control-commands-mh40719/mac",
+          "checked": "2026-08-17"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:voiceover"
+      ],
+      "track": "voice-control"
+    },
+    {
+      "kind": "map-only",
+      "id": "optikey",
+      "name": "OptiKey",
+      "homepage": "https://www.optikey.org/",
+      "summary": "On-screen keyboard and mouse replacement for Windows driven by eye gaze, head movement, a touch screen, switches or a mouse.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/OptiKey/OptiKey",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "coding-with-a-disability"
+      ],
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://www.optikey.org/"
+      },
+      "linksChecked": "2026-08-29",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Windows users with any of several input devices; the site says it works with 'low cost eye trackers, touch screens, switches, your mouse, and even head movement'.",
+          "url": "https://www.optikey.org/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Download the Windows installer from the project's latest GitHub release; the wiki holds user guides, installation notes and system requirements.",
+          "url": "https://github.com/OptiKey/OptiKey",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Provides full keyboard and mouse control on screen, with separate modes for typing, chat, symbols and mouse control, and 'More than 25 languages supported, with fully customised keyboard layouts'.",
+          "url": "https://www.optikey.org/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The README states it 'uses the .Net 4.6 Framework and is designed to run on Windows 8 / 8.1 / 10', and the site warns that 'Optikey v4 no longer supports myGaze and certain Tobii eye trackers', so confirm your hardware before buying anything.",
+          "url": "https://github.com/OptiKey/OptiKey",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Licensed under the GNU General Public License version 3; support is a public issue tracker and email to the maintainer, with no service agreement.",
+          "url": "https://github.com/OptiKey/OptiKey",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "alternative-input-devices"
+    },
+    {
+      "kind": "map-only",
+      "id": "relaykeys",
+      "name": "RelayKeys",
+      "homepage": "https://docs.acecentre.org.uk/products/v/relaykeys/",
+      "summary": "Ace Centre software and Bluetooth hardware that let a computer or AAC device send keyboard and mouse input to another device.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/AceCentre/RelayKeys",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "coding-with-a-disability"
+      ],
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.acecentre.org.uk/products/v/relaykeys/"
+      },
+      "linksChecked": "2026-08-29",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The docs describe it as 'an open-source software and hardware suite designed to facilitate seamless communication between computers, tablets, and phones via Bluetooth connections', originally for AAC users but usable by anyone needing text or mouse input into a Bluetooth device.",
+          "url": "https://docs.acecentre.org.uk/products/relaykeys/readme.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Hardware is required: 'You need a piece of hardware - a USB dongle that provides the bluetooth harware to allow your device to be a Bluetooth Keyboard/Mouse.' The host software 'is designed for Windows'.",
+          "url": "https://docs.acecentre.org.uk/products/relaykeys/readme.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Use the sender software with compatible Bluetooth hardware and follow the current installation guide for the chosen board or prepared dongle; the receiving device must support Bluetooth LE HID.",
+          "url": "https://github.com/AceCentre/RelayKeys",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "benefit",
+          "value": "'RelayKeys enables users who rely on dedicated AAC systems, such as Eyegaze, to access other devices essential for work or leisure', without both machines being on the same network.",
+          "url": "https://docs.acecentre.org.uk/products/v/relaykeys/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licensed and published by Ace Centre, a UK organization; the documentation is maintained in English with a German translation, and guides exist for Tobii Communicator 5 and Smartbox Grid 3.",
+          "url": "https://github.com/AceCentre/RelayKeys",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "alternative-input-devices"
+    },
+    {
+      "kind": "map-only",
+      "id": "tdsr-console-screen-reader",
+      "name": "tdsr",
+      "homepage": "https://github.com/tspivey/tdsr",
+      "summary": "Console screen reader for macOS, Linux and FreeBSD that reads terminal output by line.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/tspivey/tdsr",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "coding-with-a-disability",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/tspivey/tdsr"
+      },
+      "linksChecked": "2026-08-29",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The README states it 'has been tested under macOS, Linux and FreeBSD' and 'might also run on other *nix systems, but this hasn't been tested'.",
+          "url": "https://github.com/tspivey/tdsr",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with uv: 'uv tool install git+https://github.com/tspivey/tdsr.git', then run ~/.local/bin/tdsr. Cloning for development is also documented.",
+          "url": "https://github.com/tspivey/tdsr",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Reads terminal output, and reading by line, word and character plus cursor-key tracking works today according to the project's own 'What works' list.",
+          "url": "https://github.com/tspivey/tdsr",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3, the pyte and wcwidth libraries, a speech server (speech-dispatcher on Linux) and pyobjc on macOS.",
+          "url": "https://github.com/tspivey/tdsr",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "GPL version 3 or later, copyright 2016, 2017 Tyler Spivey. The README warns that 'Compatibility is not guaranteed between versions.'",
+          "url": "https://github.com/tspivey/tdsr",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "screen-readers"
+    },
+    {
+      "kind": "map-only",
+      "id": "piper-tts",
+      "name": "Piper",
+      "homepage": "https://github.com/OHF-Voice/piper1-gpl",
+      "summary": "Local neural text-to-speech engine for offline reading and speech integrations; continued by Open Home Foundation under GPL-3.0.",
+      "cost": "free",
+      "added": "2026-08-27",
+      "costEvidence": {
+        "url": "https://github.com/rhasspy/piper",
+        "checked": "2026-08-27"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "GPL-3.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://github.com/OHF-Voice/piper1-gpl/blob/main/README.md",
+        "repository": "https://github.com/OHF-Voice/piper1-gpl"
+      },
+      "linksChecked": "2026-11-02",
+      "topics": [
+        "coding-with-a-disability",
+        "programming-foundations"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Runs a local neural text-to-speech engine and exposes CLI, Python, C/C++ and web-server integration routes.",
+          "url": "https://github.com/OHF-Voice/piper1-gpl",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The continued project publishes source and installation instructions under GPL-3.0; downloaded voice models retain their own licence terms.",
+          "url": "https://github.com/OHF-Voice/piper1-gpl",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "application",
+          "value": "Install the piper-tts Python package and follow the documented CLI or language-API workflow with a downloaded voice.",
+          "url": "https://github.com/OHF-Voice/piper1-gpl",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Install the runtime and download a compatible voice before offline use; choose the CLI, Python or native-library route for the target application.",
+          "url": "https://github.com/OHF-Voice/piper1-gpl",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "The continued engine is GPL-3.0, whereas the archived rhasspy/piper code was MIT. Voice-model licences are separate; Open Home Foundation is seeking maintainers.",
+          "url": "https://github.com/OHF-Voice/piper1-gpl",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "deadline",
+          "value": "No enrollment is required; the continued repository publishes source, installation and voice documentation.",
+          "url": "https://github.com/OHF-Voice/piper1-gpl",
+          "checked": "2026-11-02"
+        }
+      ],
+      "track": "screen-readers"
+    },
+    {
+      "kind": "map-only",
+      "id": "rtl-for-vscode-agents",
+      "name": "RTL for VS Code Agents",
+      "homepage": "https://github.com/GuyRonnen/rtl-for-vs-code-agents",
+      "summary": "VS Code extension that makes Arabic, Hebrew and Persian prose readable right-to-left in coding-agent chat while keeping code and technical tokens left-to-right.",
+      "cost": "free",
+      "added": "2026-09-16",
+      "costEvidence": {
+        "url": "https://github.com/GuyRonnen/rtl-for-vs-code-agents",
+        "checked": "2026-09-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "GPL-3.0-only",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/GuyRonnen/rtl-for-vs-code-agents"
+      },
+      "linksChecked": "2026-09-16",
+      "topics": [
+        "coding-with-a-disability",
+        "building-accessible-software",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The extension targets chat surfaces for Copilot, Claude Code, Codex, Gemini and related VS Code agent interfaces rather than changing editor code direction.",
+          "url": "https://github.com/GuyRonnen/rtl-for-vs-code-agents",
+          "checked": "2026-09-16"
+        }
+      ],
+      "track": "language-and-text-access"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "chromevox",
+      "name": "ChromeVox",
+      "homepage": "https://support.google.com/chromebook/answer/7031755",
+      "summary": "Free screen reader built into ChromeOS, turned on with Ctrl+Alt+Z, with web navigation shortcuts and braille display output.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://support.google.com/chromebook/answer/7031755",
+        "checked": "2026-09-23"
+      },
+      "openness": "proprietary",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "sharesDomainWith": [
+        "map-only:talkback",
+        "/docs/tools/chat-assistants/gemini"
+      ],
+      "links": {
+        "documentation": "https://support.google.com/chromebook/answer/7031755"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "coding-with-a-disability",
+        "building-accessible-software"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Google's help page: 'Chromebooks have a built-in screen reader called ChromeVox, which enables people with visual impairments to use the Chrome operating system.'",
+          "url": "https://support.google.com/chromebook/answer/7031755",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Press Ctrl + Alt + Z to turn ChromeVox on or off; on a tablet, hold both volume buttons for five seconds. It can also be turned on during setup.",
+          "url": "https://support.google.com/chromebook/answer/7031755",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "benefit",
+          "value": "Search + L, H or F jumps to the next link, heading or form field, and spoken text can be shown as braille captions on a USB or Bluetooth braille display.",
+          "url": "https://support.google.com/chromebook/answer/7031755",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A Chromebook; ChromeVox is part of ChromeOS, not a separate download.",
+          "url": "https://support.google.com/chromebook/answer/7031755",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "screen-readers"
+    },
+    {
+      "kind": "map-only",
+      "id": "jaws-screen-reader",
+      "name": "JAWS (Vispero / Freedom Scientific)",
+      "homepage": "https://www.freedomscientific.com/products/software/jaws/",
+      "summary": "Vispero's paid Windows screen reader with speech and braille output; annual, subscription and perpetual licences.",
+      "cost": "paid",
+      "costEvidence": {
+        "url": "https://store.vispero.com/products/jaws-home-annual-license",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "pricing": "https://store.vispero.com/"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "coding-with-a-disability",
+        "building-accessible-software"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Freedom Scientific describes JAWS as a Windows screen reader that 'provides speech and Braille output for the most popular computer applications on your PC'.",
+          "url": "https://web.archive.org/web/20251207073740/https://www.freedomscientific.com/products/software/jaws/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The US Home Annual licence ($104.50 a year) covers non-commercial home use on up to three computers; US college students and faculty may qualify for free home access.",
+          "url": "https://store.vispero.com/products/jaws-home-annual-license",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Other licences on the Vispero store include Home Perpetual at $1,572 and Professional at $2,316.50 perpetual or $1,003 a year.",
+          "url": "https://store.vispero.com/products.json",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A Windows PC; the downloads page lists JAWS 2026.2608.25 (August 2026), notes for ARM64 machines, an offline installer, and extra product languages chosen during a full install.",
+          "url": "https://web.archive.org/web/20260918022642/https://support.freedomscientific.com/Downloads/JAWS",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "region",
+          "value": "The Home Annual product page says it is available in the US only; the same store lists a separate Canada version, and prices elsewhere were not checked.",
+          "url": "https://store.vispero.com/products/jaws-home-annual-license",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "screen-readers",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "windows-narrator",
+      "name": "Windows Narrator",
+      "homepage": "https://support.microsoft.com/en-us/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1",
+      "summary": "Screen reader built into Windows 10 and 11, with speech, braille display support and scan mode, and nothing to install.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://support.microsoft.com/en-us/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://support.microsoft.com/en-us/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "coding-with-a-disability",
+        "building-accessible-software"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Microsoft's guide says Narrator is 'built into Windows 11, so there's nothing you need to download or install', with scan mode, touch gestures and braille display support.",
+          "url": "https://support.microsoft.com/en-us/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "On Windows 11, Narrator key+Ctrl+D sends the focused image, or Narrator key+Ctrl+S the whole screen, to Copilot for a description; the guide says the image is shared only after you choose to describe it.",
+          "url": "https://support.microsoft.com/en-us/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "region",
+          "value": "The guide's appendix lists Narrator's supported languages and voices; the downloadable Word and PDF copies of the guide are in English only.",
+          "url": "https://support.microsoft.com/en-us/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "screen-readers",
+      "added": "2026-09-25",
+      "sharesDomainWith": [
+        "map-only:windows-voice-access"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "wispr-flow",
+      "name": "Wispr Flow",
+      "homepage": "https://wisprflow.ai/",
+      "summary": "Dictation app for Mac, Windows, iPhone and Android that types speech into any app in 100+ languages, with coding features for Cursor and VS Code.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://wisprflow.ai/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "links": {
+        "pricing": "https://wisprflow.ai/pricing",
+        "documentation": "https://docs.wisprflow.ai/articles/6434410694-use-flow-with-cursor-vs-code-and-other-ides"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "coding-with-a-disability",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "accessibility",
+        "prompting-and-context"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Free plan costs $0 on Mac, Windows, iPhone and Android with a limited number of words a week; Pro, at $12 per user a month, removes the limit.",
+          "url": "https://wisprflow.ai/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Its coding features recognise variable names in Cursor, Windsurf and standard VS Code, and tag files in the Cursor and Windsurf AI chat panels.",
+          "url": "https://docs.wisprflow.ai/articles/6434410694-use-flow-with-cursor-vs-code-and-other-ides",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The coding features need a signed-in account on Mac or Windows; VS Code Insiders supports neither feature.",
+          "url": "https://docs.wisprflow.ai/articles/6434410694-use-flow-with-cursor-vs-code-and-other-ides",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "dictation-and-transcription",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "superwhisper",
+      "name": "Superwhisper",
+      "homepage": "https://superwhisper.com/",
+      "summary": "Voice-to-text app for Mac, Windows, iOS and Android that types into any app and works offline with local Whisper models.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://superwhisper.com/",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "inferenceLocation": "your-choice",
+      "topics": [
+        "coding-with-a-disability"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Free plan costs $0 and includes voice to text in any app, 100+ languages and unlimited use of Whisper models; Pro adds your own API keys, cloud models and file transcription, with 40% off for students.",
+          "url": "https://superwhisper.com/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "It works offline, so local transcription needs no network; cloud models are a Pro option.",
+          "url": "https://superwhisper.com/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "dictation-and-transcription",
+      "madeBy": "product-company"
+    }
+  ],
+  "overview": [
+    "voiceover",
+    "windows-narrator",
+    "orca-screen-reader",
+    "windows-voice-access",
+    "macos-voice-control",
+    "cursorless",
+    "handy-speech-to-text",
+    "jaws-screen-reader",
+    "talkback",
+    "optikey",
+    "superwhisper",
+    "wispr-flow",
+    "brltty",
+    "chromevox",
+    "speech-note",
+    "nerd-dictation",
+    "rango-browser-voice-control",
+    "talon-community-command-set",
+    "relaykeys",
+    "rtl-for-vscode-agents"
+  ]
+}

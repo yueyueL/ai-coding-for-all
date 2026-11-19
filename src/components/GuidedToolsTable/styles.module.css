@@ -1,0 +1,34 @@
+/* "Tools with a guide": a ruled table, tools as rows (MDN's compatibility
+   tables), at the page's wide measure. Where the column is narrow for its
+   text — a phone, or a laptop with text at 200% — each row is one block (the
+   name, then label and value lines), so nothing scrolls sideways. The switch
+   is a container query in rem on the table's own column, so a reader's
+   larger text gets the stacked rows as a phone does (final review,
+   2026-11-12: a px media query kept the table at 200% text and pushed
+   category pages 150-560px sideways, under the table of contents). */
+.wrap { container: guided-tools / inline-size; margin: var(--hub-space-4) 0 var(--hub-space-6); }
+.wrap .table { display: table; width: 100%; border: 0; margin: 0; border-collapse: collapse; font-size: var(--hub-type-small); line-height: 1.5; }
+.caption { caption-side: top; padding: 0 0 var(--hub-space-2); text-align: left; font-size: var(--hub-type-body); font-weight: var(--hub-weight-strong); color: var(--ifm-font-color-base); }
+.count { margin-inline-start: var(--hub-space-1); padding: 0 var(--hub-space-2); border-radius: var(--hub-radius-pill); background: var(--hub-surface-muted); font-size: var(--hub-type-micro); font-weight: var(--hub-weight-strong); vertical-align: middle; }
+.table tr { border: 0; background: transparent !important; }
+.wrap .table th, .wrap .table td { padding: var(--hub-space-2) var(--hub-space-3); border: 0; border-bottom: 1px solid var(--hub-border-muted); text-align: left; vertical-align: top; background: transparent !important; }
+.wrap .table thead { background: transparent; }
+.table thead th { border-bottom: 1px solid var(--hub-border); color: var(--hub-muted-text); font-weight: var(--hub-weight-strong); font-size: var(--hub-type-meta); white-space: nowrap; }
+.table tbody th { font-weight: var(--hub-weight-strong); }
+.table th:first-child, .table td:first-child { padding-inline-start: 0; }
+.wrap a.name { display: inline-flex; align-items: center; gap: var(--hub-space-2); min-height: 2rem; text-decoration: none; }
+.name > :first-child { flex: none; width: 1.75rem !important; height: 1.75rem !important; }
+.wrap a.name:hover span, .wrap a.name:focus-visible span { text-decoration: underline; }
+.none { color: var(--hub-muted-text); }
+
+@container guided-tools (max-width: 48rem) {
+  .wrap .table, .wrap .table tbody, .wrap .table tr, .wrap .table th, .wrap .table td { display: block; border: 0; }
+  .wrap .table caption { display: block; width: auto; }
+  .wrap .table thead { display: none; }
+  .wrap .table tbody tr { padding: var(--hub-space-2) 0 var(--hub-space-3); border-bottom: 1px solid var(--hub-border-muted); }
+  .wrap .table tbody th, .wrap .table td { padding: 0; white-space: normal; }
+  .wrap .table td { display: grid; grid-template-columns: 6rem minmax(0, 1fr); column-gap: var(--hub-space-3); padding-top: var(--hub-space-1); }
+  .wrap .table td::before { content: attr(data-label); color: var(--hub-muted-text); font-size: var(--hub-type-meta); }
+  /* A block need not say what it lacks; the laptop table keeps the column. */
+  .wrap .table td:has(> .none) { display: none; }
+}

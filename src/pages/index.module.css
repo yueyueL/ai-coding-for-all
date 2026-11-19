@@ -1,0 +1,1577 @@
+/** The homepage: the catalogue's front desk (2026-11-11). Four bands — the
+ * hero (title, search, the words Explore opens with), the catalogue index,
+ * the doors for someone new, and What's new (src/components/HubPulse).
+ *
+ * THE SITE'S TYPE ROLES (DESIGN §5, src/css/custom.css), two weights:
+ *   13 meta · 14 small · 16 body · 18 lead (the sentence under the title)
+ *   · 20 subsection · 24 section · 40 display (28 on a phone). The page
+ * had ten sizes, three of them (16 / 16.8 / 17) for one level; its own
+ * --home-* steps became the shared roles in the ledger pass (2026-11-12).
+ * HubPulse reads the same roles.
+ *
+ * ONE RHYTHM: a band starts --home-band (48px, 32px on a phone) after the one
+ * before it. ONE TINT: the cool subtle canvas (--hub-surface) behind the
+ * doors; the warm paper stays inside the comic's own frame.
+ *
+ * One measure and one gutter, shared with every site page (PageFrame), so
+ * the title, the index and the footer start on one edge. All controls keep a
+ * 44px target on a touch screen.
+ *
+ * LAYOUT FOLLOWS THE TEXT, NOT ONLY THE SCREEN. Every split into columns is
+ * a container query on the page (`home`) or on the door (`door`), in rem,
+ * because a reader's larger text should get the narrower layout: a px media
+ * query kept four index columns and the five-stage line at 1440px with text
+ * at 200%, and words broke in the middle ("Chang/e", "Communitie/s"). A media
+ * query's rem is the browser's initial size; a container query's is the
+ * page's own. The thresholds sit a scrollbar's width under the old px
+ * breakpoints (the container is the page without its scrollbar):
+ *   36.5rem  ~600px   two index columns, the stage line, the lead-size sub
+ *   61rem    ~997px   the hero's two columns
+ *   68rem    ~1100px  four index columns
+ *   74rem    ~1200px  the door beside the seven situations
+ */
+
+.home {
+  --home-band: var(--hub-space-7);
+  container: home / inline-size;
+}
+
+.inner {
+  max-width: var(--hub-page-measure, 1280px);
+  padding-inline: var(--hub-gutter);
+}
+
+.band {
+  padding: var(--home-band) 0 0;
+}
+
+.bandTitle {
+  margin: 0 0 var(--hub-space-4);
+  font-size: var(--hub-type-section);
+  font-weight: var(--hub-weight-strong);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* The doors' band: the page's one tint, between hairlines. */
+.tinted {
+  margin-top: var(--home-band);
+  padding-bottom: var(--home-band);
+  border-top: 1px solid var(--hub-border);
+  border-bottom: 1px solid var(--hub-border);
+  background: var(--hub-surface);
+}
+
+/* ------------------------------------------------------------------ hero */
+
+.hero {
+  padding: var(--home-band) 0 0;
+}
+
+.heroGrid {
+  display: grid;
+  gap: var(--hub-space-5);
+}
+
+.heroText {
+  min-width: 0;
+}
+
+/* Two columns from about 997px, on one top edge: the title's first line and
+   the cloud's label start together. The promises close the hero under both. */
+@container home (min-width: 61rem) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    align-items: start;
+    gap: var(--hub-space-5) var(--hub-space-7);
+  }
+
+  .promises {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Up to about 1280px the right column is narrow, and the cloud ran up to
+   200px below the search beside an empty left column (review round 1): the
+   two columns share the width evenly, and the promises stand under the
+   search, one to a line, in the space that was empty. */
+@container home (min-width: 61rem) and (max-width: 79.99rem) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--hub-space-6);
+  }
+
+  .words {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .promises {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: column;
+    align-self: start;
+  }
+}
+
+/* Below about 1100px an even split left the field ~360px wide, and its
+   placeholder was cut ("…and opportu…", review round 2): the search's
+   column takes a little more, and the cloud, which wraps freely, a little
+   less. */
+@container home (min-width: 61rem) and (max-width: 67.99rem) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+}
+
+.title {
+  max-width: 16em;
+  margin: 0;
+  font-size: var(--hub-type-display);
+  font-weight: var(--hub-weight-strong);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.sub {
+  max-width: 38rem;
+  margin: var(--hub-space-3) 0 0;
+  font-size: var(--hub-type-body);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@container home (min-width: 36.5rem) {
+  .sub {
+    font-size: var(--hub-type-lead);
+    line-height: 1.45;
+  }
+}
+
+/* The way in for someone new: one line, the first link on the page. Inline,
+   so when it wraps the arrow stays with its last word; the padding makes
+   the 44px target and the negative margin gives the space back. */
+.pathLine {
+  margin: var(--hub-space-4) 0;
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+}
+
+.pathLine a {
+  display: inline-block;
+  margin-block: -0.7rem;
+  padding-block: 0.7rem;
+}
+
+.pathArrow {
+  margin-inline-start: 0.35em;
+  vertical-align: -0.18em;
+}
+
+.pathArrow,
+.lineArrow {
+  flex: none;
+  transition: transform var(--hub-motion-fast) var(--hub-ease);
+}
+
+.pathLine a:hover .pathArrow,
+.pathLine a:focus-visible .pathArrow,
+.exploreLine a:hover .lineArrow,
+.exploreLine a:focus-visible .lineArrow,
+.moreWords a:hover .lineArrow,
+.moreWords a:focus-visible .lineArrow,
+.under a:hover .lineArrow,
+.under a:focus-visible .lineArrow {
+  transform: translateX(2px);
+}
+
+/* Search: the field at a reading width, and under it one line that holds
+   the things to try and, once the reader moves into the field, what the
+   first search costs. */
+.search {
+  max-width: 40rem;
+}
+
+/* The cost line's height is always there, so nothing moves when it fills. */
+.searchCost {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.5;
+}
+
+/* The three promises: one quiet row of icon facts closing the hero, not
+   buttons — no fill, no border, nothing that says "press". */
+.promises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hub-space-1) var(--hub-space-6);
+  margin: 0;
+  padding: var(--hub-space-3) 0 0;
+  border-top: 1px solid var(--hub-border-muted);
+  list-style: none;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.5;
+}
+
+.promises li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hub-space-2);
+}
+
+.promiseIcon {
+  flex: none;
+}
+
+/* On a phone the sentence above already makes all three promises in words;
+   as a row they would cost ~70px between the search and the words. */
+@container home (max-width: 36.49rem) {
+  .promises {
+    display: none;
+  }
+}
+
+/* ---- The words Explore opens with ---- */
+/* The cloud's grammar: kind by colour and shape, weight by size
+   (ExploreDiscovery draws the same marks and inks). Four sizes, on the
+   page's own scale: 24 / 20 / 16 / 14. */
+.words {
+  min-width: 0;
+}
+
+.wordsLabel {
+  margin: 0 0 var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.5;
+}
+
+.wordList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* No gaps between the words' targets: a pointer crossing from one word to
+     the next does not fall back to the resting line on the way. Each word's
+     tint reaches 8px past its mark, so the list steps back by that much and
+     the first mark stands under the label's first letter. */
+  gap: 0;
+  /* The notes are placed from the list's foot (see .wordNote). */
+  position: relative;
+  margin: 0 calc(-1 * var(--hub-space-2));
+  padding: 0;
+  list-style: none;
+}
+
+.word {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0 var(--hub-space-2);
+  border-radius: var(--hub-radius-sm);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.word[data-weight='3'] {
+  font-size: var(--hub-type-body);
+}
+
+.word[data-weight='4'] {
+  min-height: 36px;
+  font-size: var(--hub-type-subsection);
+  letter-spacing: -0.01em;
+}
+
+.word[data-weight='5'] {
+  min-height: 40px;
+  font-size: var(--hub-type-section);
+  letter-spacing: -0.02em;
+}
+
+.word:hover,
+.word:focus-visible {
+  background: var(--hub-surface);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.word[data-word-kind='tool'],
+.noteName[data-word-kind='tool'],
+.legend [data-word-kind='tool'] {
+  color: var(--hub-explore-hue-0-ink);
+}
+
+.word[data-word-kind='idea'],
+.noteName[data-word-kind='idea'],
+.legend [data-word-kind='idea'] {
+  color: var(--hub-explore-hue-2-ink);
+}
+
+.word[data-word-kind='goal'],
+.noteName[data-word-kind='goal'],
+.legend [data-word-kind='goal'] {
+  color: var(--hub-explore-hue-1-ink);
+}
+
+.word[data-word-kind='organization'],
+.noteName[data-word-kind='organization'],
+.legend [data-word-kind='organization'] {
+  color: var(--hub-explore-hue-3-ink);
+}
+
+/* The mark: a tool a square, an idea a dot, a goal a triangle, an
+   organization a diamond. */
+.word::before,
+.noteName::before,
+.legend [data-word-kind]::before {
+  --mark: clamp(6px, 0.42em, 9px);
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: var(--mark);
+  height: var(--mark);
+  background: currentColor;
+}
+
+.noteName::before,
+.legend [data-word-kind]::before {
+  margin-inline-end: 0.4em;
+}
+
+.word[data-word-kind='idea']::before,
+.noteName[data-word-kind='idea']::before,
+.legend [data-word-kind='idea']::before {
+  border-radius: 50%;
+}
+
+.word[data-word-kind='goal']::before,
+.noteName[data-word-kind='goal']::before,
+.legend [data-word-kind='goal']::before {
+  width: calc(var(--mark) * 1.25);
+  height: calc(var(--mark) * 1.1);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.word[data-word-kind='organization']::before,
+.noteName[data-word-kind='organization']::before,
+.legend [data-word-kind='organization']::before {
+  width: calc(var(--mark) * 1.3);
+  height: calc(var(--mark) * 1.3);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* The reading line. At rest: the legend and what pointing does. A word's own
+   note is its next sibling, laid over that line from the list's foot while
+   the word is pointed at or focused; the pointed-at word wins over a focused
+   one (the focused note is hidden, not only drawn under it), and the resting
+   words step aside. No script, so nothing changes at
+   hydration.
+
+   ITS HEIGHT IS THE TALLEST NOTE'S, at this width and this text size: every
+   note is also laid, unseen, in the line's one grid cell (.readingSizer), so
+   the line is as tall as the longest of them wraps to. Until review round 1
+   the height was a fixed three lines, and a long sentence ran onto "Explore
+   the field" (at 768px) or hid it (with text at 200%). */
+.reading,
+.wordNote {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.5;
+}
+
+.reading {
+  display: grid;
+  margin: var(--hub-space-3) 0 0;
+}
+
+.reading > * {
+  grid-area: 1 / 1;
+}
+
+.readingSizer {
+  visibility: hidden;
+}
+
+.wordNote {
+  position: absolute;
+  top: calc(100% + var(--hub-space-3));
+  right: var(--hub-space-2);
+  left: var(--hub-space-2);
+  display: none;
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+}
+
+/* The sizer copies are the note's own text, in its own ink. */
+.readingSizer {
+  color: var(--ifm-font-color-base);
+}
+
+.word:focus-visible + .wordNote {
+  display: block;
+  z-index: 1;
+}
+
+.word:hover + .wordNote {
+  display: block;
+  z-index: 2;
+}
+
+/* One note at a time. A focused word's note is hidden while the pointer is
+   on another word: notes are as tall as their own sentence, so a longer
+   focused note showed its last line under the pointed-at one (review round
+   2). */
+.cloud:has(.word:hover) .word:focus-visible:not(:hover) + .wordNote {
+  display: none;
+}
+
+.cloud:has(.word:hover, .word:focus-visible) .readingRest {
+  visibility: hidden;
+}
+
+.noteName {
+  font-weight: var(--hub-weight-strong);
+  white-space: nowrap;
+}
+
+.noteKind {
+  color: var(--hub-muted-text);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hub-space-4);
+  font-weight: var(--hub-weight-strong);
+}
+
+.legend > span {
+  white-space: nowrap;
+}
+
+.readingHint {
+  display: block;
+}
+
+/* Nothing to point with: no line, and a tap opens the word. */
+@media (hover: none) {
+  .reading,
+  .word + .wordNote {
+    display: none;
+  }
+}
+
+.exploreLine {
+  margin: var(--hub-space-2) 0 0;
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+}
+
+/* Inline blocks, not flex: when a door wraps, its arrow stays with its last
+   word (src/components/TrailingArrow). The padding makes the target 32px
+   tall, 44px on a touch screen. */
+.exploreLine a,
+.under > a {
+  display: inline-block;
+  padding-block: 0.375rem;
+}
+
+.lineArrow {
+  margin-inline-start: 0.35em;
+  vertical-align: -0.2em;
+}
+
+/* The phone's door to the rest of the words: the list's last item. */
+.moreWords {
+  display: none;
+}
+
+/* Beside the title the cloud is the hero's picture: centred, as on
+   /explore, with its label, its line and its door on the same axis. */
+@container home (min-width: 61rem) {
+  .words {
+    text-align: center;
+  }
+
+  .wordList,
+  .legend {
+    justify-content: center;
+  }
+}
+
+@media (pointer: coarse) {
+  .word[data-word-kind] {
+    min-height: 44px;
+  }
+
+  .exploreLine a,
+  .under > a {
+    padding-block: 0.75rem;
+  }
+}
+
+/* A phone: the first twelve words, about four lines, a step smaller; the
+   rest are one tap away. No legend, no reading line. */
+@container home (max-width: 36.49rem) {
+  .laterWord {
+    display: none;
+  }
+
+  .reading,
+  .word + .wordNote {
+    display: none;
+  }
+
+  .wordsLabel {
+    margin-bottom: 0;
+  }
+
+  .wordList {
+    margin-inline: calc(-1 * var(--hub-space-1));
+  }
+
+  .word {
+    padding-inline: var(--hub-space-1);
+  }
+
+  .word[data-weight='4'] {
+    font-size: var(--hub-type-body);
+  }
+
+  .word[data-weight='5'] {
+    font-size: var(--hub-type-subsection);
+  }
+
+  .word[data-weight='3'],
+  .word:not([data-weight='4'], [data-weight='5']) {
+    font-size: var(--hub-type-small);
+  }
+
+  .exploreLine {
+    display: none;
+  }
+
+  .moreWords {
+    display: block;
+    font-size: var(--hub-type-small);
+    font-weight: var(--hub-weight-strong);
+  }
+
+  .moreWords a {
+    display: inline-block;
+    padding: 0.75rem var(--hub-space-1);
+  }
+}
+
+/* ----------------------------------------------------------------- index */
+/* One box, four columns divided by hairlines; two by two from 600px, rows
+   on a phone. A ruled index, not cards: no icon tiles, no shadows. */
+.index {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-card-bg);
+}
+
+.column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: var(--hub-space-4);
+}
+
+/* The dividers between columns are the box's own line: the muted hairline
+   is all but invisible on the card in dark. */
+.column + .column {
+  border-top: 1px solid var(--hub-border);
+}
+
+@container home (min-width: 36.5rem) {
+  .index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .column:nth-child(2) {
+    border-top: 0;
+  }
+
+  .column:nth-child(even) {
+    border-inline-start: 1px solid var(--hub-border);
+  }
+}
+
+@container home (min-width: 68rem) {
+  .index {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .column + .column {
+    border-top: 0;
+    border-inline-start: 1px solid var(--hub-border);
+  }
+}
+
+/* Side by side, the columns share their row tracks: heading, marks, groups,
+   foot. So where one heading wraps ("People & communities" and its counter
+   at about 1100-1160px, or any name at a larger text size), every column's
+   logos still stand on one edge, and the four feet on another (review
+   round 2: the People column sat 11px low). */
+@supports (grid-template-rows: subgrid) {
+  @container home (min-width: 36.5rem) {
+    .column {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+
+    .columnHead {
+      align-self: start;
+    }
+
+    .foot {
+      align-self: end;
+    }
+  }
+}
+
+/* The column's name and the size of what it opens. Each subject keeps its
+   colour as one small mark (Tools blue, Learning green, Opportunities
+   amber, People purple): wayfinding, never a fill. */
+.column {
+  --column-accent: var(--land-tools-accent);
+}
+
+.column[data-column='learning'] {
+  --column-accent: var(--land-resources-accent);
+}
+
+.column[data-column='opportunities'] {
+  --column-accent: var(--land-opps-accent);
+}
+
+.column[data-column='people'] {
+  --column-accent: var(--land-people-accent);
+}
+
+.columnHead {
+  margin: 0;
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+}
+
+/* A 32px target (44px on a touch screen), its first line always at the
+   same height: a one-line name lines up with the first line of a name that
+   wraps beside it. */
+.columnHead a {
+  display: block;
+  min-height: 32px;
+  padding-block: max(0px, (32px - 1.4em) / 2);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+/* The name's last word and its counter (ColumnName), where the columns sit
+   side by side. In one column on a phone the name has the whole width, and
+   with text at 200% on a 320px phone "Learning 1,987" as one run is wider
+   than the page: there the counter may take its own line. */
+@container home (min-width: 36.5rem) {
+  .keep {
+    white-space: nowrap;
+  }
+}
+
+/* The dot is part of the name, so at enlarged text it wraps with the name's
+   first word instead of standing alone on a line above it. */
+.columnName::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: var(--hub-space-2);
+  border-radius: 50%;
+  background: var(--column-accent);
+  vertical-align: 0.05em;
+}
+
+[data-theme='dark'] .counter {
+  background: rgb(110 118 129 / 40%);
+}
+
+.columnHead a:hover .columnName,
+.columnHead a:focus-visible .columnName {
+  color: var(--ifm-link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+/* Primer's counter, in Primer's own neutral in each theme (on the card,
+   --hub-surface-muted is the card's colour in dark). */
+.counter {
+  display: inline-block;
+  min-width: 1.5rem;
+  /* After a space: the two make the 8px the name and counter had. */
+  margin-inline-start: calc(var(--hub-space-2) - 0.25em);
+  padding: 0 0.45rem;
+  border-radius: var(--hub-radius-pill);
+  background: rgb(175 184 193 / 24%);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-meta);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* Real things: the pillar's Featured entries by their logos, people by
+   their faces. Each is a link to its entry, named by it. */
+.marks {
+  display: flex;
+  gap: var(--hub-space-1);
+  margin: var(--hub-space-2) 0 var(--hub-space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.marks > li {
+  flex: 0 1 32px;
+  min-width: 0;
+}
+
+.mark {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: var(--hub-radius-sm);
+  text-decoration: none;
+  transition: background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.mark:hover,
+.mark:focus-visible {
+  background: var(--hub-surface-muted);
+  text-decoration: none;
+}
+
+.mark:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+/* The plate the Landscape gives a logo: the marks are drawn for a light
+   ground, so it stays light in dark mode. */
+.markImage,
+.markLetter {
+  box-sizing: border-box;
+  width: min(28px, 100% - 4px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--hub-radius-sm);
+}
+
+.markImage {
+  padding: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--hub-border-muted);
+  object-fit: contain;
+}
+
+[data-theme='dark'] .markImage {
+  background: #e6edf3;
+  box-shadow: none;
+}
+
+.markLetter {
+  display: grid;
+  place-items: center;
+  background: var(--face-bg, var(--hub-surface-muted));
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* A face is round, and fills its plate. */
+.face .markImage,
+.face .markLetter {
+  padding: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* The catalogue's own groups: a name and, right-aligned in tabular
+   figures, how many it holds. The whole row is the link. */
+.rows {
+  margin: 0 calc(-1 * var(--hub-space-2));
+  padding: 0;
+  list-style: none;
+  font-size: var(--hub-type-small);
+  line-height: 1.4;
+}
+
+/* The label takes the row and wraps between words; the count stays beside
+   it while the label's longest word and the count fit on one line, and
+   only then drops under it, at the right. A label is never narrower than
+   its longest word, so no word is broken to make room for the count. */
+.row {
+  display: flex;
+  min-height: 32px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--hub-space-3);
+  padding: 0.35rem var(--hub-space-2);
+  border-radius: var(--hub-radius-sm);
+  text-decoration: none;
+  transition: background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.row:hover,
+.row:focus-visible {
+  background: var(--hub-surface);
+  text-decoration: none;
+}
+
+.row:hover .rowLabel,
+.row:focus-visible .rowLabel {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.rowLabel {
+  flex: 1 1 0%;
+}
+
+.rowCount {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.rowArrow {
+  flex: none;
+  align-self: center;
+  margin-inline-start: auto;
+  color: var(--hub-muted-text);
+}
+
+/* The column's other doors, under a hairline at its foot, wherever the
+   groups above end: the four feet stand on one line. */
+.foot {
+  margin-top: auto;
+  padding-top: var(--hub-space-2);
+}
+
+.foot::before {
+  content: '';
+  display: block;
+  margin: var(--hub-space-2) var(--hub-space-2) var(--hub-space-2);
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--hub-space-5);
+  margin: var(--hub-space-2) 0 0;
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.under > a {
+  font-weight: var(--hub-weight-strong);
+}
+
+.underNote {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+}
+
+.underNote a {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+@media (pointer: coarse) {
+  .columnHead a,
+  .row {
+    min-height: 44px;
+  }
+
+  .row {
+    align-items: center;
+  }
+
+  .underNote a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
+/* A phone: 44px marks, as many as its width holds in one row. */
+@container home (max-width: 36.49rem) {
+  .marks {
+    gap: 0;
+    margin-inline: calc(-1 * var(--hub-space-2));
+  }
+
+  .marks > li {
+    flex: 0 0 44px;
+  }
+
+  .marks > li:nth-child(n + 8) {
+    display: none;
+  }
+
+  .foot {
+    padding-top: 0;
+  }
+}
+
+@container home (max-width: 24.24rem) {
+  .marks > li:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+@container home (max-width: 21.49rem) {
+  .marks > li:nth-child(n + 6) {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------------- doors */
+/* The default door and the other seven, side by side from about 1200px at
+   one height: the door's panel on the left, one list of hairline rows on the
+   right, the panel's top on the list's heading. Narrower, the door spans the
+   page with its comic beside its words, and the seven follow (review round
+   1: between 997 and 1100px the door's words had a 189-240px column beside
+   the comic, and orphaned a word on every other line). */
+.startGrid {
+  display: grid;
+  gap: var(--hub-space-5);
+}
+
+.situations {
+  min-width: 0;
+}
+
+@container home (min-width: 74rem) {
+  .startGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+/* Beside the seven, the panel is as tall as their list. The stages stay
+   under the door's words and the whole is centred in the panel, so the
+   spare height is shared above and below it, not left as a ~100px hole
+   between "Not sure?" and the stages (review round 2). */
+.door {
+  container: door / inline-size;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--hub-space-5);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-card-bg);
+}
+
+.doorTop {
+  display: grid;
+  gap: var(--hub-space-5);
+}
+
+.doorBody {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+/* The comic, in the shared frame (.hub-comic-frame, custom.css): hidden,
+   and never downloaded, below 997px (src/components/Comic decides the
+   download with the same width). Above it, beside the words only where the
+   door leaves them about 20rem (320px at the default size): a 10.5rem comic
+   in a door whose content box is 32rem. */
+.doorArt {
+  display: none;
+}
+
+@media (min-width: 997px) {
+  @container door (min-width: 32rem) {
+    .doorTop {
+      /* 168px at the default size; it grows with the text, so its caption
+         does not stack a word to a line at 200%. */
+      grid-template-columns: 10.5rem minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .doorArt {
+      display: block;
+      grid-row: 1;
+      grid-column: 1;
+      box-shadow: none;
+    }
+
+    .doorBody {
+      grid-row: 1;
+      grid-column: 2;
+    }
+  }
+}
+
+/* The drawn panel without its lettered caption box (the caption is the
+   figcaption): y 12-836 of the 640x1000 drawing. The image is 8px wider
+   than its frame so the panel's side lines fall outside it rather than
+   doubling the frame's border. `figure.` outranks the frame's own
+   `.hub-comic-frame .hub-comic` whatever order the stylesheets load in. */
+figure.doorArt .doorArtImage {
+  width: calc(100% + 8px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 640 / 812;
+  margin-inline: -4px;
+  object-position: 50% 2%;
+}
+
+figure.doorArt > figcaption {
+  font-size: var(--hub-type-meta);
+}
+
+/* Says which door this is, above its label. Muted, small: the label is the
+   heading. */
+.eyebrow {
+  margin: 0 0 var(--hub-space-1);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.5;
+}
+
+.doorTitle {
+  margin: -0.625rem 0 -0.375rem;
+  font-size: var(--hub-type-subsection);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.25;
+}
+
+/* Inline, so on a narrow phone the arrow wraps with the last word instead of
+   standing alone at the far edge. The heading's line box keeps the target
+   tall: 44px with its padding. */
+.doorTitle a {
+  display: inline-block;
+  padding-block: 0.625rem;
+  color: var(--ifm-font-color-base);
+}
+
+.doorTitle a:hover {
+  color: var(--ifm-link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.doorArrow {
+  margin-inline-start: 0.4rem;
+  color: var(--ifm-color-primary);
+  vertical-align: -0.2em;
+  transition: transform var(--hub-motion-fast) var(--hub-ease);
+}
+
+.doorTitle a:hover .doorArrow,
+.doorTitle a:focus-visible .doorArrow {
+  transform: translateX(2px);
+}
+
+/* Why it is recommended: three checkable facts in one wrapping row, muted
+   so the title above and the button below stay the loud parts. */
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem var(--hub-space-4);
+  margin: var(--hub-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.reasons li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.reasonIcon {
+  flex: none;
+  align-self: center;
+  color: var(--hub-icon-ink);
+}
+
+.doorActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--hub-space-2) var(--hub-space-5);
+  margin-top: var(--hub-space-4);
+}
+
+.start {
+  min-width: 0;
+}
+
+/* The door's button: Primer's outline button, in the site blue. Not
+   filled — the page's one filled button is Search, in the hero — and
+   plainly the strongest thing in this band. */
+.startButton {
+  display: inline-flex;
+  min-height: var(--hub-control-height);
+  align-items: center;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-card-bg);
+  color: var(--ifm-link-color);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.3;
+  text-decoration: none;
+  transition:
+    background-color var(--hub-motion-fast) var(--hub-ease),
+    color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.startButton:hover,
+.startButton:focus-visible {
+  background: var(--ifm-color-primary);
+  color: var(--hub-on-primary);
+  text-decoration: none;
+}
+
+.startButton:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.startNote {
+  margin: var(--hub-space-1) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.5;
+}
+
+.notSure {
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+}
+
+/* The reader's main second question, beside a button: a full-size target,
+   not only an inline link. */
+.notSure a {
+  display: inline-flex;
+  min-height: var(--hub-control-height);
+  align-items: center;
+  font-weight: var(--hub-weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+@media (pointer: coarse) {
+  .notSure a {
+    min-height: 44px;
+  }
+}
+
+/* The five stages along the panel's foot. One line where the door is 30rem
+   wide or more (480px at the default size; at larger text the door must be
+   wider for the line, so a name is never broken in the middle): five equal
+   steps, each a numbered dot on a hairline with its name under it. On a
+   phone they run inline, numbers and names, so the next door still starts
+   near the first screen. */
+.stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hub-space-1) var(--hub-space-3);
+  margin: var(--hub-space-4) 0 0;
+  padding: var(--hub-space-4) 0 0;
+  border-top: 1px solid var(--hub-border-muted);
+  list-style: none;
+  counter-reset: stage;
+  font-size: var(--hub-type-meta);
+  line-height: 1.4;
+}
+
+.stages li {
+  position: relative;
+  /* "(optional)" may wrap under its stage name: at 430 px with text at 200%
+     an unwrapping row widened the page. */
+  max-width: 100%;
+  padding-inline-start: 1.6rem;
+  counter-increment: stage;
+}
+
+.stages li::before {
+  content: counter(stage);
+  position: absolute;
+  top: -0.05rem;
+  left: 0;
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  border: 1px solid var(--hub-border);
+  border-radius: 50%;
+  background: var(--hub-card-bg);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--hub-weight-strong);
+  line-height: 1;
+}
+
+.optional {
+  color: var(--hub-muted-text);
+}
+
+@container door (min-width: 30rem) {
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 var(--hub-space-3);
+    margin-top: 0;
+  }
+
+  .door .doorTop {
+    margin-bottom: var(--hub-space-5);
+  }
+
+  .stages li {
+    padding: 2rem 0 0;
+  }
+
+  .stages li::before {
+    top: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    z-index: 1;
+  }
+
+  /* The route: a hairline from each dot to the next. */
+  .stages li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: calc(0.75rem - 0.5px);
+    right: calc(-1 * var(--hub-space-3));
+    left: 1.5rem;
+    height: 1px;
+    background: var(--hub-border);
+  }
+
+  .optional {
+    display: block;
+  }
+}
+
+/* ---- The other seven: one list, hairline rows ---- */
+.situationsHeading {
+  margin: 0 0 var(--hub-space-2);
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+}
+
+.sceneGrid {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-card-bg);
+  list-style: none;
+}
+
+.sceneGrid li + li {
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+/* A row is the whole target (60px or taller). The arrow is what says
+   "door" on a touch screen, where nothing hovers: muted at rest (6.11:1
+   light, 5.56:1 dark on the card) and primary on hover and focus. */
+.sceneRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--hub-space-3);
+  min-height: 44px;
+  padding: 0.65rem var(--hub-space-4);
+  background: var(--hub-card-bg);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  transition: background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.sceneRow:hover,
+.sceneRow:focus-visible {
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+/* Inset, so the ring is not clipped by the list's rounded edge. */
+.sceneRow:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.rowIcon {
+  flex: none;
+  color: var(--hub-icon-ink);
+}
+
+/* Placed by column, not by order, so a door added without an icon keeps its
+   words in the middle track instead of sliding into the icon's. */
+.cardText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  grid-column: 2;
+  gap: 0.1rem;
+}
+
+.cardArrow {
+  flex: none;
+  grid-column: 3;
+  color: var(--hub-muted-text);
+  transition:
+    color var(--hub-motion-fast) var(--hub-ease),
+    transform var(--hub-motion-fast) var(--hub-ease);
+}
+
+.sceneRow:hover .cardArrow,
+.sceneRow:focus-visible .cardArrow {
+  color: var(--ifm-color-primary);
+  transform: translateX(2px);
+}
+
+.sceneLabel {
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.35;
+}
+
+.sceneDetail {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+  line-height: 1.4;
+}
+
+/* The phone fold's opener, as the list's own last row: same padding and
+   icon slot as a door, "Show 4 more" in link colour and the doors it holds,
+   muted, under it. 44px and taller. */
+.moreScenes {
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.moreScenes .rowIcon {
+  color: var(--ifm-link-color);
+}
+
+.moreLabel {
+  color: var(--ifm-link-color);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.35;
+}
+
+.moreScenes:hover .moreLabel {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+/* ---- Before you start: one quiet row under both ---- */
+/* One run of text, label first, balanced: when it needs two lines they are
+   of a length, never four links and "Stuck? Get help" alone (review round
+   1). From 600px a link is never split across the break; below it, one
+   link to a row. */
+.primers {
+  margin-top: var(--hub-space-4);
+  font-size: var(--hub-type-small);
+  line-height: 2.25;
+  text-wrap: balance;
+}
+
+.primersLabel {
+  display: inline;
+  margin: 0 var(--hub-space-4) 0 0;
+  color: var(--hub-muted-text);
+  font-weight: var(--hub-weight-strong);
+}
+
+.primers ul {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.primers li {
+  display: inline;
+}
+
+/* The space between two links is where a line may break. */
+.primers li + li::before {
+  content: ' ';
+  margin-inline-start: var(--hub-space-4);
+}
+
+@container home (min-width: 36.5rem) {
+  .primers li a {
+    white-space: nowrap;
+  }
+}
+
+/* Links standing alone in a row, so no underline is needed to tell them
+   from text; the underline comes back on hover. 44px lines on a touch
+   screen. */
+@media (pointer: coarse) {
+  .primers {
+    line-height: 3.15;
+  }
+}
+
+/* A phone: one link to a row, the label above them. As a run of text, two
+   of the five broke inside themselves on 44px lines and the row read as
+   seven loose fragments (review round 2). */
+@container home (max-width: 36.49rem) {
+  .primers {
+    line-height: 1.4;
+  }
+
+  .primersLabel {
+    display: block;
+    margin: 0 0 var(--hub-space-1);
+  }
+
+  .primers ul,
+  .primers li {
+    display: block;
+  }
+
+  .primers li + li::before {
+    content: none;
+  }
+
+  .primers li a {
+    display: flex;
+    min-height: 2.25rem;
+    align-items: center;
+    padding-block: 0.25rem;
+  }
+}
+
+@media (pointer: coarse) {
+  @container home (max-width: 36.49rem) {
+    .primers li a {
+      min-height: 44px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pathArrow,
+  .lineArrow,
+  .doorArrow,
+  .cardArrow,
+  .word,
+  .mark,
+  .row,
+  .sceneRow,
+  .startButton {
+    transition: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .home {
+    --home-band: var(--hub-space-6);
+  }
+}
+
+@container home (max-width: 36.49rem) {
+  .heroGrid {
+    gap: var(--hub-space-3);
+  }
+
+  .door {
+    padding: var(--hub-space-4);
+  }
+
+  .doorActions {
+    gap: var(--hub-space-1) var(--hub-space-4);
+  }
+}
+
+/* Text very large for the screen (a 320px phone with text at 200%): the
+   row icons are decoration, and their width, with a step less space around
+   the words, is what keeps "connection" on one line; a step less padding in
+   the index keeps "Opportunities" whole beside its dot (the heading is a
+   block since review round 2, so the word would break, not overflow). */
+@container home (max-width: 14rem) {
+  .sceneRow .rowIcon {
+    display: none;
+  }
+
+  .column {
+    padding-inline: var(--hub-space-2);
+  }
+
+  .sceneGrid .sceneRow {
+    gap: var(--hub-space-2);
+    padding-inline: var(--hub-space-2);
+  }
+}
+
+@container home (max-width: 26.24rem) {
+  .start,
+  .startButton {
+    width: 100%;
+  }
+
+  .startButton {
+    justify-content: center;
+  }
+
+  .sceneRow {
+    padding-inline: var(--hub-space-3);
+  }
+}

@@ -1,0 +1,776 @@
+/* Scoped shelf landscape, mounted inside a docs page.
+ *
+ * Deliberately plainer than /landscape: a docs page is read in prose order, so
+ * this is a list with disclosure, not a logo mosaic. It inherits the doc
+ * column's measure and type scale rather than fighting them.
+ */
+
+.shelf {
+  margin: 2rem 0 1rem;
+}
+
+.breakdown {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.75rem;
+}
+
+.hint {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface, transparent);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--hub-muted-text);
+}
+
+.field input,
+.field select {
+  /* 44px so a thumb can hit it; the same minimum the rest of the site uses. */
+  min-height: 44px;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--hub-control-border, var(--hub-border));
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--hub-shadow-focus);
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.field input[type='search'] {
+  min-width: min(22rem, 100%);
+}
+
+.status {
+  margin: 0.75rem 0 0.25rem;
+  font-size: var(--hub-text-md);
+  color: var(--hub-muted-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hub-border);
+}
+
+.list > li {
+  border-bottom: 1px solid var(--hub-border);
+}
+
+.list summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  align-items: baseline;
+  justify-content: space-between;
+  /* 44px of vertical target on a phone, without a fixed height that would
+     clip a two-line name. */
+  padding: 0.7rem 0.25rem;
+  cursor: pointer;
+}
+
+.list summary:hover,
+.list summary:focus-visible {
+  background: var(--hub-accent-muted, transparent);
+}
+
+.list summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+}
+
+.name {
+  font-weight: 600;
+  min-width: 0;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.cost,
+.coverage {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  color: var(--hub-muted-text);
+  white-space: nowrap;
+}
+
+/* Text, never colour alone: the distinction is "did we write a page", and a
+   colourblind reader must get it from the words. */
+.coverageDirectory {
+  border-style: dashed;
+}
+
+.card {
+  padding: 0 0.25rem 1rem;
+  font-size: 0.95rem;
+}
+
+.card > p {
+  margin-bottom: 0.5rem;
+}
+
+.meta,
+.checked {
+  color: var(--hub-muted-text);
+  /* The same "Links checked <date>" line the map renders. It was the only
+     0.87rem on the site; the map uses 0.78rem. Neither was chosen — this is
+     now the token. */
+  font-size: var(--hub-text-sm);
+}
+
+/* "Who can use it:" / "Who and where:", in the record's words, as the
+   Landscape's card prints it. */
+.who {
+  font-size: var(--hub-text-md);
+}
+
+.lifecycle {
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid var(--ifm-color-warning-dark);
+  background: var(--hub-accent-muted, transparent);
+  font-size: var(--hub-text-md);
+}
+
+.facts {
+  margin: 0.5rem 0;
+}
+
+.facts dt {
+  font-weight: 600;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+}
+
+.facts dd {
+  margin: 0 0 0.6rem;
+  font-size: 0.92rem;
+}
+
+.facts time,
+.checked time {
+  font-variant-numeric: tabular-nums;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: var(--hub-text-md);
+}
+
+.links a:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+  border-radius: var(--ifm-global-radius);
+}
+
+@media (max-width: 700px) {
+  .filters {
+    align-items: stretch;
+  }
+
+  .field input[type='search'] {
+    min-width: 0;
+  }
+
+  .list summary {
+    /* Name above badges rather than a squeezed two-column row at 360px. */
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.linksLabel {
+  font-weight: 600;
+  color: var(--hub-muted-text);
+}
+
+/* A shelf split into sub-groups a reader can FOLD.
+ *
+ * Flat, a 565-entry shelf is 70 screens and its group headings are buried in
+ * the middle of it. Folded, the same page opens as a contents list — twenty
+ * topic names with their counts — and the reader opens the one they came for.
+ * Native <details>, so it works with JavaScript off, and the evidence inside
+ * stays in the server-rendered HTML either way. */
+.subGroup {
+  margin: 0.35rem 0 0;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+}
+
+.subGroupHeading {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  /* 44px of target, so folding a group is a comfortable tap. */
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--ifm-global-radius);
+}
+
+.subGroupHeading:hover,
+.subGroupHeading:focus-visible {
+  background: var(--hub-accent-muted, transparent);
+}
+
+.subGroupHeading:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+}
+
+.subGroup[open] > .subGroupHeading {
+  border-bottom: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius) var(--ifm-global-radius) 0 0;
+}
+
+.subGroup > .subGroupHeading::after {
+  content: '';
+  margin-left: auto;
+  width: 0.8em;
+  height: 0.5em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.subGroup[open] > .subGroupHeading::after {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+
+.subGroupCount {
+  font-size: var(--hub-text-sm);
+  font-weight: 400;
+  color: var(--hub-muted-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ONE FILTER BAR, several shelves. Each shelf keeps its own heading and its
+   own count; the controls above act on all of them. */
+.shelfSection {
+  margin: 1.75rem 0 0;
+}
+
+/* The shelf heading is a row inside a <summary>; display:grid/flex on a
+   summary removes the browser marker, so the fold arrow is drawn here the
+   same way the group headings draw theirs. */
+.shelfHeadingRow {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  min-height: 44px;
+  padding: 0.3rem 0;
+  cursor: pointer;
+}
+
+/* Drawn, not typed. Chrome folds CSS generated content into the computed
+   accessible name, so a '▾' glyph made every fold announce as "Machine
+   learning 294 ▾". A clip-path triangle keeps the affordance and leaves the
+   name alone. */
+.shelfHeadingRow::after {
+  content: '';
+  margin-left: auto;
+  align-self: center;
+  width: 0.8em;
+  height: 0.5em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.shelfFold[open] > .shelfHeadingRow::after {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.shelfHeading {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.shelfCount {
+  font-size: var(--hub-text-sm);
+  font-weight: 400;
+  color: var(--hub-muted-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.primaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.searchField {
+  flex: 2 1 20rem;
+  min-width: 0;
+}
+
+/* The four controls above answer most questions. These answer the specific
+   ones, and a page that opens as a dashboard of nine menus answers none. */
+.moreFilters {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* display:inline-flex on a summary removes the browser's disclosure marker,
+   and unlike the shelf and group headings nothing redrew it here — so the
+   control hiding five of the nine filters read as a muted section label. */
+.moreFilters > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--hub-control-border, var(--hub-border));
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+}
+
+.moreFilters > summary::after {
+  content: '';
+  width: 0.7em;
+  height: 0.45em;
+  background: var(--hub-muted-text);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.moreFilters[open] > summary::after {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.moreGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-end;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.clear {
+  min-height: 44px;
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--hub-control-border, var(--hub-border));
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-text-md);
+  cursor: pointer;
+}
+
+.clear:hover,
+.clear:focus-visible {
+  border-color: var(--ifm-color-primary);
+}
+
+.clear:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+}
+
+/* A reader arriving from the map's "N dated facts on the section page" link
+   lands on a specific row. Mark it, and mark it without JavaScript — the
+   :target rule alone does that.
+
+   SCOPED TO .shelf, and that matters. These two selectors keyed on an
+   attribute rather than on a class from this module, so they were not scoped
+   to this component at all — they applied on /landscape too, where they
+   outranked that page's own `.tileDetails` clearance on specificity
+   ((0,2,1) against (0,2,0)) and replaced 7rem with 2rem. Measured on
+   2026-09-18 with JavaScript off: a deep-linked entry on /landscape sat 35px
+   underneath a filter bar 143px tall. 2rem is right for a shelf page, whose
+   bar is much shorter; it was never right for the map. */
+.shelf details[data-landscape-id]:target > summary {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.shelf details[data-landscape-id]:target {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 2rem);
+}
+
+/* THE TILES are the maps' shared family (src/components/MapTile): plate, full
+   name, one fact, picks spanning two tracks, the phone fold. What is
+   particular to a shelf page is that its card is the evidence HOME — the map
+   and /learning link here — so it opens IN FLOW with no floating script, and
+   the open tile takes the whole row so the card reads at a card's measure
+   rather than one track's. */
+.groupBody {
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+
+/* ROWS, NOT BOXES (whole-site round, 2026-11-11; audit/landscape.md problem
+   10). A group is one bordered box; inside it each entry was a bordered tile
+   and an open card a third border. The entries are rows now, as in a
+   repository's file list: no border of their own, a hairline under each, a
+   tint on hover and on the row whose card is open. The shared tile family
+   (src/components/MapTile) keeps its boxed tiles on /learning and /people. */
+.shelf [data-map-fold-scope] > ul {
+  gap: 0 var(--hub-space-4);
+}
+
+.shelf [data-map-fold-scope] > ul > li {
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.shelf li > details[data-landscape-id] > summary {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding-inline: 6px;
+}
+
+.shelf li > details[data-landscape-id] > summary:hover {
+  background: var(--hub-surface);
+}
+
+.shelf li > details[data-landscape-id] > summary:focus-visible {
+  outline-offset: -2px;
+}
+
+/* A Featured row keeps its one mark, the accent edge; the row's own box is
+   gone with the others. */
+.shelf li[data-map-pick] > details[data-landscape-id] > summary {
+  border-left: 3px solid var(--map-accent, var(--ifm-color-primary));
+}
+
+/* The cost as the site's one cost token (src/components/CostLabel): a dot
+   sorted by class, then the word in body ink. It was a grey outlined pill
+   here and a dot and a word on the card the row opens. */
+.shelf [data-map-fact][data-cost-class] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-text-sm);
+  font-weight: 400;
+}
+
+.shelf [data-map-fact][data-cost-class]::before {
+  content: '';
+  box-sizing: border-box;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hub-muted-text);
+}
+
+.shelf [data-map-fact][data-cost-class='free']::before {
+  background: var(--hub-explore-hue-1-ink);
+}
+
+.shelf [data-map-fact][data-cost-class='conditional']::before {
+  background: var(--hub-explore-hue-0-ink);
+}
+
+.shelf [data-map-fact][data-cost-class='unknown']::before {
+  border: 1.5px solid var(--hub-muted-text);
+  background: transparent;
+}
+
+@media (forced-colors: active) {
+  .shelf [data-map-fact][data-cost-class]::before {
+    border: 1.5px solid CanvasText;
+  }
+}
+
+/* IN THE FLOW ONLY (no JavaScript, or a browser without the Popover API):
+   with scripts the open card is the drawer or the sheet
+   (src/components/MobileMapSheet), which carry the `popover` attribute, and
+   the row stays where it is. */
+.shelf li:has(> details[open] > div:not([popover])) {
+  grid-column: 1 / -1;
+}
+
+/* The card is in flow here, so the open tile must stop filling its details
+   box (the shared tile's `height: 100%`), or the card is pushed out under the
+   next row and the next tile cannot be clicked. */
+.shelf li:has(> details[open] > div:not([popover])) > details > summary {
+  height: auto;
+}
+
+/* The row whose card is open in the drawer. */
+.shelf li > details[open] > summary {
+  background: var(--hub-surface);
+}
+
+/* While filtering, closed rows off screen may skip layout — the rule
+   /learning uses, for the same reason: the keystroke that starts a filter
+   opens every phone fold and draws a summary line under each name at once
+   (0.22 s of layout at 4x CPU on /docs/learn/courses at 390px, measured
+   2026-09-24). Never an open row: its card is in flow and paint containment
+   would clip its focus rings. */
+@supports selector(li:has(> details[open])) {
+  .shelf[data-filtering] [data-map-fold-scope] > ul > li:not(:has(> details[open])) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 64px;
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 46rem;
+  margin-top: 0.35rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.card > p {
+  margin-bottom: 0.4rem;
+}
+
+.summary {
+  font-size: var(--hub-text-md);
+}
+
+/* PHONE LAYOUT — deliberately last in the file.
+ *
+ * These override .primaryRow/.moreGrid, which are declared further up. A
+ * media query does not raise specificity, so an earlier @media block lost to
+ * the later base rule and the filter bar rendered as a column of 185px
+ * controls centred in a 358px page. Order is the fix, not !important. */
+@media (max-width: 700px) {
+  .primaryRow,
+  .moreGrid {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .searchField {
+    flex: 0 0 auto;
+  }
+
+  .field input,
+  .field select {
+    width: 100%;
+  }
+}
+
+/* One line under an intent heading: how the reader tells whether this group is
+   them. Only intent groups carry it — a "Kind" or "Topic" heading is already
+   self-describing, and a hint under every heading would be noise. */
+.groupHint {
+  margin: 0.5rem 0.75rem 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ifm-color-emphasis-700);
+  max-width: 62ch;
+}
+
+/* Side-by-side comparison.
+   The tray is sticky at the foot because the reader selects entries while
+   scrolling a long shelf and must not have to scroll back to act on them. */
+.compareAction {
+  margin: 0.6rem 0 0;
+}
+
+.compareToggle {
+  font: inherit;
+  font-size: var(--hub-text-sm);
+  padding: 0.25rem 0.6rem;
+  /* --ifm-color-emphasis-400 is Infima's #ccd0d5: 1.55:1 on white, where
+     SC 1.4.11 asks 3:1 for the boundary of a control. --hub-control-border
+     is 4.55:1. The same call was already made twice in this repo, in
+     custom.css for the tag-list border and in materials.module.css for a
+     1.36:1 control edge — this component was the one place it had not
+     reached. index.tsx says a reader who learns compare on the map already
+     knows it here, so the map's own values are the ones to match. */
+  min-height: 44px;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.compareToggle[aria-pressed='true'] {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.compareToggle:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.compareBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  box-shadow: 0 -2px 10px rgb(0 0 0 / 8%);
+}
+
+.compareCount {
+  margin: 0;
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+}
+
+.compareOpen,
+.compareClear,
+.compareClose {
+  font: inherit;
+  font-size: 0.88rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--ifm-global-radius);
+  cursor: pointer;
+  border: 1px solid var(--hub-control-border);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+}
+
+.compareOpen {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary);
+  color: var(--ifm-color-primary-contrast-background);
+}
+
+.compareOpen:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.compareDialog {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 45%);
+}
+
+/* Same tokens as the map's compare dialog in landscape.module.css. Using
+   --ifm-background-color here painted nothing: it resolves to transparent in
+   this context, and shipped a dialog you could read the page through. The
+   e2e test asserts the computed background is not transparent. */
+.compareDialogInner {
+  width: min(60rem, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1.1rem 1.2rem 1.25rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+}
+
+/* Wide content scrolls inside its own box; the page body never scrolls
+   sideways, which is the rule the mobile e2e test enforces. */
+.compareTableWrap {
+  overflow-x: auto;
+}
+
+.compareTable {
+  width: 100%;
+  font-size: var(--hub-text-md);
+}
+
+.compareTable th[scope='row'] {
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.compareTable td {
+  vertical-align: top;
+  min-width: 12rem;
+}
+
+/* A column's head: the logo and name, then "Our guide" when the entry has a
+   page here (2026-11-11, tools: src/lib/shelfCompare.ts). */
+.compareHead { display: inline-flex; align-items: center; gap: var(--hub-space-2); font-weight: var(--hub-weight-strong); }
+.compareGuide { display: flex; width: fit-content; align-items: center; min-height: 1.5rem; margin-top: var(--hub-space-1); font-size: var(--hub-type-meta); font-weight: var(--hub-weight-regular); }
+
+/* Absence is a fact here, so it is written out rather than left blank. */
+.notRecorded {
+  color: var(--ifm-color-emphasis-600);
+  font-style: italic;
+}
+
+/* Windows High Contrast and any other forced-colors mode overrides color,
+   background-color and border-color, which is all that marks a compare button
+   as chosen — so the selected and unselected buttons became identical. This
+   component's own rule at the top of this file is "never colour alone"; the
+   selected states in the landscape toggles are where it had not been applied.
+
+   Highlight/HighlightText are the system's own selection pair, so the button
+   reads as chosen in whatever palette the reader has configured.
+   forced-color-adjust: none is required for the UA to honour them.
+
+   Not an outline: /landscape deliberately reserves outline on these exact
+   buttons for the focus ring (outline-offset: -4px over the primary fill),
+   and a resting outline would blur an indicator measured on 2026-08-28. Not
+   a box-shadow either — forced-colors removes it. */
+@media (forced-colors: active) {
+  .compareToggle[aria-pressed='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}

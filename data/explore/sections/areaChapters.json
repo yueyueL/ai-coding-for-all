@@ -1,0 +1,329 @@
+{
+  "_about": "The authored words that make each /explore area a chapter a reader can act on (view 'guides', plugins/explore-views/guides.js; rules in plugins/lib/explore-chapters.js; the landing reads them too). Written on 2026-10-17, when the owner judged /explore 'not good' and the audit found pages that described the catalog instead of the field. areas: for every area, 'gist' (a few words for its tile on the landing, a compression of its sentence in areaMeanings.json, which stays the full meaning), 'why' (one sentence on why the area matters to a reader, with the 'source' page it is drawn from), 'doFirst' (one hands-on activity: a docs page that states its own Time, Device, Cost and Account in its opening fact line, read from the page at build so none is retyped here, or {page, section}, a heading whose own words say what to do; null where the Hub has no activity that fits, rather than one that does not) and 'next' (a suggested next area, which must be one of its connections). connections: one sentence per pair of areas saying how they connect, with its 'source' page; every pair the model joins (a tag edge or a guide edge, the numbered lines of the old map) must have one, so no page shows a relation as a count, and a pair the Hub's own pages explain together may be added beyond those. Every sentence says what its source says, in fewer words: open the source to check it. Sentences carry no digits: they explain, the pages' links count. Keys starting with '_' are notes and are never read.",
+  "areas": {
+    "ai-assisted-coding": {
+      "gist": "AI that helps you write, explain and fix code",
+      "why": {
+        "text": "With an AI assistant you can build small, useful things before you can write the code yourself, as long as you check what it gives you.",
+        "source": "/docs/start-here/do-i-need-to-know-how-to-code"
+      },
+      "doFirst": "/docs/tutorials/first-steps/your-first-conversation-with-an-ai",
+      "next": "prompt-engineering"
+    },
+    "prompt-engineering": {
+      "gist": "Asking an AI clearly, with the right context",
+      "why": {
+        "text": "For most everyday questions, how clearly you ask changes the answer more than anything else you control, and clarity is free in every tool.",
+        "source": "/docs/skills/prompting-and-context"
+      },
+      "_doFirst": "The prompting skill's Related list: 'Your first conversation with an AI — practice all five moves in one guided session.'",
+      "doFirst": "/docs/tutorials/first-steps/your-first-conversation-with-an-ai",
+      "next": "llm-foundations"
+    },
+    "ai-agents": {
+      "gist": "AI that takes several steps on its own",
+      "why": {
+        "text": "An agent acts for you instead of only answering you, so you decide what it may touch and you review what it changed.",
+        "source": "/docs/handbook/grow/understanding-agents"
+      },
+      "_doFirst": "The agents route's first hands-on step (step 2, 'Use one with discipline'); building one from nothing is step 3.",
+      "doFirst": "/docs/tutorials/projects/steer-a-coding-agent-through-a-small-change",
+      "next": "mcp-and-tools"
+    },
+    "mcp-and-tools": {
+      "gist": "Plugging new abilities into an AI tool",
+      "why": {
+        "text": "Each server you plug in gives your assistant a new ability and real access to whatever it connects, so you check it before you add it.",
+        "source": "/docs/handbook/grow/understanding-agents#mcp-in-one-paragraph"
+      },
+      "_doFirst": "The MCP page's short answer: write one MCP tool yourself before you install a server someone else wrote.",
+      "doFirst": "/docs/tutorials/projects/connect-a-tool-with-mcp",
+      "next": "ai-safety-security"
+    },
+    "llm-foundations": {
+      "gist": "How the models inside AI tools work",
+      "why": {
+        "text": "A model writes what looks likely, not what it has checked, so a wrong answer arrives sounding as sure as a right one.",
+        "source": "/docs/handbook/understand/how-ai-coding-models-actually-work#confident-nonsense"
+      },
+      "_doFirst": "The tutorial calls itself 'the first rung of the mental model, not a miniature LLM'.",
+      "doFirst": "/docs/tutorials/basics/build-a-tiny-text-predictor",
+      "next": "rag-and-data"
+    },
+    "machine-learning": {
+      "gist": "Programs that learn patterns from data",
+      "why": {
+        "text": "This is the theory under the tools, for when you want to know why AI behaves as it does and not only how to prompt it.",
+        "source": "/docs/learn/courses/ai-and-ml"
+      },
+      "_doFirst": "A predictor that 'learns from any text you give it': learning a pattern from data, the area's own idea, in a tutorial that runs on a phone.",
+      "doFirst": "/docs/tutorials/basics/build-a-tiny-text-predictor",
+      "next": "llm-foundations"
+    },
+    "model-customization": {
+      "gist": "Changing a model instead of only calling it",
+      "why": {
+        "text": "You almost certainly do not need to tune a model yourself, because a sharper prompt, retrieval or another model usually gets there first.",
+        "source": "/docs/handbook/understand/how-ai-coding-models-actually-work#how-it-learned-to-follow-instructions"
+      },
+      "_doFirst": "The Hub has no hands-on fine-tuning activity; its own advice is to measure first, which Evaluation's activity does.",
+      "doFirst": null,
+      "next": "ai-evaluation"
+    },
+    "rag-and-data": {
+      "gist": "Looking things up first, then answering",
+      "why": {
+        "text": "When an answer has to come from your own documents, retrieval puts passages from them beside your question and makes its sources visible to check.",
+        "source": "/docs/learn/retrieval-and-grounded-generation#what-rag-can-and-cannot-establish"
+      },
+      "_doFirst": "The RAG route's 'If you want one default'.",
+      "doFirst": "/docs/tutorials/model-backed-apps/ground-one-answer-in-evidence",
+      "next": "ai-evaluation"
+    },
+    "ai-evaluation": {
+      "gist": "Measuring what AI systems produce",
+      "why": {
+        "text": "A benchmark score is a claim like any other, and your own test on a few real tasks shows whether a tool works for you.",
+        "source": "/docs/handbook/grow/making-sense-of-benchmarks"
+      },
+      "_doFirst": "The hands-on table's row 'learn how AI systems are evaluated'.",
+      "doFirst": "/docs/tutorials/projects/build-a-tiny-eval",
+      "next": "ai-safety-security"
+    },
+    "ai-safety-security": {
+      "gist": "Keeping AI tools and their code from doing harm",
+      "why": {
+        "text": "Working safely with AI coding tools is not about fear or expertise: it is a handful of habits that apply from your first session.",
+        "source": "/docs/handbook/practice/security-basics-for-ai-coding"
+      },
+      "_doFirst": "The safe-agents route, rung 2: 'Do the attack yourself, once'.",
+      "doFirst": "/docs/tutorials/projects/build-a-tiny-agent",
+      "next": "software-engineering-practice"
+    },
+    "programming-foundations": {
+      "gist": "Reading and writing code yourself",
+      "why": {
+        "text": "You do not need to code to start, but reading and changing code yourself is what lets you judge what an AI writes and go further.",
+        "source": "/docs/start-here/do-i-need-to-know-how-to-code"
+      },
+      "_doFirst": "Making a program work starts with reading what it says when it does not; this one runs in any browser.",
+      "doFirst": "/docs/tutorials/basics/read-your-first-error-message",
+      "next": "web-development"
+    },
+    "web-development": {
+      "gist": "Building websites and web apps",
+      "why": {
+        "text": "A web page is something you can make with an AI and see running on the phone or computer you already have, at no cost.",
+        "source": "/docs/tutorials/first-steps/save-and-run-your-first-page"
+      },
+      "_doFirst": "The hands-on table's row 'make something about a subject I care about'.",
+      "doFirst": "/docs/tutorials/first-steps/build-a-tiny-site-in-chat",
+      "next": "devops-deployment"
+    },
+    "software-engineering-practice": {
+      "gist": "The work that lets people rely on code",
+      "why": {
+        "text": "Tools change monthly, but skills such as reviewing, testing and version control transfer between all of them.",
+        "source": "/docs/skills"
+      },
+      "doFirst": "/docs/tutorials/basics/your-first-git-commit",
+      "next": "career-and-community"
+    },
+    "devops-deployment": {
+      "gist": "Putting software where people can use it",
+      "why": {
+        "text": "Publishing gives a project a URL you can send to a friend, a mentor or an application form.",
+        "source": "/docs/tools/hosting-deployment"
+      },
+      "_doFirst": "The hosting page's short answer: for a first static page, use GitHub Pages.",
+      "doFirst": "/docs/tutorials/share/publish-with-github-pages",
+      "next": "web-development"
+    },
+    "data-and-sql": {
+      "gist": "Keeping, querying and checking your data",
+      "why": {
+        "text": "Until its data lives somewhere, what you build forgets itself on every refresh, and keeping that data is the step from a page to an application.",
+        "source": "/docs/tutorials/data-and-apis"
+      },
+      "_doFirst": "The data module's short answer: start with saving your project data in the browser.",
+      "doFirst": "/docs/tutorials/data-and-apis/save-data-in-the-browser",
+      "next": "rag-and-data"
+    },
+    "coding-with-a-disability": {
+      "gist": "Coding with a screen reader, voice or keyboard",
+      "why": {
+        "text": "Some coding tools publish how they work with a screen reader, voice or the keyboard alone, and the editor has to work before you add AI.",
+        "source": "/docs/learn/collections/accessible-ai-coding"
+      },
+      "_doFirst": "The accessible-coding route's own first step for any tool, by its heading: one real task before committing time or money. Its facts are ours, from what the section asks: the heading's five minutes, the setup it assumes (a coding tool and a repository, with your own assistive technology), and that it costs only what trying that tool does.",
+      "doFirst": {
+        "page": "/docs/learn/collections/accessible-ai-coding",
+        "section": "a-five-minute-fit-check",
+        "facts": {
+          "time": "About five minutes",
+          "device": "Your computer, with your assistive technology and the coding tool you are trying",
+          "cost": "Only what trying the tool costs",
+          "account": "Whatever the tool you are trying needs"
+        }
+      },
+      "next": "ai-assisted-coding"
+    },
+    "building-accessible-software": {
+      "gist": "Software people with disabilities can use",
+      "why": {
+        "text": "Pages an AI makes often look polished while failing keyboard and screen-reader users, and five quick checks catch most of those barriers.",
+        "source": "/docs/skills/accessibility"
+      },
+      "_doFirst": "No hub tutorial states its time for this area yet, so the pick is the accessibility skill's own Practice drills, by their heading. Its facts are ours, from that page: drills 'that take minutes', the keyboard test on a page you built, free, and no account for the keyboard test.",
+      "doFirst": {
+        "page": "/docs/skills/accessibility",
+        "section": "practice",
+        "facts": {
+          "time": "A few minutes for each drill",
+          "device": "A computer with a keyboard, and a page you built",
+          "cost": "Free",
+          "account": "None for the keyboard test"
+        }
+      },
+      "next": "web-development"
+    },
+    "career-and-community": {
+      "gist": "Growing as a developer alongside others",
+      "why": {
+        "text": "A community gives you peers, mentors, events and a reason to keep going, and that support can make learning on your own easier.",
+        "source": "/docs/opportunities/communities"
+      },
+      "doFirst": "/docs/tutorials/share/your-first-open-source-contribution",
+      "next": "programming-foundations"
+    }
+  },
+  "connections": {
+    "ai-agents--ai-assisted-coding": {
+      "text": "An assistant answers you; an agent acts for you, editing files and running commands while you review.",
+      "source": "/docs/handbook/grow/understanding-agents"
+    },
+    "ai-agents--ai-evaluation": {
+      "text": "Evaluate an agent on repeated tasks, checking whether it reaches the goal and stays within its allowed scope.",
+      "source": "/docs/learn/learn-to-build-agents#the-route-in-order"
+    },
+    "ai-agents--ai-safety-security": {
+      "text": "An agent that reads untrusted text can be steered by it, so you run it where a mistake cannot reach your files or keys.",
+      "source": "/docs/handbook/practice/security-basics-for-ai-coding#the-three-ingredients-that-make-an-agent-dangerous"
+    },
+    "ai-agents--mcp-and-tools": {
+      "text": "MCP is the standard plug an agent uses to reach a tool or data source that lives outside it.",
+      "source": "/docs/handbook/grow/understanding-agents#mcp-in-one-paragraph"
+    },
+    "ai-agents--rag-and-data": {
+      "text": "An agent can search your documents as one of its tools, and search again when the first results fall short.",
+      "source": "/docs/learn/retrieval-and-grounded-generation#choose-by-the-question-you-have"
+    },
+    "ai-assisted-coding--ai-evaluation": {
+      "text": "A benchmark score says how often a tool solved tasks like these on one try, not whether it will work on yours.",
+      "source": "/docs/handbook/grow/making-sense-of-benchmarks"
+    },
+    "ai-assisted-coding--ai-safety-security": {
+      "text": "Code an AI writes can carry the same flaws as any code, so you review it like a stranger's and keep secrets out of the chat.",
+      "source": "/docs/handbook/practice/security-basics-for-ai-coding"
+    },
+    "ai-assisted-coding--coding-with-a-disability": {
+      "_note": "Beyond the model's edges: the accessible-coding route explains both.",
+      "text": "Several AI coding tools publish how they work with screen readers and voice, and the editor comes first, then the AI.",
+      "source": "/docs/learn/collections/accessible-ai-coding"
+    },
+    "ai-assisted-coding--mcp-and-tools": {
+      "text": "An MCP server plugs a new ability into the assistant you already use, such as a browser or a memory file.",
+      "source": "/docs/tools/mcp-servers"
+    },
+    "ai-assisted-coding--prompt-engineering": {
+      "_note": "Beyond the model's edges: the prompting skill explains both.",
+      "text": "What you give a coding assistant shapes what you get back: your context, your real goal and the redacted error.",
+      "source": "/docs/skills/prompting-and-context#the-core-moves"
+    },
+    "ai-assisted-coding--software-engineering-practice": {
+      "text": "Reviewing your own change starts on day one with a free chat tool, and a fresh chat makes a sharper reviewer.",
+      "source": "/docs/skills/ai-assisted-code-review"
+    },
+    "ai-evaluation--ai-safety-security": {
+      "text": "Evaluation asks whether an AI passed a set of tasks; red-team tools ask how an attacker could make it fail.",
+      "source": "/docs/tools/evals-observability#which-question-are-you-asking"
+    },
+    "ai-evaluation--model-customization": {
+      "_note": "Beyond the model's edges: the models chapter's advice on tuning.",
+      "text": "Measure before you tune, so you know whether the tuned model beats the one you began with.",
+      "source": "/docs/handbook/understand/how-ai-coding-models-actually-work#how-it-learned-to-follow-instructions"
+    },
+    "ai-evaluation--rag-and-data": {
+      "_note": "Beyond the model's edges: the RAG route explains both.",
+      "text": "Test retrieval before you trust the answers: check that the right passages came back before judging what was written.",
+      "source": "/docs/learn/retrieval-and-grounded-generation#evaluate-retrieval-before-generation"
+    },
+    "ai-safety-security--mcp-and-tools": {
+      "_note": "Beyond the model's edges, the gap the 2026-10-16 audit found first: the agents chapter explains both.",
+      "text": "An MCP server is software you run, with real access to whatever it connects, so you vet it like a package.",
+      "source": "/docs/handbook/grow/understanding-agents#mcp-in-one-paragraph"
+    },
+    "ai-safety-security--software-engineering-practice": {
+      "text": "Installing a package runs someone else's code, so checking it first is both a security habit and good engineering.",
+      "source": "/docs/skills/dependency-and-supply-chain-safety"
+    },
+    "building-accessible-software--coding-with-a-disability": {
+      "text": "Coding with a screen reader and building pages that work with one are different skills that meet here.",
+      "source": "/docs/learn/collections/accessible-ai-coding#learn-to-build-accessible-software"
+    },
+    "building-accessible-software--web-development": {
+      "text": "Every page you build needs the same quick checks: the keyboard, real labels, more than color and real headings.",
+      "source": "/docs/skills/accessibility#the-core-moves"
+    },
+    "career-and-community--programming-foundations": {
+      "text": "A community such as Python Discord gives a beginner live help with code, and peers who keep you going.",
+      "source": "/docs/opportunities/communities"
+    },
+    "career-and-community--software-engineering-practice": {
+      "_note": "Beyond the model's edges: the first open-source contribution tutorial is both.",
+      "text": "A first pull request to an open-source project is real engineering practice and your first code review from a stranger.",
+      "source": "/docs/tutorials/share/your-first-open-source-contribution"
+    },
+    "data-and-sql--programming-foundations": {
+      "text": "Where a program keeps its data, and how it reads it back, is what turns a page into an application.",
+      "source": "/docs/tutorials/data-and-apis"
+    },
+    "data-and-sql--rag-and-data": {
+      "text": "Retrieval can start in the database you already have, long before you need a dedicated vector database.",
+      "source": "/docs/learn/retrieval-and-grounded-generation#start-smaller-than-a-vector-database"
+    },
+    "devops-deployment--model-customization": {
+      "text": "Training needs a GPU your laptop may lack: free notebooks like Colab come first, and most cloud free tiers ask for a card.",
+      "source": "/docs/opportunities/cloud-compute"
+    },
+    "devops-deployment--web-development": {
+      "_note": "Beyond the model's edges: the hosting page explains both.",
+      "text": "A host gives the site you built a URL to send to anyone, and for a first static page GitHub Pages is one free way to start.",
+      "source": "/docs/tools/hosting-deployment"
+    },
+    "llm-foundations--machine-learning": {
+      "text": "A large language model is machine learning at scale: a neural network trained on huge amounts of text and code.",
+      "source": "/docs/handbook/understand/how-ai-coding-models-actually-work#one-central-training-objective"
+    },
+    "llm-foundations--model-customization": {
+      "text": "Assistants are tuned models: extra rounds of training turn a raw text predictor into one that follows instructions.",
+      "source": "/docs/handbook/understand/how-ai-coding-models-actually-work#how-it-learned-to-follow-instructions"
+    },
+    "llm-foundations--prompt-engineering": {
+      "text": "A model works only from what it can see, so the context you give it shapes the answer it writes.",
+      "source": "/docs/skills/prompting-and-context"
+    },
+    "llm-foundations--rag-and-data": {
+      "text": "Retrieval can hand the model newer evidence than its training, if your sources are current and the right passages come back.",
+      "source": "/docs/learn/retrieval-and-grounded-generation#what-rag-can-and-cannot-establish"
+    },
+    "machine-learning--model-customization": {
+      "text": "Fine-tuning is machine learning applied to a model that already exists: more training, on examples you choose.",
+      "source": "/docs/handbook/understand/how-ai-coding-models-actually-work#how-it-learned-to-follow-instructions"
+    },
+    "programming-foundations--web-development": {
+      "text": "A web page is a first thing to build that any browser can run, and a phone is enough to open it.",
+      "source": "/docs/tutorials/first-steps/save-and-run-your-first-page"
+    }
+  }
+}

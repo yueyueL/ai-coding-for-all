@@ -1,0 +1,73 @@
+name: Something here is wrong or out of date
+description: A price, free tier, deadline, link, or step on the site no longer matches reality.
+title: "Stale: "
+labels: [content, needs-verification]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you — these reports are what keep the catalog honest. Two accurate
+        lines beat a long complaint.
+
+        **Never include** API keys, tokens, passwords, your personal data, or
+        anyone else's details. Crop screenshots to the claim first. If this is a
+        security finding, close this form and read
+        [SECURITY.md](https://github.com/yueyueL/ai-coding-for-all/blob/main/SECURITY.md)
+        instead — an issue is public.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page title or its URL on the site.
+      placeholder: Tools › Editors › GitHub Copilot, or the full URL
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What the page says
+      description: The exact claim, copied from the page.
+    validations:
+      required: true
+  - type: textarea
+    id: found
+    attributes:
+      label: What you found instead
+      description: What the provider's own page, or your screen, actually showed.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: A link to the provider's own pricing, docs, eligibility, or application page — not a search result or a news article.
+      placeholder: https://…
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date and region
+      description: When you looked, and from which country. Free tiers and program availability differ by country and change weekly.
+      placeholder: 2026-07-25, Kenya
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      description: This decides what gets fixed first.
+      options:
+        - Blocks learning — a step or route no longer works
+        - Costs money unexpectedly — a free route now asks for payment
+        - Creates a risk — a safety, privacy, or scam concern
+        - Wrong, but nothing breaks
+    validations:
+      required: true
+  - type: textarea
+    id: anything_else
+    attributes:
+      label: Anything else
+      description: Optional. A cropped screenshot, or what you are unsure about.
+    validations:
+      required: false

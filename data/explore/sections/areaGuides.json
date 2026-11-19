@@ -1,0 +1,86 @@
+{
+  "_about": "The authored input of the area guides (/explore/<topic>, view 'guides'); everything else a guide prints is derived by plugins/lib/explore-guides.js from the /explore model, and every key here is checked at each build (areaGuidesProblems). Three lists. keyTerms: which glossary terms each guide lists under 'Key words', as glossary anchors in docs/start-here/glossary.md, at most six, never the area's own term (the 'more' of data/explore/sections/areaMeanings.json, which the guide already links from its one line); printed in the order listed, a choice of words to know, not a ranking. skills: the skills a person judged to matter in each area, from the ones the rule finds (the first skill tag on at least 5 of the area's tools and resources, clearly more common there than across the Hub); a listed skill the rule no longer finds fails the build, so the list is re-judged when the data moves; at most four, printed in the order listed; an area with none leaves the step out. Judged on 2026-09-29 by reading the entries behind each candidate: 'Studying with AI' was dropped wherever its entries were general courses rather than studying with an AI (kept for programming foundations, where learning to code alongside an AI tutor is the point), and 'Designing AI boundaries' for data and deployment, whose entries are hosted databases and model servers. partsGuide: for an area whose parts are kinds of tool a newcomer mixes up, the Hub page that explains which kind is which, with the one line that says why to open it (at most 200 characters); shown under Parts. routeParts: the areas whose page in src/lib/topicRoutes.ts (TOPIC_ROUTES, the guide's 'The Hub's page for this area') answers only one part of the area, each with the page it was judged against ('page', which must equal the route's target, so a re-pointed route fails the build until it is judged again) and the one line that says which part ('why', at most 200 characters, not printed); the guide's header then reads 'The Hub's page on one part of this area'. An area not listed has a route judged to cover it, or no route. Judged on 2026-09-29 against all 18 routes: web development's page chooses an app builder, career's says which certificates are free, deployment's publishes a project (not model serving), evaluation's reads benchmark scores (not writing evals or tracing), and model customization's is background on how models are tuned. Keys starting with '_' are notes and are never read.",
+  "_rejudged": "2026-10-22, the learning pass that added 93 learning rows: in Coding with AI, 'AI-assisted code review' fell to a lift of 1.47 over the Hub (35 rows), under the rule's 1.5, so it left that area's list; it stays kept for AI safety & security and software engineering practice, where the rule still proposes it. No other area's kept skill moved.",
+  "keyTerms": {
+    "ai-assisted-coding": ["vibe-coding", "ide-and-code-editor", "terminal-command-line", "hallucination", "diff", "brownfield"],
+    "prompt-engineering": ["prompt", "system-prompt", "few-shot-and-zero-shot", "chain-of-thought", "context-window", "token"],
+    "ai-agents": ["subagent", "browser-agent", "harness", "sandbox", "mcp-model-context-protocol", "prompt-injection"],
+    "mcp-and-tools": ["agent", "harness", "api-application-programming-interface", "api-key", "sandbox", "prompt-injection"],
+    "llm-foundations": ["token", "context-window", "transformer", "attention", "reasoning-model", "open-weight-model"],
+    "machine-learning": ["model", "neural-network", "transformer", "gpu", "post-training", "fine-tuning"],
+    "model-customization": ["post-training", "open-weight-model", "7b-class-model", "gpu", "ram-memory", "model"],
+    "_rag-and-data": "Token was dropped on 2026-09-29: the word is too broad to teach RAG with (the key-concepts census judged it ambiguous).",
+    "rag-and-data": ["retrieval", "context-window", "hallucination", "database"],
+    "ai-evaluation": ["hallucination", "harness", "jailbreaking", "reasoning-model"],
+    "ai-safety-security": ["prompt-injection", "jailbreaking", "sandbox", "egress-data-egress", "coordinated-disclosure", "package"],
+    "programming-foundations": ["programming-language", "bug-and-debugging", "ide-and-code-editor", "terminal-command-line", "git", "repository-repo"],
+    "web-development": ["html", "framework", "server", "localhost", "static-hosting", "api-application-programming-interface"],
+    "software-engineering-practice": ["repository-repo", "commit", "diff", "branch", "pull-request-pr", "brownfield"],
+    "devops-deployment": ["server", "serverless", "static-hosting", "environment-variable", "api-key", "localhost"],
+    "data-and-sql": ["row-level-security", "server", "api-application-programming-interface"],
+    "coding-with-a-disability": ["accessibility", "coding-assistant", "ide-and-code-editor", "terminal-command-line"],
+    "building-accessible-software": ["html", "framework"],
+    "career-and-community": ["open-source", "github", "pull-request-pr", "mooc-massive-open-online-course", "free-tier", "freemium"]
+  },
+  "skills": {
+    "ai-assisted-coding": ["plan-before-you-build", "prompting-and-context", "collaborating-with-ai-and-humans"],
+    "prompt-engineering": ["prompting-and-context"],
+    "_ai-agents": "Re-judged 2026-10-19 after the agent courses and containment tool additions: keep boundary design (103 first-skill rows, lift 1.850) and planning (28, lift 1.886), which teach how to scope and constrain agent work. Prompting remains useful across the Hub but its area lift is now 1.486, below the unchanged 1.5 rule; evaluation is also below that rule, so neither is substituted here.",
+    "ai-agents": ["designing-ai-boundaries", "plan-before-you-build"],
+    "mcp-and-tools": ["designing-ai-boundaries", "prompting-and-context"],
+    "llm-foundations": ["evaluating-ai-outputs", "prompting-and-context"],
+    "machine-learning": ["evaluating-ai-outputs", "asking-good-technical-questions"],
+    "model-customization": ["evaluating-ai-outputs"],
+    "rag-and-data": ["evaluating-ai-outputs", "prompting-and-context"],
+    "ai-evaluation": ["evaluating-ai-outputs"],
+    "ai-safety-security": ["designing-ai-boundaries", "dependency-and-supply-chain-safety", "ai-assisted-code-review"],
+    "programming-foundations": ["debugging-with-ai", "asking-good-technical-questions", "git-and-version-control", "studying-with-ai"],
+    "web-development": ["testing-with-ai", "accessibility"],
+    "software-engineering-practice": ["testing-with-ai", "ai-assisted-code-review", "git-and-version-control", "dependency-and-supply-chain-safety"],
+    "devops-deployment": ["dependency-and-supply-chain-safety"],
+    "data-and-sql": [],
+    "coding-with-a-disability": ["accessibility"],
+    "building-accessible-software": ["accessibility"],
+    "career-and-community": ["asking-good-technical-questions", "collaborating-with-ai-and-humans"]
+  },
+  "partsGuide": {
+    "ai-assisted-coding": {
+      "page": "/docs/handbook/understand/the-tool-landscape",
+      "lead": "What kind of tool each one is, and where its model runs: most send your work to a hosted model, and only local-model tools such as Ollama run one on your own computer."
+    },
+    "ai-agents": {
+      "page": "/docs/handbook/grow/understanding-agents",
+      "lead": "How an agent's loop, tools, notes and permission levels work, before you choose one to run or build."
+    },
+    "llm-foundations": {
+      "page": "/docs/tools/ai-stack/models",
+      "lead": "Which model to use, and whether it runs in a provider's cloud or on your own computer."
+    },
+    "ai-evaluation": {
+      "page": "/docs/tools/evals-observability",
+      "lead": "Which eval or tracing tool fits the question you have, and what each one checks."
+    }
+  },
+  "routeParts": {
+    "web-development": {
+      "page": "/docs/tools/app-builders",
+      "why": "It chooses an app builder by what must survive the prototype; HTML, CSS, JavaScript, frameworks and hosting are the rest of the area."
+    },
+    "devops-deployment": {
+      "page": "/docs/tools/hosting-deployment",
+      "why": "It publishes a project to a public URL; runtimes, model gateways, sandboxes and operations are the rest of the area."
+    },
+    "ai-evaluation": {
+      "page": "/docs/handbook/grow/making-sense-of-benchmarks",
+      "why": "It reads published benchmark scores; writing evals for your own prompts and agents, and tracing what an app did, are the rest of the area."
+    },
+    "model-customization": {
+      "page": "/docs/handbook/understand/how-ai-coding-models-actually-work#how-it-learned-to-follow-instructions",
+      "why": "It is background on how models are tuned to follow instructions, not a route through fine-tuning a model of your own."
+    },
+    "career-and-community": {
+      "page": "/docs/learn/collections/proof-of-learning",
+      "why": "It says which certificates are genuinely free; open-source contribution, communities, jobs and funding are the rest of the area."
+    }
+  }
+}

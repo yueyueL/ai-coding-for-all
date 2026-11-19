@@ -1,0 +1,39 @@
+// This file is not used by "docusaurus start/build" commands.
+// It is here to improve your IDE experience (type-checking, autocompletion...),
+// and can also run the package.json "typecheck" script manually.
+//
+// TypeScript 7 removed `baseUrl` and rejects it even when inherited, so the
+// @docusaurus/tsconfig base is inlined here without it. Re-diff against
+// node_modules/@docusaurus/tsconfig/tsconfig.json on a Docusaurus upgrade.
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "esModuleInterop": true,
+    "jsx": "preserve",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "moduleResolution": "bundler",
+    // src/lib/peopleFilter.ts imports a sibling with its .ts extension so that the
+    // same file resolves under webpack AND under `node --experimental-strip-types`,
+    // which its unit test runs directly. Safe here because noEmit is on.
+    "allowImportingTsExtensions": true,
+    "module": "esnext",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@site/*": ["./*"],
+      "@generated/*": ["./.docusaurus/*"]
+    },
+    "resolveJsonModule": true,
+    "strict": true
+  },
+  "exclude": [
+    ".docusaurus",
+    "build",
+    // tests/tools is the repo's designated scratch space and is gitignored —
+    // every agent brief and CONTRIBUTING point throwaway scripts there. It was
+    // inside the typecheck, so one leftover .ts probe failed `npm run check`
+    // for work that is not part of the project at all.
+    "tests/tools"
+  ]
+}

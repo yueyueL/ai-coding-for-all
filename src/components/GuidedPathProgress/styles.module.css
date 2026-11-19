@@ -1,0 +1,58 @@
+.completion {
+  flex: 1 0 100%;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.completion label {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.completion input {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.completion > span,
+.completion small {
+  display: block;
+  margin-inline-start: 1.65rem;
+  color: var(--hub-muted-text);
+  font-size: 0.82rem;
+}
+
+/* Round 2 (2026-10-27): the step's place, one quiet line above the lesson,
+   and the tick after it (index.tsx). The box and the uppercase position line
+   are gone from the top; the tick keeps its bordered block at the end. */
+.line {
+  margin: 0 0 1.25rem;
+}
+
+.line p {
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+}
+
+.line .stageTitle {
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+}
+
+.end {
+  margin: 2rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-surface);
+}
+
+.end > .completion {
+  padding-top: 0;
+  border-top: 0;
+}

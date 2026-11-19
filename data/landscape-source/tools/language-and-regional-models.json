@@ -1,0 +1,2242 @@
+{
+  "key": "language-and-regional-models",
+  "label": "Models built for a language or region",
+  "group": "models-inference",
+  "intents": {
+    "note": "Grouped by the language a project says it was built for. A general model may still handle your language well, so try it on a few of your own tasks before you choose.",
+    "restLabel": "Other language and regional models",
+    "groups": [
+      {
+        "key": "east-asian",
+        "question": "Find a model built for Japanese, Korean or Chinese",
+        "hint": "Japanese, Korean, and Traditional Chinese as written in Taiwan.",
+        "match": {
+          "track": [
+            "east-asian-language-models"
+          ]
+        },
+        "starts": [
+          "llm-jp-nii"
+        ]
+      },
+      {
+        "key": "south-and-southeast-asian",
+        "question": "Find a model built for an Indian or Southeast Asian language",
+        "hint": "Indian languages, Indonesian, and the languages of Southeast Asia.",
+        "match": {
+          "track": [
+            "south-and-southeast-asian-language-models"
+          ]
+        },
+        "starts": [
+          "sea-lion-ai-singapore"
+        ]
+      },
+      {
+        "key": "european",
+        "question": "Find a model built for a European language",
+        "hint": "Bulgarian, Catalan and Spanish, Finnish, German, Greek, Italian, Polish, Russian, Ukrainian, and the official EU languages.",
+        "match": {
+          "track": [
+            "european-language-models"
+          ]
+        },
+        "starts": [
+          "eurollm-utter-project"
+        ]
+      },
+      {
+        "key": "latin-american",
+        "question": "Find a model built for Latin America",
+        "hint": "Latin American and Caribbean Spanish and Portuguese.",
+        "match": {
+          "track": [
+            "latin-american-language-models"
+          ]
+        },
+        "starts": [
+          "latam-gpt"
+        ]
+      },
+      {
+        "key": "arabic-hebrew-turkish",
+        "question": "Find a model built for Arabic, Hebrew, Turkish or a Turkic language",
+        "hint": "Arabic-English, Hebrew, Turkish and Kazakh model families.",
+        "match": {
+          "track": [
+            "arabic-hebrew-turkish-models"
+          ]
+        },
+        "starts": [
+          "jais-2-inception-mbzuai-and-cerebras"
+        ]
+      },
+      {
+        "key": "african",
+        "question": "Find a model built for an African language",
+        "hint": "Hausa, Igbo, Yoruba, Luganda and other languages of Nigeria, Uganda and the wider continent.",
+        "match": {
+          "track": [
+            "african-language-models"
+          ]
+        },
+        "starts": [
+          "sunflower-sunbird-ai"
+        ]
+      },
+      {
+        "key": "many-languages",
+        "question": "Use a model family built to cover many languages",
+        "hint": "Families whose stated aim is broad language coverage, including languages with little training data.",
+        "match": {
+          "track": [
+            "many-language-models"
+          ]
+        },
+        "starts": [
+          "aya-cohere-labs"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "rakuten-ai-models",
+      "name": "Rakuten AI (Rakuten Group)",
+      "homepage": "https://huggingface.co/Rakuten",
+      "summary": "Apache-2.0 Japanese-English model weights from Rakuten Group, from a 2B edge variant up to a 671B mixture-of-experts.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://huggingface.co/Rakuten/RakutenAI-3.0",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "modelOpenness": "open-weights",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://huggingface.co/Rakuten",
+        "repository": "https://huggingface.co/Rakuten/RakutenAI-3.0"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The RakutenAI-3.0 card states the model is licensed under Apache License, Version 2.0, and the page shows no download gate or country condition.",
+          "url": "https://huggingface.co/Rakuten/RakutenAI-3.0",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "RakutenAI-3.0 is a mixture-of-experts model with 671B total parameters, 37B active per token and a 128K context length.",
+          "url": "https://huggingface.co/Rakuten/RakutenAI-3.0",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply all inference hardware; the 671B mixture-of-experts needs substantial accelerator memory. The organisation page lists weights only, with no hosted API or compute grant.",
+          "url": "https://huggingface.co/Rakuten",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "east-asian-language-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "llm-jp-nii",
+      "name": "LLM-jp (NII)",
+      "homepage": "https://llm-jp.nii.ac.jp/en/",
+      "summary": "Japanese-English open-model project: LLM-jp 4.1 adds tool calling, Apache-2.0 thinking-model weights and released post-training datasets.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://huggingface.co/llm-jp/llm-jp-4.1-8b-thinking",
+        "checked": "2026-10-20"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://github.com/llm-jp/llm-jp-4-cookbook",
+        "repository": "https://huggingface.co/llm-jp"
+      },
+      "linksChecked": "2026-10-20",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The 28 September 2026 release provides 8B and 33B dense Thinking models plus a 32B-A3B mixture-of-experts model under Apache-2.0, with improved tool calling. The release includes SFT and model-specific DPO datasets.",
+          "url": "https://llmc.nii.ac.jp/topics/llm-jp-4-1/",
+          "checked": "2026-10-20"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The cookbook's Python routes need Python 3.13+, trust_remote_code and bundled tokenizer/parsers; llama.cpp uses GGUF separately. Choose a supported runtime before downloading weights. Its recorded GPU setup is a test environment, not a memory minimum.",
+          "url": "https://github.com/llm-jp/llm-jp-4-cookbook",
+          "checked": "2026-10-20"
+        },
+        {
+          "kind": "application",
+          "value": "Use the cookbook's bundled tokenizer and parsers; openai-harmony token IDs differ. Tool-call examples generate a request; the caller still decides whether and how to execute the proposed function.",
+          "url": "https://github.com/llm-jp/llm-jp-4-cookbook",
+          "checked": "2026-10-20"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The release announcement describes a separate mdx-MaaS experimental API/chat service mainly for researchers. Downloadable weights do not establish eligibility, open intake or free compute on that hosted service; check its current application conditions.",
+          "url": "https://llmc.nii.ac.jp/topics/llm-jp-4-1/",
+          "checked": "2026-10-20"
+        },
+        {
+          "kind": "commitment",
+          "value": "The publisher targets research and development and advises against deploying these checkpoints directly in production services. Post-training does not establish accuracy or safety for your application; evaluate them on that use case.",
+          "url": "https://huggingface.co/llm-jp/llm-jp-4.1-8b-thinking",
+          "checked": "2026-10-20"
+        }
+      ],
+      "track": "east-asian-language-models",
+      "costNote": "Weights are free; you supply inference hardware. The separately announced research API/chat pilot is not a general free-hosting offer."
+    },
+    {
+      "kind": "map-only",
+      "id": "swallow-llm",
+      "name": "Swallow LLM",
+      "homepage": "https://swallow-llm.github.io/index.en.html",
+      "links": {
+        "documentation": "https://swallow-llm.github.io/index.en.html"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Japanese publicly funded open-weight model family released under Apache 2.0, with training recipes and data published.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://swallow-llm.github.io/index.en.html",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The project publishes the recipes, training data and experimental results needed to build the models, not only the weights, and states it adopts licences with as few usage restrictions as possible.",
+          "url": "https://swallow-llm.github.io/index.en.html",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Models are downloadable without gating from the project's model hub organisation, where recent releases carry the Apache 2.0 licence.",
+          "url": "https://huggingface.co/tokyotech-llm",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "region",
+          "value": "Led by laboratories at the Institute of Science Tokyo with Japan's national industrial science institute, subsidised by NEDO and trained on the TSUBAME supercomputer.",
+          "url": "https://swallow-llm.github.io/index.en.html",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "east-asian-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "sarashina2-2-instruct",
+      "name": "Sarashina2.2",
+      "homepage": "https://huggingface.co/sbintuitions/sarashina2.2-3b-instruct-v0.1",
+      "links": {
+        "documentation": "https://huggingface.co/sbintuitions/sarashina2.2-3b-instruct-v0.1"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Japanese open-weight instruction model family from SB Intuitions, including a documented 3B model and local inference examples.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://huggingface.co/sbintuitions/sarashina2.2-3b-instruct-v0.1",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Three sizes from 0.5 to 3 billion parameters, with a loading snippet on the card, so it runs locally or on a free notebook tier.",
+          "url": "https://huggingface.co/sbintuitions/sarashina2.2-3b-instruct-v0.1",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "This model is MIT licensed and not gated. Check the specific model you download rather than the organisation: a sibling text-to-speech model in the same account carries a non-commercial licence instead.",
+          "url": "https://huggingface.co/sbintuitions/sarashina2.2-3b-instruct-v0.1",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "east-asian-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "plamo-2-1b",
+      "name": "PLaMo 2 1B",
+      "homepage": "https://huggingface.co/pfnet/plamo-2-1b",
+      "links": {
+        "documentation": "https://huggingface.co/pfnet/plamo-2-1b"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Small Japanese open-weight base model on a hybrid architecture, Apache 2.0, intended as a fine-tuning target.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://huggingface.co/pfnet/plamo-2-1b",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "One billion parameters covering Japanese and English on a hybrid state-space and sliding-window-attention architecture.",
+          "url": "https://huggingface.co/pfnet/plamo-2-1b",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The card states this model has not been instruction-tuned for chat or downstream tasks, so it is something to fine-tune rather than something to talk to. Larger siblings carry a more restrictive community licence, making this the permissively licensed one.",
+          "url": "https://huggingface.co/pfnet/plamo-2-1b",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "east-asian-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "exaone-lg-ai-research",
+      "name": "EXAONE (LG AI Research)",
+      "homepage": "https://www.lgresearch.ai/exaone",
+      "summary": "LG AI Research's EXAONE open-weight models: downloadable, but the licence permits research and education only, not commercial use.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://huggingface.co/LGAI-EXAONE"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The EXAONE AI Model License Agreement 1.2 - NC permits use \"solely for research and educational purposes\"; section 3.1 states the licensee \"is expressly prohibited from using the Model, Derivatives, or Output for any commercial purposes\".",
+          "url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "EXAONE 4.5 is a 33B multimodal model — a 31.7B language model plus a 1.29B vision encoder — covering six languages, with weights on the LG AI Research Hugging Face organisation.",
+          "url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "The product page links weights on Hugging Face, a hosted EXAONE Showroom at showroom.exaone.ai, and a technical report on arXiv; enquiries go to contact_us@lgresearch.ai.",
+          "url": "https://www.lgresearch.ai/exaone",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "east-asian-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "hyperclova-x-seed",
+      "name": "HyperCLOVA X SEED (NAVER Cloud)",
+      "homepage": "https://huggingface.co/naver-hyperclovax",
+      "summary": "NAVER Cloud's open-weight Korean-and-English HyperCLOVA X SEED models, commercially usable below a 10-million-user threshold.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://huggingface.co/naver-hyperclovax"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The HyperCLOVA X SEED Model License grants a royalty-free right to use, modify and distribute, but section 4 requires a separate NAVER licence if the product exceeds 10 million monthly active users or \"directly competes with any product and service provided by NAVER\".",
+          "url": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "HyperCLOVAX-SEED-Think-14B is a 14.74B-parameter Korean-and-English reasoning model with a 32,000-token context, published by the NAVER Cloud HyperCLOVA X team.",
+          "url": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The licence also carries attribution duties: products built on the model must display \"Powered by HyperCLOVA X\" and, where built on model outputs, carry \"HyperCLOVA X\" in the product name, alongside Acceptable Use Policy compliance.",
+          "url": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "The model card documents Transformers and vLLM deployment, ChatML formatting, function calling, and reasoning modes that can be forced, skipped or selected automatically.",
+          "url": "https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-14B",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "east-asian-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "kanana-2-instruct",
+      "name": "Kanana 2",
+      "homepage": "https://huggingface.co/kakaocorp/kanana-2-30b-a3b-instruct",
+      "links": {
+        "documentation": "https://huggingface.co/kakaocorp/kanana-2-30b-a3b-instruct"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Korean open-weight model built for agentic use, downloadable under its own licence rather than an open-source one.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://huggingface.co/kakaocorp/kanana-2-30b-a3b-instruct",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "ai-agents",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Built for agentic AI with improvements to tool calling, complex instruction following and reasoning, supporting Korean, English, Japanese, Chinese, Thai and Vietnamese, with a 32,768-token context.",
+          "url": "https://huggingface.co/kakaocorp/kanana-2-30b-a3b-instruct",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Released under the Kanana License, not an open-source licence. You may use it in your own services, but a separate commercial licence is required above 10 million monthly active users or to resell it as an API, and redistribution must display an attribution notice.",
+          "url": "https://huggingface.co/kakaocorp/kanana-2-30b-a3b-instruct",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Reports describing this model as Apache 2.0 are wrong; the model card and licence file both say Kanana License.",
+          "url": "https://huggingface.co/kakaocorp/kanana-2-30b-a3b-instruct",
+          "checked": "2026-08-29"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:kanana-safeguard"
+      ],
+      "track": "east-asian-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "skt-ax-4-light",
+      "name": "A.X 4.0 Light",
+      "homepage": "https://huggingface.co/skt/A.X-4.0-Light",
+      "links": {
+        "documentation": "https://huggingface.co/skt/A.X-4.0-Light"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Korean open-weight model at 7 billion parameters, Apache 2.0, sized to run on a single consumer GPU.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://huggingface.co/skt/A.X-4.0-Light",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Seven billion parameters covering Korean and English. The developer reports it uses about a third fewer tokens than a common commercial model for the same Korean input, which matters directly if you are paying per token.",
+          "url": "https://huggingface.co/skt/A.X-4.0-Light",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache 2.0 and not gated. Published by SK Telecom's AI model lab.",
+          "url": "https://huggingface.co/skt/A.X-4.0-Light",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "east-asian-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "llama-breeze2-mediatek-research",
+      "name": "Llama-Breeze2 (MediaTek Research)",
+      "homepage": "https://huggingface.co/MediaTek-Research/Llama-Breeze2-8B-Instruct",
+      "summary": "Traditional-Chinese instruction model for Taiwan from MediaTek Research, released under the Llama 3.2 Community License.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://huggingface.co/MediaTek-Research/Llama-Breeze2-8B-Instruct",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "modelOpenness": "open-weights",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://huggingface.co/MediaTek-Research/Llama-Breeze2-8B-Instruct"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The card states \"Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright (c) Meta Platforms, Inc.\" The page is not gated, and Meta's licence terms apply on top.",
+          "url": "https://huggingface.co/MediaTek-Research/Llama-Breeze2-8B-Instruct",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The 8B instruct model is tuned for Traditional Chinese as used in Taiwan. The same publisher also lists Breeze-ASR speech models and Breeze-Guard moderation models.",
+          "url": "https://huggingface.co/MediaTek-Research",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply the serving hardware and read the Llama 3.2 Community License before commercial use. The checked card offers no hosted endpoint, API key or compute credit.",
+          "url": "https://huggingface.co/MediaTek-Research/Llama-Breeze2-8B-Instruct",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "east-asian-language-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "taide-models",
+      "name": "TAIDE",
+      "homepage": "https://taide.tw/",
+      "summary": "Taiwanese government-funded open-weight models for Traditional Chinese, published with a stated licensing provenance for their training text.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://taide.tw/",
+        "checked": "2026-08-29"
+      },
+      "links": {
+        "documentation": "https://huggingface.co/taide"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The project's own download page names nine released models under its two community licences, covering Llama and Gemma derivatives for Traditional Chinese.",
+          "url": "https://taide.tw/public/download-model",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The project states that the text used to train the models was legally licensed from government bodies and private publishers, which is an unusually specific provenance claim for an open model.",
+          "url": "https://taide.tw/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "region",
+          "value": "Directed by Taiwan's National Science and Technology Council and run by NARLabs.",
+          "url": "https://taide.tw/",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "east-asian-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "llama-3-taiwan",
+      "name": "Llama-3-Taiwan",
+      "homepage": "https://huggingface.co/yentinglin/Llama-3-Taiwan-8B-Instruct",
+      "links": {
+        "documentation": "https://huggingface.co/yentinglin/Llama-3-Taiwan-8B-Instruct"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Traditional Mandarin open-weight model from a Taiwanese university lab, with function calling support.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://huggingface.co/yentinglin/Llama-3-Taiwan-8B-Instruct",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Fine-tuned on Traditional Mandarin and English text spanning general knowledge and legal, manufacturing, medical and electronics domains, with function calling among its listed capabilities. Available at 8 and 70 billion parameters.",
+          "url": "https://huggingface.co/yentinglin/Llama-3-Taiwan-8B-Instruct",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Downloadable without gating under the Llama 3 Community License, which is not an open-source licence.",
+          "url": "https://huggingface.co/yentinglin/Llama-3-Taiwan-8B-Instruct",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "region",
+          "value": "From a National Taiwan University natural-language lab, with compute donated by a group of Taiwanese companies and hospitals.",
+          "url": "https://huggingface.co/yentinglin/Llama-3-Taiwan-8B-Instruct",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "east-asian-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "krutrim-2-instruct",
+      "name": "Krutrim-2 (Krutrim AI Labs)",
+      "homepage": "https://huggingface.co/krutrim-ai-labs",
+      "summary": "Indic-and-English instruct model weights from Ola's Krutrim AI Labs, released under the Krutrim Community License.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://huggingface.co/krutrim-ai-labs/Krutrim-2-instruct",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "modelOpenness": "open-weights",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://huggingface.co/krutrim-ai-labs/Krutrim-2-instruct"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The card states \"This code repository and the model weights are licensed under the Krutrim Community License.\" No download gate is shown; read that licence before commercial use.",
+          "url": "https://huggingface.co/krutrim-ai-labs/Krutrim-2-instruct",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Krutrim-2-instruct is described as natively multilingual across 13 languages, covering Indic languages and English with attention to Indian cultural context.",
+          "url": "https://huggingface.co/krutrim-ai-labs/Krutrim-2-instruct",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply all inference hardware and the serving stack. The organisation page lists model weights only; no hosted endpoint, API key or cloud credit is offered with them.",
+          "url": "https://huggingface.co/krutrim-ai-labs",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "south-and-southeast-asian-language-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "sarvam-models",
+      "name": "Sarvam models (Sarvam AI)",
+      "homepage": "https://huggingface.co/sarvamai",
+      "links": {
+        "documentation": "https://huggingface.co/sarvamai/sarvam-30b"
+      },
+      "linksChecked": "2026-11-01",
+      "summary": "Sarvam AI's Apache-2.0 open-weight mixture-of-experts models for 22 Indian languages: Sarvam-30B and the larger Sarvam-105B.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://huggingface.co/sarvamai/sarvam-30b",
+        "checked": "2026-11-01"
+      },
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A mixture-of-experts model with 2.4 billion active non-embedding parameters, described by its authors as designed for practical deployment, covering 22 Indian languages.",
+          "url": "https://huggingface.co/sarvamai/sarvam-30b",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache 2.0 and not gated. This is the open-weights model, which is a different thing from the same company's API credits.",
+          "url": "https://huggingface.co/sarvamai/sarvam-30b",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Sarvam-105B, a mixture-of-experts model with 10.3B active parameters, is the larger Apache-2.0 sibling, aimed at agentic tasks, mathematics and coding; download it from Hugging Face.",
+          "url": "https://huggingface.co/sarvamai/sarvam-105b/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "On Sarvam's API, sarvam-105b costs ₹15 per million input tokens and ₹60 per million output tokens; the hosted Sarvam 30B endpoint is listed as deprecated.",
+          "url": "https://docs.sarvam.ai/api/token-factory/models",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "south-and-southeast-asian-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "bharatgen-param-1",
+      "name": "BharatGen Param-1",
+      "homepage": "https://huggingface.co/bharatgenai/Param-1-2.9B-Instruct",
+      "links": {
+        "documentation": "https://huggingface.co/bharatgenai/Param-1-2.9B-Instruct"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Publicly funded Indian open-weight model trained from scratch in English and Hindi.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://huggingface.co/bharatgenai/Param-1-2.9B-Instruct",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A bilingual model trained from scratch in English and Hindi, published as an early supervised fine-tuned checkpoint for research, experimentation and open-source contribution.",
+          "url": "https://huggingface.co/bharatgenai/Param-1-2.9B-Instruct",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Not gated, with no agreement to accept before downloading. The licence is stated twice and inconsistently: the card's metadata says Apache 2.0 while its body says MIT, and the repository holds no licence file. Check before you rely on either.",
+          "url": "https://huggingface.co/bharatgenai/Param-1-2.9B-Instruct",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "region",
+          "value": "From a foundation hosted at IIT Bombay, with India's science and electronics ministries listed as partners.",
+          "url": "https://huggingface.co/bharatgenai/Param-1-2.9B-Instruct",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "south-and-southeast-asian-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "sea-lion-ai-singapore",
+      "name": "SEA-LION (AI Singapore)",
+      "homepage": "https://sea-lion.ai/",
+      "summary": "AI Singapore model family for Southeast Asian languages, with model-specific weights, documentation, a browser playground and a rate-limited trial API.",
+      "cost": "free-tier",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://docs.sea-lion.ai/guides/inferencing/api",
+        "checked": "2026-08-12"
+      },
+      "topics": [
+        "llm-foundations",
+        "ai-safety-security"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Weights and model cards are public, but exact licences follow each base model.",
+          "url": "https://docs.sea-lion.ai/",
+          "checked": "2026-08-12"
+        }
+      ],
+      "links": {
+        "documentation": "https://docs.sea-lion.ai/",
+        "privacy": "https://sea-lion.ai/privacy-policy/"
+      },
+      "linksChecked": "2026-08-12",
+      "lifecycle": "open",
+      "modelOpenness": "unknown",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "sharesDomainWith": [
+        "map-only:sea-guard"
+      ],
+      "track": "south-and-southeast-asian-language-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "sahabat-ai-goto",
+      "name": "Sahabat-AI (GoTo)",
+      "homepage": "https://huggingface.co/GoToCompany",
+      "summary": "Indonesian-language model weights from GoTo with Indosat and AI Singapore, released under the Llama 3.1 Community License.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://huggingface.co/GoToCompany/Llama-Sahabat-AI-v2-70B-IT",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "modelOpenness": "open-weights",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://huggingface.co/GoToCompany/Llama-Sahabat-AI-v2-70B-IT"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The card names the Llama 3.1 Community License and shows no download gate. Meta's licence terms apply on top of the publisher's, so read both before commercial use.",
+          "url": "https://huggingface.co/GoToCompany/Llama-Sahabat-AI-v2-70B-IT",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The 70B instruct model states support for English, Indonesian, Javanese, Sundanese, Batak Toba and Balinese.",
+          "url": "https://huggingface.co/GoToCompany/Llama-Sahabat-AI-v2-70B-IT",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "region",
+          "value": "Published by PT GoTo Gojek Tokopedia Tbk, co-initiated with Indosat Ooredoo Hutchison and co-developed with AI Singapore. The publisher's location is not a reader eligibility rule.",
+          "url": "https://huggingface.co/GoToCompany/Llama-Sahabat-AI-v2-70B-IT",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply the accelerator memory and serving stack for a 70B model. The checked organisation and model pages offer no hosted endpoint, API key or compute credit.",
+          "url": "https://huggingface.co/GoToCompany",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "south-and-southeast-asian-language-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "salamandra-bsc",
+      "name": "Salamandra (Barcelona Supercomputing Center)",
+      "homepage": "https://huggingface.co/BSC-LT",
+      "summary": "Apache-2.0 open-weight models from Barcelona Supercomputing Center, trained on 35 European languages and 92 programming languages.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://huggingface.co/BSC-LT/salamandra-7b-instruct",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://huggingface.co/BSC-LT"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The model card states release under the \"Apache License, Version 2.0\" and support for 35 European languages plus 92 programming languages. The family ships 2B, 7B and 40B sizes in base and instruction-tuned form, plus vision and translation variants.",
+          "url": "https://huggingface.co/BSC-LT/salamandra-7b-instruct",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Instruction tuning focused on Catalan, English and Spanish; the card states that performance in the other Iberian languages present in the training data is not guaranteed.",
+          "url": "https://huggingface.co/BSC-LT/salamandra-7b-instruct",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "The card gives runnable examples for Transformers, vLLM and SGLang, a ChatML chat template, and an 8,192-token context window on the 7.77B-parameter 7B instruct model, with a technical report and evaluation tables.",
+          "url": "https://huggingface.co/BSC-LT/salamandra-7b-instruct",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "european-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "eurollm-utter-project",
+      "name": "EuroLLM",
+      "homepage": "https://eurollm.io/",
+      "summary": "Apache-2.0 open-weight multilingual models from an EU-funded consortium, covering 35 languages including all 24 EU official languages.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://huggingface.co/utter-project/EuroLLM-9B-Instruct",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "modelOpenness": "open-weights",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://huggingface.co/utter-project",
+        "documentation": "https://huggingface.co/utter-project/EuroLLM-9B-Instruct"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The 9B instruct card names the Apache License 2.0 and lists 35 languages, every EU official language plus Arabic, Chinese, Hindi, Japanese, Korean, Norwegian, Russian, Turkish and Ukrainian; the checkpoint is 9.15B parameters.",
+          "url": "https://huggingface.co/utter-project/EuroLLM-9B-Instruct",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The project page lists EuroLLM-22B, 9B and 1.7B released weights, names Horizon Europe, the European Research Council and EuroHPC as backers, and states training ran on the MareNostrum 5 supercomputer.",
+          "url": "https://eurollm.io/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Weights are published by the UTTER Horizon Europe consortium organisation, which lists 41 models; members named there include Universiteit van Amsterdam, Instituto de Telecomunicacoes, University of Edinburgh, NAVER LABS Europe and Unbabel.",
+          "url": "https://huggingface.co/utter-project",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "european-language-models",
+      "landmark": "Apache-2.0 weights at 1.7B, 9B and 22B for every EU official language plus Arabic, Chinese, Hindi, Ukrainian and others.",
+      "recommendedFor": "Building on an open model that handles a European language other than English",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "teuken-7b-instruct",
+      "name": "Teuken-7B",
+      "homepage": "https://huggingface.co/openGPT-X/Teuken-7B-instruct-commercial-v0.4",
+      "links": {
+        "documentation": "https://huggingface.co/openGPT-X/Teuken-7B-instruct-commercial-v0.4"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "German publicly funded open-weight model covering all 24 official EU languages, released under Apache 2.0.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://huggingface.co/openGPT-X/Teuken-7B-instruct-commercial-v0.4",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "european-language-models",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A seven-billion-parameter instruction model trained across the European Union's official languages, published by a German public research consortium.",
+          "url": "https://huggingface.co/openGPT-X/Teuken-7B-instruct-commercial-v0.4",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache 2.0 and not gated: the weights download without an account. Note the two variants — this is the commercial one; the research variant carries a more restrictive licence.",
+          "url": "https://huggingface.co/openGPT-X/Teuken-7B-instruct-commercial-v0.4",
+          "checked": "2026-08-29"
+        }
+      ],
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "poro-34b",
+      "name": "Poro-34B",
+      "homepage": "https://huggingface.co/LumiOpen/Poro-34B",
+      "links": {
+        "documentation": "https://huggingface.co/LumiOpen/Poro-34B"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Finnish publicly funded open-weight model trained on Finnish, English and a large share of source code.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://huggingface.co/LumiOpen/Poro-34B",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "european-language-models",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A 34-billion-parameter model whose training data deliberately includes a large proportion of source code alongside Finnish and English.",
+          "url": "https://huggingface.co/LumiOpen/Poro-34B",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache 2.0 and not gated; the weights download anonymously.",
+          "url": "https://huggingface.co/LumiOpen/Poro-34B",
+          "checked": "2026-08-29"
+        }
+      ],
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "llama-poro-2-8b",
+      "name": "Llama-Poro-2-8B",
+      "homepage": "https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Instruct",
+      "links": {
+        "documentation": "https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Instruct"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Finnish and English eight-billion-parameter instruction model from LumiOpen, distributed under Llama terms for configurable inference runtimes.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Instruct",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "european-language-models",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "An eight-billion-parameter instruction model from the same Finnish public project as the larger Poro, sized to run without a datacentre.",
+          "url": "https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Instruct",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Not gated, but released under the Llama community licence rather than an open-source one — read its terms before building on it.",
+          "url": "https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Instruct",
+          "checked": "2026-08-29"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:poro-34b"
+      ],
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "bielik-11b",
+      "name": "Bielik-11B",
+      "homepage": "https://huggingface.co/speakleash/Bielik-11B-v2.3-Instruct",
+      "links": {
+        "documentation": "https://huggingface.co/speakleash/Bielik-11B-v2.3-Instruct"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Eleven-billion-parameter Polish instruction model from an open-science collective rather than a company, Apache 2.0 licensed and not gated.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://huggingface.co/speakleash/Bielik-11B-v2.3-Instruct",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "european-language-models",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "An eleven-billion-parameter Polish instruction model, published by an open-science collective rather than a company.",
+          "url": "https://huggingface.co/speakleash/Bielik-11B-v2.3-Instruct",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache 2.0 and not gated.",
+          "url": "https://huggingface.co/speakleash/Bielik-11B-v2.3-Instruct",
+          "checked": "2026-08-29"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:bielik-guard"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "minerva-7b",
+      "name": "Minerva-7B",
+      "homepage": "https://huggingface.co/sapienzanlp/Minerva-7B-instruct-v1.0",
+      "links": {
+        "documentation": "https://huggingface.co/sapienzanlp/Minerva-7B-instruct-v1.0"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Italian open-weight model trained from scratch on Italian and English by a public university group.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://huggingface.co/sapienzanlp/Minerva-7B-instruct-v1.0",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "european-language-models",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A seven-billion-parameter instruction model trained from scratch on Italian and English by a university natural-language group.",
+          "url": "https://huggingface.co/sapienzanlp/Minerva-7B-instruct-v1.0",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache 2.0 and not gated.",
+          "url": "https://huggingface.co/sapienzanlp/Minerva-7B-instruct-v1.0",
+          "checked": "2026-08-29"
+        }
+      ],
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "jais-2-inception-mbzuai-and-cerebras",
+      "name": "Jais 3 (Inception42, MBZUAI's IFM and Cerebras)",
+      "homepage": "https://huggingface.co/inception42",
+      "summary": "Arabic-English open-weight models for assistant and agent work, from a 0.9B dense model to a 375B mixture-of-experts, released under Apache 2.0.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/inception42/Jais-3-7B",
+        "checked": "2026-10-18"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "arabic-hebrew-turkish-models",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Jais 3 is the third generation of the Jais Arabic-English family: dense models at 0.9B, 3.7B, 7B and 32B, plus mixture-of-experts models at 36B (4B active) and 375B (23B active).",
+          "url": "https://huggingface.co/inception42",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Jais-3-7B card carries Apache-2.0 license metadata, and the repository shows no access request or country condition.",
+          "url": "https://huggingface.co/inception42/Jais-3-7B",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "application",
+          "value": "IFM publishes GGUF builds for llama.cpp, from 0.67 GB for the 0.9B at Q4_K_M, and MLX builds for Apple silicon. The card says support for the K2 Horizon architecture is merged into llama.cpp: use a recent build, build from master or wait for the next official release.",
+          "url": "https://huggingface.co/IFM/Jais-3-0.9B-GGUF",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The 7B card gives a 512K context window. Its Transformers and vLLM examples pass trust_remote_code, which lets the repository's own model code run, and its validated SGLang recipe is BF16 with TP=1 on a single H100 node.",
+          "url": "https://huggingface.co/inception42/Jais-3-7B",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "commitment",
+          "value": "The 7B card credits the IFM, Inception42 and Cerebras teams, links W&B training logs and keeps its CPT, Cooldown, FTPO and SFT checkpoints as repository branches; the technical report and code repository are listed as coming soon.",
+          "url": "https://huggingface.co/inception42/Jais-3-7B",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "region",
+          "value": "Inception42, which publishes the weights, describes itself as a G42 company based in Abu Dhabi, UAE. Its card says earlier releases, including Jais 2 and the original Jais-13B and Jais-30B, remain available on Hugging Face.",
+          "url": "https://huggingface.co/inception42",
+          "checked": "2026-10-18"
+        }
+      ],
+      "openness": "open-source",
+      "modelOpenness": "open-weights",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://huggingface.co/inception42",
+        "repository": "https://huggingface.co/inception42/Jais-3-7B"
+      },
+      "linksChecked": "2026-10-18"
+    },
+    {
+      "kind": "map-only",
+      "id": "allam-7b-instruct-preview",
+      "name": "ALLaM (SDAIA / NCAI)",
+      "homepage": "https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview",
+      "summary": "Arabic-English open-weight model trained from scratch by Saudi Arabia's national AI centre at SDAIA, published under Apache 2.0.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "arabic-hebrew-turkish-models",
+      "modelOpenness": "open-weights",
+      "license": "Apache-2.0",
+      "links": {
+        "repository": "https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Developed by the National Center for Artificial Intelligence at the Saudi Data and AI Authority, Saudi Arabia's national data and AI authority.",
+          "url": "https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Bilingual by construction: pretrained on 4T English tokens followed by 1.2T mixed Arabic and English tokens, intended to add Arabic without losing English capability.",
+          "url": "https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The model card says to see the LICENSE file, but the repository file tree carries no LICENSE; the repository is tagged apache-2.0 and is not gated.",
+          "url": "https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview/tree/main",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "application",
+          "value": "Published as version 7b-alpha-v1.27.2.25 (revision v1, old release) and 7b-alpha-v2.33.0.30 (revision v2, newest); the card's code samples still load the model as ALLaM-AI/ALLaM-7B-Instruct-preview.",
+          "url": "https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview",
+          "checked": "2026-09-02"
+        }
+      ],
+      "openness": "open-source"
+    },
+    {
+      "kind": "map-only",
+      "id": "kumru-2b-vngrs",
+      "name": "Kumru-2B (VNGRS)",
+      "homepage": "https://huggingface.co/vngrs-ai/Kumru-2B",
+      "summary": "VNGRS Turkish two-billion-parameter open-weight language model trained from scratch and published under Apache-2.0.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/vngrs-ai/Kumru-2B",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "arabic-hebrew-turkish-models",
+      "modelOpenness": "open-weights",
+      "license": "Apache-2.0",
+      "links": {
+        "repository": "https://huggingface.co/vngrs-ai/Kumru-2B"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Kumru-2B is the lightweight open-source version of Kumru LLM, developed for Turkish from scratch by VNGRS.",
+          "url": "https://huggingface.co/vngrs-ai/Kumru-2B",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The card lists Apache 2.0 and the ungated weights download without an access request or account approval.",
+          "url": "https://huggingface.co/vngrs-ai/Kumru-2B",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The card shows 2B parameters in BF16 and an 8,192-token native context; this is the instruct build, with a pretrained base linked separately.",
+          "url": "https://huggingface.co/vngrs-ai/Kumru-2B",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "region",
+          "value": "The card declares Turkish and says the model was pretrained from scratch on a cleaned, deduplicated 500 GB corpus for 300B tokens with a Turkish tokenizer.",
+          "url": "https://huggingface.co/vngrs-ai/Kumru-2B",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "open-source"
+    },
+    {
+      "kind": "map-only",
+      "id": "ytu-cosmos-turkish-models",
+      "name": "COSMOS Turkish models (Yıldız Technical University)",
+      "homepage": "https://huggingface.co/ytu-ce-cosmos",
+      "summary": "Turkish model collection from Yıldız Technical University COSMOS, including generative language models, encoders and retrieval components.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/ytu-ce-cosmos/Turkish-Llama-8b-Instruct-v0.1",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "arabic-hebrew-turkish-models",
+      "links": {
+        "documentation": "https://huggingface.co/ytu-ce-cosmos"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Cosmos Research Group of Yıldız Technical University's Computer Engineering Department publishes 45 models and 11 datasets on Hugging Face.",
+          "url": "https://huggingface.co/ytu-ce-cosmos",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "application",
+          "value": "Its Turkish Llama 8B Instruct card describes full fine-tuning of Meta-Llama-3-8B-Instruct on a 30 GB Turkish dataset and provides runnable Transformers examples.",
+          "url": "https://huggingface.co/ytu-ce-cosmos/Turkish-Llama-8b-Instruct-v0.1",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The model card credits Türkiye's National Center for High Performance Computing under two grants and Cloud TPUs from Google's TPU Research Cloud.",
+          "url": "https://huggingface.co/ytu-ce-cosmos/Turkish-Llama-8b-Instruct-v0.1",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Alongside Llama and Gemma chat models, the group publishes ModernBERT-TR base, embedding, reranker, token-classification and text-classification variants.",
+          "url": "https://huggingface.co/ytu-ce-cosmos",
+          "checked": "2026-09-01"
+        }
+      ],
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "dictalm-hebrew-models",
+      "name": "DictaLM (DICTA — The Israel Center for Text Analysis)",
+      "homepage": "https://huggingface.co/dicta-il",
+      "summary": "Israel's open-weight Hebrew LLM line from non-profit DICTA: Apache-2.0 base, instruct and thinking models from 1.7B to 24B, plus Hebrew BERT models.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/dicta-il/DictaLM-3.0-24B-Base",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "arabic-hebrew-turkish-models",
+      "modelOpenness": "open-weights",
+      "license": "Apache-2.0",
+      "links": {
+        "repository": "https://huggingface.co/dicta-il/DictaLM-3.0-24B-Base"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "DictaLM-3.0-24B-Base is an Apache-2.0 model trained on Hebrew and English text and initialised from Mistral-Small-3.1-24B-Base-2503.",
+          "url": "https://huggingface.co/dicta-il/DictaLM-3.0-24B-Base",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "application",
+          "value": "DictaLM 3.0 ships as 1.7B (Base, Instruct, Thinking), Nemotron-12B (Base, Instruct) and 24B (Base, Thinking), with FP8, W4A16 and GGUF builds.",
+          "url": "https://huggingface.co/models?author=dicta-il&search=DictaLM-3.0",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "region",
+          "value": "Published by DICTA: The Israel Center for Text Analysis, an Israel-based non-profit; its Hugging Face page lists models, datasets and Spaces.",
+          "url": "https://huggingface.co/dicta-il",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The previous 7B DictaLM 2.0 instruct model remains published under Apache 2.0 and downloads without an access request.",
+          "url": "https://huggingface.co/dicta-il/dictalm2.0-instruct",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "open-source"
+    },
+    {
+      "kind": "map-only",
+      "id": "aya-cohere-labs",
+      "name": "Aya (Cohere Labs)",
+      "homepage": "https://cohere.com/research/aya",
+      "links": {
+        "documentation": "https://cohere.com/research/aya"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Cohere Labs' openly licensed multilingual model and dataset family, now led by 3.35B-parameter Tiny Aya variants covering more than 70 languages.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://cohere.com/research/aya",
+        "checked": "2026-08-05"
+      },
+      "topics": [
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Global researchers and developers can follow the official model and dataset download links; individual repositories state their own licenses and account terms.",
+          "url": "https://cohere.com/research/aya",
+          "checked": "2026-08-05"
+        },
+        {
+          "kind": "region",
+          "value": "Global; Tiny Aya includes Global and region-tuned Earth, Fire and Water variants, and the wider Aya family reaches 101 languages.",
+          "url": "https://cohere.com/research/aya",
+          "checked": "2026-08-05"
+        },
+        {
+          "kind": "benefit",
+          "value": "Openly licensed multilingual models and datasets; Tiny Aya is a 3.35B-parameter family covering more than 70 languages.",
+          "url": "https://cohere.com/research/aya",
+          "checked": "2026-08-05"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/opportunities/model-apis/cohere",
+        "map-only:cohere-labs-catalyst-grants",
+        "map-only:cohere-labs-open-science-community",
+        "map-only:cohere-llm-university",
+        "map-only:cohere-labs-scholars-program"
+      ],
+      "track": "many-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "apertus",
+      "name": "Apertus",
+      "homepage": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B",
+      "summary": "Apache-2.0 Swiss model family with open weights, data and training details; v1.5 adds multimodal input, reasoning, tool use and 262k context.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B",
+        "checked": "2026-08-08"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "documentation": "https://www.cscs.ch/science/computer-science-hpc/2026/apertus-15-building-the-next-generation-of-open-ai-infrastructure",
+        "repository": "https://github.com/swiss-ai"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "llm-foundations",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Global developers and researchers can request access to the gated Hugging Face repositories. Apache-2.0 permits broad research, educational and commercial use, subject to the model card and Hub terms.",
+          "url": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "region",
+          "value": "Global (Switzerland-built).",
+          "url": "https://www.cscs.ch/science/computer-science-hpc/2026/apertus-15-building-the-next-generation-of-open-ai-infrastructure",
+          "checked": "2026-08-08"
+        }
+      ],
+      "track": "many-language-models",
+      "modelOpenness": "open-weights"
+    },
+    {
+      "kind": "map-only",
+      "id": "gigachat-open-weights",
+      "name": "GigaChat open-weight models (Sber)",
+      "homepage": "https://huggingface.co/ai-sage",
+      "links": {
+        "repository": "https://huggingface.co/ai-sage/GigaChat3.1-10B-A1.8B"
+      },
+      "linksChecked": "2026-09-23",
+      "summary": "Sber's MIT-licensed GigaChat 3.1 and 3.5 mixture-of-experts models for Russian and English, from a 10B Lightning model to a 432B reasoning release.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://huggingface.co/ai-sage/GigaChat3.1-10B-A1.8B",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "modelOpenness": "open-weights",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "GigaChat3.1-10B-A1.8B (Lightning, March 2026) is a mixture-of-experts model with 10B total and 1.8B active parameters, multi-head latent attention and multi-token prediction, published in FP8 with BF16 and GGUF versions alongside.",
+          "url": "https://huggingface.co/ai-sage/GigaChat3.1-10B-A1.8B",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The 3.1 Lightning weights are MIT-licensed and not gated on Hugging Face. Its card compares it with Qwen3 1.7B and 4B, SmolLM3 and Gemma 3 4B, and gives vLLM and SGLang serving examples.",
+          "url": "https://huggingface.co/ai-sage/GigaChat3.1-10B-A1.8B",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "region",
+          "value": "GigaChat 3 Lightning, whose base model 3.1 Lightning builds on, was trained on 20T tokens with ten added languages, from Chinese and Arabic to Uzbek and Kazakh; its card is in Russian, the 3.1 card in English.",
+          "url": "https://huggingface.co/ai-sage/GigaChat3-10B-A1.8B",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "GigaChat3.5-432B-A28B-Reasoning, created on 3 September 2026, is also MIT-licensed and not gated, with bf16 and GGUF repositories; at 432B total and 28B active parameters it is a server-scale model, not a laptop one.",
+          "url": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "european-language-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "sunflower-sunbird-ai",
+      "name": "Sunflower (Sunbird AI)",
+      "homepage": "https://sunbird.ai/",
+      "links": {
+        "documentation": "https://api.sunbird.ai/docs",
+        "repository": "https://huggingface.co/Sunbird/Sunflower-14B-GGUF"
+      },
+      "linksChecked": "2026-09-23",
+      "summary": "Ugandan non-profit Sunbird AI's open-weight models for 31 Ugandan and 60+ African languages, with GGUF builds and an OpenAI-compatible API.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://huggingface.co/Sunbird/Sunflower-14B-GGUF",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "modelOpenness": "open-weights",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "region",
+          "value": "Sunbird AI, a Kampala non-profit, describes Sunflower as translating, summarising and explaining across 31 Ugandan languages, and says its projects are open source.",
+          "url": "https://sunbird.ai/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "benefit",
+          "value": "The API serves OpenAI-compatible chat (sunflower-9b for 67 African languages, sunflower-14b for 31 Ugandan and regional ones), translation, speech-to-text in 51 African languages and text-to-speech in 20.",
+          "url": "https://api.sunbird.ai/docs",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Weights are Apache-2.0. Sunflower-14B, 32B and the Qwen3.5-9B variant ask you to accept access conditions on Hugging Face; the Sunflower-14B-GGUF quantisations, shipped with an Ollama Modelfile, download without that step.",
+          "url": "https://huggingface.co/Sunbird/Sunflower-14B-GGUF",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "The API needs an account made through /auth/register and a Bearer token valid for seven days. It is rate-limited and has credit-balance and price-card endpoints for signed-in users, but the documentation publishes no price.",
+          "url": "https://api.sunbird.ai/docs",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "african-language-models",
+      "landmark": "Apache-2.0 models for 31 Ugandan and 60+ African languages; GGUF builds run in Ollama with no sign-up, and the API needs a token.",
+      "recommendedFor": "Developers building for speakers of Ugandan or other African languages",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "n-atlas-nigeria",
+      "name": "N-ATLaS (Nigeria)",
+      "homepage": "https://huggingface.co/NCAIR1/N-ATLaS",
+      "summary": "Nigeria's open-weight 8B language model for English, Hausa, Igbo and Yoruba, fine-tuned from Llama 3 by Awarri with NITDA and NCAIR.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://huggingface.co/NCAIR1/N-ATLaS",
+        "checked": "2026-09-23"
+      },
+      "openness": "source-available",
+      "modelOpenness": "open-weights",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Version 1.0, released September 2025, is an 8-billion-parameter fine-tune of Llama 3 for English, Hausa, Igbo and Yoruba, published by Awarri Technologies with the Federal Ministry of Communications, NITDA and NCAIR.",
+          "url": "https://huggingface.co/NCAIR1/N-ATLaS",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Files open only after agreeing to terms on Hugging Face. The custom licence caps unlicensed deployments at 1,000 active users; commercial use needs a separate licence from Awarri and the Ministry.",
+          "url": "https://huggingface.co/NCAIR1/N-ATLaS",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "african-language-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "latam-gpt",
+      "name": "Latam-GPT (CENIA and partners)",
+      "homepage": "https://www.latamgpt.org/",
+      "links": {
+        "repository": "https://huggingface.co/latam-gpt/Llama-3.1-70B-LatamGPT-SFT-1.0"
+      },
+      "linksChecked": "2026-09-25",
+      "summary": "Latin American 70B model for Spanish, Portuguese and English, adapted from Llama 3.1 on regional data from 20 countries, with ungated weights.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://huggingface.co/latam-gpt/Llama-3.1-70B-LatamGPT-SFT-1.0",
+        "checked": "2026-09-25"
+      },
+      "openness": "source-available",
+      "modelOpenness": "open-weights",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "latin-american-language-models",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Llama 3.1 70B continued-pretrained on about 297B tokens of Latin American and Caribbean data from 20 countries, then instruction-tuned, with a focus on regional variants of Spanish and Portuguese.",
+          "url": "https://huggingface.co/latam-gpt/Llama-3.1-70B-LatamGPT-SFT-1.0",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Not gated on Hugging Face; use is under the Llama 3.1 Community License, which the card asks you to read before redistributing or deploying.",
+          "url": "https://huggingface.co/latam-gpt/Llama-3.1-70B-LatamGPT-SFT-1.0",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The card says BF16 inference needs about 140 GB of GPU memory for the weights alone, so several high-memory GPUs; the LatamGPT organisation publishes no quantised build of its own.",
+          "url": "https://huggingface.co/latam-gpt/Llama-3.1-70B-LatamGPT-SFT-1.0",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "region",
+          "value": "The project FAQ says LatamGPT is coordinated by Chile's CENIA and brings together more than 65 institutions from 15 countries; the model card itself cites an alliance of more than 75.",
+          "url": "https://www.latamgpt.org/en/faq",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Anyone can try LatamGPT-SFT in the browser through Copuchat, shown without a sign-in; its consent notice says your inputs, the outputs and device details may be collected, anonymised and published or shared.",
+          "url": "https://copuchat.latamgpt.org/",
+          "checked": "2026-09-25"
+        }
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "mamaylm-insait",
+      "name": "MamayLM (INSAIT)",
+      "homepage": "https://huggingface.co/INSAIT-Institute/MamayLM-Gemma-3-12B-IT-v2.0",
+      "links": {
+        "documentation": "https://models.mamay.ai/blog/mamaylm-v2-release-en/"
+      },
+      "linksChecked": "2026-09-25",
+      "summary": "Ukrainian-English models from Bulgaria's INSAIT, built on Gemma 3 at 12B and 27B, that read images as well as text; weights are not gated.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://huggingface.co/INSAIT-Institute/MamayLM-Gemma-3-12B-IT-v2.0",
+        "checked": "2026-09-25"
+      },
+      "openness": "source-available",
+      "modelOpenness": "open-weights",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "european-language-models",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "MamayLM v2.0 (3 June 2026) adapts Gemma 3 at 12B and 27B to Ukrainian with image understanding; the card gives Transformers and vLLM examples, including an OpenAI-compatible vllm serve command.",
+          "url": "https://huggingface.co/INSAIT-Institute/MamayLM-Gemma-3-12B-IT-v2.0",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Not gated on Hugging Face; distributed under the Gemma Terms of Use rather than an open-source licence.",
+          "url": "https://huggingface.co/INSAIT-Institute/MamayLM-Gemma-3-12B-IT-v2.0",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "The release post says you can also talk to MamayLM in the browser at mamay.ai and call an OpenAI-compatible API.",
+          "url": "https://models.mamay.ai/blog/mamaylm-v2-release-en/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "INSAIT publishes its own GGUF builds for llama.cpp, Ollama and LM Studio, with Q4_K_M marked as the recommended balance of size and quality.",
+          "url": "https://huggingface.co/INSAIT-Institute/MamayLM-Gemma-3-12B-IT-v2.0-GGUF",
+          "checked": "2026-09-25"
+        }
+      ],
+      "added": "2026-09-25",
+      "sharesDomainWith": [
+        "map-only:bggpt-insait"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "llama-krikri-ilsp",
+      "name": "Llama-Krikri (ILSP, Athena Research Center)",
+      "homepage": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct",
+      "links": {
+        "repository": "https://huggingface.co/ilsp"
+      },
+      "linksChecked": "2026-09-25",
+      "summary": "Greek-English 8B model from the Athena Research Center's ILSP, extending Llama 3.1 with Greek tokens and 56.7B Greek training tokens.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct",
+        "checked": "2026-09-25"
+      },
+      "openness": "source-available",
+      "modelOpenness": "open-weights",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "european-language-models",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Llama 3.1 8B continued-pretrained on 91B tokens, 56.7B of them Greek, with a Greek-extended tokenizer and a 128k context; it succeeds ILSP's Meltemi-7B from March 2024.",
+          "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Not gated on Hugging Face and published under the Llama 3.1 Community License.",
+          "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The card asks you to use ILSP's own GGUF or 4-bit MLX builds, because the weights are re-uploaded and third-party quantisations may be out of date.",
+          "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct",
+          "checked": "2026-09-25"
+        }
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "bggpt-insait",
+      "name": "BgGPT (INSAIT)",
+      "homepage": "https://huggingface.co/INSAIT-Institute/BgGPT-Gemma-3-27B-IT",
+      "links": {
+        "documentation": "https://models.bggpt.ai/blog/bggpt-3-release-en"
+      },
+      "linksChecked": "2026-09-25",
+      "summary": "Bulgarian-English models from Sofia's INSAIT institute, built on Gemma 3 at 4B, 12B and 27B, with ungated weights and a browser chat.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://huggingface.co/INSAIT-Institute/BgGPT-Gemma-3-27B-IT",
+        "checked": "2026-09-25"
+      },
+      "openness": "source-available",
+      "modelOpenness": "open-weights",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "european-language-models",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "BgGPT 3.0 (24 March 2026) adapts Gemma 3 at 4B, 12B and 27B to Bulgarian, reads images as well as text and has a 131k-token effective context.",
+          "url": "https://huggingface.co/INSAIT-Institute/BgGPT-Gemma-3-27B-IT",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Weights are not gated and are distributed under the Gemma Terms of Use.",
+          "url": "https://huggingface.co/INSAIT-Institute/BgGPT-Gemma-3-27B-IT",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "INSAIT publishes its own GGUF builds of BgGPT 3.0 for llama.cpp, Ollama and LM Studio, with Q4_K_M marked as the recommended balance of size and quality.",
+          "url": "https://huggingface.co/INSAIT-Institute/BgGPT-Gemma-3-27B-IT-GGUF",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "The bggpt.ai chat, run by INSAIT, allows 5 guest messages after you accept its terms and confirm you are 14 or older, or more with a sign-in; when checked, its page data named an earlier Gemma 2 based 27B model, not a 3.0 checkpoint.",
+          "url": "https://bggpt.ai/",
+          "checked": "2026-09-25"
+        }
+      ],
+      "added": "2026-09-25",
+      "sharesDomainWith": [
+        "map-only:mamaylm-insait"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "issai-kazakh-models",
+      "name": "ISSAI Kazakh models (Nazarbayev University)",
+      "homepage": "https://huggingface.co/issai",
+      "links": {
+        "repository": "https://huggingface.co/issai/Qwen3.5-35B-A3B-Kazakh"
+      },
+      "linksChecked": "2026-09-25",
+      "summary": "Kazakh-adapted Qwen3.5 models at 4B, 9B and 35B-A3B and the Qolda audio-vision models from Nazarbayev University's ISSAI, Apache 2.0.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://huggingface.co/issai/Qwen3.5-35B-A3B-Kazakh",
+        "checked": "2026-09-25"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "modelOpenness": "open-weights",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "arabic-hebrew-turkish-models",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The August 2026 Qwen3.5-Kazakh models add 16K Kazakh tokens to the vocabulary and continue pretraining on Kazakh text, at 4B, 9B and 35B-A3B; the chat versions merge back Qwen's own instruct alignment with no further fine-tuning.",
+          "url": "https://huggingface.co/issai/Qwen3.5-35B-A3B-Kazakh",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The 2026 releases are Apache 2.0 and not gated. The older KazLLM 1.0 (December 2024) is non-commercial CC BY-NC 4.0 and gated.",
+          "url": "https://huggingface.co/issai",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The card reports that the Kazakh 35B reasons more briefly than Qwen and loses 5.8 points on PolyMath and 4.5 on GPQA-Diamond, so test it on hard reasoning before relying on it.",
+          "url": "https://huggingface.co/issai/Qwen3.5-35B-A3B-Kazakh",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "region",
+          "value": "Qolda-AVL-5B handles speech, images and text in Kazakh, Russian and English, built on Qwen3-VL with a Whisper-based audio branch.",
+          "url": "https://huggingface.co/issai/Qolda-AVL-5B",
+          "checked": "2026-09-25"
+        }
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "afriquellm",
+      "name": "AfriqueLLM (McGill NLP)",
+      "homepage": "https://huggingface.co/McGill-NLP/AfriqueQwen-8B",
+      "summary": "Open-weight research models adapted to African languages through continued pretraining, with public loading examples and multilingual evaluations.",
+      "cost": "free",
+      "costNote": "The referenced 8B weights are CC BY 4.0. Hardware and hosted inference are separate; check other checkpoints’ own licenses.",
+      "added": "2026-10-18",
+      "costEvidence": {
+        "url": "https://huggingface.co/McGill-NLP/AfriqueQwen-8B",
+        "checked": "2026-10-18"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "modelOpenness": "open-weights",
+      "license": "CC-BY-4.0",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "african-language-models",
+      "madeBy": "university",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "AfriqueQwen-8B is a base/pretrained model, rather than an instruction-tuned coding assistant. The card provides Transformers loading code and vLLM or SGLang serving examples.",
+          "url": "https://huggingface.co/McGill-NLP/AfriqueQwen-8B",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "benefit",
+          "value": "The 8B card names 20 adapted African languages, including Swahili, Hausa, Yoruba, Amharic, Somali, Kinyarwanda, Zulu and Arabic varieties; it also lists newer Qwen3.5-based variants.",
+          "url": "https://huggingface.co/McGill-NLP/AfriqueQwen-8B",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The referenced 8B checkpoint is downloadable under CC BY 4.0. Other family members use different base models, so check each checkpoint card and license before choosing one.",
+          "url": "https://huggingface.co/McGill-NLP/AfriqueQwen-8B",
+          "checked": "2026-10-18"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "upstage-solar-open",
+      "name": "Solar Open models (Upstage)",
+      "homepage": "https://huggingface.co/upstage",
+      "summary": "Upstage's open-weight models for English, Korean and Japanese; Solar Open 2 is a 250B mixture-of-experts with 15B active parameters for agentic work.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/upstage/Solar-Open2-250B/raw/main/LICENSE",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "modelOpenness": "open-weights",
+      "links": {
+        "documentation": "https://huggingface.co/upstage/Solar-Open2-250B/raw/main/README.md"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Solar Open 2 activates 15B of its 250B parameters per token, has a 1M-token context, and is built for tool calling, documents and coding.",
+          "url": "https://huggingface.co/upstage/Solar-Open2-250B/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "region",
+          "value": "Trained for English, Korean and Japanese.",
+          "url": "https://huggingface.co/upstage/Solar-Open2-250B/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The Upstage Solar License keeps the Apache 2.0 terms, including commercial use, and adds that a derivative model you distribute must carry the \"Solar\" brand.",
+          "url": "https://huggingface.co/upstage/Solar-Open2-250B/raw/main/LICENSE",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "east-asian-language-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "elyza-models",
+      "name": "ELYZA models (ELYZA)",
+      "homepage": "https://huggingface.co/elyza",
+      "summary": "ELYZA's open-weight Japanese and English models; ELYZA-Thinking 1.0 is an Apache-2.0 reasoning model trained further on LLM-jp 4, with tool calling.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b/raw/main/README.md",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "modelOpenness": "open-weights",
+      "links": {
+        "documentation": "https://huggingface.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b/raw/main/README.md",
+        "repository": "https://huggingface.co/elyza"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "ELYZA-Thinking 1.0 (32B-A3B) adds Japanese math, coding and STEM reasoning data and Japanese instruction-following data on top of LLM-jp 4.",
+          "url": "https://huggingface.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b/raw/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "region",
+          "value": "Built on llm-jp-4, which LLM-jp pre-trained from scratch in Japan; ELYZA did all further training, for Japanese and English.",
+          "url": "https://huggingface.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b/raw/main/README.md",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "east-asian-language-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "pllum-polish-llm",
+      "name": "PLLuM (Polish Large Language Model)",
+      "homepage": "https://pllum.org.pl/",
+      "summary": "Open Polish large language models funded by Poland's Ministry of Digital Affairs.",
+      "cost": "free",
+      "added": "2026-08-31",
+      "costEvidence": {
+        "url": "https://pllum.org.pl/",
+        "checked": "2026-08-31"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "track": "european-language-models",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Licence determines use: models marked Non-commercial are for non-commercial purposes only; the rest are Apache 2.0 or llama3.1 and may be used commercially.",
+          "url": "https://pllum.org.pl/",
+          "checked": "2026-08-31"
+        },
+        {
+          "kind": "benefit",
+          "value": "Downloadable open weights plus a hosted chat interface at pllum.clarin-pl.eu that runs without payment; the chat's own suggested prompts include writing a Python function.",
+          "url": "https://pllum.org.pl/",
+          "checked": "2026-08-31"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Prior note (2026-08-31; not rechecked): Open to anyone — the FAQ says PLLuM is available to everyone under an open licence, all 37 models download ungated from HuggingFace, and the hosted chat needs no account; users must be 18 or have a guardian's consent.",
+          "url": "https://pllum.org.pl/",
+          "checked": "2026-08-31"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "yandexgpt-5-lite",
+      "name": "YandexGPT 5 Lite (Yandex)",
+      "homepage": "https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct",
+      "summary": "Yandex's 8B-parameter Russian and English open-weight pretrain, instruct and GGUF language models with a 32K-token context window.",
+      "cost": "free-tier",
+      "added": "2026-11-18",
+      "costEvidence": {
+        "url": "https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct/blob/main/LICENSE",
+        "checked": "2026-11-18"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "8B-parameter Russian-English pretrain, SFT+RLHF instruct and quantized GGUF checkpoints trained from scratch with a 32k-token context window, runnable via Hugging Face Transformers, vLLM, llama.cpp and Ollama.",
+          "url": "https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Yandex's custom license permits free research, non-commercial and commercial use below 10 million output tokens per month; reaching 10M monthly output tokens requires contacting cloud-sales@yandex-team.ru within 30 days to agree terms.",
+          "url": "https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct/blob/main/LICENSE",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Uses a custom single-reply chat template ending at Ассистент:[SEP] and replaces newline characters with [NL] in Yandex's native sentencepiece setup; the model card advises using interactive mode only for exploration.",
+          "url": "https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct",
+          "checked": "2026-11-18"
+        }
+      ],
+      "track": "european-language-models",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "sailor2-sea-ai-lab",
+      "name": "Sailor2 (Sea AI Lab)",
+      "homepage": "https://sea-sailor.github.io/blog/sailor2/",
+      "summary": "Apache-2.0 multilingual language models (1B, 8B and 20B) built on Qwen 2.5 for 15 Southeast Asian languages, English and Chinese.",
+      "cost": "free",
+      "added": "2026-11-18",
+      "costEvidence": {
+        "url": "https://huggingface.co/sail/Sailor2-20B-Chat",
+        "checked": "2026-11-18"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://huggingface.co/sail/Sailor2-20B-Chat"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Downloadable 1B, 8B and 20B base and chat checkpoints expanded from Qwen 2.5 and continually pre-trained on 500B tokens across Burmese, Cebuano, Ilocano, Indonesian, Javanese, Khmer, Lao, Malay, Sundanese, Tagalog, Thai, Vietnamese, Waray, English and Chinese.",
+          "url": "https://huggingface.co/sail/Sailor2-20B-Chat",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Released ungated under the Apache-2.0 license on Hugging Face.",
+          "url": "https://huggingface.co/sail/Sailor2-20B-Chat",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "application",
+          "value": "Serve with Hugging Face Transformers, vLLM, SGLang or Docker Model Runner, or run quantized GGUF builds locally in llama.cpp, Ollama and LM Studio.",
+          "url": "https://huggingface.co/sail/Sailor2-20B-Chat",
+          "checked": "2026-11-18"
+        }
+      ],
+      "track": "south-and-southeast-asian-language-models",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "fanar-open-models",
+      "name": "Fanar open-weight models (QCRI / HBKU)",
+      "homepage": "https://huggingface.co/QCRI/Fanar-2-27B-Instruct",
+      "summary": "Apache-2.0 Arabic-English open-weight models from QCRI covering Modern Standard Arabic and Gulf, Levantine and Egyptian dialects, with tool calling.",
+      "cost": "free",
+      "added": "2026-11-18",
+      "costEvidence": {
+        "url": "https://huggingface.co/QCRI/Fanar-2-27B-Instruct/raw/main/README.md",
+        "checked": "2026-11-18"
+      },
+      "costNote": "Apache-2.0 weights (pretrained from google/gemma-3-27b-pt, which carries upstream Gemma terms); requires GPU hardware to run.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://huggingface.co/QCRI/Fanar-2-27B-Instruct"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Fanar-2-27B-Instruct continually pretrains Gemma-3-27B on roughly 166B Arabic and English tokens, supporting Modern Standard Arabic plus Gulf, Levantine and Egyptian dialects, controllable native Arabic reasoning (Thinking Mode) and XML tool calling.",
+          "url": "https://huggingface.co/QCRI/Fanar-2-27B-Instruct",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "application",
+          "value": "Download ungated weights from Hugging Face to serve with Transformers, vLLM, SGLang or Docker Model Runner, or run quantized builds in llama.cpp, Ollama and LM Studio.",
+          "url": "https://huggingface.co/QCRI/Fanar-2-27B-Instruct",
+          "checked": "2026-11-18"
+        }
+      ],
+      "track": "arabic-hebrew-turkish-models",
+      "madeBy": "university"
+    }
+  ],
+  "overview": [
+    "aya-cohere-labs",
+    "sea-lion-ai-singapore",
+    "llm-jp-nii",
+    "jais-2-inception-mbzuai-and-cerebras",
+    "latam-gpt",
+    "sarvam-models",
+    "apertus",
+    "salamandra-bsc",
+    "dictalm-hebrew-models",
+    "skt-ax-4-light",
+    "taide-models",
+    "n-atlas-nigeria",
+    "bielik-11b",
+    "gigachat-open-weights",
+    "pllum-polish-llm",
+    "swallow-llm",
+    "allam-7b-instruct-preview",
+    "mamaylm-insait",
+    "issai-kazakh-models",
+    "bharatgen-param-1"
+  ]
+}

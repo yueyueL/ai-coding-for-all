@@ -1,0 +1,2912 @@
+{
+  "key": "model-api-access",
+  "label": "Free model APIs & trial credit",
+  "group": "credits-access",
+  "intents": {
+    "note": "Grouped by how you get access, which decides whether you can start today and whether you need a card or an affiliation.",
+    "restLabel": "Other routes to model access",
+    "groups": [
+      {
+        "key": "free-tier",
+        "question": "Call a model today without paying",
+        "hint": "A standing free tier with rate limits. Limits and data-use terms differ sharply; the entry records both.",
+        "match": {
+          "track": [
+            "provider-free-tiers"
+          ]
+        },
+        "starts": [
+          "google-ai-studio",
+          "groq"
+        ]
+      },
+      {
+        "key": "trial-credits",
+        "question": "Try a paid provider on its starting credit",
+        "hint": "One-off credit, then billing. Some ask for a payment method first. Set a spending cap before you build anything on it.",
+        "match": {
+          "track": [
+            "trial-credits"
+          ]
+        },
+        "starts": [
+          "fireworks-ai-free-signup-credits",
+          "deepl-api-developer"
+        ]
+      },
+      {
+        "key": "no-account",
+        "question": "No account at all",
+        "hint": "Public endpoints you can call without signing up; some hand out a free key by email for higher limits. Small, slow, and fine for learning.",
+        "match": {
+          "track": [
+            "no-account-public-apis"
+          ]
+        },
+        "starts": [
+          "pollinations-ai-free-api"
+        ]
+      },
+      {
+        "key": "gateways",
+        "question": "One key for many models",
+        "hint": "Gateways and routers with a free tier or free models. Convenient for comparison; adds a third party to your data path. Paid-only gateways are a Tools shelf, Model gateways: one API, many models.",
+        "match": {
+          "track": [
+            "gateways-and-routers"
+          ]
+        },
+        "starts": [
+          "openrouter"
+        ]
+      },
+      {
+        "key": "public-services",
+        "question": "A model built for my language or country",
+        "hint": "Thai, Arabic, Polish, Indian-language, Russian and Japanese model services, most free to register. Several limit commercial use; read the terms line on each card.",
+        "match": {
+          "track": [
+            "language-and-national-model-services"
+          ]
+        },
+        "starts": [
+          "bhashini-apis",
+          "typhoon-api-free-tier"
+        ]
+      },
+      {
+        "key": "institution",
+        "question": "Through my university or research institute",
+        "hint": "Free inference run by academic computing centers for their own members. You sign in with your institution's account; there is no route for an unaffiliated individual.",
+        "match": {
+          "track": [
+            "institution-model-services"
+          ]
+        },
+        "starts": [
+          "kisski-llm-service"
+        ]
+      },
+      {
+        "key": "prepaid",
+        "question": "Pay-as-you-go providers with no standing free tier",
+        "hint": "Widely used APIs that need prepaid credit before the first call; each entry states the minimum. Listed because many tutorials use them, not because they are free.",
+        "match": {
+          "track": [
+            "prepaid-model-providers"
+          ]
+        },
+        "starts": [
+          "openai-api",
+          "anthropic-api"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "tencent-cloud-adp-free-plan",
+      "name": "Tencent Cloud ADP Free Plan",
+      "homepage": "https://intl.cloud.tencent.com/products/adp",
+      "summary": "Thirty-day Tencent Cloud ADP plan for prototyping LLM, RAG, workflow and multi-agent applications that can be published through APIs.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://adp.intl.cloud.tencent.com/pricing",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "links": {
+        "pricing": "https://adp.intl.cloud.tencent.com/pricing"
+      },
+      "linksChecked": "2026-08-15",
+      "topics": [
+        "ai-agents",
+        "rag-and-data",
+        "model-customization"
+      ],
+      "access": {
+        "region": "Tencent Cloud International route; the checked product and pricing pages publish no finite eligible-country list.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://adp.intl.cloud.tencent.com/pricing",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "application",
+          "value": "A user activating ADP for the first time from 3 February 2026 may manually claim the Free Plan during the activation flow.",
+          "url": "https://adp.intl.cloud.tencent.com/pricing",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "benefit",
+          "value": "The Free Plan includes 10,000 credits and 1 GB of knowledge-base storage. ADP supports LLM, RAG, workflow and multi-agent applications that can be published through APIs and SDKs.",
+          "url": "https://adp.intl.cloud.tencent.com/pricing",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "The Free Plan is valid for 30 days. The checked pricing page does not publish a permanent free allowance; continued capacity uses paid plans or add-ons.",
+          "url": "https://adp.intl.cloud.tencent.com/pricing",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "region",
+          "value": "The international product and pricing pages do not publish a finite eligible-country list.",
+          "url": "https://adp.intl.cloud.tencent.com/pricing",
+          "checked": "2026-08-15"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "volcengine-ark-free-knowledge-base",
+      "name": "Volcengine Ark free knowledge-base trial",
+      "homepage": "https://docs.volcengine.com/docs/82379/1904605?lang=zh",
+      "summary": "Thirty-day Ark knowledge-base trial with document storage, daily retrieval calls and model tokens for RAG prototypes.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://docs.volcengine.com/docs/82379/1904605?lang=zh",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "rag-and-data",
+        "ai-agents",
+        "model-customization"
+      ],
+      "access": {
+        "region": "Volcano Engine account route; the checked documentation publishes no finite eligible-country list.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://docs.volcengine.com/docs/82379/1904605?lang=zh",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "application",
+          "value": "One Volcano Engine account can create at most one free knowledge base.",
+          "url": "https://docs.volcengine.com/docs/82379/1904605?lang=zh",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "benefit",
+          "value": "The trial includes 500 documents, 400,000 chunks, 300 retrievals per day and 1,000,000 model-call tokens for that free knowledge base.",
+          "url": "https://docs.volcengine.com/docs/82379/1904605?lang=zh",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "The trial lasts 30 days. Calls stop at expiry, the knowledge base is deleted 30 days later, and upgrading immediately switches it to standard paid billing.",
+          "url": "https://docs.volcengine.com/docs/82379/1904605?lang=zh",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "region",
+          "value": "The checked Chinese provider documentation publishes no finite eligible-country list.",
+          "url": "https://docs.volcengine.com/docs/82379/1904605?lang=zh",
+          "checked": "2026-08-15"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "huawei-agentarts-basic",
+      "name": "Huawei Cloud AgentArts Experience Edition",
+      "homepage": "https://support.huaweicloud.com/price-agentarts/agentarts_08_0001.html",
+      "summary": "Approval-gated public-beta plan for building, evaluating and publishing agent applications with a limited free resource package.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://support.huaweicloud.com/price-agentarts/agentarts_08_0001.html",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "AgentArts remains in public beta. Approved users can activate the free Experience Edition; the paid team and enterprise editions are not open and can only be requested through a support ticket. Huawei publishes no beta end date.",
+      "lifecycleEvidence": {
+        "url": "https://support.huaweicloud.com/qs-agentarts/agentarts_04_0000.html",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://support.huaweicloud.com/qs-agentarts/agentarts_04_0000.html"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "ai-evaluation"
+      ],
+      "access": {
+        "region": "Public-beta Huawei Cloud route; real-name verification is required and no finite country list is published.",
+        "account": "application",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://support.huaweicloud.com/qs-agentarts/agentarts_04_0000.html",
+        "checked": "2026-11-11"
+      },
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Apply for the public beta with a real-name-verified Huawei Cloud account; Huawei estimates review within five business days, then the approved user activates Experience Edition.",
+          "url": "https://support.huaweicloud.com/qs-agentarts/agentarts_04_0000.html",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Experience Edition includes 20 compute units, 1 GB of knowledge-base storage, two members, 50 applications, custom-model support, 10 evaluation runs and 2 million initial MaaS tokens.",
+          "url": "https://support.huaweicloud.com/price-agentarts/agentarts_08_0001.html",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The edition opens for one month and auto-renews at no AgentArts subscription charge, but activation also enables pay-as-you-go compute and dependent services may incur charges.",
+          "url": "https://support.huaweicloud.com/qs-agentarts/agentarts_04_0000.html",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "After the initial MaaS tokens are exhausted, or when an agent is called through an API, the user must enable and authorize MaaS; optional logging and deployment services have separate terms.",
+          "url": "https://support.huaweicloud.com/qs-agentarts/agentarts_04_0000.html",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The checked public-beta and pricing pages publish no finite country list; Huawei Cloud account and real-name verification availability apply.",
+          "url": "https://support.huaweicloud.com/qs-agentarts/agentarts_04_0000.html",
+          "checked": "2026-11-11"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:huawei-modelarts-codelab"
+      ],
+      "track": "gateways-and-routers"
+    },
+    {
+      "kind": "map-only",
+      "id": "thaillm-public-playground-api-models",
+      "name": "ThaiLLM Public Playground, API and Models",
+      "homepage": "https://www.nstda.or.th/en/news/news-years-2026/thaillm.html",
+      "summary": "No-cost public Thai foundation-model service with a playground, developer API and downloadable model weights.",
+      "cost": "free",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://www.nstda.or.th/en/news/news-years-2026/thaillm.html",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://www.thaillm.or.th/"
+      },
+      "linksChecked": "2026-08-15",
+      "topics": [
+        "llm-foundations",
+        "model-customization",
+        "devops-deployment"
+      ],
+      "access": {
+        "region": "Availability varies; no complete applicant-country list is published.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://playground.thaillm.or.th/login/",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Sign in with Google or Facebook to use the hosted playground and developer API. The service terms make its API token non-transferable.",
+          "url": "https://playground.thaillm.or.th/login/",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "benefit",
+          "value": "The public release includes playground access, a developer API and direct downloads of Thai foundation models in 8B and 30B sizes.",
+          "url": "https://www.nstda.or.th/en/news/news-years-2026/thaillm.html",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "The terms prohibit entering personal or sensitive information, allow service changes or suspension, and require written consent for commercial use of generated output.",
+          "url": "https://playground.thaillm.or.th/terms/",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "region",
+          "value": "The service is operated by a Thailand-backed public consortium. Its public pages do not publish a complete applicant-country restriction.",
+          "url": "https://www.thaillm.or.th/",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "deadline",
+          "value": "The playground, API and model-download routes are standing; no common closing date is published.",
+          "url": "https://www.thaillm.or.th/",
+          "checked": "2026-08-15"
+        }
+      ],
+      "track": "language-and-national-model-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "netlify-ai-gateway-free-plan",
+      "name": "Netlify AI Gateway Free Plan",
+      "homepage": "https://docs.netlify.com/build/ai-gateway/overview/",
+      "summary": "Free-plan AI gateway routing code to supported model APIs without separate provider accounts or keys, using a shared monthly credit allowance.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "links": {
+        "pricing": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+        "privacy": "https://docs.netlify.com/build/build-with-ai/security-and-privacy-for-ai-features/"
+      },
+      "linksChecked": "2026-08-15",
+      "topics": [
+        "ai-agents",
+        "model-customization",
+        "devops-deployment"
+      ],
+      "access": {
+        "region": "No country eligibility list is published on the Free-plan or gateway pages.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://docs.netlify.com/build/ai-gateway/overview/",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Create a Netlify Free team and make at least one production deployment; AI Gateway then activates unless team AI features are disabled.",
+          "url": "https://docs.netlify.com/build/ai-gateway/overview/",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "benefit",
+          "value": "Call supported Anthropic, OpenAI, Gemini and OpenRouter models from code without separate provider accounts, balances or API-key setup.",
+          "url": "https://docs.netlify.com/build/ai-gateway/overview/",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "The Free plan supplies 300 shared credits monthly with a hard limit; AI inference consumes 180 credits per US dollar and a production deploy consumes 15 credits.",
+          "url": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A project needs one production deploy, and user-supplied provider keys are not overridden by Netlify’s gateway credentials.",
+          "url": "https://docs.netlify.com/build/ai-gateway/overview/",
+          "checked": "2026-08-15"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:netlify-open-source-plan",
+        "/docs/tools/hosting-deployment/netlify"
+      ],
+      "track": "gateways-and-routers"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/opportunities/model-apis/anthropic-api",
+      "links": {
+        "documentation": "https://platform.claude.com/docs/en/api/overview",
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "privacy": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "prompt-engineering"
+      ],
+      "skills": [
+        "prompting-and-context",
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "track": "prepaid-model-providers"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/opportunities/model-apis/cerebras",
+      "links": {
+        "privacy": "https://www.cerebras.ai/privacy-policy",
+        "pricing": "https://www.cerebras.ai/pricing",
+        "documentation": "https://inference-docs.cerebras.ai/support/rate-limits"
+      },
+      "linksChecked": "2026-10-17",
+      "topics": [
+        "llm-foundations"
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/opportunities/model-apis/cloudflare-workers-ai",
+      "links": {
+        "pricing": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+        "documentation": "https://developers.cloudflare.com/workers-ai/get-started/rest-api/",
+        "security": "https://developers.cloudflare.com/workers-ai/platform/data-usage/",
+        "privacy": "https://www.cloudflare.com/privacypolicy/"
+      },
+      "linksChecked": "2026-10-17",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/opportunities/model-apis/cohere",
+      "links": {
+        "privacy": "https://cohere.com/privacy",
+        "documentation": "https://docs.cohere.com",
+        "pricing": "https://cohere.com/pricing"
+      },
+      "linksChecked": "2026-07-29",
+      "topics": [
+        "llm-foundations",
+        "rag-and-data"
+      ],
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/opportunities/model-apis/deepseek-api",
+      "links": {
+        "pricing": "https://api-docs.deepseek.com/quick_start/pricing"
+      },
+      "linksChecked": "2026-07-28",
+      "topics": [
+        "llm-foundations"
+      ],
+      "track": "prepaid-model-providers"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/opportunities/model-apis/google-ai-studio",
+      "landmark": "A free Gemini API key with no card, so your code can call a model; 18+, supported regions, and Google may use unpaid prompts.",
+      "links": {
+        "documentation": "https://ai.google.dev/gemini-api/docs/get-started",
+        "pricing": "https://ai.google.dev/gemini-api/docs/pricing"
+      },
+      "linksChecked": "2026-07-28",
+      "topics": [
+        "llm-foundations",
+        "prompt-engineering",
+        "ai-assisted-coding"
+      ],
+      "track": "provider-free-tiers",
+      "recommendedFor": "A free model API key to call from your own code, where Google serves it",
+      "landmarkReviewed": "2026-09-23"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/opportunities/model-apis/groq",
+      "links": {
+        "pricing": "https://console.groq.com/docs/models",
+        "documentation": "https://console.groq.com/docs/rate-limits"
+      },
+      "linksChecked": "2026-10-17",
+      "topics": [
+        "llm-foundations"
+      ],
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/opportunities/model-apis/mistral",
+      "links": {
+        "pricing": "https://mistral.ai/pricing/api",
+        "documentation": "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key"
+      },
+      "linksChecked": "2026-07-28",
+      "topics": [
+        "llm-foundations"
+      ],
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/opportunities/model-apis/openai-api",
+      "links": {
+        "documentation": "https://developers.openai.com/api/reference/overview",
+        "pricing": "https://developers.openai.com/api/docs/pricing",
+        "privacy": "https://developers.openai.com/api/docs/guides/your-data"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "prompt-engineering"
+      ],
+      "track": "prepaid-model-providers"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/opportunities/model-apis/openrouter",
+      "landmark": "One API key for models from many providers; free model variants carry a daily request cap, and other models are billed per token.",
+      "links": {
+        "documentation": "https://openrouter.ai/docs/api-reference/limits"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "llm-foundations"
+      ],
+      "track": "gateways-and-routers",
+      "recommendedFor": "Trying many providers' models behind one key, some free with daily limits",
+      "landmarkReviewed": "2026-09-23"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/opportunities/model-apis/together-ai",
+      "links": {
+        "security": "https://docs.together.ai/docs/privacy-and-security",
+        "documentation": "https://docs.together.ai",
+        "pricing": "https://www.together.ai/pricing"
+      },
+      "linksChecked": "2026-07-29",
+      "topics": [
+        "llm-foundations"
+      ],
+      "track": "prepaid-model-providers"
+    },
+    {
+      "kind": "map-only",
+      "id": "ai21-studio-free-trial-credit",
+      "name": "AI21 Studio trial credit",
+      "homepage": "https://studio.ai21.com/",
+      "summary": "New AI21 Platform organizations receive US$10 for three months of metered API, SDK and playground use before continued hosted use requires billing.",
+      "cost": "free-tier",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://docs.ai21.com/docs/usage-cost",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.ai21.com/",
+        "pricing": "https://docs.ai21.com/docs/usage-cost",
+        "status": "https://status.ai21.com/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "access": {
+        "region": "The account documentation publishes no country eligibility list; an AI21 Studio account and billing details after introductory credits expire govern access.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://docs.ai21.com/docs/managing-your-account",
+        "checked": "2026-11-18"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Create a new AI21 organization account; an email can currently belong to only one organization.",
+          "url": "https://docs.ai21.com/docs/managing-your-account",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Use the organization workspace to create credentials and call supported models through the REST API, SDK or playground.",
+          "url": "https://docs.ai21.com/docs/managing-your-account",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "The current trial grants US$10 of aggregate AI21 Platform credit usable for three months across APIs, SDK and playground.",
+          "url": "https://docs.ai21.com/docs/usage-cost",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Usage is token-metered and rate-limited. After the trial, continued use requires billing; AWS, Azure and other host prices and limits are separate.",
+          "url": "https://docs.ai21.com/docs/usage-cost",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "alibaba-cloud-model-studio",
+      "name": "Alibaba Cloud Model Studio",
+      "homepage": "https://www.alibabacloud.com/en/product/modelstudio",
+      "summary": "Alibaba Cloud's model service platform exposing Qwen-series and third-party models (DeepSeek, Kimi, GLM) via pay-as-you-go APIs.",
+      "cost": "free-tier",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+        "checked": "2026-07-29"
+      },
+      "links": {
+        "documentation": "https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio"
+      },
+      "linksChecked": "2026-07-29",
+      "topics": [
+        "llm-foundations"
+      ],
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "map-only",
+      "id": "fireworks-ai-free-signup-credits",
+      "name": "Fireworks AI free signup credits",
+      "homepage": "https://fireworks.ai/pricing",
+      "summary": "A $1 promotional platform credit for new Fireworks accounts, offsetting metered hosted inference, training or deployment usage before paid continuation.",
+      "cost": "free-tier",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://fireworks.ai/pricing",
+        "checked": "2026-08-10"
+      },
+      "sharesDomainWith": [
+        "map-only:fireworks-ai",
+        "map-only:fireworks-for-startups"
+      ],
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "check",
+      "lifecycleNote": "The $1 starter credit is still documented in the billing FAQ, but its expiry and any signup-time card requirement are not published. Self-serve billing moved to prepaid on 1 July 2026.",
+      "lifecycleEvidence": {
+        "url": "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost",
+        "pricing": "https://fireworks.ai/pricing",
+        "privacy": "https://fireworks.ai/privacy-policy"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "career-and-community"
+      ],
+      "access": {
+        "region": "No country list is published on the credit page; account, sanctions, model and deployment-region availability still apply.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://fireworks.ai/terms-of-service",
+        "checked": "2026-08-10"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "New Fireworks accounts; the checked pricing page states no additional status or country restriction for the automatic $1 promotional credit.",
+          "url": "https://fireworks.ai/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Use the Fireworks account signup route. The pricing page does not document a separate application, approval process or checkout step for receiving the $1.",
+          "url": "https://fireworks.ai/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The $1 balance offsets current Fireworks usage, whose rates differ across serverless inference, training and on-demand deployments.",
+          "url": "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "An account, API credentials, model/data rights and a workload that fits the small balance are required; no local runtime, hardware or third-party provider credit is included.",
+          "url": "https://fireworks.ai/terms-of-service",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "After free balance exhaustion, requests pause without a positive prepaid balance, or paid use can continue under current payment and optional auto-reload settings.",
+          "url": "https://fireworks.ai/blog/billing-migration-to-prepaid",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "No official page checked states the ordinary $1 credit’s expiration. Do not import the separate startup program’s one-year expiry into this promotion.",
+          "url": "https://fireworks.ai/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "No country list is published on the credit page; account, sanctions, model and deployment-region availability still apply.",
+          "url": "https://fireworks.ai/terms-of-service",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "nvidia-nim-free-tier",
+      "name": "NVIDIA NIM free tier (build.nvidia.com)",
+      "homepage": "https://build.nvidia.com/",
+      "summary": "Free hosted endpoints for a catalogue of open-weight models, reached through NVIDIA Developer Program membership and served on an OpenAI-compatible base URL.",
+      "cost": "free-tier",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://build.nvidia.com/explore/discover",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://developer.nvidia.com/nim",
+        "community": "https://forums.developer.nvidia.com/c/ai-data-science/nvidia-nim/678"
+      },
+      "linksChecked": "2026-08-20",
+      "access": {
+        "region": "The model-endpoint page publishes no country eligibility list; an NVIDIA developer login and API key govern access.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b",
+        "checked": "2026-11-18"
+      },
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Model pages are readable without an account. Generating an API key opens a sign-in step that enrolls the account in the NVIDIA Developer Program before a key is issued.",
+          "url": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b",
+          "checked": "2026-08-20"
+        },
+        {
+          "kind": "benefit",
+          "value": "Each model page publishes a runnable sample against https://integrate.api.nvidia.com/v1, which is OpenAI-compatible, so existing OpenAI client code can be pointed at it by changing the base URL.",
+          "url": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b",
+          "checked": "2026-08-20"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "NVIDIA states that Developer Program membership is what enables the hosted NIM APIs and containers, and describes the access as free for unlimited prototyping on DGX Cloud.",
+          "url": "https://developer.nvidia.com/nim",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "NVIDIA states it hosts third-party models whose outputs may be inaccurate, harmful or biased, and asks developers to consider their own guardrails. No accuracy or availability guarantee is offered.",
+          "url": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b",
+          "checked": "2026-08-20"
+        }
+      ],
+      "topics": [
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "sharesDomainWith": "map-only:nvidia-gpu-bootcamps-and-open-hackathons",
+      "lifecycle": "check",
+      "lifecycleNote": "NVIDIA describes the endpoints as free for unlimited prototyping but calls the API catalog a trial experience. Its FAQ says the request rate varies by model and with the number of concurrent users, and that each user's limits appear only in their build.nvidia.com account; no public request or token quota is published (checked 11 November 2026).",
+      "lifecycleEvidence": {
+        "url": "https://forums.developer.nvidia.com/t/nvidia-nim-faq/300317",
+        "checked": "2026-11-11"
+      },
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "map-only",
+      "id": "ollama-cloud-free-plan",
+      "name": "Ollama Cloud free plan",
+      "homepage": "https://ollama.com/pricing",
+      "summary": "Runs open models on Ollama's servers through the same CLI and API; the $0 plan includes starter usage credits for a smaller set of starter models.",
+      "cost": "free-tier",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://ollama.com/pricing",
+        "checked": "2026-10-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "devops-deployment"
+      ],
+      "access": {
+        "region": "The pricing page publishes no country eligibility list for Ollama Cloud accounts.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://ollama.com/pricing",
+        "checked": "2026-11-18"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone with a free ollama.com account; the pricing FAQ says Ollama is one account per person.",
+          "url": "https://ollama.com/pricing",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Ollama's terms say \"You must be at least 18 years old to use our services.\"",
+          "url": "https://ollama.com/terms",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "application",
+          "value": "Sign in to Ollama to use cloud models from the app or CLI, or create an API key at ollama.com/settings/keys and call https://ollama.com/api/chat directly; no model download is needed.",
+          "url": "https://docs.ollama.com/cloud",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "The $0 plan includes starter usage credits for a smaller set of starter models and one concurrent request, resetting monthly from your signup date. Running models on your own hardware stays unlimited.",
+          "url": "https://ollama.com/pricing",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Buying usage credits unlocks all models, billed in tokens at each model's listed rate after included credits; Pro is $20 a month with $60 of credits. The page does not name the starter models or the starter amount, or say whether a card is needed.",
+          "url": "https://ollama.com/pricing",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "region",
+          "value": "Ollama hosts cloud models mainly in the United States and may route to Europe for extra capacity; the pricing page publishes no country eligibility list.",
+          "url": "https://ollama.com/pricing",
+          "checked": "2026-10-17"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/tools/local-models/choosing-an-open-coding-model",
+        "/docs/tools/local-models/ollama"
+      ],
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "map-only",
+      "id": "sambanova-cloud",
+      "name": "SambaCloud",
+      "homepage": "https://sambanova.ai/products/sambacloud",
+      "summary": "Hosted inference API (formerly SambaNova Cloud). Its plans page asks for a payment method and bought credits; its docs still describe a no-card free tier.",
+      "cost": "unknown",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://cloud.sambanova.ai/plans",
+        "checked": "2026-11-11"
+      },
+      "costNote": "SambaNova's pages disagree (read 2026-11-11). The plans page says the Free plan needs a payment method and purchased credits; the rate-limits docs say a Free Tier applies with no payment method linked.",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "sharesDomainWith": [
+        "map-only:sambanova-academy",
+        "map-only:sambanova-developer-early-access-program"
+      ],
+      "links": {
+        "documentation": "https://docs.sambanova.ai/",
+        "pricing": "https://cloud.sambanova.ai/plans",
+        "community": "https://community.sambanova.ai/",
+        "privacy": "https://sambanova.ai/privacy-policy",
+        "status": "https://status.sambanova.ai/"
+      },
+      "linksChecked": "2026-08-11",
+      "topics": [
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "access": {
+        "region": "No exhaustive public signup-country or selectable inference-region matrix is published on the checked developer pages.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://sambanova.ai/privacy-policy",
+        "checked": "2026-08-11"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Create a SambaCloud account. The plans page says the Free plan needs a payment method and purchased credits before the first request.",
+          "url": "https://cloud.sambanova.ai/plans",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Generate an API key, select a currently available model and call the OpenAI-compatible endpoint or playground.",
+          "url": "https://docs.sambanova.ai/docs/en/get-started/quickstart",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "The rate-limits page still lists a Free Tier that applies while no payment method is linked, with per-model request and token caps. The plans page instead says to add a payment method and buy credits first; the two pages disagree.",
+          "url": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply prompts, application logic and storage, follow each model license, and account for separate customer-content and service-usage data rights.",
+          "url": "https://community.sambanova.ai/t/sambanova-cloud-terms-of-service/244",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Paid Developer usage begins after linking billing; model token prices, preview availability and rate limits can change independently.",
+          "url": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "region",
+          "value": "No exhaustive public signup-country or selectable inference-region matrix is published on the checked developer pages.",
+          "url": "https://sambanova.ai/privacy-policy",
+          "checked": "2026-08-11"
+        }
+      ],
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "map-only",
+      "id": "baidu-qianfan-new-user-model-quota",
+      "name": "Baidu Qianfan New-user Model Quota",
+      "homepage": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg",
+      "summary": "First-activation Qianfan quota granting one million online-inference tokens on each of 17 named models for three months.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://cloud.baidu.com/doc/qianfan/s/1mh4su5jg",
+        "pricing": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg"
+      },
+      "linksChecked": "2026-08-15",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "model-customization"
+      ],
+      "access": {
+        "region": "Requires a mobile number in China and real-name authentication.",
+        "countries": [
+          "China"
+        ],
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://cloud.baidu.com/doc/Agreements/s/Pjwvy27gm-en",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Register a Baidu AI Cloud account and complete real-name authentication before using Qianfan ModelBuilder.",
+          "url": "https://cloud.baidu.com/doc/qianfan/s/1mh4su5jg",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "benefit",
+          "value": "First activation grants one million tokens on each of 17 named models, including Qwen3-Coder 30B and 480B, for three months.",
+          "url": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "The quota offsets only preset-model online inference; it does not cover batch inference and expires after three months.",
+          "url": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "region",
+          "value": "Registration requires a mobile number in China; relevant services require real-name identity details.",
+          "url": "https://cloud.baidu.com/doc/Agreements/s/Pjwvy27gm-en",
+          "checked": "2026-08-15"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "yandex-cloud-initial-grant",
+      "name": "Yandex Cloud Initial Grant",
+      "homepage": "https://yandex.cloud/en/docs/getting-started/usage-grant",
+      "summary": "One-time 60-day first-account credit usable on Yandex Cloud services, including AI Studio APIs; amount varies by residence and payment method.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://docs.yandex.cloud/int/en/getting-started/usage-grant.md",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "Yandex Cloud says the trial period and introduction grant are currently unavailable for new clients, and points them to the paid version.",
+      "lifecycleEvidence": {
+        "url": "https://docs.yandex.cloud/int/en/billing/concepts/trial-period.md",
+        "checked": "2026-11-11"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://docs.yandex.cloud/int/en/overview/api.md",
+        "pricing": "https://docs.yandex.cloud/int/en/billing/concepts/trial-period.md"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "model-customization"
+      ],
+      "access": {
+        "region": "Signup is unavailable in some unspecified markets; a supported payment method and possible verification are required.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://docs.yandex.cloud/int/en/billing/quickstart/index.md",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Currently unavailable to new clients. When offered, the trial and grant are one-time, for a business's first billing account paid by wire transfer, if it has never purchased Yandex Cloud services or activated a trial.",
+          "url": "https://docs.yandex.cloud/int/en/billing/concepts/trial-period.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Create a Yandex account, organization and first billing account; individuals link a supported card, which may be verified, before the grant is credited.",
+          "url": "https://docs.yandex.cloud/int/en/billing/quickstart/index.md",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "benefit",
+          "value": "When offered, resource usage is deducted from an initial grant whose amount is shown in the management console or set in an agreement; the trial-period docs give no per-currency amounts.",
+          "url": "https://docs.yandex.cloud/int/en/billing/concepts/trial-period.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The grant expires after 60 days; individual card grants exclude GPU clusters, Postbox, paid support plans and paid Marketplace products.",
+          "url": "https://docs.yandex.cloud/int/en/billing/quickstart/index.md",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "region",
+          "value": "Signup is unavailable in some unspecified markets, and currency and payment-method support depend on payer residence.",
+          "url": "https://docs.yandex.cloud/int/en/billing/quickstart/index.md",
+          "checked": "2026-08-15"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "iflytek-spark-api-free-tier",
+      "name": "iFLYTEK Spark API Free Tier",
+      "homepage": "https://xinghuo.xfyun.cn/sparkapi",
+      "summary": "Hosted Spark API route with a free Lite model and limited no-cost X2 Flash starter packs for OpenAI-compatible agent and coding prototypes.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://xinghuo.xfyun.cn/sparkapi",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://www.xfyun.cn/doc/spark/X2-Flash.html",
+        "pricing": "https://xinghuo.xfyun.cn/sparkapi"
+      },
+      "linksChecked": "2026-08-15",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "llm-foundations"
+      ],
+      "access": {
+        "region": "Online console registration and identity verification; the provider publishes no finite eligibility-country list.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://xinghuo.xfyun.cn/sparkapi",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Register for the console, complete the required personal or organization verification, and create an API password for the selected model service.",
+          "url": "https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "benefit",
+          "value": "Spark Lite is listed as a free model. X2 Flash supports coding, agents, function calls and OpenAI-compatible access; starter packs provide 200,000 personal or 1,000,000 organization tokens.",
+          "url": "https://xinghuo.xfyun.cn/sparkapi",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "The X2 Flash no-cost allowance is a finite starter pack rather than an unlimited tier; usage after that allowance follows the provider's paid package terms.",
+          "url": "https://xinghuo.xfyun.cn/sparkapi",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "API calls require the console-issued API password. Function-calling availability depends on the selected Spark model and endpoint.",
+          "url": "https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "region",
+          "value": "The checked product, console and API documentation pages publish no finite eligibility-country list.",
+          "url": "https://xinghuo.xfyun.cn/sparkapi",
+          "checked": "2026-08-15"
+        }
+      ],
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "map-only",
+      "id": "deepl-api-developer",
+      "name": "DeepL API Developer",
+      "homepage": "https://www.deepl.com/en/developers",
+      "summary": "Free no-card API key with a one-time 1,000,000-character allowance for building translation integrations through REST or official SDKs.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://support.deepl.com/hc/en-us/articles/360021200939-DeepL-API-plans",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://developers.deepl.com/docs/getting-started/quickstart",
+        "pricing": "https://support.deepl.com/hc/en-us/articles/360021200939-DeepL-API-plans"
+      },
+      "linksChecked": "2026-08-15",
+      "topics": [
+        "web-development",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "access": {
+        "region": "Online developer signup; service availability applies and the provider publishes no finite eligibility-country list.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://www.deepl.com/en/developers",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Create an API Developer account to receive an API key; the provider says no credit card is required for this plan.",
+          "url": "https://www.deepl.com/en/developers",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "benefit",
+          "value": "Use the translation REST API or official client libraries with a total allowance of 1,000,000 translated characters on the API Developer plan.",
+          "url": "https://support.deepl.com/hc/en-us/articles/360021200939-DeepL-API-plans",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "The character allowance is lifetime and does not reset monthly. After it is consumed, continued API use requires an upgrade to API Growth.",
+          "url": "https://support.deepl.com/hc/en-us/articles/360020685720-Usage-count-and-billing-in-DeepL-API",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requests require the account's API authentication key and must use the endpoint assigned to the plan.",
+          "url": "https://developers.deepl.com/docs/getting-started/auth",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "region",
+          "value": "The checked developer, signup and plan pages publish no finite eligibility-country list; provider service availability still applies.",
+          "url": "https://www.deepl.com/en/developers",
+          "checked": "2026-08-15"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "zoho-catalyst-free-tier-ai",
+      "name": "Zoho Catalyst Free Tier for AI",
+      "homepage": "https://catalyst.zoho.com/free-tier.html",
+      "summary": "Recurring Catalyst free tier with Zia APIs and QuickML allowances, plus six-month cloud credit after a new customer exhausts the free tier.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://catalyst.zoho.com/free-tier.html",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://docs.catalyst.zoho.com/en/zia-services/getting-started/introduction/",
+        "pricing": "https://catalyst.zoho.com/pricing.html"
+      },
+      "linksChecked": "2026-08-15",
+      "topics": [
+        "machine-learning",
+        "model-customization",
+        "web-development"
+      ],
+      "access": {
+        "region": "The checked free-tier and pricing pages publish no finite signup-country eligibility list; ordinary service availability applies.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://catalyst.zoho.com/free-tier.html",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Create a free Catalyst account without a credit card. The provider says all users are eligible for its recurring free tier.",
+          "url": "https://catalyst.zoho.com/free-tier.html",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "benefit",
+          "value": "Monthly AI allowances include 100 Zia API calls, 500 QuickML predictions, 1 GB of model storage and published training compute; new customers receive $250 for six months after exhausting the free tier.",
+          "url": "https://catalyst.zoho.com/free-tier.html",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "The recurring free tier renews indefinitely, but usage above its limits moves a project to paid service with a $5 minimum charge plus usage-based fees.",
+          "url": "https://catalyst.zoho.com/free-tier.html",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Zia and QuickML usage requires a Catalyst project in a supported data center; available services and limits vary by component.",
+          "url": "https://catalyst.zoho.com/pricing.html",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "region",
+          "value": "Catalyst is offered through supported data centers, but the checked free-tier and pricing pages publish no finite eligibility-country list.",
+          "url": "https://catalyst.zoho.com/free-tier.html",
+          "checked": "2026-08-15"
+        }
+      ],
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "map-only",
+      "id": "sakura-ai-engine-free-plan",
+      "name": "さくらのAI Engine 基盤モデル無償プラン (Sakura AI Engine free foundation-model plan)",
+      "homepage": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
+      "summary": "Sakura Internet's Japan-hosted inference API with a no-charge foundation-model plan covering chat, embeddings, transcription, speech and RAG endpoints.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://manual.sakura.ad.jp/cloud/ai-engine/02-howto.html"
+      },
+      "linksChecked": "2026-08-15",
+      "topics": [
+        "ai-assisted-coding",
+        "llm-foundations",
+        "rag-and-data"
+      ],
+      "access": {
+        "region": "Sakura Internet member-ID and Sakura Cloud project route; the checked Japanese pages publish no finite eligible-country list.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "さくらのAI Engine has a 基盤モデル無償プラン and a 従量課金プラン; both reset the free allowance monthly. Free requests differ per model: gpt-oss-120b 3,000/month, multilingual-e5-large 10,000/month, whisper-large-v3-turbo and VOICEVOX 50/month. One preview model has an Anthropic-compatible API.",
+          "url": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "「基盤モデル無償プランで無償利用枠を超過した場合、APIリクエストに対してレート制御がかかります。」 「基盤モデル無償プランには申し込み数に上限があり、上限に達した場合は新規利用の受付を停止いたします。」",
+          "url": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "STEP 1「さくらインターネットの会員IDを作成 … ご登録には電話番号が必要です。（電話番号認証を行います）」STEP 2「「さくらのクラウド」をご利用いただく際にはクレジットカード登録が必要です。」 「さくらのAI Engineをご利用いただくにあたり、さくらインターネット 会員ID、さくらのクラウド プロジェクトが必要となります。」",
+          "url": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "region",
+          "value": "The checked Japanese product and manual pages publish no finite eligible-country list; the service describes itself as 「モデルの実行・通信を、すべて国内クラウドで完結」 (execution and traffic completed entirely inside Japan).",
+          "url": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
+          "checked": "2026-08-15"
+        }
+      ],
+      "track": "language-and-national-model-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "sarvam-ai-new-user-credits",
+      "name": "Sarvam AI new-user API credits",
+      "homepage": "https://www.sarvam.ai/",
+      "summary": "Indian model provider giving every new account ₹100 of credits across its chat, speech, translation and document APIs, with per-plan request-rate ceilings.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://docs.sarvam.ai/api-reference-docs/pricing",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "links": {
+        "pricing": "https://docs.sarvam.ai/api-reference-docs/pricing",
+        "documentation": "https://docs.sarvam.ai/"
+      },
+      "linksChecked": "2026-08-15",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "machine-learning"
+      ],
+      "access": {
+        "region": "Sarvam dashboard account route; the checked pricing and documentation pages publish no finite eligible-country list. Prices are quoted in Indian rupees.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://docs.sarvam.ai/api-reference-docs/pricing",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "“Free Credits: Every new user receives ₹100 worth of free credits to explore all our APIs.” The documented API surface includes “Saaras v3” speech-to-text, “Bulbul v3” text-to-speech, “Sarvam-105B” chat, “Mayura” translation and “Sarvam Vision” document intelligence.",
+          "url": "https://docs.sarvam.ai/api-reference-docs/pricing",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "“Each plan includes account-level rate limits that apply across all APIs”: Starter “60 req/min”, Pro “200 req/min”, Business “1,000 req/min”, Enterprise “Custom”.",
+          "url": "https://docs.sarvam.ai/api-reference-docs/pricing",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "application",
+          "value": "“Create a key and make your first call in a minute” — API keys are created from the Sarvam dashboard.",
+          "url": "https://docs.sarvam.ai/",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "region",
+          "value": "The checked provider documentation publishes no finite eligible-country list; all listed prices are in Indian rupees (₹).",
+          "url": "https://docs.sarvam.ai/api-reference-docs/pricing",
+          "checked": "2026-08-15"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "scaleway-generative-apis-free-tier",
+      "name": "Scaleway Generative APIs free tier",
+      "homepage": "https://www.scaleway.com/en/generative-apis/",
+      "summary": "Scaleway's serverless Generative APIs bill per token after a stated free tier of the first one million tokens and sixty minutes of audio transcription.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://www.scaleway.com/en/pricing/model-as-a-service/",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "links": {
+        "pricing": "https://www.scaleway.com/en/pricing/model-as-a-service/",
+        "documentation": "https://www.scaleway.com/en/docs/generative-apis/quickstart/"
+      },
+      "linksChecked": "2026-08-15",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "access": {
+        "region": "Scaleway console account route; the checked pricing page publishes no finite eligible-country list and shows the serverless region as Paris.",
+        "account": "unknown",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://www.scaleway.com/en/pricing/model-as-a-service/",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The page offers: \"Try out new models with our free tier : 1 million tokens and 60 minutes of audio transcription.\" The Serverless catalogue lists chat-and-code models including glm-5.2, deepseek-v4-flash-0731 and gpt-oss-120b, plus embeddings and transcription.",
+          "url": "https://www.scaleway.com/en/pricing/model-as-a-service/",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "“Prices before tax. You benefit from a free tier on the first 1,000,000 tokens. You'll be charged from token number 1,000,001.”",
+          "url": "https://www.scaleway.com/en/pricing/model-as-a-service/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "region",
+          "value": "The checked pricing page publishes no finite eligible-country list; the serverless Generative APIs region selector shows Paris and prices are quoted in euros.",
+          "url": "https://www.scaleway.com/en/pricing/model-as-a-service/",
+          "checked": "2026-08-15"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:scaleway-startup-program"
+      ],
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "map-only",
+      "id": "z-ai-open-platform-free-flash-models",
+      "name": "Z.AI Open Platform free Flash models",
+      "homepage": "https://z.ai/model-api",
+      "summary": "Z.AI's developer platform lists GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash at no charge for input, cached input, cached-input storage and output.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://docs.z.ai/guides/overview/pricing",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "links": {
+        "pricing": "https://docs.z.ai/guides/overview/pricing",
+        "documentation": "https://docs.z.ai/guides/overview/quick-start"
+      },
+      "linksChecked": "2026-08-15",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "access": {
+        "region": "Z.AI Open Platform registration route; the checked English documentation publishes no finite eligible-country list.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://docs.z.ai/guides/overview/quick-start",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "On the text-model price table, “GLM-4.7-Flash” and “GLM-4.5-Flash” are listed as “Free” for Input, Cached Input, Cached Input Storage and Output; on the vision table “GLM-4.6V-Flash” is listed as “Free” for the same four columns.",
+          "url": "https://docs.z.ai/guides/overview/pricing",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "Every other listed model is priced per 1M tokens in USD (for example “GLM-4.7” at “$0.6” input and “$2.2” output), and their cached-input storage is marked “Limited-time Free”.",
+          "url": "https://docs.z.ai/guides/overview/pricing",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "application",
+          "value": "“Access Z.AI Open Platform , Register or Login. Access Billing Page to top up if needed. Create an API Key in the API Keys management page. Copy your API Key for use.”",
+          "url": "https://docs.z.ai/guides/overview/quick-start",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "region",
+          "value": "The checked English developer documentation publishes no finite eligible-country list; all prices are stated in USD (“All prices are in USD.”).",
+          "url": "https://docs.z.ai/guides/overview/pricing",
+          "checked": "2026-08-15"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:glm-model"
+      ],
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "map-only",
+      "id": "ovhcloud-ai-endpoints-free-trial",
+      "name": "OVHcloud AI Endpoints",
+      "homepage": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/",
+      "summary": "OVHcloud's serverless model API, reachable anonymously at two requests per minute and through a one-month US$200 Public Cloud trial credit for a first project.",
+      "cost": "free-tier",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://www.ovhcloud.com/en/public-cloud/free-ai-api/",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/"
+      },
+      "linksChecked": "2026-08-15",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "devops-deployment"
+      ],
+      "access": {
+        "region": "No finite eligible-country list is published. The voucher is valid only for Public Cloud services bought directly from OVHcloud, in all available Public Cloud regions, excluding free offers and free beta services.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://www.ovhcloud.com/en/public-cloud/free-ai-api/",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "“Public Cloud free trial : Launch your first project today with US$ 200 free credit”.",
+          "url": "https://www.ovhcloud.com/en/public-cloud/free-ai-api/",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "“To use this voucher, the holder must have a valid payment method saved in their OVHcloud customer account. Once the voucher has been activated in the holder's customer account, it is valid for a period of one (1) month”.",
+          "url": "https://www.ovhcloud.com/en/public-cloud/free-ai-api/",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Limited Public Cloud Free Trial for first-time Public Cloud project setup. New and existing customers may request it if they have never created a Public Cloud project before, whether still active or not.",
+          "url": "https://www.ovhcloud.com/en/public-cloud/free-ai-api/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "region",
+          "value": "No finite eligible-country list is published. The trial voucher is \"only valid for the purchase of Public Cloud services provided by OVHcloud, purchased directly from OVHcloud via the website, in all available Public Cloud regions, excluding free offers and free beta testing\".",
+          "url": "https://www.ovhcloud.com/en/public-cloud/free-ai-api/",
+          "checked": "2026-08-15"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "jina-ai-free-trial-tokens",
+      "name": "Jina AI free trial tokens",
+      "homepage": "https://jina.ai/",
+      "summary": "Berlin-based Jina AI hands new users an auto-generated key with ten million tokens across its Reader, Embeddings and Reranker models.",
+      "cost": "free-tier",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://jina.ai/reader/",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.jina.ai/",
+        "privacy": "https://jina.ai/legal"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "rag-and-data",
+        "machine-learning"
+      ],
+      "access": {
+        "region": "Neither checked page publishes an eligible-country list; billing after the trial runs through Stripe.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://jina.ai/embeddings/",
+        "checked": "2026-08-16"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The provider states: \"We offer a welcoming free trial to new users, which includes ten millions tokens for use with any of our models, facilitated by an auto-generated API key.\"",
+          "url": "https://jina.ai/reader/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Reader turns a URL into LLM-ready markdown and works keyless at 20 requests per minute; a free key raises Reader to 500 RPM and unlocks the s.jina.ai search endpoint at 100 RPM.",
+          "url": "https://jina.ai/reader/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The ten-million-token grant is a one-off trial, not a recurring allowance. The embeddings page rates the free tier at 100 RPM and 100,000 TPM and routes later payment through Stripe.",
+          "url": "https://jina.ai/embeddings/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Use the auto-generated key shown in the page's API panel against the OpenAI-style endpoints; the page says payment is only needed once the free trial tokens are exhausted.",
+          "url": "https://jina.ai/embeddings/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "region",
+          "value": "No country eligibility list appears on the checked Reader or Embeddings pages. An IP-based ceiling of 10,000 requests per 60 seconds applies on top of per-key limits.",
+          "url": "https://jina.ai/embeddings/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "infomaniak-ai-services-free-credits",
+      "name": "Infomaniak AI Services free credits",
+      "homepage": "https://www.infomaniak.com/en/hosting/ai-services",
+      "summary": "Swiss-hosted OpenAI-compatible API for open-weight models that opens with one million free credits before pay-as-you-go billing.",
+      "cost": "free-tier",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://www.infomaniak.com/en/hosting/ai-services/prices",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://developer.infomaniak.com/docs/api",
+        "pricing": "https://www.infomaniak.com/en/hosting/ai-services/prices"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "rag-and-data",
+        "machine-learning"
+      ],
+      "access": {
+        "region": "Infomaniak says the AI and GPU services run from its own data centres in Switzerland. The checked pages publish no eligible-country list for signup.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://www.infomaniak.com/en/hosting/ai-services",
+        "checked": "2026-08-16"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The prices page says \"Get started with 1M free credits\" and lists open models including Qwen3.5, Mistral Small, Gemma, Kimi-K2.6, Nemotron and swiss-ai/Apertus behind an OpenAI-compatible API.",
+          "url": "https://www.infomaniak.com/en/hosting/ai-services/prices",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "region",
+          "value": "Infomaniak states: \"Our AI and GPU services are powered from the heart of Europe in our data centers located in Switzerland, with no dependence on foreign players.\"",
+          "url": "https://www.infomaniak.com/en/hosting/ai-services",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "The published flow is: get your API key, select a model, then \"Get 1M free credits, then pay as you go\". The checked pages do not state whether a payment method is needed up front.",
+          "url": "https://www.infomaniak.com/en/hosting/ai-services",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "After the credits, rates are per million tokens in Swiss francs, from CHF 0.05 input for Nemotron-3-Nano to CHF 0.80 input and CHF 3.60 output for Qwen3.5-397B. No recurring free allowance is published.",
+          "url": "https://www.infomaniak.com/en/hosting/ai-services/prices",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Infomaniak says queries are neither recorded nor used to train models and claims FADP and GDPR compliance; it also states it does not currently offer training AI Services on your own data.",
+          "url": "https://www.infomaniak.com/en/hosting/ai-services",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "typhoon-api-free-tier",
+      "name": "Typhoon API free tier",
+      "homepage": "https://docs.opentyphoon.ai/en/",
+      "summary": "Rate-limited free API tier for SCB DataX's Thai-language Typhoon models, with a key issued from the Typhoon Playground.",
+      "cost": "free-tier",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://docs.opentyphoon.ai/en/",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "access": {
+        "region": "The checked documentation publishes no eligible-country list; access is bounded by a published rate limit rather than by territory.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://docs.opentyphoon.ai/en/",
+        "checked": "2026-08-16"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can sign up on the Typhoon Playground and generate a free API key; the checked documentation names no country, institution or employer condition.",
+          "url": "https://docs.opentyphoon.ai/en/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Create an API key at playground.opentyphoon.ai/api-key, then call the documented OpenAI-compatible endpoint. The checked page states no payment-card requirement.",
+          "url": "https://docs.opentyphoon.ai/en/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The docs describe the free tier as \"Zero cost for light usage\" and list it against the Typhoon Thai-language model family, with the Playground as the sign-up surface.",
+          "url": "https://docs.opentyphoon.ai/en/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Published free-tier rate limits are 5 requests per second and 200 per minute. Higher throughput is directed to the separately billed Typhoon API Pro on Together.ai.",
+          "url": "https://docs.opentyphoon.ai/en/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "region",
+          "value": "Typhoon is published by SCB DataX Co., Ltd. of Thailand. The publisher's location is not a reader eligibility rule, and the checked site publishes no eligible-country list.",
+          "url": "https://opentyphoon.ai/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "language-and-national-model-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "siliconflow-new-account-credit",
+      "name": "SiliconFlow new-account credit",
+      "homepage": "https://www.siliconflow.com/pricing",
+      "summary": "Hosted open-model inference platform whose international pricing page gives a new account one US dollar of starting credit.",
+      "cost": "free-tier",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://www.siliconflow.com/pricing",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.siliconflow.com/en/userguide/quickstart",
+        "pricing": "https://www.siliconflow.com/pricing"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "machine-learning",
+        "devops-deployment"
+      ],
+      "access": {
+        "region": "The checked international pricing and quickstart pages publish no eligible-country list; the separate mainland-China platform was not checked.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://www.siliconflow.com/pricing",
+        "checked": "2026-08-16"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The pricing page states \"You only pay for what you use, and you can start with $1 in free credits.\" No country, employer or institution condition is published on it.",
+          "url": "https://www.siliconflow.com/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Create an account at cloud.siliconflow.com, open the API Keys page and click Create API Key. The checked quickstart names no phone-number or identity check.",
+          "url": "https://docs.siliconflow.com/en/userguide/quickstart",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The credit is spent on token-metered inference across a hosted open-model catalogue; no model on the checked pricing page carries a zero price.",
+          "url": "https://www.siliconflow.com/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "One US dollar is a starting balance, not a standing allowance. The checked pricing page publishes no expiry and describes continued use as pay-as-you-go with postpaid billing.",
+          "url": "https://www.siliconflow.com/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "region",
+          "value": "This entry covers the international siliconflow.com platform only. SiliconFlow also runs a separate mainland-China site whose sign-up conditions were not checked today.",
+          "url": "https://www.siliconflow.com/pricing",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "mixedbread-starter-free-credits",
+      "name": "Mixedbread Starter free credits",
+      "homepage": "https://www.mixedbread.com/",
+      "summary": "Hosted search and reranking APIs over text, PDFs, tables, images and video, with a Starter tier of one-time credits and no card.",
+      "cost": "free-tier",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://www.mixedbread.com/pricing",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "links": {
+        "pricing": "https://www.mixedbread.com/pricing"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "access": {
+        "region": "The checked pricing page publishes no country restriction on the Starter tier.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://www.mixedbread.com/pricing",
+        "checked": "2026-08-16"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The pricing page lists a Starter tier with \"$5 one-time credits\" and \"No card required\", covering 3 workspace users, 10 stores, 100 requests per minute and community Slack support.",
+          "url": "https://www.mixedbread.com/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The credits are a one-time grant, not a recurring monthly allowance; the checked pricing page publishes paid tiers for anything beyond them.",
+          "url": "https://www.mixedbread.com/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The product indexes text, PDFs, tables, images and video across 100+ languages and is driven from a dashboard, Python and TypeScript SDKs, a CLI and Model Context Protocol integration.",
+          "url": "https://www.mixedbread.com/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "gigachat-api-individual-free-tokens",
+      "name": "GigaChat API free token allowance for individuals",
+      "homepage": "https://developers.sber.ru/docs/ru/gigachat/individuals-quickstart",
+      "summary": "Sber's GigaChat API gives an individual account 365 million free text-generation tokens a year.",
+      "cost": "freemium",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://developers.sber.ru/docs/ru/gigachat/tariffs/individual-tariffs",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "prompt-engineering"
+      ],
+      "lifecycle": "open",
+      "access": {
+        "region": "Documentation is Russian-only and the setup assumes Russian trust certificates; the checked pages publish no eligible-country list.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://developers.sber.ru/docs/ru/gigachat/individuals-quickstart",
+        "checked": "2026-08-17"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "An individual account receives 365,000,000 free tokens per year: 250,000,000 on Lite models (GigaChat or GigaChat-2), 40,000,000 on Pro, 25,000,000 on Max and 50,000,000 on GigaChat-3-Ultra.",
+          "url": "https://developers.sber.ru/docs/ru/gigachat/tariffs/individual-tariffs",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Free generation runs in a single thread and the allowance refreshes once every 12 months; larger volumes require paid token packages, priced from 1 February 2026.",
+          "url": "https://developers.sber.ru/docs/ru/gigachat/tariffs/individual-tariffs",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Register in the personal cabinet, create a GigaChat API project, then send requests to the API.",
+          "url": "https://developers.sber.ru/docs/ru/gigachat/individuals-quickstart",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The quickstart instructs users to install the Russian NCA (НУЦ Минцифры) root certificates before calling the API.",
+          "url": "https://developers.sber.ru/docs/ru/gigachat/individuals-quickstart",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "Documentation is Russian-only and the setup assumes Russian trust certificates; the checked pages publish no eligible-country list.",
+          "url": "https://developers.sber.ru/docs/ru/gigachat/individuals-quickstart",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "language-and-national-model-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "pollinations-ai-free-api",
+      "name": "Pollinations.AI",
+      "homepage": "https://pollinations.ai/",
+      "summary": "Open-source (MIT) generation service with text, image and audio HTTP APIs that can be called anonymously at one request every 15 seconds.",
+      "cost": "free-tier",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "prompt-engineering",
+        "web-development"
+      ],
+      "lifecycle": "open",
+      "access": {
+        "region": "Public HTTP API; the platform page publishes no country eligibility list.",
+        "account": "none",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md",
+        "checked": "2026-11-18"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Text, image and audio endpoints are callable with no account; back-end applications can instead send a bearer token, and web apps are authenticated by referrer.",
+          "url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Documented tiers: Anonymous one request every 15 seconds, Seed (free registration) one every 5 seconds, Flower (paid) one every 3 seconds.",
+          "url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Register at auth.pollinations.ai to move from the anonymous tier to the Seed tier and obtain a token.",
+          "url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The docs state that free-tier images may include watermarks and that registration removes them and raises limits.",
+          "url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "no-account-public-apis"
+    },
+    {
+      "kind": "map-only",
+      "id": "gladia-free-credits",
+      "name": "Gladia free credits",
+      "homepage": "https://www.gladia.io/pricing",
+      "summary": "Speech-to-text API whose new accounts get a one-time 50 euro credit with no monthly reset.",
+      "cost": "free-tier",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://www.gladia.io/pricing",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "machine-learning",
+        "web-development"
+      ],
+      "lifecycle": "open",
+      "access": {
+        "region": "The checked pricing page publishes no eligible-country list.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://www.gladia.io/pricing",
+        "checked": "2026-08-17"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The provider values the one-time credit at roughly 80 or more hours of pre-recorded transcription, or 60 or more hours of real-time transcription.",
+          "url": "https://www.gladia.io/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The credit is a one-time grant that does not reset monthly; once spent, use continues only by topping up or upgrading.",
+          "url": "https://www.gladia.io/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Credits are granted on signup; the checked pricing page does not state whether a payment card is required to claim them.",
+          "url": "https://www.gladia.io/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The checked pricing page publishes no eligible-country list.",
+          "url": "https://www.gladia.io/pricing",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "trial-credits"
+    },
+    {
+      "kind": "map-only",
+      "id": "mymemory-translation-api",
+      "name": "MyMemory Translation API",
+      "homepage": "https://mymemory.translated.net/doc/spec.php",
+      "summary": "Machine-translation and translation-memory API that answers requests without an API key, with a higher daily limit if the caller passes a contact email.",
+      "cost": "free-tier",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://mymemory.translated.net/doc/usagelimits.php",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "access": {
+        "region": "The checked specification and usage-limits pages publish no eligible-country list.",
+        "account": "none",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://mymemory.translated.net/doc/usagelimits.php",
+        "checked": "2026-08-17"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Anonymous calls are allowed up to 5,000 characters a day; passing a valid email in the 'de' parameter raises that to 50,000 characters a day.",
+          "url": "https://mymemory.translated.net/doc/usagelimits.php",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "No key is needed for public matches; supplying a key additionally returns matches from the caller's private translation memory.",
+          "url": "https://mymemory.translated.net/doc/spec.php",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Whitelisted CAT-tool projects are documented at 150,000 characters a day, and higher volumes are directed to paid subscription plans on RapidAPI.",
+          "url": "https://mymemory.translated.net/doc/usagelimits.php",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The checked specification and usage-limits pages publish no eligible-country list.",
+          "url": "https://mymemory.translated.net/doc/usagelimits.php",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "no-account-public-apis"
+    },
+    {
+      "kind": "map-only",
+      "id": "ocr-space-free-ocr-api",
+      "name": "OCR.space free OCR API",
+      "homepage": "https://ocr.space/OCRAPI",
+      "summary": "Hosted OCR API whose free key covers 25,000 requests a month on Engine 1/2 plus 2,500 on Engine 3.",
+      "cost": "free-tier",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://ocr.space/OCRAPI",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "web-development",
+        "machine-learning",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "access": {
+        "region": "The checked API and registration pages publish no eligible-country list.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://ocr.space/OCRAPI",
+        "checked": "2026-08-17"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Free plan is documented at 25,000 requests per month with a 1 MB maximum file size.",
+          "url": "https://ocr.space/OCRAPI",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "A rate limit of 500 requests per day per IP address applies to the free key.",
+          "url": "https://ocr.space/OCRAPI",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "The free-key form asks only for an email address; the page states that all information except the email is optional, and no card is requested.",
+          "url": "https://ocr.space/ocrapi/freekey",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The checked API and registration pages publish no eligible-country list.",
+          "url": "https://ocr.space/OCRAPI",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "no-account-public-apis"
+    },
+    {
+      "kind": "map-only",
+      "id": "languagetool-public-http-api",
+      "name": "LanguageTool public HTTP API",
+      "homepage": "https://dev.languagetool.org/public-http-api",
+      "summary": "Grammar and style checking API that anyone can call without a key.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://dev.languagetool.org/public-http-api",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "access": {
+        "region": "The checked developer documentation publishes no eligible-country list.",
+        "account": "none",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://dev.languagetool.org/public-http-api",
+        "checked": "2026-08-17"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Documented free limits are 20 requests per IP per minute, 75 KB of text per IP per minute and 20 KB of text per request, with suggestions for up to 30 misspelled words.",
+          "url": "https://dev.languagetool.org/public-http-api",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Only POST requests are accepted, automated request streams are not allowed without a self-hosted instance or an Enterprise account, and a visible link back to languagetool.org that does not use rel=\"nofollow\" is required.",
+          "url": "https://dev.languagetool.org/public-http-api",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The provider states the limits may change at any time and behavior will change without warning.",
+          "url": "https://dev.languagetool.org/public-http-api",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The checked developer documentation publishes no eligible-country list.",
+          "url": "https://dev.languagetool.org/public-http-api",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "no-account-public-apis"
+    },
+    {
+      "kind": "map-only",
+      "id": "kisski-llm-service",
+      "name": "KISSKI LLM Service (Chat AI)",
+      "homepage": "https://kisski.gwdg.de/en/leistungen/2-02-llm-service/",
+      "summary": "Hosted language-model service run by GWDG as part of Germany's KISSKI AI service centre, reachable at chat-ai.academiccloud.de.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://kisski.gwdg.de/en/leistungen/2-02-llm-service/",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "prompt-engineering",
+        "career-and-community"
+      ],
+      "lifecycle": "open",
+      "access": {
+        "region": "A German academic service: the free route needs an Academic ID from a university, college or research institute. No country list is published.",
+        "account": "application",
+        "audience": [
+          "students",
+          "researchers"
+        ],
+        "url": "https://kisski.gwdg.de/en/leistungen/2-02-llm-service/",
+        "checked": "2026-08-17"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "An Academic ID is described as free of charge for all students, researchers and other affiliates of universities, colleges and research institutes; the page separately names public universities and research institutes in Lower Saxony and the Max Planck Society for free access.",
+          "url": "https://kisski.gwdg.de/en/leistungen/2-02-llm-service/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "API access is offered with a basic free limit of 10 requests per minute, 200 per hour, 400 per day and 3,000 per month.",
+          "url": "https://kisski.gwdg.de/en/leistungen/2-02-llm-service/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "The booking form on the service page handles requests for API access, activation of an Academic ID and other questions.",
+          "url": "https://kisski.gwdg.de/en/leistungen/2-02-llm-service/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "A Germany-based academic service; the page publishes no eligible-country list but the free route is tied to academic affiliation.",
+          "url": "https://kisski.gwdg.de/en/leistungen/2-02-llm-service/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "institution-model-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "bhashini-apis",
+      "name": "Bhashini APIs",
+      "homepage": "https://bhashini.gov.in/",
+      "summary": "Government of India language-technology platform whose APIs expose speech recognition, translation and text-to-speech for Indian languages.",
+      "cost": "free-tier",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://bhashini.gitbook.io/bhashini-apis",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "machine-learning",
+        "rag-and-data",
+        "web-development"
+      ],
+      "lifecycle": "open",
+      "access": {
+        "region": "A Government of India programme; the checked documentation publishes no country restriction, but the service is built for Indian languages.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://bhashini.gitbook.io/bhashini-apis",
+        "checked": "2026-08-17"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "ASR, neural machine translation and text-to-speech models can be called individually or chained together in pipelines.",
+          "url": "https://bhashini.gitbook.io/bhashini-apis",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Register at bhashini.gov.in/ulca/user/register, confirm by email, sign in and generate an API key under My Profile; a maximum of five keys per integrator, and the app name must be lower-case words with optional underscores.",
+          "url": "https://bhashini.gitbook.io/bhashini-apis/pre-requisites-and-onboarding.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Pipeline configuration calls need both the User ID and the API key, both taken from the My Profile section.",
+          "url": "https://bhashini.gitbook.io/bhashini-apis/pre-requisites-and-onboarding.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Integrators that charge end users are told to contact the Bhashini team for the paid version; the free route is documented for proof-of-concept use only.",
+          "url": "https://bhashini.gitbook.io/bhashini-apis",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "A Government of India programme; the checked documentation publishes no country restriction, but the service is built for Indian languages.",
+          "url": "https://bhashini.gitbook.io/bhashini-apis",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "language-and-national-model-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "roboflow-public-plan",
+      "name": "Roboflow Public plan",
+      "homepage": "https://roboflow.com/pricing",
+      "summary": "Computer-vision platform whose free Public plan needs no credit card and includes hosted inference API access.",
+      "cost": "free-tier",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://roboflow.com/pricing",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "machine-learning",
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "access": {
+        "region": "The checked pricing page publishes no eligible-country list.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://roboflow.com/pricing",
+        "checked": "2026-08-17"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Public plan includes 15 credits per month, serverless hosted API access and cloud hosted deployment, for up to 2 users with community support.",
+          "url": "https://roboflow.com/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "All data and models on the Public plan are open source on Roboflow Universe, so work done on the free plan is public.",
+          "url": "https://roboflow.com/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "The plan is self-serve and the page states that no credit card is required.",
+          "url": "https://roboflow.com/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The checked pricing page publishes no eligible-country list.",
+          "url": "https://roboflow.com/pricing",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "map-only",
+      "id": "blablador-fzj",
+      "name": "Blablador (Forschungszentrum Jülich)",
+      "homepage": "https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/",
+      "summary": "Inference service run at Forschungszentrum Jülich that serves open models behind an OpenAI-compatible endpoint.",
+      "cost": "unknown",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "access": {
+        "region": "Operated at Forschungszentrum Jülich in Germany; registration goes through eduGAIN, which is international, and no country list is published.",
+        "account": "free",
+        "audience": [
+          "students",
+          "researchers"
+        ],
+        "url": "https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/",
+        "checked": "2026-08-17"
+      },
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Register on codebase.helmholtz.cloud, which accepts any eduGAIN account such as a university login, then create a Personal Access Token with the read_user scope and use it as the API key.",
+          "url": "https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "A REST API compatible with the OpenAI Python client is served at https://api.blablador.fz-juelich.de/v1/, with model aliases including alias-code, alias-fast, alias-large, alias-huge and alias-embeddings.",
+          "url": "https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Keys expire after at most a year and must be recreated. The checked guide publishes no price, quota or availability guarantee, so cost is unverified.",
+          "url": "https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The guide describes a service that lets researchers add their own models and separates user classes including internal, external and elevated, but it states no explicit open-to-all rule.",
+          "url": "https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "Operated at Forschungszentrum Jülich in Germany; registration goes through eduGAIN, which is international, and no country list is published.",
+          "url": "https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "costNote": "The provider page we checked states no price and no free-access statement; confirm before committing time or money.",
+      "track": "institution-model-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "pcss-ai-models-api",
+      "name": "PCSS AI Models API (Poland)",
+      "homepage": "https://pcss.pl/uruchomienie-uslugi-dostepu-do-modeli-sztucznej-inteligencji-ai-przez-api/",
+      "summary": "Polish academic service giving students an OpenAI-compatible API key to hosted open models, with a renewing token pool.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://pcss.pl/uruchomienie-uslugi-dostepu-do-modeli-sztucznej-inteligencji-ai-przez-api/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding",
+        "llm-foundations"
+      ],
+      "track": "institution-model-services",
+      "access": {
+        "region": "The Polish academic community, signing in with institutional credentials.",
+        "countries": [
+          "Poland"
+        ],
+        "account": "free",
+        "audience": [
+          "students",
+          "researchers"
+        ],
+        "url": "https://pcss.pl/uruchomienie-uslugi-dostepu-do-modeli-sztucznej-inteligencji-ai-przez-api/",
+        "checked": "2026-08-29"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Unified OpenAI-compatible access to a range of hosted models, including code-specialised ones, through a single API key.",
+          "url": "https://pcss.pl/uruchomienie-uslugi-dostepu-do-modeli-sztucznej-inteligencji-ai-przez-api/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "For the Polish academic community, reached with institutional credentials. The service publishes a student space explicitly.",
+          "url": "https://pcss.pl/uruchomienie-uslugi-dostepu-do-modeli-sztucznej-inteligencji-ai-przez-api/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "No card. The token pool is renewed each semester.",
+          "url": "https://pcss.pl/uruchomienie-uslugi-dostepu-do-modeli-sztucznej-inteligencji-ai-przez-api/",
+          "checked": "2026-08-29"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "iaedu-portugal",
+      "name": "IAedu (Portugal)",
+      "homepage": "https://www.fccn.pt/areas-tecnologicas/conhecimento/iaedu/",
+      "summary": "Portuguese national education network platform offering professional-tier language models and an API to member institutions.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://www.fccn.pt/areas-tecnologicas/conhecimento/iaedu/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding",
+        "llm-foundations"
+      ],
+      "track": "institution-model-services",
+      "access": {
+        "region": "Staff, students, teachers and researchers of member institutions; your institution must have joined.",
+        "account": "free",
+        "audience": [
+          "students",
+          "educators",
+          "researchers"
+        ],
+        "url": "https://www.fccn.pt/areas-tecnologicas/conhecimento/iaedu/",
+        "checked": "2026-08-29"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Professional-tier access to language models plus an API, provided through the national research and education network.",
+          "url": "https://www.fccn.pt/areas-tecnologicas/conhecimento/iaedu/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "For staff, students, teachers and researchers of member institutions — your institution must have joined, so check before assuming access.",
+          "url": "https://www.fccn.pt/areas-tecnologicas/conhecimento/iaedu/",
+          "checked": "2026-08-29"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "bigmodel-free-glm-models",
+      "name": "智谱 BigModel 免费模型 (Zhipu BigModel free models)",
+      "homepage": "https://bigmodel.cn/",
+      "summary": "Zhipu AI's Chinese-language developer platform BigModel; its model table marks some text, vision, image and video models free, including GLM-4.5-Flash.",
+      "cost": "free-tier",
+      "added": "2026-08-31",
+      "costEvidence": {
+        "url": "https://docs.bigmodel.cn/cn/guide/start/model-overview",
+        "checked": "2026-08-31"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "track": "provider-free-tiers",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "API access to models the vendor's own model table labels 免费 across text, vision, image generation and video generation; GLM-4.5-Flash is listed with 128K context and 96K maximum output.",
+          "url": "https://docs.bigmodel.cn/cn/guide/start/model-overview",
+          "checked": "2026-08-31"
+        }
+      ],
+      "access": {
+        "region": "Open to anyone who can register on the Zhipu BigModel platform: the docs say overseas mobile numbers are accepted by picking your country code and confirming an SMS code, and no nationality or residence rule is published.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://docs.bigmodel.cn/cn/faq/registration-login",
+        "checked": "2026-08-31"
+      }
+    },
+    {
+      "kind": "map-only",
+      "id": "fanar-qatar-arabic-ai-platform",
+      "name": "Fanar (QCRI / HBKU)",
+      "homepage": "https://www.fanar.qa/en",
+      "summary": "Arabic-focused generative AI service from Qatar Computing Research Institute at Hamad Bin Khalifa University.",
+      "cost": "free",
+      "added": "2026-08-31",
+      "costEvidence": {
+        "url": "https://www.fanar.qa/en",
+        "checked": "2026-08-31"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "track": "language-and-national-model-services",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A hosted Arabic-English model family — Fanar LLMs plus Fanar-Sadiq (Islamic queries), Fanar-Oryx (image), Fanar-Shaheen (Arabic-English translation) and Fanar-Aura (dialectal audio) — with a technical report, development guide and an API request form in the developer section.",
+          "url": "https://www.fanar.qa/en/developers",
+          "checked": "2026-08-31"
+        }
+      ],
+      "access": {
+        "region": "Anyone worldwide may register for the free Fanar chat (13+); API keys are separate and issued only after QCRI reviews and approves a request form. No nationality, residence or institution rule is published.",
+        "account": "application",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://www.fanar.qa/en/terms-of-services",
+        "checked": "2026-08-31"
+      }
+    },
+    {
+      "kind": "map-only",
+      "id": "farasa-qcri-arabic-nlp-api",
+      "name": "Farasa (QCRI Arabic Language Technologies)",
+      "homepage": "https://farasa.qcri.org/",
+      "summary": "Arabic text-processing toolkit from Qatar Computing Research Institute, offered as a REST web API after free registration, with the key sent by email.",
+      "cost": "free",
+      "added": "2026-08-31",
+      "costEvidence": {
+        "url": "https://farasa.qcri.org/",
+        "checked": "2026-08-31"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "machine-learning"
+      ],
+      "track": "language-and-national-model-services",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Published for research purposes only; register to receive an API key by email, and contact QCRI for non-research use.",
+          "url": "https://farasa.qcri.org/",
+          "checked": "2026-08-31"
+        },
+        {
+          "kind": "benefit",
+          "value": "A RESTful API with code samples in Python, Java, Javascript and Curl, plus downloadable source that may be modified for academic and research purposes.",
+          "url": "https://farasa.qcri.org/",
+          "checked": "2026-08-31"
+        }
+      ],
+      "access": {
+        "region": "Open to anyone who self-registers a username and email on the Farasa site; the package is published for research purposes only, with non-research users asked to contact QCRI. No country or institution rule is stated.",
+        "account": "free",
+        "audience": [
+          "anyone"
+        ],
+        "url": "https://farasa.qcri.org/",
+        "checked": "2026-08-31"
+      }
+    },
+    {
+      "kind": "map-only",
+      "id": "public-ai-inference-utility",
+      "name": "Public AI Inference Utility",
+      "homepage": "https://publicai.co/",
+      "summary": "Nonprofit OpenAI-compatible gateway to publicly funded open-weight models such as Apertus, SEA-LION and Olmo, free at 100 requests a minute.",
+      "cost": "free-tier",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://publicai.co/stories/utility",
+        "checked": "2026-08-16"
+      },
+      "topics": [
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://platform.publicai.co/docs",
+        "repository": "https://github.com/forpublicai/platform.publicai.co"
+      },
+      "linksChecked": "2026-08-16",
+      "skills": [
+        "prompting-and-context",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The gateway docs list four tiers by rate limit: Free at 100 requests/minute, \"Default when you create an API key\"; Plus at 200 via an OpenCollective contribution; Pro at 300 and Enterprise at 10,000 by email.",
+          "url": "https://github.com/forpublicai/platform.publicai.co/blob/main/docs/pages/plans.mdx",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Sign up on the developer portal, create an API key, then POST to https://api.publicai.co/v1/chat/completions with an Authorization bearer token and a User-Agent header, which the docs require \"to prevent bot spamming\".",
+          "url": "https://github.com/forpublicai/platform.publicai.co/blob/main/docs/pages/docs.mdx",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "One OpenAI-compatible surface fronts several inference partners; model IDs use the provider/model-name form, and GET /v1/models returns per-model pricing and context_length when available.",
+          "url": "https://github.com/forpublicai/platform.publicai.co/blob/main/docs/pages/models.mdx",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "\"Free public access is supported by donated GPU time and advertising subsidies, while long-term stability is intended to be anchored by state and institutional contributions.\" Token use draws on wallet credits once starter credits run out.",
+          "url": "https://publicai.co/stories/utility",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "provider-free-tiers"
+    },
+    {
+      "kind": "map-only",
+      "id": "ai-for-thai",
+      "name": "AI for Thai",
+      "homepage": "https://aiforthai.in.th/",
+      "links": {
+        "documentation": "https://aiforthai.in.th/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Thailand's national AI service platform, offering Thai-language AI APIs with a limited free tier.",
+      "cost": "free-tier",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://aiforthai.in.th/",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "machine-learning",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A Thai national AI service platform whose provider states it can be tested at no cost as a limited free service.",
+          "url": "https://aiforthai.in.th/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Aimed at system developers, small and medium enterprises, startups and other companies.",
+          "url": "https://aiforthai.in.th/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "region",
+          "value": "Built by NECTEC under Thailand's national science and technology agency. The site is in Thai.",
+          "url": "https://aiforthai.in.th/",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "language-and-national-model-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "hack-club-ai",
+      "name": "Hack Club AI",
+      "homepage": "https://ai.hackclub.com/",
+      "summary": "No-card, OpenAI-compatible model API from Hack Club for teens 18 and under, capped at $3 of usage a day and not allowed with coding agents.",
+      "cost": "free",
+      "added": "2026-11-11",
+      "costEvidence": {
+        "url": "https://ai.hackclub.com/",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://docs.ai.hackclub.com/",
+        "repository": "https://github.com/hackclub/ai"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "llm-foundations"
+      ],
+      "access": {
+        "region": "No country list is published on the pages read; Hack Club's homepage addresses a teenager anywhere on Earth.",
+        "account": "free",
+        "audience": [
+          "young-people"
+        ],
+        "url": "https://docs.ai.hackclub.com/guide/rules.html",
+        "checked": "2026-11-11"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The rules say the service is for teens 18 and under only. Hack Club's own sign-up is for teens aged 13 to 18.",
+          "url": "https://docs.ai.hackclub.com/guide/rules.html",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Sign in with a Hack Club account, create an API key, and point an OpenAI SDK at the base URL. No credit card is asked for.",
+          "url": "https://ai.hackclub.com/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Every account can spend $3 a day across all endpoints, resetting at 00:00 UTC, and make 7,500 requests per 30 minutes.",
+          "url": "https://docs.ai.hackclub.com/guide/rules.html",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A request returns 403 when the account needs identity verification; the pages read do not say what that verification asks for.",
+          "url": "https://docs.ai.hackclub.com/guide/rules.html",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The rules forbid use with coding agents such as Cursor, building proxies that give others access, and resale. It is for calls from your own project code.",
+          "url": "https://docs.ai.hackclub.com/guide/rules.html",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "No country list is published on the pages read. Hack Club's homepage addresses \"you, a teenager anywhere on Earth\".",
+          "url": "https://hackclub.com/",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "gateways-and-routers",
+      "madeBy": "nonprofit"
+    }
+  ],
+  "overview": [
+    "groq",
+    "mistral",
+    "cloudflare-workers-ai",
+    "z-ai-open-platform-free-flash-models",
+    "sambanova-cloud",
+    "cohere",
+    "openai-api",
+    "anthropic-api",
+    "deepseek-api",
+    "together-ai",
+    "pollinations-ai-free-api",
+    "deepl-api-developer",
+    "typhoon-api-free-tier",
+    "bhashini-apis",
+    "kisski-llm-service"
+  ]
+}

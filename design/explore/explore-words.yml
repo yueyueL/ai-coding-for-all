@@ -1,0 +1,461 @@
+# Explore words, version 2: the only source for cloud membership, order and emphasis.
+#
+# This vocabulary is evidence-based. It was rebuilt on 2026-10-22 from a web
+# research run with six lenses (developer and student surveys, 2026 tools,
+# 2026 concepts, beginner language, learner needs, glossaries; 319 sources,
+# 163 candidate words), a synthesis and an adversarial critique. The method,
+# the main sources, the reason for every word added, removed or renamed since
+# version 1, and the words that still have no Hub page are in
+# audits/2026-10-22-explore/vocabulary.md.
+#
+# Who the cloud is for: a newcomer anywhere in the world, often with little
+# money, a phone or a slow connection, who knows a few AI names and has a
+# need. Every word is a name people already know (ChatGPT, CS50, VS Code), an
+# idea they meet in their first weeks of coding with AI (vibe coding,
+# hallucination), or something they want to do (learn to code, fix an error,
+# find a free course, teach a class). Specialist tools and builder jargon are
+# not cloud words: each stays reachable from the cards that need it, through
+# the Hub's own connections.
+#
+# featured is the opening mix of tools, ideas, goals and makers.
+# starters are the Tools / Ideas / Goals tabs, each ordered by how widely the
+# word is known. more holds the next layer of names, makers, ideas and needs,
+# then areas with plain names; all 18 areas stay under "All 18 areas".
+# A featured word is a starter or a nodes-only maker (OpenAI, Google), never a
+# more word, so "Show more words" does not repeat it.
+# nodes maps every word that is not a starter to an existing Hub node. A label
+# that is only in nodes (Bolt, the first-degree scholarships route) appears in
+# a card's related words but not in the cloud. Each node has one label only.
+# Organization words keep their reviewed /made-by name.
+# kinds overrides the word kind where the node's own kind would mislead.
+# prominence: 5 = anchor, 4 = prominent, 3 = supporting; other words use size 2.
+# These are editorial starting points, not usage, popularity or quality scores.
+# Related labels resolve to existing Hub pages; connections continue through Hub data.
+
+version: 2
+
+starters:
+  tools:
+    - label: ChatGPT
+      node: entry:chatgpt
+      related: [Gemini, Claude, Meta AI, Codex, Prompting, Free AI tools]
+    - label: Gemini
+      node: entry:gemini
+      related: [ChatGPT, Google AI Studio, Google Antigravity, Student offers, Free AI tools]
+    - label: Meta AI
+      node: entry:meta-ai
+      related: [ChatGPT, Gemini, Chatbot, Code on a phone, Keep your data private]
+    - label: Microsoft Copilot
+      node: entry:microsoft-copilot
+      related: [ChatGPT, GitHub Copilot, Meta AI, Code on a phone, Student offers]
+    - label: VS Code
+      node: entry:vs-code
+      related: [GitHub Copilot, Python, Terminal, Autocomplete, Code in your browser, Cursor]
+      with: [GitHub Copilot]
+    - label: Claude
+      node: entry:claude
+      related: [ChatGPT, Claude Code, Anthropic, Prompting, MCP]
+    - label: GitHub Copilot
+      node: entry:github-copilot
+      related: [VS Code, Autocomplete, Student offers, Code review, Microsoft Copilot, GitHub]
+      with: [VS Code, GitHub]
+    - label: DeepSeek
+      node: entry:deepseek
+      related: [Qwen, Open models, Thinking models, Ollama, Free AI tools, ChatGPT]
+    - label: Claude Code
+      node: entry:claude-code
+      related: [Codex, Cursor, Terminal, AI agents, MCP, Sandbox]
+      with: [Terminal, Git]
+    - label: Cursor
+      node: entry:cursor
+      related: [VS Code, GitHub Copilot, Claude Code, Vibe coding, Code review]
+    - label: Codex
+      node: entry:openai-codex
+      related: [Claude Code, ChatGPT, AI agents, Terminal, Git, Pull request]
+      with: [Terminal, Git]
+    - label: Lovable
+      node: entry:lovable
+      related: [Replit, v0 by Vercel, Bolt, Build an app, Vibe coding, Publish a website]
+    - label: Replit
+      node: entry:replit
+      related: [Lovable, Build an app, Code in your browser, Code on a phone, Deploy]
+
+  ideas:
+    - label: Vibe coding
+      node: term:vibe-coding
+      related: [Lovable, Build an app, Explain this code, Hallucination, Code review, Git]
+    - label: AI agents
+      node: topic:ai-agents
+      related: [Claude Code, Codex, Coding agents, MCP, Build an AI agent, Sandbox]
+    - label: Generative AI
+      node: term:generative-ai
+      related: [AI model, LLM, ChatGPT, Learn AI basics, Hallucination]
+    - label: Python
+      node: term:python
+      related: [Learn to code, CS50, freeCodeCamp, VS Code, Google Colab, Automate tasks]
+    - label: Prompting
+      node: doc:/docs/skills/prompting-and-context
+      related: [ChatGPT, Explain this code, Custom instructions, Why AI forgets, Hallucination]
+    - label: AI model
+      node: term:model
+      related: [LLM, Open models, Thinking models, Which AI should I use?, Hugging Face]
+    - label: Hallucination
+      node: term:hallucination
+      related: [Check AI's answers, Debugging, Testing, Chat with your documents (RAG), How LLMs work]
+    - label: Open source
+      node: term:open-source
+      related: [GitHub, Open models, Contribute to open source, Google Summer of Code, Hugging Face]
+    - label: Debugging
+      node: term:bug-and-debugging
+      related: [Fix an error, Get unstuck, Testing, Code review, Explain this code]
+    - label: AI ethics
+      node: entry:ethics-of-ai-university-of-helsinki
+      related: [AI at school, Who owns AI code?, Keep your data private, Learn AI basics, Teach with AI]
+    - label: Thinking models
+      node: term:reasoning-model
+      related: [DeepSeek, AI model, ChatGPT, Debugging, Which AI should I use?]
+    - label: Open models
+      node: term:open-weight-model
+      related: [DeepSeek, Qwen, Ollama, Hugging Face, Run AI on your laptop]
+    - label: Autocomplete
+      node: term:code-completion-autocomplete
+      related: [GitHub Copilot, VS Code, Cursor, Code review]
+    - label: Git
+      node: term:git
+      related: [GitHub, Pull request, Code review, Contribute to open source, Terminal]
+    - label: Code review
+      node: doc:/docs/skills/ai-assisted-code-review
+      related: [Testing, Pull request, Git, Check AI's answers, GitHub Copilot]
+    - label: Testing
+      node: doc:/docs/skills/testing-with-ai
+      related: [Debugging, Code review, Check AI's answers, Plan before you build]
+    - label: Why AI forgets
+      node: doc:/docs/handbook/understand/how-tools-see-your-codebase
+      related: [Context window, Tokens, Prompting, Custom instructions, LLM]
+
+  goals:
+    - label: Learn to code
+      node: doc:/docs/start-here/paths/the-full-path
+      related: [Where do I start?, Find a free course, CS50, freeCodeCamp, Python, Learn with an AI tutor]
+    - label: Free AI tools
+      node: doc:/docs/tools
+      related: [Which AI should I use?, ChatGPT, Gemini, Free tier, What AI costs, Student offers]
+    - label: Fix an error
+      node: doc:/docs/tutorials/basics/read-your-first-error-message
+      related: [Debugging, Explain this code, Get unstuck, ChatGPT]
+    - label: Explain this code
+      node: doc:/docs/handbook/practice/when-you-dont-understand-the-code
+      related: [Fix an error, Learn with an AI tutor, What to learn by hand, ChatGPT]
+    - label: Build a website
+      node: doc:/docs/tutorials/first-steps/build-a-tiny-site-in-chat
+      related: [HTML, Publish a website, Lovable, Vibe coding, Web development]
+    - label: Build an app
+      node: shelf:app-ui-builders
+      # Web development: that area's guide already names the app builders'
+      # page as its parts guide (data/explore/sections/areaGuides.json
+      # routeParts), as Build a website relates to it (2026-10-27).
+      related: [Lovable, Replit, v0 by Vercel, Bolt, Vibe coding, Deploy, Web development]
+    - label: Find a free course
+      node: shelf:courses-you-can-finish
+      related: [CS50, freeCodeCamp, Coursera, Get a free certificate, Learn in your language, Learn from videos]
+    - label: Switch to a tech career
+      node: doc:/docs/handbook/grow/careers-in-the-ai-era
+      related: [Build a portfolio, Interview prep, Get a free certificate, Bootcamps, What to learn by hand]
+    - label: Get a free certificate
+      node: doc:/docs/learn/collections/proof-of-learning
+      related: [Find a free course, CS50, freeCodeCamp, Build a portfolio, Switch to a tech career]
+    - label: AI at school
+      node: doc:/docs/start-here/is-using-ai-allowed-at-my-school
+      related: [Learn with an AI tutor, Explain this code, What to learn by hand, AI ethics, Teach with AI]
+    - label: Internships
+      node: route:fellowships-mentorships/first-job
+      related: [Google Summer of Code, Mentorships & fellowships, Interview prep, Build a portfolio, Student offers]
+    - label: Student offers
+      node: shelf:student-programmes
+      related: [Get verified as a student, GitHub Copilot, Gemini, Under 18, Internships, Scholarships & grants]
+    - label: Learn in your language
+      node: doc:/docs/learn/collections/learn-in-your-language
+      related: [Ask AI in your language, Free training in your country, Find a free course, freeCodeCamp]
+    - label: Code on a phone
+      node: doc:/docs/start-here/paths/limited-device
+      related: [ChatGPT, Meta AI, Replit, Code in your browser, Slow internet or cheap device, Free AI tools]
+    - label: Scholarships & grants
+      node: shelf:funding-grants
+      related: ["Pay for other study: a first degree or disability-related costs", Student offers, Mentorships & fellowships, Free training programs, Women in tech]
+    - label: Teach with AI
+      node: doc:/docs/handbook/grow/teach-with-this-site
+      related: [Free for teachers, AI at school, Hour of AI, Learn AI basics, AI ethics, Code on a phone]
+    - label: Stay safe with AI
+      node: doc:/docs/start-here/safety-before-starting
+      related: [Keep your data private, What AI costs, Check AI's answers, API key, AI at school, Secure your code]
+
+more:
+  # Names people also know
+  - GitHub
+  - JavaScript
+  - Coursera
+  - Google Colab
+  - Kaggle
+  - Hugging Face
+  - Google AI Studio
+  - Qwen
+  - Ollama
+  - Terminal
+  - Google Antigravity
+  - v0 by Vercel
+  - Coding agents
+  # Makers (OpenAI and Google are featured)
+  - Microsoft
+  - Anthropic
+  - Meta
+  # Ideas people meet next
+  - LLM
+  - MCP
+  - Tokens
+  - Context window
+  - API
+  - HTML
+  - Database
+  - Deploy
+  - API key
+  - Free tier
+  - Chat with your documents (RAG)
+  - Custom instructions
+  - Pull request
+  - Plan before you build
+  - Prompt injection
+  - Sandbox
+  - Accessibility
+  - Who owns AI code?
+  # Needs
+  - Which AI should I use?
+  - Where do I start?
+  - What AI costs
+  - Learn AI basics
+  - Learn with an AI tutor
+  - Check AI's answers
+  - What to learn by hand
+  - Get unstuck
+  - Project ideas
+  - Build a portfolio
+  - Publish a website
+  - Automate tasks
+  - Build an AI agent
+  - Run AI on your laptop
+  - Learn from videos
+  - Code in your browser
+  - Slow internet or cheap device
+  - Keep your data private
+  - Ask AI in your language
+  - Free training in your country
+  - Free training programs
+  - Free API keys
+  - Free GPUs
+  - Get verified as a student
+  - Under 18
+  - Women in tech
+  - Coding with a disability
+  - Google Summer of Code
+  - Mentorships & fellowships
+  - Interview prep
+  - Hackathons
+  - Bootcamps
+  - Join a community
+  - Contribute to open source
+  - Free for teachers
+  - Hour of AI
+  - Secure your code
+  # Areas by the names the map, the guides and every filter give them
+  # (src/lib/landscapeFilter.ts TOPIC_LABELS). "Coding basics" was a second
+  # name for Programming foundations: opening it, the map said "Coding
+  # basics: the Programming foundations area" (2026-10-27).
+  - Coding with AI
+  - Programming foundations
+  - Web development
+  - Data & SQL
+  - How LLMs work
+  - Machine learning
+
+# Other names people search for, for the find box only: they are not cloud
+# words and rename nothing. notebooklm.google redirects (301) to
+# notebook.google, Gemini Notebook's site (checked 2026-10-22).
+aliases:
+  entry:gemini-notebook: [NotebookLM]
+
+nodes:
+  # Names
+  GitHub: term:github
+  JavaScript: term:javascript
+  Coursera: entry:coursera-financial-aid
+  # Learning brands in the opening cloud: names people know, not tools or tabs.
+  CS50: entry:harvard-cs50x
+  freeCodeCamp: entry:freecodecamp
+  Google Colab: entry:google-colab
+  Kaggle: entry:kaggle-learn
+  Hugging Face: entry:hugging-face-hub
+  Google AI Studio: entry:google-ai-studio
+  Qwen: entry:qwen-model
+  Ollama: entry:ollama
+  Terminal: term:terminal-command-line
+  Google Antigravity: entry:google-antigravity
+  v0 by Vercel: entry:v0
+  Bolt: entry:bolt
+  Coding agents: shelf:terminal-desktop-agents
+  # Makers
+  OpenAI: organization:openai
+  Google: organization:google
+  Microsoft: organization:microsoft
+  Anthropic: organization:anthropic-and-claude
+  Meta: organization:meta
+  # Ideas
+  LLM: term:llm-large-language-model
+  Chatbot: term:chatbot
+  MCP: term:mcp-model-context-protocol
+  Tokens: term:token
+  Context window: term:context-window
+  API: term:api-application-programming-interface
+  HTML: term:html
+  Database: term:database
+  Deploy: term:deploy-and-hosting
+  API key: term:api-key
+  Free tier: term:free-tier
+  Chat with your documents (RAG): term:rag-retrieval-augmented-generation
+  Custom instructions: term:system-prompt
+  Pull request: term:pull-request-pr
+  Plan before you build: doc:/docs/skills/plan-before-you-build
+  Prompt injection: term:prompt-injection
+  Sandbox: term:sandbox
+  Accessibility: term:accessibility
+  Who owns AI code?: doc:/docs/handbook/practice/whose-code-is-it-licensing-and-attribution
+  # Needs
+  Which AI should I use?: shelf:general-assistants
+  Where do I start?: doc:/docs/start-here/do-i-need-to-know-how-to-code
+  What AI costs: doc:/docs/handbook/practice/what-ai-coding-costs
+  Learn AI basics: entry:elements-of-ai
+  Learn with an AI tutor: doc:/docs/skills/studying-with-ai
+  Check AI's answers: doc:/docs/handbook/practice/verify-everything
+  What to learn by hand: doc:/docs/handbook/grow/what-to-learn-by-hand
+  Get unstuck: doc:/docs/help
+  Project ideas: doc:/docs/tutorials/projects
+  Build a portfolio: doc:/docs/tutorials/share/the-three-project-portfolio
+  Publish a website: doc:/docs/tutorials/share/publish-with-github-pages
+  Automate tasks: doc:/docs/tutorials/projects/automate-a-boring-file-task
+  Build an AI agent: doc:/docs/learn/learn-to-build-agents
+  Run AI on your laptop: doc:/docs/tutorials/setup/ollama-first-local-model
+  Learn from videos: shelf:video-podcasts
+  Code in your browser: route:code-editors-runtimes/browser
+  Slow internet or cheap device: doc:/docs/learn/collections/offline-and-low-bandwidth
+  Keep your data private: doc:/docs/handbook/practice/where-your-code-goes
+  Ask AI in your language: doc:/docs/learn/collections/models-in-your-language
+  Free training in your country: doc:/docs/learn/collections/free-training-in-your-country
+  Free training programs: shelf:sponsored-training
+  Free API keys: shelf:model-api-access
+  Free GPUs: route:cloud-compute-gpu/start-now
+  Get verified as a student: doc:/docs/opportunities/students/verify-your-student-status
+  Under 18: doc:/docs/learn/collections/under-18-and-signing-up
+  Women in tech: doc:/docs/opportunities/eligibility-routes/women-and-girls
+  Coding with a disability: topic:coding-with-a-disability
+  Google Summer of Code: entry:google-summer-of-code
+  Mentorships & fellowships: shelf:fellowships-mentorships
+  Interview prep: route:practice-projects/interviews
+  Hackathons: shelf:competitions-hackathons
+  Bootcamps: shelf:bootcamps-apprenticeships
+  Join a community: shelf:communities-networks
+  Contribute to open source: doc:/docs/tutorials/share/your-first-open-source-contribution
+  Free for teachers: shelf:educator-programmes
+  Hour of AI: entry:codeai
+  Secure your code: doc:/explore/security
+  "Pay for other study: a first degree or disability-related costs": route:funding-grants/study
+  # Areas
+  Coding with AI: topic:ai-assisted-coding
+  Programming foundations: topic:programming-foundations
+  Web development: topic:web-development
+  Data & SQL: topic:data-and-sql
+  How LLMs work: topic:llm-foundations
+  Machine learning: topic:machine-learning
+
+kinds:
+  GitHub: tool
+  JavaScript: idea
+  Coursera: goal
+  CS50: goal
+  freeCodeCamp: goal
+  Google Colab: tool
+  Kaggle: goal
+  Google AI Studio: tool
+  Terminal: tool
+  Coding agents: tool
+  Plan before you build: idea
+  Who owns AI code?: idea
+  Which AI should I use?: goal
+  Learn from videos: goal
+  Code in your browser: goal
+  Free training programs: goal
+  Free API keys: goal
+  Free GPUs: goal
+  Coding with a disability: goal
+  Mentorships & fellowships: goal
+  Interview prep: goal
+  Hackathons: goal
+  Bootcamps: goal
+  Join a community: goal
+  Free for teachers: goal
+  "Pay for other study: a first degree or disability-related costs": goal
+
+featured:
+  - ChatGPT
+  - Vibe coding
+  - Learn to code
+  - Gemini
+  - AI agents
+  - Free AI tools
+  - Claude
+  - Prompting
+  - Fix an error
+  - OpenAI
+  - GitHub Copilot
+  - Explain this code
+  - Python
+  - AI model
+  - Build a website
+  - Meta AI
+  - Google
+  - Build an app
+  - CS50
+  - Hallucination
+  - Find a free course
+  - DeepSeek
+  - Code on a phone
+  - Teach with AI
+  - freeCodeCamp
+  - Open source
+  - Student offers
+  - Learn in your language
+  - Internships
+  - Stay safe with AI
+
+prominence:
+  ChatGPT: 5
+  Vibe coding: 5
+  Learn to code: 5
+  Gemini: 4
+  Claude: 4
+  GitHub Copilot: 4
+  AI agents: 4
+  Prompting: 4
+  Free AI tools: 4
+  Fix an error: 4
+  Python: 3
+  Meta AI: 3
+  DeepSeek: 3
+  CS50: 3
+  AI model: 3
+  Hallucination: 3
+  Explain this code: 3
+  Build a website: 3
+  Build an app: 3
+  Find a free course: 3
+  Code on a phone: 3
+  Student offers: 3
+  Teach with AI: 3
+  OpenAI: 3

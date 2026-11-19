@@ -1,0 +1,1420 @@
+/* The Opportunity Navigator's offers: rows, the Start here panel, the kinds
+   and their navigation (discovery round, 2026-10-30). Only the site's tokens
+   (src/css/custom.css), so light and dark follow the theme. Contrast,
+   measured against --hub-page-bg: body ink and the link blue are the site's
+   own; muted text #59636e / #9198a1 is 6.1:1 / 6.2:1; the attention ink for
+   "closes in N days" and "Limits apply" is Primer's #9a6700 / #d29922,
+   5.1:1 / 7.4:1. */
+
+.main {
+  background: var(--hub-page-bg);
+  padding-bottom: var(--hub-space-8);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.back {
+  font-weight: var(--hub-weight-strong);
+}
+
+/* ------------------------------------------------------------ the row */
+
+/* One row type (whole-site round, 2026-11-11): logo, name, what you get and
+   its small facts on the left; Who, Where and When as columns on a wide list
+   and one meta line on a narrow one; the chevron at the end. The list is a
+   size container, so the columns follow the space the list has (a rail
+   beside it, a phone, 200% text), not the window. */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  container: offers / inline-size;
+}
+
+.row {
+  position: relative;
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  column-gap: var(--hub-space-3);
+  align-items: start;
+  padding: var(--hub-space-3) var(--hub-space-2);
+}
+
+.rowToggles > .head {
+  /* Room for the chevron at the end. */
+  padding-right: calc(2.75rem + var(--hub-space-2));
+  cursor: pointer;
+}
+
+.rowToggles {
+  transition: background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.rowToggles:not(:has(> .fold[open])):hover {
+  background: var(--hub-surface);
+}
+
+.head > .logo,
+.head > .plate {
+  margin-top: 0.125rem;
+}
+
+.rowMain {
+  min-width: 0;
+}
+
+/* Under the name on a narrow list: one meta line, Who · Where · When. Each
+   cell starts with its dot, and the line is pulled left by one dot and
+   clipped there, so the dot of a cell that starts a line is cut off: no line
+   starts or ends with a dot (review round 1: "Worldwide ·" ended a line). */
+.cells {
+  --sep: 1.25em;
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: var(--hub-space-1);
+  margin-left: calc(-1 * var(--sep));
+  clip-path: inset(0 0 0 var(--sep));
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.5;
+}
+
+.cell {
+  position: relative;
+  min-width: 0;
+  padding-left: var(--sep);
+}
+
+/* In the cell's own padding, so a cell that wraps keeps its text clear of
+   the clipped edge. */
+.cell::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  width: var(--sep);
+  text-align: center;
+  color: var(--hub-muted-text);
+}
+
+.cellLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cellSub {
+  margin-left: 0.35em;
+}
+
+/* On the meta line a country mark follows its token after a dash. */
+.cellSub::before {
+  content: '— ';
+}
+
+.cellWhen {
+  display: inline;
+}
+
+/* The column heads, printed once above a wide list. */
+.colHeads {
+  display: none;
+}
+
+/* Columns only once the name keeps about 24rem beside them (review round 1:
+   at 44rem the name had less room than the three facts at 768px). */
+@container offers (min-width: 56rem) {
+  .head {
+    grid-template-columns: 1.5rem minmax(0, 1fr) 8.5rem 9rem 8.5rem;
+  }
+  .cells {
+    display: contents;
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.125rem;
+    padding-left: 0;
+    color: var(--ifm-font-color-base);
+    font-size: var(--hub-type-small);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .cell::before {
+    content: none;
+  }
+  .cellWhen {
+    display: flex;
+    flex-direction: column;
+  }
+  .cellSub {
+    margin-left: 0;
+    color: var(--hub-muted-text);
+    font-size: var(--hub-type-meta);
+  }
+  .cellSub::before {
+    content: none;
+  }
+  .cellWhen.soon .cellSub,
+  .cellSub.named,
+  .cellSub.excluded {
+    color: inherit;
+  }
+  .cell .cellSub.excluded {
+    color: var(--hub-danger-ink);
+  }
+  .colHeads {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr) 8.5rem 9rem 8.5rem;
+    column-gap: var(--hub-space-3);
+    padding: 0 calc(2.75rem + var(--hub-space-2)) var(--hub-space-2) var(--hub-space-2);
+    color: var(--hub-muted-text);
+    font-size: var(--hub-type-micro);
+    font-weight: var(--hub-weight-strong);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .colHeads > span:nth-child(1) {
+    grid-column: 3;
+  }
+}
+
+.logo {
+  display: block;
+  flex: none;
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-card-bg);
+  object-fit: contain;
+}
+
+/* No logo: a quiet plate keeps the names aligned and fakes nothing. */
+.plate {
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-surface-muted);
+  opacity: 0.6;
+}
+
+/* ...and with a known shelf, its icon in the opportunities ink on its wash,
+   the colours the maps draw the same icon in (src/lib/entryGlyph.ts). */
+.plateGlyph {
+  display: grid;
+  place-items: center;
+  background: var(--land-opps-wash, var(--hub-surface-muted));
+  color: var(--land-opps-ink, var(--hub-muted-text));
+  opacity: 1;
+}
+
+.plateBare {
+  --glyph-size: 85%;
+  background: transparent;
+  color: var(--hub-muted-text);
+}
+
+.rowName {
+  margin: 0;
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* A name in primary navigates (ledger, "Names"): our page on the offer. */
+.rowName a {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.rowName a:hover {
+  text-decoration: underline;
+}
+
+/* What you get: the record's words, two lines for the eye; the full words
+   are in the DOM and in the open row, and a limit never rides on this clamp
+   alone ("Limits apply" says so). */
+.get {
+  display: -webkit-box;
+  margin: var(--hub-space-1) 0 0;
+  overflow: hidden;
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* Open: the full benefit is the receipt's first line, with its source, so
+   the row's copy steps aside rather than say it twice. */
+.row:has(> .fold[open]) .get {
+  display: none;
+}
+
+/* Cost, card, limits: small facts, each kept whole. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--hub-space-3);
+  row-gap: var(--hub-space-1);
+  margin: var(--hub-space-1) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.5;
+}
+
+.card {
+  color: var(--hub-muted-text);
+}
+
+.soon {
+  color: #9a6700;
+}
+
+.limits {
+  color: #9a6700;
+  font-weight: var(--hub-weight-strong);
+}
+
+.limits::before {
+  content: '';
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-right: 0.35em;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  vertical-align: 0.05em;
+}
+
+:global([data-theme='dark']) .soon,
+:global([data-theme='dark']) .limits {
+  color: #d29922;
+}
+
+.unclear {
+  color: var(--ifm-font-color-base);
+  font-weight: var(--hub-weight-strong);
+}
+
+.unrecorded {
+  font-style: italic;
+}
+
+.named {
+  font-weight: var(--hub-weight-strong);
+}
+
+/* Ledger: coloured words belong to the Explore cloud; a country the row
+   lists is said in body ink, with a check. */
+.namedIcon {
+  display: inline-block;
+  margin-right: 0.2em;
+  vertical-align: -0.2em;
+}
+
+.excluded {
+  color: var(--hub-danger-ink);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* The chevron: the row's one control for a keyboard and a screen reader,
+   at the row's end. Out of the flow, so the receipt opens right under the
+   row's head. */
+.fold > .toggle {
+  position: absolute;
+  top: var(--hub-space-2);
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--hub-radius-sm);
+  color: var(--hub-muted-text);
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--hub-motion-fast) var(--hub-ease), background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.fold > .toggle::-webkit-details-marker {
+  display: none;
+}
+
+.fold > .toggle:hover,
+.rowToggles:hover .fold > .toggle {
+  color: var(--ifm-font-color-base);
+}
+
+.fold > .toggle:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.chevron {
+  transition: transform var(--hub-motion-base) var(--hub-ease);
+}
+
+.fold[open] .chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rowToggles,
+  .fold > .toggle,
+  .chevron {
+    transition: none;
+  }
+}
+
+.receiptCountry {
+  display: block;
+  margin-top: var(--hub-space-1);
+  font-weight: var(--hub-weight-strong);
+}
+
+.nextOfficial {
+  margin: var(--hub-space-3) 0 0;
+}
+
+.official {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+}
+
+.officialButton {
+  padding: 0 var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-surface);
+  color: var(--ifm-color-primary);
+}
+
+.officialButton:hover {
+  border-color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.moreBody {
+  margin: 0 var(--hub-space-2) var(--hub-space-4) calc(1.5rem + var(--hub-space-3) + var(--hub-space-2));
+  padding: var(--hub-space-3) 0 0;
+  border-top: 1px dashed var(--hub-border-muted);
+}
+
+/* The receipt: the same five slots in the same place on every offer. */
+.receipt {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: var(--hub-space-2) var(--hub-space-4);
+  margin: 0;
+  font-size: var(--hub-type-small);
+  line-height: 1.55;
+}
+
+.receipt > div {
+  display: contents;
+}
+
+.receipt dt {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.75;
+}
+
+.receipt dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .receipt {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .receipt dd {
+    margin-bottom: var(--hub-space-3);
+  }
+}
+
+.source {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+}
+
+.account {
+  color: var(--hub-muted-text);
+}
+
+.excludedList {
+  font-weight: var(--hub-weight-strong);
+}
+
+.next {
+  margin-top: var(--hub-space-3);
+}
+
+.usedWith {
+  margin: 0;
+  font-size: var(--hub-type-small);
+  line-height: 1.6;
+}
+
+.usedLabel {
+  color: var(--hub-muted-text);
+  font-weight: var(--hub-weight-strong);
+}
+
+.usedTool a {
+  font-weight: var(--hub-weight-strong);
+}
+
+.usedMeta {
+  color: var(--hub-muted-text);
+}
+
+.usedMeta a.usedLearn {
+  font-weight: var(--hub-weight-regular);
+}
+
+.nextLinks {
+  margin: var(--hub-space-1) 0 0;
+  font-size: var(--hub-type-small);
+}
+
+/* ------------------------------------------------- How it works */
+
+/* "How it works for students" (whole-site round, 2026-11-11): three steps in
+   one ruled row, numbered, each a title and a line of links; stacked on a
+   phone. Flat, between hairlines (ledger: things in the flow carry no
+   shadow). */
+.guide {
+  margin: 0 0 var(--hub-space-6);
+}
+
+/* On a phone the suggested starts come straight after "For [group] in
+   [country]" and the guide follows them (review 2, 2026-11-12: the strip
+   took the whole first screen, and the first official link was on the
+   second). Only these two sections trade places; each is whole, and the
+   strip's step 2 names the starts without saying where they are. */
+@media (max-width: 600px) {
+  .browser {
+    display: flex;
+    flex-direction: column;
+  }
+  .browser > * {
+    order: 3;
+  }
+  .browser > [data-profile] {
+    order: 0;
+  }
+  .browser > [data-starts],
+  .browser > [data-no-start],
+  .browser > .withheld {
+    order: 1;
+  }
+  .browser > [data-guide] {
+    order: 2;
+  }
+}
+
+.guideTitle {
+  margin: 0 0 var(--hub-space-3);
+  font-size: var(--hub-type-subsection);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.3;
+}
+
+.guideSteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: guide-step;
+  border-top: 1px solid var(--hub-border);
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.guideStep {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-content: start;
+  column-gap: var(--hub-space-3);
+  min-width: 0;
+  padding: var(--hub-space-4) var(--hub-space-5);
+  counter-increment: guide-step;
+}
+
+.guideStep:first-child {
+  padding-left: 0;
+}
+
+.guideStep + .guideStep {
+  border-left: 1px solid var(--hub-border-muted);
+}
+
+.guideStep::before {
+  content: counter(guide-step);
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  box-sizing: border-box;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-micro);
+  font-weight: var(--hub-weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.guideStepTitle {
+  grid-column: 2;
+  margin: 0;
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.5;
+}
+
+.guideText,
+.guideLinks {
+  grid-column: 2;
+  margin: var(--hub-space-1) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.guideLinks {
+  padding: 0;
+  list-style: none;
+}
+
+.guideLinks li + li {
+  margin-top: var(--hub-space-1);
+}
+
+/* One link style in the three steps: step 1's list links are underlined
+   like the links in steps 2 and 3's sentences (review 2). */
+.guideLinks a {
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .guideSteps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guideStep,
+  .guideStep:first-child {
+    padding: var(--hub-space-3) 0;
+  }
+  .guideStep + .guideStep {
+    border-left: 0;
+    border-top: 1px solid var(--hub-border-muted);
+  }
+}
+
+/* ------------------------------------------- Suggested starting points */
+
+.starts {
+  margin: 0 0 var(--hub-space-6);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-7));
+}
+
+.noStart {
+  max-width: 70ch;
+  margin: 0 0 var(--hub-space-6);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.startsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hub-space-2) var(--hub-space-4);
+  margin-bottom: var(--hub-space-2);
+}
+
+.startsTitle {
+  margin: 0;
+  font-size: var(--hub-type-subsection);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.3;
+}
+
+.how {
+  font-size: var(--hub-type-small);
+}
+
+/* The starts are rows like every other offer (one row type), with why each
+   is one above its name and its official page on the closed row. A 3px
+   primary stripe means "recommendation" (ledger). */
+.startRows {
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.startRow {
+  box-shadow: inset 3px 0 0 var(--ifm-color-primary);
+}
+
+.startRow > .head {
+  padding-left: var(--hub-space-4);
+}
+
+.startWhy {
+  margin: 0 0 var(--hub-space-1);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.5;
+}
+
+.pickMark {
+  color: var(--ifm-color-primary);
+  font-weight: var(--hub-weight-strong);
+}
+
+.startOfficial {
+  grid-column: 2;
+  margin: var(--hub-space-3) 0 0;
+}
+
+/* ------------------------------------------------------- refinements */
+
+.refine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--hub-space-3) var(--hub-space-5);
+  margin: 0 0 var(--hub-space-5);
+  padding: var(--hub-space-4) 0;
+  border-top: 1px solid var(--hub-border-muted);
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.refineField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hub-space-1);
+  min-width: 0;
+}
+
+.refineField label {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+}
+
+.refineField input,
+.refineField select {
+  box-sizing: border-box;
+  /* height, not only min-height: WebKit's phone mode ignores min-height
+     on a native select (measured 22px), and the 44px target is the point. */
+  height: var(--hub-control-height);
+  min-height: var(--hub-control-height);
+  padding: 0 var(--hub-space-3);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-type-small);
+}
+
+.refineField input {
+  width: 15rem;
+}
+
+.refineField select,
+.groupSwitch select {
+  max-width: 100%;
+  /* Its own label only: an element's outline is not clipped by it. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.refineCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hub-space-2);
+  min-height: var(--hub-control-height);
+  font-size: var(--hub-type-small);
+  cursor: pointer;
+}
+
+.refineCheck input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .refineField {
+    flex: 1 1 100%;
+  }
+  .refineField input,
+  .refineField select {
+    width: 100%;
+  }
+}
+
+.noscript {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--hub-type-small);
+}
+
+.linkButton {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-color-primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.narrowed {
+  margin: 0 0 var(--hub-space-4);
+  font-size: var(--hub-type-small);
+}
+
+/* ----------------------------------------------------- kinds and nav */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hub-space-4) var(--hub-space-7);
+}
+
+@media (min-width: 1200px) {
+  .layout {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+  }
+}
+
+.kindNav {
+  min-width: 0;
+}
+
+.kindNavTitle {
+  display: none;
+  margin: 0 0 var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* Under 1200px: one row of chips that scrolls sideways (it wrapped into
+   seven lines of text on a phone). */
+.kindNav ul {
+  display: flex;
+  gap: var(--hub-space-2);
+  margin: 0;
+  padding: 0 0 var(--hub-space-2);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.kindNav li {
+  flex: none;
+}
+
+.kindNav a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hub-space-1);
+  min-height: 2.25rem;
+  padding: 0 var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-regular);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.kindNav a:hover {
+  border-color: var(--hub-control-border);
+}
+
+.kindNav a:hover span:first-child {
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+}
+
+@media (pointer: coarse) {
+  .kindNav a {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .kindNav {
+    position: sticky;
+    top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+    align-self: start;
+  }
+  .kindNavTitle {
+    display: block;
+  }
+  .kindNav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    overflow: visible;
+    border-left: 1px solid var(--hub-border-muted);
+  }
+  .kindNav a {
+    display: flex;
+    justify-content: space-between;
+    min-height: 2.25rem;
+    padding: 0 0 0 var(--hub-space-3);
+    margin-left: -1px;
+    border: 0;
+    border-left: 2px solid transparent;
+    border-radius: 0;
+    white-space: normal;
+  }
+  .kindNav a:hover {
+    border-left-color: var(--hub-border);
+  }
+  .kindNavAlso {
+    margin-top: var(--hub-space-2);
+  }
+}
+
+.sections {
+  min-width: 0;
+}
+
+.kind {
+  margin: 0 0 var(--hub-space-7);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+}
+
+.kindHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hub-space-2) var(--hub-space-4);
+  margin-bottom: var(--hub-space-2);
+}
+
+.kindTitle {
+  margin: 0;
+  font-size: var(--hub-type-section);
+  line-height: 1.3;
+}
+
+.count {
+  color: var(--hub-muted-text);
+  font-weight: var(--hub-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.kindNote {
+  max-width: 46rem;
+  margin: 0 0 var(--hub-space-3);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+}
+
+.question {
+  margin-top: var(--hub-space-5);
+}
+
+.questionTitle {
+  margin: 0 0 var(--hub-space-1);
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* General AI tools (terms round, 2026-10-31): set apart from the programs
+   above by a hairline and a one-line note, not by a box or a colour — the
+   same flat list, under a heading that says what it is. */
+.generalTools {
+  padding-top: var(--hub-space-4);
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.generalNote {
+  max-width: 46rem;
+  margin: 0 0 var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+}
+
+/* Every offer: a search and a kind, side by side above the list. */
+.everyBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--hub-space-3) var(--hub-space-5);
+  margin: var(--hub-space-3) 0 var(--hub-space-4);
+}
+
+.everyBar .refineField {
+  flex: 1 1 14rem;
+  max-width: 24rem;
+}
+
+.everyBar .refineField input,
+.everyBar .refineField select {
+  width: 100%;
+}
+
+/* On a phone the search takes its own line and the two selects share the
+   next, so the first row is nearer the first screen. */
+@media (max-width: 767px) {
+  .everyBar {
+    gap: var(--hub-space-3);
+  }
+  .everyBar .refineField {
+    flex: 1 1 9rem;
+  }
+  .everyBar .refineField:first-child {
+    flex-basis: 100%;
+  }
+}
+
+/* "1 of 2": the part of a group's count that a fold through it adds. */
+.shownOf {
+  white-space: nowrap;
+}
+
+/* "Show all 33": the list's last line, past the fifth row of a kind. */
+.beyond {
+  display: none;
+}
+
+.showAll {
+  display: flex;
+  align-items: center;
+  gap: var(--hub-space-1);
+  width: 100%;
+  min-height: var(--hub-control-height);
+  padding: 0 var(--hub-space-2);
+  border: 0;
+  border-top: 1px solid var(--hub-border-muted);
+  background: none;
+  color: var(--ifm-color-primary);
+  font: inherit;
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.showAll:hover {
+  background: var(--hub-surface);
+}
+
+.showAll:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.showAllIcon {
+  transition: transform var(--hub-motion-base) var(--hub-ease);
+}
+
+.showAllOpen {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showAllIcon {
+    transition: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .showAll {
+    min-height: 44px;
+  }
+}
+
+/* "Open to anyone, too": one ruled link to that page, not 117 rows. */
+.anyone {
+  margin: 0 0 var(--hub-space-7);
+  padding-top: var(--hub-space-5);
+  border-top: 1px solid var(--hub-border);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+}
+
+.anyoneTitle {
+  margin: 0 0 var(--hub-space-2);
+  font-size: var(--hub-type-subsection);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.3;
+}
+
+.anyoneText {
+  font-size: var(--hub-type-body);
+  line-height: 1.5;
+}
+
+.anyoneLink {
+  font-weight: var(--hub-weight-strong);
+  text-decoration: none;
+}
+
+.anyoneLink:hover {
+  text-decoration: underline;
+}
+
+.anyoneArrow {
+  display: inline-block;
+  vertical-align: -0.125em;
+}
+
+.anyoneNote {
+  margin: var(--hub-space-1) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+}
+
+/* --------------------------------------------------------- recovery */
+
+.empty {
+  margin: 0 0 var(--hub-space-6);
+  padding: var(--hub-space-4) 0;
+}
+
+.emptyTitle {
+  margin: var(--hub-space-4) 0 var(--hub-space-1);
+  font-size: var(--hub-type-subsection);
+}
+
+.emptyNote {
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+}
+
+.recovery {
+  margin: var(--hub-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recovery li,
+.recoveryRoute {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0;
+}
+
+.recovery a,
+.recoveryRoute a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.afterList {
+  max-width: 46rem;
+  margin: var(--hub-space-6) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+}
+
+/* --------------------------------------------- the header's switcher */
+
+.groupSwitch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hub-space-1);
+  width: min(22rem, calc(100vw - 2 * var(--hub-gutter)));
+  min-width: 0;
+}
+
+.groupSwitch label {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+}
+
+.groupSwitch select {
+  width: 100%;
+  min-width: 0;
+  height: var(--hub-control-height);
+  min-height: var(--hub-control-height);
+  padding: 0 var(--hub-space-3);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-type-small);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more > summary::after {
+    transition: none;
+  }
+}
+
+.arrow {
+  display: inline-block;
+  margin-left: 0.15em;
+  vertical-align: -0.2em;
+}
+
+.officialShort {
+  display: inline;
+}
+
+/* Logos keep a light plate in the dark theme, so a black mark (GitHub,
+   Vercel) does not vanish. */
+:global([data-theme='dark']) .logo {
+  padding: 2px;
+  background: #f6f8fa;
+}
+
+/* The group switch is one tap from "All groups" on a phone; it waits for
+   a wider screen, where it sits beside the title. */
+/* The day the judgement was made, on its own line: run on after the reason
+   it read as the quotation's last words (round 3, fix 8). */
+.reviewed {
+  display: block;
+}
+
+/* The heads sit outside the list, so they are a container of their own and
+   switch on at the same width as the rows. */
+.headsBox {
+  container: offers / inline-size;
+  /* Held under the navbar while its kind's rows scroll past; it has no
+     height below the column width (the heads are not drawn there). */
+  position: sticky;
+  top: var(--ifm-navbar-height);
+  z-index: 1;
+  background: var(--hub-page-bg);
+}
+
+/* ------------------------------------------------------ the profile bar */
+
+/* "For [Students] in [Kenya]": one row under the header on every view, the
+   reader's two answers side by side, the line under it saying what the
+   country did. Flat, on the page (ledger: things in the flow carry no
+   shadow), between two hairlines. */
+.profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--hub-space-3) var(--hub-space-4);
+  /* The page header's own rule is above it. */
+  margin: calc(-1 * var(--hub-space-2)) 0 var(--hub-space-6);
+  padding: 0 0 var(--hub-space-4);
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.profileGroup {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.profileGroup .groupSwitch {
+  width: auto;
+}
+
+.profileGroup .groupSwitch select {
+  width: auto;
+  min-width: 12rem;
+  max-width: 100%;
+}
+
+/* Its width is its container's: in the profile bar's row it takes 22rem and
+   grows; in Closing soon's column of filters a 22rem basis was a 352px
+   height, and left a blank gap above the list at 768px. */
+.countryField {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: var(--hub-space-1);
+  min-width: 0;
+}
+
+.countryLabel,
+.profileGroup .groupSwitch label {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+}
+
+.countryInputRow {
+  display: flex;
+  align-items: center;
+  gap: var(--hub-space-2);
+  min-width: 0;
+}
+
+.countryInputRow input {
+  box-sizing: border-box;
+  width: min(18rem, 100%);
+  height: var(--hub-control-height);
+  padding: 0 var(--hub-space-3);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-type-small);
+}
+
+.countryInputRow input[aria-invalid='true'] {
+  border-color: #9a6700;
+}
+
+.countryInputRow input:focus-visible,
+.profileGroup select:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.countryClear {
+  min-height: var(--hub-control-height);
+  padding: 0 var(--hub-space-3);
+  border: 0;
+  border-radius: var(--hub-radius-sm);
+  background: none;
+  color: var(--ifm-color-primary);
+  font: inherit;
+  font-size: var(--hub-type-small);
+  cursor: pointer;
+}
+
+.countryClear:hover {
+  background: var(--hub-surface);
+  text-decoration: underline;
+}
+
+.countryHint {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.5;
+}
+
+.countryHint[data-country-hint='unknown'] {
+  color: var(--ifm-font-color-base);
+}
+
+.withheld {
+  display: block;
+  margin: var(--hub-space-3) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+  .profileGroup,
+  .profileGroup .groupSwitch {
+    width: 100%;
+    min-width: 0;
+  }
+  /* Beside its "For", the select takes the rest of the line and may shrink
+     (at 200% text its 12rem floor ran 106px past a 390px screen). */
+  .profileGroup .groupSwitch select {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+  .countryInputRow input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* In the profile bar the labels read as one sentence, "For [Students] in
+   [Kenya]": each word beside its control, the line under the country
+   spanning both. */
+.profile .countryField {
+  flex: 1 1 22rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--hub-space-2);
+  row-gap: var(--hub-space-1);
+}
+
+.profile .countryHint {
+  grid-column: 1 / -1;
+}
+
+.profileGroup .groupSwitch {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--hub-space-2);
+}
+
+.profile .countryLabel,
+.profileGroup .groupSwitch label {
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-regular);
+}
+
+/* On a phone "For [group] in [country]" is one line where it fits (two
+   fields of 9.5rem each; at 200% text they wrap to two), and the empty
+   field's "Optional…" line waits until a country is typed: the placeholder
+   says "Any country", and the first offer or date moves up a line or two
+   (review 2, 2026-11-12). */
+@media (max-width: 767px) {
+  .profile {
+    gap: var(--hub-space-2) var(--hub-space-3);
+  }
+  .profile .profileGroup,
+  .profile .countryField {
+    flex: 1 1 9.5rem;
+  }
+  .profile .countryHint[data-country-hint='empty'] {
+    display: none;
+  }
+  /* Once a country is typed the field takes a line of its own: beside the
+     group, with "Clear" next to it, the box showed "Germa" for Germany and
+     its line of counts wrapped in half the width (review 2026-11-19). */
+  .profile .countryField:has(.countryHint:not([data-country-hint='empty'])) {
+    flex-basis: 100%;
+  }
+}

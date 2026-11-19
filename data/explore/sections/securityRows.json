@@ -1,0 +1,546 @@
+{
+  "_about": "The /explore/security board: one row per habit that docs/handbook/practice/security-basics-for-ai-coding.md teaches, in the chapter's order, then a last row 'Across every habit', in five columns (understand; check or contain it; evidence and standards; practise; get involved). Nothing here is a count or a label: each row names the chapter heading it follows (its anchor; the heading text is read from the chapter at build), the glossary terms and route rungs that explain it, and the catalogue lines (a shelf's question '<shelf>/<key>', or a fallback track line '<shelf>/track:<track>') whose entries sit in each cell. Every entry on a security shelf or track (registry.security) must land in exactly one cell, or be left off by the rule under leftOff, and scripts/explore-tests/security.mjs holds that. Checked against the live data by plugins/lib/explore-security.js; a renamed shelf, track, question, glossary term, chapter heading or rung fails the build.",
+  "_binding": "A binding is {line} (every security-placed entry of that line), optionally with tracks (only those tracks of it), own true (only the entries whose own area, their first topic, is the security topic), scope 'topic' (instead: for an opportunity or evidence line, its entries whose own area is the security topic but that sit on no security shelf or track) and carve true (only the entries the row's term matches). Bindings are resolved in board order, row by row, column by column, then the across row, then leftOff, and an entry already placed is never placed again, so a line one row carves keeps the rest for the next row that carves it and, last, for the across row, which takes whatever remains. A line bound whole is bound once.",
+  "_verified": "A row's term carves only when verified is true. 'Verified' here means that on the date given, every entry the term matched INSIDE the lines that row carves was read by hand (name and one-line summary) and belongs under that habit; it says nothing of the term's matches elsewhere in the catalogue, and the board prints no count of them. Misses are allowed and stay in 'Across every habit'. Re-read the matches whenever a term or the data changes: node --experimental-strip-types scripts/test-explore.mjs --verbose prints every carved entry with its summary (scripts/explore-tests/security.mjs).",
+  "chapter": "/docs/handbook/practice/security-basics-for-ai-coding",
+  "route": {
+    "page": "/docs/learn/use-coding-agents-safely",
+    "heading": "the-route-in-order"
+  },
+  "filed": {
+    "_about": "The one sentence above the board that says where the Hub files the defences for the tools you work in (chat assistants, editors and coding agents): on its security shelves, not beside each tool. group is that group of the pillar's map and must hold no security-placed entry itself; lines are the groups its defences are filed under, each linked to the habit row that holds it.",
+    "pillar": "tools",
+    "group": "work-surfaces",
+    "lines": [
+      "agent-sandboxes-code-execution/coding-agent",
+      "official-docs/agent-permissions",
+      "agent-sandboxes-code-execution/mcp-servers"
+    ]
+  },
+  "rows": [
+    {
+      "headingAnchor": "keep-secrets-out-of-the-chat",
+      "glossary": [
+        "api-key",
+        "environment-variable"
+      ],
+      "rungs": [
+        "Keep secrets out of the blast radius"
+      ],
+      "term": {
+        "key": "secrets",
+        "glossaryAnchor": "api-key",
+        "pattern": "\\bsecrets?\\b|\\bcredentials?\\b|\\bAPI keys?\\b",
+        "flags": "i",
+        "verified": true,
+        "verifiedOn": "2026-09-29",
+        "fixtures": {
+          "pos": [
+            "A game on how secrets leak from code and containers",
+            "Scans git history for leaked credentials",
+            "Never paste API keys into a chat"
+          ],
+          "neg": [
+            "A secretary's guide to email",
+            "Scores packages by how they are maintained",
+            "A capture-the-flag range of vulnerable web apps"
+          ]
+        }
+      },
+      "check": [
+        {
+          "line": "security-supply-chain/secrets"
+        }
+      ],
+      "evidence": [
+        {
+          "line": "specifications-references/security-standards",
+          "carve": true
+        },
+        {
+          "line": "research-benchmarks/field-reports",
+          "scope": "topic",
+          "carve": true
+        }
+      ],
+      "practise": [
+        {
+          "line": "practice-projects/security",
+          "carve": true
+        }
+      ],
+      "involved": []
+    },
+    {
+      "headingAnchor": "check-packages-before-you-install-them",
+      "glossary": [
+        "package",
+        "hallucination"
+      ],
+      "rungs": [],
+      "term": {
+        "key": "packages",
+        "glossaryAnchor": "package",
+        "pattern": "\\bpackages?\\b|\\bdependenc(y|ies)\\b|\\bsupply[- ]chain\\b|\\bCVE\\b|\\badvisor(y|ies)\\b|\\bCVSS\\b",
+        "flags": "i",
+        "verified": true,
+        "verifiedOn": "2026-09-29",
+        "fixtures": {
+          "pos": [
+            "Checks a package's maintainers before install",
+            "A database of CVEs and advisories",
+            "Supply-chain security working groups"
+          ],
+          "neg": [
+            "A chatbot you attack to issue a ticket",
+            "Guardrails around model calls",
+            "Packaging tape for parcels"
+          ]
+        }
+      },
+      "check": [
+        {
+          "line": "security-supply-chain/deps"
+        },
+        {
+          "line": "security-supply-chain/ci",
+          "tracks": [
+            "ci-and-infrastructure-config"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "line": "specifications-references/security-standards",
+          "carve": true
+        },
+        {
+          "line": "research-benchmarks/what-happens",
+          "scope": "topic",
+          "carve": true
+        },
+        {
+          "line": "research-benchmarks/field-reports",
+          "scope": "topic",
+          "carve": true
+        }
+      ],
+      "practise": [
+        {
+          "line": "practice-projects/security",
+          "carve": true
+        }
+      ],
+      "involved": [
+        {
+          "line": "funding-grants/oss",
+          "scope": "topic"
+        }
+      ]
+    },
+    {
+      "headingAnchor": "review-ai-code-like-a-strangers-code",
+      "glossary": [
+        "diff",
+        "pull-request-pr"
+      ],
+      "rungs": [
+        "Read the diff, not the summary"
+      ],
+      "term": {
+        "key": "insecure-code",
+        "glossaryAnchor": "/docs/handbook/practice/security-basics-for-ai-coding#review-ai-code-like-a-strangers-code",
+        "pattern": "secure[- ]coding|\\binsecur|\\(in\\)secur|\\bweakness(es)?\\b|\\bweb app(lication)?s?\\b|vulnerable web|\\bsecurity (effect|degradation)\\b",
+        "flags": "i",
+        "verified": true,
+        "verifiedOn": "2026-09-29",
+        "fixtures": {
+          "pos": [
+            "A secure-coding wargame of real repositories",
+            "How often models write insecure code",
+            "A catalogue of software weakness types"
+          ],
+          "neg": [
+            "Secure your API key",
+            "A hosted sandbox for agent code",
+            "A sandbox escape benchmark"
+          ]
+        }
+      },
+      "check": [
+        {
+          "line": "security-supply-chain/code"
+        }
+      ],
+      "evidence": [
+        {
+          "line": "specifications-references/security-standards",
+          "carve": true
+        },
+        {
+          "line": "research-benchmarks/agent-security-benchmarks",
+          "carve": true
+        },
+        {
+          "line": "research-benchmarks/what-happens",
+          "scope": "topic",
+          "carve": true
+        },
+        {
+          "line": "research-benchmarks/field-reports",
+          "scope": "topic",
+          "carve": true
+        }
+      ],
+      "practise": [
+        {
+          "line": "practice-projects/security",
+          "carve": true
+        }
+      ],
+      "involved": []
+    },
+    {
+      "headingAnchor": "read-commands-before-you-run-them",
+      "glossary": [
+        "terminal-command-line"
+      ],
+      "rungs": [
+        "Turn the permissions down to what the task needs"
+      ],
+      "term": {
+        "key": "commands",
+        "glossaryAnchor": "terminal-command-line",
+        "pattern": "\\bterminal\\b|\\bcommand[- ]line\\b|\\bunix\\b|\\blinux basics\\b",
+        "flags": "i",
+        "verified": true,
+        "verifiedOn": "2026-09-29",
+        "fixtures": {
+          "pos": [
+            "Terminal security games with zero signup",
+            "Teaches Unix basics one level at a time",
+            "A command-line habit"
+          ],
+          "neg": [
+            "A hosted sandbox for agent code",
+            "The Linux kernel's own bug tracker",
+            "A terminally online forum"
+          ]
+        }
+      },
+      "check": [
+        {
+          "line": "official-docs/agent-permissions"
+        }
+      ],
+      "evidence": [],
+      "practise": [
+        {
+          "line": "practice-projects/security",
+          "carve": true
+        }
+      ],
+      "involved": []
+    },
+    {
+      "headingAnchor": "the-three-ingredients-that-make-an-agent-dangerous",
+      "glossary": [
+        "prompt-injection",
+        "egress-data-egress",
+        "mcp-model-context-protocol"
+      ],
+      "rungs": [
+        "Learn the shape of the danger first",
+        "Do the attack yourself, once"
+      ],
+      "alsoSee": [
+        "ai-application-safety-guardrails/framework",
+        "ai-application-safety-guardrails/service"
+      ],
+      "term": {
+        "key": "agent-attacks",
+        "glossaryAnchor": "prompt-injection",
+        "pattern": "prompt[- ]injection|injected instructions?|tool poisoning|agent[- ]security|agentic (AI )?applications|securing agentic|\\bMCP\\b|\\bAI agents?\\b",
+        "flags": "i",
+        "verified": true,
+        "verifiedOn": "2026-09-29",
+        "fixtures": {
+          "pos": [
+            "Scored prompt-injection challenges",
+            "A benchmark of MCP tool poisoning",
+            "Make hosted AI agents reveal their tools"
+          ],
+          "neg": [
+            "Ten risk categories for web applications",
+            "A secure-coding wargame",
+            "An injection moulding supplier"
+          ]
+        }
+      },
+      "check": [
+        {
+          "line": "security-supply-chain/agent"
+        },
+        {
+          "line": "ai-red-team-evaluation/scan"
+        }
+      ],
+      "evidence": [
+        {
+          "line": "research-benchmarks/agent-security-benchmarks",
+          "carve": true
+        },
+        {
+          "line": "specifications-references/security-standards",
+          "carve": true
+        },
+        {
+          "line": "research-benchmarks/field-reports",
+          "scope": "topic",
+          "carve": true
+        }
+      ],
+      "practise": [
+        {
+          "line": "practice-projects/security",
+          "carve": true
+        }
+      ],
+      "involved": [
+        {
+          "line": "competitions-hackathons/security",
+          "carve": true
+        }
+      ]
+    },
+    {
+      "headingAnchor": "run-agents-where-a-mistake-cannot-reach-anything",
+      "glossary": [
+        "sandbox"
+      ],
+      "rungs": [
+        "Put the blast radius in a box",
+        "Then check the box"
+      ],
+      "term": {
+        "key": "containment",
+        "glossaryAnchor": "sandbox",
+        "pattern": "sandbox|break out|\\bescapes?\\b|\\bVMs?\\b|\\bmicroVMs?\\b|virtual machine",
+        "flags": "i",
+        "verified": true,
+        "verifiedOn": "2026-09-29",
+        "fixtures": {
+          "pos": [
+            "Whether an agent can break out of its container",
+            "Escaped a QEMU/KVM virtual machine",
+            "Sandbox escape scenarios"
+          ],
+          "neg": [
+            "A list of ten web risks",
+            "Prompt-injection challenges",
+            "An escapement for a clock"
+          ]
+        }
+      },
+      "check": [
+        {
+          "line": "agent-sandboxes-code-execution/coding-agent"
+        },
+        {
+          "line": "agent-sandboxes-code-execution/mcp-servers"
+        },
+        {
+          "line": "agent-sandboxes-code-execution/self-hosted"
+        },
+        {
+          "line": "agent-sandboxes-code-execution/hosted"
+        },
+        {
+          "line": "agent-sandboxes-code-execution/primitives"
+        }
+      ],
+      "evidence": [
+        {
+          "line": "research-benchmarks/agent-security-benchmarks",
+          "carve": true
+        },
+        {
+          "line": "research-benchmarks/field-reports",
+          "scope": "topic",
+          "carve": true
+        }
+      ],
+      "practise": [],
+      "involved": []
+    },
+    {
+      "headingAnchor": "licenses-and-provenance-honestly",
+      "glossary": [
+        "open-source",
+        "open-weight-model"
+      ],
+      "rungs": [],
+      "term": {
+        "key": "provenance",
+        "glossaryAnchor": "open-source",
+        "pattern": "\\blicen[cs]|\\bcopyright|\\bprovenance\\b|\\battribution\\b",
+        "flags": "i",
+        "verified": true,
+        "verifiedOn": "2026-09-29",
+        "fixtures": {
+          "pos": [
+            "The Copyright Office report on AI",
+            "Declaring licensing per file",
+            "A provenance attestation format"
+          ],
+          "neg": [
+            "A secure-coding wargame",
+            "A red-team framework for chatbots",
+            "A sandbox escape benchmark"
+          ]
+        }
+      },
+      "check": [
+        {
+          "line": "security-supply-chain/ci",
+          "tracks": [
+            "signing-and-model-artifacts"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "line": "specifications-references/openness"
+        },
+        {
+          "line": "specifications-references/policy",
+          "carve": true
+        }
+      ],
+      "practise": [],
+      "involved": []
+    },
+    {
+      "headingAnchor": "if-you-build-apps-on-top-of-an-ai-model",
+      "glossary": [
+        "prompt-injection",
+        "jailbreaking",
+        "system-prompt"
+      ],
+      "rungs": [
+        "Then the reference lists"
+      ],
+      "term": {
+        "key": "ai-apps",
+        "glossaryAnchor": "jailbreaking",
+        "pattern": "jailbreak|red[- ]team|\\bLLMs?\\b|generative[- ]AI|\\bGenAI\\b|\\bAI (systems?|security|applications?|apps?)\\b|chatbot|adversarial",
+        "flags": "i",
+        "verified": true,
+        "verifiedOn": "2026-09-29",
+        "fixtures": {
+          "pos": [
+            "A bounty for guardrail jailbreaks",
+            "Ten risk categories for LLM applications",
+            "Attack a customer-service chatbot"
+          ],
+          "neg": [
+            "Scans git history for secrets",
+            "A dependency update bot",
+            "The redteam jersey shop"
+          ]
+        }
+      },
+      "check": [
+        {
+          "line": "ai-application-safety-guardrails/framework"
+        },
+        {
+          "line": "ai-red-team-evaluation/red-team"
+        },
+        {
+          "line": "ai-application-safety-guardrails/classifier"
+        },
+        {
+          "line": "ai-red-team-evaluation/threats"
+        },
+        {
+          "line": "ai-application-safety-guardrails/output"
+        },
+        {
+          "line": "ai-application-safety-guardrails/privacy"
+        },
+        {
+          "line": "ai-application-safety-guardrails/service"
+        }
+      ],
+      "evidence": [
+        {
+          "line": "specifications-references/security-standards",
+          "carve": true
+        },
+        {
+          "line": "research-benchmarks/agent-security-benchmarks",
+          "carve": true
+        },
+        {
+          "line": "research-benchmarks/field-reports",
+          "scope": "topic",
+          "carve": true
+        }
+      ],
+      "practise": [
+        {
+          "line": "practice-projects/security",
+          "carve": true
+        }
+      ],
+      "involved": [
+        {
+          "line": "competitions-hackathons/security",
+          "carve": true
+        }
+      ]
+    }
+  ],
+  "across": {
+    "_about": "The last row, 'Across every habit': what serves every habit at once, or whose own words tie it to no one habit. It comes after every habit row and takes what they left; it cannot carve. Its check column is empty on purpose: every tool sits in one habit.",
+    "check": [],
+    "evidence": [
+      {
+        "line": "specifications-references/security-standards"
+      },
+      {
+        "line": "specifications-references/policy",
+        "own": true
+      },
+      {
+        "line": "research-benchmarks/agent-security-benchmarks"
+      }
+    ],
+    "practise": [
+      {
+        "line": "practice-projects/security"
+      }
+    ],
+    "involved": [
+      {
+        "line": "competitions-hackathons/security"
+      },
+      {
+        "line": "fellowships-mentorships/safety"
+      },
+      {
+        "line": "funding-grants/research",
+        "scope": "topic"
+      }
+    ]
+  },
+  "leftOff": {
+    "_about": "Lines whose remaining security-placed entries are left off the board because their own area is another one. A line here must be bound in the across row with own true, so what is left off is exactly what that rule refused (on the governance and policy track: accessibility law and a public-goods listing, whose own area is not security). The page names every entry it leaves off, under 'How this page is made'.",
+    "lines": [
+      {
+        "line": "specifications-references/policy"
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Three pushes to a pull request in five minutes used to run three full
+# full builds side by side; only the newest one can still be merged.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Typecheck and build
+    runs-on: ubuntu-latest
+    # `npm ci` plus a cold build takes a few minutes. Without a
+    # limit a hung install burns the default six hours of runner time.
+    # 30, not 20: the job took up to 18m32s in November 2026 with warm
+    # caches, and a cancelled required check names no failing step.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          # .nvmrc is the single source of truth for the Node major version, so
+          # a contributor's local runtime and CI cannot drift apart silently.
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          # Executable tutorial examples support 3.10+; CI pins the version a
+          # maintainer used for the reference walkthrough.
+          python-version: '3.12'
+      - name: Install dependencies
+        run: npm ci
+      # `npm run check` ends with test:search-multilingual, which drives the
+      # built site in headless Chromium. From its addition on 2026-09-10 (first
+      # failing run 34452673505) this job had no browser, so every pull request
+      # that got that far failed at the last step. Chromium only, and no
+      # --with-deps: the image already ships Chromium's libraries (see e2e.yml
+      # for why apt is kept out of this path).
+      - name: Cache Playwright Chromium
+        id: pw-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-chromium-${{ hashFiles('package-lock.json') }}
+      - name: Install Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 10
+        run: npx playwright install chromium
+      - name: Re-arm host validation on the restored cache
+        # As in deploy.yml: Playwright's DEPENDENCIES_VALIDATED marker lives in
+        # the cached directory, and validation state must not travel in a cache.
+        run: find ~/.cache/ms-playwright -name DEPENDENCIES_VALIDATED -delete || true
+      - name: Passed dates (advisory)
+        # Not part of the gate: a date passes by time, not by this pull
+        # request. But a row this PR adds with last year's date should be seen
+        # in review, not reported the morning after merge.
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/audit-stale-deadlines.mjs 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Validate, typecheck, build, and inspect output
+        run: npm run check

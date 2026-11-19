@@ -1,0 +1,47 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-01-gsoc-status-and-dates",
+  "title": "Google Summer of Code: say what is known about the next round",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The owner keeps Google Summer of Code on the students page between rounds, with its status and dates clear. Its 'When' line said only 'Status unclear'; it now says the 2026 window's dates and that 2027 dates are not published. The FAQ also excludes the DNR/LNR regions, which the record did not name. Every page cited was re-read today.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "google-summer-of-code",
+      "set": {
+        "access": "The 2026 contributor window is closed — it ran 16-31 March 2026, both at 18:00 UTC — and Google has published no 2027 dates (checked 2026-10-31). Applicants must be 18+, eligible to work in their residence country, a student or open-source beginner, accepted no more than once previously, and outside excluded locations (Russia, Belarus and the DNR/LNR regions). Projects are about 90, 175, or 350 hours over 8-22 weeks."
+      },
+      "expect": {
+        "access": "The 2026 contributor window is closed — it ran 16-31 March 2026, both at 18:00 UTC — and Google has published no 2027 dates (checked 2026-10-22). Applicants must be 18+, eligible to work in their residence country, a student or open-source beginner, accepted no more than once previously, and outside excluded locations. Projects are about 90, 175, or 350 hours over 8-22 weeks."
+      },
+      "evidence": {
+        "url": "https://developers.google.com/open-source/gsoc/faq?hl=en",
+        "checked": "2026-10-31",
+        "quote": "Currently, participants from Russia, Belarus, and the DNR/LNR regions are ineligible."
+      }
+    },
+    {
+      "op": "update",
+      "id": "google-summer-of-code",
+      "set": {
+        "access_deadline": "Between rounds: 2026 contributor applications ran 16-31 March 2026 (18:00 UTC), and Google has not published 2027 dates yet (checked 2026-10-31)."
+      },
+      "evidence": {
+        "url": "https://developers.google.com/open-source/gsoc/timeline",
+        "checked": "2026-10-31",
+        "quote": "The timeline for Google Summer of Code can shift a bit each year."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "google-summer-of-code",
+      "checked": "2026-10-31",
+      "urls": ["https://summerofcode.withgoogle.com", "https://developers.google.com/open-source/gsoc/faq?hl=en"],
+      "quotes": [
+        {"url": "https://summerofcode.withgoogle.com", "quote": "Organization registration closed"},
+        {"url": "https://developers.google.com/open-source/gsoc/faq?hl=en", "quote": "Accepted into GSoC no more than once previously"}
+      ]
+    }
+  ]
+}

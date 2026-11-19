@@ -1,0 +1,352 @@
+/* The entry header (round 2, 2026-10-27): the tool page's repository header,
+   simpler — a line of facts, the decision block, the one action with its
+   check date, then the record's sentences. No grey box around all of it: the
+   box was the old fact grid's, and next to the rebuilt tool and organization
+   pages it read as a form. */
+.entry {
+  container-type: inline-size;
+  display: grid;
+  gap: 0.9rem;
+  margin: 0 0 1.75rem;
+}
+
+/* The facts as one line of icons and words, the tool header's facts line:
+   it wraps between facts, never inside one's icon and word. */
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.35rem;
+  margin: 0;
+  padding: 0;
+  font-size: var(--hub-text-sm);
+  line-height: 1.45;
+}
+
+.lineFact {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.lineFact dt {
+  display: inline-flex;
+  padding-top: 0.1rem;
+  font-weight: 400;
+}
+
+/* A value breaks between its words; only a word wider than its column
+   breaks inside ("applicati|on", "Interme|diate" at 200% text, round 4). */
+.lineFact dd {
+  margin: 0;
+  min-width: 0;
+  color: var(--hub-body-text, var(--ifm-font-color-base));
+  overflow-wrap: break-word;
+}
+
+.lineFact[data-fact='cost'] dt {
+  padding-top: 0;
+}
+
+/* The maker has the first row to itself, at every width — the entry's
+   "owner / name" line, as a tool page names its owner above the facts — so
+   the facts after it wrap as a set: a six-fact line no longer ends with a
+   lone "English" at 1440 (refinement, critique fix 5). */
+.lineFact[data-fact='made-by'] {
+  flex-basis: 100%;
+}
+
+.lineFact[data-fact='cost'] dd {
+  font-weight: 600;
+}
+
+/* The cost's dot stands in the icons' column, centred in its 1rem, and the
+   word starts on the values' line, as on a tool header (refinement fix 8):
+   the dot sat right of the icons' centre and the word 3px left of the other
+   values. The term (dt) is for screen readers only. */
+.lineFact[data-fact='cost'] {
+  gap: 0;
+}
+
+.lineFact[data-fact='cost'] dd > [data-cost] {
+  padding-inline-start: calc(0.5rem - 4px);
+  gap: calc(0.9rem - 4px);
+}
+
+/* The term is for screen readers: the icon and the value say it on screen. */
+.lineTerm {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.glyph {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--hub-muted-text);
+}
+
+/* Who can apply, and where: the tool header's "Who can use it" geometry — a
+   hairline and a 4px start border in the logo's amber ink, no fill. Something
+   to check before you open the page, not an error. */
+.who {
+  max-width: 48rem;
+  /* As wide as its lines on a laptop (the tool header's block, critique fix
+     10): a short "Global" does not draw a 48rem box. */
+  width: fit-content;
+  min-width: min(100%, 20rem);
+  margin: 0;
+  padding: 0.55rem 0.85rem 0.6rem;
+  border: 1px solid var(--hub-border);
+  border-inline-start: 4px solid var(--hub-highlight-ink);
+  border-radius: var(--hub-radius-md);
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+}
+
+.whoTitle {
+  margin: 0 0 0.3rem;
+  padding: 0;
+  border: 0;
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.whoList {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.whoList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.whoList .glyph {
+  margin-top: 0.2rem;
+}
+
+.whoList li > span {
+  color: var(--hub-body-text, var(--ifm-font-color-base));
+  overflow-wrap: anywhere;
+}
+
+/* The one action and its check line, side by side: "Open huggingface.co" and
+   "Access checked 4 Aug 2026 · what we check" travel together. */
+.entry .action {
+  padding: 0;
+  border: 0;
+  gap: 0.35rem 1rem;
+}
+
+/* Outranks the `.markdown a` underline: this is a button, and its label is
+   the host a reader is about to visit — which is the point, on a site whose
+   free-training pages warn about lookalike domains. */
+.entry a.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 36px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse) {
+  .entry a.open {
+    min-height: 44px;
+  }
+}
+
+/* The record's sentences: a term column beside the text where there is room,
+   hairlines between — the Access tab's rows on a tool page. */
+.details {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  max-width: 52rem;
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.detailRow {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.term {
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.detailText {
+  margin: 0;
+  font-size: var(--hub-text-sm);
+  line-height: 1.6;
+  color: var(--hub-body-text, var(--ifm-font-color-base));
+  overflow-wrap: anywhere;
+}
+
+/* The official page as the one primary action. Shared with the tool page
+   header, which resets the row with its own classes. */
+.sourceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--hub-border);
+}
+
+.checked {
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* A deadline the reader's clock says is behind them (ResourceMeta, after
+   mount): words first, on the warning surface the map's "Date passed" chip
+   uses, and above the "Open …" button. Measured 2026-10-17: body ink on it
+   14.7:1 light (#1f2328 on #fff8c5) and 12.1:1 dark (#e6edf3 on #2f2a1e);
+   its link 4.8:1 and 4.6:1. */
+.passedNotice {
+  margin: 0;
+  max-width: 48rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-warning-surface);
+  color: var(--ifm-font-color-base);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* "(as recorded on …)" and "Recorded before the date: …" — provenance, quiet. */
+.recorded {
+  color: var(--hub-muted-text);
+}
+
+/* By the header's own width, not the viewport's: it is 358px on a phone and
+   ~510px on a 1024px laptop with the sidebar and contents open, and at both
+   a 9.5rem label column leaves the sentence too narrow. */
+@container (max-width: 34rem) {
+  .detailRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On a phone the facts are the tool header's two aligned columns, not a
+     ragged wrap whose second column started at three different places
+     (refinement, critique fix 5). The maker, first, has the row to itself,
+     as a tool page's owner has its own line above the facts. */
+  /* Two columns at most, one when two do not fit (round 4): this query is
+     in rem, so at 200% text it still holds on a phone, and two fixed
+     columns of about 147px split words and pushed "Student offer" off the
+     screen. Each column is at least 8rem and half the line (less the 1rem
+     gap), so the line is never cut into three. */
+  .line {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, calc((100% - 1rem) / 2))), 1fr));
+    gap: 0.45rem 1rem;
+  }
+
+  .lineFact[data-fact='made-by']:not([data-pair]),
+  .lineFact[data-fact='role'] {
+    grid-column: 1 / -1;
+  }
+
+  /* …or the half row beside the cost, when the facts after it are odd in
+     number, so the grid ends on a full row (round 3). */
+  .lineFact[data-fact='made-by'][data-pair] {
+    flex-basis: auto;
+  }
+}
+
+@container (max-width: 26rem) {
+  .entry a.open {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* The byline: a hub-written page's level (and, on a tutorial, the
+   experimental mark and check date) as one quiet line under the subtitle,
+   the way a doc states who it is for, not as a record box (DOCS-2, DOC-1).
+   Facts are separated by a dot that every fact carries in front of it; the
+   line starts one dot early and clips it, so a wrapped line never opens
+   with "·" (the same device as the tool page's facts line). */
+.byline {
+  margin: -0.75rem 0 1.5rem;
+}
+
+/* On a phone the subtitle's own margin is 1rem (DocItem/Content). */
+@media (max-width: 996px) {
+  .byline {
+    margin-top: -0.5rem;
+  }
+}
+
+.bylineFacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 0 0 0 -1.1rem;
+  clip-path: inset(0 0 0 1.1rem);
+  font-size: var(--hub-text-sm);
+  line-height: 1.6;
+}
+
+.bylineFact {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35em;
+  min-width: 0;
+  margin: 0;
+}
+
+.bylineFact::before {
+  content: '·';
+  flex: none;
+  width: 1.1rem;
+  margin-inline-end: -0.35em;
+  color: var(--hub-muted-text);
+  text-align: center;
+}
+
+/* A term never breaks ("Last / checked" at 320px); a long value drops
+   under its term instead. */
+.bylineTerm {
+  margin: 0;
+  white-space: nowrap;
+  color: var(--hub-muted-text);
+  font-weight: 400;
+}
+
+.bylineValue {
+  margin: 0;
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* "Access checked 22 Oct 2026": the date never breaks across lines (round 3:
+   "22 Oct / 2026" on Gemini's phone header). */
+.checked time {
+  white-space: nowrap;
+}

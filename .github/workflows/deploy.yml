@@ -1,0 +1,372 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege by job rather than by workflow. The build job executes the
+# whole npm toolchain, so it gets nothing but read access to the repository;
+# only the deploy job, which runs a single first-party action and no project
+# code, can mint an OIDC token or publish to Pages.
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build site
+    # Keep the same pinned release as the acceptance runners and cache keys.
+    runs-on: ubuntu-24.04
+    # Keep the existing 60-minute fence for the complete check/build. Browser
+    # acceptance now runs in four 45-minute isolated jobs on this exact output;
+    # deploy requires their all-pass, exact-union gate as well as this build.
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      candidate_id: ${{ steps.candidate.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          # Keep the runtime pinned in one place; see .nvmrc.
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          # npm run check executes the Python-backed tutorial examples.
+          python-version: '3.12'
+      - name: Install dependencies
+        run: npm ci
+      # Full npm check ends with served Chromium multilingual validation.
+      # Each separate browser shard below retains the complete WebKit host
+      # validation, bounded apt install and actual launch smoke.
+      - name: Cache Playwright Chromium
+        id: pw-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-ubuntu24.04-chromium-${{ hashFiles('package-lock.json') }}
+      - name: Install Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 10
+        run: npx playwright install chromium
+      - name: Re-arm host validation on the restored cache
+        run: find ~/.cache/ms-playwright -name DEPENDENCIES_VALIDATED -delete || true
+      - name: Validate and build site
+        run: npm run check
+      - name: Freeze site, public fixtures and complete four-way test plan
+        run: node scripts/ci-e2e-artifact.mjs pack --out "$RUNNER_TEMP/ai4se-e2e-candidate" --sha "$GITHUB_SHA"
+      - name: Upload the immutable browser candidate
+        id: candidate
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: e2e-candidate
+          path: ${{ runner.temp }}/ai4se-e2e-candidate/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: true
+      - name: Upload the expected test plan for the acceptance gate
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: e2e-proof-plan
+          path: ${{ runner.temp }}/ai4se-e2e-candidate/ci-e2e-plan.json
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+      # No actions/configure-pages step: Pages is enabled once by hand before
+      # the first deploy (Settings → Pages → Build and deployment → Source:
+      # GitHub Actions), and the action's `enablement: true` would otherwise
+      # force `pages: write` onto the job that runs the toolchain. baseUrl
+      # comes from docusaurus.config.ts, not from that action. If Pages is
+      # ever disabled, the Deploy job fails until it is enabled there again.
+      - name: Upload build artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: build
+
+  browser:
+    name: Browser shard ${{ matrix.shard }}/4
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      CI: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      # A direct push to main can deploy without passing through the PR-only
+      # E2E workflow, so its four shards run the same real-browser suite: a JavaScript or
+      # responsive-layout regression must not publish behind a green static
+      # build. tests/e2e/access-and-weight.spec.ts launches WebKit directly,
+      # because Safari and every iOS browser are WebKit and do NOT support
+      # <link rel="prefetch"> — the weight fix takes a different path there, and
+      # a Chromium-only run cannot see whether it works.
+      # ── Browser acceptance prerequisites ───────────────────────────────
+      # Two apt rules live here and they point in opposite directions. Read
+      # both before changing either.
+      #
+      # 1. Still NOT `--with-deps` on `playwright install`. On 2026-08-19 that
+      #    flag ran apt-get update, the runner's azure.archive.ubuntu.com
+      #    mirror was unreachable, apt retried four times before falling back,
+      #    and 18m45s of a 30-minute job was gone before the run was cancelled.
+      #    Two things were wrong with it: the apt call was UNBOUNDED, and it
+      #    bought NOTHING — the image already ships Chromium's libraries.
+      #
+      # 2. WebKit is the case rule 1 anticipated, and only rule 1's second half
+      #    has changed. ubuntu-24.04 does NOT ship WebKit's libraries and never
+      #    did: GTK4, the GStreamer plugin set, libflite, libhyphen, libmanette,
+      #    libsecret, libavif, libx264 and libgles2 are all absent. On
+      #    2026-08-29 CI failed naming 34 missing .so files — which is exactly
+      #    the "Playwright says which one and fails in seconds" outcome the old
+      #    comment called the better failure. The answer to it is to install the
+      #    libraries.
+      #
+      #    It is NOT to skip the test. `playwright install webkit` runs the host
+      #    validation and then swallows it: it prints the whole missing-library
+      #    list as a "Playwright Host validation warning" and exits 0. That
+      #    warning was already in the 2026-08-29 log, inside a green step. The
+      #    throw in access-and-weight.spec.ts is the only thing that turns it
+      #    into a fact. For the same reason, never set
+      #    PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS.
+      #
+      # The producer now builds separately. On each acceptance runner this
+      # preflight still precedes the suite, retaining the same named fences.
+      # The historical monolithic-job ordering below explains those limits.
+      # What makes this apt call safe where 2026-08-19's was not: it is asked
+      # for by name and names one engine; it runs BEFORE the build, which is
+      # load-bearing rather than cosmetic — behind the build, a bad-mirror day
+      # would hit the 30-minute JOB timeout before the 5-minute STEP timeout,
+      # and GitHub reports a job timeout as "The operation was canceled" with
+      # no step named, which is the 2026-08-19 signature reproduced by the very
+      # fence meant to prevent it; and apt's own retrying is turned off below,
+      # so a dead mirror fails fast with apt's own error naming the host.
+      #
+      # Do NOT put the apt step or the marker step behind
+      # `if: steps.pw-cache.outputs.cache-hit != 'true'`. That cache holds
+      # browser BINARIES in ~/.cache/ms-playwright; system libraries live in
+      # /usr/lib on a fresh runner every single run. Gating them would pass on
+      # cache-miss runs and fail on cache-hit runs, which reads as flake.
+      #
+      # `install-deps --dry-run` looks like a cheap preflight and is not one: it
+      # always includes the font/tools group and counts apt's `Inst` lines,
+      # which include pending upgrades, so it reddens a healthy runner. The
+      # launch smoke step below is the real precheck.
+      # ───────────────────────────────────────────────────────────────────────
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          # Browser BINARIES only (chromium-*, chromium_headless_shell-*,
+          # webkit-*, ffmpeg-*). WebKit's system libraries are apt packages
+          # under /usr/lib and are NOT in this payload.
+          path: ~/.cache/ms-playwright
+          # The Ubuntu release is in the key on purpose: WebKit ships a
+          # per-release build (webkit-ubuntu-24.04 vs -26.04) that unpacks into
+          # an identically named directory, and `runner.os` is only "Linux", so
+          # without this an image roll would restore 24.04 bits onto a 26.04
+          # host and fail on soname mismatches no apt install can fix.
+          key: ms-playwright-ubuntu24.04-chromium-webkit-${{ hashFiles('package-lock.json') }}
+      - name: Install browser binaries
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        # ~200 MB from Playwright's CDN. Not the 2026-08-19 incident, but the
+        # same class of unbounded network call.
+        timeout-minutes: 10
+        run: npx playwright install chromium webkit
+      - name: Re-arm host validation on the restored cache
+        # Playwright writes DEPENDENCIES_VALIDATED *inside* the browser
+        # directory and then skips the library check for 30 days if the marker
+        # is fresh. That directory is what actions/cache stores, and tar
+        # preserves mtimes, so the cache would carry an assertion about a
+        # machine it was never made on: a future library gap would surface as an
+        # opaque launch crash instead of a readable list, and only on cache-hit
+        # runs. Validation state must not travel in a cache.
+        run: find ~/.cache/ms-playwright -name DEPENDENCIES_VALIDATED -delete || true
+      - name: Bound apt before anything invokes it
+        run: |
+          # Retries "0" is the mechanism; the step fence below is only a
+          # backstop. apt's default is 3 retries — the recorded "four times" —
+          # so with retries off a dead mirror reaches its own non-zero exit and
+          # prints its own message naming the mirror, well inside the fence.
+          #
+          # zzz-, not 99-: since actions/runner-images #14726 (2026-09-15) the
+          # image writes /etc/apt/apt.conf.d/zz-retries (Retries "1"), and apt
+          # reads that folder in C-locale name order with the last value
+          # winning, so 99-ci-bounded was silently overridden. The dump proves
+          # which values apply.
+          printf 'Acquire::Retries "0";\nAcquire::http::Timeout "15";\nAcquire::https::Timeout "15";\n' \
+            | sudo tee /etc/apt/apt.conf.d/zzz-ci-bounded > /dev/null
+          apt-config dump Acquire::Retries Acquire::http::Timeout Acquire::https::Timeout || true
+      - name: Choose the fastest apt mirror
+        # Ungated, like the install below. It changes only the order of
+        # /etc/apt/apt-mirrors.txt, where the image puts its own cloud's
+        # mirror first. On 2026-11-18 the AWS one trickled at about 125 kB/s:
+        # four shard jobs ran out the 15-minute fence below and two deploys
+        # were skipped, while Azure runners fetched the same 125 MB in
+        # 8-12 s. apt moves to the next mirror only on an error, never on
+        # slowness. scripts/ci-apt-fastest-mirror.sh times one package file
+        # from each mirror. It moves another mirror first only when the
+        # image's own measured under 5 MB/s and the other was at least twice
+        # as fast; otherwise the list stays as it was.
+        # continue-on-error: an optional speed-up must never block a deploy.
+        # If it fails, the image's list is left untouched.
+        continue-on-error: true
+        timeout-minutes: 2
+        run: bash scripts/ci-apt-fastest-mirror.sh
+      - name: Install WebKit's system libraries
+        # DELIBERATELY UNGATED — see the note above.
+        # No `sudo` prefix: install-deps self-escalates, and sudo's secure_path
+        # would drop the setup-node PATH that provides npx.
+        #
+        # 15 minutes, raised from 5 on 2026-09-11. THIS STEP IS WHY THE SITE DID
+        # NOT DEPLOY after pull request #164 merged: the 5-minute fence tripped
+        # while apt was perfectly healthy — the package lists came down at
+        # 7.2 MB/s and the step died on package 20 of 181, partway through 114 MB
+        # of archives (364 MB unpacked). A SLOW mirror, not a dead one, which is
+        # the single case `Acquire::Retries "0"` cannot help with: nothing was
+        # failing, so there was nothing to stop retrying.
+        #
+        # Retries "0" is still the mechanism and this is still only a backstop.
+        # What changed is the recognition that a backstop tripping on a healthy
+        # runner is a false alarm, and here a false alarm costs the deployment.
+        # Keep this fence and the job fence moving together — see the note there.
+        timeout-minutes: 15
+        run: npx playwright install-deps webkit
+      - name: Prove WebKit can actually launch here
+        # Seconds, and it is the same validation the suite runs, so a shut door
+        # is named in minute two instead of after the build. An early alarm,
+        # never the proof: the suite still launches WebKit for real.
+        timeout-minutes: 2
+        run: node -e "require('@playwright/test').webkit.launch().then(b => b.close()).catch(e => { console.error(String(e)); process.exit(1); })"
+      - name: Download the one producer's exact candidate
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.candidate_id }}
+          path: ${{ runner.temp }}/ai4se-e2e-candidate
+          digest-mismatch: error
+      - name: Verify source, every input byte and this shard's complete discovery
+        run: node scripts/ci-e2e-artifact.mjs verify --input "$RUNNER_TEMP/ai4se-e2e-candidate" --sha "$GITHUB_SHA" --shard '${{ matrix.shard }}'
+      - name: Run browser acceptance tests
+        id: acceptance
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ runner.temp }}/ai4se-e2e-candidate/report-${{ matrix.shard }}.json
+        run: npx playwright test --workers=1 --shard='${{ matrix.shard }}/4' --reporter=line,json
+      - name: Record this shard's actual completion and unchanged candidate
+        if: always()
+        env:
+          ACCEPTANCE_OUTCOME: ${{ steps.acceptance.outcome }}
+        run: node scripts/ci-e2e-artifact.mjs proof --input "$RUNNER_TEMP/ai4se-e2e-candidate" --report "$RUNNER_TEMP/ai4se-e2e-candidate/report-${{ matrix.shard }}.json" --shard '${{ matrix.shard }}' --outcome "$ACCEPTANCE_OUTCOME" --out "$RUNNER_TEMP/ai4se-e2e-proof/shard-${{ matrix.shard }}.json"
+      - name: Preserve shard proof
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: e2e-proof-${{ matrix.shard }}
+          path: ${{ runner.temp }}/ai4se-e2e-proof/shard-${{ matrix.shard }}.json
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+      - name: Preserve browser diagnostics
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: e2e-diagnostics-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/ai4se-e2e-candidate/report-${{ matrix.shard }}.json
+            test-results/
+          if-no-files-found: warn
+          retention-days: 3
+
+  e2e:
+    # Keep the existing required check name. Matrix legs alone must not make
+    # a failed/canceled/skipped prerequisite disappear behind a green gate.
+    name: Playwright (Chromium + WebKit)
+    needs: [build, browser]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every prerequisite to succeed
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          SHARD_RESULT: ${{ needs.browser.result }}
+        run: |
+          test "$BUILD_RESULT" = success
+          test "$SHARD_RESULT" = success
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+      - name: Download all four proofs and the producer's expected plan
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: e2e-proof-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/ai4se-e2e-proofs
+          digest-mismatch: error
+      - name: Account for the complete suite on one unchanged candidate
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          SHARD_RESULT: ${{ needs.browser.result }}
+        run: node scripts/ci-e2e-artifact.mjs gate --input "$RUNNER_TEMP/ai4se-e2e-proofs" --build "$BUILD_RESULT" --shards "$SHARD_RESULT"
+
+  deploy:
+    name: Deploy
+    needs: [build, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      # Published so the smoke job below tests the URL Pages actually returned,
+      # rather than a copy of the site URL written down in two places.
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0
+
+  smoke:
+    name: Verify the published site
+    needs: deploy
+    runs-on: ubuntu-latest
+    # Ten minutes covers Pages propagation with room to spare; the script's own
+    # retry loop is 10 attempts at 20s, so it gives up at ~3m and reports which
+    # revision it saw instead of hanging until the fence.
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+      # Deliberately NO `npm ci`. This script uses only Node built-ins, and a
+      # verification step that needs the dependency tree of the thing it is
+      # verifying is a verification step that gets skipped on a bad day.
+      #
+      # Static gates precede candidate upload; browser acceptance then tests
+      # those exact bytes before deployment. This final join asserts the SHA this
+      # workflow built is the SHA the public site now reports, and that the
+      # three maps still resolve and still carry their data.
+      - name: Smoke-test the published site
+        run: node scripts/smoke-deployment.mjs --base='${{ needs.deploy.outputs.page_url }}'

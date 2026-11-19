@@ -1,0 +1,277 @@
+/* The generated parts of /docs/opportunities, in the look of the area
+   guides' lists (src/components/ExploreGuides/styles.module.css, copied
+   rather than imported so a change there does not restyle this page): a
+   mark, a name, its tags; one link per shelf, a hairline apart. Phone first:
+   everything wraps at 390px with no sideways scroll. Only the site's
+   --hub-explore-* tokens (src/css/custom.css, both themes), the type and
+   weight roles (--hub-type-*, --hub-weight-*) and the radius scale. */
+
+.overview {
+  margin: 0.75rem 0 1.5rem;
+}
+
+/* Links in running text are underlined, so they never differ from the text
+   around them by color alone; a link that is the whole item (a name, a
+   shelf) says what it is by its place. */
+.overview p a:not([data-explore-count]) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+/* A count link ("All 221 routes for students in the Opportunity Navigator →")
+   is one run of text that wraps as words do; the padding keeps a tall
+   enough target. */
+.overview a[data-explore-count] {
+  display: inline-block;
+  min-height: 0;
+  padding: 0.45rem 0;
+  text-decoration: none;
+}
+
+.overview a[data-explore-count]:hover {
+  text-decoration: underline;
+}
+
+.overview a:focus-visible {
+  outline: 2px solid var(--hub-explore-link);
+  outline-offset: 2px;
+  border-radius: var(--hub-radius-sm);
+}
+
+.allLine {
+  margin: 0.6rem 0 0;
+}
+
+/* The Navigator's routes for anyone, set apart from the picks above them
+   by the card's own hairline, so the link does not read as "these and
+   more" (round 3 critique, fix 4). */
+.allApart {
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+/* ---- Named routes: a mark, a name, its tags ---------------------------- */
+
+.namedList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.named {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.named > [data-logo-state] {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+.namedLink {
+  color: var(--hub-explore-link);
+  font-weight: var(--hub-weight-strong);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.namedLink:hover {
+  text-decoration: underline;
+}
+
+.tags {
+  display: inline-flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+}
+
+/* ---- Shelves and groups: one link each, a hairline apart --------------- */
+
+.jobList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jobList > li {
+  margin: 0;
+  border-bottom: 1px solid var(--hub-explore-border);
+  overflow-wrap: anywhere;
+}
+
+.jobList > li > .jobLink {
+  display: block;
+  padding: 0.55rem 0;
+  color: var(--hub-explore-link);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.jobList > li > .jobLink:hover .jobName {
+  text-decoration: underline;
+}
+
+.jobName {
+  font-weight: var(--hub-weight-strong);
+}
+
+.jobCount {
+  color: var(--hub-explore-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.shelfGroup + .shelfGroup {
+  margin-top: 1.5rem;
+}
+
+.groupDescription {
+  margin: 0 0 0.4rem;
+  color: var(--hub-explore-muted);
+}
+
+/* ---- Without JavaScript, and the method --------------------------------- */
+
+.scriptNote {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--hub-explore-thin-border);
+  background: var(--hub-explore-thin-bg);
+  color: var(--hub-explore-text);
+  font-size: var(--hub-type-meta);
+}
+
+.method {
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.55;
+}
+
+.method li + li {
+  margin-top: 0.45rem;
+}
+
+/* The cost label in a row of small facts (CostLabel): the row's size. */
+.cost {
+  font-size: var(--hub-type-micro);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* A short name ("Zindi", "atingi") was a 40×22px target on a phone (QA at
+   320, round 2). The name grows its tap area on a coarse pointer, not its
+   type; at least 44px wide for the shortest. */
+@media (pointer: coarse) {
+  .namedLink {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* ---- The short answer's Featured rows (round 3) ------------------------
+   The Navigator's words for a pick: a label, the name and its cost, the
+   reason in body ink with the day it was judged, then who and where. A
+   little more air between picks than between plain named routes. */
+
+.pickList {
+  gap: 0.85rem;
+}
+
+.pickText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.1rem;
+  line-height: 1.45;
+}
+
+.pickKicker {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+}
+
+.nameLine {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+}
+
+.pickReason {
+  max-width: 62ch;
+  font-size: var(--hub-type-small);
+  overflow-wrap: anywhere;
+}
+
+.pickReason strong,
+.pickWho strong {
+  font-weight: var(--hub-weight-strong);
+}
+
+.pickReviewed {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-meta);
+}
+
+.pickWho {
+  max-width: 62ch;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-meta);
+  overflow-wrap: anywhere;
+}
+
+.pickWho strong {
+  color: var(--ifm-font-color-base);
+}
+
+.pickWhere {
+  display: block;
+}
+
+/* "Find your way in": three ruled rows, a link and one line each. */
+.ways {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.ways > li {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+  column-gap: var(--hub-space-5);
+  align-items: baseline;
+  padding: var(--hub-space-3) 0;
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.wayLink {
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+}
+
+.wayText {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .ways > li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--hub-space-1);
+  }
+}

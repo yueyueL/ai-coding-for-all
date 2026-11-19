@@ -1,0 +1,34 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-19-correct-claude-open-source-plan-name",
+  "title": "Claude for Open Source: the award is now named Claude Ultra",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "A reader comparing coding agents met two names for one award on the same page: the Claude Code guide said six months of 'Max 20x' and the programme's card, a screen below, said 'Claude Ultra'. The programme page was re-read on 2026-11-19 and its headline reads '6 months of Claude Ultra on us'; the card's own benefit fact already says so (checked 2026-11-11). The GitHub Actions setup page, re-read the same day, lists the plans as quoted below, Ultra among them, so that fact now lists them as the page does. The programme's eligibility fact loses a label ('Who qualifies:') that the card already prints, so it no longer reads 'Who can apply: Who qualifies:'; its quote shows the criteria are unchanged.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "claude-code-github-actions",
+      "kind": "eligibility",
+      "expect": "Needs admin access to the repository and either a Claude API key or a Pro, Max, Team or Enterprise plan. There is no general free tier, but the free six-month Max 20x plan from Claude for Open Source qualifies. Each run also uses GitHub Actions minutes.",
+      "value": "Needs admin access to the repository and either a Claude API key or a Pro, Max, Ultra, Team or Enterprise plan. There is no general free tier, but the six free months of Claude Ultra from Claude for Open Source qualify. Each run also uses GitHub Actions minutes.",
+      "evidence": {
+        "url": "https://code.claude.com/docs/en/github-actions",
+        "checked": "2026-11-19",
+        "quote": "available on Pro, Max, Ultra, Team, and Enterprise plans"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "anthropic-claude-for-open-source",
+      "kind": "eligibility",
+      "expect": "Who qualifies: 500+ dependent repos, 100+ dependent packages or 200,000+ monthly downloads; a listed committer or maintainer on a recognized foundation or language project; 100+ merged PRs to others' repos or 20+ external contributors in 12 months; or OpenSSF criticality 0.4+.",
+      "value": "500+ dependent repos, 100+ dependent packages or 200,000+ monthly downloads; a listed committer or maintainer on a recognized foundation or language project; 100+ merged PRs to others' repos or 20+ external contributors in 12 months; or OpenSSF criticality 0.4+.",
+      "evidence": {
+        "url": "https://claude.com/contact-sales/claude-for-oss",
+        "checked": "2026-11-19",
+        "quote": "500 or more dependent repos"
+      }
+    }
+  ]
+}

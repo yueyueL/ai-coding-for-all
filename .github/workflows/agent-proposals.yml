@@ -1,0 +1,459 @@
+name: Agent proposals
+
+# An OPTIONAL path for a model that cannot open this repository (a model
+# behind an HTTP API): it reads the worklist, asks the model, and opens a
+# draft pull request for each change the repository accepts. Agents that can
+# check the repository out — Claude Code, Codex, a person — do not need this
+# workflow: they follow AGENTS.md and open their own pull requests, which CI
+# checks like any other. Nothing here publishes; a change reaches the site
+# only when a person merges it and Deploy runs.
+#
+# Manual only (Actions → Agent proposals → Run workflow); there is no
+# schedule. To add one when you decide on a cadence, first give the inputs
+# below defaults in the steps (a scheduled run gets no inputs, so area and
+# mode would be empty), and update the manual-only assertion in
+# scripts/test-agent-adapter.mjs. mode=dry-run builds the worklist and the
+# exact requests it would send, and calls nothing.
+#
+# Four jobs, four trust levels. Model output never runs where a write token
+# exists, and the model's key never meets the write token:
+#   plan          no secrets, read-only: worklist and requests
+#   propose       the model key, read-only GitHub token: writes change-request
+#                 FILES to an artifact; cannot push or open anything
+#   check         no secrets, read-only token, no stored credentials: re-checks
+#                 every file with `npm run hub -- apply --fetch` (policy,
+#                 duplicates, quotes against the official pages, the
+#                 validators) and keeps each accepted change as a patch, with
+#                 its title, pull-request body and the request itself
+#   pull-requests write token, no model key, runs NO repository code: applies
+#                 each patch to a fresh branch and keeps it only if every
+#                 path the result changes (deletions and both names of a
+#                 rename included) is in data/, docs/, src/data/ or the
+#                 request's own maintenance/requests/<id>.json, as a plain
+#                 file; commits it on agent/<id> and opens a draft pull
+#                 request. propose runs only from main.
+on:
+  workflow_dispatch:
+    inputs:
+      area:
+        description: Which worklist area
+        type: choice
+        options: [verify, connect, discover]
+        default: verify
+      limit:
+        description: Tasks this run (each is at most one pull request)
+        default: '1'
+      mode:
+        description: dry-run sends nothing to a model and opens nothing
+        type: choice
+        options: [dry-run, propose]
+        default: dry-run
+      provider:
+        description: "xai (secret XAI_API_KEY), or custom: any OpenAI-compatible Responses API (variables AGENT_ENDPOINT, AGENT_MODEL; secret AGENT_API_KEY)"
+        type: choice
+        options: [xai, custom]
+        default: xai
+      model:
+        description: Model id (blank for the provider's default)
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-proposals
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Worklist and prompts (no secrets)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      area: ${{ steps.pick.outputs.area }}
+      mode: ${{ steps.pick.outputs.mode }}
+      limit: ${{ steps.pick.outputs.limit }}
+      provider: ${{ steps.pick.outputs.provider }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+      # Every input is read here, through the environment, and checked against
+      # its own short list; later steps use only these checked outputs.
+      - id: pick
+        name: Read the inputs
+        shell: bash
+        env:
+          INPUT_AREA: ${{ inputs.area }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_LIMIT: ${{ inputs.limit }}
+          INPUT_PROVIDER: ${{ inputs.provider }}
+        run: |
+          case "$INPUT_AREA" in verify|connect|discover) ;; *) echo "unknown area: $INPUT_AREA" >&2; exit 1 ;; esac
+          case "$INPUT_MODE" in dry-run|propose) ;; *) echo "unknown mode: $INPUT_MODE" >&2; exit 1 ;; esac
+          case "$INPUT_PROVIDER" in xai|custom) ;; *) echo "unknown provider: $INPUT_PROVIDER" >&2; exit 1 ;; esac
+          # Agent branches start from the commit this run checked out, and
+          # their pull requests target main: propose only from main, so no
+          # other branch's commits ride along.
+          if [ "$INPUT_MODE" = propose ] && [ "${GITHUB_REF:-}" != refs/heads/main ]; then
+            echo "mode=propose runs only from main (this run is on ${GITHUB_REF:-an unknown ref}); dry-run works from any branch" >&2; exit 1
+          fi
+          limit="${INPUT_LIMIT:-1}"
+          # 1 to 10: a number too long for [ -gt ] once failed the comparison,
+          # and the run asked about every task (2026-11-19).
+          case "$limit" in [1-9]|10) ;; 0|''|*[!0-9]*) limit=1 ;; *) limit=10 ;; esac
+          {
+            echo "area=$INPUT_AREA"
+            echo "mode=$INPUT_MODE"
+            echo "limit=$limit"
+            echo "provider=$INPUT_PROVIDER"
+          } >> "$GITHUB_OUTPUT"
+      # The monthly External links job keeps its findings as an artifact;
+      # with it here, the worklist turns each 404/410 into a link-gone task.
+      # Absent (no run yet, or expired), the worklist simply has none.
+      - name: Latest external-link report
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          # Only a run this repository started, on its schedule or by hand: a
+          # fork's pull request can run an edited copy of the workflow on a
+          # branch it names main, and upload a report of its own (2026-11-19).
+          run=$(gh run list --workflow external-links.yml --branch main --status success --limit 20 --json databaseId,event --jq '[.[] | select(.event == "schedule" or .event == "workflow_dispatch")][0].databaseId // empty')
+          [ -n "$run" ] && gh run download "$run" --name external-link-report --dir research/overnight
+      # No `npm ci`: the worklist and the runner import only Node built-ins
+      # and the repo's own scripts/ and plugins/lib.
+      # Task text comes from the data and a downloaded report, and model text
+      # from the model: in the steps that print them, no line runs as a
+      # workflow command (::error::, ::add-mask::). The token is random, so
+      # printed text cannot turn commands back on.
+      - name: Worklist
+        env:
+          AREA: ${{ steps.pick.outputs.area }}
+        shell: bash
+        run: |
+          token=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+          echo "::stop-commands::$token"
+          node scripts/hub.mjs worklist --area "$AREA" --limit 25 | tee worklist.txt
+          echo "::$token::"
+      - name: Requests it would send
+        env:
+          AREA: ${{ steps.pick.outputs.area }}
+          LIMIT: ${{ steps.pick.outputs.limit }}
+          PROVIDER: ${{ steps.pick.outputs.provider }}
+          AGENT_ENDPOINT: ${{ vars.AGENT_ENDPOINT }}
+          AGENT_MODEL: ${{ inputs.model || vars.AGENT_MODEL }}
+          XAI_MODEL: ${{ inputs.model || vars.XAI_MODEL }}
+        shell: bash
+        run: |
+          if [ "$PROVIDER" = custom ]; then
+            provider=(--provider none --endpoint "$AGENT_ENDPOINT" --key-env AGENT_API_KEY --model "$AGENT_MODEL")
+          else
+            provider=(--provider xai)
+          fi
+          token=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+          echo "::stop-commands::$token"
+          node scripts/agent-adapter.mjs "${provider[@]}" --area "$AREA" --limit "$LIMIT" --out agent-requests
+          echo "::$token::"
+      - name: Summary
+        if: always()
+        env:
+          AREA: ${{ steps.pick.outputs.area }}
+          MODE: ${{ steps.pick.outputs.mode }}
+        shell: bash
+        run: |
+          {
+            echo "## Agent proposals: $AREA ($MODE)"
+            echo
+            if [ "$MODE" != "propose" ]; then
+              echo 'Dry run: nothing was sent to a model and nothing was opened. Run again with mode=propose once the provider secret exists (maintenance/README.md).'
+              echo
+            fi
+            echo '```text'
+            cat worklist.txt 2>/dev/null || echo 'The worklist did not run.'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: agent-requests
+          path: agent-requests/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  propose:
+    name: Ask the model (model key, read-only token)
+    needs: plan
+    if: needs.plan.outputs.mode == 'propose'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # A GitHub environment lets the owner require approval for each run and
+    # keep the key out of every other workflow (Settings → Environments).
+    # Create it, with yourself as required reviewer, BEFORE adding the key:
+    # GitHub creates a missing environment on first use, unprotected.
+    environment: agent-proposals
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+      - name: Latest external-link report
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          # Only a run this repository started, on its schedule or by hand: a
+          # fork's pull request can run an edited copy of the workflow on a
+          # branch it names main, and upload a report of its own (2026-11-19).
+          run=$(gh run list --workflow external-links.yml --branch main --status success --limit 20 --json databaseId,event --jq '[.[] | select(.event == "schedule" or .event == "workflow_dispatch")][0].databaseId // empty')
+          [ -n "$run" ] && gh run download "$run" --name external-link-report --dir research/overnight
+      # Every open pull request from a branch of THIS repository, so no task
+      # is asked twice. A fork's pull request is left out: anyone can open
+      # one, and its body must not decide what the worklist skips.
+      - name: Open pull requests (so no task is asked twice)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr list --state open --limit 300 --json number,url,body,headRefName,isCrossRepository --jq '[.[] | select(.isCrossRepository | not)]' > open-prs.json
+      - name: Ask
+        env:
+          AREA: ${{ needs.plan.outputs.area }}
+          LIMIT: ${{ needs.plan.outputs.limit }}
+          PROVIDER: ${{ needs.plan.outputs.provider }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_MODEL: ${{ inputs.model || vars.XAI_MODEL }}
+          AGENT_API_KEY: ${{ secrets.AGENT_API_KEY }}
+          AGENT_ENDPOINT: ${{ vars.AGENT_ENDPOINT }}
+          AGENT_MODEL: ${{ inputs.model || vars.AGENT_MODEL }}
+        shell: bash
+        run: |
+          if [ "$PROVIDER" = custom ]; then
+            provider=(--provider none --endpoint "$AGENT_ENDPOINT" --key-env AGENT_API_KEY --model "$AGENT_MODEL")
+          else
+            provider=(--provider xai)
+          fi
+          token=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+          echo "::stop-commands::$token"
+          node scripts/agent-adapter.mjs --live "${provider[@]}" \
+            --area "$AREA" --limit "$LIMIT" --pending open-prs.json --out agent-proposals
+          echo "::$token::"
+      # Outcomes only. The model's own words stay in the artifact: the run
+      # summary is public once the repository is.
+      - name: Summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## Model answers'
+            echo
+            echo '```text'
+            jq -r '.results[]? | "\(.outcome | tostring | gsub("[^a-z-]"; ""))\t\(.task)\t\(.file // "")"' agent-proposals/summary.json 2>/dev/null || echo 'no summary'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: agent-proposals
+          path: agent-proposals/
+          retention-days: 14
+
+  check:
+    name: Apply each proposal (no secrets, read-only)
+    needs: [plan, propose]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      # No stored credentials and no write token: this job runs the
+      # repository's own tools on model-written files.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # No npm cache: a cache this job saved could be restored by others.
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      # validate:content reads one package's language list. --ignore-scripts:
+      # no install script runs.
+      - name: Install (no scripts)
+        run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: agent-proposals
+          path: agent-proposals
+      - name: Open pull requests (so no task is proposed twice)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr list --state open --limit 300 --json number,url,body,headRefName,isCrossRepository --jq '[.[] | select(.isCrossRepository | not)]' > open-prs.json
+      - name: Apply each proposal and keep it as a patch
+        shell: bash
+        run: |
+          set -u
+          mkdir -p checked
+          : > outcomes.txt
+          base=$(git rev-parse HEAD)
+          for file in agent-proposals/*.json; do
+            [ -e "$file" ] || continue
+            [ "$(basename "$file")" = summary.json ] && continue
+            # A file that is not JSON is refused like any other, and the loop goes on.
+            id=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).id)' "$file" 2>/dev/null) || id=""
+            case "$id" in ''|*[!a-z0-9-]*) echo "refused $(basename "$file"): not a request id" >> outcomes.txt; continue ;; esac
+            git reset --quiet --hard "$base" && git clean -fdq -e checked -e outcomes.txt -e open-prs.json -e agent-proposals
+            if node scripts/hub.mjs apply "$file" --fetch --pending open-prs.json --receipt receipt.json > apply.txt 2>&1; then
+              # The request travels with its change, so a reviewer can re-run
+              # `plan` on it after the artifact expires.
+              mkdir -p maintenance/requests
+              cp "$file" "maintenance/requests/$id.json"
+              # Only the canonical and generated directories, never `git add -A`.
+              git add -- data docs src/data "maintenance/requests/$id.json"
+              if git diff --cached --quiet -- data docs src/data; then
+                echo "nothing to do for $id: already in main" >> outcomes.txt
+                continue
+              fi
+              git diff --cached --binary > "checked/$id.patch"
+              node -e 'const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(JSON.stringify({id: process.argv[2], title: r.request.title, body: r.body}))' receipt.json "$id" > "checked/$id.json"
+              echo "checked $id" >> outcomes.txt
+            else
+              echo "refused $id:" >> outcomes.txt
+              # No carriage return: on its own it ends a Markdown line, and a
+              # request title could close the summary's code block with it.
+              tr -d '\r' < apply.txt | sed 's/^/    /' | tail -20 >> outcomes.txt
+            fi
+          done
+          git reset --quiet --hard "$base" && git clean -fdq -e checked -e outcomes.txt -e open-prs.json -e agent-proposals
+      - name: Summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## Checked proposals'
+            echo
+            echo '```text'
+            cat outcomes.txt 2>/dev/null || echo 'Nothing was processed.'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: agent-checked
+          path: checked/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  pull-requests:
+    name: Open draft pull requests (write token, no model key, no repository code)
+    needs: [plan, check]
+    if: needs.plan.outputs.mode == 'propose'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          # A pull request opened with the default token does not start CI
+          # (GitHub does not let a workflow trigger workflows). An optional
+          # fine-grained token or GitHub App token scoped to this repository
+          # (contents + pull requests: write) makes CI run on agent pull
+          # requests by itself. Without it there is no run to re-run: a person
+          # closes and reopens the pull request, or pushes to it, to start CI.
+          token: ${{ secrets.HUB_BOT_PR_TOKEN || github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: agent-checked
+          path: checked
+      # git, jq and gh only: nothing from the repository runs in this job.
+      # GitHub runs this step as `bash -eo pipefail`, so no check below pipes
+      # into a reader that can stop early (`grep -q`): a writer cut off
+      # mid-way fails the pipeline, and a refusal written as `if … | grep -q`
+      # would then be skipped for a large patch (2026-11-19).
+      - name: Open a draft pull request for each checked patch
+        env:
+          GH_TOKEN: ${{ secrets.HUB_BOT_PR_TOKEN || github.token }}
+        shell: bash
+        run: |
+          set -u
+          labels=$(gh label list --limit 200 --json name --jq '.[].name' || true)
+          label=""; grep -qx agent-proposal <<< "$labels" && label="--label agent-proposal"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          : > outcomes.txt
+          base=$(git rev-parse HEAD)
+          for info in checked/*.json; do
+            [ -e "$info" ] || continue
+            id=$(jq -r '.id // empty' "$info" 2>/dev/null) || id=""
+            case "$id" in ''|*[!a-z0-9-]*) echo "refused $(basename "$info"): not a request id" >> outcomes.txt; continue ;; esac
+            patch="checked/$id.patch"
+            branch="agent/$id"
+            allowed='^(data|docs|src/data)/[A-Za-z0-9._/-]+$|^maintenance/requests/'"$id"'\.json$'
+            if [ ! -f "$patch" ]; then echo "refused $id: no patch" >> outcomes.txt; continue; fi
+            if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+              echo "skipped $id: $branch already exists" >> outcomes.txt; continue
+            fi
+            git switch --quiet --force-create "$branch" "$base"
+            if ! git apply --index "$patch"; then
+              echo "refused $id: the patch does not apply to main" >> outcomes.txt
+              git reset --quiet --hard "$base"; git switch --quiet --detach "$base"; continue
+            fi
+            # Judge what applying did, not what the patch says: a patch can
+            # rename a file without a rename header, and then names only the
+            # new file. Every path the index now differs in (a deletion, both
+            # names of a rename) must be an allowed path, and every file a
+            # plain one (mode 100644: no symlink, executable or submodule).
+            changed=$(git diff --cached --raw --no-renames "$base")
+            refusal=""
+            [ -n "$changed" ] || refusal="the patch changes nothing"
+            while IFS=$'\t' read -r fields file; do
+              [ -n "$fields" ] || continue
+              read -r old_mode new_mode _ <<< "${fields#:}"
+              case "$old_mode/$new_mode" in
+                100644/100644|000000/100644|100644/000000) ;;
+                *) refusal="the patch makes $file a symlink, an executable or a submodule, or changes its mode"; break ;;
+              esac
+              if [[ ! "$file" =~ $allowed ]] || [[ "$file" == *..* ]]; then
+                refusal="the patch touches $file, outside data/, docs/, src/data/ and its own maintenance/requests/$id.json"; break
+              fi
+            done <<< "$changed"
+            if [ -n "$refusal" ]; then
+              echo "refused $id: $refusal" >> outcomes.txt
+              git reset --quiet --hard "$base"; git switch --quiet --detach "$base"; continue
+            fi
+            title=$(jq -r '.title // empty' "$info" | tr -d '\r\n' | cut -c1-120)
+            [ -n "$title" ] || title="Change request $id"
+            jq -r '.body // empty' "$info" > body.md
+            git commit --quiet -m "$title" -m "Change request $id, proposed by an unattended agent and applied with npm run hub -- apply. Review the evidence in the pull request before merging."
+            git push --quiet origin "HEAD:refs/heads/$branch"
+            url=$(gh pr create --draft --base main --head "$branch" --title "$title" --body-file body.md $label)
+            echo "opened $url" >> outcomes.txt
+            git switch --quiet --detach "$base"
+          done
+      - name: Summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## Proposals'
+            echo
+            echo '```text'
+            cat outcomes.txt 2>/dev/null || echo 'Nothing was processed.'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

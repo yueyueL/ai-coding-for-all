@@ -1,0 +1,72 @@
+{
+  "comment": "The Opportunity Navigator's editorial choices, by landscape row id: which Featured rows (a row with a landmark and a \"Recommended for\") are the suggested starting points for each answer to \"What do you need?\" (needs) and on each \"Who are you?\" page (audiences), in the order the page shows them; and which reader questions — <shelf>/<group> keys of data/landscape-source/opportunities/*.json intents.groups — belong to each audience page (audienceQuestions). Ids only, no sentences: what a reader sees is each row's own \"Recommended for\". A list holds the editorial choice, and the page decides what is current: a listed pick is shown only while a reader can start it today (canSuggest in plugins/lib/navigator-need.js — not status \"check\" or \"closing\", not a round its own record says is closed, not a fixed deadline already passed, not made for one way of working). So a pick whose round closes stays here and comes back on its own when its record says the next round is open; nothing is taken out or put back by hand. A row that is renamed, moved off its shelf or removed is a reference to fix here (npm run landscape:find -- <id> --refs lists this file). Read by plugins/lib/navigator-need.js and plugins/lib/opportunity-audiences.js; checked against the built rows by scripts/test-navigator-projection.mjs and scripts/test-opportunity-pages.mjs (every id one listed, Featured row that answers its need or names its group; at most six per need, the most a ?need= answer shows). Since 2026-11-01; until then these lists were NEED_PICK_ORDER, AUDIENCE_PICK_ORDER and HOME_QUESTIONS in that code. Reasons for each list are in notes.",
+  "needs": {
+    "build": ["google-ai-studio", "openrouter", "google-colab", "kaggle-notebooks", "github-pages", "firebase"],
+    "tools": ["chatgpt", "claude", "gemini", "lovable", "jules", "openhands"],
+    "learn": ["github-skills", "coursera-financial-aid"],
+    "students": ["github-student-developer-pack", "github-education-for-teachers"],
+    "credits": [],
+    "money": [],
+    "experience": ["kaggle-competitions", "outreachy", "google-summer-of-code"],
+    "people": ["django-girls"]
+  },
+  "audiences": {
+    "students": ["github-student-developer-pack", "google-summer-of-code"],
+    "educators": ["github-education-for-teachers"],
+    "researchers": ["nsf-access-allocations", "eurohpc-ju-supercomputer-access"],
+    "women-and-gender-minorities": ["django-girls"],
+    "anyone": ["google-ai-studio", "google-colab", "openrouter"]
+  },
+  "audienceQuestions": {
+    "students": [
+      "student-programmes/tool-plans",
+      "student-programmes/compute",
+      "student-programmes/course-access",
+      "student-programmes/ambassador",
+      "fellowships-mentorships/first-job"
+    ],
+    "educators": [
+      "educator-programmes/classroom",
+      "educator-programmes/institution",
+      "educator-programmes/training-and-roles",
+      "sponsored-training/teachers"
+    ],
+    "researchers": [
+      "research-computing/federated",
+      "research-computing/company",
+      "startup-research-credits/research",
+      "model-api-access/institution",
+      "funding-grants/research",
+      "funding-grants/phd"
+    ],
+    "oss-maintainers": ["developer-memberships/open-source", "funding-grants/oss", "fellowships-mentorships/oss-mentoring"],
+    "startups": [
+      "startup-research-credits/model-credits",
+      "startup-research-credits/cloud-credits",
+      "startup-research-credits/product-credits",
+      "startup-research-credits/data-credits",
+      "startup-research-credits/accelerators"
+    ],
+    "nonprofits": ["developer-memberships/nonprofit", "startup-research-credits/nonprofit"],
+    "public-servants": ["sponsored-training/public-sector"]
+  },
+  "notes": {
+    "needs": {
+      "all": "Reviewed by hand on 2026-10-27 (audits/2026-10-27-craft/notes/r3-editor-picks.md has one line of reason per pairing): each pick's own \"Recommended for\" read against the need's question as a newcomer asks it. A pick whose reason does not answer the question is left out even when its shelf does. Six at most per need: the ?need= answer shows them all.",
+      "build": "The question's own order: a model, then computing, then hosting. NSF ACCESS is left out for the six-at-most limit (a U.S. researcher allocation is the narrowest answer; its row stays in the list). EuroHPC JU was left out on 2026-10-27 because its status was \"check\"; it fits this need, but a seventh pick would need one of these six to go — an editor's call, so it is not restored here.",
+      "tools": "The first free AI coding tool a newcomer can open (ChatGPT), assistants for different first jobs, a builder, then agents (OpenHands last: it needs Docker). v0 (for web developers) and OpenAI Codex CLI (its reason names a paid plan or budget) are left out for the six-at-most limit. JetBrains non-commercial licences were left out on 2026-10-27 because their status was \"check\"; like EuroHPC under build, restoring them means dropping one of the six.",
+      "learn": "GitHub Skills is free training a beginner can start now; Coursera Financial Aid turns a paid course into free training, second because it needs an application.",
+      "students": "The student half of the question, then the teacher half.",
+      "credits": "No Featured row on the credit shelf: the shelf's own suggested starting points answer.",
+      "money": "None. GitHub Sponsors (\"Open-source contributors who want users to fund their work directly on GitHub\") is a sponsorship platform, not a grant or a scholarship, so the funding shelf's own suggested starting points answer, and GitHub Sponsors is not one of them either.",
+      "experience": "Kaggle Competitions first: experience anyone can start today, it is the one the overview shows alone, and its reason names no group. Outreachy is the reviewed second (paid, mentored experience for a named group; a cohort). Google Summer of Code fits too. Until 2026-11-01 both were deleted from this list while their rounds were closed (Outreachy's record says the December 2026 cohort's initial applications are closed; Google Summer of Code's status is \"check\") and were to be put back by hand; now they stay listed and the page shows them only while a reader can start them.",
+      "people": "A community's first workshop, for a named group."
+    },
+    "audiences": {
+      "all": "Reviewed by hand on 2026-10-30: a pick is listed only where its own \"Recommended for\" names the group, read as the reader would. A listed pick is on its group's page even when its record names no group (the review is that judgement), except on \"anyone\", which only a row recorded `anyone` reaches, and never for a general tool (a tool page's own free plan).",
+      "students": "Google Summer of Code (\"Students and open-source beginners who want a paid, mentored first project\") fit on 2026-10-30 but was status \"check\", so it waited; listed again on 2026-11-01, shown when its next round is confirmed.",
+      "researchers": "EuroHPC JU (\"Researchers in Europe who need far more compute than a free notebook gives\") fit on 2026-10-30 but was status \"check\", so it waited; listed again on 2026-11-01, shown when its status is confirmed."
+    },
+    "audienceQuestions": "Reviewed by hand on 2026-10-30, each read against who the shelf's own hint says the group is for. An audience page holds the rows whose record names the group PLUS the rows under these questions (PhD funding, NSF ACCESS and open-source grants record no \"who can apply\"). Order matters: it is the order of the page's kinds and of its starts. A group with none here (anyone, young people, …) is the rows that name it."
+  }
+}

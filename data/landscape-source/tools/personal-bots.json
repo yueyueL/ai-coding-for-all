@@ -1,0 +1,367 @@
+{
+  "key": "personal-bots",
+  "label": "Always-on personal agents",
+  "group": "work-surfaces",
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "muse",
+      "name": "Muse (personal agent)",
+      "homepage": "https://muse.ai/",
+      "summary": "Meta's personal agent with a cloud computer, lasting memory and background tasks, including creating documents, web pages and small tools.",
+      "cost": "freemium",
+      "added": "2026-10-18",
+      "costEvidence": {
+        "url": "https://ai.meta.com/muse/",
+        "checked": "2026-10-18"
+      },
+      "lifecycle": "open",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "madeBy": "product-company",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "links": {
+        "documentation": "https://introducing.muse.ai/",
+        "security": "https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse"
+      },
+      "linksChecked": "2026-10-18",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The product FAQ offers a limited free allowance; reaching it means waiting for refresh or choosing a paid subscription. It does not promise unlimited free use.",
+          "url": "https://ai.meta.com/muse/",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "benefit",
+          "value": "Its own filesystem, terminal and browser support building artifacts and tools; memory and background work persist between conversations. This is a different product from the Muse Code terminal agent.",
+          "url": "https://introducing.muse.ai/",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "commitment",
+          "value": "Meta describes isolated cloud execution, separate credential storage and approval controls. These are provider-described protections; review permissions and activity before connecting accounts or accepting outputs.",
+          "url": "https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse",
+          "checked": "2026-10-18"
+        }
+      ],
+      "track": "hosted-personal-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "grok-bot",
+      "name": "Grok Bot",
+      "homepage": "https://x.ai/bot",
+      "summary": "Persistent AI agents in The X Subscription (Premium plan and up) that work on a shared cloud computer, apps and websites, with saved routines.",
+      "cost": "paid",
+      "added": "2026-10-18",
+      "costEvidence": {
+        "url": "https://docs.x.ai/x-subscription/grok-bot",
+        "checked": "2026-10-18"
+      },
+      "lifecycle": "open",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "madeBy": "product-company",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "sharesDomainWith": [
+        "map-only:grok-model"
+      ],
+      "links": {
+        "documentation": "https://docs.x.ai/grok-bot/get-started",
+        "pricing": "https://docs.x.ai/x-subscription/grok-bot",
+        "security": "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+      },
+      "linksChecked": "2026-10-18",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The X Subscription includes Grok Bot on Premium, Super and Ultra, with shared weekly usage; Plus excludes it. Other eligible Cursor or linked SuperGrok routes have their own billing terms.",
+          "url": "https://docs.x.ai/x-subscription/grok-bot",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "benefit",
+          "value": "Named Bots retain context and coordinate work on a cloud computer with files, browser sessions and app access. This is separate from Grok chat and the Grok Build coding CLI.",
+          "url": "https://docs.x.ai/grok-bot/overview",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "commitment",
+          "value": "Bots in one account share files and signed-in sessions. Removing a Bot does not clear that shared access; revoke connectors, sign out and pause routines separately. Local execution has separate permissions.",
+          "url": "https://docs.x.ai/grok-bot/approvals-security-and-privacy",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "application",
+          "value": "Use the official setup for your account route, create a named Bot and send one bounded task. The guide offers a document-only first task without another service login.",
+          "url": "https://docs.x.ai/grok-bot/get-started",
+          "checked": "2026-10-18"
+        }
+      ],
+      "track": "hosted-personal-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "nanoclaw",
+      "name": "NanoClaw",
+      "homepage": "https://nanoclaw.dev/",
+      "summary": "MIT-licensed assistant you host yourself that runs each agent in a Docker container, reachable from WhatsApp, Telegram, Slack and other apps.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/nanocoai/nanoclaw",
+        "checked": "2026-11-01"
+      },
+      "costNote": "Setup registers an Anthropic credential; model usage is billed by that provider.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "links": {
+        "repository": "https://github.com/nanocoai/nanoclaw"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Agents keep memory, run scheduled jobs and answer in chat apps; the README's examples include a weekly review of git history that updates a README when it drifts.",
+          "url": "https://github.com/nanocoai/nanoclaw",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Runs on macOS or Linux (Windows through WSL2) with Node.js, pnpm and Docker; Claude Code is used for setup, debugging and customisation.",
+          "url": "https://github.com/nanocoai/nanoclaw",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Each agent runs in a Docker container that sees only the folders you mount, and a credential gateway adds API keys to requests so agents never hold them.",
+          "url": "https://github.com/nanocoai/nanoclaw",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "self-hosted-personal-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "nanobot-hkuds",
+      "name": "nanobot (HKUDS)",
+      "homepage": "https://nanobot.wiki/",
+      "summary": "MIT-licensed Python personal agent you host yourself, used from a browser WebUI, a terminal or chat apps, with memory, files and scheduled tasks.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/HKUDS/nanobot",
+        "checked": "2026-11-01"
+      },
+      "costNote": "Needs a model provider key, or a local server such as Ollama or vLLM.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/HKUDS/nanobot"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The WebUI keeps separate topics per project and shows the agent's tool calls, file edits, diffs, command output and generated files.",
+          "url": "https://github.com/HKUDS/nanobot",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Installers for macOS, Linux and Windows PowerShell; packages cover macOS 13+, glibc 2.17+ Linux (arm64 and x64) and Windows x64.",
+          "url": "https://github.com/HKUDS/nanobot",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "self-hosted-personal-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "zeroclaw",
+      "name": "ZeroClaw",
+      "homepage": "https://github.com/zeroclaw-labs/zeroclaw",
+      "summary": "Personal agent runtime in one Rust binary that you run on your own machine, with pluggable model providers, 30+ chat channels and tools.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/zeroclaw-labs/zeroclaw",
+        "checked": "2026-11-01"
+      },
+      "costNote": "Bring your own provider key, or run a local model through Ollama.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT OR Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.zeroclaw.com/master/en/introduction.html",
+        "repository": "https://github.com/zeroclaw-labs/zeroclaw"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Talks to Anthropic, OpenAI, Ollama and about 20 other providers, and receives messages from Discord, Telegram, Matrix, email, voice, webhooks or the CLI.",
+          "url": "https://github.com/zeroclaw-labs/zeroclaw",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The README says github.com/zeroclaw-labs/zeroclaw is the only official repository; any other site or package using the name is not affiliated. Install only from there.",
+          "url": "https://github.com/zeroclaw-labs/zeroclaw",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "self-hosted-personal-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "qwenpaw",
+      "name": "QwenPaw (AgentScope)",
+      "homepage": "https://qwenpaw.agentscope.io/",
+      "summary": "Apache-licensed personal assistant from the AgentScope project, run locally or in the cloud, with a web console, terminal UI, chat apps and a coding mode.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/agentscope-ai/QwenPaw",
+        "checked": "2026-11-01"
+      },
+      "costNote": "Cloud models need an API key; local models through Ollama or LM Studio need none.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/agentscope-ai/QwenPaw"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Chat from the browser console, a full-screen terminal UI, or apps such as DingTalk, Lark and WeChat; running qwenpaw in a repository starts a coding mode.",
+          "url": "https://github.com/agentscope-ai/QwenPaw",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The pip install needs Python 3.11 to 3.13; installer scripts and Docker are also documented.",
+          "url": "https://github.com/agentscope-ai/QwenPaw",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Setup asks once per version about telemetry; choosing --defaults accepts it automatically.",
+          "url": "https://github.com/agentscope-ai/QwenPaw",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "self-hosted-personal-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "homepage": "https://openclaw.ai",
+      "summary": "Self-hosted personal assistant connecting chat channels to tool-using agents, with local memory and configurable model providers.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/openclaw/openclaw",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.openclaw.ai/",
+        "repository": "https://github.com/openclaw/openclaw",
+        "changelog": "https://github.com/openclaw/openclaw/releases",
+        "security": "https://docs.openclaw.ai/gateway/security",
+        "community": "https://discord.gg/clawd"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "lifecycle": "check",
+      "lifecycleNote": "The project publishes frequent releases; verify the current release and migration notes before deployment.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/openclaw/openclaw/releases",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Operators supply a host, model-provider credentials and channel accounts.",
+          "url": "https://docs.openclaw.ai/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "The gateway assumes one trusted operator boundary; tool sandboxing is optional and off by default.",
+          "url": "https://docs.openclaw.ai/gateway/security",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "self-hosted-personal-agents",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 386858,
+        "evidence": {
+          "url": "https://github.com/openclaw/openclaw",
+          "checked": "2026-08-20"
+        }
+      }
+    }
+  ],
+  "overview": [
+    "openclaw",
+    "muse",
+    "grok-bot",
+    "nanobot-hkuds",
+    "nanoclaw",
+    "qwenpaw",
+    "zeroclaw"
+  ]
+}

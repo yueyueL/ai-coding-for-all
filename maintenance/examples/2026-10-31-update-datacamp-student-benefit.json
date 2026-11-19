@@ -1,0 +1,32 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-10-31-update-datacamp-student-benefit",
+  "title": "DataCamp GitHub Student Benefit: activation needs no card",
+  "actor": {"kind": "agent", "name": "verification run", "model": "claude-opus-5-5 (demonstration run)"},
+  "rationale": "Re-read DataCamp's own support article. Every recorded term still holds, and it now says outright that no payment card is needed to activate — the fact a student without a card needs before starting. The application fact gains that sentence; the other evidence dates move only for the page that was re-read.",
+  "tasks": ["stale-evidence:datacamp-github-student-benefit"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "datacamp-github-student-benefit",
+      "kind": "application",
+      "expect": "Obtain GitHub student approval, use the same email for DataCamp, open the activation route, authorize GitHub and complete zero-charge checkout.",
+      "value": "Obtain GitHub student approval, use the same email for DataCamp, open the activation route, authorize GitHub and complete zero-charge checkout. DataCamp says no payment or credit card is required.",
+      "evidence": {
+        "url": "https://support.datacamp.com/en-us/articles/17598830-how-to-get-3-months-of-free-access-to-datacamp-with-github-student-benefits",
+        "checked": "2026-10-31",
+        "quote": "No payment or credit card is required for activation."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "datacamp-github-student-benefit",
+      "checked": "2026-10-31",
+      "urls": ["https://support.datacamp.com/en-us/articles/17598830-how-to-get-3-months-of-free-access-to-datacamp-with-github-student-benefits"],
+      "quotes": [
+        {"url": "https://support.datacamp.com/en-us/articles/17598830-how-to-get-3-months-of-free-access-to-datacamp-with-github-student-benefits", "quote": "DataCamp has partnered with GitHub Education to offer students three months of free access to DataCamp's learning platform."}
+      ]
+    }
+  ]
+}

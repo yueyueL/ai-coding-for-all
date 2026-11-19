@@ -1,0 +1,4075 @@
+{
+  "key": "agent-application-frameworks",
+  "label": "Agent frameworks & MCP tools",
+  "group": "ai-application-stack",
+  "intents": {
+    "restLabel": "Other application frameworks",
+    "groups": [
+      {
+        "key": "agent-frameworks",
+        "question": "Build and orchestrate an agent application",
+        "hint": "General frameworks for tools, workflows, state and multi-agent coordination.",
+        "match": {
+          "track": [
+            "agent-frameworks"
+          ]
+        },
+        "starts": [
+          "langchain",
+          "llamaindex",
+          "crewai"
+        ]
+      },
+      {
+        "key": "jvm-and-go",
+        "question": "Stay in a JVM, Go, Ruby, Rust or PHP codebase",
+        "hint": "Language-native agent libraries for Java, Kotlin, Go, Ruby, Rust and PHP teams that want to keep their existing build and deployment stack.",
+        "match": {
+          "track": [
+            "jvm-and-go-agent-frameworks"
+          ]
+        },
+        "starts": [
+          "langchain4j",
+          "eino"
+        ]
+      },
+      {
+        "key": "mcp",
+        "question": "Build MCP servers or connect tools to an agent",
+        "hint": "MCP SDKs, servers, registries and tool-integration platforms rather than a full agent runtime.",
+        "match": {
+          "track": [
+            "mcp-tooling"
+          ]
+        },
+        "starts": [
+          "fastmcp",
+          "github-mcp-server"
+        ]
+      },
+      {
+        "key": "structured-output",
+        "question": "Get typed, validated output from a model",
+        "hint": "Libraries that make a model return data your code can check, such as JSON that matches a schema.",
+        "match": {
+          "track": [
+            "structured-output-libraries"
+          ]
+        },
+        "starts": [
+          "instructor-structured-outputs"
+        ]
+      },
+      {
+        "key": "web-ui",
+        "question": "Build the app or chat interface around a model",
+        "hint": "SDKs and UI components for streaming chat and model-backed web or Python apps.",
+        "match": {
+          "track": [
+            "web-and-ui-sdks"
+          ]
+        },
+        "starts": [
+          "vercel-ai-sdk"
+        ]
+      }
+    ],
+    "note": "Grouped by what you are adding to the application you are building."
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "agno",
+      "name": "Agno",
+      "homepage": "https://www.agno.com",
+      "summary": "Apache-2.0 Python framework for multi-agent systems, with a separate commercial AgentOS runtime for deployment.",
+      "cost": "free",
+      "added": "2026-08-18",
+      "costEvidence": {
+        "url": "https://github.com/agno-agi/agno",
+        "checked": "2026-08-18"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "repository": "https://github.com/agno-agi/agno"
+      },
+      "linksChecked": "2026-08-18",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Apache-2.0 framework is public and installable by anyone. Model access is separate: you supply your own provider keys.",
+          "url": "https://github.com/agno-agi/agno",
+          "checked": "2026-08-18"
+        },
+        {
+          "kind": "benefit",
+          "value": "A Python framework for building agents, plus AgentOS, a runtime the vendor sells separately that also runs agents built with other SDKs.",
+          "url": "https://www.agno.com",
+          "checked": "2026-08-18"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python and your own model provider credentials. Running the commercial AgentOS runtime is a separate paid decision from using the framework.",
+          "url": "https://www.agno.com",
+          "checked": "2026-08-18"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 41800,
+        "evidence": {
+          "url": "https://github.com/agno-agi/agno",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "autogpt",
+      "name": "AutoGPT",
+      "homepage": "https://github.com/Significant-Gravitas/AutoGPT",
+      "summary": "Agent platform split by licence: the classic autonomous agent is MIT, the platform directory is Polyform Shield.",
+      "cost": "freemium",
+      "added": "2026-08-18",
+      "costEvidence": {
+        "url": "https://github.com/Significant-Gravitas/AutoGPT",
+        "checked": "2026-08-18"
+      },
+      "openness": "source-available",
+      "license": "MIT AND LicenseRef-PolyForm-Shield-1.0.0",
+      "links": {
+        "repository": "https://github.com/Significant-Gravitas/AutoGPT"
+      },
+      "linksChecked": "2026-08-18",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The repository states the platform directory is Polyform Shield — \"Free for personal and internal business use; cannot be sold as a competing hosted service\" — while classic/ and the rest are MIT.",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "checked": "2026-08-18"
+        },
+        {
+          "kind": "benefit",
+          "value": "The original standalone autonomous agent remains in classic/, and the current tree is a platform with agent building, a marketplace and hosted runs.",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "checked": "2026-08-18"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting carries no licence cost but needs your own infrastructure and model API keys. The vendor-hosted platform is a paid, usage-priced service.",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "checked": "2026-08-18"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 186694,
+        "evidence": {
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "baml",
+      "name": "BAML",
+      "homepage": "https://boundaryml.com/",
+      "summary": "Open-source programming language for agent software, with typed LLM functions, tests and generated Python and TypeScript SDKs.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://boundaryml.com/pricing",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "prompt-engineering",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "track": "structured-output-libraries",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Typed LLM clients cover Anthropic, Bedrock, Google AI, Vertex AI, OpenAI, Azure and OpenAI-compatible services, with fallback and round-robin strategies.",
+          "url": "https://docs.boundaryml.com/ref/llm-client-providers/overview",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "BAML runs on your machine and does not call Boundary's servers.",
+          "url": "https://boundaryml.com/pricing",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "The BAML language and local toolchain are free and open source; BAML Cloud is coming later this year and cloud pricing has not yet been published on the pricing page.",
+          "url": "https://boundaryml.com/pricing",
+          "checked": "2026-09-02"
+        }
+      ],
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.boundaryml.com/",
+        "repository": "https://github.com/BoundaryML/baml",
+        "pricing": "https://boundaryml.com/pricing",
+        "changelog": "https://boundaryml.com/changelog"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "camel-ai",
+      "name": "CAMEL",
+      "homepage": "https://github.com/camel-ai/camel",
+      "summary": "Apache-2.0 Python multi-agent framework for building communicative agents and studying how they scale.",
+      "cost": "free",
+      "added": "2026-08-18",
+      "costEvidence": {
+        "url": "https://github.com/camel-ai/camel",
+        "checked": "2026-08-18"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "repository": "https://github.com/camel-ai/camel"
+      },
+      "linksChecked": "2026-08-18",
+      "topics": [
+        "ai-agents",
+        "machine-learning",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Public Apache-2.0 repository, installable by anyone. Model access is separate and you supply your own provider keys.",
+          "url": "https://github.com/camel-ai/camel",
+          "checked": "2026-08-18"
+        },
+        {
+          "kind": "benefit",
+          "value": "A research-oriented multi-agent framework for communicative agents, used to study how agent systems behave as they scale.",
+          "url": "https://github.com/camel-ai/camel",
+          "checked": "2026-08-18"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "claude-agent-sdk",
+      "name": "Claude Agent SDK",
+      "homepage": "https://code.claude.com/docs/en/agent-sdk/overview",
+      "summary": "Anthropic's Python and TypeScript libraries that run Claude Code's agent loop, tools, hooks, subagents, permissions and MCP in your own process.",
+      "cost": "free",
+      "added": "2026-09-08",
+      "costEvidence": {
+        "url": "https://github.com/anthropics/claude-agent-sdk-python",
+        "checked": "2026-09-08"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://code.claude.com/docs/en/agent-sdk/overview",
+        "repository": "https://github.com/anthropics/claude-agent-sdk-python",
+        "changelog": "https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md"
+      },
+      "linksChecked": "2026-09-08",
+      "sharesDomainWith": [
+        "map-only:anthropic-claude-code-screen-reader",
+        "map-only:anthropic-claude-code-security",
+        "/docs/learn/external-guides/claude-code-best-practices"
+      ],
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "track": "agent-frameworks",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Gives you \"the same tools, agent loop, and context management that power Claude Code, programmable in Python and TypeScript\", with hooks, subagents, MCP, permissions, sessions, skills and plugins.",
+          "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+          "checked": "2026-09-08"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python and TypeScript only. To drive the same agent loop from another language the docs tell you to run the CLI as a subprocess with the -p flag and --output-format json.",
+          "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+          "checked": "2026-09-08"
+        },
+        {
+          "kind": "application",
+          "value": "Install @anthropic-ai/claude-agent-sdk from npm (0.3.263, published 6 September 2026) or claude-agent-sdk from PyPI (0.2.152, MIT, Python >=3.10). Authenticate with an API key.",
+          "url": "https://pypi.org/pypi/claude-agent-sdk/json",
+          "checked": "2026-09-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "The overview states use of the SDK is governed by Anthropic's Commercial Terms of Service except where a component carries its own licence, and that third-party developers may not offer claude.ai login or rate limits for products built on it unless previously approved.",
+          "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+          "checked": "2026-09-08"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The SDK repositories are public; using the SDK is governed by Anthropic commercial terms except where a component has a separate licence. Model authentication and usage are separate from downloading the code.",
+          "url": "https://github.com/anthropics/claude-agent-sdk-python",
+          "checked": "2026-11-02"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "composio",
+      "name": "Composio",
+      "homepage": "https://composio.dev/",
+      "summary": "Hosted integration and authentication platform for agent tools, with open-source SDKs and metered calls across connected providers.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://composio.dev/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "repository": "https://github.com/ComposioHQ/composio"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "sharesDomainWith": [
+        "map-only:composio-for-startups"
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 29788,
+        "evidence": {
+          "url": "https://github.com/ComposioHQ/composio",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "mcp-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "crewai",
+      "name": "CrewAI",
+      "homepage": "https://docs.crewai.com/",
+      "summary": "MIT-licensed Python framework for multi-agent Crews and event-driven Flows, plus a capped free hosted tier and custom Enterprise platform.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://crewai.com/pricing",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "The framework and hosted service are active, but CrewAI ships rapidly: version 1.15.39 was latest on 11 November 2026, Edge docs become frozen release snapshots, and Python support, integrations, hosted quotas, features, pricing and platform terms can change.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/crewAIInc/crewAI/releases",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://docs.crewai.com/",
+        "repository": "https://github.com/crewAIInc/crewAI",
+        "pricing": "https://crewai.com/pricing",
+        "privacy": "https://crewai.com/privacy-policy",
+        "community": "https://community.crewai.com/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The MIT framework is public and needs no CrewAI account. Hosted Basic requires signup and binding platform terms; the website is not intended for under-13s, and no universal 18+ or exhaustive supported-country list is published.",
+          "url": "https://crewai.com/privacy-policy",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install the CLI with uv for local use, sign up for hosted Basic, or request an Enterprise trial or contract. Enterprise access, fees, renewal, deployment and authorized users are order-form specific.",
+          "url": "https://docs.crewai.com/en/installation",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Build agents, tasks, multi-agent Crews and event-driven Flows with tools, memory, MCP, human review and model-provider choice. Hosted Basic currently includes 2 automations and 50 maximum executions; Enterprise adds flexible deployment, governance and support.",
+          "url": "https://crewai.com/pricing",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Current docs require Python >=3.10 and <3.14 plus user-controlled hardware. Supply a supported hosted-model API key and quota or install a local model such as Ollama; optional tools, code sandboxes and integrations add their own software, accounts and costs.",
+          "url": "https://docs.crewai.com/en/learn/llm-connections",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The public package has no country enrollment gate, but dependencies, models and hosted services vary by location. Platform users must comply with applicable law and US or other export restrictions; connected providers can impose narrower regions.",
+          "url": "https://crewai.com/terms-of-use",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Core repository code is MIT-licensed; hosted CrewAI Platform rights are proprietary and limited by its terms. Default library telemetry is configurable and excludes prompt or response content, but share_crew and hosted Customer Data have broader collection and use terms.",
+          "url": "https://docs.crewai.com/en/telemetry",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "No standing application deadline applies to OSS installation or Basic signup. Recheck release notes, the active documentation version, Python compatibility, hosted limits, pricing, availability and third-party model terms before use.",
+          "url": "https://github.com/crewAIInc/crewAI/releases",
+          "checked": "2026-08-10"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 57366,
+        "evidence": {
+          "url": "https://github.com/crewAIInc/crewAI",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "dspy",
+      "name": "DSPy",
+      "homepage": "https://dspy.ai/",
+      "summary": "MIT Python framework for composing and optimizing modular language-model programs, including RAG, classifiers and agents.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/stanfordnlp/dspy",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://dspy.ai/learn/",
+        "repository": "https://github.com/stanfordnlp/dspy",
+        "changelog": "https://github.com/stanfordnlp/dspy/releases",
+        "community": "https://dspy.ai/community/community-resources/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "rag-and-data",
+        "prompt-engineering"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The framework composes model modules and can optimize prompts or weights against examples and metrics.",
+          "url": "https://dspy.ai/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users provide model endpoints, credentials, datasets and the compute consumed by optimization.",
+          "url": "https://dspy.ai/learn/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Serialized caches and third-party model outputs remain application-controlled security inputs.",
+          "url": "https://github.com/stanfordnlp/dspy/releases",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 37445,
+        "evidence": {
+          "url": "https://github.com/stanfordnlp/dspy",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "fastmcp",
+      "name": "FastMCP",
+      "homepage": "https://gofastmcp.com/getting-started/welcome",
+      "summary": "Apache-2.0 Python framework for MCP servers, clients and interactive applications, with transports, authentication, middleware and deployment helpers.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/jlowin/fastmcp",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://gofastmcp.com/getting-started/welcome",
+        "repository": "https://github.com/PrefectHQ/fastmcp",
+        "security": "https://gofastmcp.com/servers/authorization"
+      },
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "FastMCP builds MCP tools, resources, prompts, clients and composed servers from Python.",
+          "url": "https://gofastmcp.com/getting-started/welcome",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Operators provide Python, hosting, identity configuration and every downstream service or tool dependency.",
+          "url": "https://gofastmcp.com/getting-started/welcome",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Authorization checks apply to authenticated HTTP transports; STDIO relies on the local process and client boundary.",
+          "url": "https://gofastmcp.com/servers/authorization",
+          "checked": "2026-08-12"
+        }
+      ],
+      "linksChecked": "2026-09-10",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 27312,
+        "evidence": {
+          "url": "https://github.com/jlowin/fastmcp",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "mcp-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "github-mcp-server",
+      "name": "GitHub MCP Server",
+      "homepage": "https://github.com/github/github-mcp-server",
+      "summary": "MCP server maintained by GitHub for reading repositories and code and managing issues, pull requests and workflows from an MCP client.",
+      "cost": "freemium",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/use-the-github-mcp-server",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/use-the-github-mcp-server",
+        "repository": "https://github.com/github/github-mcp-server",
+        "changelog": "https://github.com/github/github-mcp-server/releases"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "mcp-and-tools",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "GitHub's documentation states the server is available to all GitHub users regardless of plan type, while tools that interact with the Copilot cloud agent require a paid Copilot license.",
+          "url": "https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/use-the-github-mcp-server",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The remote server is documented at https://api.githubcopilot.com/mcp/, with per-toolset paths such as /x/issues and /x/repos and a /readonly suffix that restricts it to read operations.",
+          "url": "https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Toolsets are selectable with --toolsets and default to context, repos, issues, pull_requests and users; local use runs the Docker image or a Go build, authenticated with OAuth or a personal access token.",
+          "url": "https://raw.githubusercontent.com/github/github-mcp-server/main/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The release list showed v1.7.0 on 23 July 2026, v1.8.0 on 30 July 2026 and v1.9.0 on 10 August 2026.",
+          "url": "https://github.com/github/github-mcp-server/releases",
+          "checked": "2026-08-16"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:open-source-guides-contributor-project"
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 32378,
+        "evidence": {
+          "url": "https://github.com/github/github-mcp-server",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "mcp-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "google-adk",
+      "name": "Google Agent Development Kit",
+      "homepage": "https://adk.dev/",
+      "summary": "Apache-2.0 framework for building, debugging, evaluating and deploying model-flexible agents in Python, TypeScript, Go, Java and Kotlin.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/google/adk-python",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://adk.dev/",
+        "repository": "https://github.com/google/adk-python",
+        "community": "https://adk.dev/community/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "ai-evaluation"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may inspect or install the public SDKs without an ADK account or selection process. Python, TypeScript, Go, Java and Kotlin each require their documented language toolchain and package manager.",
+          "url": "https://adk.dev/get-started/installation/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install the relevant package, define an agent and select a supported hosted or local model. Supply that model provider's credentials or local runtime, then test locally before choosing a deployment target.",
+          "url": "https://adk.dev/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The SDKs provide agent and graph workflows, tools, sessions, memory, local debugging, evaluation, observability hooks, model connectors and deployment paths across five languages.",
+          "url": "https://adk.dev/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "ADK supplies orchestration code, not a model, API allowance or host. Users provide development tooling, model access, credentials, data, security controls and local or separately authorized infrastructure.",
+          "url": "https://adk.dev/agents/models/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "The source framework has no licence fee under Apache-2.0. Model calls, Agent Runtime, Cloud Run, GKE, Eventarc, storage and networking retain their own quotas, terms and charges.",
+          "url": "https://github.com/google/adk-python",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "ADK is a standing project with no application deadline. The current Python repository documents ADK 2.0 and breaking compatibility boundaries, so users should follow the versioned language release line.",
+          "url": "https://github.com/google/adk-python",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Public source and documentation impose no published residence gate. Actual model, API and managed-deployment availability is provider-, account-, feature- and region-specific; no universal country list is inferred.",
+          "url": "https://adk.dev/deploy/agent-runtime/deploy/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 21200,
+        "evidence": {
+          "url": "https://github.com/google/adk-python",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "google-agents-cli",
+      "name": "Agents CLI in Agent Platform",
+      "homepage": "https://google.github.io/agents-cli/",
+      "summary": "Apache-2.0 CLI and seven coding-agent skills for scaffolding, running, evaluating, deploying, publishing and observing Google ADK agents.",
+      "cost": "free",
+      "added": "2026-08-09",
+      "costEvidence": {
+        "url": "https://github.com/google/agents-cli/blob/main/LICENSE",
+        "checked": "2026-08-09"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "documentation": "https://google.github.io/agents-cli/guide/getting-started/",
+        "repository": "https://github.com/google/agents-cli",
+        "changelog": "https://github.com/google/agents-cli/blob/main/RELEASE_NOTES.md",
+        "community": "https://github.com/google/agents-cli/issues"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "devops-deployment"
+      ],
+      "sharesDomainWith": "/docs/tools/quality/osv-scanner",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may read the public English documentation, inspect the Apache-2.0 repository and install the package without an application. Google publishes no package-specific minimum age or residence rule; model providers and Google Cloud accounts retain separate eligibility terms.",
+          "url": "https://github.com/google/agents-cli",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "application",
+          "value": "Install the CLI and seven coding-agent skills with ‘uvx google-agents-cli setup’, or install the PyPI package or skills separately. It works with supported coding agents and every CLI command can also be run directly; there is no enrollment or approval queue.",
+          "url": "https://google.github.io/agents-cli/guide/getting-started/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "benefit",
+          "value": "The tool scaffolds ADK projects, runs local agents and playgrounds, generates and grades evaluations, deploys to Agent Runtime, Cloud Run or GKE, provisions CI/CD and observability, and publishes deployed agents to Gemini Enterprise.",
+          "url": "https://google.github.io/agents-cli/cli/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requires Python 3.11+ and uv; Node.js is required for skill installation. Official platform support is macOS, Linux and Windows through WSL 2, not native Windows. Running an agent also needs a configured model backend and its credentials.",
+          "url": "https://google.github.io/agents-cli/guide/getting-started/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "commitment",
+          "value": "Use the CLI as needed; there is no course schedule or completion credential. Generated agents, evaluations, cloud infrastructure, secrets, telemetry, security review, service limits and cleanup remain the user's responsibility.",
+          "url": "https://google.github.io/agents-cli/guide/quickstart-tutorial/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing GA open-source tool with no signup or closing deadline. Version 1.0.0 declared general availability on 30 June 2026; the latest verified release was 1.3.1 on 4 August 2026, so commands and generated templates should be checked against current release notes.",
+          "url": "https://github.com/google/agents-cli/blob/main/RELEASE_NOTES.md",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "region",
+          "value": "The package and English documentation publish no country restriction. Local use can avoid Google Cloud, but AI Studio, selected model providers, Agent Runtime, Cloud Run, GKE and Gemini Enterprise remain subject to their own regional availability and data-location rules.",
+          "url": "https://google.github.io/agents-cli/guide/authentication/",
+          "checked": "2026-08-09"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "haystack",
+      "name": "Haystack",
+      "homepage": "https://docs.haystack.deepset.ai/docs/intro",
+      "summary": "Apache-2.0 Python framework for modular agent, retrieval and multimodal pipelines with user-selected models and stores.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/deepset-ai/haystack",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.haystack.deepset.ai/docs/intro",
+        "repository": "https://github.com/deepset-ai/haystack",
+        "community": "https://github.com/deepset-ai/haystack/discussions"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "rag-and-data",
+        "mcp-and-tools"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Models, provider accounts, document stores, hosting and their charges are supplied separately.",
+          "url": "https://docs.haystack.deepset.ai/docs/installation",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 26259,
+        "evidence": {
+          "url": "https://github.com/deepset-ai/haystack",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "instructor-structured-outputs",
+      "name": "Instructor",
+      "homepage": "https://python.useinstructor.com/",
+      "summary": "Multi-language library for extracting typed, validated structured data from LLMs with automatic retries, streaming and provider adapters.",
+      "cost": "free",
+      "added": "2026-08-08",
+      "costEvidence": {
+        "url": "https://github.com/567-labs/instructor",
+        "checked": "2026-08-08"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://python.useinstructor.com/",
+        "repository": "https://github.com/567-labs/instructor"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "rag-and-data",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Schema-first extraction uses Pydantic models for type safety and validation, retries failed outputs, streams partial or iterable results, and exposes one interface across more than fifteen model providers. Implementations also exist for TypeScript, Go, Ruby, Elixir and Rust.",
+          "url": "https://python.useinstructor.com/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The Python package expects basic Python and benefits from Pydantic knowledge. Developers supply a compatible local model or separately governed provider API and remain responsible for schemas, validation logic, retry costs and output review.",
+          "url": "https://python.useinstructor.com/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "application",
+          "value": "The project accepts issues, evaluation tests, code and documentation pull requests. Its contribution guide links help-wanted and good-first-issue queues and asks contributors to discuss larger changes first.",
+          "url": "https://python.useinstructor.com/contributing/",
+          "checked": "2026-08-08"
+        }
+      ],
+      "track": "structured-output-libraries"
+    },
+    {
+      "kind": "map-only",
+      "id": "langchain",
+      "landmark": "A high-level agent API across model providers, built on LangGraph, so you can start simple and drop to explicit graph control later.",
+      "name": "LangChain",
+      "homepage": "https://docs.langchain.com/oss/python/langchain/overview",
+      "summary": "Open-source framework for composing agents and model-backed applications from interoperable model, tool, retrieval, and workflow components.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/langchain-ai/langchain",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://docs.langchain.com/oss/python/langchain/overview",
+        "repository": "https://github.com/langchain-ai/langchain",
+        "community": "https://forum.langchain.com/",
+        "changelog": "https://github.com/langchain-ai/langchain/releases"
+      },
+      "linksChecked": "2026-08-07",
+      "sharesDomainWith": [
+        "map-only:langchain-docs",
+        "map-only:langgraph"
+      ],
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "LangChain provides a configurable create_agent harness, a common interface across model providers, tool and middleware composition, retrieval integrations, and agents built on LangGraph's durable runtime.",
+          "url": "https://docs.langchain.com/oss/python/langchain/overview",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The Python and JavaScript packages are free to install, but most real examples need a separately governed model, local runtime or provider API key. LangSmith tracing and deployment follow their own account and plan terms.",
+          "url": "https://docs.langchain.com/oss/javascript/langchain/overview",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 149000,
+        "evidence": {
+          "url": "https://github.com/langchain-ai/langchain",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "agent-frameworks",
+      "recommendedFor": "A first agent in Python or JS that you may later need to control step by step",
+      "landmarkReviewed": "2026-09-23"
+    },
+    {
+      "kind": "map-only",
+      "id": "langchain4j",
+      "name": "LangChain4j",
+      "homepage": "https://docs.langchain4j.dev/",
+      "summary": "Apache-licensed Java and JVM library for LLM providers, local models, vector stores, RAG, agents, tools and MCP integrations.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/langchain4j/langchain4j",
+        "checked": "2026-08-10"
+      },
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "Release 1.18.1 was current on July 29, 2026. Only the latest stable version is supported with security updates.",
+      "links": {
+        "documentation": "https://docs.langchain4j.dev/intro",
+        "repository": "https://github.com/langchain4j/langchain4j",
+        "security": "https://github.com/langchain4j/langchain4j/security/policy"
+      },
+      "linksChecked": "2026-08-10",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may use the Apache-2.0 library. A supported JDK and project build are required; external providers impose their own account and age terms.",
+          "url": "https://docs.langchain4j.dev/get-started",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Add the relevant LangChain4j dependency, configure a hosted or local model integration and build the application; no LangChain4j signup is needed.",
+          "url": "https://docs.langchain4j.dev/get-started",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Unified JVM APIs for model providers, vector stores, RAG, tools, agents and MCP, with local options including Ollama, LocalAI and Jlama.",
+          "url": "https://docs.langchain4j.dev/integrations/language-models/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply application compute, provider keys and billing or local model hardware, plus storage and all production security and operations.",
+          "url": "https://docs.langchain4j.dev/integrations/language-models/ollama",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Configured providers receive request data; optional request and response logging can record prompts and outputs in the selected logging backend.",
+          "url": "https://docs.langchain4j.dev/tutorials/logging",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "The library has no enrollment deadline. Only the latest stable release is supported with security updates, so consumers must keep dependencies current.",
+          "url": "https://github.com/langchain4j/langchain4j/security/policy",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The library licence has no country gate; provider, model, database, hosting and export restrictions apply independently.",
+          "url": "https://docs.langchain4j.dev/integrations/language-models/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "jvm-and-go-agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "langgraph",
+      "name": "LangGraph",
+      "homepage": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "summary": "Open-source runtime for building long-running, stateful agents with durable execution, memory, streaming, and human-in-the-loop control.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/langchain-ai/langgraph",
+        "checked": "2026-11-11"
+      },
+      "sharesDomainWith": [
+        "map-only:langchain",
+        "map-only:langchain-docs"
+      ],
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://docs.langchain.com/oss/python/langgraph/overview",
+        "repository": "https://github.com/langchain-ai/langgraph",
+        "community": "https://forum.langchain.com/",
+        "changelog": "https://github.com/langchain-ai/langgraph/releases"
+      },
+      "linksChecked": "2026-08-07",
+      "topics": [
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "LangGraph combines deterministic and model-driven graph steps with durable execution, persistence, streaming, memory and human inspection or modification of agent state.",
+          "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "This is a low-level orchestration runtime for advanced stateful workflows; the documentation recommends familiarity with models and tools. It can use LangChain components but does not require LangChain.",
+          "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 44800,
+        "evidence": {
+          "url": "https://github.com/langchain-ai/langgraph",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "agent-frameworks",
+      "landmark": "MIT runtime for long-running agents as graphs you can pause, inspect and resume; low-level, so learn models and tools first.",
+      "recommendedFor": "Developers who need an agent to pause for human approval and resume later",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "llamaindex",
+      "name": "LlamaIndex Framework",
+      "homepage": "https://developers.llamaindex.ai/python/framework/",
+      "summary": "MIT-licensed framework for context-augmented agents, RAG, data connectors, indexes, workflows, evaluation and model integrations.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/run-llama/llama_index",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "The MIT framework, its documentation and repository are live. LlamaIndex says its primary focus has shifted to LlamaParse, LiteParse and parsing benchmarks, while the framework stays available as an open toolkit; integrations, provider APIs and cookbook examples have separate release and compatibility lifecycles.",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://developers.llamaindex.ai/python/framework/",
+        "repository": "https://github.com/run-llama/llama_index",
+        "security": "https://github.com/run-llama/llama_index/security/policy"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "rag-and-data",
+        "ai-agents",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may use, modify and distribute the Python framework under MIT. The documentation serves beginners and advanced developers, but a working project still needs a compatible environment and selected packages and integrations.",
+          "url": "https://github.com/run-llama/llama_index",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install the umbrella Python package or core plus chosen integrations. No LlamaIndex hosted account is needed for the library; the local-models tutorial runs without any hosted API, while remote models, tools and stores require their own credentials.",
+          "url": "https://developers.llamaindex.ai/python/framework/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Components cover data ingestion, indexes, retrieval, query and chat engines, agents, event-driven workflows, observability and evaluation. Official examples include research assistants, RAG construction and RAG evaluation.",
+          "url": "https://developers.llamaindex.ai/python/framework/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Developers supply compute, data, storage and a model and embedding route. The short start uses an OpenAI API key; an official alternative uses local Ollama and Hugging Face components, so inference location and cost follow the chosen stack.",
+          "url": "https://github.com/run-llama/llama_index",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Run the library in a trusted environment and validate untrusted text, URLs, paths and model parameters. Authentication, authorization, rate limiting and other controls for network-facing wrappers remain the application operator's responsibility.",
+          "url": "https://github.com/run-llama/llama_index/security/policy",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing open-source project with no enrollment deadline or common expiry. Integrations and examples can drift with library, Python and provider releases; live cookbook output already exposes deprecated APIs.",
+          "url": "https://developers.llamaindex.ai/python/examples/cookbooks/oreilly_course_cookbooks/module-3/evaluating_rag_systems/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The repository publishes no residence gate. Practical access depends on package distribution and local infrastructure; every selected hosted model, tool, store and deployment provider controls its own countries, data locations and legal terms.",
+          "url": "https://developers.llamaindex.ai/python/framework/",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 52900,
+        "evidence": {
+          "url": "https://github.com/run-llama/llama_index",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "agent-frameworks",
+      "landmark": "MIT Python framework built around ingesting, indexing and querying your own documents; its starter runs on Ollama or an API key.",
+      "recommendedFor": "Building a question-answering app over your own documents",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "mastra",
+      "name": "Mastra",
+      "homepage": "https://mastra.ai/",
+      "summary": "Apache-2.0 TypeScript framework for agents and workflows, plus a managed platform for deployment, observability, memory, storage and model routing.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://mastra.ai/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://mastra.ai/docs",
+        "pricing": "https://mastra.ai/pricing",
+        "repository": "https://github.com/mastra-ai/mastra",
+        "privacy": "https://mastra.ai/privacy-policy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "ai-evaluation"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "sharesDomainWith": "map-only:mastra-first-agent-typescript",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Self-hosted framework is free; managed Starter allowances can lead to metered usage charges.",
+          "url": "https://mastra.ai/pricing",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 27325,
+        "evidence": {
+          "url": "https://github.com/mastra-ai/mastra",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "mcp-official-sdks",
+      "name": "MCP official SDKs",
+      "homepage": "https://modelcontextprotocol.io/docs/sdk",
+      "summary": "The MCP project's ten official SDKs, tiered by conformance: TypeScript, Python, C#, Go, Rust at Tier 1; Java, Ruby at Tier 2; Swift, PHP, Kotlin at Tier 3.",
+      "cost": "free",
+      "added": "2026-09-10",
+      "costEvidence": {
+        "url": "https://modelcontextprotocol.io/docs/sdk",
+        "checked": "2026-09-10"
+      },
+      "lifecycle": "open",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "sharesDomainWith": [
+        "map-only:model-context-protocol",
+        "map-only:mcp-authorization-spec",
+        "map-only:mcp-security-best-practices",
+        "map-only:mcp-enterprise-managed-authorization"
+      ],
+      "topics": [
+        "mcp-and-tools",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "track": "mcp-tooling",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The SDK page lists ten official SDKs with tiers: TypeScript, Python, C#, Go and Rust are Tier 1; Java and Ruby are Tier 2; Swift, PHP and Kotlin are Tier 3. Every tier can create servers exposing tools, resources and prompts and build clients over local and remote transports.",
+          "url": "https://modelcontextprotocol.io/docs/sdk",
+          "checked": "2026-09-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Tier 1 means a 100% pass rate on the conformance suite, new spec features before a release ships, issue triage within two business days and critical bugs fixed within seven days; Tier 2 needs 80% conformance and six months for new features; Tier 3 has no minimum.",
+          "url": "https://modelcontextprotocol.io/community/sdk-tiers",
+          "checked": "2026-09-10"
+        },
+        {
+          "kind": "application",
+          "value": "Each SDK follows its own language's idioms, and all of them can create servers exposing tools, resources and prompts, build clients that connect to any MCP server, use local and remote transport protocols, and keep protocol compliance with type safety.",
+          "url": "https://modelcontextprotocol.io/docs/sdk",
+          "checked": "2026-09-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Each SDK versions independently on its own repository, so there is no single release number for the set: the Python package was mcp 2.2.0 on PyPI at this check, MIT, requiring Python 3.10 or newer.",
+          "url": "https://pypi.org/pypi/mcp/json",
+          "checked": "2026-09-10"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Licences differ by repository, so no single SPDX id describes the set: the TypeScript SDK README states the project \"is licensed under the Apache License 2.0 for new contributions, with existing code under MIT\".",
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+          "checked": "2026-09-10"
+        }
+      ],
+      "links": {
+        "documentation": "https://modelcontextprotocol.io/docs/sdk",
+        "repository": "https://github.com/modelcontextprotocol/python-sdk",
+        "changelog": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+      },
+      "linksChecked": "2026-09-10",
+      "landmark": "Ten official SDKs, tiered by how fully each passes the conformance suite; every tier builds MCP servers and clients.",
+      "recommendedFor": "Building an MCP server or client in the language your project already uses",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "metagpt",
+      "name": "MetaGPT",
+      "homepage": "https://github.com/FoundationAgents/MetaGPT",
+      "summary": "MIT multi-agent framework that assigns software-development roles and coordinates LLM-generated project artifacts.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/FoundationAgents/MetaGPT/blob/main/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "v0.8.2 is the latest checked GitHub release, setup metadata reports 1.0.0, and the security table identifies no supported release line. Pin and test a version rather than inferring support from repository activity.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/FoundationAgents/MetaGPT/releases/tag/v0.8.2",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://docs.deepwisdom.ai/main/en/",
+        "repository": "https://github.com/FoundationAgents/MetaGPT",
+        "security": "https://github.com/FoundationAgents/MetaGPT/blob/main/SECURITY.md",
+        "changelog": "https://github.com/FoundationAgents/MetaGPT/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "collaborating-with-ai-and-humans",
+        "plan-before-you-build",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may use covered framework code under MIT with Python 3.9 through 3.11 and the documented Node and pnpm prerequisites.",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install MetaGPT, configure a supported local or remote model route, then run a role-based workflow. There is no framework enrollment; separately branded services have separate accounts.",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The framework supplies role abstractions, message and workflow orchestration, software-development examples, project guides and a bibliography of related academic work.",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/main/docs/ACADEMIC_WORK.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply model endpoints or local inference, credentials, quota, storage and compute. MetaGPT grants no API tokens, hosted runtime, GPU or provider SLA.",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers framework code, not MGX, Atoms, models or provider data terms. Generated artifacts require review, and the current security policy names no supported version.",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/main/SECURITY.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v0.8.2 was released March 9, 2025, while newer setup metadata and main-branch changes create unresolved version and support drift.",
+          "url": "https://github.com/FoundationAgents/MetaGPT/releases/tag/v0.8.2",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The framework source states no country, age or institution gate. Model providers, package hosts, separately branded services and export controls can differ.",
+          "url": "https://github.com/FoundationAgents/MetaGPT",
+          "checked": "2026-08-10"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 69905,
+        "evidence": {
+          "url": "https://github.com/FoundationAgents/MetaGPT",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "microsoft-agent-framework",
+      "name": "Microsoft Agent Framework",
+      "homepage": "https://learn.microsoft.com/en-us/agent-framework/overview/",
+      "summary": "MIT Python and .NET framework for model-backed agents, tools, sessions and typed workflows; Microsoft's successor to Semantic Kernel and AutoGen.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/microsoft/agent-framework/blob/main/LICENSE",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://learn.microsoft.com/en-us/agent-framework/overview/",
+        "repository": "https://github.com/microsoft/agent-framework",
+        "changelog": "https://github.com/microsoft/agent-framework/releases",
+        "security": "https://learn.microsoft.com/en-us/agent-framework/agents/safety"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "ai-evaluation"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "sharesDomainWith": [
+        "/docs/learn/courses/career-and-regional/microsoft-learn-localized-editions",
+        "map-only:accessibility-fundamentals-microsoft-learn",
+        "map-only:azure-ai-content-safety",
+        "map-only:microsoft-certification-practice-assessments",
+        "map-only:microsoft-learn-for-educators-msle",
+        "map-only:wsl",
+        "map-only:microsoft-learn-mcp-server"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Python and .NET SDKs cover agents, tools, sessions, workflows, evaluation and telemetry.",
+          "url": "https://learn.microsoft.com/en-us/agent-framework/overview/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Model providers, hosted tools, persistence and their credentials or billing are configured separately.",
+          "url": "https://learn.microsoft.com/en-us/agent-framework/overview/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Sensitive message and tool content should not be enabled in production telemetry.",
+          "url": "https://learn.microsoft.com/en-us/agent-framework/agents/safety",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Install with 'pip install agent-framework' for Python or 'dotnet add package Microsoft.Agents.AI' for .NET. The repository links one migration guide from Semantic Kernel and one from AutoGen.",
+          "url": "https://github.com/microsoft/agent-framework",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "openai-agents-sdk",
+      "name": "OpenAI Agents SDK",
+      "homepage": "https://developers.openai.com/api/docs/guides/agents",
+      "summary": "MIT-licensed Python and TypeScript SDKs for agent loops, tools, handoffs, guardrails, approvals, sessions, tracing and provider adapters.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/openai/openai-agents-python",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://openai.github.io/openai-agents-python/",
+        "repository": "https://github.com/openai/openai-agents-python",
+        "privacy": "https://developers.openai.com/api/docs/guides/your-data"
+      },
+      "linksChecked": "2026-08-10",
+      "sharesDomainWith": [
+        "map-only:gpt-model",
+        "map-only:openai-api-docs",
+        "map-only:openai-codex-meetups",
+        "/docs/opportunities/students/openai-codex-for-students",
+        "/docs/opportunities/funding-grants/openai-codex-for-open-source",
+        "/docs/opportunities/fellowships-mentorships/openai-codex-ambassadors",
+        "/docs/opportunities/competitions-hackathons/openai-hackathon-support"
+      ],
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read the public repositories and documentation or install the MIT packages without applying. No SDK-specific age, residence or affiliation rule is published; OpenAI API use is limited to supported countries, and other providers retain their own rules.",
+          "url": "https://developers.openai.com/api/docs/supported-countries",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "There is no enrollment. Install @openai/agents with Zod or install openai-agents, define an agent, and configure the chosen provider credentials. The official first-run examples use OPENAI_API_KEY; adapted providers require their own setup.",
+          "url": "https://developers.openai.com/api/docs/guides/agents/quickstart",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Python and TypeScript SDKs manage repeated model and tool calls, specialists, handoffs, sessions, resumable approvals, guardrails and traces, with hosted, function and MCP tool paths plus language-specific provider adapters.",
+          "url": "https://developers.openai.com/api/docs/guides/agents",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Choose an explicit model and compatible transport, runtime and credentials. Provider and adapter details vary by language, and some advanced tool or transport features depend on OpenAI's Responses path rather than every compatibility surface.",
+          "url": "https://developers.openai.com/api/docs/guides/agents/models",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Operators own deployment, tools, state, approvals, evaluation and cost control. Server-side tracing is normally enabled; Python traces can include prompt, output and function data by default, so review sensitive-data, disable and exporter controls before production.",
+          "url": "https://openai.github.io/openai-agents-python/tracing/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing open-source SDK family with no application deadline. Python and TypeScript packages release independently, so pin compatible versions and check the current language-specific documentation before upgrading.",
+          "url": "https://github.com/openai/openai-agents-python",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Source and documentation are publicly browsable. OpenAI-hosted model and trace services require access from a supported country or territory; non-OpenAI providers, deployment targets and connected tools have separate regional and legal availability.",
+          "url": "https://developers.openai.com/api/docs/supported-countries",
+          "checked": "2026-08-10"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 28787,
+        "evidence": {
+          "url": "https://github.com/openai/openai-agents-python",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "pydantic-ai",
+      "name": "Pydantic AI",
+      "homepage": "https://pydantic.dev/docs/ai/overview/",
+      "summary": "MIT-licensed Python agent framework with typed outputs, tools, MCP, evaluation and user-selected model providers.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/pydantic/pydantic-ai/blob/main/LICENSE",
+        "checked": "2026-08-11"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "sharesDomainWith": [
+        "map-only:pydantic-ai-gateway"
+      ],
+      "links": {
+        "documentation": "https://pydantic.dev/docs/ai/overview/",
+        "repository": "https://github.com/pydantic/pydantic-ai",
+        "privacy": "https://pydantic.dev/legal/privacy-policy"
+      },
+      "linksChecked": "2026-08-11",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The MIT-licensed Python framework can be installed and used without a Pydantic hosted account.",
+          "url": "https://github.com/pydantic/pydantic-ai/blob/main/LICENSE",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install the package, select a supported local or hosted model provider and configure the provider packages and credentials required by that route.",
+          "url": "https://pydantic.dev/docs/ai/models/overview/",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "The framework provides typed agents, tools, MCP, human approval, durable execution, streaming, graph support and evaluation integrations.",
+          "url": "https://pydantic.dev/docs/ai/overview/",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply Python, runtime infrastructure, model access, data and tool permissions; each provider and MCP service retains separate policies and charges.",
+          "url": "https://pydantic.dev/docs/ai/models/overview/",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers the framework, not Pydantic Logfire, the hosted Gateway, external providers, models, tools or user-built applications.",
+          "url": "https://pydantic.dev/legal/terms-of-service",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "region",
+          "value": "The local framework has no project-specific country matrix; package hosts, providers, hosted Pydantic services and local law determine regional availability.",
+          "url": "https://pydantic.dev/legal/privacy-policy",
+          "checked": "2026-08-11"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "smithery",
+      "name": "Smithery",
+      "homepage": "https://smithery.ai",
+      "summary": "Public directory of MCP servers, now run by Arcade, showing verified servers' direct MCP URLs; it stopped proxying connections on October 31, 2026.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://smithery.ai/future",
+        "checked": "2026-11-11"
+      },
+      "costNote": "The directory has no Smithery accounts or plans; paid subscriptions were canceled and charges since August 5 refunded.",
+      "links": {
+        "privacy": "https://www.arcade.dev/privacy-policy/"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "lifecycle": "check",
+      "lifecycleNote": "Since October 31, 2026, Smithery is only a public directory of MCP servers run by Arcade.dev. Its proxy URLs on run.tools and server.smithery.ai, API, Connect, Toolbox, accounts, API keys, CLI and SDKs stopped working; use each server's official MCP URL instead.",
+      "lifecycleEvidence": {
+        "url": "https://smithery.ai/future",
+        "checked": "2026-11-11"
+      },
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The directory lists MCP servers, and a curated set of verified servers shows each vendor's direct MCP URL. Smithery no longer hosts, proxies or authenticates connections.",
+          "url": "https://smithery.ai/future",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "mcp-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "smolagents",
+      "name": "smolagents",
+      "homepage": "https://huggingface.co/docs/smolagents/index",
+      "summary": "Hugging Face's Python library for building and running code- and tool-calling agents, with MCP, model-provider, and sandbox integrations.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/huggingface/smolagents",
+        "checked": "2026-08-08"
+      },
+      "sharesDomainWith": [
+        "/docs/opportunities/funding-grants/hugging-face-community-gpu-grants",
+        "/docs/tools/hosting-deployment/hugging-face-spaces",
+        "map-only:hugging-face-docs",
+        "map-only:hugging-face-inference-providers",
+        "map-only:hugging-face-zerogpu"
+      ],
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "repository": "https://github.com/huggingface/smolagents"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 28897,
+        "evidence": {
+          "url": "https://github.com/huggingface/smolagents",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "spring-ai",
+      "name": "Spring AI",
+      "homepage": "https://docs.spring.io/spring-ai/reference/",
+      "summary": "Apache-2.0 Spring framework for Java and Kotlin: model APIs, tools, MCP, RAG, memory, vector stores, observability and evaluation on Spring Boot.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/spring-projects/spring-ai",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.spring.io/spring-ai/reference/",
+        "repository": "https://github.com/spring-projects/spring-ai",
+        "security": "https://spring.io/security-policy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Stable 2.0.0 provides Spring APIs for model providers, tools, MCP, RAG, memory, vector stores and evaluation.",
+          "url": "https://docs.spring.io/spring-ai/reference/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Spring AI 2.x targets Spring Boot 4.x; applications also configure provider or local endpoints and vector stores.",
+          "url": "https://github.com/spring-projects/spring-ai",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Users operate their application and remain responsible for provider billing, data handling, output validation and tool permissions.",
+          "url": "https://docs.spring.io/spring-ai/reference/",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "jvm-and-go-agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "vercel-ai-elements",
+      "name": "AI Elements",
+      "homepage": "https://elements.ai-sdk.dev/",
+      "summary": "React AI-interface components with editable source; the original project announces deprecation at the end of November 2026 and migration to shadcn/ui.",
+      "cost": "free",
+      "added": "2026-08-09",
+      "costEvidence": {
+        "url": "https://github.com/vercel/ai-elements/blob/main/LICENSE",
+        "checked": "2026-08-09"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "The original project announces deprecation at the end of November 2026 and links migration guidance for shadcn/ui. Existing copied component code can continue working.",
+      "lifecycleEvidence": {
+        "url": "https://elements.ai-sdk.dev/",
+        "checked": "2026-11-02"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "documentation": "https://elements.ai-sdk.dev/docs",
+        "repository": "https://github.com/vercel/ai-elements",
+        "changelog": "https://github.com/vercel/ai-elements/releases",
+        "community": "https://github.com/vercel/ai-elements/issues"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "ai-agents",
+        "web-development",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "prompting-and-context",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may browse the component catalog, clone the repository or run the public installer without an application. Using components in an app requires the documented JavaScript framework stack.",
+          "url": "https://elements.ai-sdk.dev/docs",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "application",
+          "value": "Use the AI Elements CLI or shadcn/ui CLI to copy selected component source and dependencies into the project's configured components directory, then customize and maintain that local code.",
+          "url": "https://elements.ai-sdk.dev/docs",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "benefit",
+          "value": "The registry supplies editable source for conversation, message, prompt, reasoning, citation, tool, code, workflow and related AI-interface patterns rather than a closed hosted widget.",
+          "url": "https://elements.ai-sdk.dev/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "commitment",
+          "value": "Components are copied into the application, so the developer owns customization, accessibility review, dependency updates, testing and compatibility with the surrounding framework and AI behavior.",
+          "url": "https://elements.ai-sdk.dev/docs",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "The original project announces deprecation at the end of November 2026; follow the linked migration guide. This is not a shutdown of code already copied into an application.",
+          "url": "https://elements.ai-sdk.dev/",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "region",
+          "value": "The public source and registry state no residence restriction. Any connected model, Gateway, authentication, storage or deployment service retains its own regional and legal limits.",
+          "url": "https://github.com/vercel/ai-elements",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Official guidance specifies Node.js 18+, a Next.js project with AI SDK, shadcn/ui, React 19 and Tailwind CSS 4. The installed AI SDK version may impose stricter runtime requirements.",
+          "url": "https://elements.ai-sdk.dev/docs",
+          "checked": "2026-08-09"
+        }
+      ],
+      "track": "web-and-ui-sdks"
+    },
+    {
+      "kind": "map-only",
+      "id": "vercel-ai-sdk",
+      "landmark": "Apache-2.0 TypeScript toolkit for streaming, tool calls and agent loops across model providers, with no Vercel account needed.",
+      "name": "Vercel AI SDK",
+      "homepage": "https://vercel.com/ai-sdk",
+      "summary": "Apache-2.0 TypeScript toolkit for building model-backed applications and agents through unified providers, tool calling, structured output and UI integrations.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/vercel/ai/blob/main/LICENSE",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "sharesDomainWith": [
+        "/docs/tools/hosting-deployment/vercel",
+        "map-only:vercel-academy",
+        "map-only:vercel-ai-gateway",
+        "map-only:vercel-open-source-program"
+      ],
+      "links": {
+        "documentation": "https://ai-sdk.dev/docs",
+        "repository": "https://github.com/vercel/ai",
+        "changelog": "https://github.com/vercel/ai/releases",
+        "community": "https://community.vercel.com/c/ai-sdk/62"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "web-development"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "prompting-and-context",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may read the documentation, clone the repository or install the package without a Vercel account. Calling a model requires a compatible local runtime or separately obtained provider or Gateway credentials.",
+          "url": "https://ai-sdk.dev/docs/introduction",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "There is no application or enrollment. Add the `ai` package and the required provider or framework packages, configure credentials when using hosted models, and call the SDK from an ESM TypeScript or JavaScript project.",
+          "url": "https://ai-sdk.dev/docs/getting-started/nodejs",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "The SDK standardizes text and object generation, streaming, tool calls, agent loops, embeddings and provider switching, with UI integrations for React, Next.js, Vue, Svelte and other JavaScript environments.",
+          "url": "https://ai-sdk.dev/docs/introduction",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a software toolkit, not a sequenced course. Setup and operating effort depend on the chosen framework, model provider, tools, storage, evaluation, deployment and production reliability controls.",
+          "url": "https://ai-sdk.dev/docs",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing package and documentation with no application deadline. Releases are ongoing, so integrations should pin compatible versions and consult migration and release notes before upgrades.",
+          "url": "https://github.com/vercel/ai/releases",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The public code and documentation state no residence or affiliation restriction. Hosted models, Gateway access and deployment remain subject to each provider's supported regions, sanctions and service terms.",
+          "url": "https://github.com/vercel/ai",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Current AI SDK 7 package metadata requires Node.js 22 or newer and uses ESM; the core package also declares Zod as a peer dependency. Framework and provider integrations add their own requirements.",
+          "url": "https://github.com/vercel/ai/blob/main/packages/ai/package.json",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 27800,
+        "evidence": {
+          "url": "https://github.com/vercel/ai",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "web-and-ui-sdks",
+      "recommendedFor": "JavaScript developers adding streaming chat or tool calls to a web app",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "vercel-ai-sdk-python",
+      "name": "AI SDK for Python",
+      "homepage": "https://ai-python.dev/",
+      "summary": "Apache-2.0 public-beta Python toolkit for streaming model calls, structured output and agent loops with asynchronous tool execution and approval hooks.",
+      "cost": "free",
+      "added": "2026-08-09",
+      "costEvidence": {
+        "url": "https://github.com/vercel-labs/ai-python/blob/main/LICENSE",
+        "checked": "2026-08-09"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "documentation": "https://ai-python.dev/docs",
+        "repository": "https://github.com/vercel-labs/ai-python",
+        "changelog": "https://github.com/vercel-labs/ai-python/releases",
+        "community": "https://github.com/vercel-labs/ai-python/issues"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "programming-foundations"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "prompting-and-context",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may read, clone or install the public package without applying or holding a Vercel account. Actual model calls need AI Gateway or direct-provider credentials and access to the selected model.",
+          "url": "https://github.com/vercel-labs/ai-python",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `uv add ai`. Gateway API-key use works with the base package; direct OpenAI-compatible, Anthropic-compatible, MCP and Vercel OIDC integrations use documented optional extras.",
+          "url": "https://github.com/vercel-labs/ai-python/blob/main/README.md",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "benefit",
+          "value": "The typed library supports streaming, Pydantic structured output, provider-side and custom tools, asynchronous agent loops, nested agents and hooks that can pause execution for human approval.",
+          "url": "https://github.com/vercel-labs/ai-python/blob/main/README.md",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "commitment",
+          "value": "The project is explicitly in public beta. APIs and integrations may change, and users remain responsible for testing provider behavior, tool effects, retries, limits, costs and production safeguards.",
+          "url": "https://github.com/vercel-labs/ai-python/blob/main/README.md",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing public-beta package with no application deadline or published general-availability date; use its releases and issue tracker to monitor compatibility changes.",
+          "url": "https://github.com/vercel-labs/ai-python/releases",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "region",
+          "value": "Public source and documentation have no stated residence restriction. Gateway, model-provider, deployment and data-service availability remain governed by their own regional and legal terms.",
+          "url": "https://github.com/vercel-labs/ai-python",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Package metadata requires Python 3.12 or newer. Users need `uv` or another compatible installer, an asynchronous Python environment, and the optional provider packages required by their selected integration.",
+          "url": "https://github.com/vercel-labs/ai-python/blob/main/pyproject.toml",
+          "checked": "2026-08-09"
+        }
+      ],
+      "track": "web-and-ui-sdks"
+    },
+    {
+      "kind": "map-only",
+      "id": "vercel-chat-sdk",
+      "name": "Chat SDK",
+      "homepage": "https://chat-sdk.dev/",
+      "summary": "MIT-licensed TypeScript SDK for building event-driven bots across Slack, Teams, Google Chat, Discord, Telegram, GitHub, Linear, WhatsApp and the web.",
+      "cost": "free",
+      "added": "2026-08-09",
+      "costEvidence": {
+        "url": "https://github.com/vercel/chat/blob/main/LICENSE",
+        "checked": "2026-08-09"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://chat-sdk.dev/docs",
+        "repository": "https://github.com/vercel/chat",
+        "changelog": "https://github.com/vercel/chat/releases",
+        "community": "https://github.com/vercel/chat/issues"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "ai-agents",
+        "web-development",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "collaborating-with-ai-and-humans",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may read the docs, clone the code or install the packages. Deploying a bot requires an application and credentials for each target messaging service plus compliance with that platform's scopes and approval rules.",
+          "url": "https://chat-sdk.dev/docs",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "application",
+          "value": "Install the package or scaffold with `create-chat-sdk`, select platform and state adapters, configure secrets and scopes, expose a webhook endpoint, and complete any messaging-platform application setup.",
+          "url": "https://chat-sdk.dev/docs/create-chat-sdk",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "benefit",
+          "value": "One type-safe event model covers mentions, messages, reactions, commands and modals across adapters, with threads, files, JSX cards, streaming, actions and concurrency controls.",
+          "url": "https://chat-sdk.dev/docs",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "commitment",
+          "value": "Each deployed platform needs separate app configuration, credentials, webhook testing and operations. Production use also needs durable state, monitoring and maintenance of adapter and platform changes.",
+          "url": "https://chat-sdk.dev/docs",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing SDK with no application deadline; package and adapter releases continue independently, and messaging platforms can change APIs, permissions and review requirements.",
+          "url": "https://github.com/vercel/chat/releases",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "region",
+          "value": "The code has no residence restriction, but each messaging adapter inherits its platform's supported locations, account eligibility, data handling, organization policies and legal terms.",
+          "url": "https://chat-sdk.dev/docs",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A TypeScript project needs at least one platform adapter and a state adapter. The memory adapter is for development or testing; production guidance points to Redis or PostgreSQL-backed state.",
+          "url": "https://chat-sdk.dev/docs/state-adapters",
+          "checked": "2026-08-09"
+        }
+      ],
+      "track": "web-and-ui-sdks"
+    },
+    {
+      "kind": "map-only",
+      "id": "agentscope",
+      "name": "AgentScope",
+      "homepage": "https://github.com/agentscope-ai/agentscope",
+      "summary": "Apache-2.0 Python agent framework from Alibaba Tongyi Lab with built-in coding tools, a workspace abstraction and a full parallel Chinese documentation tree.",
+      "cost": "free",
+      "added": "2026-09-14",
+      "costEvidence": {
+        "url": "https://github.com/agentscope-ai/agentscope",
+        "checked": "2026-09-14"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/agentscope-ai/agentscope",
+        "documentation": "https://docs.agentscope.io/latest/en/building-blocks/workspace/overview",
+        "community": "https://docs.agentscope.io/latest/zh/building-blocks/agent/overview",
+        "changelog": "https://github.com/agentscope-ai/agentscope/releases"
+      },
+      "linksChecked": "2026-09-14",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Its workspace abstraction owns the lifecycle of everything the agent acts inside; it ships coding tools — bash, grep, glob, read, write — rather than leaving them to the author; and the Chinese documentation is a real parallel tree (消息与事件, 智能体, 权限系统, 工作区), not a landing stub.",
+          "url": "https://docs.agentscope.io/latest/zh/building-blocks/agent/overview",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "application",
+          "value": "Install the Python package and build from the documented building blocks; the documentation is complete in both English and Chinese.",
+          "url": "https://github.com/agentscope-ai/agentscope",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python, and a model you supply. It states no bundled model credit.",
+          "url": "https://github.com/agentscope-ai/agentscope",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0, published by Alibaba's Tongyi Lab.",
+          "url": "https://github.com/agentscope-ai/agentscope",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Release v2.0.8 is dated 2026-09-08 with commits to main on 2026-09-14.",
+          "url": "https://github.com/agentscope-ai/agentscope/releases",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "region",
+          "value": "Public repository with no stated gate; documentation in English and Chinese.",
+          "url": "https://github.com/agentscope-ai/agentscope",
+          "checked": "2026-09-14"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "embabel",
+      "name": "Embabel",
+      "homepage": "https://github.com/embabel/embabel-agent",
+      "summary": "Apache-2.0 JVM agent framework for Java and Kotlin, built on Spring AI, whose control flow comes from a non-LLM planner instead of being written by hand.",
+      "cost": "free",
+      "added": "2026-09-15",
+      "costEvidence": {
+        "url": "https://github.com/embabel/embabel-agent",
+        "checked": "2026-09-15"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/embabel/embabel-agent",
+        "documentation": "https://github.com/embabel/java-agent-template",
+        "changelog": "https://central.sonatype.com/artifact/com.embabel.agent/embabel-agent-api"
+      },
+      "linksChecked": "2026-09-15",
+      "topics": [
+        "ai-agents",
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The distinction it draws with its own upstream is the reason to know it exists: Spring AI gives you the primitives and you write the flow; here a planner derives the flow from goals and actions, so the sequence is not hand-written.",
+          "url": "https://github.com/embabel/embabel-agent",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "application",
+          "value": "Add one dependency from Maven Central, or start from the Java or Kotlin template repository; the quick start is a template clone rather than a tutorial.",
+          "url": "https://github.com/embabel/java-agent-template",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A JVM project and Spring familiarity. Kotlin-first with full Java support, so a Java-only team can use it but will read Kotlin in the examples.",
+          "url": "https://github.com/embabel/embabel-agent",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0, published on Maven Central; no account.",
+          "url": "https://central.sonatype.com/artifact/com.embabel.agent/embabel-agent-api",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Release 1.5.1 is dated 2026-08-24 and the newest commit on main 2026-09-12; 1.0.0 was 2026-07-20, so it is young.",
+          "url": "https://github.com/embabel/embabel-agent",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "region",
+          "value": "Public repository and public artefact repository with no stated gate.",
+          "url": "https://github.com/embabel/embabel-agent",
+          "checked": "2026-09-15"
+        }
+      ],
+      "track": "jvm-and-go-agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "genkit",
+      "name": "Genkit",
+      "homepage": "https://genkit.dev/",
+      "summary": "Google Apache-2.0 framework for AI and agentic apps with SDKs for TypeScript, Go, Python and Dart, and a local developer UI for running and tracing a flow.",
+      "cost": "free",
+      "added": "2026-09-15",
+      "costEvidence": {
+        "url": "https://genkit.dev/",
+        "checked": "2026-09-15"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://genkit.dev/go/docs/get-started-go/",
+        "repository": "https://github.com/genkit-ai/genkit",
+        "changelog": "https://genkit.dev/"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The local developer UI is what a Go or Dart developer otherwise has no equivalent of: run a flow, see the trace, change it, run it again — the loop a Python notebook gives for free.",
+          "url": "https://genkit.dev/",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "application",
+          "value": "For Go: go get the module and follow the getting-started page; tools are defined with a typed helper that infers the schema from struct tags.",
+          "url": "https://genkit.dev/go/docs/tool-calling/",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Go 1.25 or later on the Go path. Read the provider's own per-language maturity table first — the SDKs are not all at the same stage.",
+          "url": "https://genkit.dev/go/docs/get-started-go/",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0, published by Google; no account to read or install.",
+          "url": "https://github.com/firebase/genkit",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Genkit Go v1.13.1 is dated 2026-09-03.",
+          "url": "https://github.com/firebase/genkit",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "region",
+          "value": "Public repository and documentation with no stated gate.",
+          "url": "https://genkit.dev/",
+          "checked": "2026-09-15"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "eino",
+      "name": "Eino",
+      "homepage": "https://github.com/cloudwego/eino",
+      "summary": "Go framework for model, tool, graph and agent workflows, with streaming, callbacks, checkpointing and human-in-the-loop support.",
+      "cost": "free",
+      "added": "2026-09-16",
+      "costEvidence": {
+        "url": "https://github.com/cloudwego/eino",
+        "checked": "2026-09-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/cloudwego/eino"
+      },
+      "linksChecked": "2026-09-16",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The public modules cover reusable components, graph orchestration and an agent development kit for Go applications.",
+          "url": "https://github.com/cloudwego/eino",
+          "checked": "2026-09-16"
+        }
+      ],
+      "track": "jvm-and-go-agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "koog",
+      "name": "Koog",
+      "homepage": "https://github.com/JetBrains/koog",
+      "summary": "Kotlin Multiplatform framework for AI agents across JVM, server and Android targets, with persistence, tracing and MCP support.",
+      "cost": "free",
+      "added": "2026-09-16",
+      "costEvidence": {
+        "url": "https://github.com/JetBrains/koog",
+        "checked": "2026-09-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/JetBrains/koog"
+      },
+      "linksChecked": "2026-09-16",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The repository documents agent strategies, tool use, memory, persistence, tracing and Kotlin Multiplatform targets.",
+          "url": "https://github.com/JetBrains/koog",
+          "checked": "2026-09-16"
+        }
+      ],
+      "track": "jvm-and-go-agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "vanna",
+      "name": "Vanna",
+      "homepage": "https://vanna.ai/",
+      "summary": "Managed text-to-SQL agents and an archived MIT-licensed self-hosting library for asking governed natural-language questions of databases.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://vanna.ai/pricing",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "The managed service is live, but the public MIT repository was archived and made read-only in March 2026.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/vanna-ai/vanna",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://vanna.ai/docs",
+        "pricing": "https://vanna.ai/pricing",
+        "repository": "https://github.com/vanna-ai/vanna",
+        "privacy": "https://vanna.ai/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "data-and-sql",
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Managed use requires a Vanna account and database connection; the archived MIT library can still be cloned without a subscription.",
+          "url": "https://github.com/vanna-ai/vanna",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Connect a supported database and model route, then configure the questions, schema and access rules the agent may use.",
+          "url": "https://vanna.ai/docs",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Managed plans answer natural-language database questions with published daily limits; the self-hosted library exposes the underlying text-to-SQL workflow.",
+          "url": "https://vanna.ai/pricing",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting requires database credentials, a compatible model, infrastructure, authorization controls and review of generated SQL.",
+          "url": "https://vanna.ai/data-security",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The repository is archived, and the attached training page warns that its AI-generated placeholder text can be incomplete or inaccurate.",
+          "url": "https://vanna.ai/docs/placeholder/training",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 23800,
+        "evidence": {
+          "url": "https://github.com/vanna-ai/vanna",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "strands-agents",
+      "name": "Strands Agents",
+      "homepage": "https://strandsagents.com/",
+      "summary": "Apache-2.0 SDK for building agents in Python or TypeScript; it defaults to Amazon Bedrock but can use Ollama, Anthropic, OpenAI or Gemini.",
+      "cost": "free",
+      "costNote": "The SDK is free; its default Amazon Bedrock model is billed by AWS, while the Ollama route runs locally.",
+      "costEvidence": {
+        "url": "https://github.com/strands-agents/harness-sdk",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://strandsagents.com/docs/user-guide/sdk/quickstart/python/",
+        "repository": "https://github.com/strands-agents/harness-sdk"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "pip install strands-agents. With no model named, the SDK uses Amazon Bedrock (Claude Sonnet 4.6 in us-west-2) and needs AWS credentials allowed to invoke it.",
+          "url": "https://strandsagents.com/docs/user-guide/sdk/quickstart/python/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "No AWS account is needed on the Ollama route: pip install 'strands-agents[ollama]' and pass an OllamaModel, which keeps inference on your own machine.",
+          "url": "https://strandsagents.com/docs/user-guide/sdk/quickstart/python/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "benefit",
+          "value": "The README says MCP, streaming, multi-agent patterns and structured output are built in, and the agent loop traces every decision by default.",
+          "url": "https://github.com/strands-agents/harness-sdk",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3.10+ or Node.js 22+. The GitHub repository is now named harness-sdk; the Python package is still strands-agents.",
+          "url": "https://github.com/strands-agents/harness-sdk",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "langroid",
+      "name": "Langroid",
+      "homepage": "https://langroid.github.io/langroid/",
+      "summary": "MIT Python framework in which agents and tasks exchange messages, with tools, vector-store retrieval and local or hosted models.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/langroid/langroid",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://langroid.github.io/langroid/",
+        "repository": "https://github.com/langroid/langroid"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "An Agent holds conversation state, tools and vector-store memory; a Task wraps an agent and delegates to other agents, a design the docs say is inspired by the Actor Framework.",
+          "url": "https://langroid.github.io/langroid/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "pip install langroid on Python 3.11+, with extras such as doc-chat, db and hf-embeddings for retrieval and database work.",
+          "url": "https://github.com/langroid/langroid",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The docs say it works with 'practically any LLM, local/open or remote/proprietary/API-based', with guides for Ollama and other local models.",
+          "url": "https://langroid.github.io/langroid/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licensed; release 0.68.1 was published on 2026-09-23.",
+          "url": "https://github.com/langroid/langroid/releases",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "pipecat",
+      "name": "Pipecat",
+      "homepage": "https://docs.pipecat.ai/getting-started/introduction",
+      "summary": "BSD-2 Python framework for real-time voice and multimodal agents that chains speech-to-text, a language model and text-to-speech.",
+      "cost": "free",
+      "costNote": "The framework is free; each hosted speech or model service you plug in bills separately.",
+      "costEvidence": {
+        "url": "https://docs.pipecat.ai/getting-started/introduction",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "BSD-2-Clause",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.pipecat.ai/getting-started/introduction",
+        "repository": "https://github.com/pipecat-ai/pipecat"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Its service list includes speech-to-text such as Whisper and Deepgram, models such as Ollama, OpenAI and Gemini, text-to-speech such as Piper and Kokoro, and transports from WebRTC to WhatsApp and local audio.",
+          "url": "https://github.com/pipecat-ai/pipecat",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Install with uv add pipecat-ai (or pip install pipecat-ai) on Python 3.11+, adding an extra for each service you use.",
+          "url": "https://github.com/pipecat-ai/pipecat",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "The docs say Pipecat is free under BSD-2 and built and maintained by Daily; you pay only for the services you choose, and Pipecat Cloud is a separate commercial host.",
+          "url": "https://docs.pipecat.ai/getting-started/introduction",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Each hosted speech or model service needs its own key and billing; some extras, such as local audio, need system libraries.",
+          "url": "https://github.com/pipecat-ai/pipecat",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "mcp-toolbox-for-databases",
+      "name": "MCP Toolbox for Databases",
+      "homepage": "https://mcp-toolbox.dev/documentation/introduction/",
+      "summary": "Apache-2.0 MCP server from Google that gives agents and IDEs configured tools for PostgreSQL, MySQL, SQLite, BigQuery and other databases.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/googleapis/mcp-toolbox",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://mcp-toolbox.dev/documentation/introduction/",
+        "repository": "https://github.com/googleapis/mcp-toolbox"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "mcp-and-tools",
+        "data-and-sql",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Sources include AlloyDB, BigQuery, Cloud SQL, Spanner and Firestore on Google Cloud, and PostgreSQL, MySQL, SQL Server, Oracle, MongoDB, Neo4j and others elsewhere, with connection pooling and IAM auth.",
+          "url": "https://mcp-toolbox.dev/documentation/introduction/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Download a binary for Linux, macOS or Windows, use the container image or Homebrew, or start it with npx @toolbox-sdk/server.",
+          "url": "https://github.com/googleapis/mcp-toolbox",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "A SQLite source needs only a database file path (or :memory:), so a local database works without any cloud project.",
+          "url": "https://mcp-toolbox.dev/integrations/sqlite/source/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0; release v1.12.0 was published on 2026-09-17.",
+          "url": "https://github.com/googleapis/mcp-toolbox/releases",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "mcp-tooling"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "glama-mcp-directory",
+      "name": "Glama MCP Registry",
+      "homepage": "https://glama.ai/mcp/servers",
+      "summary": "Public directory of MCP servers that shows each listing's licence, tool count and last update, with A-F grades for licence, quality and maintenance.",
+      "cost": "free",
+      "costNote": "Browsing is free; Glama sells MCP hosting, a gateway and a directory API as separate products.",
+      "costEvidence": {
+        "url": "https://glama.ai/mcp/servers",
+        "checked": "2026-09-23"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "topics": [
+        "mcp-and-tools",
+        "ai-agents"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "On 2026-09-23 the registry listed more than 91,000 servers, updated that day, with category tags, tool counts and, where published, package download figures.",
+          "url": "https://glama.ai/mcp/servers",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Listings show letter grades for licence, quality and maintenance only, so check a server's code and the permissions it asks for before installing it.",
+          "url": "https://glama.ai/mcp/servers",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Browsing needs no account.",
+          "url": "https://glama.ai/mcp/servers",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "mcp-tooling"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "outlines-structured-generation",
+      "name": "Outlines",
+      "homepage": "https://dottxt-ai.github.io/outlines/latest/",
+      "summary": "Apache-2.0 Python library that constrains generation so output matches a JSON Schema, regex or grammar, on local models or hosted APIs.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/dottxt-ai/outlines",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://dottxt-ai.github.io/outlines/latest/",
+        "repository": "https://github.com/dottxt-ai/outlines"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-agents",
+        "llm-foundations"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The docs say 'Outlines guarantees structured outputs during generation': decoding is constrained to a JSON Schema, regular expression or context-free grammar instead of parsing and retrying.",
+          "url": "https://dottxt-ai.github.io/outlines/latest/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Local backends include Transformers, llama.cpp, Ollama, MLX-LM and vLLM; hosted ones include OpenAI, Anthropic and Gemini.",
+          "url": "https://dottxt-ai.github.io/outlines/latest/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "pip install outlines. The docs say you can switch between these models without changing your code.",
+          "url": "https://dottxt-ai.github.io/outlines/latest/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Built by .txt after starting at Normal Computing; Apache-2.0, with release 1.3.3 on 2026-08-06.",
+          "url": "https://github.com/dottxt-ai/outlines",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "structured-output-libraries"
+    },
+    {
+      "kind": "map-only",
+      "id": "docker-agent",
+      "name": "Docker Agent",
+      "homepage": "https://github.com/docker/docker-agent",
+      "summary": "Apache-2.0 terminal framework (formerly cagent) for YAML-defined AI-agent teams, model routing, built-in and MCP tools, RAG and OCI sharing.",
+      "cost": "free",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://github.com/docker/docker-agent",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.docker.com/ai/docker-agent/",
+        "repository": "https://github.com/docker/docker-agent"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Apache-2.0 client is public and included in Docker Desktop 4.63 or later, with standalone binaries and package-manager installs. Useful runs need a supported local environment plus a cloud-provider API key or local Model Runner model.",
+          "url": "https://docs.docker.com/ai/docker-agent/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install or use the bundled plugin, configure at least one model, then run a default agent, an OCI-shared agent or a YAML definition. Grant only the file, shell, registry, network and MCP permissions each workflow needs.",
+          "url": "https://github.com/docker/docker-agent",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Define specialist agent teams with delegated roles, model-provider routing, built-in and MCP tools, memory, retrieval and reranking, interactive terminal use and OCI packaging for versionable shared configurations.",
+          "url": "https://github.com/docker/docker-agent",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply model access, credentials and compute. Hosted providers retain their price, rate, context and region rules; local models need compatible hardware and licences. Private registries and external MCP servers add authentication and permissions.",
+          "url": "https://docs.docker.com/ai/docker-agent/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Review agent YAML, tool scopes, API keys, third-party packages and generated actions, and isolate untrusted code. Apache-2.0 covers the client only; models, outputs, registries, MCP servers and Docker Desktop keep separate terms.",
+          "url": "https://github.com/docker/docker-agent",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Docker Agent is standing with no enrollment deadline. It was called cagent in Desktop 4.49 through 4.62 and is Docker Agent from 4.63; releases, providers, tools, schemas and integrations continue to change.",
+          "url": "https://docs.docker.com/ai/docker-agent/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The client runs locally, while prompts and context go wherever the selected model and tools process them. A local Model Runner can keep inference on-device; hosted providers, registries and MCP services retain their own regions and export rules.",
+          "url": "https://docs.docker.com/ai/docker-agent/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "deepseek-harness",
+      "name": "DeepSeek Harness (dsh)",
+      "homepage": "https://github.com/deepseek-ai/deepseek-harness",
+      "summary": "MIT agent harness from DeepSeek in which models, tools, sandboxes, storage and the web UI are all swappable plugins.",
+      "cost": "free",
+      "added": "2026-09-10",
+      "costEvidence": {
+        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/LICENSE",
+        "checked": "2026-09-10"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "In developer preview: the README states \"DeepSeek Harness is in developer preview and iterating rapidly. THERE WILL BE COMPATIBILITY-BREAKING CHANGES.\"",
+      "lifecycleEvidence": {
+        "url": "https://github.com/deepseek-ai/deepseek-harness",
+        "checked": "2026-09-10"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/deepseek-ai/deepseek-harness",
+        "documentation": "https://deepseek-harness.github.io/deepseek-harness/",
+        "security": "https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md",
+        "community": "https://github.com/deepseek-ai/deepseek-harness/discussions"
+      },
+      "linksChecked": "2026-09-10",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "prompting-and-context"
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 217874,
+        "evidence": {
+          "url": "https://github.com/deepseek-ai/deepseek-harness",
+          "checked": "2026-09-10"
+        }
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "MIT-licensed and free to run: install Node.js, then `npx @deepseek-ai/dsh web` serves a web UI at http://127.0.0.1:3080.",
+          "url": "https://github.com/deepseek-ai/deepseek-harness",
+          "checked": "2026-09-10"
+        },
+        {
+          "kind": "application",
+          "value": "Settings then Models takes a DeepSeek key, a built-in provider id such as `anthropic`, `openai`, `moonshotai` for Kimi or `zai` for GLM, or a custom provider with a base URL and one of three API protocols for a gateway or self-hosted server.",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/providers.md",
+          "checked": "2026-09-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "\"Every capability is a plugin that can be swapped or recomposed: models, tools, skills, sessions, sandboxes, storage, loops, scheduling, and the UI\" — so the harness is assembled from parts rather than adopted whole.",
+          "url": "https://deepseek.com/harness/en/",
+          "checked": "2026-09-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Providers that sign in with OAuth, such as Codex, are not supported in the provider form yet. Keys live in `$DSH_HOME/.credentials.yaml`, and a provider speaks one API protocol, so a gateway serving two needs two provider entries.",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/providers.md",
+          "checked": "2026-09-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "The safety notice says it \"has not undergone a security audit and must not be treated as secure or production-ready\", can execute model-generated code and load third-party plugins, and advises a disposable virtual machine or container.",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md",
+          "checked": "2026-09-10"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "gradio",
+      "name": "Gradio",
+      "homepage": "https://www.gradio.app/",
+      "summary": "Apache-licensed Python package for local model and function interfaces, with optional public share proxies and third-party hosting routes.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/gradio-app/gradio",
+        "checked": "2026-08-10"
+      },
+      "topics": [
+        "ai-assisted-coding",
+        "web-development"
+      ],
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "The project is active; release 6.22.0 was current on July 31, 2026. The security policy supports the latest release rather than older branches.",
+      "links": {
+        "documentation": "https://www.gradio.app/guides/quickstart",
+        "repository": "https://github.com/gradio-app/gradio",
+        "security": "https://github.com/gradio-app/gradio/security/policy"
+      },
+      "linksChecked": "2026-08-10",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone with Python 3.10 or later can install and run the package locally; hosting services and model providers have separate eligibility.",
+          "url": "https://www.gradio.app/guides/quickstart",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip, wrap a Python function or model and launch on localhost; optionally enable a public share link or deploy elsewhere.",
+          "url": "https://www.gradio.app/guides/quickstart",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "A web interface and API around arbitrary Python functions or models, with components, queues and optional public links while computation stays at the chosen backend.",
+          "url": "https://www.gradio.app/guides/quickstart",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply a computer or host, Python dependencies, application code, model or API, storage and security controls; no compute quota is bundled.",
+          "url": "https://www.gradio.app/guides/sharing-your-app",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "share=True creates a public proxy link for one week. Anyone can invoke it, so authentication, file exposure and local-device effects require explicit controls.",
+          "url": "https://www.gradio.app/guides/sharing-your-app",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Local software has no enrollment deadline. Public share links expire after one week, and security support follows the latest release.",
+          "url": "https://www.gradio.app/guides/sharing-your-app",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The package has no country gate. Public proxy, third-party hosting, model APIs and connected storage can impose independent regional and legal limits.",
+          "url": "https://www.gradio.app/guides/sharing-your-app",
+          "checked": "2026-08-10"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 43391,
+        "evidence": {
+          "url": "https://github.com/gradio-app/gradio",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "web-and-ui-sdks"
+    },
+    {
+      "kind": "map-only",
+      "id": "streamlit",
+      "name": "Streamlit",
+      "homepage": "https://streamlit.io/",
+      "summary": "Apache-2.0 Python framework that turns a script into a web app, with chat elements for building LLM chat interfaces.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://github.com/streamlit/streamlit",
+        "checked": "2026-09-25"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.streamlit.io/",
+        "repository": "https://github.com/streamlit/streamlit",
+        "changelog": "https://github.com/streamlit/streamlit/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "web-development",
+        "ai-agents",
+        "machine-learning"
+      ],
+      "track": "web-and-ui-sdks",
+      "sharesDomainWith": [
+        "map-only:streamlit-creators"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "st.chat_message, st.chat_input and st.write_stream give a chat window with streamed replies; the official tutorial goes from an echo bot to a ChatGPT-like app in three steps.",
+          "url": "https://docs.streamlit.io/develop/tutorials/chat-and-llm-apps/build-conversational-apps",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python on your machine; the tutorial's model-backed step needs an API key stored in .streamlit/secrets.toml, while its first two steps need none.",
+          "url": "https://docs.streamlit.io/develop/tutorials/chat-and-llm-apps/build-conversational-apps",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0; release 1.64.0 was published on 2026-09-15.",
+          "url": "https://github.com/streamlit/streamlit/releases",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 45831,
+        "evidence": {
+          "url": "https://github.com/streamlit/streamlit",
+          "checked": "2026-09-25"
+        }
+      }
+    },
+    {
+      "kind": "map-only",
+      "id": "copilotkit",
+      "name": "CopilotKit",
+      "homepage": "https://www.copilotkit.ai/",
+      "summary": "MIT-licensed frontend framework that connects a web or mobile app to an agent backend, with chat, generative UI and human-approval steps.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://github.com/CopilotKit/CopilotKit",
+        "checked": "2026-09-25"
+      },
+      "costNote": "The MIT framework is free to self-host; the optional CopilotKit Intelligence service has a free plan and paid plans from $39 a month.",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.copilotkit.ai/",
+        "repository": "https://github.com/CopilotKit/CopilotKit",
+        "changelog": "https://github.com/CopilotKit/CopilotKit/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "ai-agents",
+        "web-development",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "collaborating-with-ai-and-humans"
+      ],
+      "track": "web-and-ui-sdks",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Works with agent backends including LangChain, Google ADK, AWS Strands, Microsoft Agent Framework, Mastra, Claude Agent SDK, PydanticAI, AG2, Agno, LlamaIndex and CrewAI Flows, and frontends in React, Vue, React Native, Angular, Slack and Teams.",
+          "url": "https://docs.copilotkit.ai/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT-licensed; release v1.73.3 was published on 2026-09-22. The same team created the AG-UI agent-to-interface protocol.",
+          "url": "https://github.com/CopilotKit/CopilotKit",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 37539,
+        "evidence": {
+          "url": "https://github.com/CopilotKit/CopilotKit",
+          "checked": "2026-09-25"
+        }
+      }
+    },
+    {
+      "kind": "map-only",
+      "id": "awslabs-mcp-servers",
+      "name": "AWS MCP Servers",
+      "homepage": "https://awslabs.github.io/mcp/",
+      "summary": "Apache-2.0 suite of 60+ MCP servers from AWS Labs for AWS docs, infrastructure as code, databases and cost; AWS now names Agent Toolkit its successor.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://github.com/awslabs/mcp",
+        "checked": "2026-09-25"
+      },
+      "costNote": "The servers are free; the AWS resources they create or query are billed to your AWS account.",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://awslabs.github.io/mcp/",
+        "repository": "https://github.com/awslabs/mcp"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "mcp-and-tools",
+        "devops-deployment",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "mcp-tooling",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "62 servers in categories including documentation, infrastructure and deployment, AI and machine learning, data and analytics, and cost and operations; the local servers install with uvx.",
+          "url": "https://awslabs.github.io/mcp/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Local servers need uv, Python 3.10 and AWS credentials with access to the services they call, so an agent can do whatever those credentials allow.",
+          "url": "https://github.com/awslabs/mcp",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "AWS calls Agent Toolkit for AWS the successor and recommends it for production work; this repository continues to work and accept contributions, and its most useful projects will move there over time.",
+          "url": "https://github.com/awslabs/mcp",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "region",
+          "value": "The hosted AWS MCP Server became generally available on 2026-05-06 as part of Agent Toolkit for AWS, at no additional charge beyond the resources used, in US East (N. Virginia) and Europe (Frankfurt).",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/05/agent-toolkit/",
+          "checked": "2026-09-25"
+        }
+      ],
+      "lifecycleNote": "AWS names Agent Toolkit for AWS (May 2026) the successor; this repository still works and accepts contributions, and its most useful servers will move there.",
+      "sharesDomainWith": [
+        "map-only:threat-composer"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "langextract",
+      "name": "LangExtract (Google)",
+      "homepage": "https://github.com/google/langextract",
+      "summary": "Apache-2.0 Python library that extracts structured data from long text with an LLM and links each value to its exact place in the source.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://pypi.org/pypi/langextract/json",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/google/langextract",
+        "changelog": "https://github.com/google/langextract/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "rag-and-data",
+        "ai-evaluation"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README says it 'maps every extraction to its exact location in the source text', enforces an output schema from few-shot examples and writes an interactive HTML file for review.",
+          "url": "https://github.com/google/langextract",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Cloud models such as Gemini or OpenAI need an API key, and the README suggests a paid Gemini tier for large-scale use; local open models run through the built-in Ollama interface with no key.",
+          "url": "https://github.com/google/langextract",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0; 'not an officially supported Google product'. Version 1.7.0 was uploaded to PyPI on 2026-09-13.",
+          "url": "https://pypi.org/pypi/langextract/json",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 38716,
+        "evidence": {
+          "url": "https://github.com/google/langextract",
+          "checked": "2026-09-25"
+        }
+      },
+      "track": "structured-output-libraries",
+      "added": "2026-09-25",
+      "sharesDomainWith": [
+        "map-only:oss-fuzz-gen"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "rubyllm",
+      "name": "RubyLLM",
+      "homepage": "https://rubyllm.com/",
+      "links": {
+        "repository": "https://github.com/crmne/ruby_llm",
+        "changelog": "https://github.com/crmne/ruby_llm/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "summary": "MIT Ruby library for chat, tools, agents, embeddings, images and audio across 19 model providers, with Rails integration.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/crmne/ruby_llm",
+        "checked": "2026-09-25"
+      },
+      "costNote": "The library is free; each model provider you call bills separately.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "software-engineering-practice"
+      ],
+      "track": "jvm-and-go-agent-frameworks",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "One Ruby API for 19 providers, hosted or local, with tools that call your Ruby methods, reusable agents, human approval of tool calls and Rails integration.",
+          "url": "https://github.com/crmne/ruby_llm",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Version 2.0.0 was released on 18 September 2026; the 1.x documentation remains online for older code.",
+          "url": "https://github.com/crmne/ruby_llm/releases",
+          "checked": "2026-09-25"
+        }
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "laravel-ai-sdk",
+      "name": "Laravel AI SDK",
+      "homepage": "https://laravel.com/framework/docs/ai-sdk",
+      "links": {
+        "repository": "https://github.com/laravel/ai",
+        "changelog": "https://github.com/laravel/ai/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "summary": "Laravel's official MIT package for agents, tools, structured output, embeddings, images and audio across OpenAI, Anthropic, Gemini, Ollama and more.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/laravel/ai",
+        "checked": "2026-09-25"
+      },
+      "costNote": "The package is free; each model provider you call bills separately, and Ollama runs locally.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "topics": [
+        "ai-agents",
+        "rag-and-data",
+        "web-development"
+      ],
+      "track": "jvm-and-go-agent-frameworks",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Agents are PHP classes with instructions, tools and a JSON schema for structured output; conversation memory, streaming, human approval of tool calls and testing fakes are built in.",
+          "url": "https://laravel.com/framework/docs/ai-sdk",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Version 1.0.0 was released on 23 September 2026.",
+          "url": "https://github.com/laravel/ai/releases",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Install with composer require laravel/ai, publish the provider config and run the migrations; text providers include OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Ollama and OpenRouter.",
+          "url": "https://laravel.com/framework/docs/ai-sdk",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs PHP 8.3 or later and Laravel 12 or 13, per the package's composer.json.",
+          "url": "https://github.com/laravel/ai/blob/1.x/composer.json",
+          "checked": "2026-09-25"
+        }
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "rig-rust",
+      "name": "Rig",
+      "homepage": "https://rig.rs/",
+      "links": {
+        "repository": "https://github.com/0xPlaygrounds/rig",
+        "documentation": "https://docs.rs/rig/latest/rig/"
+      },
+      "linksChecked": "2026-09-25",
+      "summary": "MIT Rust library for LLM applications and agents, with one interface over 20+ model providers and 10+ vector stores.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/0xPlaygrounds/rig",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "topics": [
+        "ai-agents",
+        "rag-and-data",
+        "software-engineering-practice"
+      ],
+      "track": "jvm-and-go-agent-frameworks",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Agent runtime with multi-turn streaming, completion and embedding workflows, 20+ providers and 10+ vector stores behind one interface, and OpenTelemetry GenAI tracing.",
+          "url": "https://github.com/0xPlaygrounds/rig",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Still pre-1.0 (v0.42.0, August 2026) and the README warns that coming updates will contain breaking changes, so pin the crate version.",
+          "url": "https://github.com/0xPlaygrounds/rig",
+          "checked": "2026-09-25"
+        }
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "spring-ai-alibaba",
+      "name": "Spring AI Alibaba",
+      "homepage": "https://github.com/alibaba/spring-ai-alibaba",
+      "summary": "Apache-2.0 Java agent framework from Alibaba, built on Spring AI, with multi-agent patterns, a graph runtime and a visual Admin platform.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/alibaba/spring-ai-alibaba",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/alibaba/spring-ai-alibaba",
+        "documentation": "https://java2ai.com"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Ready-made sequential, parallel, routing and loop agents, human-in-the-loop and context compaction; the Graph runtime adds persistence and streaming for long-running agents.",
+          "url": "https://github.com/alibaba/spring-ai-alibaba",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requires JDK 17 or newer and a model provider API key; the example uses Alibaba DashScope, and the docs cover OpenAI and DeepSeek.",
+          "url": "https://github.com/alibaba/spring-ai-alibaba",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": "map-only:alibaba-opensandbox",
+      "track": "jvm-and-go-agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "agentscope-java",
+      "name": "AgentScope Java",
+      "homepage": "https://github.com/agentscope-ai/agentscope-java",
+      "summary": "Apache-2.0 Java version of AgentScope for long-running agents, with tool-call approval, sandboxed workspaces and distributed sessions.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/agentscope-ai/agentscope-java",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/agentscope-ai/agentscope-java",
+        "documentation": "https://java.agentscope.io/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Each tool call can be allowed, held for user approval or denied, and tools run in local, Docker, Kubernetes or cloud sandboxes.",
+          "url": "https://github.com/agentscope-ai/agentscope-java",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requires JDK 17 or higher; add the agentscope-harness package from Maven.",
+          "url": "https://github.com/agentscope-ai/agentscope-java",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": "map-only:agentscope",
+      "track": "jvm-and-go-agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "trpc-agent-go",
+      "name": "tRPC-Agent-Go",
+      "homepage": "https://github.com/trpc-group/trpc-agent-go",
+      "summary": "Apache-2.0 Go framework for agent services: LLM agents, graph workflows, tools and MCP, session memory, evaluation and OpenTelemetry tracing.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/trpc-group/trpc-agent-go",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/trpc-group/trpc-agent-go",
+        "documentation": "https://trpc-group.github.io/trpc-agent-go/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "One Go stack for agents, graph workflows, tool calling, session and memory state, retrieval, evaluation and OpenTelemetry tracing, with A2A, AG-UI and MCP support.",
+          "url": "https://github.com/trpc-group/trpc-agent-go",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Go 1.21 or later and an API key for a model provider such as OpenAI or DeepSeek.",
+          "url": "https://github.com/trpc-group/trpc-agent-go",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "region",
+          "value": "The README and documentation are in English and Chinese; Tencent product teams are credited for validating it.",
+          "url": "https://github.com/trpc-group/trpc-agent-go",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "jvm-and-go-agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "pocketflow",
+      "name": "Pocket Flow",
+      "homepage": "https://github.com/The-Pocket/PocketFlow",
+      "summary": "MIT-licensed LLM framework in about 100 lines of Python with no dependencies, for agents, workflows and RAG, with ports to other languages.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/The-Pocket/PocketFlow",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/The-Pocket/PocketFlow",
+        "documentation": "https://the-pocket.github.io/PocketFlow/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "rag-and-data",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The whole framework is about 100 lines with no dependencies, so you can read all of it; install it with pip or copy the source.",
+          "url": "https://github.com/The-Pocket/PocketFlow",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "region",
+          "value": "The README is published in nine languages, among them Chinese, Spanish, Japanese, Russian, Portuguese and Korean; versions exist for TypeScript, Java, C++, Go, Rust and PHP.",
+          "url": "https://github.com/The-Pocket/PocketFlow",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "parlant",
+      "name": "Parlant",
+      "homepage": "https://github.com/emcie-co/parlant",
+      "summary": "Apache-2.0 Python framework for customer-facing chat agents: you write rules, knowledge and tools once, and it picks the relevant ones each turn.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/emcie-co/parlant",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/emcie-co/parlant",
+        "documentation": "https://www.parlant.io/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "prompt-engineering"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It is built for controlling a conversation rather than automating a workflow: the engine narrows your rules, knowledge and tools to what is relevant to each turn.",
+          "url": "https://github.com/emcie-co/parlant",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install parlant and start a server and agent from the Python SDK.",
+          "url": "https://github.com/emcie-co/parlant",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "voltagent",
+      "name": "VoltAgent",
+      "homepage": "https://github.com/VoltAgent/voltagent",
+      "summary": "MIT TypeScript agent framework with memory, RAG, tools, MCP, workflows and guardrails; the separate VoltOps console adds tracing and evals.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/VoltAgent/voltagent",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/VoltAgent/voltagent",
+        "documentation": "https://voltagent.dev/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "web-development",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The open-source framework covers memory, RAG, guardrails, tools, MCP, voice and workflows, including supervisor agents that coordinate others.",
+          "url": "https://github.com/VoltAgent/voltagent",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Start a project with npm create voltagent-app@latest.",
+          "url": "https://github.com/VoltAgent/voltagent",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The VoltOps console for observability, evals and deployment is a separate product, offered in the cloud or self-hosted; its terms are not on the repository page.",
+          "url": "https://github.com/VoltAgent/voltagent",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "agently",
+      "name": "Agently",
+      "homepage": "https://github.com/AgentEra/Agently",
+      "summary": "Apache-2.0 Python framework for AI service backends: structured outputs, MCP tools, and TriggerFlow workflows built to resume safely.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/AgentEra/Agently",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/AgentEra/Agently",
+        "documentation": "https://agently.tech/docs"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Install with pip install -U agently and point it at DeepSeek or another OpenAI-compatible endpoint.",
+          "url": "https://github.com/AgentEra/Agently",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "region",
+          "value": "The README and documentation are in English and Chinese.",
+          "url": "https://github.com/AgentEra/Agently",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "deerflow",
+      "name": "DeerFlow (ByteDance)",
+      "homepage": "https://github.com/bytedance/deer-flow",
+      "summary": "ByteDance's MIT-licensed agent harness that runs subagents, memory, skills and a Docker sandbox on long research and coding tasks.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/bytedance/deer-flow",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/bytedance/deer-flow",
+        "documentation": "https://deerflow.tech/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Version 2.0 is a ground-up rewrite that shares no code with the original Deep Research framework; that one is kept on the 1.x branch, so pick the branch you need.",
+          "url": "https://raw.githubusercontent.com/bytedance/deer-flow/main/README.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Tasks run in a Docker-based sandbox that can execute commands, manage files and run long jobs; you extend it with your own skill files.",
+          "url": "https://deerflow.tech/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The Docker development setup needs at least 4 vCPU, 8 GB RAM and 25 GB of free disk, plus a model provider you configure.",
+          "url": "https://raw.githubusercontent.com/bytedance/deer-flow/main/README.md",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:sandboxfusion",
+        "map-only:trae-agent"
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "cloudflare-agents-sdk",
+      "name": "Cloudflare Agents SDK",
+      "homepage": "https://developers.cloudflare.com/agents/",
+      "summary": "MIT TypeScript SDK for stateful agents that run on Cloudflare Workers, each as a Durable Object with its own storage; pre-1.0 and tied to Cloudflare hosting.",
+      "cost": "free-tier",
+      "added": "2026-11-11",
+      "costEvidence": {
+        "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://developers.cloudflare.com/agents/",
+        "repository": "https://github.com/cloudflare/agents",
+        "pricing": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+        "changelog": "https://github.com/cloudflare/agents/releases"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "devops-deployment"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Each agent has its own state, storage and lifecycle, with built-in real-time communication, scheduling, model calls, MCP and workflows; agents hibernate when idle and wake on demand.",
+          "url": "https://github.com/cloudflare/agents",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Start from the template with 'npm create cloudflare@latest -- --template cloudflare/agents-starter', or add the library to an existing Workers project with 'npm install agents'.",
+          "url": "https://github.com/cloudflare/agents",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Deploying needs a Cloudflare account. Agents run as Durable Objects, which are available on both the Workers Free and Workers Paid plans; the Free plan allows only the SQLite storage backend. Model usage is separate.",
+          "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The 'agents' package is pre-1.0: the releases page showed agents@0.33.0 on 2026-11-11, with several releases in the weeks before, so pin the version you build on.",
+          "url": "https://github.com/cloudflare/agents/releases",
+          "checked": "2026-11-11"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/opportunities/model-apis/cloudflare-workers-ai",
+        "/docs/tools/backend-data/cloudflare-d1",
+        "map-only:cloudflare-remote-mcp-server-guide",
+        "map-only:cloudflare-sandbox-sdk",
+        "map-only:cloudflare-vectorize",
+        "map-only:cloudflare-workers"
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "livekit-agents",
+      "name": "LiveKit Agents",
+      "homepage": "https://github.com/livekit/agents",
+      "summary": "Apache-2.0 Python and Node.js framework for realtime voice and video agents over WebRTC, self-hosted with LiveKit server or run on LiveKit Cloud.",
+      "cost": "free-tier",
+      "added": "2026-11-11",
+      "costEvidence": {
+        "url": "https://livekit.com/pricing",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.livekit.io/agents/",
+        "repository": "https://github.com/livekit/agents",
+        "pricing": "https://livekit.com/pricing",
+        "changelog": "https://github.com/livekit/agents/releases"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Builds realtime agents that run on servers and can see, hear and understand, mixing speech-to-text, language-model, text-to-speech and realtime model providers, with phone calling, turn detection and a built-in test framework.",
+          "url": "https://github.com/livekit/agents",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install the Python library with plugins, for example pip install \"livekit-agents[openai,deepgram,cartesia]\"; a separate AgentsJS library covers JavaScript and TypeScript.",
+          "url": "https://github.com/livekit/agents",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The whole stack, including LiveKit server, can run on your own servers. LiveKit Cloud's Build plan is $0 a month with no credit card required; Ship starts at $50 a month. Speech and model providers you choose bill separately.",
+          "url": "https://livekit.com/pricing",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "agent-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "mcp-apps",
+      "name": "MCP Apps (Model Context Protocol)",
+      "homepage": "https://github.com/modelcontextprotocol/ext-apps",
+      "summary": "Official MCP extension and TypeScript SDK for interactive interfaces, such as charts and forms, that an MCP server shows in a chat host; host support varies.",
+      "cost": "free",
+      "added": "2026-11-11",
+      "costEvidence": {
+        "url": "https://github.com/modelcontextprotocol/ext-apps/blob/main/LICENSE",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://modelcontextprotocol.io/extensions/apps/overview",
+        "repository": "https://github.com/modelcontextprotocol/ext-apps",
+        "changelog": "https://github.com/modelcontextprotocol/ext-apps/releases"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "mcp-and-tools",
+        "ai-agents",
+        "web-development"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Lets an MCP tool return an interactive HTML interface, such as a chart, form or dashboard, that renders inline in Claude, ChatGPT and other compliant chat clients instead of only text or structured data.",
+          "url": "https://github.com/modelcontextprotocol/ext-apps",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install the @modelcontextprotocol/ext-apps package with npm and follow the quickstart, or install the repository's Agent Skills and ask a coding agent to create an MCP App or convert an existing one.",
+          "url": "https://github.com/modelcontextprotocol/ext-apps",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "MCP Apps is an extension to the core MCP specification, so it only works in hosts that implement it; the README says host support varies and links the list of clients.",
+          "url": "https://github.com/modelcontextprotocol/ext-apps",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The host runs each app in a sandboxed iframe it controls; the app cannot access the parent page or its cookies. The specification's stable version is dated 2026-01-26, with a draft in development.",
+          "url": "https://modelcontextprotocol.io/extensions/apps/overview",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The LICENSE file says the MCP project is moving from the MIT License to Apache-2.0: new code and specification contributions are Apache-2.0, and documentation contributions are CC-BY-4.0.",
+          "url": "https://github.com/modelcontextprotocol/ext-apps/blob/main/LICENSE",
+          "checked": "2026-11-11"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:mcp-bundles-mcpb",
+        "map-only:mcp-conformance",
+        "map-only:mcp-inspector",
+        "map-only:mcp-knowledge-graph-memory-server"
+      ],
+      "track": "mcp-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "xgrammar",
+      "name": "XGrammar (MLC)",
+      "homepage": "https://github.com/mlc-ai/xgrammar",
+      "summary": "Apache-2.0 constrained-decoding engine for JSON schemas, regular expressions and context-free grammars in Python, C++, JavaScript and Swift.",
+      "cost": "free",
+      "added": "2026-11-18",
+      "costEvidence": {
+        "url": "https://github.com/mlc-ai/xgrammar",
+        "checked": "2026-11-18"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/mlc-ai/xgrammar",
+        "documentation": "https://xgrammar.mlc.ai/docs/latest/"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Enforces 100% structural correctness during token generation for JSON, regex and custom context-free grammars across Linux, macOS and Windows on CPU, NVIDIA/AMD GPUs, Apple Silicon and TPUs, with Python, C++, JavaScript and Swift APIs.",
+          "url": "https://github.com/mlc-ai/xgrammar",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Open source under the Apache-2.0 license and published on PyPI (`pip install xgrammar`).",
+          "url": "https://github.com/mlc-ai/xgrammar",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "application",
+          "value": "Use directly via `import xgrammar as xgr` or through its built-in structured-generation backend in vLLM, SGLang, TensorRT-LLM, OpenVINO GenAI and MLC-LLM.",
+          "url": "https://github.com/mlc-ai/xgrammar",
+          "checked": "2026-11-18"
+        }
+      ],
+      "sharesDomainWith": "map-only:webllm",
+      "track": "structured-output-libraries",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "llguidance",
+      "name": "llguidance (Guidance AI / Microsoft)",
+      "homepage": "https://github.com/guidance-ai/llguidance",
+      "summary": "Rust constrained-decoding library with C and Python bindings that computes token masks on the fly for JSON schemas, regexes and context-free grammars.",
+      "cost": "free",
+      "added": "2026-11-18",
+      "costEvidence": {
+        "url": "https://github.com/guidance-ai/llguidance",
+        "checked": "2026-11-18"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/guidance-ai/llguidance"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Implements an Earley context-free grammar parser over a lazy regex-derivative lexer in Rust, computing token masks in roughly 50 microseconds of single-core CPU time on a 128k tokenizer with negligible startup cost.",
+          "url": "https://github.com/guidance-ai/llguidance",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "application",
+          "value": "Integrates as a grammar backend in llama.cpp (`-DLLAMA_LLGUIDANCE=ON`), SGLang (`--grammar-backend llguidance`), vLLM, mistral.rs, onnxruntime-genai, the Guidance Python package and Chromium.",
+          "url": "https://github.com/guidance-ai/llguidance",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Building from source requires Rust 1.87 or later, and Python 3.11 or later for the Python bindings; governed under the Microsoft CLA and Code of Conduct.",
+          "url": "https://github.com/guidance-ai/llguidance",
+          "checked": "2026-11-18"
+        }
+      ],
+      "track": "structured-output-libraries",
+      "madeBy": "product-company"
+    }
+  ],
+  "overview": [
+    "openai-agents-sdk",
+    "claude-agent-sdk",
+    "google-adk",
+    "microsoft-agent-framework",
+    "crewai",
+    "pydantic-ai",
+    "smolagents",
+    "mastra",
+    "agno",
+    "haystack",
+    "dspy",
+    "fastmcp",
+    "instructor-structured-outputs",
+    "langchain4j",
+    "spring-ai",
+    "strands-agents",
+    "genkit",
+    "gradio",
+    "streamlit",
+    "github-mcp-server"
+  ]
+}

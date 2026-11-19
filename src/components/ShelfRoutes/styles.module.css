@@ -1,0 +1,98 @@
+/* The chooser above a shelf. Deliberately quiet: this is a list of questions,
+   not a set of promotional cards, and a reader has to be able to read all of
+   it in one pass before deciding. */
+.routes {
+  margin: 1.5rem 0 2rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.route {
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-surface-color);
+}
+
+.route:hover,
+.route:focus-within {
+  border-left-color: var(--ifm-color-primary);
+}
+
+.routeLink:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+}
+
+.routeHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.routeLink {
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+.arrow {
+  white-space: nowrap;
+}
+
+/* A number, not a badge. The count is evidence about the shelf, so it should
+   read like the dates elsewhere on these pages rather than like a label. */
+.count {
+  margin-left: auto;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--hub-text-sm);
+  color: var(--ifm-color-emphasis-700);
+}
+
+.hint {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ifm-color-emphasis-800);
+}
+
+/* Where to start on this route: the group's picks, else its starts. Body
+   colour for the names (they are links a reader will use, not decoration) and
+   the label in the muted weight of the hint above, so the question stays the
+   loudest line in each route. */
+.starts {
+  margin: 0.3rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.startsLabel {
+  color: var(--hub-muted-text);
+  font-weight: 600;
+}
+
+/* The door out of the chooser and into the filter bar. Quieter than a route,
+   because it is a shortcut rather than one of the questions. */
+.searchJump {
+  margin: 0.6rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--hub-border);
+  font-size: var(--hub-text-sm);
+}
+
+/* The one-line reason this shelf is cut the way it is, above the routes it
+   explains. Muted and small: it is context for the choices below, not a
+   heading competing with them. */
+.axis {
+  margin: 0 0 0.85rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+  max-width: 62ch;
+}

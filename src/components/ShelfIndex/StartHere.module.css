@@ -1,0 +1,60 @@
+/* "Start here" on a pillar landing (StartHere.tsx): the card /docs/learn
+   uses (LearnOverview .startCard) — a 3px top rule in the link colour, the
+   Explore card's ground — holding the short answer. Tokens only. */
+
+.card {
+  box-sizing: border-box;
+  max-width: 76ch;
+  margin: 1rem 0 var(--hub-space-5);
+  padding: 0.25rem 1rem 0.75rem;
+  border: 1px solid var(--hub-explore-border);
+  border-top: 3px solid var(--hub-explore-link);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-card);
+  box-shadow: var(--hub-explore-card-shadow);
+}
+
+.title {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--ifm-heading-color);
+  font-weight: 600;
+}
+
+/* The recommendation: the card's lead, in body ink. */
+.body > p {
+  max-width: 46rem;
+  margin: 0 0 0.75rem;
+  color: var(--ifm-font-color-base);
+  line-height: 1.55;
+}
+
+.body > p:last-child {
+  margin-bottom: 0;
+}
+
+/* The other ways in: quiet rows under a hairline, no bullets. */
+.body > ul {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--hub-explore-border);
+  font-size: var(--hub-text-md);
+}
+
+.body > ul > li {
+  margin: 0;
+  padding: 0.2rem 0;
+  line-height: 1.5;
+}
+
+.body > ul > li + li {
+  margin-top: 0.15rem;
+}
+
+/* A list of routes inside the card (Opportunity guides' StartNow) keeps its
+   own layout; only its top margin follows the lead. */
+.body > div {
+  margin-top: 0.5rem;
+}

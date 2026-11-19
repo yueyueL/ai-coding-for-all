@@ -1,0 +1,101 @@
+.drawer {
+  --ifm-navbar-sidebar-width: min(92vw, 360px);
+  display: flex;
+  flex-direction: column;
+  max-width: 100vw;
+  height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: calc(var(--ifm-z-index-dropdown) + 1);
+}
+
+/* The search icon has its own stacking level. Both modal layers must cover
+   it, including the part of the header beyond the drawer's right edge. */
+:global(.navbar-sidebar__backdrop) {
+  z-index: var(--ifm-z-index-dropdown);
+}
+
+.drawer :global(.navbar-sidebar__brand) {
+  flex: 0 0 auto;
+  gap: 4px;
+  padding-inline: 12px;
+  border-bottom: 1px solid var(--hub-border-muted);
+  box-shadow: none;
+}
+
+.drawer :global(.navbar__brand) {
+  min-width: 0;
+  margin: 0 auto 0 0;
+}
+
+.drawer :global(.navbar__logo),
+.drawer :global(.navbar__logo img) {
+  width: 28px;
+  height: 28px;
+}
+
+.drawer :global(.navbar__title) {
+  font-size: 0.875rem;
+}
+
+/* The stock color-mode wrapper is 32px while its touch button is 44px.
+   Give both controls an actual 44px box and center their icons inside it. */
+.drawer :global(.navbar-sidebar__brand > div) {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+
+.drawer :global(.navbar-sidebar__close) {
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.drawer :global(.navbar-sidebar__items) {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+.switcher {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+  margin: 8px 12px 0;
+  padding: 3px;
+  border: 1px solid var(--hub-border-muted);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-surface);
+}
+
+.switcher button {
+  flex: 1;
+  border: 0;
+  border-radius: calc(var(--hub-radius-sm) - 2px);
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.switcher button[aria-pressed='true'] {
+  background: var(--ifm-navbar-background-color);
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+
+.switcher button:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+.drawer :global(.navbar-sidebar__item) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  scroll-padding-block: 12px;
+}

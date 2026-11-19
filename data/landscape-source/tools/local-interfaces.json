@@ -1,0 +1,919 @@
+{
+  "key": "local-interfaces",
+  "label": "Apps for local models",
+  "group": "models-inference",
+  "items": [
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/local-models/jan",
+      "topics": [
+        "llm-foundations"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "track": "desktop-model-apps"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/local-models/lm-studio",
+      "topics": [
+        "llm-foundations"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "track": "desktop-model-apps",
+      "landmark": "A desktop app to find, download, chat with and serve open models with no terminal or account; Macs need Apple Silicon, macOS 14.",
+      "recommendedFor": "Trying a local model on a laptop without using the command line",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "anythingllm",
+      "name": "AnythingLLM",
+      "homepage": "https://docs.anythingllm.com/",
+      "summary": "MIT desktop and self-hosted workspace for chat, document retrieval and agents, alongside separately priced managed Cloud and Pro features.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://anythingllm.com/cloud",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.anythingllm.com/",
+        "pricing": "https://anythingllm.com/cloud",
+        "repository": "https://github.com/Mintplex-Labs/anything-llm",
+        "privacy": "https://docs.anythingllm.com/features/privacy-and-data-handling"
+      },
+      "topics": [
+        "llm-foundations",
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The MIT desktop and self-hosted editions provide workspaces, RAG, agents and configurable model connections.",
+          "url": "https://github.com/Mintplex-Labs/anything-llm",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users provide a local model and hardware or a separately billed hosted-provider key.",
+          "url": "https://docs.anythingllm.com/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Managed Cloud has published monthly plans, while Docker self-hosting and Desktop are separate deployment routes.",
+          "url": "https://anythingllm.com/cloud",
+          "checked": "2026-08-12"
+        }
+      ],
+      "linksChecked": "2026-11-11",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 64956,
+        "evidence": {
+          "url": "https://github.com/Mintplex-Labs/anything-llm",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "self-hosted-web-interfaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "gpt4all",
+      "name": "GPT4All",
+      "homepage": "https://docs.gpt4all.io/",
+      "summary": "MIT-licensed desktop app and Python SDK for running compatible GGUF language models and local-document retrieval on user-supplied hardware.",
+      "cost": "free",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://github.com/nomic-ai/gpt4all",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.gpt4all.io/",
+        "repository": "https://github.com/nomic-ai/gpt4all",
+        "changelog": "https://github.com/nomic-ai/gpt4all/releases"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "llm-foundations",
+        "rag-and-data",
+        "ai-assisted-coding"
+      ],
+      "lifecycle": "check",
+      "lifecycleNote": "The latest tagged release is v3.10.0 from 2025-02-25 and the repository has had no push since 2025-05-27; test a current model before relying on it.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/nomic-ai/gpt4all/releases",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Download the public desktop build or install the Python package; no GPT4All account or application is required for local software use.",
+          "url": "https://github.com/nomic-ai/gpt4all",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Choose a compatible GGUF model in the application, download or sideload it, and review that model card and licence before use.",
+          "url": "https://docs.gpt4all.io/gpt4all_desktop/models.html",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Desktop chat, LocalDocs retrieval, Python bindings and an optional local OpenAI-compatible server run on the user device.",
+          "url": "https://docs.gpt4all.io/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers GPT4All software only. Model weights, embeddings, remote APIs and input documents retain separate rights, safety and privacy terms; remote models send selected data off-device.",
+          "url": "https://docs.gpt4all.io/gpt4all_desktop/models.html",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 77406,
+        "evidence": {
+          "url": "https://github.com/nomic-ai/gpt4all",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "desktop-model-apps"
+    },
+    {
+      "kind": "map-only",
+      "id": "librechat",
+      "name": "LibreChat",
+      "homepage": "https://www.librechat.ai/",
+      "summary": "MIT self-hosted web interface for model chat, agents, MCP, files and optional code execution; operators supply infrastructure and model access.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/danny-avila/LibreChat/blob/main/LICENSE",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "repository": "https://github.com/LibreChat-AI/LibreChat"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 42268,
+        "evidence": {
+          "url": "https://github.com/danny-avila/LibreChat",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "self-hosted-web-interfaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "pocketpal-ai",
+      "name": "PocketPal AI",
+      "homepage": "https://github.com/a-ghorbani/pocketpal-ai",
+      "summary": "MIT mobile application for downloading and running GGUF language models on compatible iOS and Android devices.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/a-ghorbani/pocketpal-ai/blob/main/README.md",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "lifecycle": "check",
+      "lifecycleNote": "v1.23.0 was released November 10, 2026 and development remains active. App-store availability, PocketPal Plus, premium Pals, model compatibility and platform privacy declarations can change independently.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/a-ghorbani/pocketpal-ai/releases/tag/v1.23.0",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://github.com/a-ghorbani/pocketpal-ai/blob/main/README.md",
+        "repository": "https://github.com/a-ghorbani/pocketpal-ai",
+        "privacy": "https://github.com/a-ghorbani/pocketpal-ai/blob/main/ios/PocketPal/PrivacyInfo.xcprivacy",
+        "changelog": "https://github.com/a-ghorbani/pocketpal-ai/releases",
+        "community": "https://github.com/a-ghorbani/pocketpal-ai/discussions"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may use covered source under MIT. Store installation needs a compatible iOS, iPadOS or Android device, and each downloaded model retains separate terms.",
+          "url": "https://github.com/a-ghorbani/pocketpal-ai/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install or build the app, choose a GGUF model small enough for device memory and download it. Gated Hugging Face models require the relevant account and token.",
+          "url": "https://github.com/a-ghorbani/pocketpal-ai/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Chat, models, voices and tools are free and can run on device after model download. Store builds offer an optional one-time PocketPal Plus purchase for hands-free voice (builds from source include it), and PalsHub offers free and premium Pals.",
+          "url": "https://github.com/a-ghorbani/pocketpal-ai/blob/main/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply a compatible phone or tablet, storage, memory, battery and model files. PocketPal includes no device, cloud compute, model quota or performance guarantee.",
+          "url": "https://github.com/a-ghorbani/pocketpal-ai/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Chats stay on the device unless the user turns on web search and page reading, a remote server or an online system voice. Downloads, PalsHub, purchases, device-compatibility rules, the opt-in benchmark leaderboard and feedback also use the network, without attaching chats.",
+          "url": "https://github.com/a-ghorbani/pocketpal-ai/blob/main/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v1.23.0 was released November 10, 2026; model, store, PalsHub and operating-system compatibility can change separately.",
+          "url": "https://github.com/a-ghorbani/pocketpal-ai/releases/tag/v1.23.0",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "Source has no country or institution gate, but app-store and PalsHub availability can vary by platform and region. The README sells PocketPal Plus and premium Pals through in-app purchase and does not list supported countries.",
+          "url": "https://github.com/a-ghorbani/pocketpal-ai/blob/main/README.md",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "phone-model-apps"
+    },
+    {
+      "kind": "map-only",
+      "id": "text-generation-webui",
+      "name": "textgen (formerly Text Generation WebUI)",
+      "homepage": "https://github.com/oobabooga/textgen",
+      "summary": "AGPL-3.0 desktop application and web UI for running local language models, with optional APIs, tools, extensions and LoRA training on user-supplied hardware.",
+      "cost": "free",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://github.com/oobabooga/textgen/blob/main/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "AGPL-3.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "on-device",
+      "lifecycle": "check",
+      "lifecycleNote": "The project renamed from text-generation-webui to textgen. v4.9 was the latest stable release checked; backends, models, extensions and exposure controls change, so pin a release and follow its matching wiki.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/oobabooga/textgen/releases/tag/v4.9",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://github.com/oobabooga/textgen/wiki",
+        "repository": "https://github.com/oobabooga/textgen",
+        "security": "https://github.com/oobabooga/textgen/releases/tag/v4.9",
+        "changelog": "https://github.com/oobabooga/textgen/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may inspect and run the AGPL-3.0 application subject to its licence and applicable law. Portable and source installs require a supported OS and CPU backend or compatible GPU stack.",
+          "url": "https://github.com/oobabooga/textgen/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Download a versioned portable build or install from source, obtain a compatible model and load it locally. Full training, image-generation, Docker and extension routes require additional packages and configuration.",
+          "url": "https://github.com/oobabooga/textgen",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The app provides local text and vision chat, tool calling, GGUF backends, a web UI and OpenAI- and Anthropic-compatible APIs. Optional web search, LoRA training and extensions are parent components.",
+          "url": "https://github.com/oobabooga/textgen",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply model files, licences, storage, RAM, CPU or GPU, drivers and power. The compatibility API is a local interface, not an OpenAI or Anthropic account, quota, cloud balance or hosted model.",
+          "url": "https://github.com/oobabooga/textgen/wiki/12-%E2%80%90-OpenAI-API",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "The default local route is designed for offline use and no project telemetry, but downloads, updates, web search, page fetch, MCP, extensions, share links and exposed APIs can create network and data paths.",
+          "url": "https://github.com/oobabooga/textgen/releases/tag/v4.9",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v4.9 was current on May 20, 2026; pin a release because main, model backends, portable installers and wiki instructions can move independently.",
+          "url": "https://github.com/oobabooga/textgen/releases/tag/v4.9",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The public repository states no project-specific country, age or institution gate. GitHub, model hosts, package sources, export controls, model licences and local law can impose separate limits.",
+          "url": "https://github.com/oobabooga/textgen",
+          "checked": "2026-08-10"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 47553,
+        "evidence": {
+          "url": "https://github.com/oobabooga/textgen",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "self-hosted-web-interfaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "koboldcpp",
+      "name": "KoboldCpp",
+      "homepage": "https://github.com/LostRuins/koboldcpp",
+      "summary": "Single-file GGUF runner with a built-in chat UI that needs no install, no dependencies and no GPU.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/LostRuins/koboldcpp/blob/concedo/LICENSE.md",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "track": "desktop-model-apps",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "\"Single file executable, with no installation required and no external dependencies\"; \"Runs on CPU or GPU, supports full or partial offloaded\".",
+          "url": "https://github.com/LostRuins/koboldcpp/blob/concedo/README.md",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "\"Ready-to-use binaries for Windows, MacOS, Linux. Runs directly with Colab, Docker, also supports other platforms if self-compiled (like Android (via Termux) and Raspberry PI).\"",
+          "url": "https://github.com/LostRuins/koboldcpp/blob/concedo/README.md",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The README warns that koboldcpp.com is not official and says downloads should come only from the project's GitHub releases.",
+          "url": "https://github.com/LostRuins/koboldcpp/blob/concedo/README.md",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "open-source",
+      "license": "AGPL-3.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/LostRuins/koboldcpp",
+        "changelog": "https://github.com/LostRuins/koboldcpp/releases"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "page-assist",
+      "name": "Page Assist",
+      "homepage": "https://docs.pageassist.xyz",
+      "summary": "Browser extension giving a sidebar chat and a web UI for a local model, usable from any web page.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/n4ze3m/page-assist/blob/main/LICENCE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "llm-foundations",
+        "rag-and-data"
+      ],
+      "track": "model-chat-clients",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/n4ze3m/page-assist",
+        "documentation": "https://docs.pageassist.xyz/"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "\"Page Assist is an open-source browser extension that provides a sidebar and web UI for your local AI model. It allows you to interact with your model from any webpage.\"",
+          "url": "https://github.com/n4ze3m/page-assist/blob/main/README.md",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "application",
+          "value": "Supports Chrome, Brave, Edge and Firefox. Install from the Chrome, Firefox or Edge extension stores, or follow the documented manual build route.",
+          "url": "https://github.com/n4ze3m/page-assist/blob/main/README.md",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "llama-for-macos",
+      "name": "Llama for macOS (app)",
+      "homepage": "https://github.com/ggml-org/Llama-macOS",
+      "summary": "MIT macOS menu-bar app from the llama.cpp team that downloads local models and serves an OpenAI-compatible endpoint on localhost. Formerly LlamaBarn.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/ggml-org/Llama-macOS",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding"
+      ],
+      "track": "desktop-model-apps",
+      "openness": "open-source",
+      "license": "MIT",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A macOS menu-bar app for running local LLMs; models run locally and are served at http://localhost:9931/v1 with no configuration.",
+          "url": "https://github.com/ggml-org/Llama-macOS",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "macOS only; the app recommends models suited to the Mac's capabilities.",
+          "url": "https://github.com/ggml-org/Llama-macOS",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "application",
+          "value": "brew install --cask llama-app; the Homebrew cask record lists the old token llamabarn, the app's former name.",
+          "url": "https://formulae.brew.sh/cask/llama-app",
+          "checked": "2026-09-02"
+        }
+      ],
+      "links": {
+        "repository": "https://github.com/ggml-org/Llama-macOS"
+      },
+      "linksChecked": "2026-09-02",
+      "sharesDomainWith": [
+        "map-only:llama-cpp",
+        "map-only:whisper-cpp"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "google-ai-edge-gallery",
+      "name": "Google AI Edge Gallery",
+      "homepage": "https://github.com/google-ai-edge/gallery",
+      "summary": "Apache-2.0 Android and iOS app from Google that downloads open models such as Gemma and runs them on the phone without a network.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/google-ai-edge/gallery",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/google-ai-edge/gallery",
+        "changelog": "https://github.com/google-ai-edge/gallery/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README says 'All model inferences happen directly on your device hardware. No internet is required' once a model has been downloaded.",
+          "url": "https://github.com/google-ai-edge/gallery",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Android 12+ or iOS 17+, with storage and memory for the chosen model; models are found and downloaded through its Hugging Face integration.",
+          "url": "https://github.com/google-ai-edge/gallery",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Install from Google Play or the App Store, or sideload the APK from GitHub releases where Play is unavailable; the README also links a macOS download.",
+          "url": "https://github.com/google-ai-edge/gallery",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "The project calls itself 'an experimental Beta release'; version 1.0.19 was published on 2026-09-02.",
+          "url": "https://github.com/google-ai-edge/gallery/releases",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 24750,
+        "evidence": {
+          "url": "https://github.com/google-ai-edge/gallery",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "phone-model-apps"
+    },
+    {
+      "kind": "map-only",
+      "id": "cherry-studio",
+      "name": "Cherry Studio",
+      "homepage": "https://cherryai.com",
+      "summary": "AGPL-3.0 desktop client for Windows, macOS and Linux that chats with hosted providers by API key or local Ollama and LM Studio models, with MCP.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/CherryHQ/cherry-studio",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "AGPL-3.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/CherryHQ/cherry-studio",
+        "documentation": "https://docs.cherryai.com.cn/",
+        "changelog": "https://github.com/CherryHQ/cherry-studio/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "llm-foundations",
+        "mcp-and-tools",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "One desktop app for many providers (OpenAI, Gemini, Anthropic and compatible third parties), local models through Ollama and LM Studio, MCP servers and knowledge bases.",
+          "url": "https://github.com/CherryHQ/cherry-studio",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Community Edition is free under AGPL-3.0; a paid Enterprise Edition adds central model management, shared knowledge bases and private deployment.",
+          "url": "https://github.com/CherryHQ/cherry-studio",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Bring your own provider key or a local model; the docs say fully local use with local models avoids sending data out.",
+          "url": "https://docs.cherryai.com.cn/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "Actively released: v2.1.2 on 2026-09-21.",
+          "url": "https://github.com/CherryHQ/cherry-studio/releases",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 52104,
+        "evidence": {
+          "url": "https://github.com/CherryHQ/cherry-studio",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "model-chat-clients"
+    },
+    {
+      "kind": "map-only",
+      "id": "chatbox",
+      "name": "Chatbox",
+      "homepage": "https://chatboxai.app/",
+      "summary": "Chat client for Windows, macOS, Linux, iOS, Android and web; free with your own API key or Ollama, with a small free hosted allowance and paid plans.",
+      "cost": "freemium",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://chatboxai.app/pricing.md",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "GPL-3.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/chatboxai/chatbox",
+        "pricing": "https://chatboxai.app/pricing.md",
+        "changelog": "https://github.com/chatboxai/chatbox/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The free Chatbox apps run on every platform including phones and take your own key for OpenAI, Gemini, Anthropic, DeepSeek, xAI, Mistral, OpenRouter and others — a way to use an API key from a phone.",
+          "url": "https://chatboxai.app/pricing.md",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Hosted Chatbox AI: a Free tier of 10,000 compute points a day, then Lite $3.99, Pro $19.99 and Pro+ $39.99 a month (less billed yearly); advanced models need Pro or Pro+.",
+          "url": "https://chatboxai.app/pricing.md",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The README says chats are stored locally on your device, but prompts still go to whichever provider you configure.",
+          "url": "https://github.com/chatboxai/chatbox",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "Community-edition releases continue: v1.23.3 on 2026-09-16.",
+          "url": "https://github.com/chatboxai/chatbox/releases",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 41838,
+        "evidence": {
+          "url": "https://github.com/chatboxai/chatbox",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "model-chat-clients"
+    },
+    {
+      "kind": "map-only",
+      "id": "lobehub",
+      "name": "LobeHub (formerly LobeChat)",
+      "homepage": "https://lobehub.com/",
+      "summary": "Source-available agent and chat workspace you can self-host with Docker or Vercel, or use as LobeHub Cloud with a free monthly credit allowance.",
+      "cost": "freemium",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://lobehub.com/pricing",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/lobehub/lobehub",
+        "pricing": "https://lobehub.com/pricing",
+        "changelog": "https://github.com/lobehub/lobehub/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-agents",
+        "llm-foundations",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "The README documents self-hosting on Vercel, Zeabur, Sealos, Alibaba Cloud or a Docker image, so a class or small team can run its own instance with its own keys.",
+          "url": "https://github.com/lobehub/lobehub",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "The LobeHub Community License is Apache 2.0 plus conditions: commercial use without modification is allowed, but distributing a derivative work needs a commercial licence.",
+          "url": "https://github.com/lobehub/lobehub/blob/main/LICENSE",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "benefit",
+          "value": "LobeHub Cloud's Free plan gives 500,000 credits a month (about 600 messages on its GLM Flash model); Starter, Premium and Ultimate are paid.",
+          "url": "https://lobehub.com/pricing",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "Actively released: v2.2.18 on 2026-09-20.",
+          "url": "https://github.com/lobehub/lobehub/releases",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 82779,
+        "evidence": {
+          "url": "https://github.com/lobehub/lobehub",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "self-hosted-web-interfaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "msty-studio",
+      "name": "Msty Studio",
+      "homepage": "https://msty.ai/",
+      "summary": "Desktop app for chatting with local and online models, with agent mode and knowledge stacks; core desktop features are free, Aurum is paid.",
+      "cost": "freemium",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://msty.ai/pricing/",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "pricing": "https://msty.ai/pricing/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The free plan covers core desktop features for individual work: chat with local and online models, persona and crew conversations, agent mode and knowledge stacks.",
+          "url": "https://msty.ai/pricing/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Aurum, which adds Studio Web and advanced features, is $149 per user a year; Aurum Lifetime is a one-time $349 per user.",
+          "url": "https://msty.ai/pricing/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "desktop-model-apps"
+    },
+    {
+      "kind": "map-only",
+      "id": "chatwise",
+      "name": "ChatWise",
+      "homepage": "https://chatwise.app/",
+      "summary": "Desktop chat client for local and hosted models that keeps data on your device, with MCP tools and a preview Agent mode that runs commands.",
+      "cost": "freemium",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://chatwise.app/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "pricing": "https://chatwise.app/pricing",
+        "documentation": "https://docs.chatwise.app/agent"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The free version has basic chat features and is for personal, non-commercial use only; Pro is a one-time payment (listed at $29, down from $49) with a 7-day free trial.",
+          "url": "https://chatwise.app/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Agent mode, a preview, gives the model Bash, Write, Read and Edit tools on a folder you choose, with no sandboxing yet, and turns off MCP and Artifacts while in use.",
+          "url": "https://docs.chatwise.app/agent",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Local models run through Ollama on your machine; hosted ones use your own API keys.",
+          "url": "https://docs.chatwise.app/ollama",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Chats are stored locally and leave the device only as requests to your model provider.",
+          "url": "https://chatwise.app/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "model-chat-clients"
+    },
+    {
+      "kind": "map-only",
+      "id": "deepchat",
+      "name": "DeepChat (ThinkInAI)",
+      "homepage": "https://github.com/ThinkInAIXYZ/deepchat",
+      "summary": "Apache-2.0 local-first agent desktop client with MCP, Skills and Agent Client Protocol support, for any OpenAI-, Gemini- or Anthropic-format provider.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/ThinkInAIXYZ/deepchat",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/ThinkInAIXYZ/deepchat",
+        "documentation": "https://deepchat.thinkinai.xyz/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Supports MCP, Skills and ACP coding agents, plus remote control from messaging apps; works with any provider in OpenAI, Gemini or Anthropic API format.",
+          "url": "https://github.com/ThinkInAIXYZ/deepchat",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "region",
+          "value": "The README is in Chinese, English and Japanese.",
+          "url": "https://github.com/ThinkInAIXYZ/deepchat",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "model-chat-clients"
+    }
+  ],
+  "overview": [
+    "jan",
+    "anythingllm",
+    "librechat",
+    "google-ai-edge-gallery",
+    "llama-for-macos",
+    "chatbox",
+    "cherry-studio",
+    "page-assist",
+    "koboldcpp",
+    "msty-studio",
+    "lobehub",
+    "deepchat",
+    "chatwise"
+  ]
+}

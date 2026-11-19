@@ -1,0 +1,79 @@
+{
+  "_about": "The pipeline strips of the area guides (view 'guides', plugins/explore-views/guides.js; rules in plugins/lib/explore-guides-pipeline.js): a system one of the Hub's own routes already lays out as a line of stages, shown inside its area's guide under Parts as 'How these parts fit together', with the map groups that fill each stage. One figure per area at most ('topic'); a guide shows its area's figure when there is one. Today only RAG & retrieval has one. No order is invented here: the stage names must equal the tokens of the one ```text line of arrows on 'doc', so an edit to that page fails the build until this file follows it. Each stage binds parts: {question: '<shelf>/<group key>'} (a reader question), {trackLine: '<shelf>/<track>'} (a shelf without questions), or {page: '<docs permalink>'} (a page that is a map of its own; shown without a count). A stage with no parts is a decision or practice, not a product, and its 'note' says what it is in one line (at most 140 characters, drawn from the doc's own wording). A note may also say what a stage's parts are not: the stores that search at question time are filed under index, so retrieve says so. Parts render in the order listed; the order follows the doc's advice, never size. 'section' is the heading a stage name links to (null: the doc's opening). The area's own part groups that no stage binds are listed after the strip. Moved from the /explore/how-it-fits view on 2026-09-29, when the 20-route decision folded this figure into the RAG guide and dropped the coding-agent figure. Checked by pipelinesProblems.",
+  "figures": [
+    {
+      "key": "rag",
+      "topic": "rag-and-data",
+      "title": "Inside a RAG system",
+      "doc": "/docs/learn/retrieval-and-grounded-generation",
+      "docNoun": "route",
+      "stages": [
+        {
+          "stage": "source",
+          "section": "use-a-source-and-access-gate",
+          "note": "Decide what may be indexed at all: record its publisher, owner, purpose and license before it goes in."
+        },
+        {
+          "stage": "permission",
+          "section": "use-a-source-and-access-gate",
+          "note": "Check at question time that the person asking may see each passage, from who they are signed in as."
+        },
+        {
+          "stage": "version",
+          "section": "use-a-source-and-access-gate",
+          "note": "Record each source's version, and how updates and deletions reach every index and cache."
+        },
+        {
+          "_note": "The route's opening paragraph, right under the line, is about extraction.",
+          "stage": "extract",
+          "section": null,
+          "note": "PDFs, office files and scans have to be turned into text first; tables and columns are where passages get lost.",
+          "parts": [{"question": "context-ingestion-parsing/parse"}, {"question": "context-ingestion-parsing/crawl"}]
+        },
+        {
+          "_note": "The route's question table sends chunking to its default tutorial.",
+          "stage": "chunk",
+          "section": "choose-by-the-question-you-have",
+          "parts": [{"question": "context-ingestion-parsing/chunk"}]
+        },
+        {
+          "_note": "In the route's own order: start with the database you have, then a dedicated one.",
+          "stage": "index",
+          "section": "start-smaller-than-a-vector-database",
+          "note": "Start with the database you already have; a dedicated vector database comes later, if at all.",
+          "parts": [
+            {"question": "retrieval-vector-stores/extension"},
+            {"question": "retrieval-vector-stores/database"},
+            {"question": "retrieval-vector-stores/hosted"},
+            {"question": "retrieval-vector-stores/embed"},
+            {"question": "retrieval-vector-stores/graph"}
+          ]
+        },
+        {
+          "_note": "The vector stores and search indexes under index are what answer a query; the only group filed as retrieval on the map searches the web.",
+          "stage": "retrieve",
+          "section": "evaluate-retrieval-before-generation",
+          "note": "The stores under index do this search at question time; the group here searches the web instead.",
+          "parts": [{"question": "context-ingestion-parsing/search"}]
+        },
+        {
+          "stage": "generate",
+          "section": "what-rag-can-and-cannot-establish",
+          "note": "A model writes the answer from the passages it was given; which model is a choice of its own.",
+          "parts": [{"page": "/docs/tools/ai-stack/models"}]
+        },
+        {
+          "stage": "cite",
+          "section": "what-rag-can-and-cannot-establish",
+          "note": "Show which passage each claim came from; a citation alone does not prove the passage supports it."
+        },
+        {
+          "stage": "review",
+          "section": "evaluate-retrieval-before-generation",
+          "note": "Test retrieval before generation, then check the answers and trace what the app did.",
+          "parts": [{"question": "evaluation/framework"}, {"question": "observability/trace"}]
+        }
+      ]
+    }
+  ]
+}

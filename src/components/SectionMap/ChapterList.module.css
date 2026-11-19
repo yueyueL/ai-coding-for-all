@@ -1,0 +1,57 @@
+/* A part's chapters as a book's contents (ChapterList.tsx). Tokens only. */
+
+.chapters {
+  margin: var(--hub-space-3) 0 var(--hub-space-5);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.chapter {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding: var(--hub-space-3) 0;
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* The site's row-title link (critique fix 8): link colour, no underline at
+   rest, underlined on hover and keyboard focus. */
+.name a {
+  color: var(--ifm-link-color);
+  text-decoration: none;
+}
+
+.name a:hover,
+.name a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.line {
+  display: block;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.55;
+}
+
+@media (pointer: coarse) {
+  .name a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* The author's line ran on from the name after " — " in lower case; as a
+   line of its own it starts with a capital (presentation only: the text is
+   unchanged for search and screen readers). */
+.line::first-letter {
+  text-transform: uppercase;
+}

@@ -1,0 +1,380 @@
+{
+  "version": 6,
+  "measuredOn": "2026-11-11",
+  "surface": "/",
+  "why": "The homepage is the catalogue's front desk since 2026-11-11. Until then it was a funnel into the guided path: the first screen offered nine links, all doors into the path or a situation page; search sat 1.3 screens down (1.9 on a phone) under a heading that began 'Or'; and the page named no tool, course or person. Now, in order: the hero (what the site holds, one line to the free guided path — still the first link — the search form with the page's one filled button and things to try, and beside them every word Explore's cloud opens with); 'Browse the catalogue' (one box, four columns — Tools, Learning, Opportunities, People & communities — each with its Featured logos or faces and the catalogue's own groups, counted, then the Landscape); 'New here? Start from where you are' (the default door and the seven situations, unchanged in words and addresses, and the questions a newcomer has first); and What's new (five recent additions, the next three deadlines, the latest update, each with the door to its list). The policy that nobody can pay to be listed or featured is said once, in the footer under every page.",
+  "howToChangeThis": "Changing the homepage is allowed. Changing it silently is not. If a row's wording or destination moves, update the matching entry here in the same commit and say why in the commit message. A row you delete must first be removed from every requiredQuestion that names it. A row whose destination changes on its own schedule (the newest Updates post) declares `hrefPattern`, a regular expression over the route, instead of `href`. A row for links the catalogue chooses (a Featured logo, a group, a recent addition) declares `attr`, a data attribute its links carry, and `repeat`, how few and how many of them the page may hold; it matches every link with that mark, and a link with the mark that fits no such row is undeclared like any other. A link drawn as a logo or a face is read by its aria-label.",
+  "defaultRouteId": "guided-path",
+  "rows": [
+    {
+      "id": "guided-path",
+      "text": "^New to coding\\? Start the free guided path$",
+      "href": "/docs/start-here/paths/the-full-path",
+      "role": "The first link on the page, in the hero (2026-11-11): the free guided path, for a reader who has never coded or does not want to choose. Until then the first link was the default door's label, and the first screen held nothing but doors into the path; the path is now one line here and one strong door further down (scene-never-coded), so a reader who came for a tool, a course or a person is not asked to decline eight self-descriptions first."
+    },
+    {
+      "id": "search-example-python",
+      "text": "^Python$",
+      "href": "/search",
+      "role": "One of the things to try under the search field (src/components/MaterialSearch, 2026-11-11): /search?q=Python, a search that returns something. They were a sentence the reader had to retype (\"Try “Python”, “student”, …\"). The query is stripped by the route check."
+    },
+    {
+      "id": "search-example-student",
+      "text": "^student$",
+      "href": "/search",
+      "role": "One of the things to try under the search field (src/components/MaterialSearch, 2026-11-11): /search?q=student, a search that returns something. They were a sentence the reader had to retype (\"Try “Python”, “student”, …\"). The query is stripped by the route check."
+    },
+    {
+      "id": "search-example-slow-connection",
+      "text": "^slow\\ connection$",
+      "href": "/search",
+      "role": "One of the things to try under the search field (src/components/MaterialSearch, 2026-11-11): /search?q=slow%20connection, a search that returns something. They were a sentence the reader had to retype (\"Try “Python”, “student”, …\"). The query is stripped by the route check."
+    },
+    {
+      "id": "search-example-cursor",
+      "text": "^Cursor$",
+      "href": "/search",
+      "role": "One of the things to try under the search field (src/components/MaterialSearch, 2026-11-11): /search?q=Cursor, a search that returns something. They were a sentence the reader had to retype (\"Try “Python”, “student”, …\"). The query is stripped by the route check."
+    },
+    {
+      "id": "explore-words",
+      "text": "^.+$",
+      "href": "/explore",
+      "attr": "data-word-kind",
+      "repeat": {
+        "min": 20,
+        "max": 40
+      },
+      "role": "The words the Explore cloud opens with (the `featured` list of design/explore/explore-words.yml, in the cloud’s order), in the hero’s cloud, each opening /explore?node=<id>#discovery with that word chosen (the query and hash are stripped by the route check). The words are the cloud’s and change with it, so this row holds their destination and their mark (data-word-kind), not their words: tests/e2e/site-frame.spec.ts holds every word, its order, kind and weight to the rendered /explore cloud. Until review round 2 the fixture listed all thirty by hand, so a change to the word file needed thirty edits here."
+    },
+    {
+      "id": "explore-more-words",
+      "text": "^More words in Explore$",
+      "href": "/explore",
+      "role": "The cloud's last item on a phone (hidden from 600px), which shows the first twelve words: the door to the rest."
+    },
+    {
+      "id": "map-explore",
+      "text": "^Explore the field — \\d+ areas$",
+      "href": "/explore",
+      "role": "Explore's door under the hero's cloud, from 600px, where every opening word is already on the page: the field itself, with the number of areas its map draws (data-home-map=\"explore\")."
+    },
+    {
+      "id": "index-tools",
+      "text": "^Tools [\\d,]+$",
+      "href": "/docs/tools",
+      "role": "The index's Tools column heading (Browse the catalogue, 2026-11-11): the header's own Tools destination, the tool chooser, with the number of tools the Landscape holds."
+    },
+    {
+      "id": "index-learning",
+      "text": "^Learning [\\d,]+$",
+      "href": "/learning",
+      "role": "The index's Learning column heading: the Learning map, with the number of learning resources the Landscape holds. It is also the entry for required question 1: /learning links the courses shelf. Took over from the Learning map card."
+    },
+    {
+      "id": "index-opportunities",
+      "text": "^Opportunities [\\d,]+$",
+      "href": "/opportunity-navigator",
+      "role": "The index's Opportunities column heading: the Opportunity Navigator, with the number of opportunities the Landscape holds."
+    },
+    {
+      "id": "index-people",
+      "text": "^People & communities [\\d,]+$",
+      "href": "/people",
+      "role": "The index's People & communities column heading: the People map, with the number of people on file. Took over from the People map card."
+    },
+    {
+      "id": "index-tools-choose",
+      "text": "^Which tool should I start with\\?$",
+      "href": "/docs/tools",
+      "role": "The Tools column's foot link: the tool chooser, as the question a reader has."
+    },
+    {
+      "id": "index-learning-language",
+      "text": "^In your language$",
+      "href": "/language-navigator",
+      "role": "The Learning column's first foot link: the Language Navigator."
+    },
+    {
+      "id": "index-learning-tutorials",
+      "text": "^Tutorials on this site$",
+      "href": "/docs/tutorials",
+      "role": "The Learning column's second foot link: the site's own tutorials."
+    },
+    {
+      "id": "index-opportunities-closing",
+      "text": "^Closing soon$",
+      "href": "/closing-soon",
+      "role": "The Opportunities column's first foot link: every deadline and start date, in date order."
+    },
+    {
+      "id": "index-opportunities-students",
+      "text": "^For students$",
+      "href": "/opportunity-navigator/for/students",
+      "role": "The Opportunities column's second foot link: the Opportunity Navigator's page for students."
+    },
+    {
+      "id": "index-people-communities",
+      "text": "^Communities & networks [\\d,]+$",
+      "href": "/docs/opportunities/communities",
+      "role": "Communities, named in the site's own goal, had no door on the homepage, in the bar, the drawer or the footer (audit 2026-11-11, P2): the communities shelf's page, with the shelf's size."
+    },
+    {
+      "id": "index-people-forums",
+      "text": "^Forums & Q&A [\\d,]+$",
+      "href": "/docs/learn/forums-qa",
+      "role": "The forums shelf's page, with the shelf's size: where a reader can ask."
+    },
+    {
+      "id": "index-people-organizations",
+      "text": "^Companies & organizations [\\d,]+$",
+      "href": "/made-by",
+      "role": "Companies and organizations: who makes what, with official links, and how many have a page."
+    },
+    {
+      "id": "map-landscape",
+      "text": "^Everything on one page: the Landscape$",
+      "href": "/landscape",
+      "role": "The whole catalogue on one page, under the index, with the live total (data-home-map=\"landscape\"). The one link to the Landscape's front door on the page; the index's group rows open it filtered."
+    },
+    {
+      "id": "signal-featured",
+      "text": "^Featured entries$",
+      "href": "/docs/start-here/how-we-verify",
+      "role": "What the index’s logos are: Featured entries, the editors’ mark on a row, opening the method page’s section on it (#larger-tiles-our-picks). Said beside the second signal, never merged with it (BRIEF §2.6): until review round 2 one note (‘The logos are Featured entries’ + ‘How we choose’) sat over the People faces too, which are not Featured. The policy itself closes every page in the footer."
+    },
+    {
+      "id": "signal-starts",
+      "text": "^suggested starting points$",
+      "href": "/docs/start-here/how-we-verify",
+      "role": "What the People column’s faces are: suggested starting points, the rule /people introduces people by, opening the method page’s section on how people are chosen (#how-people-are-chosen). Its own term and its own section, so a reader does not take the faces for Featured entries (review round 2)."
+    },
+    {
+      "id": "scene-never-coded",
+      "text": "^I have never written code",
+      "href": "/docs/start-here/paths/the-full-path",
+      "role": "The default door, in the band 'New here? Start from where you are': the free guided path, for a reader who has never coded. Marked 'Recommended' with the reasons the path page itself gives (\"$0, no card\", \"Ends in a shared project\", \"Start with no account\", from docs/start-here/paths/the-full-path.md), not as best for everyone: the heading over the other seven reads 'Not for you? Start from your situation'. The page's first link since 2026-11-11 is the hero's line to the same path (guided-path)."
+    },
+    {
+      "id": "first-step",
+      "text": "^Start the guided path$",
+      "href": "/docs/start-here/safety-before-starting",
+      "role": "The default door's button: the guided path's own first step (src/data/guidedPath.json), so a reader who does not want to choose can begin without reading the path page first. Until 2026-11-11 it was named by that step's title ('Step 1: Safety before you start'), which told a newcomer nothing about what pressing it starts; the line under it now says where it lands ('Stage 1 of 5 · Start safely')."
+    },
+    {
+      "id": "scene-device",
+      "text": "^I only have a phone or a slow connection",
+      "href": "/docs/start-here/paths/limited-device",
+      "role": "The phone and low-bandwidth lane of the guided path. Second, so it is among the four doors a phone shows before the fold."
+    },
+    {
+      "id": "scene-access",
+      "text": "^I need free access to AI tools, computing or programs",
+      "href": "/opportunity-navigator",
+      "role": "The Opportunity Navigator, which filters verified free or low-cost access by purpose, start date, selection and country. Among the first four on a phone because 'I cannot pay' is a core reader of this site."
+    },
+    {
+      "id": "scene-language",
+      "text": "^I learn best in my own language",
+      "href": "/language-navigator",
+      "role": "The Language Navigator, which filters catalogued routes by the language they are taught in. Among the first four on a phone for the same reason as access."
+    },
+    {
+      "id": "scene-tool",
+      "text": "^Which AI coding tool should I start with\\?",
+      "href": "/docs/tools",
+      "role": "The tool chooser, which answers in its first sentence and links the filtered map. Replaced a door to /landscape?atlas=start&topic=ai-assisted-coding, which showed 634 mixed rows (342 resources, 101 opportunities) on the heaviest page on the site."
+    },
+    {
+      "id": "scene-build",
+      "text": "^I want to build something now",
+      "href": "/docs/tutorials",
+      "role": "The tutorials, for a reader who wants to make something rather than read. Took over from the deleted 'What can I build now?' question row."
+    },
+    {
+      "id": "scene-cs-student",
+      "text": "^I am a first-year CS student",
+      "href": "/docs/start-here/paths/first-year-cs-student",
+      "role": "The first-year CS student path."
+    },
+    {
+      "id": "scene-developer",
+      "text": "^I already write software",
+      "href": "/docs/start-here/paths/working-developer",
+      "role": "The working-developer path, which now starts with a practice fixture rather than two long reads."
+    },
+    {
+      "id": "primer-what",
+      "text": "^What AI for software development is$",
+      "href": "/docs/start-here/what-is-ai-for-software-development",
+      "role": "The short, illustrated answer to a non-technical visitor's first question. First in the row 'Before you start' under the doors (a block titled 'New to this?' until 2026-11-11)."
+    },
+    {
+      "id": "primer-code",
+      "text": "^Do I need to know how to code\\?$",
+      "href": "/docs/start-here/do-i-need-to-know-how-to-code",
+      "role": "The honest answer to the second question a non-technical visitor has ('no to start, and eventually yes'). Beside the default door's button, after 'Not sure?', where the reader who has never coded is."
+    },
+    {
+      "id": "school-rules",
+      "text": "^Is AI allowed at my school\\?$",
+      "href": "/docs/start-here/is-using-ai-allowed-at-my-school",
+      "role": "The school-policy page for a learner who needs an assignment-specific answer before using AI. Moved here from the deleted access question row."
+    },
+    {
+      "id": "primer-proof",
+      "text": "^Which certificates are free\\?$",
+      "href": "/docs/learn/collections/proof-of-learning",
+      "role": "The direct answer to required question 5. The 2026-09-23 rebuild first routed that question through the Learning card, whose only link to this collection sat inside one closed tile out of 1,575; restored as a labelled link the same day."
+    },
+    {
+      "id": "primer-accessibility",
+      "text": "^Screen reader, voice or switch input\\?$",
+      "href": "/docs/learn/collections/accessible-ai-coding",
+      "role": "The direct assistive-technology route, visible beside the primers even when the phone folds its tool-choice door. Reuses the existing guide for screen readers, voice, switch input and other access needs."
+    },
+    {
+      "id": "help",
+      "text": "^Stuck\\? Get help$",
+      "href": "/docs/help",
+      "role": "Help, organised by the moment a reader is stuck. Moved here from the deleted access question row."
+    },
+    {
+      "id": "pulse-new",
+      "text": "^All [\\d,]+ added in the 30 days to \\d{1,2} [A-Z][a-z]{2} \\d{4}$",
+      "href": "/new",
+      "role": "The door under 'Recently added' in What's new (src/components/HubPulse): how many rows the catalogue added in the 30 days up to its newest addition, counted from the data's own `added` dates — the number /new leads with — opening the newest-first list."
+    },
+    {
+      "id": "pulse-closing",
+      "text": "^All ([\\d,]+ deadlines and start dates, in date order|dates: ([\\d,]+ close|nothing closes) in the next 14 days)$",
+      "href": "/closing-soon",
+      "role": "The door under 'Closing soon' in What's new: every deadline and start date on the Landscape in date order. Before the reader's clock is known it says how many dated windows were ahead at our last update; after, how many close in the next 14 days."
+    },
+    {
+      "id": "pulse-updates",
+      "text": "^All updates$",
+      "href": "/updates",
+      "role": "The door under 'Latest update' in What's new (2026-11-11): the Updates list."
+    },
+    {
+      "id": "pulse-dispatch",
+      "text": ".+",
+      "hrefPattern": "^/updates/\\d{4}/\\d{2}/\\d{2}/[a-z0-9-]+$",
+      "role": "The newest Updates post, by its own title, with its date and its own description, under 'Latest update' in What's new (src/components/HubPulse). Its address changes with each post, so the row matches the route's shape. Declared before the earlier posts so it claims the first such link."
+    },
+    {
+      "id": "pulse-earlier",
+      "text": ".+",
+      "hrefPattern": "^/updates/\\d{4}/\\d{2}/\\d{2}/[a-z0-9-]+$",
+      "repeat": {
+        "min": 0,
+        "max": 2
+      },
+      "attr": "data-hub-pulse-earlier",
+      "role": "The two posts before the newest, by their own titles and dates, under it in What's new (2026-11-11): the column would otherwise end a third of the way down the box. Fewer while the blog holds fewer posts."
+    },
+    {
+      "id": "index-group",
+      "text": "^.+ [\\d,]+$",
+      "hrefPattern": "^/(landscape|people)$",
+      "attr": "data-home-group",
+      "repeat": {
+        "min": 8,
+        "max": 24
+      },
+      "role": "The index's group rows: each pillar's groups as data/landscape-source/manifest.json names and orders them, each opening the Landscape filtered to that group (/landscape?pillar=…&group=…, which shows exactly the printed number), and the four purposes /people filters by (/people?purpose=…). The labels are the catalogue's, so the row holds their shape and their mark (data-home-group), not their words; tests/e2e/site-frame.spec.ts holds each count to the Landscape's own."
+    },
+    {
+      "id": "index-featured",
+      "text": ".+",
+      "hrefPattern": "^/docs/(tools|learn|opportunities)(/[a-z0-9-]+)*$|^/landscape$",
+      "attr": "data-home-featured",
+      "repeat": {
+        "min": 3,
+        "max": 24
+      },
+      "role": "The index's logos: up to eight Featured entries of each pillar (`landmark` rows with a logo; one from each group in turn, plugins/lib/home-index.js), each a link to its entry, named by it (aria-label; the image is decoration). The entries are the editors' and change with the catalogue, so the row holds the destinations' shape and the links' mark (data-home-featured)."
+    },
+    {
+      "id": "index-face",
+      "text": ".+",
+      "href": "/people",
+      "attr": "data-home-face",
+      "repeat": {
+        "min": 1,
+        "max": 8
+      },
+      "role": "The People column's faces: the first eight suggested starting points as /people introduces them (its lanes in order, a lane's people by name), each a link to that person's entry (/people#person-…), named by them."
+    },
+    {
+      "id": "pulse-latest",
+      "text": ".+",
+      "hrefPattern": "^/docs/(tools|learn|opportunities)(/[a-z0-9-]+)*$|^/landscape$",
+      "attr": "data-home-added",
+      "repeat": {
+        "min": 1,
+        "max": 5
+      },
+      "role": "The names under 'Recently added' in What's new (2026-11-11): five of the newest additions in /new's own row design, each linking to its card (plugins/lib/dated-windows.js latestAdded). The cell held a count and about 120px of nothing. The names change with the catalogue, so the row holds the destinations' shape and the links' mark (data-home-added)."
+    },
+    {
+      "id": "pulse-deadline-1",
+      "text": ".+",
+      "hrefPattern": "^/docs/(tools|opportunities|learn)(/[a-z0-9-]+)*$",
+      "role": "Deadline 1 of the three named under 'Closing soon' in What's new (src/components/HubPulse): the next application windows on or after the Landscape's last update, each by its record's own name with its date and who can apply, linking to its shelf entry. The names change as dates pass, so the row matches the route's shape; the strip prints three while the data holds three or more upcoming windows. Declared after every fixed and marked row so those claim their links first."
+    },
+    {
+      "id": "pulse-deadline-2",
+      "text": ".+",
+      "hrefPattern": "^/docs/(tools|opportunities|learn)(/[a-z0-9-]+)*$",
+      "role": "Deadline 2 of the three named under 'Closing soon' in What's new (src/components/HubPulse): the next application windows on or after the Landscape's last update, each by its record's own name with its date and who can apply, linking to its shelf entry. The names change as dates pass, so the row matches the route's shape; the strip prints three while the data holds three or more upcoming windows. Declared after every fixed and marked row so those claim their links first."
+    },
+    {
+      "id": "pulse-deadline-3",
+      "text": ".+",
+      "hrefPattern": "^/docs/(tools|opportunities|learn)(/[a-z0-9-]+)*$",
+      "role": "Deadline 3 of the three named under 'Closing soon' in What's new (src/components/HubPulse): the next application windows on or after the Landscape's last update, each by its record's own name with its date and who can apply, linking to its shelf entry. The names change as dates pass, so the row matches the route's shape; the strip prints three while the data holds three or more upcoming windows. Declared after every fixed and marked row so those claim their links first."
+    }
+  ],
+  "requiredQuestions": [
+    {
+      "caseId": 1,
+      "question": "Which free university open course should I take?",
+      "entryRowId": "index-learning",
+      "destination": "/docs/learn/courses"
+    },
+    {
+      "caseId": 2,
+      "question": "Which chat tool should I start with today?",
+      "entryRowId": "scene-tool",
+      "destination": "/docs/tools/chat-assistants"
+    },
+    {
+      "caseId": 3,
+      "question": "How do I get a free API key?",
+      "entryRowId": "scene-access",
+      "destination": "/docs/opportunities/model-apis"
+    },
+    {
+      "caseId": 4,
+      "question": "I have only a phone—where do I start?",
+      "entryRowId": "scene-device",
+      "destination": "/docs/start-here/paths/limited-device#phone-lane"
+    },
+    {
+      "caseId": 5,
+      "question": "Which certificate is actually free and worth it?",
+      "entryRowId": "primer-proof",
+      "destination": "/docs/learn/collections/proof-of-learning"
+    },
+    {
+      "caseId": 6,
+      "question": "I use a screen reader, voice or switch input—where can I start?",
+      "entryRowId": "primer-accessibility",
+      "destination": "/docs/learn/collections/accessible-ai-coding"
+    }
+  ],
+  "maximumClicksFromRow": 1,
+  "maximumClicksFromRowMeaning": "A required question must close within one further content click of the homepage row that claims to serve it — the homepage click plus one is the two-navigation curated budget. A row that needs two more clicks is a category label pretending to be an answer."
+}

@@ -1,0 +1,3422 @@
+{
+  "key": "terminal-desktop-agents",
+  "label": "Coding agents on your computer",
+  "group": "work-surfaces",
+  "intents": {
+    "restLabel": "Other installed agents",
+    "groups": [
+      {
+        "key": "terminal",
+        "question": "Run a coding agent in the terminal you already use",
+        "hint": "Command-line agents that read, edit and run repository code. Choose an authentication and model route you can actually use; provider accounts and usage limits differ.",
+        "match": {
+          "track": [
+            "terminal-coding-agents"
+          ]
+        },
+        "starts": [
+          "claude-code",
+          "opencode",
+          "cursor-cli"
+        ]
+      },
+      {
+        "key": "layers",
+        "question": "Add skills, hooks or plugins to the agent you already run",
+        "hint": "Skill packs, hooks and plugins that install into Claude Code, Codex or another agent and change how it works, without replacing it.",
+        "match": {
+          "track": [
+            "agent-skills-and-plugins"
+          ]
+        },
+        "starts": [
+          "superpowers",
+          "compound-engineering-plugin"
+        ]
+      },
+      {
+        "key": "parallel",
+        "question": "Run several agents side by side",
+        "hint": "Workspaces that plan work and launch several coding agents at once, usually each in its own git worktree, so you review them in one place.",
+        "match": {
+          "track": [
+            "multi-agent-workspaces"
+          ]
+        },
+        "starts": [
+          "claude-squad",
+          "conductor"
+        ]
+      },
+      {
+        "key": "desktop",
+        "question": "Work with an agent from a desktop app or your phone",
+        "hint": "Desktop terminals and agent apps, and a client that mirrors a session running on your computer to your phone.",
+        "match": {
+          "track": [
+            "desktop-agent-environments"
+          ]
+        },
+        "starts": [
+          "warp",
+          "happy"
+        ]
+      },
+      {
+        "key": "research",
+        "question": "Reproduce a research agent or a benchmark harness",
+        "hint": "Reference agents from research groups, built to be read and measured rather than to replace a product.",
+        "match": {
+          "track": [
+            "research-and-reference-agents"
+          ]
+        },
+        "starts": [
+          "mini-swe-agent"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "gitlab-duo-cli",
+      "name": "GitLab Duo CLI",
+      "homepage": "https://docs.gitlab.com/user/gitlab_duo_cli/",
+      "summary": "MIT-licensed terminal client for GitLab Duo Agentic Chat, with interactive and headless modes, project context, approvals, MCP and model selection.",
+      "cost": "paid",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://docs.gitlab.com/subscriptions/gitlab_credits/",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.gitlab.com/user/gitlab_duo_cli/",
+        "repository": "https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp",
+        "pricing": "https://docs.gitlab.com/subscriptions/gitlab_credits/",
+        "privacy": "https://docs.gitlab.com/user/gitlab_duo/data_usage/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "General availability requires GitLab 19.2 or later, Duo and Agent Platform access, an authenticated account or token, a default namespace or eligible project, applicable permissions and credits or subscription. Administrators can disable CLI access.",
+          "url": "https://docs.gitlab.com/user/gitlab_duo_cli/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install through glab, npm or the standalone binary, authenticate with OAuth or a suitable personal access token, select a project or default namespace and start interactive or headless mode. Self-Managed and Dedicated admins must leave CLI access enabled.",
+          "url": "https://docs.gitlab.com/user/gitlab_duo_cli/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The CLI brings Duo Agentic Chat to any terminal and editor with interactive and headless CI modes, codebase and GitLab project context, model selection, shared sessions, tool approvals, MCP connections, slash commands, skills and AGENTS.md rules.",
+          "url": "https://docs.gitlab.com/user/gitlab_duo_cli/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The local client needs a supported operating environment, current CLI, authentication and project access. Model calls use the configured GitLab-managed or customer-hosted route; self-hosters supply models, gateway, hardware and licences, and CI use needs runners.",
+          "url": "https://docs.gitlab.com/user/gitlab_duo_cli/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "The client repository is MIT licensed, but GitLab service, models, project content, dependencies and MCP tools keep separate terms. Users secure tokens, review tool approvals and generated changes, and account for route-specific history, logging and caching.",
+          "url": "https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "GitLab Duo CLI 9.0.0 became generally available with GitLab 19.2 in July 2026 and has no enrollment deadline. Keep the client current and recheck version, command, model, credit and feature tables because they change independently.",
+          "url": "https://docs.gitlab.com/user/gitlab_duo_cli/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The client runs locally on supported environments, but hosted model and GitLab data processing follows the configured offering, instance and subprocessors. Self-hosting can alter residency; third-party MCP servers and model backends keep their own regions.",
+          "url": "https://docs.gitlab.com/user/gitlab_duo/data_usage/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/tools/hosting-deployment/gitlab-pages"
+      ],
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/terminal-agents/aider",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "skills": [
+        "debugging-with-ai",
+        "git-and-version-control",
+        "collaborating-with-ai-and-humans"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "privacy": "https://aider.chat/docs/legal/privacy.html"
+      },
+      "linksChecked": "2026-11-18",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 49077,
+        "evidence": {
+          "url": "https://github.com/Aider-AI/aider",
+          "checked": "2026-09-20"
+        }
+      },
+      "track": "terminal-coding-agents",
+      "landmark": "Apache-2.0 terminal pair programmer, $0 on a local model, that git-commits each edit for review; no push since May 22, 2026.",
+      "recommendedFor": "Agentic coding at no cost on a local model, if you are happy reviewing git commits",
+      "landmarkReviewed": "2026-11-11"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/terminal-agents/claude-code",
+      "landmark": "Takes whole coding tasks from terminal, editor or web; paid access, with targeted free programs for people who qualify.",
+      "links": {
+        "documentation": "https://code.claude.com/docs/en/overview",
+        "community": "https://www.anthropic.com/discord",
+        "pricing": "https://claude.com/pricing",
+        "repository": "https://github.com/anthropics/claude-code",
+        "privacy": "https://www.anthropic.com/legal/privacy"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "skills": [
+        "debugging-with-ai"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 142082,
+        "evidence": {
+          "url": "https://github.com/anthropics/claude-code",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "terminal-coding-agents",
+      "recommendedFor": "Developers handing repository tasks to an agent with paid or approved sponsored access",
+      "landmarkReviewed": "2026-10-19"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/terminal-agents/gemini-cli",
+      "links": {
+        "documentation": "https://geminicli.com/docs/get-started/installation/",
+        "repository": "https://github.com/google-gemini/gemini-cli",
+        "privacy": "https://policies.google.com/privacy"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "vendor-cloud",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 107092,
+        "evidence": {
+          "url": "https://github.com/google-gemini/gemini-cli",
+          "checked": "2026-09-20"
+        }
+      },
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/terminal-agents/github-copilot-cli",
+      "links": {
+        "pricing": "https://github.com/features/copilot/plans",
+        "documentation": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli",
+        "privacy": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "vendor-cloud",
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/terminal-agents/goose",
+      "links": {
+        "repository": "https://github.com/aaif-goose/goose"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "career-and-community"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 53040,
+        "evidence": {
+          "url": "https://github.com/aaif-goose/goose",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/terminal-agents/openai-codex",
+      "landmark": "Edits and runs commands inside a configurable sandbox with approvals at its edge; needs ChatGPT Plus, an API key or a local model.",
+      "links": {
+        "repository": "https://github.com/openai/codex",
+        "security": "https://learn.chatgpt.com/docs/agent-approvals-security",
+        "documentation": "https://learn.chatgpt.com/docs/codex/cli"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 107002,
+        "evidence": {
+          "url": "https://github.com/openai/codex",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "terminal-coding-agents",
+      "recommendedFor": "Developers with ChatGPT Plus, an API budget or a local model trying a sandboxed agent",
+      "landmarkReviewed": "2026-10-18"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/terminal-agents/opencode",
+      "landmark": "Terminal, desktop, mobile, and SDK agent across 200+ providers and local models, with MCP servers and per-action permissions.",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "privacy": "https://opencode.ai/legal/privacy-policy"
+      },
+      "linksChecked": "2026-11-18",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 208747,
+        "evidence": {
+          "url": "https://github.com/anomalyco/opencode",
+          "checked": "2026-09-20"
+        }
+      },
+      "track": "terminal-coding-agents",
+      "recommendedFor": "Switching between model providers, or a local model, in one terminal agent",
+      "landmarkReviewed": "2026-11-18"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/terminal-agents/qwen-code",
+      "links": {
+        "documentation": "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/",
+        "repository": "https://github.com/QwenLM/qwen-code",
+        "security": "https://github.com/QwenLM/qwen-code/security/policy",
+        "privacy": "https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/",
+        "changelog": "https://github.com/QwenLM/qwen-code/releases"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs",
+        "dependency-and-supply-chain-safety"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 27215,
+        "evidence": {
+          "url": "https://github.com/QwenLM/qwen-code",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "amp",
+      "name": "Amp",
+      "homepage": "https://ampcode.com/",
+      "summary": "Account-based coding agent whose CLI runs threads on your machine, a runner or one of Amp's cloud orbs, using your keys, subscriptions or Amp credits.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://ampcode.com/pricing",
+        "checked": "2026-10-16"
+      },
+      "links": {
+        "pricing": "https://ampcode.com/pricing",
+        "documentation": "https://ampcode.com/docs",
+        "changelog": "https://ampcode.com/chronicle",
+        "status": "https://ampcodestatus.com/",
+        "security": "https://ampcode.com/security",
+        "privacy": "https://ampcode.com/privacy-policy"
+      },
+      "linksChecked": "2026-10-16",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "lifecycleNote": "The free Hobby tier dates from 2026-09-13. The older Amp Free daily grant is not on the pricing page, and ampcode.com/free now opens that page.",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The free Hobby tier includes all product features. Agents run on your own runners at no charge or on pay-as-you-go orbs, with models from your ChatGPT, Claude or other subscriptions or your own API keys, and no Amp token fees or limits.",
+          "url": "https://ampcode.com/pricing",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "application",
+          "value": "To use a Claude Pro or Max plan, pick Mode > Claude Code when you create a thread and link the subscription. Amp says this mode, free for everyone since 2026-10-10, runs the Claude Agent SDK instead of Amp's own agent.",
+          "url": "https://ampcode.com/news/use-your-claude-plan",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Students and teachers can get Megawatt for $10 a month instead of $20 by signing in and filling out a form. The discount covers Megawatt only, not Gigawatt, and Amp says it can change or end the discount and its criteria at any time.",
+          "url": "https://ampcode.com/edu",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Use requires an Amp account and sends selected code context to Amp and model providers.",
+          "url": "https://ampcode.com/security",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Megawatt costs $20 a month with 45,000 orb minutes. Included usage resets each monthly billing period without rolling over, and purchased credits expire twelve months after purchase.",
+          "url": "https://ampcode.com/docs/pricing",
+          "checked": "2026-10-16"
+        }
+      ],
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "claude-squad",
+      "name": "Claude Squad",
+      "homepage": "https://github.com/smtg-ai/claude-squad",
+      "summary": "Terminal workspace manager for coding agents you already run, using separate tmux sessions and git worktrees.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/smtg-ai/claude-squad",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "track": "multi-agent-workspaces",
+      "openness": "open-source",
+      "license": "AGPL-3.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/smtg-ai/claude-squad",
+        "documentation": "https://smtg-ai.github.io/claude-squad/"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Claude Squad exists to \"Manage multiple AI terminal agents like Claude Code, Codex, OpenCode, and Amp\" from one place, rather than juggling terminal tabs by hand.",
+          "url": "https://github.com/smtg-ai/claude-squad",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requires tmux, the GitHub CLI and a separately configured coding agent. Each session uses its own terminal session and git worktree.",
+          "url": "https://github.com/smtg-ai/claude-squad",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "Licensed AGPL-3.0.",
+          "url": "https://github.com/smtg-ai/claude-squad",
+          "checked": "2026-09-02"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "codebuff",
+      "name": "Codebuff",
+      "homepage": "https://www.codebuff.com/",
+      "summary": "Apache-2.0 terminal coding agent whose local CLI indexes and edits repositories while using hosted model providers and metered service credits.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.codebuff.com/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "repository": "https://github.com/CodebuffAI/codebuff"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "codewhale",
+      "name": "Codewhale",
+      "homepage": "https://codewhale.net/",
+      "summary": "MIT Rust terminal coding agent (formerly deepseek-tui) that you install locally and point at any documented hosted, gateway or local model route.",
+      "cost": "free",
+      "added": "2026-08-13",
+      "costEvidence": {
+        "url": "https://github.com/Hmbown/CodeWhale/blob/main/LICENSE",
+        "checked": "2026-08-13"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "Standing MIT software. The project was previously called deepseek-tui; configs carry over. Provider catalogs and prices are not owned by the CLI.",
+      "links": {
+        "documentation": "https://codewhale.net/en/docs",
+        "repository": "https://github.com/codewhale-hq/Codewhale",
+        "community": "https://discord.gg/37gfS3ksug",
+        "changelog": "https://github.com/codewhale-hq/Codewhale/blob/main/CHANGELOG.md"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install the MIT CLI. A first session can open with no API key in read-only Plan mode. Model replies need a configured hosted, gateway or local provider.",
+          "url": "https://codewhale.net/",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "application",
+          "value": "npm install -g codewhale requires Node 18 or newer. Cargo, Docker, Nix, Scoop, prebuilt archives, Termux and a CNB mirror are documented. Then run codewhale or codewhale exec.",
+          "url": "https://github.com/Hmbown/CodeWhale",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "benefit",
+          "value": "The TUI and headless exec can read and edit a repo, run approved commands, mix models per role in a fleet, and resume from an append-only ledger. Plan mode is read-only until you allow more.",
+          "url": "https://github.com/Hmbown/CodeWhale",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Hosted providers keep their own prices and regions. The site says unknown prices stay unknown rather than showing zero. Local Ollama, vLLM or SGLang need compatible hardware.",
+          "url": "https://codewhale.net/",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers the harness only. The README says it is an independent community project, not affiliated with any model provider. Prompts go to whichever route you configure.",
+          "url": "https://github.com/Hmbown/CodeWhale/blob/main/LICENSE",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing software with no enrollment deadline. The npm package, provider catalog and permission defaults can change independently.",
+          "url": "https://codewhale.net/",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "region",
+          "value": "The client runs locally. Prompts go wherever the selected provider processes them. A CNB install mirror is documented for people who cannot reach GitHub. No residence gate is published for the CLI itself.",
+          "url": "https://github.com/Hmbown/CodeWhale",
+          "checked": "2026-08-13"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 40828,
+        "evidence": {
+          "url": "https://github.com/Hmbown/CodeWhale",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "compound-engineering-plugin",
+      "name": "Compound Engineering plugin",
+      "homepage": "https://github.com/EveryInc/compound-engineering-plugin",
+      "summary": "MIT plugin of 33 skills that runs a plan, work, review and knowledge-capture loop inside Claude Code, Codex, Cursor, Pi and ten other coding agents.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/EveryInc/compound-engineering-plugin",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "track": "agent-skills-and-plugins",
+      "openness": "open-source",
+      "license": "MIT",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "33 skills organised around a loop of brainstorm, plan, build, review and knowledge capture, so each cycle starts with better context than the last.",
+          "url": "https://github.com/EveryInc/compound-engineering-plugin",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Works with 14 agents including Claude Code, Cursor, Codex, Cline, GitHub Copilot, Factory Droid, Qwen Code, OpenCode and Pi; model access is your own.",
+          "url": "https://github.com/EveryInc/compound-engineering-plugin",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "application",
+          "value": "In Claude Code: /plugin marketplace add EveryInc/compound-engineering-plugin, then /plugin install compound-engineering.",
+          "url": "https://github.com/EveryInc/compound-engineering-plugin",
+          "checked": "2026-09-01"
+        }
+      ],
+      "links": {
+        "repository": "https://github.com/EveryInc/compound-engineering-plugin"
+      },
+      "linksChecked": "2026-09-02"
+    },
+    {
+      "kind": "map-only",
+      "id": "compozyos",
+      "name": "CompozyOS",
+      "homepage": "https://www.compozy.com/",
+      "summary": "MIT-licensed local-first beta runtime for durable coding-agent sessions, tasks, memory, permissions, automation and multi-agent work.",
+      "cost": "free",
+      "added": "2026-08-09",
+      "costEvidence": {
+        "url": "https://github.com/compozy/compozy/blob/main/LICENSE",
+        "checked": "2026-08-09"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://www.compozy.com/docs/getting-started/quick-start/",
+        "repository": "https://github.com/compozy/compozy",
+        "changelog": "https://github.com/compozy/compozy/releases",
+        "security": "https://github.com/compozy/compozy/blob/main/SECURITY.md"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "designing-ai-boundaries",
+        "collaborating-with-ai-and-humans"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may inspect or install the MIT-licensed project. The verified installer targets macOS and Linux x86_64 or arm64; Windows x86_64 has a manual direct-binary first-cut route, and npm, Go and source builds are documented.",
+          "url": "https://www.compozy.com/docs/getting-started/installation/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "application",
+          "value": "No Compozy account or application is required. Install the beta, initialize its home, start the local daemon in a repository and open a session using a separately installed and authenticated compatible agent CLI.",
+          "url": "https://www.compozy.com/docs/getting-started/quick-start/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "benefit",
+          "value": "One local daemon coordinates durable sessions, tasks and loops, Markdown memory, permissions, automation, tools and peer messaging through a web shell, CLI, HTTP/SSE, Unix socket, MCP and native-tool surfaces.",
+          "url": "https://www.compozy.com/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is self-operated beta software, not a hosted agent, course, credential or support service. Setup, updates, provider configuration, repository backups and review of agent actions remain the operator's responsibility.",
+          "url": "https://github.com/compozy/compozy",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "region",
+          "value": "The public code and documentation state no residence or institutional restriction. Actual availability depends on the user's operating system and the separate regional, account and service terms of each connected agent or provider.",
+          "url": "https://www.compozy.com/docs/getting-started/installation/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing beta with no application deadline. Version 0.3.0-beta.7 was released 8 August 2026; the previous 0.2.15 line is deprecated and receives only critical fixes, and no date is promised for 0.3 stable.",
+          "url": "https://github.com/compozy/compozy/releases",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Local execution needs a supported machine, repository and compatible ACP agent/provider credentials. The OS account is the trust boundary and BackendLocal is not isolation; provider and extension traffic may leave the machine.",
+          "url": "https://github.com/compozy/compozy/blob/main/SECURITY.md",
+          "checked": "2026-08-09"
+        }
+      ],
+      "track": "multi-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "crush",
+      "name": "Crush",
+      "homepage": "https://github.com/charmbracelet/crush",
+      "summary": "Source-available terminal coding agent that edits local projects with user-selected local or hosted model providers and tool access.",
+      "cost": "free",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://github.com/charmbracelet/crush/blob/main/LICENSE.md",
+        "checked": "2026-08-19"
+      },
+      "links": {
+        "repository": "https://github.com/charmbracelet/crush"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "openness": "source-available",
+      "license": "FSL-1.1-MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 27515,
+        "evidence": {
+          "url": "https://github.com/charmbracelet/crush",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "cursor-cli",
+      "name": "Cursor CLI",
+      "homepage": "https://cursor.com/cli",
+      "summary": "Cursor's terminal agent for running and scripting coding agents outside the editor, covered by the same Cursor plans.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://cursor.com/pricing",
+        "checked": "2026-07-28"
+      },
+      "sharesDomainWith": [
+        "/docs/tools/editors/cursor",
+        "map-only:cursor-docs",
+        "map-only:cursor-learn",
+        "map-only:cursor-ambassadors",
+        "map-only:cursor-campus-leads",
+        "map-only:cursor-hackathon-workshop-support"
+      ],
+      "links": {
+        "documentation": "https://cursor.com/docs/cli/overview",
+        "pricing": "https://cursor.com/pricing",
+        "community": "https://forum.cursor.com/",
+        "changelog": "https://cursor.com/changelog",
+        "status": "https://status.cursor.com/",
+        "security": "https://cursor.com/security",
+        "privacy": "https://cursor.com/privacy"
+      },
+      "linksChecked": "2026-07-29",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "deepagents-code",
+      "name": "Deep Agents Code",
+      "homepage": "https://docs.langchain.com/deepagents-code",
+      "summary": "MIT terminal coding agent from LangChain. Install dcode, point it at any tool-calling model, and approve file or shell actions locally.",
+      "cost": "free",
+      "added": "2026-08-13",
+      "costEvidence": {
+        "url": "https://github.com/langchain-ai/deepagents/blob/main/LICENSE",
+        "checked": "2026-08-13"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "Standing MIT software. The Deep Agents Python library is a separate harness; this card is the dcode terminal agent.",
+      "links": {
+        "documentation": "https://docs.langchain.com/deepagents-code",
+        "repository": "https://github.com/langchain-ai/deepagents"
+      },
+      "linksChecked": "2026-08-13",
+      "sharesDomainWith": [
+        "map-only:langchain",
+        "map-only:langchain-docs",
+        "map-only:langgraph"
+      ],
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install the MIT CLI. Useful runs need a tool-calling model: a hosted API key or a local runtime such as Ollama, vLLM or llama.cpp.",
+          "url": "https://docs.langchain.com/deepagents-code",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "application",
+          "value": "Install with curl -LsSf https://langch.in/dcode | bash, then run dcode. The parent Deep Agents library instead installs with uv add deepagents and is not required for the CLI.",
+          "url": "https://docs.langchain.com/deepagents-code",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "benefit",
+          "value": "The CLI edits files, runs shell commands, keeps memory across sessions, loads skills and MCP servers, can spawn subagents, and can require approval before sensitive tools run. Remote sandboxes are documented as an option.",
+          "url": "https://docs.langchain.com/deepagents-code",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Hosted providers keep their own prices and regions. Optional LangSmith tracing and deployment follow separate account and plan terms.",
+          "url": "https://github.com/langchain-ai/deepagents",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers the software. The README says the agent can do anything its tools allow; boundaries belong at the sandbox, not in the model. Prompts go to the selected provider.",
+          "url": "https://github.com/langchain-ai/deepagents",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing software with no enrollment deadline. Installer URLs, skills and sandbox backends can change independently.",
+          "url": "https://docs.langchain.com/deepagents-code",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "region",
+          "value": "The client runs locally unless you enable a remote sandbox. Prompts go wherever the selected model processes them. No residence gate is published for the CLI itself.",
+          "url": "https://docs.langchain.com/deepagents-code",
+          "checked": "2026-08-13"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 27990,
+        "evidence": {
+          "url": "https://github.com/langchain-ai/deepagents",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "gas-town",
+      "name": "Gas Town",
+      "homepage": "https://github.com/gastownhall/gastown",
+      "summary": "MIT multi-agent workspace manager that runs many Claude Code, Codex, Copilot or Gemini agents in tmux with Beads-tracked work.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/gastownhall/gastown",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "track": "multi-agent-workspaces",
+      "openness": "open-source",
+      "license": "MIT",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README describes a multi-agent orchestration system for Claude Code, GitHub Copilot and other AI agents with persistent work tracking.",
+          "url": "https://github.com/gastownhall/gastown",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Native setup needs the documented host tools and a supported coding agent. Docker Compose supplies the runtime tools in a container; source builds have additional dependencies.",
+          "url": "https://github.com/gastownhall/gastown",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "application",
+          "value": "brew install gastown on macOS, or go install github.com/steveyegge/gastown/cmd/gt@latest; Docker Compose is also documented.",
+          "url": "https://github.com/gastownhall/gastown",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Model tokens are your own and scale with the number of agents run in parallel; the CLI is local, and the optional Wasteland federation runs through DoltHub.",
+          "url": "https://github.com/gastownhall/gastown",
+          "checked": "2026-09-02"
+        }
+      ],
+      "links": {
+        "repository": "https://github.com/gastownhall/gastown"
+      },
+      "linksChecked": "2026-09-02"
+    },
+    {
+      "kind": "map-only",
+      "id": "gptme",
+      "name": "gptme",
+      "homepage": "https://gptme.org/",
+      "summary": "MIT-licensed terminal agent that runs shell, Python, patch and browser tools against hosted providers or a local llama.cpp server.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/gptme/gptme/blob/master/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://gptme.org/docs/getting-started.html",
+        "repository": "https://github.com/gptme/gptme"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The MIT-licensed package is public on PyPI and there is no gptme account or waitlist. Useful runs need either a hosted provider key or a local llama.cpp or Ollama endpoint that the user supplies.",
+          "url": "https://gptme.org/docs/getting-started.html",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install with the one-line installer, pipx or uv, then run `gptme`. If no provider key is configured you are prompted for one and it is saved to the config file; a local route sets OPENAI_BASE_URL at an Ollama or llama.cpp server instead.",
+          "url": "https://gptme.org/docs/getting-started.html",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The agent executes shell commands with bash, runs Python in a persistent IPython session, applies patches to existing files and can browse and screenshot web pages when the browser extra is installed.",
+          "url": "https://gptme.org/docs/tools.html",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply Python 3.10 or newer, a terminal, and either provider credentials and their per-token cost or local inference hardware. The docs state that local models via llama.cpp need no key.",
+          "url": "https://gptme.org/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The shell and Python tools execute code on the machine running gptme, and the --no-confirm and --non-interactive flags skip all confirmation prompts, so scope the working directory and review actions before granting autonomy.",
+          "url": "https://gptme.org/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "grok-build",
+      "name": "Grok Build",
+      "homepage": "https://x.ai/cli",
+      "summary": "Apache-2.0 coding-agent client for terminal, scripts and editor protocols, backed by xAI accounts, models and plan limits.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://docs.x.ai/developers/pricing",
+        "checked": "2026-10-22"
+      },
+      "links": {
+        "documentation": "https://docs.x.ai/build/overview",
+        "pricing": "https://x.ai/pricing",
+        "repository": "https://github.com/xai-org/grok-build",
+        "changelog": "https://x.ai/build/changelog",
+        "privacy": "https://x.ai/legal/privacy-policy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "vendor-cloud",
+      "sharesDomainWith": [
+        "map-only:grok-model",
+        "map-only:grok",
+        "map-only:grok-bot"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The client needs an xAI-supported account and network access to hosted models.",
+          "url": "https://docs.x.ai/build/overview",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Agent commands and file edits run with user-granted local permissions and require review.",
+          "url": "https://docs.x.ai/build/overview",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "The client supports interactive terminal, headless and Agent Client Protocol workflows.",
+          "url": "https://x.ai/cli",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 25748,
+        "evidence": {
+          "url": "https://github.com/xai-org/grok-build",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "happy",
+      "name": "Happy",
+      "homepage": "https://happy.engineering",
+      "summary": "MIT mobile and web client that mirrors a local Claude Code or Codex session to a phone with end-to-end encryption and a self-hostable relay.",
+      "cost": "freemium",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://apps.apple.com/us/app/happy-claude-code-client/id6748571505",
+        "checked": "2026-09-02"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "track": "desktop-agent-environments",
+      "openness": "open-source",
+      "license": "MIT",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Install with npm install -g happy and launch happy claude or happy codex on the computer that holds the session; the phone app takes the session over in remote mode.",
+          "url": "https://github.com/slopus/happy",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "A mobile and web client for Codex and Claude Code with encryption and a full UI; encryption keys never leave your device, and voice mode is a Plus in-app subscription ($19.99 a month on iOS) after three free trials.",
+          "url": "https://apps.apple.com/us/app/happy-claude-code-client/id6748571505",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs a working Claude Code or Codex install and its own subscription or API key.",
+          "url": "https://github.com/slopus/happy",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "The sync relay can be self-hosted; the docs describe running your own Happy server.",
+          "url": "https://happy.engineering/docs/guides/self-hosting/",
+          "checked": "2026-09-02"
+        }
+      ],
+      "links": {
+        "repository": "https://github.com/slopus/happy"
+      },
+      "linksChecked": "2026-09-02"
+    },
+    {
+      "kind": "map-only",
+      "id": "hermes-agent",
+      "name": "Hermes Agent",
+      "homepage": "https://hermes-agent.nousresearch.com/",
+      "summary": "MIT-licensed CLI and desktop agent by Nous Research that you run locally or on a VPS and point at any model provider.",
+      "cost": "free",
+      "added": "2026-08-13",
+      "costEvidence": {
+        "url": "https://github.com/NousResearch/hermes-agent/blob/main/LICENSE",
+        "checked": "2026-08-13"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "Standing MIT software. Optional Nous Portal subscription and third-party model providers are billed separately and can change independently of the CLI.",
+      "links": {
+        "documentation": "https://hermes-agent.nousresearch.com/docs/",
+        "repository": "https://github.com/NousResearch/hermes-agent",
+        "community": "https://discord.gg/NousResearch",
+        "security": "https://hermes-agent.nousresearch.com/docs/user-guide/security"
+      },
+      "linksChecked": "2026-08-13",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install the MIT-licensed CLI, desktop apps or Termux extra. Useful runs need a supported OS plus credentials for at least one listed model provider, or a local endpoint.",
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "application",
+          "value": "Linux, macOS, WSL2 and Termux use the official install.sh; native Windows uses the official install.ps1. Desktop builds are published for macOS 12+, Windows 10/11 and Linux. No product account is required for the software itself.",
+          "url": "https://hermes-agent.nousresearch.com/",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "benefit",
+          "value": "The CLI and gateway provide a TUI, skills, memory, cron, subagents and messaging on Telegram, Discord, Slack, WhatsApp, Signal and email. Terminal backends include local, Docker, SSH, Singularity, Modal, Daytona and Vercel Sandbox.",
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Hosted providers keep their own prices, rate limits, regions and terms. The default local backend uses the launching user's filesystem and network rights; container backends are a separate isolation boundary.",
+          "url": "https://hermes-agent.nousresearch.com/docs/user-guide/security",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers the harness only. Prompts, files and tool output go to the selected model and any enabled gateway or MCP server. Optional Nous Portal login is a separate paid subscription.",
+          "url": "https://github.com/NousResearch/hermes-agent/blob/main/LICENSE",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing software with no enrollment deadline. Installer URLs, providers, backends and approval defaults can change independently of any cohort calendar.",
+          "url": "https://hermes-agent.nousresearch.com/",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "region",
+          "value": "The client runs on the machine you install it on. Prompts and context go wherever the selected model, OAuth provider or messaging platform processes them. No residence gate is published for the CLI itself.",
+          "url": "https://hermes-agent.nousresearch.com/",
+          "checked": "2026-08-13"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 233286,
+        "evidence": {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "desktop-agent-environments"
+    },
+    {
+      "kind": "map-only",
+      "id": "kimi-code-cli",
+      "name": "Kimi Code CLI",
+      "homepage": "https://github.com/MoonshotAI/kimi-code",
+      "summary": "MIT terminal coding agent from Moonshot AI. Install as a single binary and log in with Kimi Code OAuth or another compatible provider.",
+      "cost": "free",
+      "added": "2026-08-13",
+      "costEvidence": {
+        "url": "https://github.com/MoonshotAI/kimi-code/blob/main/LICENSE",
+        "checked": "2026-08-13"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "This is the standing successor. The older kimi-cli repository states it is evolving into Kimi Code CLI and will be wound down.",
+      "links": {
+        "documentation": "https://moonshotai.github.io/kimi-code/en/",
+        "repository": "https://github.com/MoonshotAI/kimi-code",
+        "security": "https://github.com/MoonshotAI/kimi-code/blob/main/SECURITY.md",
+        "pricing": "https://www.kimi.ai/help/membership/membership-pricing"
+      },
+      "linksChecked": "2026-10-22",
+      "sharesDomainWith": [
+        "map-only:kimi"
+      ],
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install the MIT CLI. Moonshot-hosted runs need a Kimi membership OAuth login or a Moonshot Open Platform API key. The README also allows other compatible providers.",
+          "url": "https://github.com/MoonshotAI/kimi-code",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "application",
+          "value": "macOS and Linux use the official install.sh from code.kimi.com; Windows uses install.ps1 and needs Git for Windows. First launch requires /login inside the CLI. No Node.js is required for the binary install.",
+          "url": "https://github.com/MoonshotAI/kimi-code",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "benefit",
+          "value": "The CLI reads and edits a local repo, runs shell commands, fetches pages, talks MCP, dispatches coder/explore/plan subagents, and can be driven from ACP clients such as Zed or JetBrains.",
+          "url": "https://github.com/MoonshotAI/kimi-code",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Moonshot-hosted Kimi Code needs a paid Kimi membership: Plus $19/mo through Ultra $199/mo on the new international plans. New plans have a rolling 5-hour Kimi Code limit and no weekly limit; legacy Moderato to Vivace plans keep both. Other providers keep their own prices.",
+          "url": "https://www.kimi.ai/help/membership/membership-pricing",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers the CLI only. Prompts and repository context go to the selected model. The older kimi-cli project is being wound down in favour of this binary.",
+          "url": "https://github.com/MoonshotAI/kimi-code/blob/main/LICENSE",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing software with no enrollment deadline. Membership prices, Kimi Code credit multipliers and the predecessor wind-down can change independently.",
+          "url": "https://github.com/MoonshotAI/kimi-code",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "region",
+          "value": "The client runs locally. Prompts go wherever the selected Moonshot or third-party provider processes them. No residence gate is published for the CLI itself.",
+          "url": "https://github.com/MoonshotAI/kimi-code",
+          "checked": "2026-08-13"
+        }
+      ],
+      "track": "terminal-coding-agents",
+      "costNote": "The MIT client is free; Moonshot-hosted Kimi Code needs a paid Kimi membership (Plus and up), and other providers bill you."
+    },
+    {
+      "kind": "map-only",
+      "id": "mimo-code",
+      "name": "MiMo Code",
+      "homepage": "https://mimo.xiaomi.com/coder",
+      "summary": "Xiaomi MIT terminal coding agent that can use Xiaomi OAuth or any listed provider. The official page describes a no-login free model experience.",
+      "cost": "free",
+      "added": "2026-08-13",
+      "costEvidence": {
+        "url": "https://github.com/XiaomiMiMo/MiMo-Code/blob/main/LICENSE",
+        "checked": "2026-08-13"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "Standing MIT software forked from OpenCode. Xiaomi-hosted model access, OAuth and the published use-restrictions file can change independently of the CLI.",
+      "links": {
+        "documentation": "https://mimo.xiaomi.com/zh/mimocode/start",
+        "repository": "https://github.com/XiaomiMiMo/MiMo-Code",
+        "security": "https://github.com/XiaomiMiMo/MiMo-Code/blob/main/USE_RESTRICTIONS.md"
+      },
+      "linksChecked": "2026-08-13",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install the MIT CLI. First launch can use Xiaomi MiMo OAuth, ChatGPT/Codex OAuth, an imported Claude Code login, a catalog API key or a custom OpenAI-compatible endpoint.",
+          "url": "https://github.com/XiaomiMiMo/MiMo-Code",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "application",
+          "value": "macOS and Linux use curl https://mimo.xiaomi.com/install | bash; Windows uses the official install.ps1; all platforms can npm install -g @mimo-ai/cli. Then run mimo. The built-in macOS Terminal.app is documented as unsupported.",
+          "url": "https://github.com/XiaomiMiMo/MiMo-Code",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "benefit",
+          "value": "The TUI edits a local repo, runs commands, keeps SQLite-backed project memory, and can switch build, plan and compose agents. The product page says you can start without login for a free hosted-model experience; it does not publish a quota.",
+          "url": "https://mimo.xiaomi.com/coder",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Useful runs need a supported terminal and either Xiaomi-hosted access or another provider. Hosted providers keep their own prices. Use of the software is also subject to Xiaomi's published use-restrictions file.",
+          "url": "https://github.com/XiaomiMiMo/MiMo-Code/blob/main/USE_RESTRICTIONS.md",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers the source. The README states MiMoCode is a fork of OpenCode. Xiaomi-hosted services keep a separate terms of service. Military use and several other activities are barred by the use-restrictions file.",
+          "url": "https://github.com/XiaomiMiMo/MiMo-Code",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing software with no enrollment deadline. Installer URLs, bundled models and OAuth routes can change independently.",
+          "url": "https://mimo.xiaomi.com/coder",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "region",
+          "value": "The client runs locally. Prompts go wherever the selected Xiaomi or third-party provider processes them. No residence gate is published for the CLI itself.",
+          "url": "https://github.com/XiaomiMiMo/MiMo-Code",
+          "checked": "2026-08-13"
+        }
+      ],
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "mini-swe-agent",
+      "name": "mini-SWE-agent",
+      "homepage": "https://mini-swe-agent.com/latest/",
+      "summary": "The SWE-bench team's research agent: about 100 lines of Python in which a language model fixes GitHub issues using bash alone, locally or in a container.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/SWE-agent/mini-swe-agent/blob/main/LICENSE.md",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://mini-swe-agent.com/latest/quickstart/",
+        "repository": "https://github.com/SWE-agent/mini-swe-agent"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "ai-evaluation"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The MIT-licensed package is public on PyPI with no account or application. The user supplies model access; the docs say it works with all models via litellm, openrouter, portkey and more.",
+          "url": "https://mini-swe-agent.com/latest/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip, pipx or uvx, run `mini`, and complete the first-run model wizard, or run `mini-extra config setup` if it is missed. The provider must be named inside the model string.",
+          "url": "https://mini-swe-agent.com/latest/quickstart/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Bash is the only tool and each action runs in its own subprocess with a linear message history, which the project presents as a hackable base for research and benchmarking; the docs report over 74% on SWE-bench verified.",
+          "url": "https://mini-swe-agent.com/latest/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply Python, a checkout of the repository the agent will change, and either a provider budget or a local OpenAI-compatible endpoint reachable through litellm.",
+          "url": "https://mini-swe-agent.com/latest/quickstart/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The local environment executes the agent's commands directly on your machine. The docs list Docker, Podman, Singularity, Apptainer and Bubblewrap environments, which are the safer choice for untrusted tasks.",
+          "url": "https://mini-swe-agent.com/latest/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "research-and-reference-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "mistral-vibe-cli",
+      "name": "Mistral Vibe CLI",
+      "homepage": "https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli",
+      "summary": "Apache-2.0 terminal coding agent with approvals, skills, MCP and sessions, using Mistral sign-in, supplied API keys or local models.",
+      "cost": "free",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://github.com/mistralai/mistral-vibe",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli",
+        "repository": "https://github.com/mistralai/mistral-vibe",
+        "changelog": "https://github.com/mistralai/mistral-vibe/releases",
+        "privacy": "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "sharesDomainWith": [
+        "/docs/opportunities/model-apis/mistral",
+        "map-only:mistral-ai-ambassador-program",
+        "map-only:mistral-ai-documentation",
+        "map-only:mistral-education-plan",
+        "map-only:mistral-model",
+        "map-only:mistral-vibe"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Python 3.12+ is needed for manual install; hosted providers require sign-in or an API key.",
+          "url": "https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "The CLI supports interactive and scripted agents, approvals, skills, MCP and resumable sessions.",
+          "url": "https://docs.mistral.ai/vibe/code/cli/work-with-cli",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Users must review edits and commands and secure local credentials, logs and trusted-folder configuration.",
+          "url": "https://docs.mistral.ai/vibe/code/cli/work-with-cli",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "open-interpreter",
+      "name": "Open Interpreter",
+      "homepage": "https://www.openinterpreter.com/docs/terminal",
+      "summary": "Free open-source terminal coding agent you can point at cheap hosted models or run against a local model, with MCP, skills, permissions and sandbox modes.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.openinterpreter.com/docs/terminal/license",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://www.openinterpreter.com/docs/terminal",
+        "repository": "https://github.com/openinterpreter/openinterpreter",
+        "privacy": "https://www.openinterpreter.com/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The current Rust implementation exposes Codex-compatible execution, MCP, ACP, skills, hooks and provider selection.",
+          "url": "https://www.openinterpreter.com/docs/terminal",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply a supported hosted-provider account or local model and the required machine resources.",
+          "url": "https://www.openinterpreter.com/docs/terminal",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Sandbox and approval policies must be configured deliberately; full-access bypass flags remove both protections.",
+          "url": "https://www.openinterpreter.com/docs/terminal/sandbox",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 68078,
+        "evidence": {
+          "url": "https://github.com/openinterpreter/openinterpreter",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "orca-ade",
+      "name": "Orca (agent workspace)",
+      "homepage": "https://www.onorca.dev/",
+      "summary": "MIT desktop app that runs several terminal coding agents at once, each in its own git worktree, with mobile and SSH surfaces.",
+      "cost": "free",
+      "added": "2026-09-10",
+      "costEvidence": {
+        "url": "https://github.com/stablyai/orca/blob/main/LICENSE",
+        "checked": "2026-09-10"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/stablyai/orca",
+        "documentation": "https://onorca.dev/docs"
+      },
+      "linksChecked": "2026-09-10",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "git-and-version-control",
+        "designing-ai-boundaries"
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 65352,
+        "evidence": {
+          "url": "https://github.com/stablyai/orca",
+          "checked": "2026-09-10"
+        }
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Free and open source for macOS, Windows and Linux under the MIT licence, installed from onorca.dev, Homebrew, the AUR or GitHub releases. onorca.dev/pricing returns 404; the one paid track is an Enterprise contact-sales page that publishes no price.",
+          "url": "https://github.com/stablyai/orca",
+          "checked": "2026-09-10"
+        },
+        {
+          "kind": "application",
+          "value": "\"Every task gets its own git worktree, its own agent terminal, and its own browser tab\", and \"Every worktree is a real git worktree\" — so several agents can change one repository without sharing a branch. Remote work runs over SSH, a self-hosted server or an on-demand VM.",
+          "url": "https://onorca.dev/docs",
+          "checked": "2026-09-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Launches agents you already have: 35 ship preconfigured in the agent picker, among them Claude Code, Codex, Cursor CLI, Grok, Gemini, GitHub Copilot, OpenCode and Pi, and it \"works with any CLI agent — the agent combobox just launches a process in a terminal\".",
+          "url": "https://www.onorca.dev/docs/agents/supported",
+          "checked": "2026-09-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "\"Orca runs agents you already use — bring your own Claude, Codex, or OpenCode subscription\", so model cost, rate limits and repository permissions stay with the reader; SSH worktrees need a reachable remote host.",
+          "url": "https://onorca.dev/docs",
+          "checked": "2026-09-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "The repository was created on 2026-03-17 and its latest release is v1.4.199 on 2026-09-09. Agents run real commands against a real checkout, so every worktree it opens still needs review before the branch is merged.",
+          "url": "https://github.com/stablyai/orca/releases",
+          "checked": "2026-09-10"
+        }
+      ],
+      "track": "multi-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "pi-autoresearch",
+      "name": "pi-autoresearch",
+      "homepage": "https://github.com/davebcn87/pi-autoresearch",
+      "summary": "MIT Pi extension that runs an autonomous try, measure, keep loop against any metric you can script, such as test time or bundle size.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/davebcn87/pi-autoresearch",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "track": "agent-skills-and-plugins",
+      "openness": "open-source",
+      "license": "MIT",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "You specify a metric to optimise, a command that measures it and the files in scope; it requires the Pi coding agent.",
+          "url": "https://github.com/davebcn87/pi-autoresearch",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "application",
+          "value": "Run /skill:autoresearch-create to configure the goal; the agent edits, benchmarks and logs each experiment; /skill:autoresearch-finalize turns kept experiments into reviewable branches.",
+          "url": "https://github.com/davebcn87/pi-autoresearch",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Unattended loops consume model tokens continuously; the loop auto-commits every experiment on its own branch, and the finalize step regroups the kept ones into independent branches for review.",
+          "url": "https://github.com/davebcn87/pi-autoresearch",
+          "checked": "2026-09-02"
+        }
+      ],
+      "links": {
+        "repository": "https://github.com/davebcn87/pi-autoresearch"
+      },
+      "linksChecked": "2026-09-02"
+    },
+    {
+      "kind": "map-only",
+      "id": "pi-coding-agent",
+      "name": "Pi",
+      "homepage": "https://pi.dev/",
+      "summary": "MIT-licensed local terminal coding-agent CLI that you extend with packages and run against your own model providers.",
+      "cost": "free",
+      "added": "2026-08-13",
+      "costEvidence": {
+        "url": "https://github.com/earendil-works/pi/blob/main/LICENSE",
+        "checked": "2026-08-13"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "The CLI is standing MIT software. npm package names moved from @mariozechner to @earendil-works; provider catalogs and extensions keep changing.",
+      "links": {
+        "documentation": "https://pi.dev/docs/latest",
+        "repository": "https://github.com/earendil-works/pi",
+        "community": "https://discord.com/invite/nKXTsAcmbT",
+        "security": "https://github.com/earendil-works/pi/blob/main/SECURITY.md"
+      },
+      "linksChecked": "2026-08-13",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install the MIT-licensed CLI. Useful runs need a supported Node or release binary plus credentials for at least one listed model provider, or a local Ollama model.",
+          "url": "https://pi.dev/",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "application",
+          "value": "Install @earendil-works/pi-coding-agent from npm with ignore-scripts, or build from the GitHub source archive. No product account is required.",
+          "url": "https://github.com/earendil-works/pi",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "benefit",
+          "value": "The CLI provides interactive, print, RPC and SDK modes, session trees, compaction, skills, prompt templates and TypeScript extensions. Model access is whatever you configure.",
+          "url": "https://pi.dev/",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Hosted providers keep their own prices, rate limits, regions and terms. Pi documents no built-in permission system; default runs use the launching user's filesystem and network rights.",
+          "url": "https://github.com/earendil-works/pi",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers the harness only. Prompts, code and tool output go to the selected model and any installed packages. New issues from new contributors are auto-closed until maintainers review them.",
+          "url": "https://github.com/earendil-works/pi/blob/main/CONTRIBUTING.md",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing software with no enrollment deadline. Package names, providers and extension APIs can change independently of any cohort calendar.",
+          "url": "https://github.com/earendil-works/pi",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "region",
+          "value": "The client runs locally. Prompts and context go wherever the selected model, OAuth provider or installed package processes them. No residence gate is published for the CLI itself.",
+          "url": "https://pi.dev/",
+          "checked": "2026-08-13"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 94153,
+        "evidence": {
+          "url": "https://github.com/earendil-works/pi",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "plandex",
+      "name": "Plandex",
+      "homepage": "https://github.com/plandex-ai/plandex",
+      "summary": "MIT plan-first terminal coding agent for large multi-file tasks. Hosted cloud is wound down; self-host remains the standing route.",
+      "cost": "free",
+      "added": "2026-08-13",
+      "costEvidence": {
+        "url": "https://github.com/plandex-ai/plandex/blob/main/LICENSE",
+        "checked": "2026-08-13"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "The self-hosted and local-mode route is MIT software, but the repository has had no push since October 3, 2025; the hosted Plandex Cloud is wound down and accepts no new users.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/plandex-ai/plandex/commits/main",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "repository": "https://github.com/plandex-ai/plandex",
+        "community": "https://discord.gg/plandex-ai"
+      },
+      "linksChecked": "2026-08-13",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may clone or install the MIT CLI and self-hosted server. Windows is documented only via WSL; the README says the Windows CMD prompt and PowerShell are unsupported.",
+          "url": "https://github.com/plandex-ai/plandex",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "application",
+          "value": "The README publishes a one-line install script and a local-mode Docker path. No new Plandex Cloud accounts are accepted.",
+          "url": "https://github.com/plandex-ai/plandex",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "benefit",
+          "value": "The CLI plans and applies multi-file edits in a review sandbox, with a REPL, project maps and optional automatic command debugging. Context handling is documented up to a 2M-token effective window in the default model pack.",
+          "url": "https://github.com/plandex-ai/plandex",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting needs Docker or your own server plus API keys for OpenRouter or another listed model provider. A Claude Pro or Max subscription can be connected for Anthropic models.",
+          "url": "https://github.com/plandex-ai/plandex",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers the software only. Prompts and repository context go to whichever model provider you configure. Hosted-cloud reliability is no longer offered to new users.",
+          "url": "https://github.com/plandex-ai/plandex/blob/main/LICENSE",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing self-hosted software with no enrollment deadline. docs.plandex.ai and plandex.ai did not resolve from this environment on 2026-08-13; treat GitHub as the inspectable source until those hosts recover.",
+          "url": "https://github.com/plandex-ai/plandex",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "region",
+          "value": "The client and optional server run where you install them. Prompts go wherever the selected model provider processes them. No residence gate is published for the software itself.",
+          "url": "https://github.com/plandex-ai/plandex",
+          "checked": "2026-08-13"
+        }
+      ],
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "rtk-rust-token-killer",
+      "name": "RTK (Rust Token Killer)",
+      "homepage": "https://github.com/rtk-ai/rtk",
+      "summary": "Apache-2.0 Rust CLI proxy that compresses git, test and build output before it enters a coding agent's context, hooked in via Claude Code and other agents.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/rtk-ai/rtk",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "track": "agent-skills-and-plugins",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "rtk init --global installs a PreToolUse hook in Claude Code that rewrites shell commands to rtk equivalents so output is compressed before it reaches the model; init flags exist for other agents.",
+          "url": "https://github.com/rtk-ai/rtk",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "The README claims 60–90% fewer tokens on common development commands and says this measures output reduction rather than direct bill reduction; token counts are estimated as bytes divided by four.",
+          "url": "https://github.com/rtk-ai/rtk",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The README lists Claude Code, GitHub Copilot, Cursor, Gemini CLI, Codex, Windsurf, Cline, OpenCode, Pi and others as supported; macOS, Linux and Windows binaries.",
+          "url": "https://github.com/rtk-ai/rtk",
+          "checked": "2026-09-01"
+        }
+      ],
+      "links": {
+        "repository": "https://github.com/rtk-ai/rtk"
+      },
+      "linksChecked": "2026-09-02"
+    },
+    {
+      "kind": "map-only",
+      "id": "superpowers",
+      "name": "Superpowers",
+      "homepage": "https://github.com/obra/superpowers",
+      "summary": "MIT skills library and workflow for coding agents that has the agent brainstorm, plan and test before it writes code.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/obra/superpowers",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "track": "agent-skills-and-plugins",
+      "openness": "open-source",
+      "license": "MIT",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Install in Claude Code with /plugin install superpowers@claude-plugins-official; the README also documents installs for Codex, Cursor, Devin CLI, Factory Droid, Gemini CLI, GitHub Copilot CLI, OpenCode, Pi and Hermes Agent.",
+          "url": "https://github.com/obra/superpowers",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Ships skills for brainstorming, planning, test-driven development, systematic debugging, Git worktree management, code review and subagent-driven development.",
+          "url": "https://github.com/obra/superpowers",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs an existing coding agent and its model access; Superpowers is instructions and skills, not a model or an agent.",
+          "url": "https://github.com/obra/superpowers",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT-licensed and free to use; paid enterprise support is offered separately through Prime Radiant.",
+          "url": "https://github.com/obra/superpowers",
+          "checked": "2026-09-01"
+        }
+      ],
+      "links": {
+        "repository": "https://github.com/obra/superpowers"
+      },
+      "linksChecked": "2026-09-02"
+    },
+    {
+      "kind": "map-only",
+      "id": "swe-agent",
+      "name": "SWE-agent (maintenance-only)",
+      "homepage": "https://swe-agent.com/",
+      "summary": "Maintenance-only MIT research agent that uses a selected language model and sandbox to attempt repository issues and related coding tasks.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/SWE-agent/SWE-agent/blob/main/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "retired",
+      "lifecycleNote": "The project's README says mini-SWE-agent has superseded SWE-agent and recommends using it instead going forward; this repository is maintenance-only.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/SWE-agent/SWE-agent",
+        "checked": "2026-09-23"
+      },
+      "replacedBy": "mini-swe-agent",
+      "links": {
+        "documentation": "https://swe-agent.com/latest/",
+        "repository": "https://github.com/SWE-agent/SWE-agent",
+        "changelog": "https://github.com/SWE-agent/SWE-agent/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may use the MIT-licensed software with Python 3.11+, a permitted repository and a compatible model. Model, benchmark, target-code and provider terms remain separate.",
+          "url": "https://github.com/SWE-agent/SWE-agent/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Clone and install the source, configure a model and repository, and normally start a Docker execution backend. Optional cloud execution and GUI dependencies are separately provisioned.",
+          "url": "https://swe-agent.com/latest/installation/source/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "SWE-agent lets a selected model inspect and edit repositories, execute tools and attempt issue resolution or batches; generated patches and benchmark results require human validation.",
+          "url": "https://swe-agent.com/latest/usage/hello_world/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply model access or local inference, API keys, Docker or cloud capacity, repository permission, storage and network. No model balance, GitHub access or compute quota is included.",
+          "url": "https://swe-agent.com/latest/usage/hello_world/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Tools commonly expose Bash and file operations and can receive selected environment variables. Isolate untrusted code and secrets, restrict network and permissions, and review every change.",
+          "url": "https://swe-agent.com/latest/config/tools/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no enrollment deadline. The project is maintenance-only and superseded; v1.1.0 was the latest tagged release, so pin a known configuration and dependencies.",
+          "url": "https://github.com/SWE-agent/SWE-agent/releases/tag/v1.1.0",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The source project states no residence or institution gate. GitHub, model providers, cloud execution, export controls, repository policies and local law can restrict use.",
+          "url": "https://github.com/SWE-agent/SWE-agent",
+          "checked": "2026-08-10"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 20087,
+        "evidence": {
+          "url": "https://github.com/SWE-agent/SWE-agent",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "research-and-reference-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "t3-code",
+      "name": "T3 Code",
+      "homepage": "https://t3.codes/",
+      "summary": "MIT-licensed desktop and remote control surface for orchestrating locally installed Codex, Claude Code, Cursor, Grok, and OpenCode agents.",
+      "cost": "free",
+      "added": "2026-08-08",
+      "costEvidence": {
+        "url": "https://t3.codes/",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "documentation": "https://github.com/pingdotgg/t3code/tree/main/docs",
+        "repository": "https://github.com/pingdotgg/t3code",
+        "community": "https://discord.gg/jn4EGJjrvv",
+        "changelog": "https://github.com/pingdotgg/t3code/releases",
+        "security": "https://t3.codes/security-policy",
+        "privacy": "https://t3.codes/privacy-policy"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "T3 Code itself is free and open source. Use requires at least one supported coding agent already installed and authenticated on the user's computer.",
+          "url": "https://t3.codes/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "benefit",
+          "value": "One surface can orchestrate Claude Code, Codex, OpenCode, Cursor, and Grok, switch harnesses during a thread, and expose locally running agents through desktop, web, and mobile clients.",
+          "url": "https://t3.codes/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "application",
+          "value": "Run the local web app with npx, download a desktop release, or use the documented winget, Homebrew, and Arch Linux package routes.",
+          "url": "https://github.com/pingdotgg/t3code",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The npx route requires a supported Node.js version. Every route requires at least one supported provider CLI and its own authenticated account or subscription.",
+          "url": "https://github.com/pingdotgg/t3code",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "The project describes itself as very early, warns users to expect bugs, and says it is mostly not accepting contributions beyond possible small fixes.",
+          "url": "https://github.com/pingdotgg/t3code",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing software with no application deadline. Release v0.0.32 was published on 7 August 2026; versions and supported providers can change.",
+          "url": "https://github.com/pingdotgg/t3code/releases",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "region",
+          "value": "The latest release publishes macOS, Windows, and Linux artifacts. Mobile companion availability follows the linked Apple and Google stores.",
+          "url": "https://github.com/pingdotgg/t3code/releases",
+          "checked": "2026-08-08"
+        }
+      ],
+      "track": "multi-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "trae-agent",
+      "name": "Trae Agent",
+      "homepage": "https://github.com/bytedance/trae-agent",
+      "summary": "ByteDance MIT research CLI for software-engineering tasks. You clone it, add a provider key, and run trae-cli locally or in Docker.",
+      "cost": "free",
+      "added": "2026-08-13",
+      "costEvidence": {
+        "url": "https://github.com/bytedance/trae-agent/blob/main/LICENSE",
+        "checked": "2026-08-13"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "No push since February 5, 2026, although the README still says the project is being actively developed. MIT research software; this CLI is not the Trae editor.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/bytedance/trae-agent/commits/main",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "repository": "https://github.com/bytedance/trae-agent",
+        "community": "https://discord.gg/VwaQ4ZBHvC"
+      },
+      "linksChecked": "2026-08-13",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may clone the MIT repository. Useful runs need Python 3.12 or newer, uv, and an API key for a listed provider such as OpenAI, Anthropic, Gemini, OpenRouter, Doubao or Ollama.",
+          "url": "https://github.com/bytedance/trae-agent",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "application",
+          "value": "Clone the repository, run uv sync --all-extras, copy trae_config.yaml.example to trae_config.yaml, add keys, then run trae-cli. Docker image, container-id and Dockerfile modes are also documented.",
+          "url": "https://github.com/bytedance/trae-agent",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "benefit",
+          "value": "The CLI runs natural-language software tasks with file-edit, bash and sequential-thinking tools, an interactive mode, and optional trajectory logs. MCP servers can be added in the YAML config.",
+          "url": "https://github.com/bytedance/trae-agent",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Hosted providers keep their own prices and regions. Docker modes need a working Docker install. The config file is gitignored so keys stay local.",
+          "url": "https://github.com/bytedance/trae-agent",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers the software only. Prompts and repository context go to the selected provider. The README presents the project as a research-friendly architecture rather than a finished product.",
+          "url": "https://github.com/bytedance/trae-agent/blob/main/LICENSE",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing software with no enrollment deadline. Tools, providers and the YAML schema can change while the project is under active development.",
+          "url": "https://github.com/bytedance/trae-agent",
+          "checked": "2026-08-13"
+        },
+        {
+          "kind": "region",
+          "value": "The client runs locally or in a Docker container you choose. Prompts go wherever the selected provider processes them. No residence gate is published for the CLI itself.",
+          "url": "https://github.com/bytedance/trae-agent",
+          "checked": "2026-08-13"
+        }
+      ],
+      "track": "research-and-reference-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "warp",
+      "name": "Warp",
+      "homepage": "https://www.warp.dev/",
+      "summary": "AGPL desktop terminal and agent environment combining local shell workflows, BYOK model access and metered vendor-hosted agents for individuals and teams.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.warp.dev/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "pricing": "https://www.warp.dev/pricing",
+        "documentation": "https://docs.warp.dev/",
+        "repository": "https://github.com/warpdotdev/warp",
+        "community": "https://docs.warp.dev/support-and-community",
+        "status": "https://status.warp.dev/",
+        "privacy": "https://www.warp.dev/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "AGPL-3.0-only",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "skills": [
+        "prompting-and-context",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Install the desktop client; account and plan requirements depend on cloud synchronization, hosted AI and team features.",
+          "url": "https://docs.warp.dev/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Use the local terminal normally, invoke agents for code tasks, or configure a supported BYOK or custom OpenAI-compatible endpoint.",
+          "url": "https://www.warp.dev/blog/bring-your-own-inference-to-warp",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "The local terminal, blocks and shell commands remain available without consuming hosted AI credits.",
+          "url": "https://docs.warp.dev/support-and-community/plans-and-billing/credits",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Free hosted AI has bounded monthly usage; Build and Business use variable credits and can require top-ups.",
+          "url": "https://www.warp.dev/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "BYOK requires external model access and provider billing; cloud agents use Warp-hosted compute and data processing.",
+          "url": "https://www.warp.dev/blog/bring-your-own-inference-to-warp",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 64388,
+        "evidence": {
+          "url": "https://github.com/warpdotdev/warp",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "desktop-agent-environments"
+    },
+    {
+      "kind": "map-only",
+      "id": "conductor",
+      "name": "Conductor",
+      "homepage": "https://www.conductor.build/",
+      "summary": "Mac workspace for running coding agents in parallel. Closed to new users since November 4, 2026; the local app is maintained until early 2027.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.conductor.build/announcement",
+        "checked": "2026-11-11"
+      },
+      "costNote": "Existing users only: no new sign-ups, downloads or paid upgrades since November 4, 2026. Existing Pro users keep Pro features at no charge.",
+      "lifecycle": "check",
+      "lifecycleNote": "New users can no longer sign up or download the app (since November 4, 2026, when Conductor announced it is joining Meta). Conductor Cloud is read-only from November 13 and shuts down on November 20, 2026. The local Mac app keeps working for existing users, with new models and critical bug fixes until early 2027.",
+      "lifecycleEvidence": {
+        "url": "https://www.conductor.build/announcement",
+        "checked": "2026-11-11"
+      },
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://www.conductor.build/docs",
+        "privacy": "https://www.conductor.build/privacy",
+        "security": "https://www.conductor.build/docs/reference/security-and-permissions"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "designing-ai-boundaries",
+        "git-and-version-control"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Only existing users: new users can no longer sign up for Conductor or download the app. It runs on a Mac.",
+          "url": "https://www.conductor.build/announcement",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install Conductor, connect a repository and authenticate one or more supported coding-agent subscriptions or API keys.",
+          "url": "https://www.conductor.build/docs",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Existing users can keep running parallel local agents. Cloud workspaces become read-only on November 13 and are deleted from November 20, 2026; transfer them to local or export the data first.",
+          "url": "https://www.conductor.build/announcement",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Agent subscriptions, model usage, repository permissions and review of merged changes remain user or team responsibilities.",
+          "url": "https://www.conductor.build/docs/reference/security-and-permissions",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Local sessions keep source on the device or selected provider path; cloud sessions store code, chat and logs on Conductor infrastructure.",
+          "url": "https://www.conductor.build/docs/reference/privacy",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "deadline",
+          "value": "Conductor Cloud shuts down on November 20, 2026 and its user data is then deleted. The local app receives new models and critical bug fixes until early 2027; no exact end date is published.",
+          "url": "https://www.conductor.build/announcement",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "multi-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "traycer",
+      "name": "Traycer",
+      "homepage": "https://traycer.ai/",
+      "summary": "MIT-licensed planning and agent interface with a free bring-your-own-agent route plus paid synchronized and hosted-inference tiers.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://traycer.ai/pricing",
+        "checked": "2026-08-12"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.traycer.ai/",
+        "pricing": "https://traycer.ai/pricing",
+        "repository": "https://github.com/traycerai/traycer"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The free BYOA plan uses supported agent subscriptions or keys supplied by the user; hosted Traycer credits belong to paid tiers.",
+          "url": "https://traycer.ai/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Install Traycer, connect a repository and select a supported external agent or a Traycer-hosted model route.",
+          "url": "https://docs.traycer.ai/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Traycer structures plans and implementation work, coordinates agent sessions and can synchronize artifacts across devices on paid tiers.",
+          "url": "https://traycer.ai/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "BYOA users supply provider accounts, usage entitlement and repository permissions; hosted routes consume plan credits.",
+          "url": "https://docs.traycer.ai/account/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Monthly hosted credits reset while purchased bundles have separate rules; privacy settings and selected providers determine prompt and analytics handling.",
+          "url": "https://docs.traycer.ai/account/pricing",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "multi-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "probity",
+      "name": "Probity (formerly TDD Guard)",
+      "homepage": "https://github.com/nizos/probity",
+      "summary": "MIT hook for Claude Code, Codex and Copilot CLI that blocks an agent from writing code before a failing test or breaking rules you set.",
+      "cost": "free",
+      "costNote": "AI-checked rules reuse your agent's own login and add model turns; pattern rules add none.",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/nizos/probity",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "repository": "https://github.com/nizos/probity",
+        "documentation": "https://github.com/nizos/probity/blob/main/docs/setup.md"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "ai-agents"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "designing-ai-boundaries"
+      ],
+      "track": "agent-skills-and-plugins",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Checks every file write and shell command before it runs; the built-in enforceTdd rule demands a failing test first, minimal code to pass it, and refactoring on green, and tells the agent the next allowed step.",
+          "url": "https://github.com/nizos/probity",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "npm install -D @nizos/probity (or -g for non-Node projects), add probity.config.ts, then wire it in: a two-command plugin install in Claude Code, or a PreToolUse hook entry for Codex and Copilot CLI.",
+          "url": "https://github.com/nizos/probity/blob/main/docs/setup.md",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Node.js and npm to run the hook. It reads the agent's session transcript, so it works with any language and test runner the agent can use, with no per-framework reporter.",
+          "url": "https://github.com/nizos/probity",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Successor to TDD Guard (Claude Code only): the TDD Guard README says it grew into Probity, points new projects there, and says TDD Guard remains maintained for projects that rely on it.",
+          "url": "https://github.com/nizos/tdd-guard",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "letta-code",
+      "name": "Letta Code",
+      "homepage": "https://github.com/letta-ai/letta-code",
+      "summary": "Apache-2.0 agent harness with a CLI and desktop app whose agents keep memory between sessions; Letta Cloud is the default, with a local mode.",
+      "cost": "free",
+      "costNote": "The harness is free; model keys and the Letta Cloud backend carry their own plans and billing.",
+      "costEvidence": {
+        "url": "https://github.com/letta-ai/letta-code",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/letta-ai/letta-code"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "npm install -g @letta-ai/letta-code, then run letta in a project. Letta Cloud is the default; on first launch you can proceed locally instead, and letta backend local makes that the default.",
+          "url": "https://github.com/letta-ai/letta-code",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Run /connect to add your own model keys (OpenAI, Anthropic, a Z.ai coding plan and others) and /model to switch models.",
+          "url": "https://github.com/letta-ai/letta-code",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "benefit",
+          "value": "Agents keep memory and identity between sessions, track their context in git and can rewrite their own memory, skills and prompts over time.",
+          "url": "https://github.com/letta-ai/letta-code",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0; release v0.32.18 was published on 2026-09-23. Remote computers and shared secrets need a Letta sign-in.",
+          "url": "https://github.com/letta-ai/letta-code",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "bmad-method",
+      "name": "BMAD Method",
+      "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "summary": "MIT agile workflow for coding agents that takes a project from planning to implementation with specialised agent roles and durable context.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/bmad-code-org/BMAD-METHOD/blob/main/LICENSE",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/bmad-code-org/BMAD-METHOD"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-agents",
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "plan-before-you-build"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Install with npx skills add bmad-code-org/BMAD-METHOD, or from the Claude Code and Codex plugin marketplaces.",
+          "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs a coding agent that supports skills, and the uv package manager; BMAD supplies workflows and prompts, not a model.",
+          "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licensed; the licence file adds that BMad and BMAD-METHOD are trademarks of BMad Code, LLC.",
+          "url": "https://github.com/bmad-code-org/BMAD-METHOD/blob/main/LICENSE",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 53373,
+        "evidence": {
+          "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "agent-skills-and-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "archon-coding-workflows",
+      "name": "Archon",
+      "homepage": "https://github.com/coleam00/Archon",
+      "summary": "MIT workflow engine for coding agents with YAML flows, approval gates, isolated worktrees, CLI and web UI, and 19 bundled workflows.",
+      "cost": "free",
+      "added": "2026-08-08",
+      "costEvidence": {
+        "url": "https://github.com/coleam00/Archon",
+        "checked": "2026-08-08"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://archon.diy/docs",
+        "repository": "https://github.com/coleam00/Archon",
+        "community": "https://github.com/coleam00/Archon/discussions"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The MIT-licensed source, documentation and release downloads are public. Running workflows requires a supported local environment and separately configured coding-agent and model access.",
+          "url": "https://github.com/coleam00/Archon",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "benefit",
+          "value": "Archon executes reusable YAML workflows that mix deterministic and AI nodes, loops, approval gates and artifacts. It ships 19 workflows and exposes a CLI, web interface and optional remote adapters.",
+          "url": "https://archon.diy/docs",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "application",
+          "value": "Install a published binary or clone the repository, complete setup, choose or author a YAML workflow, then run it through the CLI or web interface with a supported coding agent.",
+          "url": "https://archon.diy/docs",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Full source setup documents Bun, GitHub CLI and a compatible agent client such as Claude Code, Codex or Pi. Provider credentials, repositories and any deployment services remain separately governed.",
+          "url": "https://github.com/coleam00/Archon",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing open-source project with no application deadline; the repository was active on 7 August 2026. Releases, bundled workflows and integrations can change independently.",
+          "url": "https://github.com/coleam00/Archon",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "region",
+          "value": "Documentation is in English and the project is self-hosted. Supported operating systems, agent availability, provider access and remote-channel services can vary by location and environment.",
+          "url": "https://archon.diy/docs",
+          "checked": "2026-08-08"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 23235,
+        "evidence": {
+          "url": "https://github.com/coleam00/Archon",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "multi-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "claude-plugins-official",
+      "name": "Claude Code Plugins Directory",
+      "homepage": "https://github.com/anthropics/claude-plugins-official",
+      "summary": "Anthropic's plugin marketplace for Claude Code, listing its own plugins and approved partner and community ones, installable from inside the agent.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/anthropics/claude-plugins-official",
+        "checked": "2026-09-25"
+      },
+      "added": "2026-09-25",
+      "lifecycle": "open",
+      "track": "agent-skills-and-plugins",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "repository": "https://github.com/anthropics/claude-plugins-official"
+      },
+      "linksChecked": "2026-09-25",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The marketplace file listed 314 plugins when checked: 38 maintained by Anthropic in /plugins, 14 partner or community plugins in /external_plugins, and about 260 pulled from partners' own repositories, such as Google's, SAP's and AWS's.",
+          "url": "https://github.com/anthropics/claude-plugins-official",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Install with '/plugin install {plugin-name}@claude-plugins-official' or browse under /plugin > Discover in Claude Code; each plugin carries its own licence.",
+          "url": "https://github.com/anthropics/claude-plugins-official",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Anthropic warns that it does not control what MCP servers, files or other software plugins include, so trust a plugin before installing or updating it.",
+          "url": "https://github.com/anthropics/claude-plugins-official",
+          "checked": "2026-09-25"
+        }
+      ],
+      "costNote": "The directory is free; installing a plugin needs Claude Code, which requires a Pro, Max, Team, Enterprise or Console account.",
+      "sharesDomainWith": [
+        "map-only:anthropic-api-fundamentals",
+        "map-only:anthropic-prompt-evaluations-course",
+        "map-only:claude-cookbooks",
+        "/docs/learn/external-guides/anthropic-prompt-engineering-tutorial",
+        "map-only:anthropic-skills-repository"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "github-copilot-app",
+      "name": "GitHub Copilot app",
+      "homepage": "https://github.com/features/ai/github-app",
+      "summary": "GitHub's desktop app that runs several Copilot agent sessions at once, each in its own git worktree or a cloud sandbox, from an issue to a merged pull request.",
+      "cost": "free-tier",
+      "added": "2026-10-16",
+      "costEvidence": {
+        "url": "https://docs.github.com/en/copilot/get-started/plans",
+        "checked": "2026-10-22"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app",
+        "pricing": "https://docs.github.com/en/copilot/get-started/plans",
+        "repository": "https://github.com/github/app",
+        "changelog": "https://github.com/github/app/releases",
+        "security": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes"
+      },
+      "linksChecked": "2026-10-16",
+      "sharesDomainWith": [
+        "/docs/tools/editors/github-copilot",
+        "map-only:github-spark"
+      ],
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "git-and-version-control",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "All Copilot plans include the app. Copilot Free costs nothing, with an allowance of GitHub AI Credits, limited agent use and automatic model selection only, and is only for individuals who do not get Copilot through an organization; Pro is $10 a month.",
+          "url": "https://docs.github.com/en/copilot/get-started/plans",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "application",
+          "value": "Download it for Windows (x64 or Arm), macOS (Apple silicon or Intel) or Linux from GitHub's app repository, whose README lists Git and a Copilot plan (any plan, Free and Student included) as prerequisites. With a Copilot account, GitHub may collect usage and conversation data.",
+          "url": "https://github.com/github/app",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Sessions can each get their own git worktree and branch, or run in a cloud sandbox, so several run in parallel. You pick Interactive, Plan or Autopilot mode, can start from an issue, and review, check CI and merge the pull request in the app; MCP servers and skills plug in.",
+          "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You must sign in with a GitHub account, but need no Copilot plan if you add your own model provider: OpenAI, Azure OpenAI, Microsoft Foundry, Anthropic, Ollama, Foundry Local, LM Studio or any OpenAI-compatible endpoint. This bring-your-own-key support is in public preview.",
+          "url": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/use-byok-models",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Local sandboxing is off by default, so until you turn it on, commands the agent runs have the same access as your user account. It costs nothing extra; cloud sandboxes are in public preview and billed by usage for compute, memory and snapshot storage.",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing software with no sign-up deadline. Version 1.0.0 came out on 2026-06-17 and v1.1.30 on 2026-10-16; plan access and preview features can change.",
+          "url": "https://github.com/github/app/releases",
+          "checked": "2026-10-16"
+        }
+      ],
+      "track": "desktop-agent-environments"
+    },
+    {
+      "kind": "map-only",
+      "id": "jetbrains-air",
+      "name": "JetBrains Air",
+      "homepage": "https://www.jetbrains.com/air/ides/",
+      "summary": "JetBrains IDE plugin for running Claude Agent, Codex, Junie, Copilot, OpenCode or any ACP agent side by side, with every session tracked in one place.",
+      "cost": "freemium",
+      "added": "2026-10-16",
+      "costEvidence": {
+        "url": "https://www.jetbrains.com/air/ides/",
+        "checked": "2026-10-16"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "Public preview: JetBrains calls the plugin an experiment and ships updates roughly every week; cloud runs are still rolling out, and Air Teams is in early access.",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://www.jetbrains.com/help/air-ides/air-overview.html"
+      },
+      "linksChecked": "2026-10-16",
+      "sharesDomainWith": [
+        "/docs/opportunities/students/jetbrains-student-pack",
+        "/docs/tools/editors/jetbrains-ai",
+        "map-only:jetbrains-course-creators-program",
+        "map-only:jetbrains-internships",
+        "map-only:jetbrains-non-commercial-ide-licences",
+        "map-only:jetbrains-open-source-development-licence",
+        "map-only:jetbrains-teacher-pack",
+        "map-only:junie"
+      ],
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "git-and-version-control",
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The plugin is available in JetBrains IDEs except Android Studio and needs no separate license or login until you authorize an agent. In 2026.2 IDEs you install it from JetBrains Marketplace; 2026.3 EAP builds bundle it.",
+          "url": "https://www.jetbrains.com/help/air-ides/air-overview.html",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "application",
+          "value": "A session runs on your machine by default. You can start or fork one in a temporary Git worktree so its changes stay apart until you cherry-pick its commits; cloud runs, in a temporary clone of your remote repository, need your organization to provide them.",
+          "url": "https://www.jetbrains.com/help/air-ides/air-start-a-new-session.html",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "It runs Claude Agent, Codex, Junie, Copilot, OpenCode, Gemini and other agents that connect over ACP, tracks several projects' sessions, changed files and outgoing commits in one place, and lets you comment on diff lines for the agent to act on.",
+          "url": "https://www.jetbrains.com/air/ides/",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Each agent needs an authorization source, which also decides the bill: its own login, a provider you add with an API key, or JetBrains AI (for Claude Agent, Codex and Junie). A Claude subscription runs Claude Code in the terminal view, not Claude Agent in chat.",
+          "url": "https://www.jetbrains.com/help/air-ides/air-configure-authorization.html",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "A JetBrains AI subscription is optional, except that it is currently required for cloud runs. JetBrains AI credits are billed at public API rates, and Junie's Lite configuration is free for a limited time with a JetBrains account.",
+          "url": "https://www.jetbrains.com/air/ides/",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "deadline",
+          "value": "JetBrains' October 2, 2026 Junie Lite post says every JetBrains account, free ones included, can use the Lite tier (today Qwen 3.6 27B, hosted by JetBrains) in Air and Junie CLI and that it isn't a trial, but its footnote says the offer is valid until December 31, 2026.",
+          "url": "https://junie.jetbrains.com/blog/junie-lite/",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "region",
+          "value": "The plugin is distributed without geographic restrictions, but JetBrains AI cannot be an authorization source in China. With a third-party subscription your code goes straight to that provider, not through JetBrains.",
+          "url": "https://www.jetbrains.com/help/air-ides/air-overview.html",
+          "checked": "2026-10-16"
+        }
+      ],
+      "track": "multi-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "minimax-code-cli",
+      "name": "MiniMax Code CLI",
+      "homepage": "https://github.com/MiniMax-AI/minimax-code",
+      "summary": "MiniMax's MIT terminal coding agent (mcode), with headless and ACP modes, run on a MiniMax account or your own OpenAI- or Anthropic-compatible key.",
+      "cost": "free",
+      "costNote": "The MIT client is free; MiniMax-hosted models need a paid M Plan or API credits, and other hosted providers bill you.",
+      "added": "2026-10-16",
+      "costEvidence": {
+        "url": "https://github.com/MiniMax-AI/minimax-code/blob/main/LICENSE",
+        "checked": "2026-10-16"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "Standing MIT software in source preview: the GitHub source can trail the published npm package. MiniMax's hosted plans change on their own; Token Plan, which the README still names, is no longer sold to new buyers.",
+      "links": {
+        "documentation": "https://agent.minimax.io/docs/cli/quick-start",
+        "repository": "https://github.com/MiniMax-AI/minimax-code",
+        "changelog": "https://github.com/MiniMax-AI/minimax-code/releases",
+        "security": "https://github.com/MiniMax-AI/minimax-code/blob/main/SECURITY.md"
+      },
+      "linksChecked": "2026-10-16",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install the CLI. Editing code needs a MiniMax account with available credits or your own model API in the OpenAI or Anthropic format, self-hosted endpoints included, and the README warns that model calls may incur charges. Your own key needs no MiniMax login.",
+          "url": "https://github.com/MiniMax-AI/minimax-code",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install with MiniMax's official script on macOS, Linux or WSL, its PowerShell script on Windows, or npm (@minimax-ai/code) with Node.js 22.19+, 24.2+, 25 or 26; the one-command installer does not support Alpine or musl Linux. Then run mcode in your project.",
+          "url": "https://github.com/MiniMax-AI/minimax-code",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "It edits files and runs commands and tests under permissions and sandboxing, plans, resumes sessions, and uses subagents, skills, plugins and MCP. mcode exec runs it headless for scripts and CI, and mcode acp serves ACP editors. The desktop app's source is not published.",
+          "url": "https://github.com/MiniMax-AI/minimax-code",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "MiniMax-hosted models are paid through an M Plan subscription, at regular prices of $22 (Go), $55 (Explore) and $132 (Build) a month, or a pay-as-you-go MiniMax API key; other providers keep their own prices.",
+          "url": "https://platform.minimax.io/docs/m-plan/monthly-offer",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "First-party code defaults to MIT, but third-party parts keep their own licenses (the bundled sandbox runtime is Apache-2.0), and MiniMax says the root license is not a statement that every file or bundled component is MIT-licensed.",
+          "url": "https://github.com/MiniMax-AI/minimax-code/blob/main/LICENSE-STATUS.md",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "region",
+          "value": "MiniMax sign-in uses separate mainland China and Global accounts: mcode login for mainland China and mcode login --region global for Global, completed in your browser.",
+          "url": "https://agent.minimax.io/docs/cli/quick-start",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing software with no sign-up deadline. The first GitHub release, v0.5.0, came out on 2026-09-20 and v0.6.5 on 2026-10-09.",
+          "url": "https://github.com/MiniMax-AI/minimax-code/releases",
+          "checked": "2026-10-16"
+        }
+      ],
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "muse-code",
+      "name": "Muse Code",
+      "homepage": "https://dev.meta.ai/products/muse-code",
+      "summary": "Meta's coding agent for the terminal and CI, built for its Muse Spark models and paid by monthly subscription or per-token API use.",
+      "cost": "paid",
+      "added": "2026-10-16",
+      "costEvidence": {
+        "url": "https://dev.meta.ai/products/muse-code",
+        "checked": "2026-10-16"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "local",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://dev.meta.ai/docs/muse-code",
+        "changelog": "https://dev.meta.ai/docs/muse-code/changelog",
+        "security": "https://dev.meta.ai/docs/muse-code/permissions"
+      },
+      "linksChecked": "2026-10-16",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Subscribing needs a Meta Account and a Meta Model API account, and you must be 18 or the age of majority in your country; benefits and availability may vary by region. Plans default to Contributor mode, which trades more usage for letting Meta train on your content.",
+          "url": "https://dev.meta.ai/docs/muse-code/subscriptions",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install the native muse binary with Meta's one-line script on macOS and Linux or its PowerShell script on Windows, run muse in a project, choose whether to trust the workspace, then sign in through the browser or paste an API key. CI runs use META_API_KEY.",
+          "url": "https://dev.meta.ai/docs/muse-code",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "One binary runs an interactive terminal session, with approvals and an OS sandbox on from the first run, or muse exec for scripts and CI; muse serve and a TypeScript SDK let your own program drive sessions. Subagents, skills, hooks and MCP extend it.",
+          "url": "https://dev.meta.ai/docs/muse-code",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Subscriptions cost $5 a month (Everyday Usage, 10 to 50 prompts every 5 hours), $15 (High, 5x), $50 (Power, 20x) or $200 (Maximum, 80x); the same page lists per-token model prices for API use. No free plan is listed.",
+          "url": "https://dev.meta.ai/products/muse-code",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Meta's terms treat subscriptions as Contributor services by default: Meta may train on their content, and you must not send them sensitive, confidential or personal information, including code you must keep confidential. Switching to Standard services covers only later content.",
+          "url": "https://dev.meta.ai/legal/terms-of-service",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "region",
+          "value": "Meta's policy says its Model API services are not available in all jurisdictions and bars use from listed territories, among them China (Hong Kong and Macau included), Pakistan, Ethiopia, Iran, Iraq, Russia and Venezuela.",
+          "url": "https://dev.meta.ai/legal/geographic-use-policy",
+          "checked": "2026-10-16"
+        }
+      ],
+      "track": "terminal-coding-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "zcode",
+      "name": "ZCode (Z.ai)",
+      "homepage": "https://zcode.z.ai/",
+      "summary": "Z.ai's desktop app for coding with GLM agents, several at a time, on macOS, Windows and Linux, connected to a GLM Coding Plan or an API key.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://zcode.z.ai/en/docs/configuration",
+        "checked": "2026-11-01"
+      },
+      "costNote": "Needs a GLM Coding Plan or an API key; new BigModel accounts get a 5-day token trial, not an ongoing allowance.",
+      "lifecycle": "open",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://zcode.z.ai/en/docs/install",
+        "changelog": "https://zcode.z.ai/en/changelog"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Desktop builds for macOS (Apple Silicon and Intel), Windows (x64 and arm64) and Linux (x64 and arm64: AppImage, deb, rpm).",
+          "url": "https://zcode.z.ai/en/docs/install",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Connect a BigModel or Z.ai account and bind a GLM Coding Plan, or use an API key, including Anthropic or OpenRouter keys.",
+          "url": "https://zcode.z.ai/en/docs/configuration",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "New BigModel users get 8 million tokens a day for the first 5 days with no payment; after that the quota expires and a Coding Plan or API key is needed.",
+          "url": "https://zcode.z.ai/en/docs/configuration",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "desktop-agent-environments",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "emdash",
+      "name": "Emdash",
+      "homepage": "https://emdash.com/",
+      "summary": "Apache-licensed desktop app that runs several coding-agent CLIs in parallel, each task in its own Git worktree, on local or SSH projects.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/generalaction/emdash",
+        "checked": "2026-11-01"
+      },
+      "costNote": "Bring the agent CLIs you already use, such as Claude Code, Codex or OpenCode, with their own plans or keys.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/generalaction/emdash"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "git-and-version-control"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Each task runs in its own Git worktree and branch, so you can compare several fixes, review the diffs, open pull requests and merge what works.",
+          "url": "https://github.com/generalaction/emdash",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "App state stays in a local database and Emdash does not send code or chats to its servers; the agent CLIs send context to their own providers. Telemetry can be turned off.",
+          "url": "https://github.com/generalaction/emdash",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "multi-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "hapi",
+      "name": "HAPI",
+      "homepage": "https://hapi.run/",
+      "summary": "AGPL hub you host yourself for starting coding-agent sessions on your computer and controlling them from a phone, browser app or Telegram.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/tiann/hapi/blob/main/docs/guide/faq.md",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "AGPL-3.0-only",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/tiann/hapi",
+        "documentation": "https://github.com/tiann/hapi/blob/main/docs/guide/faq.md"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The CLI, hub and web/PWA client are free and open source, with the remote terminal and voice assistant included; the native iOS and Android apps are paid downloads.",
+          "url": "https://github.com/tiann/hapi/blob/main/docs/guide/faq.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Works with Claude Code (recommended), Codex, Cursor Agent, Grok Build, OpenCode and others, each installed with its own plan or key.",
+          "url": "https://github.com/tiann/hapi/blob/main/docs/guide/faq.md",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "desktop-agent-environments"
+    },
+    {
+      "kind": "map-only",
+      "id": "ovhcloud-shai",
+      "name": "SHAI (OVHcloud)",
+      "homepage": "https://github.com/ovh/shai",
+      "summary": "OVHcloud's Apache-licensed terminal coding agent in Rust, with interactive and headless modes, for OVHcloud AI Endpoints or another provider.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/ovh/shai",
+        "checked": "2026-11-01"
+      },
+      "costNote": "Anonymous use of OVHcloud AI Endpoints is limited to 2 requests a minute; an API key or another provider raises it.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/ovh/shai"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "By default SHAI uses OVHcloud AI Endpoints anonymously at 2 requests a minute per IP and model; an AI Endpoints API key raises this to 400 a minute.",
+          "url": "https://github.com/ovh/shai",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install the binary with the official install script, then run shai auth to sign in or choose another provider.",
+          "url": "https://github.com/ovh/shai",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "terminal-coding-agents",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "github-spec-kit",
+      "name": "GitHub Spec Kit",
+      "homepage": "https://github.github.io/spec-kit/",
+      "summary": "Extensible spec-driven workflow that turns intent into specifications, plans, tasks, implementation and convergence checks for coding agents.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/github/spec-kit",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "ai-agents"
+      ],
+      "track": "agent-skills-and-plugins",
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "repository": "https://github.com/github/spec-kit",
+        "documentation": "https://github.github.io/spec-kit/"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The default workflow creates linked specification, plan, task and implementation artifacts, with clarification, consistency analysis, quality checklists and convergence checks available around them.",
+          "url": "https://github.com/github/spec-kit",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Install the Specify CLI with uv, initialize a project for a supported coding-agent integration, then run the generated commands inside that project.",
+          "url": "https://github.com/github/spec-kit",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The process asks users to establish project principles, describe what and why to build, choose an implementation approach, break the plan into tasks and review convergence against the artifacts.",
+          "url": "https://github.com/github/spec-kit",
+          "checked": "2026-09-01"
+        }
+      ],
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "openspec-spec-driven-development",
+      "name": "OpenSpec",
+      "homepage": "https://openspec.dev/",
+      "summary": "Lightweight spec-driven framework that keeps requirements, design and tasks aligned with implementation across more than 30 coding assistants.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://openspec.dev/",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "ai-agents"
+      ],
+      "track": "agent-skills-and-plugins",
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "repository": "https://github.com/Fission-AI/OpenSpec",
+        "documentation": "https://openspec.dev/docs/installation"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A change folder keeps proposals, requirements and scenarios, technical design and implementation tasks together, then verifies the implementation before archiving the completed change.",
+          "url": "https://github.com/Fission-AI/OpenSpec",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Installation requires Node.js 20.19 or later and the @fission-ai/openspec package; users initialize it in an existing project and invoke commands through their chosen assistant.",
+          "url": "https://github.com/Fission-AI/OpenSpec",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The default flow moves from exploration or proposal through apply, verify and archive, while allowing artifacts to be revised without rigid phase gates.",
+          "url": "https://github.com/Fission-AI/OpenSpec",
+          "checked": "2026-09-01"
+        }
+      ],
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "cc-sdd",
+      "name": "cc-sdd",
+      "homepage": "https://github.com/gotalab/cc-sdd",
+      "summary": "MIT spec-driven development harness that installs requirements, design, task and implementation skills into Claude Code, Codex and six other agents.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/gotalab/cc-sdd",
+        "checked": "2026-09-23"
+      },
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "repository": "https://github.com/gotalab/cc-sdd",
+        "changelog": "https://github.com/gotalab/cc-sdd/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "ai-agents"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Work moves through discovery, EARS-format requirements, design, dependency-annotated tasks and implementation with TDD, independent review and auto-debug, treating the spec as a contract rather than one long prompt.",
+          "url": "https://github.com/gotalab/cc-sdd",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Install with npx cc-sdd@latest (Claude Code skills by default) or flags such as --codex-skills and --cursor-skills; --lang ja writes the generated specs in Japanese.",
+          "url": "https://github.com/gotalab/cc-sdd",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Stable for Claude Code and Codex; Cursor, GitHub Copilot, Devin, OpenCode, Gemini CLI and Antigravity are marked beta. Each agent keeps its own account and plan requirements.",
+          "url": "https://github.com/gotalab/cc-sdd",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Kiro-inspired and able to carry existing Kiro specs. v3.1.0 shipped on 2026-09-23 after the April 3.0 rework, so pin a version when a team shares it.",
+          "url": "https://github.com/gotalab/cc-sdd/releases",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "agent-skills-and-plugins",
+      "madeBy": "individual"
+    },
+    {
+      "kind": "map-only",
+      "id": "tsumiki-classmethod",
+      "name": "Tsumiki (Classmethod)",
+      "homepage": "https://github.com/classmethod/tsumiki",
+      "summary": "Classmethod's MIT Claude Code plugin for AI-driven development, with Japanese skills for planning, test-first implementation, verification and debugging.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/classmethod/tsumiki",
+        "checked": "2026-09-23"
+      },
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "repository": "https://github.com/classmethod/tsumiki"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "plan-before-you-build"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Dev Skills include dev-context, dev-plan, dev-impl (test-first), dev-run, dev-verify and dev-debug, plus DCS codebase analysis and skills that reverse-generate documents from existing code.",
+          "url": "https://github.com/classmethod/tsumiki",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Inside Claude Code run /plugin marketplace add https://github.com/classmethod/tsumiki.git then /plugin install tsumiki@tsumiki; the older Kairo, TDD and DIRECT commands are an opt-in legacy plugin.",
+          "url": "https://github.com/classmethod/tsumiki",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Documentation and commands are in Japanese and target Claude Code first; the README describes using it with other tools through rulesync.",
+          "url": "https://github.com/classmethod/tsumiki",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "agent-skills-and-plugins",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "skills-cli-vercel-labs",
+      "name": "skills CLI and skills.sh (Vercel Labs)",
+      "homepage": "https://github.com/vercel-labs/skills",
+      "summary": "MIT command-line tool (npx skills) and public directory for finding, installing and updating Agent Skills in coding agents; listings carry no safety guarantee.",
+      "cost": "free",
+      "added": "2026-11-11",
+      "costEvidence": {
+        "url": "https://github.com/vercel-labs/skills",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://skills.sh/docs",
+        "repository": "https://github.com/vercel-labs/skills",
+        "changelog": "https://github.com/vercel-labs/skills/releases"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "skills": [
+        "prompting-and-context",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "One command-line tool searches for skills, installs them into a project or globally, lists them, checks for updates, updates and removes them; the README names OpenCode, Claude Code, Codex and Cursor among the supported agents.",
+          "url": "https://github.com/vercel-labs/skills",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "From a project, run 'npx skills add <owner/repo>' and choose the skills and coding agents to install to; add -g to make them available across projects. 'npx skills find' browses available skills.",
+          "url": "https://github.com/vercel-labs/skills",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requires Node.js 22.20 or later. The CLI collects anonymous usage data unless DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1 is set; commands prefixed experimental_ are previews that may change.",
+          "url": "https://github.com/vercel-labs/skills",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The directory runs routine security audits but says it cannot guarantee the quality or security of every listed skill and asks you to review a skill before installing it. A skill is instructions and scripts your agent will follow.",
+          "url": "https://skills.sh/docs",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "agent-skills-and-plugins"
+    }
+  ],
+  "overview": [
+    "gemini-cli",
+    "github-copilot-cli",
+    "cursor-cli",
+    "goose",
+    "qwen-code",
+    "warp",
+    "amp",
+    "kimi-code-cli",
+    "mistral-vibe-cli",
+    "grok-build",
+    "crush",
+    "pi-coding-agent",
+    "github-copilot-app",
+    "open-interpreter",
+    "codebuff",
+    "deepagents-code",
+    "letta-code",
+    "conductor",
+    "gitlab-duo-cli",
+    "mini-swe-agent"
+  ]
+}

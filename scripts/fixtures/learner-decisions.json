@@ -1,0 +1,751 @@
+{
+  "version": 2,
+  "requiredCaseIds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "maximumNavigations": 2,
+  "automationScope": "This fixture proves that every learner question has a live canonical structural destination and an explicit closure type. It does not claim that automated navigation proves recommendation quality; all 105 answers require periodic human journey review.",
+  "cases": [
+    {
+      "id": 1,
+      "persona": "First-year student seeking rigor",
+      "question": "Which free university open course should I take?",
+      "route": "/docs/learn/courses",
+      "closure": "fit"
+    },
+    {
+      "id": 2,
+      "persona": "Complete beginner with no paid account",
+      "question": "Which chat tool should I start with today?",
+      "route": "/docs/tools/chat-assistants",
+      "closure": "fit"
+    },
+    {
+      "id": 3,
+      "persona": "JavaScript learner with no paid account",
+      "question": "How do I get a free API key?",
+      "route": "/docs/opportunities/model-apis",
+      "closure": "fit"
+    },
+    {
+      "id": 4,
+      "persona": "Learner sharing a family phone",
+      "question": "I have only a phone—where do I start?",
+      "route": "/docs/start-here/paths/limited-device#phone-lane",
+      "closure": "fit"
+    },
+    {
+      "id": 5,
+      "persona": "Career changer who cannot pay",
+      "question": "Which certificate is actually free and worth it?",
+      "route": "/docs/learn/collections/proof-of-learning",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 6,
+      "persona": "Adult who has never seen code",
+      "question": "I have one hour tonight; what exactly should I do first?",
+      "route": "/docs/start-here/paths/the-full-path#complete-beginner-start",
+      "closure": "fit"
+    },
+    {
+      "id": 7,
+      "persona": "Skeptical newcomer",
+      "question": "Can I try AI coding before committing to a long course?",
+      "route": "/docs/learn/collections/hands-on-activities",
+      "closure": "fit"
+    },
+    {
+      "id": 8,
+      "persona": "Newcomer who cannot create any account today",
+      "question": "Can I still complete a real first lesson?",
+      "route": "/docs/start-here/paths/the-full-path#complete-beginner-start",
+      "closure": "fit"
+    },
+    {
+      "id": 9,
+      "persona": "Nontechnical community worker",
+      "question": "Do I need to learn programming before I can start?",
+      "route": "/docs/start-here/paths/the-full-path#complete-beginner-start",
+      "closure": "fit"
+    },
+    {
+      "id": 10,
+      "persona": "Beginner overwhelmed by MOOCs",
+      "question": "Just name one free browser course and stop me opening three.",
+      "route": "/docs/learn/courses",
+      "closure": "fit"
+    },
+    {
+      "id": 11,
+      "persona": "First-year student with an ambiguous syllabus",
+      "question": "Am I allowed to use AI on this assignment?",
+      "route": "/docs/start-here/is-using-ai-allowed-at-my-school",
+      "closure": "fit"
+    },
+    {
+      "id": 12,
+      "persona": "Student afraid of outsourcing learning",
+      "question": "How do I use AI without letting it do my homework?",
+      "route": "/docs/skills/studying-with-ai",
+      "closure": "fit"
+    },
+    {
+      "id": 13,
+      "persona": "Student who wants Python, not C/web",
+      "question": "Which gentle university Python course should I take?",
+      "route": "/docs/learn/courses/coding-foundations",
+      "closure": "fit"
+    },
+    {
+      "id": 14,
+      "persona": "Software-engineering student wanting independent lifecycle material",
+      "question": "Which public university course covers AI tools across requirements, coding, testing, deployment, and reflection?",
+      "route": "/docs/learn/courses/ai-assisted-development",
+      "closure": "fit"
+    },
+    {
+      "id": 15,
+      "persona": "Verified student building a class project",
+      "question": "Which student offer gives cloud credit after academic verification?",
+      "route": "/docs/opportunities/students",
+      "closure": "fit"
+    },
+    {
+      "id": 16,
+      "persona": "Backend developer trying an agent",
+      "question": "How do I make one bounded change without surrendering the repo?",
+      "route": "/docs/start-here/paths/working-developer",
+      "closure": "fit"
+    },
+    {
+      "id": 17,
+      "persona": "Developer adding a model at runtime",
+      "question": "What is the first safe model-backed feature workflow?",
+      "route": "/docs/tutorials/model-backed-apps",
+      "closure": "fit"
+    },
+    {
+      "id": 18,
+      "persona": "Engineering manager",
+      "question": "Does evidence show AI makes experienced developers faster?",
+      "route": "/docs/handbook/understand/what-the-research-says",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 19,
+      "persona": "Developer under a client NDA",
+      "question": "How do I keep this repository off every cloud service?",
+      "route": "/docs/learn/collections/private-and-local",
+      "closure": "fit"
+    },
+    {
+      "id": 20,
+      "persona": "Maintainer who wants a realistic fixture",
+      "question": "Where can I practice an agent change on unfamiliar multi-file code with a seeded regression?",
+      "route": "/docs/tutorials/projects/agent-practice-on-existing-code",
+      "closure": "fit"
+    },
+    {
+      "id": 21,
+      "persona": "Learner on a 2-GB Android Go phone with ~50 MB/month",
+      "question": "Which exact offline coding app should I install?",
+      "route": "/docs/start-here/paths/limited-device#phone-lane",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 22,
+      "persona": "Learner with a borrowed Chromebook",
+      "question": "Where can I get a real development machine without installing anything?",
+      "route": "/docs/opportunities/cloud-compute",
+      "closure": "fit"
+    },
+    {
+      "id": 23,
+      "persona": "Owner of a 4-GB old laptop",
+      "question": "Can I run a local coding model?",
+      "route": "/docs/tools/local-models",
+      "closure": "fit"
+    },
+    {
+      "id": 24,
+      "persona": "Phone-only learner ready to publish",
+      "question": "How do I publish when I never created a file?",
+      "route": "/docs/start-here/paths/limited-device#phone-lane",
+      "closure": "fit"
+    },
+    {
+      "id": 25,
+      "persona": "Learner on Windows 7/32-bit hardware",
+      "question": "Which AI editor will still run on this machine?",
+      "route": "/docs/tools/editors",
+      "closure": "no-verified-fit"
+    },
+    {
+      "id": 26,
+      "persona": "Rural learner with dropping mobile data",
+      "question": "Where do I start on a slow, unreliable connection?",
+      "route": "/docs/learn/collections/offline-and-low-bandwidth",
+      "closure": "fit"
+    },
+    {
+      "id": 27,
+      "persona": "Budget-constrained learner",
+      "question": "Which model key has a documented free allowance?",
+      "route": "/docs/opportunities/model-apis",
+      "closure": "fit"
+    },
+    {
+      "id": 28,
+      "persona": "Learner with no usable phone number",
+      "question": "Which chat route can I try without phone verification?",
+      "route": "/docs/tools/chat-assistants",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 29,
+      "persona": "Same learner, now needing an API",
+      "question": "Which new free API account is guaranteed not to ask for a phone number?",
+      "route": "/docs/opportunities/model-apis",
+      "closure": "no-verified-fit"
+    },
+    {
+      "id": 30,
+      "persona": "Learner who can download once at a library",
+      "question": "What AI route works offline afterward?",
+      "route": "/docs/learn/collections/private-and-local",
+      "closure": "fit"
+    },
+    {
+      "id": 31,
+      "persona": "Sixteen-year-old with guardian permission",
+      "question": "Which chat can I use without lying about my age?",
+      "route": "/docs/learn/collections/under-18-and-signing-up",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 32,
+      "persona": "Fourteen-year-old using the phone tutorial",
+      "question": "Can I own the CodePen account?",
+      "route": "/docs/learn/collections/under-18-and-signing-up",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 33,
+      "persona": "Twelve-year-old with no adult or school account",
+      "question": "Is the learning path completely blocked?",
+      "route": "/docs/start-here/paths/limited-device#phone-lane",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 34,
+      "persona": "Fourteen-year-old in France",
+      "question": "Can I use Gemini under my country’s exact minimum age?",
+      "route": "/docs/learn/collections/under-18-and-signing-up",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 35,
+      "persona": "Secondary-school team",
+      "question": "Which free hackathon is explicitly all ages?",
+      "route": "/docs/opportunities/competitions-hackathons/nasa-space-apps-challenge",
+      "closure": "fit"
+    },
+    {
+      "id": 36,
+      "persona": "Blind Windows learner using NVDA",
+      "question": "Which free AI-coding setup has a documented screen-reader route?",
+      "route": "/docs/learn/collections/accessible-ai-coding",
+      "closure": "fit"
+    },
+    {
+      "id": 37,
+      "persona": "Programmer with limited dexterity",
+      "question": "What free stack can I control mostly by voice?",
+      "route": "/docs/learn/collections/accessible-ai-coding",
+      "closure": "fit"
+    },
+    {
+      "id": 38,
+      "persona": "Low-vision, color-vision-deficient learner",
+      "question": "Which free terminal agent documents reduced motion and color-vision themes?",
+      "route": "/docs/learn/collections/accessible-ai-coding",
+      "closure": "no-verified-fit"
+    },
+    {
+      "id": 39,
+      "persona": "Deaf beginner choosing a guided course",
+      "question": "Which AI or coding course guarantees captions, transcripts, or sign-language support?",
+      "route": "/docs/learn/courses/career-and-regional/mahara-tech-egypt-iti",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 40,
+      "persona": "iPad learner using Switch Control",
+      "question": "Which coding route has been tested end to end with switch access?",
+      "route": "/docs/learn/collections/accessible-ai-coding",
+      "closure": "no-verified-fit"
+    },
+    {
+      "id": 41,
+      "persona": "Spanish-speaking complete beginner",
+      "question": "Name one full free coding course actually available in Spanish.",
+      "route": "/language-navigator",
+      "closure": "fit"
+    },
+    {
+      "id": 42,
+      "persona": "Arabic-speaking adult focused on employment",
+      "question": "Which free Arabic AI course is specifically about getting a job?",
+      "route": "/docs/learn/collections/learn-in-your-language",
+      "closure": "fit"
+    },
+    {
+      "id": 43,
+      "persona": "Kiswahili-speaking learner",
+      "question": "Is there a complete free course in my language, or only partial material?",
+      "route": "/docs/learn/collections/learn-in-your-language",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 44,
+      "persona": "Tamil-speaking learner in Malaysia",
+      "question": "Which provider has a verified Tamil edition?",
+      "route": "/language-navigator",
+      "closure": "fit"
+    },
+    {
+      "id": 45,
+      "persona": "Adult in Nigeria seeking immediate free training",
+      "question": "What free program can I start now in my country?",
+      "route": "/opportunity-navigator?need=learn",
+      "closure": "fit"
+    },
+    {
+      "id": 46,
+      "persona": "New Python learner wanting a gentle university route",
+      "question": "Which free university Python course should I begin with?",
+      "route": "/docs/learn/courses/coding-foundations",
+      "closure": "fit"
+    },
+    {
+      "id": 47,
+      "persona": "Nontechnical manager",
+      "question": "How can I understand AI without coding or advanced math?",
+      "route": "/docs/learn/courses/ai-and-ml",
+      "closure": "fit"
+    },
+    {
+      "id": 48,
+      "persona": "Learner on a borrowed Chromebook",
+      "question": "Which full beginner course works in the browser?",
+      "route": "/docs/learn/courses/coding-foundations",
+      "closure": "fit"
+    },
+    {
+      "id": 49,
+      "persona": "Learner wanting AI-specific proof",
+      "question": "Which AI course gives a genuinely free certificate?",
+      "route": "/docs/learn/collections/proof-of-learning",
+      "closure": "fit"
+    },
+    {
+      "id": 50,
+      "persona": "Disabled web learner",
+      "question": "Which accessibility course has a free credential as well as free lessons?",
+      "route": "/docs/learn/collections/proof-of-learning",
+      "closure": "fit"
+    },
+    {
+      "id": 51,
+      "persona": "Beginner optimizing for output quality",
+      "question": "Which free chat assistant is most accurate at coding?",
+      "route": "/docs/tools/chat-assistants",
+      "closure": "no-verified-fit"
+    },
+    {
+      "id": 52,
+      "persona": "Learner with an existing Google account and a tight budget",
+      "question": "Which chat should I open first?",
+      "route": "/docs/tools/chat-assistants",
+      "closure": "fit"
+    },
+    {
+      "id": 53,
+      "persona": "Learner unwilling to create an account",
+      "question": "Can I try a capable chat anyway?",
+      "route": "/docs/tools/chat-assistants",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 54,
+      "persona": "Developer already using VS Code",
+      "question": "Which free AI extension should I add?",
+      "route": "/docs/tools/editors",
+      "closure": "fit"
+    },
+    {
+      "id": 55,
+      "persona": "Engineer with a confidential repository",
+      "question": "Which privacy-first editor should I choose?",
+      "route": "/docs/tools/editors",
+      "closure": "no-verified-fit"
+    },
+    {
+      "id": 56,
+      "persona": "Developer wanting a hosted terminal agent without a card",
+      "question": "Which one should I install first?",
+      "route": "/docs/tools/terminal-agents",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 57,
+      "persona": "Developer requiring zero cloud calls and automatic Git commits",
+      "question": "Which terminal workflow fits?",
+      "route": "/docs/tools/terminal-agents",
+      "closure": "fit"
+    },
+    {
+      "id": 58,
+      "persona": "Noncoder who needs a shareable prototype and source export",
+      "question": "Which free prompt-to-app tool should I try?",
+      "route": "/docs/tools/app-builders",
+      "closure": "fit"
+    },
+    {
+      "id": 59,
+      "persona": "Phone-app founder",
+      "question": "Which native-mobile builder exports source on its $0 plan?",
+      "route": "/docs/tools/app-builders",
+      "closure": "no-verified-fit"
+    },
+    {
+      "id": 60,
+      "persona": "Nontechnical learner with an 8-GB laptop",
+      "question": "Which graphical local model runner should I start with?",
+      "route": "/docs/tools/local-models",
+      "closure": "fit"
+    },
+    {
+      "id": 61,
+      "persona": "Python learner who studies offline",
+      "question": "Which authoritative reference can I download?",
+      "route": "/docs/learn/documentation",
+      "closure": "fit"
+    },
+    {
+      "id": 62,
+      "persona": "Front-end beginner",
+      "question": "Where should I verify HTML, CSS, and JavaScript facts?",
+      "route": "/docs/learn/documentation",
+      "closure": "fit"
+    },
+    {
+      "id": 63,
+      "persona": "React maintainer debugging version behavior",
+      "question": "Where is the official version-specific React reference?",
+      "route": "/docs/learn/documentation",
+      "closure": "fit"
+    },
+    {
+      "id": 64,
+      "persona": "Engineering lead",
+      "question": "Does research show AI makes developers faster?",
+      "route": "/docs/learn/research-evidence",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 65,
+      "persona": "Inclusion researcher",
+      "question": "What controlled evidence covers disabled or Global South novice programmers using agents?",
+      "route": "/docs/learn/research-evidence",
+      "closure": "no-verified-fit"
+    },
+    {
+      "id": 66,
+      "persona": "Python learner wanting repeated exercises and human feedback",
+      "question": "Which practice platform fits?",
+      "route": "/docs/learn/practice-platforms",
+      "closure": "fit"
+    },
+    {
+      "id": 67,
+      "persona": "Security beginner practicing only on authorized targets",
+      "question": "Where should I learn web security legally?",
+      "route": "/docs/learn/practice-platforms",
+      "closure": "fit"
+    },
+    {
+      "id": 68,
+      "persona": "Complete beginner with 60 minutes and only a browser",
+      "question": "Which concrete activity should I finish?",
+      "route": "/docs/learn/collections/hands-on-activities",
+      "closure": "fit"
+    },
+    {
+      "id": 69,
+      "persona": "Phone-only learner who must stay offline",
+      "question": "Which platform gives me repeatable coding practice?",
+      "route": "/docs/start-here/paths/limited-device#phone-lane",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 70,
+      "persona": "Developer adding a model-backed feature",
+      "question": "Which evaluation platform should I install first?",
+      "route": "/docs/tools/evals-observability",
+      "closure": "fit"
+    },
+    {
+      "id": 71,
+      "persona": "JavaScript learner comparing free API routes",
+      "question": "What is the simplest real free API key?",
+      "route": "/docs/opportunities/model-apis",
+      "closure": "fit"
+    },
+    {
+      "id": 72,
+      "persona": "Research prototype handling non-secret but private prompts",
+      "question": "Which free inference API prioritizes no retention?",
+      "route": "/docs/opportunities/model-apis",
+      "closure": "fit"
+    },
+    {
+      "id": 73,
+      "persona": "Founder testing a commercial product",
+      "question": "Which free API explicitly permits production or commercial use?",
+      "route": "/docs/opportunities/model-apis",
+      "closure": "no-verified-fit"
+    },
+    {
+      "id": 74,
+      "persona": "Experimenter who needs many models through one endpoint",
+      "question": "Which free API should I choose?",
+      "route": "/docs/opportunities/model-apis",
+      "closure": "fit"
+    },
+    {
+      "id": 75,
+      "persona": "Student publishing a static site",
+      "question": "Can I put my API key in browser JavaScript?",
+      "route": "/docs/tutorials/basics/protect-an-api-key",
+      "closure": "fit"
+    },
+    {
+      "id": 76,
+      "persona": "Beginner publishing plain HTML/CSS on a zero-cost budget",
+      "question": "Where should I host it?",
+      "route": "/docs/tools/hosting-deployment",
+      "closure": "fit"
+    },
+    {
+      "id": 77,
+      "persona": "Developer deploying a small full-stack app",
+      "question": "Which free host gives me a hard spending boundary?",
+      "route": "/docs/tools/hosting-deployment",
+      "closure": "fit"
+    },
+    {
+      "id": 78,
+      "persona": "Beginner app needing SQL and sign-in",
+      "question": "Which free backend should I start with?",
+      "route": "/docs/tools/backend-data",
+      "closure": "fit"
+    },
+    {
+      "id": 79,
+      "persona": "Developer who cannot tolerate a manually paused free database",
+      "question": "Which serverless Postgres route wakes automatically?",
+      "route": "/docs/tools/backend-data",
+      "closure": "fit"
+    },
+    {
+      "id": 80,
+      "persona": "Learner needing a free GPU without phone or card",
+      "question": "Which notebook route is safer to try?",
+      "route": "/docs/opportunities/cloud-compute",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 81,
+      "persona": "Python beginner seeking live help",
+      "question": "Which community should I join first?",
+      "route": "/docs/opportunities/communities",
+      "closure": "fit"
+    },
+    {
+      "id": 82,
+      "persona": "Woman in Africa seeking mentoring and sponsored routes",
+      "question": "Which community best fits me?",
+      "route": "/docs/opportunities/communities",
+      "closure": "fit"
+    },
+    {
+      "id": 83,
+      "persona": "Learner in Nepal seeking an in-person group",
+      "question": "Where can I find a local developer meetup?",
+      "route": "/docs/opportunities/communities",
+      "closure": "fit"
+    },
+    {
+      "id": 84,
+      "persona": "Beginner with one concrete error message",
+      "question": "Where should I ask for an answer?",
+      "route": "/docs/learn/forums-qa",
+      "closure": "fit"
+    },
+    {
+      "id": 85,
+      "persona": "Guardian helping a 13-year-old",
+      "question": "Which moderated real-time coding community explicitly allows this age?",
+      "route": "/docs/opportunities/communities",
+      "closure": "no-verified-fit"
+    },
+    {
+      "id": 86,
+      "persona": "Open-source contributor seeking recurring paid mentorship",
+      "question": "Which program should I monitor?",
+      "route": "/docs/opportunities/fellowships-mentorships",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 87,
+      "persona": "Underrepresented technologist able to commit 30 hours/week",
+      "question": "Which paid remote program fits?",
+      "route": "/docs/opportunities/fellowships-mentorships",
+      "closure": "fit"
+    },
+    {
+      "id": 88,
+      "persona": "Beginner wanting a monthly online event",
+      "question": "Which hackathon-like program can I join regularly?",
+      "route": "/docs/opportunities/competitions-hackathons",
+      "closure": "fit"
+    },
+    {
+      "id": 89,
+      "persona": "AI-safety researcher on 2026-07-28",
+      "question": "Can I still apply to the November 2026 Anthropic Fellows cohort?",
+      "route": "/docs/opportunities/fellowships-mentorships",
+      "closure": "closed"
+    },
+    {
+      "id": 90,
+      "persona": "Global adult wanting structured free training today",
+      "question": "Which program is the default?",
+      "route": "/docs/opportunities/free-training",
+      "closure": "fit"
+    },
+    {
+      "id": 91,
+      "persona": "Maintainer of a public AI demo needing GPU time",
+      "question": "Which grant is the closest fit?",
+      "route": "/docs/opportunities/funding-grants",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 92,
+      "persona": "Established open-source project needing cloud credit",
+      "question": "Where should we apply?",
+      "route": "/docs/opportunities/funding-grants",
+      "closure": "fit"
+    },
+    {
+      "id": 93,
+      "persona": "Individual European open-source maintainer seeking a cash grant",
+      "question": "Which program accepts individuals or small teams?",
+      "route": "/docs/opportunities/funding-grants",
+      "closure": "fit"
+    },
+    {
+      "id": 94,
+      "persona": "Student invited to a conference but unable to front travel costs",
+      "question": "Where do I check reimbursement versus upfront support?",
+      "route": "/docs/opportunities/funding-grants",
+      "closure": "fit"
+    },
+    {
+      "id": 95,
+      "persona": "Student with a private prototype seeking a small unrestricted grant",
+      "question": "Which microgrant can I apply for?",
+      "route": "/docs/opportunities/funding-grants",
+      "closure": "no-verified-fit"
+    },
+    {
+      "id": 96,
+      "persona": "Graduate student with an unpublished thesis repository",
+      "question": "How do I keep every prompt and file local?",
+      "route": "/docs/learn/collections/private-and-local",
+      "closure": "fit"
+    },
+    {
+      "id": 97,
+      "persona": "Privacy-conscious beginner",
+      "question": "Which of ChatGPT, Gemini, or Claude's free plans promises not to train on my chats?",
+      "route": "/docs/tools/chat-assistants",
+      "closure": "no-verified-fit"
+    },
+    {
+      "id": 98,
+      "persona": "Learner choosing a free API for nonpublic text",
+      "question": "What is the privacy trade-off?",
+      "route": "/docs/opportunities/model-apis",
+      "closure": "partial-fit"
+    },
+    {
+      "id": 99,
+      "persona": "Learner afraid of a surprise cloud bill",
+      "question": "How do I stay at exactly $0?",
+      "route": "/docs/handbook/practice/what-ai-coding-costs#stay-free",
+      "closure": "fit"
+    },
+    {
+      "id": 100,
+      "persona": "Developer who accidentally committed an API key",
+      "question": "What do I do first?",
+      "route": "/docs/help/common-setup-problems",
+      "closure": "fit"
+    },
+    {
+      "id": 101,
+      "persona": "Developer giving an agent web access beside a `.env` file",
+      "question": "Is that a safe session?",
+      "route": "/docs/handbook/practice/security-basics-for-ai-coding",
+      "closure": "fit"
+    },
+    {
+      "id": 102,
+      "persona": "Maintainer opening an agent on a real repository",
+      "question": "What autonomy setting should I use?",
+      "route": "/docs/handbook/grow/understanding-agents#manage-one-safely",
+      "closure": "fit"
+    },
+    {
+      "id": 103,
+      "persona": "Agent plan adds a dependency and an unrelated refactor",
+      "question": "Should I approve it?",
+      "route": "/docs/handbook/grow/understanding-agents#manage-one-safely",
+      "closure": "fit"
+    },
+    {
+      "id": 104,
+      "persona": "Developer considering an MCP server",
+      "question": "What permissions should I grant?",
+      "route": "/docs/handbook/practice/security-basics-for-ai-coding#practice-the-six-reflexes",
+      "closure": "fit"
+    },
+    {
+      "id": 105,
+      "persona": "Learner whose agent deleted project files",
+      "question": "How do I recover?",
+      "route": "/docs/tutorials/operate/roll-back-a-bad-change",
+      "closure": "fit"
+    }
+  ],
+  "sourceBenchmark": "2026-07-28 baseline human journey audit; persona and exact question are frozen together",
+  "sourcePersonaQuestionSha256": "f1aacd1b975d476de54ad69d4d709ef7b7042d24827a1cd7924e7bc34ca7298d"
+}

@@ -1,0 +1,1291 @@
+/*
+ * Learning journeys: one rail, drawn in CSS.
+ *
+ * The rail is a 2px hairline in the border colour; a stage is a 28px node on
+ * it; the optional stage's rail and node are dashed, the way the path itself
+ * calls it optional. Green (the Resources accent) marks what this browser
+ * has marked done; blue marks where you are. Nothing animates.
+ */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Timeline                                                            */
+
+.timeline {
+  container: timeline / inline-size;
+  --rail-x: 0.875rem; /* centre of the 28px node column */
+  --rail: var(--hub-border);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  column-gap: 0.875rem;
+  padding: 0 0 1.5rem;
+  margin: 0;
+}
+
+/* The rail: from this node's centre down to the next one's. */
+.stage::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--rail-x) - 1px);
+  top: 0.875rem;
+  bottom: -0.875rem;
+  border-left: 2px solid var(--rail);
+}
+
+.stage:last-child::before {
+  display: none;
+}
+
+.timeline[data-continues] .stage:last-child::before {
+  display: block;
+  bottom: 0;
+}
+
+/* The rail out of a stage this browser has finished is green: progress
+   reads along the line, the way a merged branch does. */
+.stage[data-done]::before {
+  border-left-color: var(--land-resources-accent);
+}
+
+/* The segment leading INTO and OUT OF the optional stage is dashed. */
+.stage[data-optional]::before,
+.stage:has(+ .stage[data-optional])::before {
+  border-left-style: dashed;
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--hub-control-border);
+  background: var(--timeline-bg, var(--hub-page-bg));
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage[data-optional] .node {
+  border-style: dashed;
+  color: var(--hub-muted-text);
+}
+
+.stage[data-here] .node {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary);
+  color: var(--hub-on-primary);
+}
+
+.stage[data-done] .node {
+  border-color: var(--land-resources-accent);
+  background: var(--land-resources-accent);
+  color: #ffffff;
+}
+
+.stageHead {
+  grid-column: 2;
+  min-width: 0;
+  padding-top: 0.1rem;
+}
+
+.stageEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--hub-muted-text);
+  line-height: 1.5rem;
+}
+
+.optionalTag {
+  padding: 0 0.45rem;
+  border: 1px dashed var(--hub-control-border);
+  border-radius: var(--hub-radius-pill);
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.stageTitle {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ifm-font-color-base);
+}
+
+.hereTag {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+.stageMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  margin: 0.1rem 0 0;
+  font-size: var(--hub-text-xs);
+  color: var(--hub-muted-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.stageMeta > span + span::before {
+  content: '·';
+  margin-right: 0.6rem;
+}
+
+.stageMeta:empty {
+  display: none;
+}
+
+.stageCount {
+  font-weight: 500;
+}
+
+.steps {
+  grid-column: 2;
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  column-gap: 0.6rem;
+  align-items: start;
+  margin: 0;
+}
+
+/* Read-only status: a small bullet, never a hollow circle that reads as a
+   radio button; a green check once this browser has marked the step. */
+.dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin-top: 0.55rem;
+  border-radius: 50%;
+  background: var(--hub-control-border);
+  color: #ffffff;
+}
+
+.step[data-done] .dot {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.15rem;
+  background: var(--land-resources-accent);
+}
+
+/* The 44px tap target is this label, around a 17px box (the contract in
+   src/css/custom.css). It grows evenly around the box's centre and stops
+   short of the step's link — the wider column gap below keeps a mis-aimed
+   thumb from opening the activity instead of marking it. */
+.check {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  justify-self: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.65rem -0.75rem -0.75rem;
+  padding-top: 0.85rem;
+  cursor: pointer;
+}
+
+.timeline[data-mode='mark'] .step {
+  column-gap: 0.9rem;
+}
+
+.check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--land-resources-accent);
+  cursor: pointer;
+}
+
+.stepBody {
+  min-width: 0;
+}
+
+.stepLink {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.stepTime {
+  margin-left: 0.5rem;
+  font-size: var(--hub-text-xs);
+  color: var(--hub-muted-text);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepResult {
+  margin: 0.15rem 0 0;
+  font-size: var(--hub-text-sm);
+  line-height: 1.45;
+  color: var(--hub-muted-text);
+}
+
+.step[data-done] .stepLink {
+  color: var(--hub-muted-text);
+}
+
+/* A narrow column on /learning (a phone): each step is its title and time,
+   and what it leaves you with is the first thing its own page says. The path
+   page keeps the result, beside the check box it explains. */
+@container timeline (max-width: 33.99rem) {
+  .timeline[data-mode='view'] .stepResult {
+    display: none;
+  }
+
+  .timeline[data-mode='view'] .steps {
+    gap: 0.45rem;
+    margin-top: 0.4rem;
+  }
+
+  .timeline[data-mode='view'] .stage {
+    padding-bottom: 1.1rem;
+  }
+
+  /* "Stage 1 · 40–50 min  Start here" on one line, the name under it. A
+     wrapping row, not an `auto 1fr` grid: at 200% text the eyebrow's auto
+     column left the time about 20px at the edge (round 4); now the time
+     moves under the eyebrow only when the two cannot share the line. */
+  .timeline[data-mode='view'] .stageHead {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.3rem;
+    align-items: center;
+  }
+
+  .timeline[data-mode='view'] .stageMeta {
+    gap: 0;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .timeline[data-mode='view'] .stageMeta::before {
+    content: '·';
+    margin-right: 0.3rem;
+  }
+
+  /* The name comes between the two in the source; it takes the next line. */
+  .timeline[data-mode='view'] .stageTitle {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .timeline[data-mode='view'] .stageEyebrow .hereTag,
+  .timeline[data-mode='view'] .stageEyebrow .optionalTag {
+    order: 2;
+  }
+}
+
+/* The layout follows the room the timeline HAS, not the window: on /learning
+   it spans the page, on the full path it sits in a doc column. */
+@container timeline (min-width: 34rem) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+}
+
+/* Wide (/learning's main column beside its sidebar): the stage on the left
+   of the rail's row, its steps as one column of timeline items to the right
+   — a title and its time on one line, the result under it. Two step columns
+   here wrapped half the titles at 1440 ("Your first conversation with an /
+   AI") and read as a table rather than a sequence. */
+@container timeline (min-width: 52rem) {
+  .stage {
+    grid-template-columns: 1.75rem 12rem minmax(0, 46rem);
+    column-gap: 1.25rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .steps {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin-top: 0.15rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The fork into five directions                                       */
+
+.fork {
+  container: fork / inline-size;
+  --rail-x: 0.875rem;
+  position: relative;
+}
+
+.forkHead {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  column-gap: 0.875rem;
+  padding-bottom: 1rem;
+}
+
+/* The rail runs on through the fork heading, down to the branches. */
+.forkHead::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--rail-x) - 1px);
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid var(--hub-border);
+}
+
+.forkNode {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--hub-control-border);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+}
+
+.forkTitle {
+  margin: 0.15rem 0 0.2rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.forkLead {
+  margin: 0;
+  max-width: 44rem;
+  font-size: var(--hub-text-md);
+  color: var(--hub-muted-text);
+}
+
+/* The details that folds the five on a phone. Open everywhere else, where
+   its summary is not drawn; a reader who folded it on a phone and turned
+   the phone sideways still gets the summary back to open it. */
+.forkDetails {
+  margin: 0;
+}
+
+.forkSummary {
+  display: none;
+}
+
+.forkDetails:not([open]) > .forkSummary {
+  display: flex;
+}
+
+.forkSummaryHide,
+.forkDetails:not([open]) .forkSummaryHide {
+  display: none;
+}
+
+.forkDetails[open] .forkSummaryHide {
+  display: inline;
+}
+
+.forkDetails[open] .forkSummaryShow {
+  display: none;
+}
+
+.forkSummary {
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  min-height: 2.75rem;
+  margin-left: 2.625rem;
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  font-size: var(--hub-text-md);
+  cursor: pointer;
+  list-style: none;
+}
+
+.forkSummary::-webkit-details-marker {
+  display: none;
+}
+
+.forkSummary::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  margin-right: 0.15rem;
+}
+
+.forkDetails[open] > .forkSummary::before {
+  transform: rotate(45deg);
+}
+
+.forkSummary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* The branches: one list, each row joined to the rail by a hairline. */
+.branches {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2.625rem;
+  position: relative;
+}
+
+.branches::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--rail-x) - 1px);
+  top: 0;
+  height: calc(100% - 1.6rem);
+  border-left: 2px solid var(--hub-border);
+}
+
+.branch {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--hub-border);
+}
+
+.branch:last-child {
+  border-bottom: 1px solid var(--hub-border);
+}
+
+/* The hairline from the rail into the row. */
+.branch::before {
+  content: '';
+  position: absolute;
+  top: 1.6rem;
+  left: calc(-2.625rem + var(--rail-x));
+  width: calc(2.625rem - var(--rail-x) - 0.5rem);
+  border-top: 2px solid var(--hub-border);
+}
+
+.branchWho {
+  min-width: 0;
+}
+
+.branchName {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.branchWant {
+  margin: 0.15rem 0 0;
+  font-size: var(--hub-text-sm);
+  line-height: 1.45;
+  color: var(--ifm-font-color-base);
+}
+
+.branchCell {
+  min-width: 0;
+}
+
+.branchLabel {
+  display: block;
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+  color: var(--hub-muted-text);
+  line-height: 1.5;
+}
+
+.branchFirst {
+  margin: 0;
+  font-size: var(--hub-text-sm);
+  line-height: 1.45;
+  color: var(--ifm-font-color-base);
+}
+
+.branchEvidence {
+  margin: 0;
+  font-size: var(--hub-text-sm);
+  line-height: 1.45;
+  color: var(--hub-muted-text);
+}
+
+.forkFoot {
+  margin: 0.9rem 0 0 2.625rem;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+}
+
+/* Wide: each direction is one row of the guide's own table — who it is for,
+   the first next action, and what progress looks like. */
+@container fork (min-width: 44rem) {
+  .branch {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.8fr) minmax(0, 1.5fr);
+    column-gap: 1.75rem;
+  }
+
+  .branch .branchCell .branchLabel {
+    margin-top: 0.1rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Topic ladder                                                        */
+
+.ladder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.topics {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: none;
+  gap: 0.75rem 1rem;
+}
+
+/* Phone: one native select, labelled, at full width. */
+.topicSelect {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.topicSelect label {
+  font-weight: 600;
+  font-size: var(--hub-text-md);
+}
+
+.topicSelect select {
+  flex: 1;
+  min-width: 0;
+  /* An explicit height: WebKit draws a native select at its own height and
+     ignores min-height, which left this one 23px tall on an iPhone. */
+  height: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 1rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font-family: inherit;
+}
+
+.topicSelect select:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+@media (min-width: 700px) {
+  .topicSelect {
+    display: none;
+  }
+
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .topics {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+}
+
+.zone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.zoneLabel {
+  margin: 0 0 0.3rem;
+  padding: 0 0 0.3rem 0.75rem;
+  border-bottom: 1px solid var(--hub-border);
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+  color: var(--hub-muted-text);
+}
+
+.topic {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+/* The radio stays in the accessibility tree and takes focus; it is drawn as
+   the row it labels. */
+.topicInput {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.topicName {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  position: relative;
+  padding: 0.3rem 0.4rem 0.3rem 0.75rem;
+  border-radius: var(--ifm-global-radius);
+  font-size: var(--hub-text-md);
+  line-height: 1.35;
+  color: var(--ifm-font-color-base);
+}
+
+.topicLabel {
+  min-width: 0;
+}
+
+/* What the topic holds: a quiet tabular number, so choosing carries
+   information (critique fix 5) without becoming a row of pills. */
+.topicCount {
+  flex: none;
+  font-size: var(--hub-text-xs);
+  color: var(--hub-muted-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.topic:hover .topicName {
+  background: var(--hub-surface);
+}
+
+/* Selected: Primer's NavList — a tint, the weight, and a 4px accent bar
+   at the row's left edge, not a pale tint alone. */
+.topicInput:checked + .topicName {
+  background: var(--hub-accent-muted);
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+}
+
+.topicInput:checked + .topicName::before {
+  content: '';
+  position: absolute;
+  left: 0.1rem;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--ifm-color-primary);
+}
+
+.topicInput:checked + .topicName .topicCount {
+  color: var(--ifm-font-color-base);
+}
+
+.topicInput:focus-visible + .topicName {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+.panels {
+  min-width: 0;
+}
+
+.panel {
+  padding: 1rem 1.125rem 1.125rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+}
+
+.panel + .panel {
+  margin-top: 1rem;
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.panelLinks {
+  margin: 0;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+}
+
+.panelLinkLabel {
+  color: var(--hub-muted-text);
+}
+
+.sep {
+  color: var(--hub-muted-text);
+}
+
+.rungs {
+  --rung-x: 0.875rem; /* centre of the path's own 28px node */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.rung {
+  position: relative;
+  margin: 0;
+  padding-left: 2.6rem;
+  min-width: 0;
+}
+
+/* Phone: the rungs stack, joined by the same rail as the path. */
+.rung::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--rung-x) - 1px);
+  top: 0.875rem;
+  bottom: -1.25rem;
+  border-left: 2px solid var(--hub-border);
+}
+
+.rung:last-child::before {
+  display: none;
+}
+
+/* The path's node, numbered 1–3, in the path's grey: levels visibly continue
+   stages. Green stays what it means on the path — marked done. */
+.rungNode {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--hub-control-border);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.rung[data-empty] .rungNode {
+  border-color: var(--hub-border);
+  color: var(--hub-muted-text);
+}
+
+.rungHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 1.75rem;
+  margin: 0 0 0.5rem;
+  padding-top: 0.15rem;
+}
+
+.rungLevel {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.rungCount {
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.rungNone,
+.rungMarked {
+  margin: 0;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+}
+
+.rungMarked {
+  margin-top: 0.6rem;
+  font-size: var(--hub-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  column-gap: 0.6rem;
+  margin: 0;
+}
+
+/* The catalogue's plate (MapPlate) at the rung's size: the logo on its light
+   plate, or the two-letter monogram in the Resources ink on its wash. */
+.entryPlate {
+  --map-wash: var(--land-resources-wash);
+  --map-ink: var(--land-resources-ink);
+  display: block;
+  margin-top: 0.05rem;
+}
+
+.entryPlate > * {
+  /* 28px, so a two-letter monogram fits at the site's 12px floor
+     (scripts/test-type-scale.mjs). */
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: var(--hub-text-xs);
+  padding: 1px;
+}
+
+.entryPlate > span {
+  padding: 0;
+}
+
+.entryText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.entryName {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.entryKind {
+  font-size: var(--hub-text-xs);
+  color: var(--hub-muted-text);
+  line-height: 1.5;
+}
+
+.entryReason {
+  font-size: var(--hub-text-sm);
+  line-height: 1.4;
+  color: var(--ifm-font-color-base);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Phone: a name, its plate and its kind; the editors' sentence is on the
+   entry's own card, one tap away. Nine two-line sentences made the ladder
+   the longest thing between the title and the catalogue. */
+@media (max-width: 699.98px) {
+  .entryReason {
+    display: none;
+  }
+
+  /* No box around the panel on a phone: its 36px of padding and border
+     wrapped every second name onto a third line. */
+  .panel {
+    padding: 0.25rem 0 0;
+    border: 0;
+  }
+}
+
+/* Wide: the three levels side by side, joined left to right on one rail
+   through their numbered nodes — the /docs/learn strip's direction. */
+@media (min-width: 997px) {
+  .rungs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+
+  .rung {
+    padding-left: 0;
+    padding-top: 2.4rem;
+  }
+
+  .rung::before {
+    left: 1.75rem;
+    right: -2.25rem;
+    top: calc(0.875rem - 1px);
+    bottom: auto;
+    border-left: 0;
+    border-top: 2px solid var(--hub-border);
+  }
+
+  /* The level and its "All N" sit ON the rail, each on its own patch of
+     the page ground, so the line reads through between them. */
+  .rungHead {
+    position: absolute;
+    top: 0;
+    left: 1.75rem;
+    right: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+  }
+
+  .rungLevel,
+  .rungHead .rungCount {
+    background: var(--hub-page-bg);
+    padding: 0 0.5rem;
+  }
+
+  .rungHead .rungCount {
+    margin-right: -0.5rem;
+  }
+
+  .rung:last-child .rungHead .rungCount {
+    margin-right: 0;
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .topicName {
+    transition: background-color 120ms ease;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Path strip (/docs/learn)                                            */
+
+.stripWrap {
+  container: strip / inline-size;
+}
+
+.strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.stripStage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  column-gap: 0.6rem;
+  align-items: center;
+  margin: 0;
+}
+
+/* Infima's `.markdown li + li` margin, taken back. */
+.strip > .stripStage + .stripStage {
+  margin-top: 0;
+}
+
+.stripStage::before {
+  content: '';
+  position: absolute;
+  left: calc(0.75rem - 1px);
+  top: 0.75rem;
+  bottom: -1.1rem;
+  border-left: 2px solid var(--hub-border);
+}
+
+.stripStage:last-child::before {
+  display: none;
+}
+
+.stripStage[data-optional]::before,
+.stripStage:has(+ .stripStage[data-optional])::before {
+  border-left-style: dashed;
+}
+
+.stripNode {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--hub-control-border);
+  background: var(--timeline-bg, var(--hub-page-bg));
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+}
+
+.stripStage[data-optional] .stripNode {
+  border-style: dashed;
+}
+
+.stripLink {
+  font-weight: 600;
+  font-size: var(--hub-text-md);
+  line-height: 1.35;
+  padding: 0.3rem 0;
+}
+
+.stripOptional {
+  grid-column: 2;
+  margin-top: -0.35rem;
+  font-size: var(--hub-text-xs);
+  color: var(--hub-muted-text);
+}
+
+@container strip (min-width: 34rem) {
+  .strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 0.5rem;
+  }
+
+  .stripStage {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    row-gap: 0.35rem;
+  }
+
+  .stripStage::before {
+    left: 1.5rem;
+    right: -0.5rem;
+    top: calc(0.75rem - 1px);
+    bottom: auto;
+    border-left: 0;
+    border-top: 2px solid var(--hub-border);
+  }
+
+  .stripStage[data-optional]::before,
+  .stripStage:has(+ .stripStage[data-optional])::before {
+    border-top-style: dashed;
+  }
+
+  .stripLink {
+    padding: 0;
+    font-size: var(--hub-text-sm);
+  }
+
+  .stripOptional {
+    grid-column: 1;
+    margin-top: -0.25rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* About this path (the timeline's sidebar)                            */
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.aboutTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: var(--hub-text-sm);
+  line-height: 1.45;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+}
+
+.fact dt {
+  font-weight: 600;
+  color: var(--hub-muted-text);
+}
+
+.fact dd {
+  margin: 0;
+  color: var(--ifm-font-color-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.aboutProgress p {
+  margin: 0 0 0.3rem;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.aboutProgress progress {
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--hub-surface);
+  accent-color: var(--land-resources-accent);
+}
+
+.aboutProgress progress::-webkit-progress-bar {
+  background: var(--hub-surface);
+}
+
+.aboutProgress progress::-webkit-progress-value {
+  background: var(--land-resources-accent);
+}
+
+.aboutProgress progress::-moz-progress-bar {
+  background: var(--land-resources-accent);
+}
+
+.aboutStart {
+  font-size: 0.9375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--ifm-global-radius);
+  border: 1px solid var(--ifm-color-primary);
+  background: var(--ifm-color-primary);
+  color: var(--hub-on-primary);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.aboutStart:hover {
+  color: var(--hub-on-primary);
+  text-decoration: none;
+  background: var(--ifm-color-primary-dark);
+}
+
+.aboutStart:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.aboutMore {
+  width: fit-content;
+  font-size: var(--hub-text-sm);
+}
+
+/* Wide: a sidebar with the repository About's hairline above its facts. */
+@media (min-width: 997px) {
+  .about {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--hub-border);
+  }
+}
+
+/* Phone and tablet: it comes before the timeline, the facts on two short
+   columns, then the action at full width. */
+@media (max-width: 996.98px) {
+  .about {
+    gap: 0.7rem;
+    padding: 0.9rem 1rem 1rem;
+    border: 1px solid var(--hub-border);
+    border-radius: var(--ifm-global-radius);
+    background: var(--hub-surface);
+  }
+
+  .aboutTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  /* The facts as one run of text: "About 5–7 hours of listed activity ·
+     8 core and 2 optional, in 5 stages · …"; the terms stay for a screen
+     reader. */
+  .facts {
+    display: block;
+    color: var(--ifm-font-color-base);
+  }
+
+  .fact {
+    display: inline;
+  }
+
+  .fact dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .fact dd {
+    display: inline;
+  }
+
+  .fact + .fact::before {
+    content: ' · ';
+    color: var(--hub-muted-text);
+  }
+
+  .aboutMore {
+    align-self: center;
+  }
+}
+
+@media (pointer: coarse) {
+  .aboutMore {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

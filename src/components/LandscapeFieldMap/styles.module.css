@@ -1,0 +1,348 @@
+/* The field map: the Landscape's first screen. See index.tsx.
+ *
+ * A floor plan, not cards: one bordered band per pillar under its colour
+ * rule, its areas as contiguous cells divided by hairlines. The pillar hue is
+ * the rule and the icon's ink only (--pillar-accent and --pillar-ink are set
+ * by [data-pillar] in src/pages/landscape.module.css). */
+
+.wrap {
+  container: field / inline-size;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: var(--field-columns);
+  grid-template-rows: auto auto;
+  column-gap: var(--hub-space-4);
+}
+
+/* A heading for the outline and for assistive technology; the band says
+   what it is by being the map. */
+.title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The three heads sit over their own columns: the nav gives its links to
+   the grid. */
+.heads {
+  display: contents;
+}
+
+.head {
+  display: flex;
+  grid-row: 1;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.15rem;
+  border-top: 2px solid var(--pillar-accent);
+  color: var(--hub-body-text);
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.head:hover {
+  color: var(--hub-body-text);
+  text-decoration: none;
+}
+
+.head:hover .headName {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.head:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--pillar-ink, currentColor);
+}
+
+.headCount,
+.cellCount {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.areas {
+  display: flex;
+  grid-row: 2;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+}
+
+/* A row is as tall as its words need; any height left over (a pillar with
+   fewer rows than its neighbour) is shared in proportion to what the rows
+   hold. Cells share a row's width in the same proportion (flex-grow is the
+   build-time weight). */
+.row {
+  display: flex;
+  flex: 1 1 auto;
+}
+
+.row + .row {
+  border-top: 1px solid var(--hub-border);
+}
+
+.cell {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.5rem 0.65rem;
+  color: var(--hub-body-text);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.cell + .cell {
+  border-inline-start: 1px solid var(--hub-border);
+}
+
+.cell:hover {
+  background: var(--hub-surface);
+  color: var(--hub-body-text);
+  text-decoration: none;
+}
+
+.cell:hover .cellName {
+  color: var(--ifm-color-primary);
+}
+
+.cell:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+/* The name wraps as text and the count follows its last word. */
+.cellText {
+  display: block;
+  overflow-wrap: break-word;
+}
+
+.cellName {
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+}
+
+.cellCount {
+  white-space: nowrap;
+}
+
+/* As many Featured logos as fit on one line: the row wraps and what wrapped
+   is clipped whole, so no logo is ever cut in half. */
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  height: 22px;
+  margin-top: 0.4rem;
+  overflow: hidden;
+}
+
+/* Light in both themes, as every logo plate on the maps: most marks are
+   drawn for a white ground. */
+.logo {
+  box-sizing: border-box;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 1px;
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-logo-plate);
+  box-shadow: 0 0 0 1px var(--hub-border-muted) inset;
+  object-fit: contain;
+}
+
+:global([data-theme='dark']) .logo {
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cell {
+    transition: background-color 120ms ease-out;
+  }
+}
+
+/* Below about 1,100px of band the cells are narrow and their names take two
+   or three lines, so the logos are a size smaller and the cells tighter: one
+   row of 20px logos, as on a phone. CHANGED 2026-11-12 (review round 2):
+   they were dropped here, which left a text table of contents with dead
+   space under the short names at 768-1055px. */
+@container field (max-width: 66rem) {
+  .head {
+    min-height: 2rem;
+  }
+
+  .cell {
+    padding: 0.35rem 0.5rem;
+  }
+
+  .cellName {
+    font-size: var(--hub-text-sm);
+  }
+
+  .logos {
+    gap: 4px;
+    height: 20px;
+    margin-top: 0.3rem;
+  }
+
+  .logo {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Where three pillars side by side would leave cells too narrow for their
+   names (a tablet, or a wide window at 200% text: the measure is the band's
+   own width in rem), Tools, with six areas, takes the first row and the
+   other two share the second. A phone has its own layout, below. */
+@container field (max-width: 52rem) {
+  .field {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto minmax(8rem, auto) auto minmax(6.5rem, auto);
+    row-gap: 0;
+  }
+
+  .head:nth-child(1),
+  .areas:nth-of-type(2) {
+    grid-column: 1 / -1;
+  }
+
+  .head:nth-child(n + 2) {
+    grid-row: 3;
+    margin-top: var(--hub-space-3);
+  }
+
+  .areas:nth-of-type(n + 3) {
+    grid-row: 4;
+  }
+}
+
+/* A PHONE: three tabs, one pillar's areas. */
+@media (max-width: 700px) {
+  .field {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    column-gap: 0;
+    row-gap: 0;
+  }
+
+  .head,
+  .head:nth-child(n) {
+    grid-row: 1;
+    grid-column: auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    min-height: 44px;
+    margin-top: 0;
+    padding: 0.3rem 0.2rem;
+    border-top: 0;
+    border-bottom: 2px solid var(--hub-border);
+    color: var(--hub-muted-text);
+    font-size: var(--hub-text-md);
+    text-align: center;
+  }
+
+  .head .icon {
+    display: none;
+  }
+
+  .headCount {
+    font-size: var(--hub-text-xs);
+  }
+
+  .areas,
+  .areas:nth-of-type(n) {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    margin-top: var(--hub-space-2);
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* With scripts (html[data-theme] is set before the first paint, and never
+     without them): the chosen pillar's tab is marked and only its areas are
+     listed. Without scripts every pillar's areas are listed, each under its
+     own rule, and the tabs are plain links to the pillars. */
+  :global(html[data-theme]) .head[data-chosen] {
+    border-bottom-color: var(--pillar-accent);
+    color: var(--hub-body-text);
+  }
+
+  :global(html[data-theme]) .areas:not([data-chosen]) {
+    display: none;
+  }
+
+  :global(html:not([data-theme])) .areas {
+    padding-top: var(--hub-space-2);
+    border-top: 2px solid var(--pillar-accent);
+  }
+
+  /* The areas as a two-column list of cells; the build-time rows give way to
+     the phone's own grid. */
+  .row {
+    display: contents;
+  }
+
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--hub-space-3);
+  }
+
+  .row + .row {
+    border-top: 0;
+  }
+
+  .cell {
+    min-height: 44px;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--hub-border-muted);
+  }
+
+  .cell + .cell {
+    border-inline-start: 0;
+  }
+
+  .cell:hover {
+    background: none;
+  }
+
+  .logos {
+    display: flex;
+    height: 20px;
+    margin-top: 0.3rem;
+  }
+
+  .logo {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (forced-colors: active) {
+  .head[data-chosen] {
+    border-bottom-color: Highlight;
+  }
+}

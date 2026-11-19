@@ -1,0 +1,47 @@
+/* CostLabel (src/components/CostLabel): the word in body ink after an 8px dot
+   coloured by class. Tokens only, so both themes come from the same rules:
+   the green and blue are the organization pages' cost inks
+   (--hub-explore-hue-1-ink #116329 / #7ee787, -0-ink #0550ae / #79c0ff); paid
+   is the muted ink; unknown is a ring in it, never a filled (free-looking)
+   dot. The word is the information; the dot only sorts it at a glance. */
+
+.label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  color: var(--ifm-font-color-base);
+  white-space: nowrap;
+}
+
+.dot {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  /* Sit on the x-height middle of the word, whatever its size. */
+  align-self: center;
+  background: var(--hub-muted-text);
+}
+
+[data-cost-class='free'] > .dot {
+  background: var(--hub-explore-hue-1-ink);
+}
+
+[data-cost-class='conditional'] > .dot {
+  background: var(--hub-explore-hue-0-ink);
+}
+
+[data-cost-class='unknown'] > .dot {
+  border: 1.5px solid var(--hub-muted-text);
+  background: transparent;
+}
+
+/* Forced colours paint backgrounds as Canvas: give every dot a ring in the
+   text colour so the mark does not vanish (the word carries the cost). */
+@media (forced-colors: active) {
+  .dot {
+    border: 1.5px solid CanvasText;
+  }
+}

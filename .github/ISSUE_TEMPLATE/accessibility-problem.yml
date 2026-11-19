@@ -1,0 +1,43 @@
+name: Accessibility problem
+description: Something on the site is hard or impossible to use — keyboard, screen reader, contrast, zoom, motion, or reading level.
+title: "A11y: "
+labels: [accessibility]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        WCAG 2.1 AA is the target here, so a report that we fall short of it is
+        treated as a defect, not a request. You do not need to name a success
+        criterion — describing what happened is enough.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page title or its URL. Write "every page" if it is site-wide.
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What you tried, what happened, and what you expected
+      description: For example — tabbing to the search box gives no visible focus ring, so I cannot tell where I am.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, operating system, and any assistive technology
+      description: Include versions where you know them, and the zoom or text size if you changed it.
+      placeholder: Chrome 138 on Android 13, TalkBack
+    validations:
+      required: true
+  - type: dropdown
+    id: blocking
+    attributes:
+      label: Does this block you?
+      options:
+        - Yes — I cannot complete the task at all
+        - Partly — I can work around it
+        - No — it is friction, not a wall
+    validations:
+      required: true

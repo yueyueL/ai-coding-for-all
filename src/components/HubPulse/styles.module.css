@@ -1,0 +1,349 @@
+/* The homepage's "What's new": one Primer-style box, three columns divided
+   by hairlines — Recently added, Closing soon, Latest update — each a
+   heading, a short list of names and the door to its whole list
+   (2026-11-11; until then two short cells stacked beside one tall one, and
+   "Recently added" was a count over about 120px of nothing).
+
+   The type steps are the homepage's (--home-*, src/pages/index.module.css),
+   with their values as fallbacks so the component reads the same anywhere.
+   Same tokens in both themes: a name (--ifm-link-color) on the card is
+   5.19:1 light and 5.22:1 dark, body ink 15.80:1 and 13.70:1, and the muted
+   lines 6.11:1 and 6.50:1. */
+
+/* The page's last band: it carries the space above the footer. A container,
+   so the three columns stack where the text is large for the width, not
+   only where the screen is narrow (the homepage's rule, index.module.css). */
+.pulse {
+  padding: var(--home-band, 3rem) 0 var(--hub-space-8);
+  container: pulse / inline-size;
+}
+
+.inner {
+  max-width: var(--hub-page-measure, 1280px);
+  /* The page frame's gutter, as the rest of the homepage. */
+  padding-inline: var(--hub-gutter);
+}
+
+.heading {
+  margin: 0 0 var(--hub-space-4);
+  font-size: var(--hub-type-section);
+  font-weight: var(--hub-weight-strong);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+/* The middle column a little wider: its "who can apply" sentences are the
+   longest lines in the box, and the three columns end nearer one height. */
+.box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-card-bg);
+}
+
+/* A column: its heading, its list, and its door on the box's foot, so the
+   three doors stand on one line whatever the lists' heights. */
+.cell {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: var(--hub-space-4);
+}
+
+/* The dividers between columns are the box's own line: the muted hairline
+   is all but invisible on the card in dark. */
+.cell + .cell {
+  border-inline-start: 1px solid var(--hub-border);
+}
+
+.cellTitle {
+  margin: 0 0 var(--hub-space-2);
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+}
+
+.all {
+  margin: auto 0 0;
+  padding-top: var(--hub-space-3);
+  font-size: var(--hub-type-small);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+}
+
+/* Inline, not flex: when the door wraps, its arrow stays with its last word
+   (src/components/TrailingArrow) instead of standing alone at the column's
+   edge. The padding makes the target 32px tall, 44px on a touch screen. */
+.all a {
+  display: inline-block;
+  padding-block: 0.375rem;
+}
+
+.arrow {
+  margin-inline-start: 0.35em;
+  vertical-align: -0.2em;
+  transition: transform var(--hub-motion-fast) var(--hub-ease);
+}
+
+.all a:hover .arrow,
+.all a:focus-visible .arrow {
+  transform: translateX(2px);
+}
+
+/* ---- Recently added: /new's own row ---- */
+/* The whole row is the entry's one link: its name in the link colour, its
+   facts muted under it. */
+.added {
+  margin: 0 calc(-1 * var(--hub-space-2));
+  padding: 0;
+  list-style: none;
+}
+
+/* The rule between two rows stands on the column's text edge, as Closing
+   soon's do; the row's hover tint reaches 8px past it. */
+.added li + li::before {
+  content: '';
+  display: block;
+  margin-inline: var(--hub-space-2);
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.addedRow {
+  display: flex;
+  min-height: 44px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  padding: var(--hub-space-2);
+  border-radius: var(--hub-radius-sm);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  transition: background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.addedRow:hover {
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.addedRow:hover .addedName {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.addedRow:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.addedName {
+  color: var(--ifm-link-color);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.35;
+}
+
+/* Running text, not flex items: lines break between the shelf's words, and
+   the shelf's last word travels with the cost (AddedMeta). */
+.addedMeta {
+  display: block;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.5;
+}
+
+/* Where the band has room for it (a 320px phone at the default size does):
+   with text at 200% on that phone "allocations ● Free" as one run was wider
+   than the page, and there the cost may take its own line. */
+@container pulse (min-width: 15rem) {
+  .keep {
+    white-space: nowrap;
+  }
+}
+
+.addedCost {
+  margin-inline-start: var(--hub-space-3);
+  color: inherit;
+}
+
+/* After a space, which is where the line may break: the two make the same
+   12px gap as before the cost. */
+.addedLanguage {
+  display: inline-block;
+  margin-inline-start: calc(var(--hub-space-3) - 0.25em);
+}
+
+/* ---- Closing soon: the next three ---- */
+/* The day, then the name (its card here) and who can apply, in the
+   record's first sentence. */
+.next {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* When the reader's day names other three than our last update did, the
+     list is a new element and fades in: opacity only, so nothing moves. */
+  animation: nextIn var(--hub-motion-base) var(--hub-ease);
+}
+
+@keyframes nextIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.nextItem {
+  padding: var(--hub-space-2) 0;
+}
+
+.nextItem + .nextItem {
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.nextItem p {
+  margin: 0;
+}
+
+/* The day and "closes today" on one line, with a real space between the
+   two, so a copied line reads "Sun 25 Oct closes today". */
+.nextWhen,
+.nextSame,
+.when {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.nextWhen time {
+  color: var(--ifm-font-color-base);
+  font-weight: var(--hub-weight-strong);
+}
+
+.nextDays::before {
+  content: '· ';
+}
+
+/* A later item on the same day: its date is for a screen reader only. */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.nextBody {
+  min-width: 0;
+}
+
+.nextName {
+  /* A 44px target: the padding makes the hit area and the negative margin
+     gives the space back, so the list is no longer than before. */
+  display: inline-block;
+  margin-block: -11px;
+  padding-block: 11px;
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.35;
+}
+
+.nextWho {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.5;
+}
+
+.nextWhoLabel {
+  color: var(--ifm-font-color-base);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* ---- Latest update ---- */
+.dispatch p {
+  margin: 0;
+}
+
+/* The post's title, as the column's headline. */
+.headline {
+  display: inline-block;
+  margin-block: -0.5rem;
+  padding-block: 0.5rem;
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.dispatch .summary {
+  margin-top: var(--hub-space-1);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.earlier {
+  margin: var(--hub-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.earlier li {
+  padding: var(--hub-space-2) 0;
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.earlier p {
+  margin: 0;
+}
+
+.earlierTitle {
+  display: inline-block;
+  margin-block: -0.5rem;
+  padding-block: 0.5rem;
+  font-size: var(--hub-type-small);
+  line-height: 1.4;
+}
+
+/* When the catalogue last changed, under the box. */
+.updated {
+  margin: var(--hub-space-2) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.5;
+}
+
+@media (pointer: coarse) {
+  .all a {
+    padding-block: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .addedRow,
+  .arrow {
+    transition: none;
+  }
+
+  .next {
+    animation: none;
+  }
+}
+
+/* One column: the three lists stacked, divided by the same hairline, below
+   about 900px at the default text size. */
+@container pulse (max-width: 55.99rem) {
+  .box {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cell + .cell {
+    border-top: 1px solid var(--hub-border);
+    border-inline-start: 0;
+  }
+
+  .all {
+    padding-top: var(--hub-space-2);
+  }
+}

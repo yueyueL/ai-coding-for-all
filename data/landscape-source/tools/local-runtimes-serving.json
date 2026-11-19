@@ -1,0 +1,2301 @@
+{
+  "key": "local-runtimes-serving",
+  "label": "Run models yourself: laptop to server",
+  "group": "models-inference",
+  "intents": {
+    "restLabel": "Other runtimes",
+    "groups": [
+      {
+        "key": "run",
+        "question": "Run a model on your own computer",
+        "hint": "Runners that download a model and serve it locally, usually as an endpoint other tools can connect to.",
+        "match": {
+          "track": [
+            "local-model-runners"
+          ]
+        },
+        "starts": [
+          "ollama",
+          "llama-cpp",
+          "llamafile"
+        ]
+      },
+      {
+        "key": "device",
+        "question": "Ship a model inside an app, on a phone or in the browser",
+        "hint": "On-device runtimes for mobile, embedded and browser deployment.",
+        "match": {
+          "track": [
+            "on-device-runtimes"
+          ]
+        },
+        "starts": [
+          "onnx-runtime",
+          "transformers-js",
+          "executorch"
+        ]
+      },
+      {
+        "key": "serve",
+        "question": "Serve one model to many users from a GPU server",
+        "hint": "Serving engines built for throughput rather than for a single laptop.",
+        "match": {
+          "track": [
+            "serving-engines"
+          ]
+        },
+        "starts": [
+          "vllm",
+          "sglang"
+        ]
+      },
+      {
+        "key": "speech",
+        "question": "Transcribe speech on your own machine",
+        "hint": "Speech-recognition models such as Whisper, and the local engines and toolkits that run them without sending audio away.",
+        "match": {
+          "track": [
+            "speech-to-text-runtimes"
+          ]
+        },
+        "starts": [
+          "whisper-cpp",
+          "openai-whisper"
+        ]
+      }
+    ],
+    "note": "Grouped by where the model runs: your own computer, inside an app on a phone or in a browser, or on a GPU server for many users."
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "docker-model-runner",
+      "name": "Docker Model Runner",
+      "homepage": "https://www.docker.com/products/model-runner/",
+      "summary": "Apache-2.0 runtime for local LLM and image-model serving through Docker, with OCI packaging and OpenAI- and Ollama-compatible APIs.",
+      "cost": "free",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://github.com/docker/model-runner",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.docker.com/ai/model-runner/",
+        "repository": "https://github.com/docker/model-runner"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Apache-2.0 source is public. Use needs Docker Engine or a supported Docker Desktop version, a compatible platform and backend, enough CPU or GPU memory and storage, and a model whose licence and format permit the intended use.",
+          "url": "https://docs.docker.com/ai/model-runner/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Enable Model Runner in Docker Desktop or install the Docker Engine plugin, then pull an OCI or Hugging Face model and use the Models interface, docker model commands, Compose, Testcontainers, or its OpenAI- and Ollama-compatible APIs.",
+          "url": "https://docs.docker.com/ai/model-runner/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Run and cache models locally through llama.cpp, vLLM or Diffusers, package GGUF or Safetensors artifacts in OCI registries, tune context and runtime options, and connect local inference to applications and coding tools.",
+          "url": "https://www.docker.com/products/model-runner/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply hardware, drivers, memory, disk, electricity and network. Backend support differs by OS, architecture and accelerator; vLLM and Diffusers have narrower NVIDIA and Linux or WSL requirements than llama.cpp.",
+          "url": "https://docs.docker.com/ai/model-runner/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "The local API is unauthenticated, so restrict network reachability. Verify model provenance and licences, keep runtime and inference engines patched, and review outputs. Apache-2.0 covers the runner, not Desktop, model weights or registries.",
+          "url": "https://github.com/docker/model-runner",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "The runtime is standing with no enrollment deadline. Versions, supported models, engines, drivers, platforms and security fixes change; pin artifacts for reproducibility and recheck current requirements before relying on a configuration.",
+          "url": "https://docs.docker.com/ai/model-runner/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Inference and cached models run on the user's machine, but downloading or publishing uses the selected Docker Hub, OCI registry or Hugging Face route and its regions, accounts, export rules and model terms. Desktop licensing still applies where used.",
+          "url": "https://docs.docker.com/ai/model-runner/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:docker-mcp-catalog-and-toolkit",
+        "map-only:docker-sponsored-open-source-program"
+      ],
+      "track": "local-model-runners"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/local-models/ollama",
+      "landmark": "Runs open-weight models on your own computer with no account or API key, and serves a local API other tools can call.",
+      "topics": [
+        "llm-foundations"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 179044,
+        "evidence": {
+          "url": "https://github.com/ollama/ollama",
+          "checked": "2026-08-21"
+        }
+      },
+      "track": "local-model-runners",
+      "recommendedFor": "Developers wiring a local model into editors and agents through one local API",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "bentoml",
+      "name": "BentoML",
+      "homepage": "https://docs.bentoml.com/en/latest/",
+      "summary": "Apache-2.0 Python framework for packaging and serving model APIs locally, in containers, on managed BentoCloud or in a customer cloud.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/bentoml/BentoML",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.bentoml.com/en/latest/",
+        "repository": "https://github.com/bentoml/BentoML",
+        "privacy": "https://docs.bentoml.com/en/latest/reference/bentoml/cli.html"
+      },
+      "topics": [
+        "devops-deployment",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "BentoML defines model-backed API services that can run locally or in container and cloud deployments.",
+          "url": "https://docs.bentoml.com/en/latest/build-with-bentoml/services.html",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users provide models, licences, hardware or cloud infrastructure and production authentication and monitoring.",
+          "url": "https://docs.bentoml.com/en/latest/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "CLI telemetry can be disabled, while inference logging and hosted data movement depend on deployment configuration.",
+          "url": "https://docs.bentoml.com/en/latest/reference/bentoml/cli.html",
+          "checked": "2026-08-12"
+        }
+      ],
+      "linksChecked": "2026-08-12",
+      "track": "serving-engines"
+    },
+    {
+      "kind": "map-only",
+      "id": "llama-cpp",
+      "landmark": "MIT C/C++ engine that runs quantized GGUF models on CPU or GPU, with a CLI and an OpenAI-compatible local server.",
+      "name": "llama.cpp",
+      "homepage": "https://github.com/ggml-org/llama.cpp",
+      "summary": "MIT-licensed C/C++ engine and HTTP server for running GGUF language and vision models on user-supplied local or self-hosted hardware.",
+      "cost": "free",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "llama.cpp is active. It now publishes numbered releases (v0.9.0 was the latest on November 11, 2026, released November 4) alongside frequent nightly b-numbered pre-release builds; pin and recheck binaries, models, backends, server defaults and security guidance.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v0.9.0",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md",
+        "repository": "https://github.com/ggml-org/llama.cpp",
+        "community": "https://github.com/ggml-org/llama.cpp/discussions",
+        "security": "https://github.com/ggml-org/llama.cpp/security/policy",
+        "changelog": "https://github.com/ggml-org/llama.cpp/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment",
+        "ai-safety-security"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may inspect, install, modify and self-host project software under MIT without an application or llama.cpp service account. Use requires a compatible platform and lawful access to a supported GGUF model.",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install from llama.app, a package manager, release binary, container or source; obtain a GGUF model; then run the CLI, library or server. Hugging Face downloads can require a token for gated repositories.",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/models.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "The project provides quantized CPU, accelerator and hybrid inference, conversion and quantization tools, a C-style library, CLI, web UI and model-dependent OpenAI- and Anthropic-compatible HTTP routes.",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply CPU or accelerator hardware, RAM or VRAM, storage, drivers, packages, power, networking, operations, model weights, tokenizers and data. Containers also need Docker and host device access.",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers project software, not model or data rights. Sandbox untrusted models and inputs, verify downloads and avoid RPC or llama-server on untrusted networks. Server API keys default to none; TLS and safe CORS, logging, caching and tenant controls are operator duties.",
+          "url": "https://github.com/ggml-org/llama.cpp/security/policy",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v0.9.0 was the latest versioned release at this check, and numbered builds such as b12282 ship as frequent pre-releases, so pin and recheck the exact binary, backend, model support, endpoint behavior and security policy before deployment.",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12282",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The public source states no country, age, affiliation or institution gate. Binary and model hosts, cloud providers, model licences, export law and package availability can impose separate regional or legal limits.",
+          "url": "https://github.com/ggml-org/llama.cpp",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 134000,
+        "evidence": {
+          "url": "https://github.com/ggml-org/llama.cpp",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "local-model-runners",
+      "recommendedFor": "Running a quantized model on a CPU-only laptop, with full control of settings",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "localai",
+      "name": "LocalAI",
+      "homepage": "https://localai.io/",
+      "summary": "MIT-licensed self-hosted engine exposing compatible text, image, audio, video, embedding, and agent APIs on user-supplied hardware.",
+      "cost": "free",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://github.com/mudler/LocalAI/blob/master/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "on-device",
+      "lifecycle": "check",
+      "lifecycleNote": "v4.12.1 was current, while the published security table still names 3.x as active and does not state a 4.x support window. Pin releases and re-check backend, model, auth and integrity behavior.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/mudler/LocalAI/blob/master/SECURITY.md",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://localai.io/basics/getting_started/",
+        "repository": "https://github.com/mudler/LocalAI",
+        "community": "https://discord.gg/uJAeKSAGDy",
+        "security": "https://github.com/mudler/LocalAI/blob/master/SECURITY.md",
+        "changelog": "https://github.com/mudler/LocalAI/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may run the MIT-licensed engine on compatible CPU or accelerator hardware. Model, backend, image, dataset and external-service licences and restrictions remain separate.",
+          "url": "https://github.com/mudler/LocalAI/blob/master/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install a binary or container, choose and install a model/backend, start the local API, and enable authentication before remote exposure. Distributed deployments need additional services.",
+          "url": "https://localai.io/basics/getting_started/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "LocalAI serves OpenAI-, Anthropic- and related compatible APIs for text, images, audio, video, embeddings and agents, with a web UI and optional distributed execution.",
+          "url": "https://localai.io/basics/getting_started/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply model files, licences, disk, RAM, CPU/GPU, drivers, images, power and networking. Compatibility APIs do not grant provider accounts, models, quotas or credits.",
+          "url": "https://localai.io/models/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Simple API keys grant full admin access; multi-user auth adds roles. Local privacy applies only to local routes—agents, tools, downloads, external providers and federated nodes can send data.",
+          "url": "https://localai.io/features/authentication/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v4.12.1, a security-fix patch released on 23 October 2026, was current on 11 November 2026, but the official security table omits 4.x; pin a release and verify its actual support state.",
+          "url": "https://github.com/mudler/LocalAI/releases/tag/v4.12.1",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The source project states no residence or institution gate. Hardware, registries, model hosts, external APIs, export rules, model licences and deployment law can impose separate limits.",
+          "url": "https://localai.io/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 48592,
+        "evidence": {
+          "url": "https://github.com/mudler/LocalAI",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "local-model-runners"
+    },
+    {
+      "kind": "map-only",
+      "id": "mlx-lm",
+      "name": "MLX LM",
+      "homepage": "https://github.com/ml-explore/mlx-lm",
+      "summary": "MIT Python package for generating, serving, quantizing and fine-tuning language models on Apple silicon.",
+      "cost": "free",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://github.com/ml-explore/mlx-lm/blob/main/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "lifecycle": "check",
+      "lifecycleNote": "v0.32.2 was the latest stable release checked while main remained active. Pin both package and model revisions, and review any model repository before enabling remote code.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/ml-explore/mlx-lm/releases/tag/v0.32.2",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md",
+        "repository": "https://github.com/ml-explore/mlx-lm",
+        "changelog": "https://github.com/ml-explore/mlx-lm/releases",
+        "community": "https://github.com/ml-explore/mlx-lm/discussions"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety",
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may use covered package code under MIT on compatible Apple-silicon hardware. Downloaded models, datasets and dependencies retain their own licences.",
+          "url": "https://github.com/ml-explore/mlx-lm/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install MLX LM, choose a compatible model revision, then run generation, conversion, serving or fine-tuning locally. Gated model downloads need the relevant Hugging Face access.",
+          "url": "https://github.com/ml-explore/mlx-lm/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The package supplies local generation, quantization, an HTTP server, distributed execution and LoRA, QLoRA, DoRA and full fine-tuning workflows.",
+          "url": "https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply an Apple-silicon Mac, storage, unified memory, model files and training data. Large models need more memory, and some acceleration requires macOS 15 or newer.",
+          "url": "https://github.com/ml-explore/mlx-lm/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Model licences, gates and remote code are independent of MLX LM's MIT licence. Enable trust-remote-code only after reviewing the model repository and protect upload tokens and training data.",
+          "url": "https://github.com/ml-explore/mlx-lm/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v0.32.2 was published October 16, 2026; package behavior, model formats and main-branch documentation can continue to change.",
+          "url": "https://github.com/ml-explore/mlx-lm/releases/tag/v0.32.2",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The package states no country, age or institution gate. Apple hardware sales, model hosts, provider accounts and export controls can impose separate availability rules.",
+          "url": "https://github.com/ml-explore/mlx-lm",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "local-model-runners"
+    },
+    {
+      "kind": "map-only",
+      "id": "sglang",
+      "name": "SGLang",
+      "homepage": "https://docs.sglang.io/",
+      "summary": "Apache-licensed serving and execution stack for large language and multimodal models, from single-node inference to distributed deployments.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/sgl-project/sglang",
+        "checked": "2026-08-12"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.sglang.io/",
+        "repository": "https://github.com/sgl-project/sglang"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The runtime provides model serving, scheduling and distributed execution for supported architectures and accelerators.",
+          "url": "https://docs.sglang.io/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Operators provide models, model rights, accelerator hardware, drivers, storage and network controls.",
+          "url": "https://github.com/sgl-project/sglang",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Cookbook configurations are model- and release-specific examples rather than universal compatibility guarantees.",
+          "url": "https://docs.sglang.io/cookbook/autoregressive/InternVL/InternVL3.5",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 32157,
+        "evidence": {
+          "url": "https://github.com/sgl-project/sglang",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "serving-engines"
+    },
+    {
+      "kind": "map-only",
+      "id": "vllm",
+      "landmark": "Apache-2.0 engine that serves an open model through an OpenAI-compatible API on hardware you supply, from one GPU to a cluster.",
+      "name": "vLLM",
+      "homepage": "https://github.com/vllm-project/vllm",
+      "summary": "Apache-2.0 engine for offline inference and OpenAI-compatible serving on user-supplied CPU, accelerator or cluster infrastructure.",
+      "cost": "free",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "vLLM is active and rapidly versioned. Stable release v0.33.0 was published November 2, 2026; pin and recheck model, backend, hardware, API and security behavior before deployment.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/vllm-project/vllm/releases",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://docs.vllm.ai/en/v0.26.0/getting_started/installation/",
+        "repository": "https://github.com/vllm-project/vllm",
+        "community": "https://discuss.vllm.ai/",
+        "security": "https://docs.vllm.ai/en/v0.26.0/usage/security/",
+        "changelog": "https://github.com/vllm-project/vllm/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment",
+        "ai-safety-security"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may inspect, install, modify and self-host the engine under Apache-2.0 without an application or vLLM service account. Actual use requires a supported Python, operating-system, hardware and driver combination.",
+          "url": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install a release or container, obtain a compatible model and tokenizer, configure the selected backend, then run offline inference or expose the OpenAI-compatible server. There is no selection, enrollment or bundled hosted endpoint.",
+          "url": "https://docs.vllm.ai/en/v0.26.0/serving/online_serving/openai_compatible_server/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "vLLM provides batched inference and model- and task-dependent generation, pooling, embedding, scoring, multimodal and audio serving through Python and OpenAI-compatible HTTP interfaces on supported devices and clusters.",
+          "url": "https://docs.vllm.ai/en/v0.26.0/serving/online_serving/openai_compatible_server/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply compatible CPU or accelerator hardware, RAM or VRAM, storage, drivers, packages, networking, operations, model weights, tokenizers and data. Cloud resources, gated model access and external APIs are separately governed and billed.",
+          "url": "https://docs.vllm.ai/en/v0.26.0/getting_started/installation/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0 covers the engine code, not models, datasets, tokenizers, plugins or dependencies; review exact licences and revisions. Some endpoints need no API key even when --api-key is set, and multi-node traffic is insecure by default.",
+          "url": "https://docs.vllm.ai/en/v0.33.0/usage/security/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. vLLM is rapidly released and version-sensitive; v0.33.0 was current on November 11, 2026, so pin and recheck models, backends, API behavior and security controls before production use.",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The public source states no country, age, affiliation or institution gate. Package hosts, model hubs, cloud services, export law and third-party licences can impose separate regional or legal limits.",
+          "url": "https://github.com/vllm-project/vllm",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 96700,
+        "evidence": {
+          "url": "https://github.com/vllm-project/vllm",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "serving-engines",
+      "recommendedFor": "Serving an open model to many users from a GPU server you control",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "ray",
+      "name": "Ray",
+      "homepage": "https://www.ray.io/",
+      "summary": "Apache-2.0 Python framework for scaling AI and ML workloads from a laptop to distributed clusters with Core, Data, Train, Tune, Serve, and RLlib.",
+      "cost": "free",
+      "added": "2026-08-09",
+      "costEvidence": {
+        "url": "https://github.com/ray-project/ray/blob/master/LICENSE",
+        "checked": "2026-08-09"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "documentation": "https://docs.ray.io/en/latest/",
+        "repository": "https://github.com/ray-project/ray",
+        "community": "https://discuss.ray.io/",
+        "changelog": "https://github.com/ray-project/ray/releases"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "machine-learning",
+        "devops-deployment",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can download, inspect, modify and self-host Ray under Apache-2.0 without a Ray or Anyscale account. There is no application, affiliation, country, age or competitive-selection gate for the software.",
+          "url": "https://github.com/ray-project/ray/blob/master/LICENSE",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "application",
+          "value": "Install locally with pip or build from the public repository. GitHub issues and pull requests and the public discussion forum accept ordinary community participation; no formal mentorship or guaranteed maintainer support is promised.",
+          "url": "https://docs.ray.io/en/latest/ray-overview/installation.html",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "benefit",
+          "value": "Ray supplies distributed primitives plus Data, Train, Tune, Serve and RLlib for scaling data processing, training, tuning, serving and reinforcement learning from one machine to clusters and Kubernetes or cloud infrastructure.",
+          "url": "https://docs.ray.io/en/latest/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A supported Python and platform environment plus pip are needed. Current docs support Linux x86-64 and ARM64 and Apple silicon; Windows support is beta, and conda packages are community maintained.",
+          "url": "https://docs.ray.io/en/latest/ray-overview/installation.html",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "commitment",
+          "value": "Ray has no enrollment or time commitment. Users install, configure, secure, operate and scale their own runtime and infrastructure unless they separately choose a managed service.",
+          "url": "https://docs.ray.io/en/latest/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "region",
+          "value": "Self-hosted Ray has no service-region gate and can run wherever the user's compatible infrastructure is available. Third-party cloud and managed-service regions and terms remain separate.",
+          "url": "https://docs.ray.io/en/latest/cluster/getting-started.html",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "Ray is standing open-source software with no application or access deadline. Versions and compatibility change through the public release stream.",
+          "url": "https://github.com/ray-project/ray/releases",
+          "checked": "2026-08-09"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 43567,
+        "evidence": {
+          "url": "https://github.com/ray-project/ray",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "serving-engines"
+    },
+    {
+      "kind": "map-only",
+      "id": "ramalama",
+      "name": "RamaLama",
+      "homepage": "https://github.com/containers/ramalama",
+      "summary": "Alpha CLI for running and serving models through Podman or Docker containers, with registry downloads and expected breaking changes.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/containers/ramalama/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://github.com/containers/ramalama/blob/main/README.md",
+        "repository": "https://github.com/containers/ramalama"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment",
+        "ai-safety-security"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The MIT-licensed tool is public with no account. It is usable by anyone who can run a rootless container engine, and the README marks the project alpha with breaking changes expected.",
+          "url": "https://github.com/containers/ramalama/blob/main/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install with the ramalama.ai install script, pip, dnf or the macOS package, then `ramalama run` or `ramalama serve` a model pulled from Hugging Face, ModelScope, Ollama or an OCI registry such as quay.io or Docker Hub.",
+          "url": "https://github.com/containers/ramalama/blob/main/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "RamaLama pulls a container image matched to the GPU it detects, mounts the model read-only, runs with --network=none and --rm, and adds no Linux capabilities, so inference stays on the machine.",
+          "url": "https://github.com/containers/ramalama/blob/main/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply Podman or Docker, Python 3.9 or newer, disk for model weights and compatible hardware. Acceleration covers NVIDIA CUDA, AMD ROCm and Vulkan, Apple Silicon, Intel Arc, Ascend NPU and Moore Threads, with CPU fallback; Windows needs WSL2.",
+          "url": "https://github.com/containers/ramalama/blob/main/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The project describes itself as alpha, so commands and defaults can change. Downloaded model weights keep their own licences and acceptable-use terms, which RamaLama does not alter.",
+          "url": "https://github.com/containers/ramalama/blob/main/README.md",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "local-model-runners"
+    },
+    {
+      "kind": "map-only",
+      "id": "lemonade-server",
+      "name": "Lemonade",
+      "homepage": "https://lemonade-server.ai/",
+      "summary": "Apache-2.0 local server exposing an OpenAI-compatible endpoint over llama.cpp and other engines on CPU, GPU or Ryzen AI NPU hardware.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://lemonade-server.ai/",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://lemonade-server.ai/docs/",
+        "repository": "https://github.com/lemonade-sdk/lemonade"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The project site describes Lemonade as free to use, private by design, and the Apache-2.0 source is public. Installers cover Windows, macOS, Arch, Debian, Fedora, Ubuntu, Snap and Docker.",
+          "url": "https://lemonade-server.ai/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install the MSI, .pkg, distribution package, Snap or Docker image, start the server, then point any OpenAI-compatible client library at http://localhost:13305/v1. The API key field is required by clients but unused.",
+          "url": "https://github.com/lemonade-sdk/lemonade/blob/main/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "One local endpoint serves text, vision, image, speech, transcription and embedding models across llama.cpp, vLLM, CUDA, ROCm, Vulkan and Metal backends, so editors and agents that speak the OpenAI API can be pointed at it.",
+          "url": "https://github.com/lemonade-sdk/lemonade/blob/main/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply the hardware and disk: x86_64 or ARM64 CPU, an NVIDIA Turing or later, AMD ROCm-supported or Apple Silicon GPU, or an XDNA2 Ryzen AI NPU, plus space for model weights.",
+          "url": "https://github.com/lemonade-sdk/lemonade/blob/main/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The README states the program will not transfer any information to other networked systems unless specifically requested by the user. Downloaded model weights keep their own licences and terms.",
+          "url": "https://github.com/lemonade-sdk/lemonade/blob/main/README.md",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "local-model-runners"
+    },
+    {
+      "kind": "map-only",
+      "id": "llamafile",
+      "name": "llamafile",
+      "homepage": "https://github.com/mozilla-ai/llamafile",
+      "summary": "Mozilla.ai project that packages a language model and its runtime into one executable file that runs locally on CPU with no installation.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/mozilla-ai/llamafile/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://docs.mozilla.ai/llamafile",
+        "repository": "https://github.com/mozilla-ai/llamafile",
+        "changelog": "https://github.com/mozilla-ai/llamafile/releases"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "README: combines llama.cpp with Cosmopolitan Libc into 'a single-file executable (called a llamafile) that runs locally on most operating systems and CPU architectures, with no installation'. A speech-to-text whisperfile ships the same way.",
+          "url": "https://github.com/mozilla-ai/llamafile",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Download a prebuilt llamafile, chmod +x it and run it; Windows users rename it to add a .exe extension. The project points first-time users at the smallest model it has built.",
+          "url": "https://github.com/mozilla-ai/llamafile",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "README warns that only executables under 4GB run on Windows, so larger models need the separate llamafile binary plus external GGUF weights. You supply the machine, the disk space and the model file.",
+          "url": "https://github.com/mozilla-ai/llamafile",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0 licensed with no account, key or purchase; release 0.10.5 was published on 3 August 2026 and the repository is not archived.",
+          "url": "https://github.com/mozilla-ai/llamafile/releases",
+          "checked": "2026-08-16"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 25654,
+        "evidence": {
+          "url": "https://github.com/mozilla-ai/llamafile",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "local-model-runners"
+    },
+    {
+      "kind": "map-only",
+      "id": "mlc-llm",
+      "name": "MLC LLM",
+      "homepage": "https://llm.mlc.ai/",
+      "summary": "Compiler and inference engine for running language models natively on Android and iOS phones, desktop GPUs, and WebGPU browsers.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/mlc-ai/mlc-llm/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://llm.mlc.ai/docs/",
+        "repository": "https://github.com/mlc-ai/mlc-llm"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README support table marks Android (OpenCL on Adreno and Mali GPUs), iOS/iPadOS (Metal on Apple A-series), and web browsers (WebGPU and WASM) as supported targets, alongside Linux, Windows and macOS GPUs.",
+          "url": "https://github.com/mlc-ai/mlc-llm",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Inference goes through a GPU backend - Vulkan, ROCm, CUDA, Metal, OpenCL or WebGPU - so a device without one of those listed backends is not a supported target, and models must be compiled or fetched in converted form.",
+          "url": "https://github.com/mlc-ai/mlc-llm",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Follow the installation and quick-start pages, then call MLCEngine through its OpenAI-compatible REST server, Python, JavaScript, iOS or Android bindings.",
+          "url": "https://llm.mlc.ai/docs/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0 licensed; no account, application or payment. You supply the device, the GPU backend and the model.",
+          "url": "https://github.com/mlc-ai/mlc-llm/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 23076,
+        "evidence": {
+          "url": "https://github.com/mlc-ai/mlc-llm",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "on-device-runtimes"
+    },
+    {
+      "kind": "map-only",
+      "id": "onnx-runtime",
+      "name": "ONNX Runtime",
+      "homepage": "https://onnxruntime.ai/",
+      "summary": "Cross-platform inference engine for ONNX models, with builds for CPU, GPU and NPU on Windows, Linux, macOS, Android, iOS and browsers.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/microsoft/onnxruntime/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://onnxruntime.ai/docs/",
+        "repository": "https://github.com/microsoft/onnxruntime"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "machine-learning",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The mobile guidance states: \"Because the model is loaded and run on device, the model must fit on the device disk and be able to be loaded into the device's memory.\"",
+          "url": "https://onnxruntime.ai/docs/tutorials/mobile/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The same mobile page says every target supports CPU by default, that Android builds add NNAPI and XNNPACK, and that iOS builds add CoreML and XNNPACK.",
+          "url": "https://onnxruntime.ai/docs/tutorials/mobile/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Docs are grouped by language - Python, C++, C, C#, Java, JavaScript, Objective-C - with separate tutorial tracks for Android, iOS, web and IoT/edge deployment.",
+          "url": "https://onnxruntime.ai/docs/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT licensed by Microsoft Corporation. No account, application or payment; you supply the device and a model exported to ONNX format.",
+          "url": "https://github.com/microsoft/onnxruntime/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 21408,
+        "evidence": {
+          "url": "https://github.com/microsoft/onnxruntime",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "on-device-runtimes"
+    },
+    {
+      "kind": "map-only",
+      "id": "executorch",
+      "name": "ExecuTorch",
+      "homepage": "https://github.com/pytorch/executorch",
+      "summary": "PyTorch's on-device inference runtime, exporting models to a .pte file that runs on phones, embedded Linux boards and microcontrollers.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/pytorch/executorch/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "BSD-3-Clause",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://docs.pytorch.org/executorch/stable/index.html",
+        "repository": "https://github.com/pytorch/executorch"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "machine-learning",
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README describes the runtime as a \"50KB base footprint. Runs on microcontrollers to high-end smartphones.\" and lists backends for Apple, Samsung, Qualcomm, ARM, MediaTek and Vulkan.",
+          "url": "https://github.com/pytorch/executorch",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The build machine needs Python 3.10-3.13, a C++17 toolchain and Linux x86_64/ARM64, macOS ARM64 or Windows x86_64; Intel macOS requires building PyTorch from source.",
+          "url": "https://docs.pytorch.org/executorch/stable/getting-started.html",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install executorch, export the model with a chosen backend partitioner such as XnnpackPartitioner, test it in Python, then load the .pte on the target device.",
+          "url": "https://docs.pytorch.org/executorch/stable/getting-started.html",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "BSD 3-Clause licensed, copyright Meta Platforms, Inc. and affiliates. No account, application or payment.",
+          "url": "https://github.com/pytorch/executorch/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:torchao"
+      ],
+      "track": "on-device-runtimes"
+    },
+    {
+      "kind": "map-only",
+      "id": "litert",
+      "name": "LiteRT",
+      "homepage": "https://developers.google.com/edge/litert",
+      "summary": "Google's on-device runtime, successor to TensorFlow Lite, for running converted models on Android, iOS, embedded Linux and microcontrollers.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/google-ai-edge/LiteRT/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://developers.google.com/edge/litert",
+        "repository": "https://github.com/google-ai-edge/LiteRT"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "machine-learning",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The microcontroller overview states: \"The core runtime just fits in 16 KB on an Arm Cortex M3 and can run many basic models.\"",
+          "url": "https://developers.google.com/edge/litert/microcontrollers/overview",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "LiteRT for Microcontrollers is written in C++ 17 and needs a 32-bit platform; it is tested on Arm Cortex-M parts and ported to others including ESP32.",
+          "url": "https://developers.google.com/edge/litert/microcontrollers/overview",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Separate guides cover Android, iOS/macOS, embedded and IoT, desktop C++/Python and web; models are converted to the LiteRT format before they run.",
+          "url": "https://developers.google.com/edge/litert",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache License 2.0 in the repository LICENSE file. No account, application or payment; you supply the device and a converted model.",
+          "url": "https://github.com/google-ai-edge/LiteRT/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:google-s-python-class",
+        "/docs/learn/courses/ai-and-ml/google-machine-learning-crash-course",
+        "/docs/learn/external-guides/google-rules-of-machine-learning",
+        "map-only:google-technical-writing-courses",
+        "map-only:google-for-education-developer-resources",
+        "map-only:gemini-developer-solutions",
+        "map-only:google-machine-learning-glossary",
+        "map-only:google-cloud-nvidia-community",
+        "map-only:google-developer-program",
+        "map-only:google-accelerator-programs",
+        "map-only:google-gear-get-certified",
+        "map-only:google-developer-groups-on-campus",
+        "map-only:google-developer-experts"
+      ],
+      "track": "on-device-runtimes"
+    },
+    {
+      "kind": "map-only",
+      "id": "openvino",
+      "name": "OpenVINO",
+      "homepage": "https://github.com/openvinotoolkit/openvino",
+      "summary": "Intel's toolkit for converting and running deep-learning models on x86 and Arm CPUs, Intel integrated and discrete GPUs, and Intel NPUs.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/openvinotoolkit/openvino/blob/master/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://docs.openvino.ai/",
+        "repository": "https://github.com/openvinotoolkit/openvino"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "machine-learning",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README states: \"Reduce resource demands and efficiently deploy on a range of platforms from edge to cloud. OpenVINO™ supports inference on CPU (x86, ARM), GPU (Intel integrated & discrete GPU) and AI accelerators (Intel NPU).\"",
+          "url": "https://github.com/openvinotoolkit/openvino",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Models come from PyTorch, TensorFlow, ONNX, Keras, PaddlePaddle or JAX/Flax and are converted before inference; the docs carry per-device pages for CPU, GPU and NPU.",
+          "url": "https://docs.openvino.ai/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install -U openvino, or take a conda, npm or Homebrew build, then convert a model and compile it for a chosen device.",
+          "url": "https://github.com/openvinotoolkit/openvino",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache License 2.0. No account, application or payment; you supply the machine and the model.",
+          "url": "https://github.com/openvinotoolkit/openvino/blob/master/LICENSE",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "on-device-runtimes"
+    },
+    {
+      "kind": "map-only",
+      "id": "ncnn",
+      "name": "ncnn",
+      "homepage": "https://github.com/Tencent/ncnn",
+      "summary": "Tencent's C++ neural-network inference framework with no third-party runtime dependencies, aimed at phones, embedded boards and desktops.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/Tencent/ncnn/blob/master/LICENSE.txt",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "BSD-3-Clause",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/Tencent/ncnn"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "machine-learning",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README states: \"It has no third-party runtime dependencies, runs across CPU and Vulkan GPU backends, and provides tools such as pnnx for converting PyTorch and ONNX models to ncnn.\"",
+          "url": "https://github.com/Tencent/ncnn",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "The quick start installs pnnx with pip in a PyTorch environment and exports a PyTorch model to ncnn format; deployment targets named are phones, PCs, browsers and edge devices.",
+          "url": "https://github.com/Tencent/ncnn",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "ncnn source code is under the BSD 3-Clause License, copyright Tencent; some bundled third-party components carry zlib or BSD 2-Clause terms. No account or payment.",
+          "url": "https://github.com/Tencent/ncnn/blob/master/LICENSE.txt",
+          "checked": "2026-08-16"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 23721,
+        "evidence": {
+          "url": "https://github.com/Tencent/ncnn",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "on-device-runtimes"
+    },
+    {
+      "kind": "map-only",
+      "id": "ktransformers",
+      "name": "KTransformers",
+      "homepage": "https://kvcache-ai.github.io/ktransformers/",
+      "summary": "Research framework for CPU/GPU offloaded model inference and fine-tuning; large-model recipes can require hundreds of GB of host RAM.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/kvcache-ai/ktransformers/blob/main/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "track": "local-model-runners",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "\"A research project focused on efficient inference and fine-tuning of large language models through CPU-GPU heterogeneous computing.\"",
+          "url": "https://kvcache-ai.github.io/ktransformers/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Runs DeepSeek-R1 inference on \"single (24GB VRAM)/multi gpu and 382G DRAM\", and supports up to 139K context for DeepSeek-V3 in 24GB of VRAM.",
+          "url": "https://kvcache-ai.github.io/ktransformers/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The GPU requirement falls to one 24GB card but the system-memory requirement does not: the documented DeepSeek-R1 configuration still needs 382GB of DRAM, so this trades expensive VRAM for cheap-but-plentiful system RAM rather than making big models laptop-sized.",
+          "url": "https://kvcache-ai.github.io/ktransformers/",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/kvcache-ai/ktransformers",
+        "documentation": "https://kvcache-ai.github.io/ktransformers/"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "transformers-js",
+      "name": "Transformers.js",
+      "homepage": "https://huggingface.co/docs/transformers.js",
+      "summary": "Runs Hugging Face models in JavaScript through ONNX Runtime, on CPU or WebGPU, with no server and no install.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/huggingface/transformers.js/blob/main/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "machine-learning",
+        "llm-foundations",
+        "web-development"
+      ],
+      "track": "on-device-runtimes",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Runs Transformers directly in the browser with no need for a server, and is designed to be functionally equivalent to the Hugging Face transformers Python library.",
+          "url": "https://huggingface.co/docs/transformers.js/index",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Transformers.js uses ONNX Runtime to run models in the browser. By default the model runs on the CPU via WASM; setting device to webgpu runs it on the GPU via WebGPU.",
+          "url": "https://huggingface.co/docs/transformers.js/index",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "benefit",
+          "value": "Covers NLP (classification, NER, QA, summarisation, translation, generation), vision, audio (ASR, TTS) and multimodal embedding tasks, not just text generation.",
+          "url": "https://huggingface.co/docs/transformers.js/index",
+          "checked": "2026-09-01"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/opportunities/funding-grants/hugging-face-community-gpu-grants",
+        "/docs/tools/hosting-deployment/hugging-face-spaces",
+        "map-only:smolagents"
+      ],
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/huggingface/transformers.js",
+        "documentation": "https://huggingface.co/docs/transformers.js"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "mnn-on-device-runtime",
+      "name": "MNN",
+      "homepage": "https://mnn-docs.readthedocs.io/en/latest/",
+      "summary": "Alibaba's lightweight inference engine for phones, with an Android app that runs LLMs entirely offline.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/alibaba/MNN/blob/master/LICENSE.txt",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "machine-learning",
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "track": "on-device-runtimes",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/alibaba/MNN",
+        "documentation": "https://mnn-docs.readthedocs.io/en/latest/"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "MNN is an on-device inference and training framework. Its TaoAvatar app runs LLM, speech recognition, text-to-speech and avatar models locally on the device.",
+          "url": "https://github.com/alibaba/MNN/blob/master/README.md",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "MNN 3.6.1, released July 2026, adds a Hexagon backend enabling accelerated model inference on Qualcomm Hexagon DSPs.",
+          "url": "https://github.com/alibaba/MNN/blob/master/README.md",
+          "checked": "2026-09-02"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "foundry-local",
+      "name": "Foundry Local",
+      "homepage": "https://github.com/microsoft/Foundry-Local",
+      "summary": "Microsoft runtime and SDKs for downloading and running supported AI models on-device through a local service and OpenAI-compatible endpoint.",
+      "cost": "free",
+      "added": "2026-09-16",
+      "costEvidence": {
+        "url": "https://github.com/microsoft/Foundry-Local",
+        "checked": "2026-09-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/microsoft/Foundry-Local"
+      },
+      "linksChecked": "2026-09-16",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Model availability and acceleration depend on the supported operating system, hardware backend and the licence attached to each downloaded model.",
+          "url": "https://github.com/microsoft/Foundry-Local",
+          "checked": "2026-09-16"
+        }
+      ],
+      "track": "local-model-runners",
+      "sharesDomainWith": [
+        "map-only:microsoft-agent-governance-toolkit",
+        "map-only:pyrit",
+        "map-only:markitdown",
+        "map-only:playwright-mcp",
+        "map-only:microsoft-phi-cookbook",
+        "map-only:microsoft-ai-red-teaming-playground-labs",
+        "/docs/learn/courses/ai-assisted-development/microsoft-ai-agents-for-beginners",
+        "/docs/learn/courses/ai-assisted-development/microsoft-generative-ai-for-beginners",
+        "/docs/learn/courses/ai-assisted-development/microsoft-mcp-for-beginners",
+        "/docs/learn/courses/coding-foundations/microsoft-web-dev-for-beginners",
+        "map-only:microsoft-security-101",
+        "map-only:microsoft-generative-ai-for-beginners-dotnet"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "whisper-cpp",
+      "name": "whisper.cpp",
+      "homepage": "https://github.com/ggml-org/whisper.cpp",
+      "summary": "Free MIT C/C++ port of OpenAI Whisper for local speech-to-text on CPU and modest GPUs without a Python stack.",
+      "cost": "free",
+      "added": "2026-08-27",
+      "costEvidence": {
+        "url": "https://github.com/ggml-org/whisper.cpp",
+        "checked": "2026-08-27"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://github.com/ggml-org/whisper.cpp/blob/master/README.md",
+        "repository": "https://github.com/ggml-org/whisper.cpp"
+      },
+      "linksChecked": "2026-08-27",
+      "topics": [
+        "machine-learning",
+        "programming-foundations",
+        "coding-with-a-disability"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "whisper.cpp ports OpenAI Whisper to C/C++ so you can transcribe audio locally with smaller runtime requirements than a full Python ML stack.",
+          "url": "https://github.com/ggml-org/whisper.cpp",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may download whisper.cpp from GitHub. No account is required for the open-source builds.",
+          "url": "https://github.com/ggml-org/whisper.cpp",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Clone or download the repository, build with the documented toolchain, download a Whisper model file, and run the CLI on an audio file as shown in the README.",
+          "url": "https://github.com/ggml-org/whisper.cpp",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A C/C++ toolchain and disk space for model weights. CPU works; optional GPU backends are documented in the repository.",
+          "url": "https://github.com/ggml-org/whisper.cpp",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "whisper.cpp is MIT-licensed (ggml-org/whisper.cpp). Model weights follow their own upstream licences.",
+          "url": "https://github.com/ggml-org/whisper.cpp",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Releases stay on GitHub.",
+          "url": "https://github.com/ggml-org/whisper.cpp",
+          "checked": "2026-08-27"
+        }
+      ],
+      "sharesDomainWith": "map-only:llama-cpp",
+      "track": "speech-to-text-runtimes"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "faster-whisper",
+      "name": "faster-whisper",
+      "homepage": "https://github.com/SYSTRAN/faster-whisper",
+      "summary": "Local Whisper transcription implementation using CTranslate2, with CPU/GPU execution and quantized model options.",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://github.com/SYSTRAN/faster-whisper/blob/master/README.md",
+        "repository": "https://github.com/SYSTRAN/faster-whisper"
+      },
+      "topics": [
+        "machine-learning",
+        "building-accessible-software",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "faster-whisper runs Whisper models with CTranslate2 for quicker local transcription on CPUs and smaller GPUs.",
+          "url": "https://github.com/SYSTRAN/faster-whisper",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://github.com/SYSTRAN/faster-whisper",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install faster-whisper` and follow the README examples.",
+          "url": "https://github.com/SYSTRAN/faster-whisper/blob/master/README.md",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3 and disk space for model files.",
+          "url": "https://github.com/SYSTRAN/faster-whisper/blob/master/README.md",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "faster-whisper is MIT open source.",
+          "url": "https://github.com/SYSTRAN/faster-whisper",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://github.com/SYSTRAN/faster-whisper",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://github.com/SYSTRAN/faster-whisper",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "speech-to-text-runtimes"
+    },
+    {
+      "kind": "map-only",
+      "id": "qualcomm-ai-hub",
+      "name": "Qualcomm AI Hub",
+      "homepage": "https://aihub.qualcomm.com/",
+      "summary": "Hosted model library and workbench for compiling, profiling and validating models on physical Qualcomm device targets.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://dev.aihub.qualcomm.com/docs/hub/faq.html",
+        "checked": "2026-08-12"
+      },
+      "topics": [
+        "devops-deployment",
+        "machine-learning"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Workbench compiles, profiles and validates supported models on hosted Qualcomm hardware targets.",
+          "url": "https://app.aihub.qualcomm.com/docs/index.html",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users create a Qualcomm ID, install the client and obtain an API token for supported workflows.",
+          "url": "https://app.aihub.qualcomm.com/docs/index.html",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Individual model licences, target support and purchase requirements remain model- and device-specific.",
+          "url": "https://dev.aihub.qualcomm.com/docs/hub/faq.html",
+          "checked": "2026-08-12"
+        }
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "modelOpenness": "unknown",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://app.aihub.qualcomm.com/docs/index.html",
+        "pricing": "https://dev.aihub.qualcomm.com/docs/hub/faq.html"
+      },
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "linksChecked": "2026-08-12",
+      "track": "on-device-runtimes"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "openai-whisper",
+      "name": "OpenAI Whisper",
+      "homepage": "https://github.com/openai/whisper",
+      "summary": "Free MIT speech-recognition models; transcribe audio locally with Python for accessibility and note-taking labs.",
+      "license": "MIT",
+      "sharesDomainWith": [
+        "map-only:gpt-oss-safeguard-openai-safety-models",
+        "map-only:gpt-oss-openai-open-weight-models",
+        "map-only:openai-privacy-filter",
+        "map-only:swe-lancer",
+        "map-only:mle-bench",
+        "/docs/learn/external-guides/openai-cookbook",
+        "/docs/tools/terminal-agents/openai-codex"
+      ],
+      "links": {
+        "documentation": "https://github.com/openai/whisper/blob/main/README.md",
+        "repository": "https://github.com/openai/whisper"
+      },
+      "topics": [
+        "machine-learning",
+        "building-accessible-software",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Whisper transcribes speech to text on your machine, useful for captions and lecture notes without a cloud STT bill.",
+          "url": "https://github.com/openai/whisper",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://github.com/openai/whisper",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip from the README and run `whisper audio.mp3` on a local file.",
+          "url": "https://github.com/openai/whisper/blob/main/README.md",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3, ffmpeg, and enough RAM/disk for model weights; GPU optional.",
+          "url": "https://github.com/openai/whisper/blob/main/README.md",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "Whisper is MIT open source from OpenAI.",
+          "url": "https://github.com/openai/whisper",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://github.com/openai/whisper",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://github.com/openai/whisper",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "speech-to-text-runtimes"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "ctranslate2",
+      "name": "CTranslate2",
+      "homepage": "https://github.com/OpenNMT/CTranslate2",
+      "summary": "C++ and Python inference engine for converted Transformer models, including translation, text generation and speech recognition.",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://opennmt.net/CTranslate2/",
+        "repository": "https://github.com/OpenNMT/CTranslate2"
+      },
+      "topics": [
+        "machine-learning",
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "CTranslate2 efficiently runs Transformer models on CPU/GPU and is the engine behind faster-whisper.",
+          "url": "https://github.com/OpenNMT/CTranslate2",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://github.com/OpenNMT/CTranslate2",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install Python bindings with pip and follow opennmt.net/CTranslate2 quickstart.",
+          "url": "https://opennmt.net/CTranslate2/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3 and converted model weights.",
+          "url": "https://opennmt.net/CTranslate2/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "CTranslate2 is MIT open source.",
+          "url": "https://github.com/OpenNMT/CTranslate2",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://github.com/OpenNMT/CTranslate2",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://github.com/OpenNMT/CTranslate2",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "serving-engines"
+    },
+    {
+      "kind": "map-only",
+      "id": "llm-d",
+      "name": "llm-d",
+      "homepage": "https://llm-d.ai/",
+      "summary": "Kubernetes-native distributed inference stack whose router balances load by KV-cache affinity and live server metrics.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/llm-d/llm-d/blob/main/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "devops-deployment",
+        "machine-learning",
+        "llm-foundations"
+      ],
+      "track": "serving-engines",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "llm-d is \"an open-source, Kubernetes-native stack for distributed LLM inference\".",
+          "url": "https://llm-d.ai/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "\"llm-d is a CNCF Sandbox project\", operating as a Series of LF Projects, LLC under the Cloud Native Computing Foundation.",
+          "url": "https://llm-d.ai/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The repository carries the Apache License, Version 2.0, so the stack can be run, modified and redistributed without a separate agreement.",
+          "url": "https://github.com/llm-d/llm-d/blob/main/LICENSE",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/llm-d/llm-d",
+        "documentation": "https://llm-d.ai/"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "sherpa-onnx",
+      "name": "sherpa-onnx",
+      "homepage": "https://k2-fsa.github.io/sherpa/onnx/index.html",
+      "links": {
+        "repository": "https://github.com/k2-fsa/sherpa-onnx",
+        "changelog": "https://github.com/k2-fsa/sherpa-onnx/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "summary": "Apache-2.0 offline speech toolkit for recognition, text-to-speech, voice detection and diarization on phones, boards, desktops and the browser.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/k2-fsa/sherpa-onnx",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "topics": [
+        "machine-learning",
+        "building-accessible-software"
+      ],
+      "track": "speech-to-text-runtimes",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Runs speech-to-text (streaming and not), text-to-speech, speaker diarization and identification, keyword spotting and voice activity detection with no internet connection.",
+          "url": "https://github.com/k2-fsa/sherpa-onnx",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Runs on Android, iOS, HarmonyOS, Raspberry Pi, RISC-V boards, desktops and WebAssembly, with bindings for 12 programming languages and pre-built Flutter and Tauri demo apps.",
+          "url": "https://github.com/k2-fsa/sherpa-onnx",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Each task needs a pretrained model downloaded for your language; the project's model list shows which languages each recognition and text-to-speech model covers.",
+          "url": "https://k2-fsa.github.io/sherpa/onnx/pretrained_models/index.html",
+          "checked": "2026-09-25"
+        }
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "webllm",
+      "name": "WebLLM (MLC)",
+      "homepage": "https://github.com/mlc-ai/web-llm",
+      "summary": "Apache-2.0 engine that runs language models inside a web browser on WebGPU, with no server, behind an OpenAI-compatible JavaScript API.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/mlc-ai/web-llm",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/mlc-ai/web-llm",
+        "documentation": "https://webllm.mlc.ai"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "web-development"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Everything runs in the browser with WebGPU acceleration; the API matches OpenAI's, including streaming and JSON mode.",
+          "url": "https://github.com/mlc-ai/web-llm",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install from npm with npm install @mlc-ai/web-llm.",
+          "url": "https://github.com/mlc-ai/web-llm",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "on-device-runtimes"
+    },
+    {
+      "kind": "map-only",
+      "id": "xinference",
+      "name": "Xinference (Xorbits)",
+      "homepage": "https://github.com/xorbitsai/inference",
+      "summary": "Apache-2.0 serving library for language, speech and multimodal models on a laptop, server or cluster, with an OpenAI-compatible API and web UI.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/xorbitsai/inference",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/xorbitsai/inference",
+        "documentation": "https://inference.readthedocs.io"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Serves built-in or your own models through an OpenAI-compatible REST API with function calling, plus RPC, a CLI and a web UI.",
+          "url": "https://github.com/xorbitsai/inference",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install xinference and start it with xinference-local.",
+          "url": "https://github.com/xorbitsai/inference",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "serving-engines"
+    },
+    {
+      "kind": "map-only",
+      "id": "lmdeploy",
+      "name": "LMDeploy (InternLM)",
+      "homepage": "https://github.com/InternLM/lmdeploy",
+      "summary": "Apache-2.0 toolkit from the InternLM teams for compressing, deploying and serving LLMs, with its TurboMind engine and quantization support.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/InternLM/lmdeploy",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/InternLM/lmdeploy",
+        "documentation": "https://lmdeploy.readthedocs.io/en/latest"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Install with pip install lmdeploy; the README is in English, Chinese and Japanese.",
+          "url": "https://github.com/InternLM/lmdeploy",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": "map-only:internlm-practical-camp",
+      "track": "serving-engines"
+    },
+    {
+      "kind": "map-only",
+      "id": "litserve",
+      "name": "LitServe (Lightning AI)",
+      "homepage": "https://github.com/Lightning-AI/LitServe",
+      "summary": "Apache-2.0 Python framework for writing your own inference server for models, agents, RAG or pipelines, with batching, streaming and multi-GPU scaling.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/Lightning-AI/LitServe",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/Lightning-AI/LitServe"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "devops-deployment",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "You define the inference logic in Python and control batching, routing and streaming yourself; it can wrap vLLM or any PyTorch model, self-hosted or on Lightning's managed hosting.",
+          "url": "https://github.com/Lightning-AI/LitServe",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "serving-engines"
+    },
+    {
+      "kind": "map-only",
+      "id": "tensorrt-llm",
+      "name": "TensorRT-LLM (NVIDIA)",
+      "homepage": "https://github.com/NVIDIA/TensorRT-LLM",
+      "summary": "NVIDIA's open-source library and runtime for fast LLM inference on NVIDIA GPUs, with Python and C++ runtimes and a trtllm-serve server.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/NVIDIA/TensorRT-LLM/blob/main/LICENSE",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/NVIDIA/TensorRT-LLM",
+        "documentation": "https://nvidia.github.io/TensorRT-LLM"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Built for NVIDIA GPUs only.",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "It collects anonymous telemetry by default; turn it off with --no-telemetry on trtllm-serve, trtllm-bench or trtllm-eval, or TelemetryConfig(disabled=True) in Python.",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:garak",
+        "map-only:nvidia-openshell"
+      ],
+      "track": "serving-engines"
+    },
+    {
+      "kind": "map-only",
+      "id": "mistral-rs",
+      "name": "mistral.rs (Eric Buehler)",
+      "homepage": "https://github.com/EricLBuehler/mistral.rs",
+      "summary": "Independent MIT-licensed LLM inference engine in Rust, not from Mistral AI, whose server exposes OpenAI- and Anthropic-compatible endpoints.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/EricLBuehler/mistral.rs",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/EricLBuehler/mistral.rs"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "mistralrs serve exposes an Anthropic-compatible /v1/messages endpoint next to the OpenAI-compatible /v1 API, so tools built for either can use local models.",
+          "url": "https://github.com/EricLBuehler/mistral.rs",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "local-model-runners"
+    },
+    {
+      "kind": "map-only",
+      "id": "fastflowlm",
+      "name": "FastFlowLM (AMD ROCm)",
+      "homepage": "https://github.com/ROCm/FastFlowLM",
+      "summary": "Runtime that runs LLMs, vision, audio and embedding models on AMD Ryzen AI NPUs without a GPU; MIT CLI with free, closed NPU kernel binaries.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/ROCm/FastFlowLM/blob/main/LICENSE_BINARY.txt",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/ROCm/FastFlowLM",
+        "documentation": "https://fastflowlm.com/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Needs a Ryzen AI chip with an XDNA2 NPU (Strix, Strix Halo, Kraken or Gorgon Point) and AMD NPU driver 32.0.203.311 or newer; Windows has an installer, Linux a getting-started guide.",
+          "url": "https://github.com/ROCm/FastFlowLM",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The NPU kernel binaries are not open source but are free to use and redistribute, commercially too, if left unmodified with their licence.",
+          "url": "https://github.com/ROCm/FastFlowLM/blob/main/LICENSE_BINARY.txt",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "local-model-runners"
+    },
+    {
+      "kind": "map-only",
+      "id": "chrome-built-in-ai",
+      "name": "Built-in AI APIs (Chrome)",
+      "homepage": "https://developer.chrome.com/docs/ai/built-in",
+      "summary": "Chrome's JavaScript APIs (Prompt, Summarizer, Translator and others) that run models Chrome downloads and manages on the user's desktop computer.",
+      "cost": "free",
+      "added": "2026-11-11",
+      "costEvidence": {
+        "url": "https://developer.chrome.com/docs/ai/get-started?hl=en",
+        "checked": "2026-11-11"
+      },
+      "costNote": "Built into Chrome; the pages read name no fee or API key. The model downloads once and runs on the user's own computer.",
+      "lifecycle": "check",
+      "lifecycleNote": "API status moves with Chrome releases: some APIs are in Chrome stable and others in developer or origin trials. Read the status table for the API you plan to use.",
+      "lifecycleEvidence": {
+        "url": "https://developer.chrome.com/docs/ai/built-in-apis?hl=en",
+        "checked": "2026-11-11"
+      },
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://developer.chrome.com/docs/ai/get-started?hl=en"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "web-development",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Web pages and Chrome extensions call JavaScript APIs to prompt a model, summarize, translate, detect language, write, rewrite and proofread without deploying their own model. Google says no data is sent to Google or any third party when using the model.",
+          "url": "https://developer.chrome.com/docs/ai/get-started?hl=en",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Desktop Chrome on Windows 10 or 11, macOS 13 or later, Linux, or ChromeOS on Chromebook Plus; not Chrome for Android or iOS. Needs at least 22 GB of free storage, and a GPU with more than 4 GB of VRAM or a CPU with 16 GB of RAM and 4 cores.",
+          "url": "https://developer.chrome.com/docs/ai/get-started?hl=en",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Call an API's availability() function; the first use downloads the model over an unmetered connection, and later use needs no network. Each API has its own instructions. APIs still in trials need an origin trial or the Early Preview Program.",
+          "url": "https://developer.chrome.com/docs/ai/get-started?hl=en",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "These APIs work in Chrome; Google says it is working to standardize them across browsers and that other browsers may have different requirements. From Chrome 149 the models support English, Spanish, Japanese, German and French text.",
+          "url": "https://developer.chrome.com/docs/ai/get-started?hl=en",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Status by API: Translator, Language Detector and Summarizer from Chrome 138 stable; Prompt API from Chrome 148 on the web and 138 in extensions; Writer, Rewriter and Proofreader in developer trials. The table changes with Chrome releases.",
+          "url": "https://developer.chrome.com/docs/ai/built-in-apis?hl=en",
+          "checked": "2026-11-11"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:chrome-devtools-debug-javascript",
+        "map-only:lighthouse"
+      ],
+      "track": "on-device-runtimes",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "exo",
+      "name": "exo (exo labs)",
+      "homepage": "https://github.com/exo-explore/exo",
+      "summary": "Apache-2.0 runtime that joins several of your own computers, mainly Apple silicon Macs, into one cluster to run larger open models locally.",
+      "cost": "free",
+      "added": "2026-11-11",
+      "costEvidence": {
+        "url": "https://github.com/exo-explore/exo",
+        "checked": "2026-11-11"
+      },
+      "costNote": "The software is free. You supply the computers; splitting a model across devices needs two or more.",
+      "lifecycle": "check",
+      "lifecycleNote": "v1.0.71 (April 23, 2026) was the latest tagged release checked, while commits on main continued to November 6, 2026. Every device in a cluster must run the same build, so update them together.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/exo-explore/exo/releases",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/exo-explore/exo",
+        "changelog": "https://github.com/exo-explore/exo/releases"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Devices running exo on the same network find each other and split a model across them, so a cluster can run models larger than one device holds. It serves OpenAI Chat Completions, OpenAI Responses, Claude Messages and Ollama compatible APIs, plus a dashboard.",
+          "url": "https://github.com/exo-explore/exo",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "On a Mac, download the EXO app or run brew install --cask exo; it needs Apple silicon and macOS Sequoia 15.1 or later. On macOS or Linux you can also run it from source with uv, Node and Rust. The API and dashboard run at http://localhost:52415.",
+          "url": "https://github.com/exo-explore/exo",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "All devices must run the same exo build; a Mac and a Linux machine do not join each other. On Linux exo currently runs on CPU. RDMA over Thunderbolt needs macOS Tahoe 26.2 or later on Macs with Thunderbolt 5.",
+          "url": "https://github.com/exo-explore/exo",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The Mac app asks for Local Network access. If you agree to its optional Thunderbolt setup, it installs a system service that creates a network location and turns off Thunderbolt Bridge; the README gives the uninstall steps that restore your settings.",
+          "url": "https://github.com/exo-explore/exo",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "local-model-runners",
+      "madeBy": "open-project"
+    }
+  ],
+  "overview": [
+    "mlx-lm",
+    "llamafile",
+    "localai",
+    "docker-model-runner",
+    "foundry-local",
+    "lemonade-server",
+    "sglang",
+    "onnx-runtime",
+    "transformers-js",
+    "webllm",
+    "mlc-llm",
+    "executorch",
+    "litert",
+    "openvino",
+    "tensorrt-llm",
+    "whisper-cpp",
+    "faster-whisper",
+    "openai-whisper",
+    "bentoml",
+    "ray"
+  ]
+}

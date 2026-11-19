@@ -1,0 +1,139 @@
+.section {
+  padding: var(--hub-space-3) 0 var(--hub-space-5);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.title {
+  margin: 0 0 var(--hub-space-2);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.lead {
+  max-width: 68ch;
+  margin: 0 0 var(--hub-space-3);
+  color: var(--hub-muted-text);
+}
+
+/* Six open cards: three across on a wide screen, two on a tablet, one on a
+   phone. Each card is a title, one muted line, up to three starting points
+   with their marks, and the category link pinned to the card's foot so the
+   links line up across a row. */
+.places {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--hub-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-page-bg, var(--ifm-background-color));
+}
+
+.name {
+  margin: 0;
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: var(--hub-space-1) 0 var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.45;
+}
+
+.examples {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 var(--hub-space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.examples a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 32px;
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-text-sm);
+}
+
+.examples a:hover .exampleName {
+  color: var(--ifm-link-color);
+  text-decoration: underline;
+}
+
+.examples a > [data-logo-state] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.exampleName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.browse {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hub-space-1);
+  min-height: 32px;
+  margin-top: auto;
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+}
+
+.examples a:focus-visible,
+.browse:focus-visible,
+.note a:focus-visible,
+.title:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.note {
+  margin: var(--hub-space-3) 0 0;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+}
+
+@media (max-width: 996px) {
+  .places {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .places {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hub-space-2);
+  }
+
+  .title {
+    font-size: 1.3rem;
+  }
+
+  .examples a,
+  .browse,
+  .note a {
+    min-height: 44px;
+  }
+
+  .note a {
+    display: inline-flex;
+    align-items: center;
+  }
+}

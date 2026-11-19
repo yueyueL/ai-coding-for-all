@@ -1,0 +1,29 @@
+.tocCollapsible {margin: 1rem 0; border: 1px solid var(--hub-border); border-radius: var(--hub-radius-md); background: var(--hub-page-bg);}
+.tocCollapsible > summary {display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; padding: .55rem .8rem; font-size: var(--hub-text-md); line-height: 1.4; font-weight: 600; cursor: pointer; list-style: none;}
+.tocCollapsible > summary::-webkit-details-marker {display: none;}
+.chevron {flex-shrink: 0; align-self: center;}
+.tocCollapsible[open] .chevron {transform: rotate(180deg);}
+.contents {max-height: min(55svh, 26rem); overflow-y: auto; overscroll-behavior: contain; padding: .35rem .65rem .6rem; border-top: 1px solid var(--hub-border);}
+.contents ul {list-style: none; padding: 0; margin: 0; border: 0; font-size: var(--hub-text-sm);}
+.contents ul ul {padding-inline-start: 1rem;}
+.contents li {margin: 0;}
+.contents a {display: flex; align-items: center; min-height: 44px; padding: .35rem .3rem; line-height: 1.45; overflow-wrap: anywhere;}
+.tocCollapsible > summary:focus-visible, .contents a:focus-visible {outline: 3px solid var(--ifm-color-primary); outline-offset: -2px; border-radius: var(--hub-radius-sm);}
+@media (max-width: 996px) {
+  /* The row of page controls it sits in (DocItem/Content) is what sticks
+     now; the outline's open list drops over the page below that row, at the
+     row's full width, instead of pushing the page down inside a narrow box. */
+  /* A pair of controls, drawn as one: the Ask control's border and radius. */
+  .tocCollapsible {margin: 0; flex: 1 1 9rem; min-width: 0; border-color: var(--hub-control-border); border-radius: var(--ifm-global-radius);}
+  /* Server HTML carries false until hydration: the no-script list stays in
+     document flow, so it cannot cover the section it links to, and an open
+     outline takes the whole row ("Ask an AI" drops below it). */
+  :global(html:not([data-has-hydrated='true'])) .tocCollapsible[open] {flex-basis: 100%;}
+  :global(html[data-has-hydrated='true']) .contents {position: absolute; left: .25rem; right: .25rem; top: calc(100% + .25rem); z-index: 4; border: 1px solid var(--hub-border); border-radius: var(--ifm-global-radius); background: var(--hub-page-bg); box-shadow: var(--hub-shadow-floating);}
+  /* Leave both the navbar and the compact outline clear of a chosen heading. */
+  :global(html[data-has-hydrated='true']) :global(.theme-doc-markdown) :global(:is(h2, h3, h4, h5, h6)[id]),
+  :global(html[data-has-hydrated='true']) :global(.theme-doc-markdown) :global([id^='tool-']) {scroll-margin-top: calc(var(--ifm-navbar-height) + 4rem);}
+}
+@media (min-width: 997px), print {
+  .tocCollapsible {display: none;}
+}

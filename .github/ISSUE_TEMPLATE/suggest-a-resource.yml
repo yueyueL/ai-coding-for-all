@@ -1,0 +1,107 @@
+name: Suggest a landscape entry
+description: A tool, learning resource, or opportunity that may belong on the field map.
+title: "Suggest: "
+labels: [suggestion, needs-verification]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A suggestion is a request for evidence review, not a quality nomination.
+        Landscape admission depends on field relevance, a stable distinct
+        identity, first-party evidence, and an honest cost label. Paid items can
+        belong; a local explanatory page is optional.
+
+        The bar is on
+        [Suggest a resource](https://yueyuel.github.io/ai-coding-for-all/docs/help/suggest-a-resource).
+
+        Write **unknown** wherever the official page does not answer. That is a
+        useful answer, and it stops us inventing one. Do not attach API keys,
+        invitations, application records, or anyone else's details.
+  - type: input
+    id: name_and_url
+    attributes:
+      label: Name and official URL
+      description: The plain canonical URL. Affiliate, referral, and tracking links are not accepted.
+      placeholder: https://…
+    validations:
+      required: true
+  - type: textarea
+    id: what_it_does
+    attributes:
+      label: What distinct job does it do?
+      description: Explain its field role and why it is not a feature, alias, or duplicate of another product, resource, or program.
+    validations:
+      required: true
+  - type: textarea
+    id: cost_route
+    attributes:
+      label: The cost and access route, exactly
+      description: State free, free tier, freemium, student, paid, or unknown; explain what changes between routes and any account or billing gate.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official evidence for each fact
+      description: Give the provider-controlled pricing, documentation, eligibility, application, licence, or lifecycle URL beside the fact it supports. Discovery lists are not evidence.
+      placeholder: "Cost — https://…\nEligibility — https://…\nLifecycle — https://…"
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date you checked the rendered pages, and from which country
+      placeholder: 2026-07-25, Peru
+    validations:
+      required: true
+  - type: checkboxes
+    id: barriers
+    attributes:
+      label: What it takes to get in
+      description: Tick everything the official page requires.
+      options:
+        - label: An account is required
+        - label: An application or approval is required
+        - label: Eligibility is limited by country, age, student status, or cohort
+  - type: dropdown
+    id: lifecycle
+    attributes:
+      label: Current lifecycle
+      description: Choose only what a current official page supports; give its URL in the evidence field.
+      options:
+        - Open
+        - Cohort-based
+        - Deadline-bound
+        - Closing
+        - Retired
+        - Unknown / check current status
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Eligibility, device, connection, or accessibility notes
+      description: Optional, but this is often what decides whether the entry is listed.
+    validations:
+      required: false
+  - type: textarea
+    id: links
+    attributes:
+      label: Verified typed links
+      description: Optional. Give only links whose content you read and label each Documentation, Repository, Pricing, Security, Privacy, Status, Changelog, or Community.
+      placeholder: "Documentation — https://…\nRepository — https://…"
+    validations:
+      required: false
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: Your relationship to it
+      description: Disclosure does not disqualify a suggestion; a discovered undisclosed connection does.
+      options:
+        - None
+        - I use it
+        - I volunteer for it
+        - I work there
+        - I own or built it
+    validations:
+      required: true

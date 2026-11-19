@@ -1,0 +1,37 @@
+{
+  "provenance": {
+    "authored": "2026-11-11",
+    "authorship": "post-freeze in the sense the alias procedure asks for: written BEFORE the 2026-11-11 alias group in data/search-aliases.json existed and before any of these queries was run against a build. The phrases a group would add were not yet chosen; only its four destinations were (the Qwen Code guide, the teaching chapter, the scholarships overview and the language navigator), named by the visitor journeys of 2026-11-11 (audits/evidence/2026-11-11-whole-site/audit/journey-international.md).",
+    "independence": "NOT independent authorship: one person wrote this corpus and then the aliases, so it is weaker evidence than Blind3, whose three authors never opened the map. What keeps it honest is the order and the rule below. No query copies an alias: each is a sentence a reader might type around the alias word (in Spanish or Chinese), never the alias alone, and three cases ask for destinations no alias was planned for, so a corpus that only rewards the aliases cannot score full marks.",
+    "execution": "one-shot, without tuning. The result of the first run after the aliases were written is recorded in `oneShotResult` and in scripts/test-search-benchmark.mjs beside FIXED_SEMANTIC_MAP_SHA256. If a case misses, the miss is recorded; no alias is added, changed or removed to make it pass.",
+    "notDevelopmentData": "The visitor journeys' own queries (docentes, becas, 通义, 豆包, 免费课程, 编程 入门) were read before this file was written and motivated the work, so they are development data and are not in this corpus."
+  },
+  "oneShotResult": {
+    "result": "5/14 top ten, against the predeclared 9/14: missed.",
+    "run": "2026-11-11, once, on a served build of the tree with the alias group and the CJK index (before: 2/14 on this file's own commit).",
+    "misses": "recursos para docentes de programación; becas y ayudas para estudiantes; cursos gratis de programación en español (each 0 results); enseñar a programar con inteligencia artificial (none planned); 大模型应用开发课程, 人工智能编程指南, 免费大模型 (bigram index, each 0 results); 编程教程 (none planned); 豆包 编程 (none planned).",
+    "afterwards": "Not substituted for the result above. On 2026-11-12 a code defect was found in the query side of plugins/lib/search-cjk.js (it dropped upstream's one-word-missing variants, so unspaced Chinese phrases found nothing) and fixed with no alias, weight or case changed; a second, NON-BLIND run then scored 10/14. The Spanish zero-result misses passed on that run, consistent with the served test's fixed 1.2 s wait meeting a cold index."
+  },
+  "target": {
+    "declaredBefore": "the first run",
+    "topTen": 9,
+    "of": 14,
+    "reasoning": "Eleven cases have a destination an alias or the CJK bigram index could plausibly reach; three (enseñar, 教程, 豆包) have none planned. 9/14 allows two misses among the eleven without crediting the three."
+  },
+  "cases": [
+    {"q": "recursos para docentes de programación", "expect": "Teach with this site", "reach": "alias"},
+    {"q": "guía para profesores de informática", "expect": "Teach with this site", "reach": "alias"},
+    {"q": "becas para estudiar programación", "expect": "Scholarships, grants & funding", "reach": "alias"},
+    {"q": "becas y ayudas para estudiantes", "expect": "Scholarships, grants & funding", "reach": "alias"},
+    {"q": "cursos gratis de programación en español", "expect": "Find learning in your language", "reach": "alias"},
+    {"q": "cursos gratis para aprender a programar", "expect": "Find learning in your language", "reach": "alias"},
+    {"q": "enseñar a programar con inteligencia artificial", "expect": "Teach with this site", "reach": "none planned"},
+    {"q": "通义千问 编程助手", "expect": "Qwen Code", "reach": "alias"},
+    {"q": "千问 命令行", "expect": "Qwen Code", "reach": "alias"},
+    {"q": "大模型应用开发课程", "expectScript": "han", "rejectKanaFirst": true, "reach": "bigram index"},
+    {"q": "人工智能编程指南", "expectScript": "han", "rejectKanaFirst": true, "reach": "bigram index"},
+    {"q": "免费大模型", "expectScript": "han", "rejectKanaFirst": true, "reach": "bigram index"},
+    {"q": "编程教程", "expectScript": "han", "rejectKanaFirst": true, "reach": "none planned"},
+    {"q": "豆包 编程", "expect": "豆包", "reach": "none planned (no such row is listed)"}
+  ]
+}

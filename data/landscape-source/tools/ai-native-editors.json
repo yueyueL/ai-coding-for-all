@@ -1,0 +1,491 @@
+{
+  "key": "ai-native-editors",
+  "label": "Code editors with AI built in",
+  "group": "work-surfaces",
+  "items": [
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/editors/cursor",
+      "landmark": "The agent edits across files and you review each change; the free plan limits agent requests and includes no third-party models.",
+      "links": {
+        "pricing": "https://cursor.com/pricing",
+        "security": "https://cursor.com/docs/agent/security",
+        "privacy": "https://cursor.com/privacy"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "vendor-cloud",
+      "adoption": {
+        "signal": "survey-share-percent",
+        "value": 12,
+        "evidence": {
+          "url": "https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "ai-native-ides",
+      "recommendedFor": "Letting an agent edit a project while you review, if its free limits suffice",
+      "landmarkReviewed": "2026-09-23"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/editors/google-antigravity",
+      "links": {
+        "documentation": "https://antigravity.google/docs/overview?tab=cli",
+        "pricing": "https://antigravity.google/pricing",
+        "security": "https://antigravity.google/docs/permissions?tab=cli",
+        "privacy": "https://policies.google.com/privacy"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs",
+        "dependency-and-supply-chain-safety"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "vendor-cloud",
+      "track": "ai-native-ides"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/editors/kiro",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "skills": [
+        "plan-before-you-build"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "privacy": "https://aws.amazon.com/privacy/"
+      },
+      "linksChecked": "2026-11-18",
+      "track": "ai-native-ides"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/editors/trae",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "track": "ai-native-ides"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/editors/devin-desktop",
+      "links": {
+        "documentation": "https://docs.devin.ai/desktop/getting-started",
+        "pricing": "https://devin.ai/pricing",
+        "security": "https://docs.devin.ai/admin/security",
+        "privacy": "https://cognition.com/legal/privacy-policy",
+        "changelog": "https://docs.devin.ai/desktop/changelog"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "evaluating-ai-outputs"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "track": "ai-native-ides"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/editors/zed",
+      "landmark": "An open-source editor with native AI, free with no account to start, using your own API keys or external agents like Codex CLI.",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "privacy": "https://zed.dev/privacy-policy"
+      },
+      "linksChecked": "2026-11-18",
+      "track": "ai-native-ides",
+      "recommendedFor": "Using your own model key or Codex CLI inside a free, open-source editor",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "eclipse-theia-ide",
+      "name": "Eclipse Theia IDE",
+      "homepage": "https://theia-ide.org/",
+      "summary": "MIT-licensed desktop and browser IDE with AI disabled by default, configurable model providers, no default telemetry and VS Code extension support.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://theia-ide.org/",
+        "checked": "2026-08-10"
+      },
+      "topics": [
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "The platform releases monthly; v1.74.1 was current on August 6, 2026. Security fixes target current releases rather than a guaranteed long-term-support line.",
+      "links": {
+        "documentation": "https://theia-ide.org/docs/user_getting_started/",
+        "repository": "https://github.com/eclipse-theia/theia-ide",
+        "security": "https://github.com/eclipse-theia/theia/security/policy"
+      },
+      "linksChecked": "2026-08-10",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can download or self-host the IDE. Desktop builds cover major desktop systems; browser and Docker routes require suitable hosting.",
+          "url": "https://theia-ide.org/docs/user_getting_started/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Download a desktop build or run the documented browser or Docker route. The hosted online trial is direct but limited to 30 minutes per session.",
+          "url": "https://theia-ide.org/docs/user_getting_started/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "A configurable IDE with VS Code extension support and opt-in AI agents. AI is disabled until the user selects and configures a model provider.",
+          "url": "https://theia-ide.org/docs/user_ai/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply a computer or server and any model account, API key, local runtime and usage budget. Provider keys can be stored in settings or environment variables.",
+          "url": "https://theia-ide.org/docs/user_ai/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "The IDE repository is MIT; the underlying platform is separately EPL-2.0 with a GPL-2.0-only Classpath-exception secondary licence.",
+          "url": "https://github.com/eclipse-theia/theia",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Downloads and source are standing. The hosted trial expires after each 30-minute session, and monthly releases require current security maintenance.",
+          "url": "https://theia-ide.org/docs/user_getting_started/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Source and downloads have no published country gate; model providers, extensions and optional hosted services have separate regional and legal terms.",
+          "url": "https://theia-ide.org/docs/user_ai/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "ai-native-ides"
+    },
+    {
+      "kind": "map-only",
+      "id": "qoder",
+      "name": "Qoder",
+      "homepage": "https://qoder.com/",
+      "summary": "Qoder IDE, an agentic coding editor with completions, chat, Agent and multi-agent Experts modes; its Quest mode is now the separate Qoder desktop app.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://docs.qoder.com/account/pricing",
+        "checked": "2026-10-17"
+      },
+      "links": {
+        "documentation": "https://docs.qoder.com/",
+        "pricing": "https://docs.qoder.com/account/pricing",
+        "community": "https://forum.qoder.com/",
+        "privacy": "https://qoder.com/en/privacy-policy"
+      },
+      "linksChecked": "2026-10-17",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "skills": [
+        "plan-before-you-build"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Free plan lists limited completions and next edits, bring-your-own-key and a 2-week Pro trial with 300 Credits. Pro ($20 a month), Pro+ ($60) and Ultra ($200) add 2,000, 6,000 or 20,000 Credits a month, Repo Wiki and Experts Mode.",
+          "url": "https://docs.qoder.com/account/pricing",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Since September 18, 2026, any individual Qoder International account, Free plan included, can claim 100 Credits a day, each claim valid for 30 days. Teams and Enterprise subscribers are excluded, and the end date is to be announced.",
+          "url": "https://docs.qoder.com/events/100credits",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "application",
+          "value": "Claim the 100 Credits by hand in the Qoder desktop app (Usage panel, gift icon) once in each window that opens at 10:00 Singapore time (UTC+8); a missed day cannot be claimed later. The Credits then also work in Qoder IDE, the JetBrains plugin and Qoder CLI.",
+          "url": "https://docs.qoder.com/events/100credits",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "deadline",
+          "value": "Qwen3.8-Flash costs no Credits for individual users, Free and zero-balance accounts included. The offer began September 18, 2026 and was due to end September 30; it was extended, and Qoder says it will announce the new end date in advance.",
+          "url": "https://docs.qoder.com/events/flashoffer",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Bring-your-own-key in Qoder IDE, on individual plans, takes API keys from six providers: Alibaba Cloud Model Studio, DeepSeek, Z.ai, Kimi, MiniMax and Xiaomi MIMO. Those calls are billed to your provider account, not in Qoder Credits.",
+          "url": "https://docs.qoder.com/user-guide/chat/custom-models",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Qoder may share your data with model providers such as Qwen and Kimi to generate outputs; with BYOK, data goes to the provider you name, under its own policy. De-identified content may be used to improve Qoder unless, where your plan allows, you turn off Share & Improve.",
+          "url": "https://qoder.com/en/privacy-policy",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "region",
+          "value": "Qoder and Qoder CN are separate product systems: accounts, tasks and data do not move between them, so create your account on the edition you will use.",
+          "url": "https://docs.qoder.com/product-series/quick-start",
+          "checked": "2026-10-17"
+        }
+      ],
+      "track": "ai-native-ides"
+    },
+    {
+      "kind": "map-only",
+      "id": "void",
+      "name": "Void",
+      "homepage": "https://github.com/voideditor/void",
+      "summary": "Archived open-source VS Code fork that connects an editor agent straight to your own local models or a hosted one; the project calls itself deprecated.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/voideditor/void/blob/main/LICENSE.txt",
+        "checked": "2026-08-12"
+      },
+      "lifecycle": "retired",
+      "lifecycleNote": "The repository was archived on 2 June 2026 and its README states \"Void is deprecated and no longer accepting contributions\". Existing installations still run; nothing further is coming.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/voideditor/void",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/voideditor/void"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can download the archived Apache-licensed source; no Void subscription is required for the editor itself.",
+          "url": "https://github.com/voideditor/void/blob/main/LICENSE.txt",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Install a remaining build or compile the source, then configure a local runtime or supported hosted-model credential.",
+          "url": "https://github.com/voideditor/void/blob/main/README.md",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Void provides chat, agent editing, autocomplete and checkpoints in a VS Code-derived local editor.",
+          "url": "https://github.com/voideditor/void/blob/main/README.md",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply model access, compute, repository permissions and review of generated changes; inherited VS Code components retain separate notices.",
+          "url": "https://github.com/voideditor/void/blob/main/LICENSE-VS-Code.txt",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "The archived repository is not actively reviewing issues or pull requests, so compatibility and security updates are not guaranteed.",
+          "url": "https://github.com/voideditor/void",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 28833,
+        "evidence": {
+          "url": "https://github.com/voideditor/void",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "ai-native-ides"
+    },
+    {
+      "kind": "map-only",
+      "id": "ibm-bob",
+      "name": "IBM Bob",
+      "homepage": "https://bob.ibm.com/",
+      "summary": "IBM's agentic coding IDE and Bob Shell CLI for enterprise development and modernization, from Java upgrades to IBM i code; paid after a 30-day trial.",
+      "cost": "paid",
+      "added": "2026-10-16",
+      "costEvidence": {
+        "url": "https://bob.ibm.com/pricing",
+        "checked": "2026-10-17"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://bob.ibm.com/docs/ide",
+        "pricing": "https://bob.ibm.com/pricing",
+        "security": "https://bob.ibm.com/docs/ide/security/bob-security-guidance",
+        "changelog": "https://bob.ibm.com/docs/ide/changelog"
+      },
+      "linksChecked": "2026-10-17",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "plan-before-you-build"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The 30-day trial gives 50 Bobcoins with no payment required, and no free plan follows it: Pro is $20 a month with 50 Bobcoins, Pro+ $60 with 180 and Ultra $200 with 1,000. Prices vary by country and exclude taxes; Enterprise adds on-premises or air-gapped deployment.",
+          "url": "https://bob.ibm.com/pricing",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install Bob IDE on macOS, Windows or Linux and sign in through the browser with an IBMid, which is required. IBM asks for at least 4 GB of RAM (8 GB recommended), 500 MB of disk space and an internet connection.",
+          "url": "https://bob.ibm.com/docs/ide/getting-started/install",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Bob Shell needs Node.js 24 or later and installs with a script or with npm, pnpm or yarn. It signs in with an IBMid in the browser, or with an API key for CI and other non-interactive use.",
+          "url": "https://bob.ibm.com/docs/shell/getting-started/install-and-setup",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Bob works in Ask, Plan and Agent modes, can split a task across subagents that you approve before each one starts, reads and writes files, runs commands and uses MCP servers; Bob Shell brings the same help to the terminal.",
+          "url": "https://bob.ibm.com/docs/ide",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Bobcoins reset at the start of each billing cycle. Overage is opt-in at $0.50 per Bobcoin, up to a limit you set and can change; once you turn it on, you cannot turn it off until the month ends.",
+          "url": "https://bob.ibm.com/docs/ide/account/bobcoins",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "region",
+          "value": "Not available in, nor usable from: Afghanistan, Belarus, Myanmar, Central African Republic, China, Cuba, Eritrea, Ethiopia, Hong Kong, Iran, Libya, Macau, Mali, Nicaragua, North Korea, Russia, Somalia, South Sudan, Sudan, Syria, Venezuela, Yemen and five regions of Ukraine.",
+          "url": "https://bob.ibm.com/docs/ide/faq",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "deadline",
+          "value": "New subscribers get the first month of the Java Modernization or IBM i premium package free; IBM says the offer is available until December 31, 2026.",
+          "url": "https://www.ibm.com/products/ai-coding-agent",
+          "checked": "2026-10-17"
+        }
+      ],
+      "track": "ai-native-ides"
+    },
+    {
+      "kind": "map-only",
+      "id": "huawei-cloud-codearts",
+      "name": "Huawei Cloud CodeArts (华为云码道)",
+      "homepage": "https://codearts.huaweicloud.com/",
+      "summary": "Huawei Cloud's coding agent: an AI-native IDE for Windows, macOS, Linux and HarmonyOS PC, plus VS Code and JetBrains plugins and a CLI.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://support.huaweicloud.com/productdesc-codeartsagent/codeartsagent_pd_0001.html",
+        "pricing": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The IDE's agent works on code generation, multi-file changes, code analysis, debugging and testing; the plugins add AI coding and Q&A inside VS Code or JetBrains IDEs.",
+          "url": "https://support.huaweicloud.com/productdesc-codeartsagent/codeartsagent_pd_0001.html",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Experience edition costs 0 yuan and includes 500 plan credits; Standard, Advanced and Flagship cost 98, 198 and 498 yuan a month with 2,000, 4,000 and 10,000 credits.",
+          "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "deadline",
+          "value": "Until 00:00 Beijing time on 31 December 2026, new users get 4,000 credits valid for 30 days, and students who complete student verification get 4,000 credits valid for 90 days.",
+          "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The product and billing pages are on Huawei Cloud's China site and are written in Simplified Chinese.",
+          "url": "https://support.huaweicloud.com/productdesc-codeartsagent/codeartsagent_pd_0001.html",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "ai-native-ides",
+      "madeBy": "product-company"
+    }
+  ],
+  "overview": [
+    "google-antigravity",
+    "devin-desktop",
+    "kiro",
+    "eclipse-theia-ide",
+    "qoder",
+    "trae",
+    "ibm-bob",
+    "huawei-cloud-codearts"
+  ]
+}

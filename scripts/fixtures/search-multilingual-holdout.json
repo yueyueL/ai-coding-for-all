@@ -1,0 +1,217 @@
+{
+  "provenance": {
+    "authored": "2026-09-10",
+    "authorship": "post-freeze. Written AFTER the query-side and index-side fixes were frozen, and BEFORE any of these 28 queries was run against the search index.",
+    "derivation": "Every query and every expectation was derived from data/landscape.json and data/people.json — the query is the distinguishing part of an entry's authored name, and the expectation is that same entry. No expectation was read off a search result page.",
+    "execution": "one-shot, no tuning. If a case fails, the failure is recorded and the algorithm is NOT adjusted to make it pass. That is the whole point of the corpus.",
+    "notDevelopmentData": "The 28-query corpus in the session scratchpad (cjkbench.mjs) IS development data: the two query-side fixes were iterated against it three times. It must never be described as a holdout. This file is disjoint from it — no query here shares a distinguishing term with any query there.",
+    "whyItExists": "All six frozen corpora in scripts/fixtures/search-benchmark.json are English. They cannot see a multilingual regression, and on 2026-09-10 they did not: global /search returned zero results for a two-token Chinese query and six English results for a Korean one, while every English corpus scored full marks.",
+    "measuredWeakness": "Run against the pre-fix build (HEAD, both fixes reverted) the corpus scored 27/28 top ten — it detected only ONE of the two defects it was written for. The reason is a flaw in how it was derived: taking each query from an entry's authored name systematically produces EXACT catalogue names, and an exact name took a different code path (isExactLandscapeName) that the broken guard never touched. The corpus is kept unchanged, with that result recorded, because rewriting it after seeing the answer would destroy the one property that makes it a holdout. Its real coverage is the accent fold, not the guard. The regressionCases below cover the guard, and they are NOT blind.",
+    "oneShotResult": {
+      "afterFix": "28/28 top ten, 27/28 top one",
+      "beforeFix": "27/28 top ten, 25/28 top one — the single miss was `Fundacao Bradesco`",
+      "conclusion": "passes its predeclared 22/28 target, but is a weak net for the guard defect"
+    },
+    "targetIsNotAGate": "The 22/28 target could not have caught either defect this corpus was written for. Measured: 28/28 after the fix and 27/28 before it, so six same-class regressions could land before this half goes red. That is not a reason to raise the target after the fact — tuning a declared threshold against a known result is exactly what would make it worthless — it is a reason to read this half as a one-shot diagnostic that has now been spent, and to treat regressionCases below as the part with teeth. Any future multilingual defect needs its own corpus, authored before it is known whether the code passes."
+  },
+  "target": {
+    "declaredBefore": "the first run",
+    "topTen": 22,
+    "of": 28,
+    "reasoning": "The Hub indexes catalogue names, not translations, so a query in a script no entry uses cannot be found and should not be expected to. 22/28 allows for six such genuine content gaps without licensing a query-side regression."
+  },
+  "cases": [
+    {
+      "q": "中国大学MOOC",
+      "expect": "中国大学MOOC",
+      "script": "han+latin, unspaced"
+    },
+    {
+      "q": "李宏毅",
+      "expect": "李宏毅",
+      "script": "han"
+    },
+    {
+      "q": "极客时间",
+      "expect": "极客时间",
+      "script": "han"
+    },
+    {
+      "q": "臺灣全民學習平台",
+      "expect": "TaiwanLIFE",
+      "script": "han, traditional"
+    },
+    {
+      "q": "育網開放教育平台",
+      "expect": "ewant",
+      "script": "han, traditional"
+    },
+    {
+      "q": "マナビDX",
+      "expect": "マナビDX",
+      "script": "katakana+latin, unspaced"
+    },
+    {
+      "q": "paizaラーニング",
+      "expect": "paiza",
+      "script": "latin+katakana, unspaced"
+    },
+    {
+      "q": "G検定",
+      "expect": "JDLA G",
+      "script": "latin+han, unspaced"
+    },
+    {
+      "q": "データサイエンス概論",
+      "expect": "Kyushu",
+      "script": "katakana+han"
+    },
+    {
+      "q": "生成AIの基礎と倫理的問題",
+      "expect": "Tsukuba",
+      "script": "han+hiragana+latin"
+    },
+    {
+      "q": "부스트코스",
+      "expect": "부스트코스",
+      "script": "hangul"
+    },
+    {
+      "q": "대학공개강의",
+      "expect": "KOCW",
+      "script": "hangul"
+    },
+    {
+      "q": "노마드 코더",
+      "expect": "노마드",
+      "script": "hangul, spaced"
+    },
+    {
+      "q": "우아한형제들",
+      "expect": "우아한형제들",
+      "script": "hangul"
+    },
+    {
+      "q": "삼성청년SW",
+      "expect": "SSAFY",
+      "script": "hangul+latin, unspaced"
+    },
+    {
+      "q": "أكاديمية الزيرو",
+      "expect": "Elzero",
+      "script": "arabic, spaced"
+    },
+    {
+      "q": "منصة سطر التعليمية",
+      "expect": "Satr",
+      "script": "arabic, three tokens"
+    },
+    {
+      "q": "Введение в машинное обучение",
+      "expect": "MIPT",
+      "script": "cyrillic, four tokens"
+    },
+    {
+      "q": "Хендбуки",
+      "expect": "Yandex",
+      "script": "cyrillic"
+    },
+    {
+      "q": "Антон Ларичев",
+      "expect": "Антон",
+      "script": "cyrillic, spaced"
+    },
+    {
+      "q": "Codédex",
+      "expect": "Codédex",
+      "script": "accented latin"
+    },
+    {
+      "q": "Codedex",
+      "expect": "Codédex",
+      "script": "ascii spelling of an accented name"
+    },
+    {
+      "q": "ETH Zürich",
+      "expect": "ETH Zürich",
+      "script": "accented latin, spaced"
+    },
+    {
+      "q": "ETH Zurich",
+      "expect": "ETH Zürich",
+      "script": "ascii spelling of an accented name"
+    },
+    {
+      "q": "Geleceği Yazanlar",
+      "expect": "Geleceği",
+      "script": "turkish, spaced"
+    },
+    {
+      "q": "Gelecegi Yazanlar",
+      "expect": "Geleceği",
+      "script": "ascii spelling of a turkish name"
+    },
+    {
+      "q": "Fundação Bradesco",
+      "expect": "Fundação",
+      "script": "portuguese, spaced"
+    },
+    {
+      "q": "Fundacao Bradesco",
+      "expect": "Fundação",
+      "script": "ascii spelling of a portuguese name"
+    }
+  ],
+  "regressionCases": {
+    "_label": "DEVELOPMENT DATA, NOT A HOLDOUT",
+    "_why": "These five queries are drawn from the 28-query corpus the two fixes were iterated against three times, so they cannot measure anything. They exist to LOCK IN the fix: each one is a case where the pre-fix product was measurably wrong, with the pre-fix number recorded, so a future change that reintroduces the defect fails here rather than being discovered by a reader. Never quote these as evidence of quality.",
+    "_defectClass": "A query of two or more tokens where the tokens are NOT the entry's exact name. That is the case the blind corpus above structurally cannot reach, and it is the case both defects lived in.",
+    "cases": [
+      {
+        "q": "编程 智能体",
+        "expectScript": "han",
+        "minResults": 1,
+        "maxRank": 5,
+        "before": "0 results",
+        "after": "4 results",
+        "defect": "the guard discarded every non-Latin token's catalogue matches"
+      },
+      {
+        "q": "AI 코딩",
+        "expectScript": "hangul",
+        "minResults": 1,
+        "maxRank": 3,
+        "before": "6 results, all English",
+        "after": "10 results led by Korean entries",
+        "defect": "NFKD decomposed Hangul into Jamo"
+      },
+      {
+        "q": "AI エージェント",
+        "expectScript": "kana",
+        "minResults": 1,
+        "maxRank": 3,
+        "before": "6 results, all English",
+        "after": "7 results led by the Japanese course",
+        "defect": "stripping \\p{Mark} deleted the Kana voiced marks"
+      },
+      {
+        "q": "Jyvaskyla",
+        "expect": "Jyv",
+        "minResults": 1,
+        "maxRank": 3,
+        "before": "0 results",
+        "after": "1 result, the right one",
+        "defect": "the index carried no ASCII spelling of an accented name"
+      },
+      {
+        "q": "Ecole",
+        "expect": "cole Polytechnique",
+        "minResults": 1,
+        "maxRank": 3,
+        "before": "2 results, neither of them École Polytechnique",
+        "after": "5 results led by École Polytechnique",
+        "defect": "same"
+      }
+    ]
+  }
+}

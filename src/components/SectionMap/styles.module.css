@@ -1,0 +1,215 @@
+/* A section's map (src/components/SectionMap): the main route as a numbered
+   rail, branches beside their step (a laptop) or under it (a phone). The
+   guided path's timeline and the Explore map's hairlines; tokens only. */
+
+.map {
+  container: section-map / inline-size;
+  margin: var(--hub-space-4) 0 var(--hub-space-6);
+}
+
+.rail {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  column-gap: var(--hub-space-3);
+  margin: 0;
+  padding-bottom: var(--hub-space-5);
+}
+
+/* The rail: from this node to the next. */
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  bottom: 0;
+  left: calc(1rem - 1px);
+  width: 2px;
+  background: var(--hub-border);
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--hub-border);
+  border-radius: 50%;
+  background: var(--hub-page-bg);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.step:first-child .node {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary);
+  color: var(--hub-on-primary);
+}
+
+.main {
+  grid-column: 2;
+  min-width: 0;
+  padding-top: 0.2rem;
+}
+
+.title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+/* The site's row-title link (critique fix 8): link colour, no underline at
+   rest, underlined on hover and keyboard focus. */
+.map a.link {
+  color: var(--ifm-link-color);
+  text-decoration: none;
+}
+
+.map a.link:hover,
+.map a.link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.line {
+  margin: 0.15rem 0 0;
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+}
+
+.note {
+  margin: 0.2rem 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+  line-height: 1.5;
+}
+
+/* Branches: what leaves the main route here — a dashed hairline, as the
+   diagram drew an optional arrow, and its arrow's words above the name. */
+.branches {
+  grid-column: 2;
+  display: grid;
+  gap: var(--hub-space-3);
+  margin: var(--hub-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.branch {
+  margin: 0;
+  padding: 0.1rem 0 0.1rem var(--hub-space-3);
+  border-inline-start: 2px dashed var(--hub-border);
+}
+
+.branch .title,
+.alongsideItem .title {
+  font-size: 1rem;
+}
+
+.edge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.1rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+  line-height: 1.5;
+}
+
+.glyph {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.then {
+  margin-top: var(--hub-space-2);
+}
+
+.aside {
+  margin: var(--hub-space-1) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+  line-height: 1.5;
+}
+
+/* What applies at every step: set apart under the rail, in one hairline box. */
+.alongside {
+  margin-top: var(--hub-space-2);
+  padding: var(--hub-space-3) var(--hub-space-4) var(--hub-space-4);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+}
+
+.alongsideTitle {
+  margin: 0;
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+}
+
+.alongsideLine {
+  margin: 0.1rem 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.alongsideList {
+  display: grid;
+  gap: var(--hub-space-3);
+  margin: var(--hub-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alongsideItem {
+  margin: 0;
+}
+
+/* Wide enough for two columns: the branches to the right of their step,
+   their dashed rule joining the rail's column. */
+@container section-map (min-width: 40rem) {
+  .step {
+    grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--hub-space-4);
+  }
+
+  .branches {
+    grid-column: 3;
+    grid-row: 1;
+    margin-top: 0.2rem;
+  }
+
+  .alongsideList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--hub-space-5);
+  }
+}
+
+/* A finger's target for every name (the site's 44px). */
+@media (pointer: coarse) {
+  .map a.link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .line {
+    margin-top: -0.3rem;
+  }
+}

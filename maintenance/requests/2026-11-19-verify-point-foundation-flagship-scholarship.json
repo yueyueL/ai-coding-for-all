@@ -1,0 +1,30 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-19-verify-point-foundation-flagship-scholarship",
+  "title": "Point Foundation Flagship Scholarship: 19 November 2026 is still the last day to apply",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Both pages the row cites were re-read today. The application portal still gives the Flagship deadline as Thursday, November 19, 2026 at 5 p.m. PT (8 p.m. ET), with the Spring 2027 Access deadline of October 22, 2026 and Flagship semifinalists invited in late January 2027. The Flagship page still lists \"Application Closes: November 19, 5:00 p.m. PST\", and its amount, funding period, eligibility, ineligibility, application window and FAQ answers still match the row's facts. The date stands, so this only moves both pages' dates to today. The deadline is today: tomorrow the row becomes a passed deadline for the next round's check.",
+  "tasks": ["closing-soon:point-foundation-flagship-scholarship"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "point-foundation-flagship-scholarship",
+      "checked": "2026-11-19",
+      "urls": [
+        "https://webportalapp.com/sp/login/point_foundation_scholarship_applicationay28",
+        "https://pointfoundation.org/scholarships/flagship"
+      ],
+      "quotes": [
+        {
+          "url": "https://webportalapp.com/sp/login/point_foundation_scholarship_applicationay28",
+          "quote": "The deadline to apply for the Flagship Scholarship is Thursday, November 19, 2026 at 5 p.m. PT /8 p.m. ET."
+        },
+        {
+          "url": "https://pointfoundation.org/scholarships/flagship",
+          "quote": "Application Closes: November 19, 5:00 p.m. PST"
+        }
+      ]
+    }
+  ]
+}

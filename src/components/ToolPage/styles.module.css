@@ -1,0 +1,914 @@
+/* The repository-style tool page (2026-10-26). GitHub's repository layout in
+   this site's tokens: a header across the page, a tab row over the guide, an
+   About column on the right. Hairlines and space separate the parts; the only
+   filled shapes are the tab counters, the topic labels and the prompt. */
+
+.repo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'head' 'main' 'side';
+  overflow-wrap: anywhere;
+}
+
+.header { grid-area: head; }
+.main { grid-area: main; min-width: 0; }
+.side { grid-area: side; min-width: 0; }
+
+@media (min-width: 997px) {
+  /* The right column sits beside the guide from its first line, while the
+     source keeps it after the panels (keyboard and reading order).
+     A wrapping row, not a two-track grid: the column is 18rem, so enlarged
+     text (200% on a 997px laptop: a 576px column in a 665px page) left the
+     guide and its tab row 0px wide under a fixed grid (e2e-fix 2026-10-26).
+     Here the guide keeps at least 18rem of its own, and when it cannot, the
+     column wraps under it, as on a phone. */
+  .repo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: 2.5rem;
+  }
+  .header { flex: 1 1 100%; }
+  .main { flex: 999 1 18rem; }
+  .side { flex: 1 1 18rem; }
+}
+
+@media (min-width: 1400px) {
+  .repo { column-gap: 3rem; }
+  .side { flex-basis: 19.5rem; }
+}
+
+/* ---------------------------------------------------------------- header */
+
+/* The name's row, one lead sentence, the fact sheet, the official pages and
+   the Open button (2026-11-11). Sizes are the ledger's roles: the name is a
+   page title (2rem, 1.75rem on a phone), above every section heading under
+   it; it was 25.6px over 24px guide headings, and smaller than them on a
+   phone. */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--hub-space-2);
+  row-gap: var(--hub-space-2);
+  padding: var(--hub-space-1) 0 var(--hub-space-5);
+}
+
+.logo { display: inline-flex; flex: none; margin-inline-end: var(--hub-space-1); }
+.logo > * { width: 2.5rem !important; height: 2.5rem !important; border-radius: var(--hub-radius-md); }
+
+.ownerWrap { display: inline-flex; align-items: baseline; gap: var(--hub-space-2); font-size: var(--hub-type-title); line-height: 1.2; }
+/* A name breaks between its words, never inside one: the page's
+   `overflow-wrap: anywhere` made the title's narrowest width one letter, so
+   on a phone it gave its room away and read "Gemi / ni" (refinement fix 1).
+   A word wider than the whole row still breaks. */
+.ownerWrap, .title { overflow-wrap: break-word; }
+.owner { color: var(--ifm-link-color); font-weight: var(--hub-weight-regular); text-decoration: none; }
+.owner:hover { text-decoration: underline; }
+.slash { color: var(--hub-muted-text); }
+
+.title {
+  margin: 0;
+  font-size: var(--hub-type-title);
+  line-height: 1.2;
+  font-weight: var(--hub-weight-strong);
+  letter-spacing: var(--hub-title-tracking, -0.01em);
+}
+
+/* The labels after the name (its kind, "New & fast-moving", "by GitHub"),
+   together, so on a phone they share the line before "Ask an AI". */
+.labels { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--hub-space-1) var(--hub-space-2); margin-inline-start: var(--hub-space-1); }
+
+/* GitHub's "Public" label: the tool's kind, a quiet outlined label. */
+.kind {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.375rem;
+  padding: 0 var(--hub-space-2);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  font-size: var(--hub-type-micro);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+  color: var(--hub-muted-text);
+  white-space: nowrap;
+}
+.byMaker { font-size: var(--hub-type-small); color: var(--hub-muted-text); white-space: nowrap; }
+.byMaker a { display: inline-flex; align-items: center; min-height: 1.5rem; }
+
+/* One sentence under the name, in body ink at the lead size. It has a line
+   of its own at every width; its measure is kept by padding the line's end
+   (a max-width clamped the 100% basis and let it jump up beside "Ask an AI"
+   from 1600px, round 4). */
+.description {
+  flex-basis: 100%;
+  margin: var(--hub-space-1) 0 0;
+  max-width: none;
+  padding-inline-end: max(0px, calc(100% - 44rem));
+  font-size: var(--hub-type-lead);
+  line-height: 1.5;
+  color: var(--hub-body-text, var(--ifm-font-color-base));
+}
+
+/* The fact sheet: a definition list with hairline rows, the label in a
+   column of its own and the value in body ink. Two columns on a laptop, read
+   down the first and then the second (the source order); one on a phone.
+   The wrapper is the sheet's container, so the columns follow the room the
+   header has, not the window: at 200% text a 1440px laptop has a 34rem
+   header, and two ~150px columns pushed "as an agent on your computer" past
+   the page's edge (review round 1). */
+.sheetWrap {
+  flex-basis: 100%;
+  min-width: 0;
+  container: tool-sheet / inline-size;
+}
+.sheet {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: var(--hub-space-3) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--hub-border);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+/* Two columns read down only where each is wide enough for its values (a
+   56rem header: 1280px at 100% text): at 1024px (a 690px header) the "Where
+   and age" lines broke every three words and the cost gloss started a line
+   with its "·". */
+@container tool-sheet (min-width: 56rem) {
+  .sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--sheet-rows, 4), auto);
+    grid-auto-flow: column;
+    column-gap: var(--hub-space-6);
+  }
+}
+.sheetRow {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  column-gap: var(--hub-space-3);
+  align-items: start;
+  padding: var(--hub-space-2) 0;
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+.sheetRow dt {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--hub-space-2);
+  font-weight: var(--hub-weight-regular);
+  color: var(--hub-muted-text);
+}
+.sheetRow dt .glyph { margin-top: .1875rem; }
+.sheetRow dd { margin: 0; min-width: 0; color: var(--hub-body-text, var(--ifm-font-color-base)); overflow-wrap: break-word; }
+/* A limit or a date: the ledger's attention stripe, on this row only. It
+   was a boxed band with a 4px amber border under the facts. */
+.sheetRow[data-fact='where'] dd { padding-inline-start: var(--hub-space-2); border-inline-start: 3px solid var(--hub-highlight-ink); }
+
+.costLine { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--hub-space-2); }
+.costLine [data-cost] { font-weight: var(--hub-weight-strong); }
+.gloss { color: var(--hub-body-text, var(--ifm-font-color-base)); }
+.gloss::before { content: '·'; margin-inline-end: var(--hub-space-2); color: var(--hub-muted-text); }
+.factNote { display: block; margin-top: var(--hub-space-1); color: var(--hub-muted-text); }
+.factAs { color: var(--hub-muted-text); }
+.factLinks { display: flex; flex-wrap: wrap; column-gap: var(--hub-space-4); margin-top: var(--hub-space-1); font-size: var(--hub-type-meta); }
+.factLinks a, .limitSource, .officialLinks a { display: inline-flex; align-items: center; gap: var(--hub-space-1); min-height: 1.5rem; }
+.inlineGlyph { flex: none; width: .75rem; height: .75rem; color: currentColor; }
+
+.limitsList { display: grid; gap: var(--hub-space-1); margin: 0; padding: 0; list-style: none; }
+.limitsList li { display: flex; align-items: flex-start; gap: var(--hub-space-2); }
+.limitsList .glyph { margin-top: .1875rem; }
+.limitsList li > span { overflow-wrap: break-word; }
+/* The region's list, after the region it names: quiet, so the limit reads
+   first. It moves to the next line whole, as a word would. */
+.limitSource { display: inline-flex; max-width: 100%; font-size: var(--hub-type-meta); white-space: normal; overflow-wrap: anywhere; }
+.nowrap { white-space: nowrap; }
+
+/* The provider's own pages, right under the sheet: one line of links. */
+.officialLinks {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hub-space-5);
+  margin: var(--hub-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--hub-type-small);
+}
+.officialLinks a { font-weight: var(--hub-weight-strong); }
+
+/* "Open <host>" with "Access checked … · what we check" beside it. Reset
+   here from ResourceMeta's bordered source row. */
+.header .source {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hub-space-2) var(--hub-space-4);
+  margin: var(--hub-space-2) 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.header .source :global(.button) {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  margin: 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header .source p { margin: 0; font-size: var(--hub-type-small); }
+
+/* A sentence in the flow, not a box (ledger: things in the flow are flat):
+   the box's 18px of padding and border pushed "Where and age" off a 360px
+   phone's first screen once this line moved above the sheet. */
+.tryLine {
+  flex-basis: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--hub-space-2);
+  margin: var(--hub-space-2) 0 0;
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+.tryLine .glyph { margin-top: .1875rem; color: var(--ifm-font-color-base); }
+.tryLine a, .tryLineLabel { font-weight: var(--hub-weight-strong); }
+@media (min-width: 1160px) {
+  .tryLine { display: none; }
+}
+
+/* "Ask an AI" ends the trail's line above the name, at every width
+   (review round 1). In the name's row it ran out of room twice: on a phone
+   it took a line of its own under the name (54px, which put what the tool
+   can see and change under the first screen), and from 997 to 1279px it
+   dropped under a name with its kind label, leaving a 47px empty band. The
+   trail's line is short everywhere, so it is the first thing in the header's
+   source as on screen (Tab: the trail, Ask, then the name's row), and the
+   trail stops short of it. It is a dropdown positioned against the title on
+   other doc pages; its menu opens under it, flush right. */
+.ask {
+  position: absolute;
+  /* Centred on the trail's 31px line (the button is 36px). */
+  top: -.1875rem;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+}
+.ask > :global(.copy-page-actions) { position: static; }
+.ask > :global(.copy-page-actions) > [role='group'] { right: 0; left: auto; }
+:global(article):has(.repo) { position: relative; }
+:global(article):has(.repo) > :global(.theme-doc-breadcrumbs) { padding-inline-end: 8.5rem; }
+/* A phone's trail is one 44px "‹ Parent" link. */
+@media (max-width: 767px) {
+  .ask { top: 0; min-height: 2.75rem; }
+  :global(article):has(.repo) > :global(.theme-doc-breadcrumbs) { margin-bottom: var(--hub-space-1); }
+}
+
+/* The labels after the name: in the name's row when they fit; on a phone,
+   when they do not, the next line from the gutter. */
+@media (max-width: 600px) {
+  .labels { flex: 0 1 auto; min-width: 0; margin-inline-start: 0; }
+  .kind { padding-block: .125rem; white-space: normal; border-radius: var(--hub-radius-md); }
+
+  /* A long name wraps beside its logo instead of dropping under it. */
+  .title { flex: 1 1 min-content; }
+  .ownerWrap + .title { flex-basis: auto; }
+  .header .source :global(.button) { flex: 1 1 100%; justify-content: center; white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* A phone's breadcrumb is one "‹ Chat assistants" link right above the name
+   (src/theme/DocBreadcrumbs), so a kind with the same words would say it
+   twice. */
+@media (max-width: 767px) {
+  .repeatsCrumb { display: none; }
+}
+
+@media (max-width: 996px) {
+  .logo > * { width: 2.25rem !important; height: 2.25rem !important; }
+}
+/* On a phone the sheet is one column and every pixel of its height pushes
+   the tabs down: the labels lose their icons (the words say it) and take
+   6rem, the rows 6px of air, and the cost's gloss its own line rather than
+   a "·" stranded at the start of a wrapped one. */
+@media (max-width: 600px) {
+  .description, .tryLine { margin-top: 0; }
+  .sheet { margin-top: var(--hub-space-1); }
+  .sheetRow { grid-template-columns: 6rem minmax(0, 1fr); padding: .3125rem 0; }
+  .sheetRow dt .glyph, .limitsList .glyph { display: none; }
+  .gloss { flex-basis: 100%; }
+  .gloss::before { content: none; }
+  /* "Can see" and "Can change" are one ruled block, with the kind said once
+     at its end ("as a chat assistant"): two rows, each repeating it, put
+     what the tool can touch under a 390px phone's first screen (review
+     round 1). The first note stays for a screen reader. */
+  .sheetRow[data-fact='see'] { padding-bottom: 0; border-bottom: 0; }
+  .sheetRow[data-fact='see'] + .sheetRow[data-fact='change'] { padding-top: .125rem; }
+  .sheetRow[data-fact='change'] .factAs { display: block; }
+  .sheetRow[data-fact='see'] .factAs {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* A narrow sheet (a 320px screen, a phone at 200% text) sets each label
+   over its value: beside it, a 6rem label left the value three words a
+   line. After the phone rule, which it overrides. */
+@container (max-width: 22rem) {
+  .sheetRow { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .sheetRow dt { font-size: var(--hub-type-meta); line-height: 1.25; }
+  /* Stacked, the value has the full width, so "Freemium · Free to start,
+     pay for more" is one line again; below 18rem (a 320px screen, 200% text)
+     the gloss takes its own line rather than strand the "·". */
+  .gloss { flex-basis: auto; }
+  .gloss::before { content: '·'; }
+}
+@container (max-width: 18rem) {
+  .gloss { flex-basis: 100%; }
+  .gloss::before { content: none; }
+}
+
+/* ----------------------------------------------------------------- about */
+
+.tryFirst {
+  padding: 0 0 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+.tryFirst .prompt { margin-top: .6rem; }
+.courseLine { margin-top: .85rem; padding-top: .75rem; border-top: 1px dashed var(--hub-border-muted); }
+/* Beside the Try it tab it would say the same thing twice. */
+:global(html[data-tool-shown='tool-try']) .tryFirst { display: none; }
+
+.about {
+  padding: 0 0 1rem;
+  font-size: var(--hub-type-small);
+  line-height: 1.55;
+}
+
+.railTitle {
+  margin: 0 0 .6rem;
+  font-size: var(--hub-type-body);
+  line-height: 1.4;
+  font-weight: var(--hub-weight-strong);
+  border: 0;
+  padding: 0;
+}
+
+
+.glyph {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--hub-muted-text);
+}
+
+
+/* GitHub's topic labels: the one place a filled pill means "topic". */
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.topic {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0 .7rem;
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-accent-muted, #ddf4ff);
+  color: var(--hub-selected-ink, #0550ae);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  text-decoration: none;
+}
+.topic:hover { background: var(--ifm-color-primary); color: var(--hub-on-primary, #fff); text-decoration: none; }
+
+.aboutFacts { margin: 0; padding: 0; }
+.aboutRow { display: flex; align-items: flex-start; gap: .55rem; padding: .3rem 0; }
+.aboutRow dt { display: inline-flex; padding-top: .2rem; font-weight: var(--hub-weight-regular); }
+.aboutRow dd { margin: 0; min-width: 0; color: var(--hub-body-text, var(--ifm-font-color-base)); }
+.aboutRow dd a { font-weight: var(--hub-weight-strong); }
+.checkedDay { display: block; font-size: var(--hub-type-meta); }
+
+@media (max-width: 1159px) {
+  /* On a phone, a tablet and a laptop under 1160px the right column follows
+     the panels: a hairline, then Try it first and About at the reading
+     width. Beside the guide it left the guide 364px at 1024 (round 3); the
+     header's "Try it first" line keeps the guided task on the first screen. */
+  .side { flex-basis: 100%; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--hub-border); }
+}
+.term {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The record's "How to get it" sentences, at the top of the Access tab. */
+/* The record's own access sentences at the top of the Access tab — the full
+   text the header's "Who can use it" quotes from. A term column beside the
+   text where the panel is wide (as the header band), hairlines between. */
+.accessNotes { margin: .75rem 0 1.5rem; padding: 0; max-width: 52rem; border-top: 1px solid var(--hub-border-muted); }
+.accessNotes > div { padding: .6rem 0; border-bottom: 1px solid var(--hub-border-muted); }
+.accessNotes dt { font-weight: var(--hub-weight-strong); font-size: var(--hub-type-small); }
+.accessNotes dd { margin: .1rem 0 0; font-size: var(--hub-type-small); line-height: 1.6; color: var(--hub-body-text, var(--ifm-font-color-base)); }
+/* Where the panel is at least ~36rem: a tablet without the right column, or
+   a laptop from 1200px with it (at 997px the guide column is ~340px). */
+@media (min-width: 600px) and (max-width: 1159px), (min-width: 1200px) {
+  .accessNotes > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 1rem; }
+  .accessNotes dd { margin: 0; }
+}
+
+.quiet { color: var(--hub-muted-text); font-size: var(--hub-type-small); }
+
+/* ------------------------------------------------------------------ tabs */
+
+.tabs {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: .5rem;
+  border-bottom: 1px solid var(--hub-border);
+  background: var(--hub-page-bg);
+  z-index: 3;
+  scroll-margin-top: var(--ifm-navbar-height);
+}
+
+:global(html[data-has-hydrated='true']) .tabs {
+  position: sticky;
+  top: var(--ifm-navbar-height);
+}
+
+.tabList {
+  /* The tabs' side padding; ToolTabs sets --tab-pad when the row overflows,
+     so the first tab that does not fit is cut through its middle. It
+     scrolls sideways and fades at an edge (scrollRow.module.css .fade). */
+  display: flex;
+  gap: .25rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tabList > li { flex: none; margin: 0; }
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 3rem;
+  padding: 0 var(--tab-pad, .75rem);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-small);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tab:hover { color: var(--ifm-font-color-base); text-decoration: none; }
+.tab:hover::after { content: ''; position: absolute; inset: auto .5rem -1px; height: 2px; border-radius: var(--hub-radius-pill); background: var(--hub-border); }
+.tab[aria-current='true'] { font-weight: var(--hub-weight-strong); }
+.tab[aria-current='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto .5rem -1px;
+  height: 2px;
+  border-radius: var(--hub-radius-pill);
+  background: var(--ifm-color-primary);
+}
+.tab[aria-current='true'] .glyph { color: var(--ifm-font-color-base); }
+.tab:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: -3px; border-radius: var(--hub-radius-sm); }
+
+.counter {
+  display: inline-block;
+  min-width: 1.25rem;
+  padding: 0 .4rem;
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-surface-muted);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-micro);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* GitHub's README outline: a small button at the end of the row. */
+.outline { position: relative; flex: none; align-self: center; border: 0; margin: 0; padding: 0; background: none; }
+.outline > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.25rem;
+  padding: 0 .65rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+  font-size: var(--hub-type-small);
+  cursor: pointer;
+  list-style: none;
+}
+.outline > summary::-webkit-details-marker { display: none; }
+.outline > summary:hover { background: var(--hub-surface); }
+.outline > summary:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: 2px; }
+.outline .glyph { color: var(--ifm-font-color-base); }
+.outlineMenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + .35rem);
+  width: min(20rem, 80vw);
+  /* Bounded by the screen under the stuck navbar and tab row, also at
+     enlarged text on a short laptop (997x600 at 200%: 60vh ran 210px past
+     the bottom edge); the list scrolls inside. */
+  max-height: min(60vh, calc(100vh - var(--ifm-navbar-height) - 5.5rem));
+  max-width: calc(100vw - 2rem);
+  overflow: auto;
+  margin: 0;
+  padding: .35rem 0;
+  list-style: none;
+  background: var(--hub-card-bg, var(--hub-page-bg));
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  box-shadow: var(--hub-shadow-floating);
+}
+.outlineMenu ul { margin: 0; padding: 0; list-style: none; }
+/* Without JavaScript nothing closes the menu after a choice, so it opens in
+   the flow, under the tab row, instead of over the section it sends you to. */
+:global(html:not([data-has-hydrated='true'])) .tabs { flex-wrap: wrap; }
+:global(html:not([data-has-hydrated='true'])) .outline[open] { flex-basis: 100%; }
+:global(html:not([data-has-hydrated='true'])) .outlineMenu { position: static; width: auto; max-height: none; box-shadow: none; margin-top: var(--hub-space-2); }
+/* The tab each group of sections is in: a quiet label, as GitHub's menu
+   group headers. */
+.outlineGroup + .outlineGroup { margin-top: var(--hub-space-1); padding-top: var(--hub-space-1); border-top: 1px solid var(--hub-border-muted); }
+.outlineTab { margin: 0; padding: var(--hub-space-2) var(--hub-space-4) var(--hub-space-1); font-size: var(--hub-type-micro); font-weight: var(--hub-weight-strong); color: var(--hub-muted-text); }
+.outlineMenu a { display: flex; align-items: center; min-height: 2.5rem; padding: .25rem .9rem; color: var(--ifm-font-color-base); font-size: var(--hub-type-small); line-height: 1.4; text-decoration: none; }
+.outlineMenu a:hover, .outlineMenu a:focus-visible { background: var(--hub-surface); }
+/* Inset: the menu scrolls (overflow: auto), so the site's 2px-outside ring
+   was cut off at both sides of a full-width row. */
+.outlineMenu a:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: -3px; }
+
+/* A laptop narrower than the page the tabs were drawn for (round 3,
+   2026-10-27). The five tabs with icons and counters are 562px and the
+   Outline button 90px; beside the 18rem right column the guide is 680px
+   wide at 1340px, 520px at 1180 and 364px at 1024, and the row was cut
+   (Access and Compare hidden at 1024). Below 1320px the Outline is its icon
+   (its name stays for screen readers, as on a phone); below 1300px the tabs
+   drop their icons; below 1160px the right column moves under the guide
+   (see .side), which gives the guide — and its tab row — the page's width. */
+@media (min-width: 1160px) and (max-width: 1319px) {
+  .outlineWord { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .outline > summary { min-width: 2.25rem; justify-content: center; padding: 0; }
+}
+@media (min-width: 1160px) and (max-width: 1299px) {
+  .tab .glyph { display: none; }
+}
+
+/* A phone (round 3): all five tabs fit from 390px. The labels in the small
+   UI size, the counts as plain muted numbers (a pill's padding was 40px of
+   the row), the tabs .4rem apart at each side, and the row's first label on
+   the page's gutter. The Outline is its own 44px button at the end. At 320
+   and 360 the row still scrolls: it fades, and a focused tab is scrolled
+   clear of the fade. */
+@media (max-width: 600px) {
+  .tabList { gap: 0; }
+  .tab { padding: 0 var(--tab-pad, .4rem); min-height: 2.75rem; gap: .3rem; font-size: var(--hub-type-small); }
+  .tab .glyph { display: none; }
+  .tab .counter { min-width: 0; padding: 0; background: none; color: var(--hub-muted-text); }
+}
+/* The question labels (2026-11-11: "Overview" is longer than "Guide") fit a
+   390px row only without the counts; each panel states its own count. */
+@media (max-width: 480px) {
+  /* Out of sight, not out of the name: the tab is still "Access 4". */
+  .tab .counter { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tab[aria-current='true']::after, .tab:hover::after { inset: auto .2rem -1px; }
+  .tabs { gap: .25rem; margin-inline: calc(-1 * var(--ifm-spacing-horizontal)); padding-inline: calc(var(--ifm-spacing-horizontal) - .4rem) var(--ifm-spacing-horizontal); }
+  .outlineWord { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .outline > summary { min-height: 2.75rem; min-width: 2.75rem; justify-content: center; padding: 0; }
+}
+
+/* ---------------------------------------------------------------- panels */
+
+.panel {
+  padding-top: 1.5rem;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 3.5rem);
+}
+/* A panel takes focus only as the target of a tab switch or a link, so a
+   screen reader starts reading there; it is not a control, and draws no ring. */
+.panel:focus, .panel:focus-visible { outline: none; }
+
+.panel[hidden] { display: none; }
+
+/* Without JavaScript (and before hydration) the panels are stacked: each
+   generated one starts with a hairline so it reads as a new part. */
+.panel + .panel { margin-top: 2rem; border-top: 1px solid var(--hub-border); }
+:global(html[data-tool-shown]) .panel + .panel { margin-top: 0; border-top: 0; }
+
+.readme > :first-child { margin-top: 0; }
+
+.panelKicker {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin: 0 0 .25rem;
+  font-size: var(--hub-type-small);
+  color: var(--hub-muted-text);
+}
+.panelTitle { margin: 0 0 var(--hub-space-2); font-size: var(--hub-type-subsection); line-height: 1.3; border: 0; padding: 0; }
+/* The guided task after the guide's own Start sections: a new part. */
+[data-tool-guide-part] + * > .panelKicker:first-child { margin-top: var(--hub-space-6); padding-top: var(--hub-space-5); border-top: 1px solid var(--hub-border); }
+/* Compare: the guide's "Related" after the comparison and the research, a
+   section away rather than 1rem under the last study. */
+* + [data-tool-guide-part] { margin-top: var(--hub-section-gap, var(--hub-space-7)); }
+.panelTitle a { text-decoration: none; }
+.panelTitle a:hover { text-decoration: underline; }
+.panelLede { margin: 0 0 .75rem; max-width: 44rem; font-size: var(--hub-type-body); line-height: 1.55; }
+
+.taskFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.25rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--hub-type-small);
+}
+.taskFacts li { display: inline-flex; align-items: center; gap: .4rem; }
+
+.experimental { font-weight: var(--hub-weight-strong); font-size: var(--hub-type-small); }
+.subTitle { margin: 1.25rem 0 .75rem; font-size: var(--hub-type-body); font-weight: var(--hub-weight-strong); }
+
+/* The task's steps as GitHub's timeline: a numbered badge per step on one
+   thin line. A real sequence, so numbers are right here. */
+.steps { margin: 0 0 .75rem; padding: 0; list-style: none; }
+.steps > li { position: relative; display: flex; gap: .85rem; padding: 0 0 1rem; }
+.steps > li::before {
+  content: '';
+  position: absolute;
+  left: .75rem;
+  top: 1.6rem;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--hub-border-muted);
+}
+.steps > li:last-child::before { display: none; }
+.stepNumber {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--hub-border);
+  background: var(--hub-page-bg);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  color: var(--hub-muted-text);
+}
+.stepBody { min-width: 0; padding-top: .05rem; }
+.stepBody > a { font-weight: var(--hub-weight-strong); }
+
+/* A prompt the task quotes, set like code: the words a reader types. */
+.prompt {
+  margin: .45rem 0 0;
+  padding: .55rem .75rem;
+  border: 1px solid var(--hub-border-muted);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-surface);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: var(--hub-type-meta);
+  line-height: 1.55;
+  color: var(--ifm-font-color-base);
+}
+.promptLabel {
+  display: block;
+  margin-bottom: .15rem;
+  font-family: var(--ifm-font-family-base);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  color: var(--hub-muted-text);
+}
+
+.note { font-size: var(--hub-type-small); color: var(--hub-muted-text); max-width: 44rem; }
+.startButton { min-height: 2.5rem; display: inline-flex; align-items: center; }
+/* A button, not a link in a sentence: the site's running-text underline made
+   "Start the task" the one underlined button on the page. */
+.panel .startButton, .panel .startButton:hover { text-decoration: none; }
+
+/* --------------------------------------------------------------- compare */
+
+.compare { container-type: inline-size; margin-top: var(--hub-space-3); }
+.compare > .quiet:last-child { margin-top: var(--hub-space-3); }
+.comparePick { display: none; }
+.tableScroll { overflow-x: auto; }
+.tableScroll:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: 2px; }
+.compareTable {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+  table-layout: fixed;
+}
+.compareTable th,
+.compareTable td {
+  border: 0;
+  border-bottom: 1px solid var(--hub-border-muted);
+  padding: .55rem .6rem;
+  text-align: left;
+  vertical-align: top;
+  background: transparent;
+}
+.compareTable tr { background: transparent !important; border: 0; }
+.compareTable thead th { border-bottom: 1px solid var(--hub-border); font-weight: var(--hub-weight-strong); }
+.compareTable tbody th { width: 8.5rem; color: var(--hub-muted-text); font-weight: var(--hub-weight-strong); }
+.compareTable thead td { width: 8.5rem; }
+.compareTable [data-col='0'] { background: var(--hub-surface) !important; }
+.compareName { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .35rem; }
+.compareName a { font-weight: var(--hub-weight-strong); }
+/* Under each name: its kind, and why it is in this table. */
+.compareKind { display: block; margin-top: .3rem; font-size: var(--hub-type-meta); font-weight: var(--hub-weight-strong); color: var(--hub-body-text, var(--ifm-font-color-base)); }
+.compareWhy { display: block; margin-top: .1rem; font-size: var(--hub-type-meta); font-weight: var(--hub-weight-regular); line-height: 1.45; color: var(--hub-muted-text); }
+/* The long cells ("A good fit for", "Where you can use it") in the table's
+   own size and ink: they were 12px grey under 14px rows, and "where you can
+   use it" is a fact a reader decides on, not a footnote. */
+.long { color: var(--hub-body-text, var(--ifm-font-color-base)); }
+.same { margin: var(--hub-space-3) 0 var(--hub-space-1); font-size: var(--hub-type-small); line-height: 1.6; }
+
+@container (max-width: 40rem) {
+  .compare[data-enhanced] .comparePick { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .6rem; }
+  .compare[data-enhanced] [data-col]:not([data-col='0']) { display: none; }
+  .compare[data-enhanced][data-pick='1'] [data-col='1'],
+  .compare[data-enhanced][data-pick='2'] [data-col='2'],
+  .compare[data-enhanced][data-pick='3'] [data-col='3'],
+  .compare[data-enhanced][data-pick='4'] [data-col='4'],
+  .compare[data-enhanced][data-pick='5'] [data-col='5'] { display: table-cell; }
+  .compareTable tbody th, .compareTable thead td { width: 6.5rem; }
+}
+
+.pickButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 .75rem;
+  font: inherit;
+  font-size: var(--hub-type-small);
+  color: var(--ifm-font-color-base);
+  background: var(--hub-page-bg);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+  cursor: pointer;
+}
+.pickButton[aria-pressed='true'] { background: var(--hub-selected-bg); border-color: var(--hub-selected-border); color: var(--hub-selected-ink); font-weight: var(--hub-weight-strong); }
+.pickButton:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ rail */
+
+.rail { padding-top: var(--hub-space-1); font-size: var(--hub-type-small); line-height: 1.55; }
+/* Beside the panel on a laptop the rail stays in view as the panel scrolls,
+   while the window can hold it whole: DocItem/Content measures it and marks
+   it `data-fits`. A rail taller than the window scrolls away with the page.
+   It never scrolls inside itself. It used to (max-height, overflow-y: auto,
+   overscroll-behavior: contain): at 1280×800 that hid the last block under
+   an orphan heading on 15 of the 61 guides, and with the pointer over the
+   rail the wheel stopped moving the page (2026-11-19). `top` is what that
+   measurement reads, so it is set whether or not the rail is held. */
+@media (min-width: 1160px) {
+  .side { top: calc(var(--ifm-navbar-height) + 3.5rem); }
+  .side[data-fits] { position: sticky; }
+  /* Compare wants width: its table takes the page and the rail steps out. */
+  :global(html[data-tool-shown='tool-related']) .side { display: none; }
+  :global(html[data-tool-shown='tool-related']) .main { flex-basis: 100%; }
+}
+
+/* "Beside it": three similar tools, each a logo, a name, its cost and why. */
+.beside { display: grid; gap: var(--hub-space-3); margin: 0; padding: 0; list-style: none; }
+.beside li { display: flex; align-items: flex-start; gap: var(--hub-space-3); }
+.beside li > :first-child { flex: none; width: 2rem !important; height: 2rem !important; }
+.besideText { display: flex; flex-direction: column; min-width: 0; }
+.besideName { display: inline-flex; align-items: center; min-height: 1.5rem; font-weight: var(--hub-weight-strong); }
+.besideMeta { display: flex; flex-direction: column; font-size: var(--hub-type-meta); color: var(--hub-muted-text); }
+.railMore a { display: inline-flex; align-items: center; gap: var(--hub-space-1); }
+
+/* "Choose tools to compare": a native disclosure over a checkbox list. */
+.chooser { margin: 0 0 var(--hub-space-4); border: 1px solid var(--hub-border); border-radius: var(--hub-radius-md); }
+.chooser > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hub-space-2); min-height: 2.75rem; padding: 0 var(--hub-space-3); cursor: pointer; font-weight: var(--hub-weight-strong); font-size: var(--hub-type-small); }
+.chooserCount { font-weight: var(--hub-weight-regular); color: var(--hub-muted-text); }
+.chooserCount::before { content: '('; }
+.chooserCount::after { content: ')'; }
+/* One hairline between the rail's two blocks, not two. */
+.tryFirst + .railBlock { border-top: 0; }
+.chooser > summary:focus-visible { outline: 2px solid var(--ifm-color-primary); outline-offset: 2px; border-radius: var(--hub-radius-sm); }
+.chooserBody { padding: 0 var(--hub-space-3) var(--hub-space-3); border-top: 1px solid var(--hub-border-muted); }
+.chooserBody > p { margin: var(--hub-space-3) 0; }
+.chooserGroup { margin: 0 0 var(--hub-space-3); padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 0 var(--hub-space-4); }
+.chooserGroup legend { width: 100%; padding: 0; margin-bottom: var(--hub-space-1); font-size: var(--hub-type-meta); font-weight: var(--hub-weight-strong); color: var(--hub-muted-text); }
+.chooserOption { display: inline-flex; align-items: center; gap: var(--hub-space-2); min-height: 2rem; font-size: var(--hub-type-small); cursor: pointer; }
+.chooserOption input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--ifm-color-primary); }
+.chooserOption:has(input:disabled) { color: var(--hub-muted-text); cursor: not-allowed; }
+@media (pointer: coarse) { .chooserOption { min-height: 2.75rem; } }
+/* Tools that are not a way of working with an assistant, folded. */
+.chooserMore { margin: 0 0 var(--hub-space-3); }
+.chooserMore > summary { display: inline-flex; align-items: center; min-height: 2rem; margin-bottom: var(--hub-space-2); cursor: pointer; font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong); color: var(--ifm-link-color); }
+.chooserMore > summary:focus-visible { outline: 2px solid var(--ifm-color-primary); outline-offset: 2px; border-radius: var(--hub-radius-sm); }
+@media (pointer: coarse) { .chooserMore > summary { min-height: 2.75rem; } }
+
+/* The language sentence in full, at the top of Learn. */
+.languageNote { display: flex; align-items: flex-start; gap: var(--hub-space-2); margin: 0 0 var(--hub-space-3); font-size: var(--hub-type-small); color: var(--hub-body-text, var(--ifm-font-color-base)); }
+.languageNote .glyph { margin-top: .1875rem; }
+.railBlock { padding: 1rem 0; border-top: 1px solid var(--hub-border-muted); }
+.railBlock .railTitle { display: flex; align-items: center; gap: .4rem; }
+.railLead { display: flex; align-items: flex-start; gap: .4rem; margin: 0; font-weight: var(--hub-weight-strong); font-size: var(--hub-type-body); }
+.railLead .glyph { margin-top: .25rem; }
+.railMore { margin: .5rem 0 0; }
+.railList { margin: 0; padding: 0; list-style: none; }
+.railList li + li { margin-top: .3rem; }
+.railInline { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: 0; padding: 0; list-style: none; }
+
+/* The guide's last lines: the ideas behind it and the Handbook pair. */
+.guideFoot {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hub-border);
+}
+.footTitle { margin: 0 0 .5rem; font-size: var(--hub-type-body); line-height: 1.4; font-weight: var(--hub-weight-strong); border: 0; padding: 0; }
+.footList { margin: 0; padding: 0; list-style: none; font-size: var(--hub-type-small); }
+.footList li { margin: 0; }
+.footList a { display: inline-flex; align-items: center; min-height: 2rem; }
+
+/* The languages bar: GitHub's Languages, for the languages the learning
+   about this tool is taught in. Hues are the Explore zone inks. */
+.langBar { margin: 0; }
+.bar { display: flex; gap: 2px; height: .5rem; margin: .1rem 0 .65rem; border-radius: var(--hub-radius-pill); overflow: hidden; }
+.barPart { display: block; min-width: .35rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .15rem 1rem; margin: 0; padding: 0; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: .35rem; }
+.legend a { font-weight: var(--hub-weight-strong); color: var(--ifm-font-color-base); }
+.dot { width: .55rem; height: .55rem; border-radius: 50%; flex: none; }
+[data-hue='0'] { background: var(--hub-explore-hue-0-ink); }
+[data-hue='1'] { background: var(--hub-explore-hue-1-ink); }
+[data-hue='2'] { background: var(--hub-explore-hue-2-ink); }
+[data-hue='3'] { background: var(--hub-explore-hue-3-ink); }
+[data-hue='4'] { background: var(--hub-explore-hue-4-ink); }
+[data-hue='5'] { background: var(--hub-explore-hue-5-ink); }
+
+/* People who cover it: each one a face, a name in their own script, the
+   role people.json records and the languages they publish in. */
+.people { margin: 0; padding: 0; list-style: none; }
+.person { display: flex; align-items: flex-start; gap: .65rem; padding: .45rem 0; }
+.personMark {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--hub-border-muted);
+}
+.personMono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--person-mark-bg, var(--hub-surface-muted));
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+}
+.personText { display: flex; flex-direction: column; min-width: 0; }
+.personName { display: inline-flex; align-items: center; min-height: 1.5rem; font-weight: var(--hub-weight-strong); line-height: 1.35; }
+.personRole { font-size: var(--hub-type-meta); line-height: 1.45; color: var(--hub-muted-text); }
+.personLangs { margin-top: .1rem; font-size: var(--hub-type-meta); line-height: 1.45; color: var(--hub-body-text, var(--ifm-font-color-base)); }
+.peopleNote { margin: .5rem 0 0; font-size: var(--hub-type-meta); line-height: 1.5; color: var(--hub-muted-text); }
+.personName:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: 2px; border-radius: var(--hub-radius-sm); }
+
+.about a:focus-visible, .rail a:focus-visible, .header a:focus-visible, .guideFoot a:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: 2px; border-radius: var(--hub-radius-sm); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tab::after { transition: none; }
+}
+
+/* Standalone links in the rail and the table keep a 24px target (WCAG 2.5.8);
+   links inside sentences are exempt and stay inline. */
+.compareName a,
+.railInline a,
+.railList a,
+.railMore a,
+.railLead a,
+.legend a,
+.aboutRow dd > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}

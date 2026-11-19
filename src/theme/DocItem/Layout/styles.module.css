@@ -1,0 +1,38 @@
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+.docItemContainer header + *,
+.docItemContainer article > *:first-child {
+  margin-top: 0;
+}
+
+@media (min-width: 997px) {
+  .docItemCol {
+    max-width: 75% !important;
+  }
+}
+
+/* See DocItemLayout: the maker class pill is hidden where the fact box
+   names the maker itself. */
+.namedMaker :global(.theme-doc-footer-tags-row) li:has(> a[href*='/tags/by-']) {
+  display: none;
+}
+
+/* A connected tool guide (the repository page) uses the whole column: its
+   About rail takes the place of the outline column. */
+.toolCol {
+  max-width: 100% !important;
+}
+
+/* Under the subject's tab row (src/theme/Layout) the title starts where
+   every page's does: 32px under the row from 997px (the docs column's own
+   16px and these), 16px below. */
+@media (min-width: 997px) {
+  .underTabRow {
+    margin-top: var(--hub-space-4);
+  }
+}

@@ -1,0 +1,653 @@
+{
+  "key": "visual-agent-workflow-builders",
+  "label": "No-code agent & workflow builders",
+  "group": "ai-application-stack",
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "dify",
+      "name": "Dify",
+      "homepage": "https://dify.ai/",
+      "summary": "Visual agent, workflow and RAG platform with hosted plans and a source-available self-hosted Community Edition.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://dify.ai/pricing",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://docs.dify.ai/",
+        "pricing": "https://dify.ai/pricing",
+        "repository": "https://github.com/langgenius/dify",
+        "changelog": "https://github.com/langgenius/dify/releases",
+        "privacy": "https://dify.ai/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "openness": "source-available",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "sharesDomainWith": "map-only:dify-for-education",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Hosted plans combine workspace limits with model-message credits and BYOK routes.",
+          "url": "https://dify.ai/pricing",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting requires operator infrastructure and separately configured model providers.",
+          "url": "https://docs.dify.ai/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The repository licence restricts some multi-tenant use and removal of frontend branding.",
+          "url": "https://github.com/langgenius/dify/blob/main/LICENSE",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Describe the agent you want and Dify builds it; the agent then runs commands, installs software and handles files in a sandbox of its own, with skills, Marketplace tools, MCP servers or your APIs.",
+          "url": "https://github.com/langgenius/dify",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 161000,
+        "evidence": {
+          "url": "https://github.com/langgenius/dify",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "visual-workflow-builders",
+      "landmark": "Prompts, retrieval and agent steps drawn as one flow, published as an app or API; self-host it or start on hosted credits.",
+      "recommendedFor": "Building a retrieval chatbot or agent app without writing a backend",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "langflow",
+      "name": "Langflow",
+      "homepage": "https://docs.langflow.org/",
+      "summary": "MIT-licensed visual framework for composing and serving model-backed workflows, agents, components and MCP integrations.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/langflow-ai/langflow/blob/main/LICENSE",
+        "checked": "2026-08-12"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://docs.langflow.org/",
+        "repository": "https://github.com/langflow-ai/langflow",
+        "community": "https://docs.langflow.org/contributing-community"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "lifecycle": "open",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The visual editor and API compose reusable flows from model, data, tool and custom-code components.",
+          "url": "https://github.com/langflow-ai/langflow",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Operators provide deployment infrastructure, provider credentials and production authentication.",
+          "url": "https://docs.langflow.org/api-keys-and-authentication",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Custom components can execute code; telemetry can be disabled with DO_NOT_TRACK and should be reviewed before deployment.",
+          "url": "https://docs.langflow.org/contributing-telemetry",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 153499,
+        "evidence": {
+          "url": "https://github.com/langflow-ai/langflow",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "visual-workflow-builders"
+    },
+    {
+      "kind": "map-only",
+      "id": "n8n",
+      "landmark": "Visual workflows that wire AI agents to other services, self-hosted free under a source-available license or on metered cloud plans.",
+      "name": "n8n",
+      "homepage": "https://n8n.io/",
+      "summary": "Source-available visual workflow automation for AI agents and integrations through self-hosted Community Edition or metered managed plans.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://docs.n8n.io/deploy/host-n8n/community-edition-features",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://docs.n8n.io/",
+        "pricing": "https://n8n.io/pricing/",
+        "repository": "https://github.com/n8n-io/n8n",
+        "community": "https://community.n8n.io/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "openness": "source-available",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "skills": [
+        "plan-before-you-build",
+        "designing-ai-boundaries"
+      ],
+      "sharesDomainWith": [
+        "map-only:n8n-startup-plan"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Self-host the Community Edition for core workflow features, or create an n8n Cloud or licensed self-hosted account for managed and team capabilities.",
+          "url": "https://docs.n8n.io/deploy/host-n8n/community-edition-features",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Deploy or register an instance, configure credentials and nodes, then test workflow triggers, code and AI-agent tools with least-privilege service accounts.",
+          "url": "https://docs.n8n.io/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Build unlimited-step visual workflows with code and AI nodes; paid plans add managed hosting, collaboration, governance, scaling and support features.",
+          "url": "https://n8n.io/pricing/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Community Edition uses the Sustainable Use License, not an OSI licence. Self-hosters supply compute, upgrades, backups and security; connected APIs and models bill separately.",
+          "url": "https://docs.n8n.io/privacy-and-security/sustainable-use-license",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 210000,
+        "evidence": {
+          "url": "https://github.com/n8n-io/n8n",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "visual-workflow-builders",
+      "recommendedFor": "Wiring an AI agent to the other apps you use without writing a service",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "activepieces",
+      "name": "Activepieces",
+      "homepage": "https://www.activepieces.com",
+      "summary": "MIT-licensed Zapier alternative for visual automation, with a free hosted tier and a self-hosted core that has no run cap.",
+      "cost": "free-tier",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://www.activepieces.com/pricing",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "devops-deployment"
+      ],
+      "track": "visual-workflow-builders",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Activepieces describes itself as \"An open source replacement for Zapier\" — all-in-one AI automation extensible through a type-safe pieces framework in TypeScript, including MCP server hosting for tools like Claude Desktop and Cursor.",
+          "url": "https://github.com/activepieces/activepieces",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The hosted Free plan is $0/month, \"Free forever, no card\", with 100 credits a day, one user and unlimited flows; the self-hosted Community Edition is \"open source, free forever, with no cap on runs, users, or flows.\"",
+          "url": "https://www.activepieces.com/pricing",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The licence is MIT Expat except that \"All content that resides under the 'packages/ee/' and 'packages/server/api/src/app/ee' directory\" is covered by a separate licence in packages/ee/LICENSE, so enterprise features are not MIT.",
+          "url": "https://github.com/activepieces/activepieces/blob/main/LICENSE",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/activepieces/activepieces",
+        "documentation": "https://www.activepieces.com/docs",
+        "pricing": "https://www.activepieces.com/pricing"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "coze-studio",
+      "name": "Coze Studio",
+      "homepage": "https://github.com/coze-dev/coze-studio",
+      "summary": "ByteDance's Apache-2.0 visual agent development platform with prompt, RAG, plugin and workflow builders, self-hosted via Docker.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/coze-dev/coze-studio/blob/main/README.md",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "Maintenance cadence is unclear. The most recent commits on main are dated Jul 29, 2026, Apr 20, 2026 and Apr 9, 2026 — three commits in roughly four months — and the releases page lists V0.5.1 as the newest tag. It is not archived and there is no deprecation notice, but recheck activity before relying on it.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/coze-dev/coze-studio/blob/main/README.md",
+        "checked": "2026-09-01"
+      },
+      "topics": [
+        "ai-agents",
+        "rag-and-data",
+        "prompt-engineering"
+      ],
+      "track": "visual-workflow-builders",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Coze Studio is an AI agent development platform offering prompt, RAG, plugin and workflow capabilities through visual no-code/low-code builders; the backend is Go and the frontend React + TypeScript.",
+          "url": "https://github.com/coze-dev/coze-studio/blob/main/README.md",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting needs a machine with at least \"2 Core、4 GB\" and Docker plus Docker Compose pre-installed; models are configured after first registration at the local sign-up page.",
+          "url": "https://github.com/coze-dev/coze-studio/blob/main/README.md",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "For deployment in a public network environment the project recommends assessing security risks first, listing account registration, Python execution in workflow code nodes, server listening-address configuration.",
+          "url": "https://github.com/coze-dev/coze-studio/blob/main/README.md",
+          "checked": "2026-09-02"
+        }
+      ],
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/coze-dev/coze-studio"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "sim-ai-workflow-builder",
+      "name": "Sim",
+      "homepage": "https://www.sim.ai/",
+      "summary": "Open-source visual canvas for building, deploying and monitoring AI agent workflows, with a free hosted tier.",
+      "cost": "free-tier",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://www.sim.ai/pricing",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "track": "visual-workflow-builders",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/simstudioai/sim",
+        "documentation": "https://docs.sim.ai/introduction",
+        "pricing": "https://www.sim.ai/pricing"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Build agents visually, conversationally or with code, in a collaborative workspace to build, deploy and monitor AI agents and workflows.",
+          "url": "https://github.com/simstudioai/sim",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The hosted Free plan costs $0 \"Free forever\" and includes 1,000 one-time credits; paid plans start at $25 per user/month.",
+          "url": "https://www.sim.ai/pricing",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Deploys on your own infrastructure with Docker or Kubernetes; Docker Compose is the fastest way to evaluate it, and agent blocks need an API key for at least one model provider or a self-hosted OpenAI-compatible endpoint such as Ollama, vLLM, LM Studio or LiteLLM.",
+          "url": "https://docs.sim.ai/platform/self-hosting",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "Self-hosting is free: organisations, SSO, audit logs, data retention and data drains run on a self-hosted deployment with no Sim billing or subscription.",
+          "url": "https://docs.sim.ai/platform/self-hosting",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "ragflow",
+      "name": "RAGFlow",
+      "homepage": "https://ragflow.io/",
+      "summary": "Apache-2.0 self-hosted RAG engine with document parsing, retrieval and an agent canvas, run with Docker against hosted or local models.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/infiniflow/ragflow",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/infiniflow/ragflow",
+        "documentation": "https://ragflow.io/docs/dev/",
+        "changelog": "https://github.com/infiniflow/ragflow/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The README asks for 4+ CPU cores, 16 GB RAM, 50 GB disk, Docker 24.0.0+ and Compose v2.26.1+. Official Docker images are x86 only; on ARM64 machines you build your own.",
+          "url": "https://github.com/infiniflow/ragflow",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "benefit",
+          "value": "Combines deep document parsing, chunking and retrieval with agent workflows and MCP; the README also points to a hosted RAGFlow Cloud at cloud.ragflow.io for trying it without installing.",
+          "url": "https://github.com/infiniflow/ragflow",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "Actively released: v0.27.2 on 2026-09-10.",
+          "url": "https://github.com/infiniflow/ragflow/releases",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "region",
+          "value": "README in English, Simplified and Traditional Chinese, Japanese, Korean, French, Indonesian, Brazilian Portuguese, Arabic, Turkish and Russian.",
+          "url": "https://github.com/infiniflow/ragflow",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 91207,
+        "evidence": {
+          "url": "https://github.com/infiniflow/ragflow",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "visual-workflow-builders"
+    },
+    {
+      "kind": "map-only",
+      "id": "opal",
+      "name": "Opal",
+      "homepage": "https://opal.google",
+      "summary": "Retired Google Labs no-code builder for hosted AI mini-apps; the service turned off on November 17, 2026, with saved workflows kept in Google Drive.",
+      "cost": "unknown",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://developers.google.com/opal/faq",
+        "checked": "2026-11-11"
+      },
+      "costNote": "None of the Google pages checked gives Opal a price, plan or quota: the Opal FAQ, developer home, overview and quickstart, opal.google, and the July 2025 launch and November 2025 expansion posts.",
+      "links": {
+        "documentation": "https://developers.google.com/opal",
+        "community": "https://discord.gg/googlelabs",
+        "privacy": "https://policies.google.com/privacy"
+      },
+      "linksChecked": "2026-10-16",
+      "topics": [
+        "ai-assisted-coding",
+        "web-development",
+        "prompt-engineering"
+      ],
+      "lifecycle": "retired",
+      "lifecycleNote": "Google Labs Opal and Gems made by Labs in Gemini turned off on 17 November 2026, and opal.google now shows a graduation notice; saved workflow files remain in Google Drive (My Drive > Opal), and Google points deeper prototyping to Google AI Studio.",
+      "lifecycleEvidence": {
+        "url": "https://developers.google.com/opal/faq",
+        "checked": "2026-11-18"
+      },
+      "replacedBy": "google-ai-studio",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "facts": [
+        {
+          "kind": "deadline",
+          "value": "Opal and Gems made by Labs in Gemini turned off on 17 November 2026. Workflows no longer run, breadboard-ai.web.app and opal.google.com have shut down, and the Breadboard and Opal ADK repositories move to read-only archived mode.",
+          "url": "https://developers.google.com/opal/faq",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "application",
+          "value": "Existing workflows do not migrate automatically. Before November 17, open each one on opal.google.com, copy the prompts or custom instructions you want to keep, and set them up again by hand: skills in Gemini for everyday tasks, Google AI Studio for deeper prototyping.",
+          "url": "https://developers.google.com/opal/faq",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Google says it will not delete or touch the saved workflow files in your Google Drive (My Drive > Opal) when the service turns off. After November 17 you can still download them and open them in any plain text editor to recover the prompt text.",
+          "url": "https://developers.google.com/opal/faq",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "Until it turns off, Opal is publicly available in the countries its FAQ lists, including India, Nigeria, Brazil and the United States but no EU country and not the UK. The editor is optimized for a desktop computer; a phone can use or view an app already made.",
+          "url": "https://developers.google.com/opal/faq",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "visual-workflow-builders"
+    },
+    {
+      "kind": "map-only",
+      "id": "zapier",
+      "name": "Zapier",
+      "homepage": "https://zapier.com/",
+      "summary": "Hosted automation platform with no-code Zaps, AI agents and an MCP server that lets AI clients run actions across 9,000+ connected apps.",
+      "cost": "free-tier",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://zapier.com/pricing",
+        "checked": "2026-09-25"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://zapier.com/mcp",
+        "pricing": "https://zapier.com/pricing"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "visual-workflow-builders",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Zapier MCP lets Claude, ChatGPT, Cursor and other MCP clients run actions in 9,000+ apps (66,000+ triggers and actions). It is included in every plan, and each tool call uses two tasks from the plan's quota.",
+          "url": "https://zapier.com/mcp",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Free plan has 100 tasks a month and two-step Zaps, with Zapier MCP included; Premium apps need a paid plan. At two tasks per MCP call, that is about 50 calls a month. Professional starts at $19.99 a month, billed annually.",
+          "url": "https://zapier.com/pricing",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "You connect Zapier MCP once and choose the apps it can use. The agent then picks among those apps' actions and, when none fits, writes and runs code against an API, so connect only the apps the job needs.",
+          "url": "https://zapier.com/mcp",
+          "checked": "2026-09-25"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "fastgpt",
+      "name": "FastGPT (labring)",
+      "homepage": "https://fastgpt.io/",
+      "summary": "Visual agent and knowledge-base builder with Flow workflows and MCP; a free cloud tier and paid plans, or self-host it with Docker.",
+      "cost": "freemium",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://fastgpt.io/en/price",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/labring/FastGPT",
+        "documentation": "https://doc.fastgpt.io",
+        "pricing": "https://fastgpt.io/en/price"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The cloud Free Edition is ¥0 a month with 100 AI credits, one team member, 10 agents and 3 knowledge bases; the Basic Edition is ¥99 a month.",
+          "url": "https://fastgpt.io/en/price",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The licence is Apache 2.0 with added conditions: running a multi-tenant SaaS similar to FastGPT, or removing its logo or copyright notices, needs a commercial licence.",
+          "url": "https://github.com/labring/FastGPT/blob/main/LICENSE",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Self-host with the install script and docker compose up -d; the web interface opens on port 3000.",
+          "url": "https://github.com/labring/FastGPT/blob/main/README_en.md",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "region",
+          "value": "The README is in English, Simplified Chinese, Indonesian, Thai, Vietnamese and Japanese.",
+          "url": "https://github.com/labring/FastGPT/blob/main/README_en.md",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "visual-workflow-builders"
+    },
+    {
+      "kind": "map-only",
+      "id": "maxkb",
+      "name": "MaxKB (FIT2CLOUD)",
+      "homepage": "https://github.com/1Panel-dev/MaxKB",
+      "summary": "GPL-3.0 platform for knowledge-base agents: RAG over uploaded or crawled documents, visual workflows and MCP tools; paid editions add more.",
+      "cost": "freemium",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://maxkb.cn/price",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "GPL-3.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/1Panel-dev/MaxKB",
+        "documentation": "https://maxkb.cn/",
+        "pricing": "https://maxkb.cn/price"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The open-source Community Edition is free with no usage cap; the Professional Edition is a ¥48,000 perpetual licence, and the Enterprise Edition adds multi-tenancy and clusters.",
+          "url": "https://maxkb.cn/price",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Start it with one docker run command and open the web interface on port 8080.",
+          "url": "https://github.com/1Panel-dev/MaxKB",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply the model: local ones such as DeepSeek, Llama and Qwen, or hosted ones such as OpenAI, Claude and Gemini.",
+          "url": "https://github.com/1Panel-dev/MaxKB",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "visual-workflow-builders"
+    }
+  ],
+  "overview": [
+    "langflow",
+    "activepieces",
+    "zapier",
+    "ragflow",
+    "fastgpt",
+    "sim-ai-workflow-builder",
+    "maxkb"
+  ]
+}

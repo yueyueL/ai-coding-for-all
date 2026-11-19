@@ -1,0 +1,1765 @@
+{
+  "key": "evaluation",
+  "label": "Evals: test AI answers",
+  "group": "ai-application-stack",
+  "intents": {
+    "restLabel": "Other evaluation tools",
+    "groups": [
+      {
+        "key": "framework",
+        "question": "Write evals for your own prompts and agents",
+        "hint": "Open frameworks for scoring outputs, with test cases you keep in the repository.",
+        "match": {
+          "track": [
+            "evaluation-frameworks"
+          ]
+        },
+        "starts": [
+          "promptfoo",
+          "inspect-ai",
+          "deepeval"
+        ]
+      },
+      {
+        "key": "benchmarks",
+        "question": "Run published benchmarks against a model",
+        "hint": "Harnesses that run academic and public benchmark suites against a model you choose. For measuring a model, not for testing your own prompts.",
+        "match": {
+          "track": [
+            "eval-harnesses"
+          ]
+        }
+      },
+      {
+        "key": "review",
+        "question": "Label outputs, compare prompts side by side, or check that a difference is real",
+        "hint": "Labeling apps, visual prompt comparison and statistics for small eval sets.",
+        "match": {
+          "track": [
+            "eval-review-and-analysis"
+          ]
+        },
+        "starts": [
+          "chainforge"
+        ]
+      },
+      {
+        "key": "conformance",
+        "question": "Check or inspect an MCP or A2A implementation",
+        "hint": "Conformance and inspection tools for the agent protocols themselves.",
+        "match": {
+          "track": [
+            "protocol-conformance-tools"
+          ]
+        },
+        "starts": [
+          "mcp-conformance",
+          "mcp-inspector"
+        ]
+      },
+      {
+        "key": "hosted",
+        "question": "Run evals on a hosted platform",
+        "hint": "Hosted evaluation with a free tier, dashboards and team review.",
+        "match": {
+          "track": [
+            "hosted-evaluation-platforms"
+          ]
+        },
+        "starts": [
+          "braintrust"
+        ]
+      }
+    ],
+    "note": "Grouped by what you are testing: your own prompts and agents, or an implementation of an agent protocol."
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "a2a-protocol-inspector",
+      "name": "A2A Protocol Inspector",
+      "homepage": "https://github.com/a2aproject/a2a-inspector",
+      "summary": "Local web interface for viewing an A2A agent card, chatting with an agent, inspecting raw protocol traffic and running basic specification checks.",
+      "cost": "free",
+      "added": "2026-08-09",
+      "costEvidence": {
+        "url": "https://github.com/a2aproject/a2a-inspector/blob/main/LICENSE",
+        "checked": "2026-08-09"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "links": {
+        "documentation": "https://github.com/a2aproject/a2a-inspector/blob/main/README.md",
+        "repository": "https://github.com/a2aproject/a2a-inspector",
+        "changelog": "https://github.com/a2aproject/a2a-inspector/releases",
+        "community": "https://github.com/a2aproject/a2a-inspector/issues"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "ai-agents",
+        "ai-evaluation",
+        "ai-safety-security"
+      ],
+      "sharesDomainWith": [
+        "map-only:a2a-protocol-tck",
+        "map-only:a2a-samples"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "debugging-with-ai",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may download the public binaries or source without an A2A account. Use requires a local browser and a release binary, Docker or a Go toolchain, plus an A2A server the learner is authorized to inspect.",
+          "url": "https://github.com/a2aproject/a2a-inspector/blob/main/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "The interface fetches and displays an Agent Card, performs basic card validation, provides live agent chat and shows raw JSON-RPC messages for protocol debugging.",
+          "url": "https://github.com/a2aproject/a2a-inspector/blob/main/README.md",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "application",
+          "value": "Download a release binary for Linux, macOS or Windows, install it with go install, or run the published Docker image on port 8080. Start a2a-inspector and enter the authorized agent card URL in the browser UI.",
+          "url": "https://github.com/a2aproject/a2a-inspector/blob/main/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Release binaries need no toolchain; building from source needs Go 1.26.10 or later. The connected agent, its credentials and any model or compute remain external, and the optional host agent needs Gemini API or Vertex AI credentials.",
+          "url": "https://github.com/a2aproject/a2a-inspector/blob/main/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "A local diagnostic tool rather than a hosted service or course. Basic Agent Card checks and successful chat do not establish complete protocol conformance, security, authorization correctness or safe handling of untrusted agent data.",
+          "url": "https://github.com/a2aproject/a2a-inspector",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing source repository with no usage deadline. The Go rewrite shipped as v0.2.0 in October 2026, followed by the v1.0.0-alpha.1 pre-release on 6 November 2026, so pin a release when reproducibility matters.",
+          "url": "https://github.com/a2aproject/a2a-inspector/releases",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "Local source has no published residence restriction. GitHub, container registries and any remote agent, identity, model or network services retain their own regional and legal conditions.",
+          "url": "https://github.com/a2aproject/a2a-inspector/blob/main/LICENSE",
+          "checked": "2026-08-09"
+        }
+      ],
+      "track": "protocol-conformance-tools"
+    },
+    {
+      "kind": "map-only",
+      "id": "a2a-protocol-tck",
+      "name": "A2A Protocol Technology Compatibility Kit",
+      "homepage": "https://github.com/a2aproject/a2a-tck",
+      "summary": "Local compatibility suite for testing A2A agents across gRPC, JSON-RPC and HTTP+JSON and producing machine-readable, HTML, pytest and JUnit reports.",
+      "cost": "free",
+      "added": "2026-08-09",
+      "costEvidence": {
+        "url": "https://github.com/a2aproject/a2a-tck/blob/main/LICENSE",
+        "checked": "2026-08-09"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "links": {
+        "documentation": "https://github.com/a2aproject/a2a-tck/blob/main/README.md",
+        "repository": "https://github.com/a2aproject/a2a-tck",
+        "community": "https://github.com/a2aproject/a2a-tck/issues"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "ai-agents",
+        "ai-evaluation",
+        "software-engineering-practice"
+      ],
+      "sharesDomainWith": [
+        "map-only:a2a-protocol-inspector",
+        "map-only:a2a-samples"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may inspect or clone the public suite without an A2A account. Running compatibility tests requires an authorized, reachable A2A system under test that publishes its Agent Card.",
+          "url": "https://github.com/a2aproject/a2a-tck",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "benefit",
+          "value": "Tests protocol requirements across gRPC, JSON-RPC and HTTP+JSON and writes compatibility JSON, self-contained HTML, pytest HTML and JUnit XML reports with per-requirement and per-transport results.",
+          "url": "https://github.com/a2aproject/a2a-tck/blob/main/README.md",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "application",
+          "value": "Clone the repository, create a Python environment with uv, install the package and run the CLI with the system-under-test URL. Filters select transports or RFC 2119 MUST, SHOULD and MAY requirement levels.",
+          "url": "https://github.com/a2aproject/a2a-tck/blob/main/run_tck.py",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requires Python 3.11 or newer, uv, network access to the test agent and any credentials that agent needs. Generating Java test systems additionally requires a local a2a-java checkout and Maven toolchain.",
+          "url": "https://github.com/a2aproject/a2a-tck/blob/main/pyproject.toml",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "commitment",
+          "value": "MUST failures are hard failures, SHOULD cases are expected failures and unsupported MAY capabilities are skipped. A report measures the implemented suite, not overall agent safety, model quality, authorization or production readiness.",
+          "url": "https://github.com/a2aproject/a2a-tck/tree/main/scenarios",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing beta-stage source with no enrollment or execution deadline and no published release cadence. Protocol requirements and generated test systems can change, so pin the suite and target versions used for a report.",
+          "url": "https://github.com/a2aproject/a2a-tck",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "region",
+          "value": "Public source states no geographic restriction. Access to GitHub and to the selected test agent, packages, identity systems, models and infrastructure remains subject to their separate regional terms.",
+          "url": "https://github.com/a2aproject/a2a-tck/blob/main/LICENSE",
+          "checked": "2026-08-09"
+        }
+      ],
+      "track": "protocol-conformance-tools"
+    },
+    {
+      "kind": "map-only",
+      "id": "braintrust",
+      "name": "Braintrust",
+      "homepage": "https://www.braintrust.dev/",
+      "summary": "Hybrid platform for tracing, evaluating and monitoring AI systems, with a metered zero-platform-fee Starter plan.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.braintrust.dev/pricing",
+        "checked": "2026-08-11"
+      },
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "sharesDomainWith": [
+        "map-only:braintrust-for-startups"
+      ],
+      "links": {
+        "documentation": "https://www.braintrust.dev/docs",
+        "pricing": "https://www.braintrust.dev/pricing",
+        "community": "https://discord.com/invite/6G8s47F44X",
+        "security": "https://www.braintrust.dev/docs/security",
+        "privacy": "https://www.braintrust.dev/legal/privacy-policy"
+      },
+      "linksChecked": "2026-08-19",
+      "topics": [
+        "ai-evaluation",
+        "devops-deployment"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Starter supports individuals and teams with unlimited users, projects, datasets, playgrounds and experiments, subject to plan usage and feature limits.",
+          "url": "https://www.braintrust.dev/docs/plans-and-limits",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "application",
+          "value": "Create an account, instrument an application or import evaluation data, and configure model credentials or use included model credit for supported built-in features.",
+          "url": "https://www.braintrust.dev/docs",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Starter currently includes $10 monthly model credit, 1 GB processed data, 10,000 scores and 14-day retention before usage-priced expansion.",
+          "url": "https://www.braintrust.dev/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Teams supply applications, prompts, datasets, production data and external model credentials; included credit is not general cloud or GPU capacity.",
+          "url": "https://www.braintrust.dev/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "On-demand Starter usage can be billed beyond included quantities, and the product offers alerts rather than a universal hard spending stop. Legacy and Enterprise terms can differ.",
+          "url": "https://www.braintrust.dev/docs/plans-and-limits",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "region",
+          "value": "Hosted data residency, retention and security controls are plan-specific; self-hosted operators choose and secure their own cloud environment.",
+          "url": "https://www.braintrust.dev/docs/security",
+          "checked": "2026-08-11"
+        }
+      ],
+      "track": "hosted-evaluation-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "deepeval",
+      "name": "DeepEval",
+      "homepage": "https://deepeval.com/docs/introduction",
+      "summary": "Apache-2.0 local-first framework for pytest-style evaluation of agents, RAG, chatbots, MCP systems and other model-backed applications.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/confident-ai/deepeval",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://deepeval.com/docs/introduction",
+        "repository": "https://github.com/confident-ai/deepeval",
+        "privacy": "https://deepeval.com/docs/faq"
+      },
+      "topics": [
+        "ai-evaluation",
+        "ai-agents"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "DeepEval provides pytest-style assertions, datasets, tracing and metrics for agents, RAG and conversations.",
+          "url": "https://deepeval.com/docs/introduction",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users configure a local or hosted judge model and supply its hardware, credentials and quota.",
+          "url": "https://deepeval.com/docs/faq",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Basic non-identifying telemetry is enabled by default with an opt-out; cloud result upload requires a Confident API key.",
+          "url": "https://deepeval.com/docs/environment-variables",
+          "checked": "2026-08-12"
+        }
+      ],
+      "linksChecked": "2026-08-12",
+      "track": "evaluation-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "evidently",
+      "name": "Evidently",
+      "homepage": "https://www.evidentlyai.com/",
+      "summary": "Apache-2.0 Python framework for evaluating and monitoring LLM, RAG, agent and ML systems with more than 100 built-in metrics.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/evidentlyai/evidently/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.evidentlyai.com/",
+        "repository": "https://github.com/evidentlyai/evidently"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-evaluation",
+        "rag-and-data",
+        "machine-learning"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The library is Apache-2.0, so anyone may install and run it; the licence sets no seat, dataset or volume limit.",
+          "url": "https://github.com/evidentlyai/evidently/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install evidently`, build a dataset, add descriptors and generate a Report in a notebook; the quickstart runs locally with no cloud account.",
+          "url": "https://docs.evidentlyai.com/quickstart_llm",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Ships over 100 metrics with LLM-as-a-judge descriptors, synthetic and adversarial test data, and monitoring dashboards for drift, quality and safety checks in one framework.",
+          "url": "https://docs.evidentlyai.com/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "LLM-judge checks need your own model and key — the quickstart uses an OpenAI key and offers a deterministic IncludesWords check for readers who have none.",
+          "url": "https://docs.evidentlyai.com/quickstart_llm",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The hosted Evidently platform is a separate product for production observability; the open-source library runs standalone without it.",
+          "url": "https://docs.evidentlyai.com/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "evaluation-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "label-studio",
+      "name": "Label Studio",
+      "homepage": "https://labelstud.io/",
+      "summary": "Apache-2.0 self-hosted labelling app for building and reviewing human-annotated datasets across text, image, audio, video and time series.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/HumanSignal/label-studio/blob/develop/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://labelstud.io/guide/get_started",
+        "repository": "https://github.com/HumanSignal/label-studio",
+        "pricing": "https://humansignal.com/pricing/"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-evaluation",
+        "rag-and-data",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "collaborating-with-ai-and-humans"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The repository publishes Label Studio under the Apache License, Version 2.0, with no seat count, licence key or account required to run the community edition.",
+          "url": "https://github.com/HumanSignal/label-studio/blob/develop/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The docs describe it as an open source data labeling tool supporting multiple projects, users and data types in one platform, so model outputs can be reviewed and scored by people in a shared interface.",
+          "url": "https://labelstud.io/guide/get_started",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "`pip install label-studio` then `label-studio`, or `docker run -it -p 8080:8080 -v $(pwd)/mydata:/label-studio/data heartexlabs/label-studio:latest`; the UI opens on http://localhost:8080.",
+          "url": "https://labelstud.io/guide/install",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The hosted product is separate and paid: HumanSignal lists Starter at $99 per month plus $49 per additional user up to 12 users, and Enterprise at custom pricing.",
+          "url": "https://humansignal.com/pricing/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 28095,
+        "evidence": {
+          "url": "https://github.com/HumanSignal/label-studio",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "eval-review-and-analysis"
+    },
+    {
+      "kind": "map-only",
+      "id": "langwatch",
+      "name": "LangWatch",
+      "homepage": "https://langwatch.ai/",
+      "summary": "Apache-2.0 platform for LLM evaluation, multi-turn agent simulation and OpenTelemetry tracing, self-hosted or on a free Developer plan.",
+      "cost": "freemium",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://langwatch.ai/pricing",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://langwatch.ai/docs/introduction",
+        "repository": "https://github.com/langwatch/langwatch",
+        "pricing": "https://langwatch.ai/pricing"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-evaluation",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Developer plan is listed at EUR 0 forever with 50k events a month, 14-day data access, 2 users and 3 scenarios, simulations and custom evals; the FAQ says no credit card is needed to start.",
+          "url": "https://langwatch.ai/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Covers tracing of LLM calls and tool use, evaluation experiments, multi-turn agent simulations, prompt versioning and optimisation, and an OpenAI- and Anthropic-compatible gateway.",
+          "url": "https://langwatch.ai/docs/introduction",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting needs Redis, PostgreSQL, ClickHouse and S3-compatible storage; the documented minimal Kubernetes deployment requests roughly 2.6 CPU and 6.7 GiB, with Helm the suggested entry point.",
+          "url": "https://langwatch.ai/docs/self-hosting/overview",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The core is Apache-2.0 and the SDKs MIT, but enterprise modules under platform/app/ee/ such as SSO, SCIM and audit logs need a commercial licence.",
+          "url": "https://github.com/langwatch/langwatch",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "hosted-evaluation-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "mcp-conformance",
+      "name": "MCP Conformance",
+      "homepage": "https://github.com/modelcontextprotocol/conformance",
+      "summary": "Official framework for testing MCP client and server implementations against the protocol specification.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/modelcontextprotocol/conformance/blob/main/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "mcp-and-tools",
+        "ai-evaluation",
+        "software-engineering-practice"
+      ],
+      "track": "protocol-conformance-tools",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "\"A framework for testing MCP (Model Context Protocol) client and server implementations against the specification.\"",
+          "url": "https://github.com/modelcontextprotocol/conformance",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "application",
+          "value": "It starts test servers, runs client implementations, captures the protocol interactions and runs conformance checks, covering initialization, tool invocation, authentication flows, resource management and prompt handling.",
+          "url": "https://github.com/modelcontextprotocol/conformance",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The MCP project is undergoing a licensing transition from the MIT License to Apache-2.0: new contributions are Apache-2.0, and contributions whose authors have not yet granted permission to relicense remain under MIT.",
+          "url": "https://github.com/modelcontextprotocol/conformance/blob/main/LICENSE",
+          "checked": "2026-09-02"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:mcp-inspector",
+        "map-only:mcp-knowledge-graph-memory-server"
+      ],
+      "openness": "open-source",
+      "license": "MIT AND Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/modelcontextprotocol/conformance",
+        "documentation": "https://github.com/modelcontextprotocol/conformance/blob/main/README.md"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "ragas",
+      "name": "Ragas",
+      "homepage": "https://www.ragas.io/",
+      "summary": "Apache-2.0 Python library for evaluating RAG, agents, prompts, and model-backed workflows with local or user-selected cloud models.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/vibrantlabsai/ragas/blob/main/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "No push since 24 February 2026, and v0.4.3 (13 January 2026) is the latest release. No archive or deprecation notice is published. The security table names only 0.3.x as supported; pin and inspect the release you install.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/vibrantlabsai/ragas/commits/main",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://docs.ragas.io/en/stable/",
+        "repository": "https://github.com/vibrantlabsai/ragas",
+        "security": "https://github.com/vibrantlabsai/ragas/blob/main/SECURITY.md",
+        "changelog": "https://github.com/vibrantlabsai/ragas/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-evaluation",
+        "rag-and-data"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install the Apache-2.0 library with Python 3.9+. Model, embedding, dataset, integration and provider licences and access conditions remain separate.",
+          "url": "https://github.com/vibrantlabsai/ragas/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install Ragas, create an evaluation project, prepare test data and configure a local model or provider client and credentials. The default quickstart uses an external model API.",
+          "url": "https://docs.ragas.io/en/stable/getstarted/quickstart/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Ragas provides metrics, experiments, synthetic test generation and adapters for RAG, agents, prompts and model-backed workflows, with local result and cache options.",
+          "url": "https://docs.ragas.io/en/stable/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply datasets, permissions, Python, disk, local CPU/GPU or provider APIs, keys and quotas. The library grants no model, hosted endpoint, inference balance or compute credit.",
+          "url": "https://docs.ragas.io/en/stable/howtos/customizations/customize_models/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Usage analytics send pseudonymous version and operation metadata unless RAGAS_DO_NOT_TRACK=true. Evaluation content also flows to configured models and integrations under their terms.",
+          "url": "https://github.com/vibrantlabsai/ragas/blob/main/src/ragas/_analytics.py",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v0.4.3 was current on 13 January 2026, but the security policy names only 0.3.x as supported; pin and verify the actual release line.",
+          "url": "https://github.com/vibrantlabsai/ragas/releases/tag/v0.4.3",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The source library states no residence, age or institution gate. Model providers, clouds, data policies, sanctions, export rules and dataset licences can impose separate limits.",
+          "url": "https://docs.ragas.io/en/stable/howtos/customizations/customize_models/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "evaluation-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "trulens",
+      "name": "TruLens",
+      "homepage": "https://www.trulens.org/",
+      "summary": "MIT-licensed Python library that traces agent runs over OpenTelemetry, scores each step with explained judges and ranks app versions.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/truera/trulens/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://www.trulens.org/getting_started/",
+        "repository": "https://github.com/truera/trulens"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-evaluation",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The repository publishes the library under the MIT Licence, which places no seat, volume or commercial-use restriction on running it.",
+          "url": "https://github.com/truera/trulens/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Records latency, inputs, outputs, tokens and cost per step, scores steps with judges that explain the score across tool selection, plan adherence, groundedness and context relevance, and compares metric averages by app version on a leaderboard.",
+          "url": "https://www.trulens.org/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Metrics are LLM-graded: the quickstart installs trulens-providers-openai and sets OPENAI_API_KEY, so running the shipped judges costs whatever your model provider charges per call.",
+          "url": "https://www.trulens.org/getting_started/quickstarts/quickstart/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install trulens`; the page lists component packages including integrations for LangChain and LlamaIndex and feedback providers for OpenAI, Anthropic, Google, Bedrock, Hugging Face, LiteLLM and Snowflake Cortex.",
+          "url": "https://www.trulens.org/getting_started/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "evaluation-frameworks"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/evals-observability/inspect-ai",
+      "links": {
+        "documentation": "https://inspect.aisi.org.uk/sandboxing.html"
+      },
+      "linksChecked": "2026-07-27",
+      "topics": [
+        "ai-evaluation",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "track": "evaluation-frameworks",
+      "landmark": "Installs from PyPI with no account and runs on a provider key, a free API route or a local Ollama model; model costs are separate.",
+      "recommendedFor": "Researchers and engineers who need evaluations others can rerun exactly",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/evals-observability/promptfoo",
+      "landmark": "A config file of prompts, test cases and assertions you run locally from the command line; MIT-licensed, part of OpenAI since 2026.",
+      "links": {
+        "documentation": "https://www.promptfoo.dev/docs/intro/",
+        "pricing": "https://www.promptfoo.dev/pricing/",
+        "repository": "https://github.com/promptfoo/promptfoo",
+        "security": "https://github.com/promptfoo/promptfoo/security"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-evaluation",
+        "prompt-engineering",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 24399,
+        "evidence": {
+          "url": "https://github.com/promptfoo/promptfoo",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "evaluation-frameworks",
+      "recommendedFor": "Checking that a prompt or model change did not break known cases, in CI",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "mcpjam",
+      "name": "MCPJam",
+      "homepage": "https://www.mcpjam.com",
+      "summary": "Testing and evaluation platform for MCP server authors: chat against a server, watch the raw JSON-RPC and OAuth exchanges, and run repeatable evaluations.",
+      "cost": "freemium",
+      "added": "2026-09-14",
+      "costEvidence": {
+        "url": "https://www.mcpjam.com/pricing",
+        "checked": "2026-09-14"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/MCPJam/inspector",
+        "documentation": "https://www.mcpjam.com",
+        "pricing": "https://www.mcpjam.com/pricing",
+        "changelog": "https://github.com/MCPJam/inspector/releases"
+      },
+      "linksChecked": "2026-09-14",
+      "topics": [
+        "mcp-and-tools",
+        "ai-evaluation",
+        "ai-agents"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Where MCP Inspector gives a human a protocol view to click through, this adds repeatable evaluation runs over a server's tools, plus visibility into the raw JSON-RPC and OAuth exchanges.",
+          "url": "https://github.com/MCPJam/inspector",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "application",
+          "value": "Run the open-source inspector locally, or use the hosted tiers; the Community plan is stated at $0 a month with no credit card.",
+          "url": "https://www.mcpjam.com/pricing",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply the MCP server under test and a model for the chat and evaluation paths.",
+          "url": "https://github.com/MCPJam/inspector",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "commitment",
+          "value": "The free tier is metered — the provider states 200 credits and 25 evaluation iterations a day — so a large suite will hit a boundary.",
+          "url": "https://www.mcpjam.com/pricing",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0 for the open-source inspector; the hosted tiers are a separate commercial product.",
+          "url": "https://github.com/MCPJam/inspector",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Release v3.5.4 is dated 2026-09-12, with ten releases in the first twelve days of September.",
+          "url": "https://github.com/MCPJam/inspector/releases",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "region",
+          "value": "Public repository; the hosted plans state no country gate.",
+          "url": "https://www.mcpjam.com/pricing",
+          "checked": "2026-09-14"
+        }
+      ],
+      "track": "protocol-conformance-tools"
+    },
+    {
+      "kind": "map-only",
+      "id": "mcp-inspector",
+      "name": "MCP Inspector",
+      "homepage": "https://github.com/modelcontextprotocol/inspector",
+      "summary": "Local web, command-line and terminal interfaces for inspecting and debugging user-supplied MCP servers.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/modelcontextprotocol/inspector/blob/main/README.md",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0 AND MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "check",
+      "lifecycleNote": "v2 receives features and fixes (2.14.0, released November 4, 2026, was the latest on November 11), while v1 packages are deprecated and security-fixes-only. The project is moving from MIT to Apache-2.0: new code is Apache-2.0, older contributions without relicensing consent stay MIT, and the root LICENSE carries both texts.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.14.0",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://github.com/modelcontextprotocol/inspector/blob/main/README.md",
+        "repository": "https://github.com/modelcontextprotocol/inspector",
+        "security": "https://github.com/modelcontextprotocol/inspector/blob/main/SECURITY.md",
+        "changelog": "https://github.com/modelcontextprotocol/inspector/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "mcp-and-tools",
+        "ai-agents",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "debugging-with-ai",
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install the v2 npm package; it declares Node ^22.23.4, ^24.22.1 or 26.12.1 and newer. The root LICENSE says the project is moving from MIT to Apache-2.0: new code is Apache-2.0, and older contributions without relicensing consent remain MIT.",
+          "url": "https://github.com/modelcontextprotocol/inspector/blob/main/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Launch the web, CLI or terminal interface and connect an authorized stdio or remote MCP server. There is no hosted Inspector enrollment or supplied server.",
+          "url": "https://github.com/modelcontextprotocol/inspector/blob/main/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Inspector shows an MCP server's tools, resources, prompts and skills through a web UI, a scriptable CLI and a terminal UI, for interactive debugging or scripted inspection.",
+          "url": "https://github.com/modelcontextprotocol/inspector/blob/main/clients/web/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply each server, transport, command, local machine, credentials and authorization. Inspector includes no hosted MCP target, model, cloud credit or service quota.",
+          "url": "https://github.com/modelcontextprotocol/inspector/blob/main/clients/web/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Inspector keeps OAuth tokens, OAuth client secrets and stdio environment values in the OS keychain when available. Without one (headless, SSH, Termux, some Linux or container setups) it saves them to ~/.mcp-inspector/secrets.json, unencrypted unless you supply a key.",
+          "url": "https://github.com/modelcontextprotocol/inspector/blob/main/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. Version 2.14.0 was released 4 November 2026 with three security fixes and a higher Node floor; v2 is active and v1 is deprecated and limited to security fixes.",
+          "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.14.0",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The package states no country, age or institution gate. npm, GitHub and every connected server or OAuth provider can impose separate availability rules.",
+          "url": "https://github.com/modelcontextprotocol/inspector",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "protocol-conformance-tools",
+      "landmark": "Connect your own MCP server over stdio or remotely and see its tools, resources, prompts and skills; Apache-2.0 and MIT, via npm.",
+      "recommendedFor": "MCP server authors checking what a client will see before they publish",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "harbor",
+      "name": "Harbor",
+      "homepage": "https://harborframework.com/",
+      "summary": "Apache-2.0 framework from the Terminal-Bench team for running coding agents such as Claude Code or Codex on benchmarks or your own tasks in sandboxes.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://pypi.org/project/harbor/",
+        "checked": "2026-09-23"
+      },
+      "costNote": "Free and Apache-2.0; model and agent API calls, and any cloud sandbox you choose, are billed by those providers.",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/harbor-framework/harbor",
+        "documentation": "https://docs.harborframework.com/",
+        "changelog": "https://docs.harborframework.com/changelog"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-evaluation",
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Evaluates agents such as Claude Code, OpenHands and Codex CLI with a chosen model, on shared benchmarks or task sets you build; the README calls it the official harness for Terminal-Bench 2.0, and `harbor datasets list` offers SWE-Bench and Aider Polyglot.",
+          "url": "https://github.com/harbor-framework/harbor",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `uv tool install harbor` or `pip install harbor`, then `harbor run -d <dataset@version> -m <model> -a <agent>`. Runs use local Docker unless you pass --env for a cloud sandbox.",
+          "url": "https://github.com/harbor-framework/harbor",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3.12 or newer, Docker (the default local runtime) and API keys for the model and agent. Cloud sandboxes such as Daytona or Modal need their own accounts; hosted Hub rollouts need an access-request form.",
+          "url": "https://docs.harborframework.com/core-concepts/sandboxes/pre-integrated-sandboxes",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Usage telemetry is on by default and sends PostHog events including agents, models, token usage, cost and reward, but not prompts or task text. Turn it off with HARBOR_TELEMETRY=off.",
+          "url": "https://docs.harborframework.com/telemetry/telemetry",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Version 0.23.0 was released on 2026-09-12 and the repository was pushed on 2026-09-23.",
+          "url": "https://docs.harborframework.com/changelog",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "evaluation-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "pydantic-evals",
+      "name": "Pydantic Evals",
+      "homepage": "https://pydantic.dev/docs/ai/evals/evals/",
+      "summary": "MIT-licensed Python library for code-first evals: datasets of cases, deterministic or LLM-judge evaluators, and reports, usable without Pydantic AI.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://pypi.org/project/pydantic-evals/",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/pydantic/pydantic-ai/tree/main/pydantic_evals",
+        "documentation": "https://pydantic.dev/docs/ai/evals/evals/"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-evaluation",
+        "ai-agents"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A Dataset holds test Cases; Evaluators score each run from deterministic checks up to LLM judges; results come back as an EvaluationReport you can print or serialise. Span-based evaluation reads OpenTelemetry traces of agent internals.",
+          "url": "https://pydantic.dev/docs/ai/evals/evals/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install pydantic-evals`. It pulls in the pydantic-ai-slim core package but not the full Pydantic AI framework; `pydantic-evals[logfire]` adds the optional Logfire integration.",
+          "url": "https://github.com/pydantic/pydantic-ai/blob/main/pydantic_evals/pyproject.toml",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3.10 or newer, plus access to whatever model or application you are testing. Logfire, the hosted trace viewer, is a separate product with its own plans.",
+          "url": "https://pypi.org/project/pydantic-evals/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Version 2.48.0 was published to PyPI on 2026-09-23.",
+          "url": "https://pypi.org/project/pydantic-evals/",
+          "checked": "2026-09-23"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:pydantic-logfire",
+        "map-only:pydantic-ai",
+        "map-only:pydantic-ai-gateway"
+      ],
+      "track": "evaluation-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "evalstats",
+      "name": "evalstats (Stats for LLM Evals)",
+      "homepage": "https://statsforevals.com/",
+      "summary": "MIT-licensed Python library, with a free companion guide, for putting confidence intervals and significance tests on eval results and correcting LLM-judge bias.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://pypi.org/project/evalstats/",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/ianarawjo/evalstats",
+        "documentation": "https://statsforevals.com/which-method.html"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-evaluation"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Answers 'is prompt A really better than prompt B, or just luckier?' with 95% confidence intervals and pairwise tests chosen for small samples, and PPI correction that uses a few randomly sampled human labels to de-bias LLM-judge scores.",
+          "url": "https://github.com/ianarawjo/evalstats",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install evalstats`, then run `evalstats analyze results.csv` on a file of prompt, item and score columns, or call `compare()` from Python; it reports results down to 15 samples.",
+          "url": "https://github.com/ianarawjo/evalstats",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply per-item scores from your own eval runs. The companion guide says it is written so developers can apply it 'without needing a PhD in statistics'.",
+          "url": "https://statsforevals.com/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Python package is MIT-licensed; the website folder behind the statsforevals.com guide is licensed separately under CC BY-NC-ND 4.0.",
+          "url": "https://github.com/ianarawjo/evalstats/blob/main/LICENSE",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Early software: version 0.3.x, and the README says the project is being actively built with a methodology paper still forthcoming.",
+          "url": "https://github.com/ianarawjo/evalstats",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Version 0.3.3 was published to PyPI on 2026-09-20.",
+          "url": "https://pypi.org/project/evalstats/",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "eval-review-and-analysis"
+    },
+    {
+      "kind": "map-only",
+      "id": "chainforge",
+      "name": "ChainForge",
+      "homepage": "https://chainforge.ai/",
+      "summary": "MIT-licensed visual tool for sending prompts to several models at once and scoring the answers, with a free browser version and a fuller local install.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://chainforge.ai/docs/",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/ianarawjo/ChainForge",
+        "documentation": "https://chainforge.ai/docs/",
+        "changelog": "https://github.com/ianarawjo/ChainForge/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-evaluation",
+        "prompt-engineering"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "prompting-and-context"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Build a flow of prompt, model and evaluator nodes on a canvas: query several models side by side, compare responses across prompt variants, and score them with code or LLM-based evaluators.",
+          "url": "https://chainforge.ai/docs/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Open chainforge.ai/play in a browser, or run `pip install chainforge` then `chainforge serve`. Release v0.3.7 added six small models that run inside the browser via WebLLM, so a first flow needs no API key.",
+          "url": "https://github.com/ianarawjo/ChainForge/releases/tag/v0.3.7",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Hosted models need your own API keys. The web version is limited: Python evaluators, keys loaded from environment variables and local models via Ollama need the local install (Python 3.10 or newer).",
+          "url": "https://github.com/ianarawjo/ChainForge",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT-licensed. Created by Ian Arawjo with Harvard HCI collaborators; the README says the 2023 edition was partly funded by NSF grants.",
+          "url": "https://github.com/ianarawjo/ChainForge",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Release v0.3.7 was tagged on 2026-09-16 and PyPI shows 0.3.7.4 from 2026-09-20.",
+          "url": "https://pypi.org/project/chainforge/",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "eval-review-and-analysis"
+    },
+    {
+      "kind": "map-only",
+      "id": "maxim-ai",
+      "name": "Maxim AI (evaluation and observability platform)",
+      "homepage": "https://www.getmaxim.ai/evals",
+      "summary": "Hosted platform for testing AI agents: prompt experiments, simulated conversations, evals and production traces, with a free Developer plan.",
+      "cost": "freemium",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://www.getmaxim.ai/evals/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "pricing": "https://www.getmaxim.ai/evals/pricing",
+        "documentation": "https://www.getmaxim.ai/docs/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-evaluation",
+        "ai-agents"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Developer plan is free for up to 3 seats, 1 workspace and 10k logs a month, with 3-day data retention; Professional is $29 per seat a month with 100k logs and 7-day retention.",
+          "url": "https://www.getmaxim.ai/evals/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Simulate agent conversations across scenarios and user personas, score them with predefined or custom metrics, and run the same evals from CI/CD through the SDKs, CLI or webhooks.",
+          "url": "https://www.getmaxim.ai/evals",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "hosted-evaluation-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "lm-evaluation-harness",
+      "name": "Language Model Evaluation Harness",
+      "homepage": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "summary": "MIT-licensed harness implementing 60-plus academic LLM benchmarks across local and API backends, used as the Open LLM Leaderboard's engine.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/LICENSE.md",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/EleutherAI/lm-evaluation-harness",
+        "documentation": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/README.md"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-evaluation",
+        "machine-learning"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Public MIT-licensed repository with no application or affiliation requirement. It gives evaluation code and task definitions, not models, GPUs or API credits.",
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/LICENSE.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Over 60 standard academic benchmarks with hundreds of subtasks and variants, sharing one task interface across HuggingFace Transformers, vLLM, SGLang, OpenAI-compatible APIs, Anthropic, NVIDIA NeMo and local servers.",
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Clone the repository and run pip install -e ., then add a backend extra such as lm_eval[hf] or lm_eval[vllm]. Results can be logged to the Hugging Face Hub for sharing.",
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply Python, model weights or provider keys, and compute. For tasks that are risky to score directly, including ones that execute untrusted code, the README documents a --predict_only flag.",
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The README says the harness is the backend for Hugging Face's Open LLM Leaderboard and has been used in hundreds of papers; publicly available prompts are the stated basis for reproducibility between papers.",
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline or submission window. The GitHub API reported a last push of 2026-08-14 when checked, so it is actively maintained; pin a release and task version because task definitions change between versions.",
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "region",
+          "value": "No geographic restriction is stated. Individual task datasets, model hubs and inference providers set their own regional and licence terms; documentation is in English.",
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+          "checked": "2026-08-16"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:eleutherai-cookbook"
+      ],
+      "track": "eval-harnesses",
+      "madeBy": "nonprofit"
+    },
+    {
+      "kind": "map-only",
+      "id": "inspect-evals",
+      "name": "Inspect Evals",
+      "homepage": "https://ukgovernmentbeis.github.io/inspect_evals/",
+      "summary": "A collection of 171 benchmark implementations — including HumanEval, APPS, SWE-bench Verified and BigCodeBench.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/UKGovernmentBEIS/inspect_evals",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-evaluation",
+        "ai-safety-security",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "testing-with-ai"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Implements 171 evaluations (129 internal and 42 external contributions), and the site lets you browse them by domain.",
+          "url": "https://ukgovernmentbeis.github.io/inspect_evals/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Coding benchmarks included are HumanEval (Python function generation from docstrings), APPS, SWE-bench Verified, and BigCodeBench (1,140 questions drawing on many Python libraries); running them needs Python and, for the agentic ones, a sandbox such as Docker.",
+          "url": "https://ukgovernmentbeis.github.io/inspect_evals/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "eval-harnesses",
+      "madeBy": "government"
+    },
+    {
+      "kind": "map-only",
+      "id": "helm",
+      "name": "Holistic Evaluation of Language Models (HELM)",
+      "homepage": "https://crfm.stanford.edu/helm/",
+      "summary": "Public Stanford leaderboards and Apache-2.0 Python framework for transparent foundation-model evaluation, preserved under maintenance-mode limits.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://crfm-helm.readthedocs.io/en/latest/maintenance_mode/",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "Maintenance mode since 1 June 2026: the code and frozen leaderboards remain available, but no new features or official evaluations are planned and volunteer support is best-effort.",
+      "lifecycleEvidence": {
+        "url": "https://crfm-helm.readthedocs.io/en/latest/maintenance_mode/",
+        "checked": "2026-11-12"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "documentation": "https://crfm-helm.readthedocs.io/en/latest/",
+        "repository": "https://github.com/stanford-crfm/helm",
+        "changelog": "https://github.com/stanford-crfm/helm/releases",
+        "community": "https://github.com/stanford-crfm/helm/issues"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "ai-evaluation",
+        "ai-safety-security",
+        "machine-learning"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "testing-with-ai",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Standardized benchmarks, unified model-provider interfaces, metrics beyond accuracy, a local result UI and versioned public leaderboards spanning language and multimodal evaluations.",
+          "url": "https://crfm-helm.readthedocs.io/en/latest/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may browse the leaderboards or use the Apache-2.0 framework. Running particular models or benchmarks can require provider accounts, credentials, licences or dataset approval.",
+          "url": "https://crfm-helm.readthedocs.io/en/latest/credentials/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "application",
+          "value": "No application is needed. Install crfm-helm, select run entries and a suite, then use helm-run, helm-summarize and the local helm-server; maintenance-mode contributions must begin with an acknowledged issue.",
+          "url": "https://crfm-helm.readthedocs.io/en/latest/maintenance_mode/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Dry runs can limit instances before real requests. Complete raw-result projects generally need hundreds of GB of storage, and the Classic archive exceeds 5 TB.",
+          "url": "https://crfm-helm.readthedocs.io/en/latest/downloading_raw_results/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "region",
+          "value": "Public online resources require no Stanford affiliation or stated residency; model-provider, dataset and regional service terms can still restrict a particular rerun.",
+          "url": "https://crfm-helm.readthedocs.io/en/latest/reproducing_leaderboards/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing archive, but maintenance mode began 1 June 2026: no new features or official leaderboard evaluations are planned, and package releases have no fixed cadence.",
+          "url": "https://crfm-helm.readthedocs.io/en/latest/maintenance_mode/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "HELM requires Python 3.10 or newer and recommends a virtual environment. Multimodal suites need extra dependencies; local models need compatible hardware.",
+          "url": "https://crfm-helm.readthedocs.io/en/latest/installation/",
+          "checked": "2026-08-09"
+        }
+      ],
+      "track": "eval-harnesses",
+      "madeBy": "university"
+    },
+    {
+      "kind": "map-only",
+      "id": "opencompass",
+      "name": "OpenCompass",
+      "homepage": "https://github.com/open-compass/opencompass",
+      "links": {
+        "repository": "https://github.com/open-compass/opencompass"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "An open evaluation platform that runs models against 100+ datasets, including code benchmarks such as HumanEval and MBPP.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/open-compass/opencompass",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-evaluation",
+        "llm-foundations",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Described as an LLM evaluation platform supporting a wide range of models over 100+ datasets, with roughly 400,000 questions and 20+ pre-supported Hugging Face and API models; code benchmarks include HumanEval and MBPP.",
+          "url": "https://github.com/open-compass/opencompass",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "Maintained by the open-compass organization affiliated with Shanghai AI Lab; the leaderboard site is presented in Chinese (\"OpenCompass司南 - 评测榜单\") and the repository documentation is in English and Chinese.",
+          "url": "https://rank.opencompass.org.cn/home",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "eval-harnesses",
+      "madeBy": "nonprofit"
+    },
+    {
+      "kind": "map-only",
+      "id": "hugging-face-lighteval",
+      "name": "lighteval",
+      "homepage": "https://github.com/huggingface/lighteval",
+      "summary": "Hugging Face's evaluation harness for running over 1,000 LLM benchmark tasks across vLLM, SGLang, Accelerate and API backends.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/huggingface/lighteval/blob/main/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-evaluation",
+        "llm-foundations"
+      ],
+      "track": "eval-harnesses",
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "repository": "https://github.com/huggingface/lighteval"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "An evaluation toolkit for multiple backends with 1,000+ tasks across knowledge, mathematics, code, chat and multilingual work, including MMLU, GSM8K, GPQA, LiveCodeBench and Flores200.",
+          "url": "https://github.com/huggingface/lighteval",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Installed with `pip install lighteval`; you supply the model, whether local weights or a provider key, plus compute. Entry points cover inspect-ai, Hugging Face Accelerate, Nanotron, vLLM, SGLang, Inference Endpoints, TGI and LiteLLM.",
+          "url": "https://github.com/huggingface/lighteval",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Maintained by Hugging Face's Leaderboard and Evals Team. Users bring compute or provider API access; the README says Windows is untested and supports Mac and Linux.",
+          "url": "https://github.com/huggingface/lighteval",
+          "checked": "2026-09-01"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:hugging-face-peft",
+        "map-only:hugging-face-trl",
+        "map-only:transformers",
+        "map-only:datasets",
+        "map-only:diffusers",
+        "map-only:accelerate"
+      ],
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "openai-simple-evals",
+      "name": "OpenAI simple-evals",
+      "homepage": "https://github.com/openai/simple-evals",
+      "summary": "OpenAI's lightweight harness for nine published model benchmarks, frozen since July 2025 as a reference implementation for selected evaluations.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/openai/simple-evals/blob/main/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "check",
+      "topics": [
+        "ai-evaluation",
+        "llm-foundations"
+      ],
+      "track": "eval-harnesses",
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "repository": "https://github.com/openai/simple-evals"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "OpenAI published the prompt templates and graders behind its reported accuracy figures. A July 2025 notice ends new-model updates while retaining selected benchmark reference implementations.",
+          "url": "https://github.com/openai/simple-evals",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Nine evals — MMLU, MATH, GPQA, DROP, MGSM, HumanEval, SimpleQA, BrowseComp and HealthBench — each listed in the README with a reference link and licence.",
+          "url": "https://github.com/openai/simple-evals",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The harness emphasises zero-shot chain-of-thought with simple instructions rather than few-shot or role-playing prompts, so its results are tied to that prompting setup.",
+          "url": "https://github.com/openai/simple-evals",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The MIT repository provides evaluation code and templates, not models or API credits. Users supply provider keys and compute for each model they score.",
+          "url": "https://github.com/openai/simple-evals",
+          "checked": "2026-09-01"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:openai-privacy-filter",
+        "map-only:gpt-oss-safeguard-openai-safety-models",
+        "map-only:gpt-oss-openai-open-weight-models",
+        "map-only:openai-whisper",
+        "map-only:swe-lancer",
+        "map-only:mle-bench",
+        "/docs/learn/external-guides/openai-cookbook",
+        "/docs/tools/terminal-agents/openai-codex"
+      ],
+      "lifecycleNote": "The README opens with a July 2025 deprecation notice: simple-evals will no longer be updated for new models or benchmark results and is not actively maintained.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/openai/simple-evals",
+        "checked": "2026-09-02"
+      },
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "olmes",
+      "name": "OLMES (Open Language Model Evaluation System)",
+      "homepage": "https://github.com/allenai/olmes",
+      "links": {
+        "repository": "https://github.com/allenai/olmes"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Ai2's evaluation harness and documented standard for reproducing the benchmark results published with the OLMo and Tülu models.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/allenai/olmes",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-evaluation",
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Includes code to faithfully reproduce the published evaluation results for OLMo, OLMo 2, OLMo 3, Tülu 3 and the OLMES standard paper.",
+          "url": "https://github.com/allenai/olmes",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Installed with uv sync or pip install -e .; an additional gpu dependency group provides vLLM support for running local models.",
+          "url": "https://github.com/allenai/olmes",
+          "checked": "2026-08-17"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:olmocr"
+      ],
+      "track": "eval-harnesses",
+      "madeBy": "nonprofit"
+    },
+    {
+      "kind": "map-only",
+      "id": "evalscope",
+      "name": "EvalScope",
+      "homepage": "https://evalscope.readthedocs.io/zh-cn/latest/",
+      "summary": "ModelScope's Apache-2.0 evaluation framework, documented in Chinese and English, covering coding benchmarks, agent CLIs and inference stress tests.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/modelscope/evalscope",
+        "checked": "2026-09-23"
+      },
+      "costNote": "Free and Apache-2.0; hosted model APIs, GPUs and any cloud sandbox are paid separately to their providers.",
+      "lifecycle": "open",
+      "topics": [
+        "ai-evaluation",
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "track": "eval-harnesses",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "repository": "https://github.com/modelscope/evalscope",
+        "documentation": "https://evalscope.readthedocs.io/en/latest/"
+      },
+      "linksChecked": "2026-09-23",
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Coding and agent benchmarks include HumanEval, LiveCodeBench, BigCodeBench, SWE-bench Verified, Lite and Pro, and Terminal-Bench 2.0; an external agent bridge (added 2026-05-22) scores finished CLIs such as Claude Code and Codex and records their trajectories.",
+          "url": "https://github.com/modelscope/evalscope/blob/main/README_zh.md",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install evalscope`; one `evalscope eval` command points at any OpenAI-compatible API URL and key with no GPU needed. A perf module stress-tests serving latency (TTFT, TPOT) and a web dashboard compares models.",
+          "url": "https://github.com/modelscope/evalscope/blob/main/README_zh.md",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3.10 or newer and model access; code benchmarks run generated code in a sandbox (ModelScope's ms-enclave or Docker) that you install and run yourself.",
+          "url": "https://github.com/modelscope/evalscope/blob/main/README_zh.md",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Version 1.12.0 was published to PyPI on 2026-09-16; the Chinese README logs dated feature updates through 24 August 2026.",
+          "url": "https://pypi.org/project/evalscope/",
+          "checked": "2026-09-23"
+        }
+      ],
+      "madeBy": "product-company"
+    }
+  ],
+  "overview": [
+    "deepeval",
+    "ragas",
+    "braintrust",
+    "evidently",
+    "pydantic-evals",
+    "trulens",
+    "langwatch",
+    "label-studio",
+    "harbor",
+    "chainforge",
+    "maxim-ai",
+    "mcpjam",
+    "mcp-conformance",
+    "evalstats",
+    "a2a-protocol-inspector",
+    "a2a-protocol-tck"
+  ]
+}

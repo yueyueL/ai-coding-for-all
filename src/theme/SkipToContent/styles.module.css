@@ -1,0 +1,17 @@
+/* Copied from @docusaurus/theme-classic's SkipToContent so this swizzle keeps
+   the upstream appearance. Only the focus behaviour is changed, in index.tsx. */
+
+.skipToContent {
+  position: fixed;
+  top: 1rem;
+  left: 100%;
+  z-index: calc(var(--ifm-z-index-fixed) + 1);
+  padding: calc(var(--ifm-global-spacing) / 2) var(--ifm-global-spacing);
+  color: var(--ifm-color-emphasis-900);
+  background-color: var(--ifm-background-surface-color);
+}
+
+.skipToContent:focus {
+  left: 1rem;
+  box-shadow: var(--ifm-global-shadow-md);
+}

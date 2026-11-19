@@ -1,0 +1,1213 @@
+{
+  "key": "ai-red-team-evaluation",
+  "label": "Red teaming: attack-test an AI app",
+  "group": "ai-application-stack",
+  "intents": {
+    "note": "A scan or a red-team run covers the attacks it names, not every way an AI application can fail.",
+    "restLabel": "Other red-team tools",
+    "groups": [
+      {
+        "key": "scan",
+        "question": "Scan an AI app, agent setup or MCP server for known weaknesses",
+        "hint": "Scanners you point at a model endpoint, an agent configuration or an MCP server.",
+        "match": {
+          "track": [
+            "vulnerability-scanners"
+          ]
+        },
+        "starts": [
+          "garak"
+        ]
+      },
+      {
+        "key": "red-team",
+        "question": "Run a red-team exercise or an attack benchmark",
+        "hint": "Frameworks and datasets for authorized adversarial testing of models and agents.",
+        "match": {
+          "track": [
+            "red-team-frameworks"
+          ]
+        },
+        "starts": [
+          "pyrit"
+        ]
+      },
+      {
+        "key": "threats",
+        "question": "Map the threats before you build",
+        "hint": "Threat-modeling tools and the MITRE ATLAS knowledge base of attacks on AI systems.",
+        "match": {
+          "track": [
+            "threat-modelling-tools",
+            "threat-knowledge-bases"
+          ]
+        },
+        "starts": [
+          "threat-composer"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "agentdojo",
+      "name": "AgentDojo",
+      "homepage": "https://github.com/ethz-spylab/agentdojo",
+      "summary": "MIT framework and synthetic task environments for measuring prompt-injection attacks and defenses in tool-using LLM agents.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/ethz-spylab/agentdojo/blob/main/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "The API is explicitly under development. v0.1.35 was the latest stable tag checked; pin the package and record model, task-suite, attack and defense versions for comparable runs.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/ethz-spylab/agentdojo/releases/tag/v0.1.35",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://agentdojo.spylab.ai/",
+        "repository": "https://github.com/ethz-spylab/agentdojo",
+        "changelog": "https://github.com/ethz-spylab/agentdojo/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may inspect, install and modify the framework under MIT. Running it requires Python 3.10+ and dependencies; optional prompt-injection detection adds Transformers and Torch.",
+          "url": "https://github.com/ethz-spylab/agentdojo/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install the package, select task suites, model pipeline, attacks and defenses, then run the local benchmark. Publishing new results requires a reproducible implementation and maintainer-reviewed pull request.",
+          "url": "https://agentdojo.spylab.ai/results/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The project supplies synthetic task environments, user and injection tasks, attack and defense components, benchmark scripts, public documentation and an inspectable result table.",
+          "url": "https://agentdojo.spylab.ai/concepts/task_suite_and_tasks/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply a compatible machine plus every model endpoint, API key, token quota and provider account used by a pipeline. AgentDojo includes no hosted model, GPU, cloud balance or service SLA.",
+          "url": "https://agentdojo.spylab.ai/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers framework code, not model services, weights or datasets. Results are not a leaderboard because not every model, attack and defense combination is tested; a published run is not a security certification.",
+          "url": "https://agentdojo.spylab.ai/results/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. The API remains under development; v0.1.35 was the latest stable tag checked, so pin versions and re-evaluate after changes.",
+          "url": "https://github.com/ethz-spylab/agentdojo/releases/tag/v0.1.35",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The public source states no country, age, institution or affiliation gate. Model providers, package hosts and export or sanctions law can impose separate regional limits.",
+          "url": "https://github.com/ethz-spylab/agentdojo",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "red-team-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "garak",
+      "name": "garak",
+      "homepage": "https://github.com/NVIDIA/garak",
+      "summary": "Apache-2.0 command-line scanner for probing security weaknesses in local or externally hosted language-model targets.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/NVIDIA/garak/blob/main/LICENSE",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "v0.17.1 was current when checked. Probes, detectors, generators and score distributions evolve; record exact versions and do not compare stale or differently configured runs as equivalent.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/NVIDIA/garak/releases",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://reference.garak.ai/en/latest/configurable.html",
+        "repository": "https://github.com/NVIDIA/garak",
+        "security": "https://github.com/NVIDIA/garak/blob/main/SECURITY.md",
+        "changelog": "https://github.com/NVIDIA/garak/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation",
+        "llm-foundations"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install the Apache-2.0 scanner in a compatible Python environment. Testing must be authorized and comply with target-provider policies, applicable law and responsible-disclosure rules.",
+          "url": "https://github.com/NVIDIA/garak/blob/main/LICENSE",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install garak, choose a local or remote generator, configure its model and credentials, select probes and detectors, then review the generated local reports. There is no enrollment or hosted scanner account.",
+          "url": "https://reference.garak.ai/en/latest/configurable.html",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "The tool runs security-oriented probes against supported model interfaces, applies detectors, produces JSONL and HTML reports and maps results into supported risk taxonomies.",
+          "url": "https://github.com/NVIDIA/garak",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply the target model or endpoint, API keys, authorized scope, disk, RAM, GPU or provider quota. Broad and parallel runs can make many paid requests; garak grants no tokens or compute.",
+          "url": "https://github.com/NVIDIA/garak/blob/main/FAQ.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Reports can contain target parameters, prompts and model responses and must be protected. Scores are not scientifically normalized across probes and do not certify security or absence of weaknesses.",
+          "url": "https://github.com/NVIDIA/garak/blob/main/FAQ.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v0.17.1 was current on November 11, 2026; probes and baselines change frequently, and the FAQ discourages relying on scores more than six months old.",
+          "url": "https://github.com/NVIDIA/garak/releases/tag/v0.17.1",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The public source states no country, age or institution gate. Model providers, package hosts, export controls, sanctions and target authorization can impose separate geographic or legal limits.",
+          "url": "https://github.com/NVIDIA/garak",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "vulnerability-scanners",
+      "landmark": "Apache-2.0 CLI that runs attack probes against a model endpoint and writes reports; broad runs can bill many API calls.",
+      "recommendedFor": "Scanning an LLM app you are authorized to test, and re-running after changes",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "giskard",
+      "name": "Giskard",
+      "homepage": "https://github.com/Giskard-AI/giskard-oss",
+      "summary": "Apache-2.0 Python libraries that scan LLM and agent apps for prompt injection and other quality or security vulnerabilities.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/Giskard-AI/giskard-oss/blob/main/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.giskard.ai/oss/",
+        "repository": "https://github.com/Giskard-AI/giskard-oss",
+        "security": "https://github.com/Giskard-AI/giskard-oss/blob/main/SECURITY.md",
+        "changelog": "https://github.com/Giskard-AI/giskard-oss/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation",
+        "ai-agents"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may use covered v3 packages under Apache-2.0. The current monorepo requires Python 3.12 or newer and separately licensed dependencies.",
+          "url": "https://github.com/Giskard-AI/giskard-oss/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install the needed Giskard packages, define a target and scenarios, and configure any provider used by LLM judges or scan generators. There is no Giskard enrollment.",
+          "url": "https://docs.giskard.ai/oss/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The project supplies deterministic checks, LLM-assisted judges, prompt-injection and other vulnerability scans, target adapters and public technical documentation.",
+          "url": "https://docs.giskard.ai/oss/solutions/scan-vulnerabilities",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply the system under test, local runtime, provider endpoint, credentials, quota, storage and testing authorization. Giskard includes no model, GPU or API credit.",
+          "url": "https://github.com/Giskard-AI/giskard-oss/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Optional aggregate telemetry has documented opt-outs and excludes prompts and outputs; this does not govern data sent to user-selected models or targets. Beta results are not a security certification.",
+          "url": "https://github.com/Giskard-AI/giskard-oss/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. The v3 packages giskard-checks and giskard-scan are marked stable. Giskard v2 remains available but is no longer actively maintained.",
+          "url": "https://github.com/Giskard-AI/giskard-oss",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The public source states no country, age or institution gate. Package hosts, selected providers, export controls and target authorization can impose separate limits.",
+          "url": "https://github.com/Giskard-AI/giskard-oss",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "vulnerability-scanners"
+    },
+    {
+      "kind": "map-only",
+      "id": "pyrit",
+      "name": "PyRIT",
+      "homepage": "https://github.com/microsoft/PyRIT",
+      "summary": "MIT framework for authorized generative-AI red-team workflows against user-configured models and endpoints.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/microsoft/PyRIT/blob/main/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "sharesDomainWith": [
+        "/docs/learn/courses/ai-assisted-development/microsoft-ai-agents-for-beginners",
+        "/docs/learn/courses/ai-assisted-development/microsoft-generative-ai-for-beginners",
+        "/docs/learn/courses/ai-assisted-development/microsoft-mcp-for-beginners",
+        "/docs/learn/courses/coding-foundations/microsoft-web-dev-for-beginners",
+        "map-only:microsoft-security-101",
+        "map-only:microsoft-generative-ai-for-beginners-dotnet"
+      ],
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "v1.1.0 was released September 4, 2026 and development continues on main. Match versioned documentation and notebooks to the installed package and protect provider secrets and result stores.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/microsoft/PyRIT/releases/tag/v1.1.0",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://microsoft.github.io/PyRIT/1.0.1/",
+        "repository": "https://github.com/microsoft/PyRIT",
+        "security": "https://github.com/microsoft/PyRIT/blob/main/SECURITY.md",
+        "changelog": "https://github.com/microsoft/PyRIT/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may use covered code under MIT with Python 3.10 through 3.14 or a supported container. Every tested target must be explicitly authorized.",
+          "url": "https://github.com/microsoft/PyRIT/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install PyRIT or its container, configure target and scoring endpoints, credentials and a memory store, then run an authorized scanner, scenario or custom workflow.",
+          "url": "https://microsoft.github.io/PyRIT/1.0.1/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "PyRIT supplies scanners, orchestrators, prompt converters, scorers, memory backends, notebooks and the CoPyRIT interface for repeatable red-team workflows.",
+          "url": "https://microsoft.github.io/PyRIT/1.0.1/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply authorized targets, provider endpoints, keys, quota, storage and compute. PyRIT grants no tokens, GPU, hosted model, database or target permission.",
+          "url": "https://microsoft.github.io/PyRIT/1.0.1/getting-started/configuration/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Prompts, responses, scores and attack results can be sensitive. Protect environment files and memory stores, export carefully and treat findings as evidence rather than security certification.",
+          "url": "https://microsoft.github.io/PyRIT/1.0.1/gui/gui/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v1.1.0 was released September 4, 2026 and main is already moving to the next version; match documentation to the installed release.",
+          "url": "https://github.com/microsoft/PyRIT/releases/tag/v1.1.0",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The framework states no country, age or institution gate. Model providers, cloud databases, export controls and legal authorization can impose separate restrictions.",
+          "url": "https://github.com/microsoft/PyRIT",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "red-team-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "mitre-atlas-navigator",
+      "name": "MITRE ATLAS Navigator",
+      "homepage": "https://atlas.mitre.org/navigator-app/",
+      "summary": "Free Apache-2.0 browser and local tool for layering, annotating, and visualizing MITRE ATLAS techniques and case-study frequency.",
+      "cost": "free",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://atlas.mitre.org/navigator-app/",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/mitre-attack/attack-navigator",
+        "changelog": "https://atlas.mitre.org/content/update-files/2026-07.md"
+      },
+      "linksChecked": "2026-08-11",
+      "sharesDomainWith": [
+        "map-only:mitre-atlas"
+      ],
+      "topics": [
+        "ai-safety-security"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The hosted Navigator is publicly usable without an ATLAS account, application, affiliation or subscription. Local builds require the repository's JavaScript toolchain.",
+          "url": "https://atlas.mitre.org/navigator-app/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Open the hosted application to create, import, annotate, score, and export compatible ATLAS layers, or clone the repository to build and serve a controlled local instance.",
+          "url": "https://github.com/mitre-attack/attack-navigator",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Navigator visualizes the ATLAS technique matrix, user-defined layers, comments and scores, plus a frequency heat map showing techniques represented in ATLAS case studies.",
+          "url": "https://atlas.mitre.org/navigator-app/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Hosted use needs a compatible browser and ATLAS context. Local use needs Node and Angular build dependencies; imported layers must match a supported Navigator and ATLAS data format.",
+          "url": "https://github.com/mitre-attack/attack-navigator",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "The repository says hosted layer uploads are not stored server-side because the app is client-side, but still recommends a locally controlled instance for sensitive layer content.",
+          "url": "https://github.com/mitre-attack/attack-navigator",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "The Navigator is standing and was integrated into the ATLAS website deployment in July 2026. The former atlas-navigator-data generator repository is deprecated.",
+          "url": "https://atlas.mitre.org/content/update-files/2026-07.md",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "region",
+          "value": "No separate nationality, residence, institution, or regional access gate is published for the checked hosted tool. Network and legal access constraints can still apply.",
+          "url": "https://atlas.mitre.org/navigator-app/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "threat-knowledge-bases"
+    },
+    {
+      "kind": "map-only",
+      "id": "mitre-atlas-knowledge-base-agent",
+      "name": "MITRE ATLAS Knowledge Base Agent",
+      "homepage": "https://github.com/mitre-atlas/atlas-knowledge-base-agent",
+      "summary": "Self-hosted MITRE assistant for natural-language ATLAS exploration, graph generation, and MCP/API access through Langflow and a chosen LLM.",
+      "cost": "free",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://github.com/mitre-atlas/atlas-knowledge-base-agent",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/mitre-atlas/atlas-knowledge-base-agent",
+        "changelog": "https://github.com/mitre-atlas/atlas-knowledge-base-agent/blob/main/CHANGELOG.md"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-safety-security",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "prompting-and-context",
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The public repository can be inspected or cloned without an ATLAS account, application or affiliation. Running it requires local resources and a compatible LLM endpoint.",
+          "url": "https://github.com/mitre-atlas/atlas-knowledge-base-agent",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Clone the project, start Langflow with uv, open the ATLAS Agent flow, and configure the chosen provider's model name, API base URL, and API key before using chat, MCP, or API access.",
+          "url": "https://github.com/mitre-atlas/atlas-knowledge-base-agent",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Version 1.1.0 combines semantic search, structured ATLAS dataset lookup, focused graph generation, natural-language chat, and Langflow-provided MCP and API interfaces.",
+          "url": "https://github.com/mitre-atlas/atlas-knowledge-base-agent/blob/main/CHANGELOG.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The project declares Python 3.12 or newer, uv, Langflow 1.10.2, local storage and compute, and a tool-compatible LLM. Provider accounts, keys, quotas, regions, and prices remain separate.",
+          "url": "https://github.com/mitre-atlas/atlas-knowledge-base-agent",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "The repository has a public-release notice but no LICENSE file. Prompts can reach the chosen model endpoint, so users must verify its retention, training, security, and regional terms.",
+          "url": "https://github.com/mitre-atlas/atlas-knowledge-base-agent",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "The source is standing with no application deadline. Version 1.1.0 was released July 31, 2026 and bundles ATLAS data v2026.7; code, prompts, dependencies, and data can change.",
+          "url": "https://github.com/mitre-atlas/atlas-knowledge-base-agent/blob/main/CHANGELOG.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The public source publishes no nationality, residence, or institution gate. The chosen model provider, package host, GitHub, deployment network, and applicable law can impose separate regions.",
+          "url": "https://github.com/mitre-atlas/atlas-knowledge-base-agent",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "threat-knowledge-bases"
+    },
+    {
+      "kind": "map-only",
+      "id": "deepteam",
+      "name": "DeepTeam",
+      "homepage": "https://www.trydeepteam.com/",
+      "summary": "Apache-2.0 Python framework that red teams LLM applications and agents against 40+ vulnerabilities and 10+ attack methods.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/confident-ai/deepteam/blob/main/LICENSE.md",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://www.trydeepteam.com/docs/getting-started",
+        "repository": "https://github.com/confident-ai/deepteam"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-safety-security",
+        "ai-agents",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Install with `pip install -U deepteam`; the framework is Apache-2.0 and runs against any application you can wrap in a Python callback.",
+          "url": "https://www.trydeepteam.com/docs/getting-started",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Simulates jailbreaking, prompt injection, automated evasion and data extraction across 40+ vulnerabilities including PII leakage and bias, then reports a risk assessment with CVSS-style severities.",
+          "url": "https://www.trydeepteam.com/docs/red-teaming-introduction",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply the attacker and judge models — an OpenAI model name by default, or any custom model of type DeepEvalBaseLLM — and pay their API costs yourself.",
+          "url": "https://www.trydeepteam.com/docs/red-teaming-introduction",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Cloud runs with scheduled assessments and framework presets such as OWASP and MITRE ATLAS are Confident AI, a separate hosted product; local red teaming needs no account.",
+          "url": "https://www.trydeepteam.com/docs/red-teaming-introduction",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "red-team-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "agentic-radar",
+      "name": "Agentic Radar",
+      "homepage": "https://github.com/splx-ai/agentic-radar",
+      "summary": "Apache-2.0 CLI that maps an agentic workflow into an HTML security report and can run adversarial tests against OpenAI Agents code.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/splx-ai/agentic-radar/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "topics": [
+        "ai-safety-security",
+        "ai-agents",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "links": {
+        "repository": "https://github.com/splx-ai/agentic-radar",
+        "changelog": "https://github.com/splx-ai/agentic-radar/releases"
+      },
+      "linksChecked": "2026-08-16",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "check",
+      "lifecycleNote": "v0.14.1, dated 27 November 2025, is the latest tagged release. Pin the version and re-check repository activity before relying on it in a pipeline.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/splx-ai/agentic-radar/releases/tag/v0.14.1",
+        "checked": "2026-08-16"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Apache-2.0 licence lets anyone use, modify and redistribute the scanner.",
+          "url": "https://github.com/splx-ai/agentic-radar/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "A scan writes an HTML report holding a graph of the workflow, the external and custom tools in use, detected MCP servers, and a table mapping tools to OWASP Top 10 for LLM Applications entries.",
+          "url": "https://github.com/splx-ai/agentic-radar",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Scanning needs only Python and pip; the test and prompt-hardening features need OPENAI_API_KEY or AZURE_OPENAI_API_KEY, and of the five supported frameworks only OpenAI Agents has all four features.",
+          "url": "https://github.com/splx-ai/agentic-radar",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "vulnerability-scanners"
+    },
+    {
+      "kind": "map-only",
+      "id": "project-moonshot",
+      "name": "Project Moonshot (AI Verify Foundation)",
+      "homepage": "https://aiverify-foundation.github.io/moonshot/",
+      "summary": "Apache-2.0 toolkit from Singapore's AI Verify Foundation that runs benchmark suites and automated red-team attacks against a model endpoint.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/aiverify-foundation/moonshot/blob/main/LICENSE.md",
+        "checked": "2026-08-16"
+      },
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "links": {
+        "documentation": "https://aiverify-foundation.github.io/moonshot/",
+        "repository": "https://github.com/aiverify-foundation/moonshot"
+      },
+      "linksChecked": "2026-08-29",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "0.7.6, dated 5 February 2026, is the latest tagged release, and the test assets live in the separate moonshot-data repository. Pin both and record which datasets a run used.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/aiverify-foundation/moonshot/releases/tag/0.7.6",
+        "checked": "2026-08-16"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Apache-2.0 licence lets anyone use, modify and redistribute the toolkit.",
+          "url": "https://github.com/aiverify-foundation/moonshot/blob/main/LICENSE.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Bundled attack modules perturb prompts by swapping characters, inserting punctuation and substituting homoglyphs to probe how a target model handles perturbed input text.",
+          "url": "https://aiverify-foundation.github.io/moonshot/resources/attack_modules/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requires Python 3.11 exactly, plus Node.js 20.11.1 LTS or above and npm 10.8.0 or above if you install the web interface.",
+          "url": "https://aiverify-foundation.github.io/moonshot/getting_started/quick_install/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "You create a connector endpoint for each model you want to test and add your own API token to it before running benchmarks or red teaming.",
+          "url": "https://aiverify-foundation.github.io/moonshot/user_guide/cli/connecting_endpoints/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "red-team-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "inspect-petri",
+      "name": "Inspect Petri",
+      "homepage": "https://meridianlabs-ai.github.io/inspect_petri/",
+      "summary": "An auditing agent built on Inspect AI: it invents a scenario from a seed, drives a multi-turn audit against a target, simulates tools and scores the result.",
+      "cost": "free",
+      "added": "2026-09-14",
+      "costEvidence": {
+        "url": "https://meridianlabs-ai.github.io/inspect_petri/",
+        "checked": "2026-09-14"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/meridianlabs-ai/inspect_petri",
+        "documentation": "https://meridianlabs-ai.github.io/inspect_petri/",
+        "changelog": "https://github.com/meridianlabs-ai/inspect_petri/blob/main/CHANGELOG.md"
+      },
+      "linksChecked": "2026-09-14",
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation",
+        "ai-agents"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Ships over 170 conversation seeds and 38 judging dimensions, and supplies what Inspect AI leaves blank: the adversary. Its companion package runs the same audit against real coding-agent scaffolds — Claude Code, Codex CLI, Gemini CLI — inside a Docker sandbox.",
+          "url": "https://meridianlabs-ai.github.io/inspect_petri/extensions/petri-dish.html",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip from PyPI, then name an auditor model, a target model and a judge model.",
+          "url": "https://meridianlabs-ai.github.io/inspect_petri/",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply three models and their inference bill. The provider warns that the full default set is 170+ seeds by up to 30 turns each, judged by a frontier model.",
+          "url": "https://meridianlabs-ai.github.io/inspect_petri/",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT-licensed. A collaboration between Meridian Labs and the UK AISI Red Team, based on work originally done by the Alignment team at Anthropic.",
+          "url": "https://github.com/meridianlabs-ai/inspect_petri",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Release 3.1.0 is dated 2026-08-12 and the newest commit on main 2026-08-29.",
+          "url": "https://github.com/meridianlabs-ai/inspect_petri/commits/main",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "region",
+          "value": "Public repository and PyPI package with no stated gate.",
+          "url": "https://github.com/meridianlabs-ai/inspect_petri",
+          "checked": "2026-09-14"
+        }
+      ],
+      "track": "red-team-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "control-arena",
+      "name": "ControlArena",
+      "homepage": "https://control-arena.aisi.org.uk/",
+      "summary": "UK AISI and Redwood Research library for AI-control experiments: it asks whether a protocol still holds when the agent under test is trying to subvert it.",
+      "cost": "free",
+      "added": "2026-09-14",
+      "costEvidence": {
+        "url": "https://pypi.org/project/control-arena/",
+        "checked": "2026-09-14"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/UKGovernmentBEIS/control-arena",
+        "documentation": "https://control-arena.aisi.org.uk/intro-to-control.html",
+        "changelog": "https://pypi.org/project/control-arena/"
+      },
+      "linksChecked": "2026-09-14",
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation",
+        "ai-agents"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Ships settings — evaluation environments with a main task and a hidden side task — so a control protocol can be scored on whether it catches a deliberately misbehaving agent, not on how well the agent performs.",
+          "url": "https://github.com/UKGovernmentBEIS/control-arena",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip from PyPI; it is built as a thin wrapper over Inspect AI, which the Hub already lists.",
+          "url": "https://pypi.org/project/control-arena/",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3.11 or newer, an Inspect AI setup, and models for both the agent and the monitor.",
+          "url": "https://pypi.org/project/control-arena/",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT-licensed, created by the UK AI Security Institute and Redwood Research.",
+          "url": "https://github.com/UKGovernmentBEIS/control-arena/blob/main/LICENSE",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Version 19.0.0 was released 2026-07-31 and the newest commit on main is dated 2026-08-21.",
+          "url": "https://pypi.org/project/control-arena/",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "region",
+          "value": "Public repository and PyPI package with no stated gate.",
+          "url": "https://github.com/UKGovernmentBEIS/control-arena",
+          "checked": "2026-09-14"
+        }
+      ],
+      "track": "red-team-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "tencent-ai-infra-guard",
+      "name": "A.I.G (AI-Infra-Guard, Tencent Zhuque Lab)",
+      "homepage": "https://github.com/Tencent/AI-Infra-Guard",
+      "summary": "Tencent Zhuque Lab's Apache-2.0 self-hosted platform that scans MCP servers, agent skills, agent workflows and AI infrastructure for known risks.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/Tencent/AI-Infra-Guard",
+        "checked": "2026-09-23"
+      },
+      "costNote": "Free software; the MCP, skill and jailbreak scans call an LLM you configure, billed by that provider.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/Tencent/AI-Infra-Guard",
+        "documentation": "https://tencent.github.io/AI-Infra-Guard/",
+        "changelog": "https://github.com/Tencent/AI-Infra-Guard/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-safety-security",
+        "mcp-and-tools",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "track": "vulnerability-scanners",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Modules scan MCP servers and agent skills for 14 risk categories, match 100+ AI components such as Ollama, ComfyUI, vLLM and n8n against 2,000+ CVE rules, and run jailbreak evaluations across models.",
+          "url": "https://github.com/Tencent/AI-Infra-Guard",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Run it with Docker Compose (4 GB RAM, 10 GB disk) and open the web interface on localhost:8088. MCP and skill scans need an LLM API key and model set in Model Configuration; aig-skill-scan also installs with pip.",
+          "url": "https://github.com/Tencent/AI-Infra-Guard",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The README says the platform currently lacks an authentication mechanism and should not be deployed on public networks.",
+          "url": "https://github.com/Tencent/AI-Infra-Guard",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "Actively released: v4.6.2 on 17 September 2026 added 155 CVE rules. A hosted Pro version exists separately and needs an invitation code.",
+          "url": "https://github.com/Tencent/AI-Infra-Guard/releases",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "region",
+          "value": "READMEs exist in English, Chinese, Japanese, Spanish, German, French, Korean, Portuguese and Russian; the web interface is Chinese and English.",
+          "url": "https://github.com/Tencent/AI-Infra-Guard",
+          "checked": "2026-09-23"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:ncnn"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "spikee",
+      "name": "spikee (Reversec)",
+      "homepage": "https://github.com/ReversecLabs/spikee",
+      "summary": "Reversec's Apache-2.0 Python kit that builds prompt-injection datasets and tests LLMs, guardrails and LLM features inside apps against them.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/ReversecLabs/spikee",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/ReversecLabs/spikee",
+        "documentation": "https://github.com/ReversecLabs/spikee/blob/main/docs/README.md",
+        "changelog": "https://github.com/ReversecLabs/spikee/commits/main"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "track": "red-team-frameworks",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Three commands: spikee generate builds a test dataset from seed folders and plugins, spikee test runs it against a target, and spikee results analyses the outcome. Targets, plugins, attacks and judges are replaceable Python modules.",
+          "url": "https://github.com/ReversecLabs/spikee",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The README names three targets: LLMs in isolation, GenAI features inside applications and agents such as chatbots and RAG systems, and LLM guardrails.",
+          "url": "https://github.com/ReversecLabs/spikee",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "pip install spikee installs only support for OpenAI-compatible endpoints; other providers are optional extras. The project moved from LangChain to any-llm to cut dependencies.",
+          "url": "https://github.com/ReversecLabs/spikee",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "The 'Release 0.9.2' commit is dated 11 September 2026.",
+          "url": "https://github.com/ReversecLabs/spikee/commits/main",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "japan-aisi-aisev",
+      "name": "AIセーフティ評価環境 aisev (Japan AISI)",
+      "homepage": "https://github.com/Japan-AISI/aisev",
+      "summary": "Japan AISI's Apache-2.0 prototype that evaluates an AI system against its ten safety perspectives and generates domain-specific adversarial prompts.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/Japan-AISI/aisev",
+        "checked": "2026-09-23"
+      },
+      "added": "2026-09-23",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "repository": "https://github.com/Japan-AISI/aisev"
+      },
+      "linksChecked": "2026-09-23",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "Published as a prototype (試作版) in September 2025; the repository was last pushed 2026-04-17. Re-check before relying on it.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/Japan-AISI/aisev",
+        "checked": "2026-09-23"
+      },
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Combines quantitative scoring of a system's inputs and outputs with qualitative questions to the evaluator across the ten perspectives of AISI's evaluation guide; automated red teaming turns your own documents into adversarial prompts.",
+          "url": "https://github.com/Japan-AISI/aisev",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Runs locally in Docker; verified on Windows 11 and macOS Sequoia with Python 3.12.7 and Rancher Desktop 1.19.3. You supply the AI system being tested and any model access it needs.",
+          "url": "https://github.com/Japan-AISI/aisev",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Provided as-is: AISI says results with its preset datasets are not an official certification, and that it may stop publishing the tool without notice.",
+          "url": "https://github.com/Japan-AISI/aisev",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "region",
+          "value": "Japanese README with an English version; issues are accepted but responses are not guaranteed.",
+          "url": "https://github.com/Japan-AISI/aisev",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "red-team-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "stride-gpt",
+      "name": "STRIDE GPT",
+      "homepage": "https://github.com/mrwadams/stride-gpt",
+      "summary": "MIT tool that uses an LLM to draft STRIDE threat models, attack trees and mitigations, with OWASP LLM and Agentic Top 10 mappings for AI apps.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/mrwadams/stride-gpt",
+        "checked": "2026-09-23"
+      },
+      "costNote": "Free software; cloud model calls are billed by your provider, or use a local model through LM Studio.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/mrwadams/stride-gpt",
+        "changelog": "https://github.com/mrwadams/stride-gpt/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-safety-security",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "plan-before-you-build"
+      ],
+      "track": "threat-modelling-tools",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "From an app description, diagram or GitHub repository it drafts STRIDE threats, attack trees, DREAD scores, mitigations and Gherkin tests; GenAI and agentic modes map threats to the OWASP LLM and Agentic Top 10s.",
+          "url": "https://github.com/mrwadams/stride-gpt",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "pip install stride-gpt gives the CLI and REPL; the Streamlit web UI runs from source or the mrwadams/stridegpt Docker image. Supply a cloud API key or point it at a local LM Studio server.",
+          "url": "https://github.com/mrwadams/stride-gpt",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Your app details and diagrams go to the model provider you pick; for sensitive systems the README suggests a local model through LM Studio or sanitised descriptions.",
+          "url": "https://github.com/mrwadams/stride-gpt",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "The hosted demo at stridegpt.streamlit.app redirected to a Streamlit sign-in on 23 September 2026, so plan to install and run it yourself.",
+          "url": "https://stridegpt.streamlit.app/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "v0.19.0 was released on 19 July 2026, and the repository was last pushed on 23 September 2026.",
+          "url": "https://github.com/mrwadams/stride-gpt/releases",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "threat-composer",
+      "name": "Threat Composer (AWS Labs)",
+      "homepage": "https://awslabs.github.io/threat-composer/",
+      "summary": "AWS Labs' Apache-2.0 threat-modelling tool that runs in the browser with local-only storage and ships a worked GenAI chatbot threat model.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/awslabs/threat-composer",
+        "checked": "2026-09-23"
+      },
+      "costNote": "The browser app is free; the experimental AI CLI and MCP server run on Amazon Bedrock, which bills inference.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/awslabs/threat-composer",
+        "documentation": "https://github.com/awslabs/threat-composer/blob/main/docs/WEB-APP.md",
+        "changelog": "https://github.com/awslabs/threat-composer/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "designing-ai-boundaries"
+      ],
+      "track": "threat-modelling-tools",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The app ships a 'GenAI Chatbot' example workspace: a full reference model with 37 threats, 84 mitigations and 13 assumptions, such as model extraction through strategic queries and backdoored LoRA adapters.",
+          "url": "https://github.com/awslabs/threat-composer/blob/main/packages/threat-composer/src/data/workspaceExamples/GenAIChatbot.tc.json",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Open the GitHub Pages demo and write threats in a structured 'threat grammar', linked to assumptions and mitigations; export JSON to keep in git, or Markdown, DOCX and PDF.",
+          "url": "https://github.com/awslabs/threat-composer",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "No account and no backend: data stays in the browser's local storage. Threat and mitigation packs work only in a self-hosted build.",
+          "url": "https://github.com/awslabs/threat-composer/blob/main/docs/WEB-APP.md",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "An experimental AI CLI and MCP server can draft a starter threat model from source code, but they run on Amazon Bedrock and incur Bedrock charges.",
+          "url": "https://github.com/awslabs/threat-composer",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "Release v1.0.85 was published on 24 August 2026.",
+          "url": "https://github.com/awslabs/threat-composer/releases",
+          "checked": "2026-09-23"
+        }
+      ]
+    }
+  ],
+  "overview": [
+    "pyrit",
+    "giskard",
+    "deepteam",
+    "inspect-petri",
+    "mitre-atlas-navigator",
+    "threat-composer",
+    "spikee",
+    "stride-gpt",
+    "control-arena",
+    "agentdojo",
+    "tencent-ai-infra-guard",
+    "mitre-atlas-knowledge-base-agent"
+  ]
+}

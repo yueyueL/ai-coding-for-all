@@ -1,0 +1,48 @@
+/* The Language Navigator's page frame (discovery round, 2026-10-30). The
+   atlas and the language homes style themselves:
+   src/components/LanguageHome/styles.module.css. */
+
+.main {
+  padding-bottom: var(--hub-space-8);
+  background: var(--hub-page-bg);
+}
+
+.noscript {
+  max-width: 46rem;
+  margin: 0 0 var(--hub-space-4);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+}
+
+/* Once a language is chosen its home is the page's real header: the page
+   lead and the site-wide count (the atlas's promise) give way to it, at
+   every width (round 2: on a laptop they pushed "Where to begin" down by
+   100px and said again what the home was about to show). */
+header.headerChosen {
+  margin-bottom: var(--hub-space-4);
+  padding-bottom: var(--hub-space-4);
+}
+
+.headerChosen h1 ~ * {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  header.headerChosen {
+    padding-top: var(--hub-space-4);
+  }
+}
+
+.method {
+  max-width: 46rem;
+  margin-top: var(--hub-space-2);
+  padding-top: var(--hub-space-4);
+  border-top: 1px solid var(--hub-border-muted);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.55;
+}
+
+.method p {
+  margin: 0 0 var(--hub-space-2);
+}

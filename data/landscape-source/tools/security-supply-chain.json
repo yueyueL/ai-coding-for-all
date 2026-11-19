@@ -1,0 +1,2319 @@
+{
+  "key": "security-supply-chain",
+  "label": "Security: secrets, code & dependencies",
+  "group": "engineering-jobs",
+  "intents": {
+    "restLabel": "Other security tools",
+    "groups": [
+      {
+        "key": "secrets",
+        "question": "Catch a secret before it is pushed or published",
+        "hint": "Scanners that search files and git history for keys and passwords, run locally, in CI or by GitHub itself.",
+        "match": {
+          "track": [
+            "secret-scanners"
+          ]
+        },
+        "starts": [
+          "gitleaks"
+        ]
+      },
+      {
+        "key": "code",
+        "question": "Find security bugs in code you or an AI wrote",
+        "hint": "Static analyzers that apply rules to source code, AI platforms that also propose fixes, and a scanner that attacks your own running web app.",
+        "match": {
+          "track": [
+            "static-code-analysis",
+            "ai-native-security-platforms",
+            "dynamic-app-scanners"
+          ]
+        },
+        "starts": [
+          "semgrep",
+          "codeql"
+        ]
+      },
+      {
+        "key": "deps",
+        "question": "Check the packages you depend on",
+        "hint": "Known-vulnerability and SBOM scanners, update bots, and checks on what an unfamiliar package does before you install it.",
+        "match": {
+          "track": [
+            "dependency-and-sbom-scanners",
+            "package-and-project-trust"
+          ]
+        },
+        "starts": [
+          "osv-scanner",
+          "dependabot",
+          "guarddog"
+        ]
+      },
+      {
+        "key": "ci",
+        "question": "Check CI workflows, infrastructure and release artifacts",
+        "hint": "Linters for CI and infrastructure configuration, and tools that sign releases or inspect model files before they load.",
+        "match": {
+          "track": [
+            "ci-and-infrastructure-config",
+            "signing-and-model-artifacts"
+          ]
+        },
+        "starts": [
+          "zizmor-ci-security-linter",
+          "sigstore"
+        ]
+      },
+      {
+        "key": "agent",
+        "question": "Check the coding agent, MCP servers and sandbox you already run",
+        "hint": "Audits of your own agent setup: whether its sandbox holds and what its MCP servers and skills can reach.",
+        "match": {
+          "track": [
+            "agent-and-mcp-audits"
+          ]
+        },
+        "starts": []
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "checkov",
+      "name": "Checkov",
+      "homepage": "https://www.checkov.io/",
+      "summary": "Static analysis for Terraform, CloudFormation, Kubernetes and Helm that flags insecure infrastructure-as-code before it ships.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/bridgecrewio/checkov/blob/main/LICENSE",
+        "checked": "2026-09-02"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-safety-security",
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "track": "ci-and-infrastructure-config",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/bridgecrewio/checkov",
+        "documentation": "https://www.checkov.io/1.Welcome/What%20is%20Checkov.html"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Installs with pip install checkov or brew install checkov.",
+          "url": "https://www.checkov.io/2.Basics/Installing%20Checkov.html",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "benefit",
+          "value": "Scans Terraform, Terraform Plan, Terraform JSON, CloudFormation, AWS SAM, Kubernetes, Helm, Kustomize, Dockerfile, Serverless framework, Ansible, Bicep, ARM and OpenTofu template files.",
+          "url": "https://github.com/bridgecrewio/checkov",
+          "checked": "2026-09-02"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "corgea",
+      "name": "Corgea",
+      "homepage": "https://www.corgea.com/",
+      "summary": "Hosted AI code scanner for auth and business-logic flaws, injection, secrets, IaC and dependencies that also proposes fixes.",
+      "cost": "freemium",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://www.corgea.com/pricing",
+        "checked": "2026-08-16"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.corgea.app/introduction",
+        "pricing": "https://www.corgea.com/pricing"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Free plan is listed at $0 for individual developers with up to 2 team members and 10 repositories, and the comparison table gives 10 PR scans and 10 SAST auto-fixes a month.",
+          "url": "https://www.corgea.com/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Register a free account at corgea.app, then add a project by connecting GitHub, GitLab, Azure DevOps, Bitbucket or Harness, uploading a ZIP, or giving a public repository URL. The FAQ says the Free plan needs no credit card.",
+          "url": "https://docs.corgea.app/quickstart",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Detects authentication and authorisation flaws, business-logic bugs, SQL injection, XSS and command injection, hardcoded secrets, IaC misconfiguration and vulnerable dependencies, and drafts context-aware fixes.",
+          "url": "https://docs.corgea.app/introduction",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Scanning inside Corgea requires BLAST, its AI scanner, to be enabled on the account; the documented alternative is uploading a scan report from another security tool.",
+          "url": "https://docs.corgea.app/quickstart",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "ai-native-security-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "model-signing",
+      "name": "model-signing (Sigstore)",
+      "homepage": "https://github.com/sigstore/model-transparency",
+      "summary": "Apache-2.0 Sigstore tool that signs a model directory and verifies the signature and per-file hashes before the weights are loaded.",
+      "cost": "free",
+      "added": "2026-09-07",
+      "costEvidence": {
+        "url": "https://pypi.org/project/model-signing/",
+        "checked": "2026-09-07"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/sigstore/model-transparency"
+      },
+      "linksChecked": "2026-09-07",
+      "topics": [
+        "ai-safety-security",
+        "model-customization"
+      ],
+      "track": "signing-and-model-artifacts",
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "sharesDomainWith": [
+        "map-only:sigstore"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0 and installable from PyPI. Signing with Sigstore's public instance needs an OIDC identity; signing with your own key or certificate does not.",
+          "url": "https://pypi.org/project/model-signing/",
+          "checked": "2026-09-07"
+        },
+        {
+          "kind": "benefit",
+          "value": "Covers what cosign does not: a model is a directory of many weight files, so this hashes each file and signs the manifest, and verification checks both before anything is loaded.",
+          "url": "https://github.com/sigstore/model-transparency",
+          "checked": "2026-09-07"
+        },
+        {
+          "kind": "commitment",
+          "value": "A signature says who published a model and that the bytes have not changed. It says nothing about what the model does. Repository last pushed 2026-09-04.",
+          "url": "https://github.com/sigstore/model-transparency",
+          "checked": "2026-09-07"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "owasp-dependency-track",
+      "name": "OWASP Dependency-Track",
+      "homepage": "https://dependencytrack.org/",
+      "summary": "OWASP platform that ingests SBOMs and keeps monitoring their components for new vulnerabilities and policy breaches.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://dependencytrack.org/",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-safety-security",
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "track": "dependency-and-sbom-scanners",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.dependencytrack.org/",
+        "repository": "https://github.com/DependencyTrack/dependency-track",
+        "community": "https://owasp.org/www-project-dependency-track/"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The project's site describes it as \"The open source platform that over 20,000 organizations use to inventory components, find vulnerabilities, and enforce policy across the software supply chain.\"",
+          "url": "https://dependencytrack.org/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "OWASP lists Dependency-Track as a Flagship Project, licensed under the Apache 2 License.",
+          "url": "https://owasp.org/www-project-dependency-track/",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "CycloneDX SBOMs are generated during CI/CD or acquired from suppliers; the entire portfolio is continuously re-analysed as new vulnerabilities and policy changes land, and a full deployment spins up with Docker Compose.",
+          "url": "https://dependencytrack.org/",
+          "checked": "2026-09-02"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "picklescan",
+      "name": "picklescan",
+      "homepage": "https://github.com/mmaitre314/picklescan",
+      "summary": "MIT scanner that reads Python pickle files, including those inside downloaded model archives, and reports the imports and calls that would run on load.",
+      "cost": "free",
+      "added": "2026-09-07",
+      "costEvidence": {
+        "url": "https://pypi.org/project/picklescan/",
+        "checked": "2026-09-07"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/mmaitre314/picklescan"
+      },
+      "linksChecked": "2026-09-07",
+      "topics": [
+        "ai-safety-security",
+        "model-customization"
+      ],
+      "track": "signing-and-model-artifacts",
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "MIT, installable from PyPI, no account. It scans local files, directories, URLs and archives, including the ones model hubs serve.",
+          "url": "https://pypi.org/project/picklescan/",
+          "checked": "2026-09-07"
+        },
+        {
+          "kind": "benefit",
+          "value": "Loading a pickle runs whatever the pickle says to run, so downloading someone's fine-tune is a code-execution decision rather than a data one. This is what reads the file before that happens.",
+          "url": "https://github.com/mmaitre314/picklescan",
+          "checked": "2026-09-07"
+        },
+        {
+          "kind": "commitment",
+          "value": "It reports suspicious imports and calls; it cannot prove a file is safe, and a clean report is not a guarantee. Repository last pushed 2026-09-01.",
+          "url": "https://github.com/mmaitre314/picklescan",
+          "checked": "2026-09-07"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "sigstore",
+      "name": "Sigstore",
+      "homepage": "https://www.sigstore.dev/",
+      "summary": "Free public-good signing and transparency service, with the cosign CLI for signing and verifying containers and release artifacts.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://docs.sigstore.dev/about/overview/",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-safety-security",
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "track": "signing-and-model-artifacts",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Sigstore is an open-source project for software-supply-chain security whose tooling signs and verifies release files, container images, binaries and software bills of materials.",
+          "url": "https://docs.sigstore.dev/about/overview/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The docs state Sigstore \"is 100% open source and free to use for all developers and software providers\" — the public-good instance costs nothing to use.",
+          "url": "https://docs.sigstore.dev/about/overview/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "\"The project is backed by the Open Source Security Foundation (OpenSSF) under the Linux Foundation, with contributions from Google, Red Hat, Chainguard, GitHub and Purdue University.\"",
+          "url": "https://docs.sigstore.dev/about/overview/",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/sigstore/cosign",
+        "documentation": "https://docs.sigstore.dev/about/overview/"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "socket-supply-chain-security",
+      "name": "Socket",
+      "homepage": "https://docs.socket.dev/docs/getting-started",
+      "summary": "Supply-chain scanner that reads what a package actually does — install scripts, network calls, obfuscation — instead of matching known CVEs.",
+      "cost": "freemium",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://socket.dev/pricing",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-safety-security",
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "track": "package-and-project-trust",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://docs.socket.dev/docs/getting-started",
+        "repository": "https://github.com/SocketDev/socket-cli",
+        "pricing": "https://socket.dev/pricing"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The pricing page lists a Free plan at \"$0 per month, per developer\" with \"Unlimited developers & repos\", \"1,000 scans per month\", \"3 members, 1 repository label\"; paid Team is $25 and Business $50 per developer per month.",
+          "url": "https://socket.dev/pricing",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The pricing page states \"Socket is and will always be free to use for open-source\", and invites open-source projects to contact Socket for \"a free Team account\".",
+          "url": "https://socket.dev/pricing",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Supply-chain risk checks package behaviour rather than only known CVEs: install scripts, obfuscated code, network and filesystem access, and AI-detected potential malware.",
+          "url": "https://docs.socket.dev/docs/supply-chain-risk",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "sonarqube",
+      "name": "SonarQube",
+      "homepage": "https://www.sonarsource.com/products/sonarqube/",
+      "summary": "Self-managed static analysis with a free Community Build and IDE plugin, plus paid Server and Cloud editions.",
+      "cost": "freemium",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://www.sonarsource.com/products/sonarqube/downloads/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "LGPL-3.0-only",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.sonarsource.com/sonarqube-community-build/latest/",
+        "repository": "https://github.com/SonarSource/sonarqube",
+        "pricing": "https://www.sonarsource.com/plans-and-pricing/"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "software-engineering-practice",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The downloads page lists Community Build as free and open source for productivity and code quality, with static analysis for 21 languages and frameworks, and names SonarQube for IDE as a free IDE extension.",
+          "url": "https://www.sonarsource.com/products/sonarqube/downloads/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Community Build can be downloaded from the downloads page without a published application window. Paid Server and Cloud plans are sold on the plans and pricing page.",
+          "url": "https://www.sonarsource.com/products/sonarqube/downloads/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "Download Community Build from the SonarQube downloads page, or install SonarQube for IDE. Community Build documentation starts at docs.sonarsource.com/sonarqube-community-build/latest/.",
+          "url": "https://www.sonarsource.com/products/sonarqube/downloads/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-managed Community Build needs a host you operate. The downloads page lists language coverage for Community Build and extra languages on paid editions.",
+          "url": "https://www.sonarsource.com/products/sonarqube/downloads/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "Community Build is listed Download for free. Developer edition is listed Try for free. Server and Cloud editions appear on the plans and pricing page.",
+          "url": "https://www.sonarsource.com/plans-and-pricing/",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "static-code-analysis"
+    },
+    {
+      "kind": "map-only",
+      "id": "syft-sbom-generator",
+      "name": "Syft",
+      "homepage": "https://github.com/anchore/syft",
+      "summary": "Anchore's CLI and Go library that generates SPDX or CycloneDX software bills of materials from container images and filesystems.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/anchore/syft/blob/main/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-safety-security",
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "track": "dependency-and-sbom-scanners",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/anchore/syft",
+        "documentation": "https://oss.anchore.com/docs/guides/sbom/",
+        "changelog": "https://github.com/anchore/syft/releases"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The repository describes Syft as \"CLI tool and library for generating a Software Bill of Materials from container images and filesystems\", with the fuller tagline noting it is \"Exceptional for vulnerability detection when used with a scanner like Grype\".",
+          "url": "https://github.com/anchore/syft",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Syft development is sponsored by Anchore and is released under the Apache-2.0 License.",
+          "url": "https://github.com/anchore/syft/blob/main/README.md",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "application",
+          "value": "Run Syft as a CLI or Go library against images, filesystems and archives. It writes CycloneDX, SPDX or Syft JSON, converts formats and signs in-toto attestations.",
+          "url": "https://github.com/anchore/syft",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "trivy",
+      "name": "Trivy",
+      "homepage": "https://trivy.dev/",
+      "summary": "One binary that scans container images, filesystems, Git repos, Kubernetes and IaC for CVEs, misconfigurations and secrets.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/aquasecurity/trivy/blob/main/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-safety-security",
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "track": "dependency-and-sbom-scanners",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://trivy.dev/docs/",
+        "repository": "https://github.com/aquasecurity/trivy"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The repository describes Trivy as a tool to \"Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more\" — one scanner covering all of those targets.",
+          "url": "https://github.com/aquasecurity/trivy",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Released under the Apache License, Version 2.0.",
+          "url": "https://github.com/aquasecurity/trivy/blob/main/LICENSE",
+          "checked": "2026-09-02"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "trufflehog",
+      "name": "TruffleHog",
+      "homepage": "https://trufflesecurity.com/trufflehog",
+      "summary": "AGPL-3.0 secrets scanner that finds credentials in git and other stores and checks whether they still work.",
+      "cost": "freemium",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://trufflesecurity.com/pricing",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "AGPL-3.0-only",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.trufflesecurity.com/",
+        "repository": "https://github.com/trufflesecurity/trufflehog",
+        "pricing": "https://trufflesecurity.com/pricing"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety",
+        "git-and-version-control",
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The GitHub README describes TruffleHog as a secrets discovery, classification, validation and analysis tool that can log in to confirm whether a found credential is live.",
+          "url": "https://github.com/trufflesecurity/trufflehog",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may run the AGPL-3.0 CLI from GitHub. Enterprise access is a separate paid product on the pricing page.",
+          "url": "https://trufflesecurity.com/pricing",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "Install from the GitHub repository, or follow the docs chooser for hosted and self-hosted scanners. Pricing's Open-source column lists GitHub, S3, directory, GCS and Docker scanning.",
+          "url": "https://github.com/trufflesecurity/trufflehog",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A local machine that can run the OSS CLI, or an organisation path for Enterprise. Checking whether a secret is live contacts that credential's provider.",
+          "url": "https://github.com/trufflesecurity/trufflehog",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The pricing page lists Open-source as FREE and a separate Enterprise column. The repository LICENSE is GNU Affero General Public License version 3.",
+          "url": "https://trufflesecurity.com/pricing",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "secret-scanners"
+    },
+    {
+      "kind": "map-only",
+      "id": "zeropath",
+      "name": "ZeroPath",
+      "homepage": "https://zeropath.com/",
+      "summary": "Paid AI-native application-security platform for SAST, SCA, secrets, IaC, runtime validation, pull-request review and generated fixes.",
+      "cost": "paid",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://zeropath.com/pricing",
+        "checked": "2026-08-12"
+      },
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "sharesDomainWith": [
+        "map-only:zeropath-security-research-program"
+      ],
+      "links": {
+        "documentation": "https://zeropath.com/docs",
+        "pricing": "https://zeropath.com/pricing",
+        "security": "https://zeropath.com/trust-center",
+        "privacy": "https://zeropath.com/privacy",
+        "status": "https://status.zeropath.com/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety",
+        "ai-assisted-code-review",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Team and Enterprise access is organisation-oriented; startup discounts, proof-of-value access and the security-research program require separate review.",
+          "url": "https://zeropath.com/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Connect or upload a repository, configure scan modules and permissions, then review findings and generated patches before merging changes.",
+          "url": "https://zeropath.com/docs/quickstart",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Team includes unlimited repositories and scans across SAST, SCA, secrets, IaC and runtime validation; Enterprise adds private deployment, BYOK, governance and support.",
+          "url": "https://zeropath.com/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The service needs repository access and can create comments or patches; teams remain responsible for access scope, finding validation and secure change review.",
+          "url": "https://zeropath.com/docs",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Team starts at a monthly base plus active-developer pricing; announced usage-based Credits are not yet a current purchasable entitlement.",
+          "url": "https://zeropath.com/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "region",
+          "value": "Hosted data is documented in AWS US-West-2, with source, findings and metadata following separate retention rules; Enterprise can deploy into a customer AWS, Azure or GCP environment with customer-controlled retention.",
+          "url": "https://zeropath.com/trust-center",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "ai-native-security-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "zizmor-ci-security-linter",
+      "name": "zizmor",
+      "homepage": "https://docs.zizmor.sh/",
+      "summary": "Static analysis for GitHub Actions, Dependabot and pre-commit configuration that finds security bugs in CI/CD setups.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/zizmorcore/zizmor/blob/main/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-safety-security",
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "track": "ci-and-infrastructure-config",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/zizmorcore/zizmor",
+        "documentation": "https://docs.zizmor.sh/"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The docs state: \"zizmor is a static analysis tool for your CI/CD. It can find and fix security issues in common CI/CD setups, including GitHub Actions, Dependabot, and pre-commit.\"",
+          "url": "https://docs.zizmor.sh/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Released under the MIT License.",
+          "url": "https://github.com/zizmorcore/zizmor/blob/main/LICENSE",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "application",
+          "value": "CPython checks in a .github/zizmor.yml configuration and runs the analyser through prek in CI.",
+          "url": "https://github.com/python/cpython/blob/main/.github/zizmor.yml",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/quality/codeql",
+      "links": {
+        "documentation": "https://docs.github.com/en/code-security/codeql-cli/getting-started-with-the-codeql-cli/about-the-codeql-cli"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "track": "static-code-analysis"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/quality/dependabot",
+      "landmark": "Alerts on known-vulnerable dependencies and opens update pull requests, included in GitHub Free with no card; silence is not proof.",
+      "links": {
+        "documentation": "https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/dependabot-quickstart",
+        "pricing": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+        "security": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-access-to-private-registries",
+        "privacy": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety",
+        "testing-with-ai"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "track": "dependency-and-sbom-scanners",
+      "recommendedFor": "Beginners whose AI-built project pulled in packages they never reviewed",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/quality/gitleaks",
+      "links": {
+        "documentation": "https://github.com/gitleaks/gitleaks/blob/master/README.md",
+        "repository": "https://github.com/gitleaks/gitleaks",
+        "security": "https://github.com/gitleaks/gitleaks/blob/master/SECURITY.md",
+        "changelog": "https://github.com/gitleaks/gitleaks/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "git-and-version-control",
+        "dependency-and-supply-chain-safety"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 28853,
+        "evidence": {
+          "url": "https://github.com/gitleaks/gitleaks",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "secret-scanners",
+      "landmark": "Scans files and Git history locally, no account, for keys a generated example or copied config slipped in; rotate any real one.",
+      "recommendedFor": "Checking a repository for committed API keys before you push or publish it",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/quality/openssf-scorecard",
+      "links": {
+        "repository": "https://github.com/ossf/scorecard",
+        "documentation": "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "track": "package-and-project-trust"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/quality/osv-scanner",
+      "topics": [
+        "ai-safety-security"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "dependency-and-supply-chain-safety"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "track": "dependency-and-sbom-scanners"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/quality/semgrep",
+      "links": {
+        "pricing": "https://semgrep.dev/pricing",
+        "documentation": "https://semgrep.dev/docs/usage-limits",
+        "repository": "https://github.com/semgrep/semgrep",
+        "privacy": "https://semgrep.dev/legal/privacy",
+        "community": "https://docs.semgrep.dev/support/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "dependency-and-supply-chain-safety"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "track": "static-code-analysis",
+      "landmark": "Rules look like the code they match, so you can write a check for a pattern your AI keeps producing; the engine runs free locally.",
+      "recommendedFor": "Writing your own check for a mistake your coding agent repeats",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/quality/snyk",
+      "links": {
+        "documentation": "https://docs.snyk.io/whats-snyk",
+        "pricing": "https://snyk.io/plans/",
+        "repository": "https://github.com/snyk/cli",
+        "privacy": "https://snyk.io/policies/privacy/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety",
+        "ai-assisted-code-review"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "track": "dependency-and-sbom-scanners"
+    },
+    {
+      "kind": "map-only",
+      "id": "guarddog",
+      "name": "GuardDog",
+      "homepage": "https://github.com/DataDog/guarddog",
+      "summary": "Local open-source scanner for malicious package behavior and metadata across PyPI, npm, Go, crates, RubyGems, GitHub Actions and VS Code extensions.",
+      "cost": "free",
+      "added": "2026-09-16",
+      "costEvidence": {
+        "url": "https://github.com/DataDog/guarddog",
+        "checked": "2026-09-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/DataDog/guarddog"
+      },
+      "linksChecked": "2026-09-16",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "GuardDog correlates source-code capabilities and threat indicators, and can scan a named registry package, local archive, directory or dependency file.",
+          "url": "https://github.com/DataDog/guarddog",
+          "checked": "2026-09-16"
+        }
+      ],
+      "track": "package-and-project-trust"
+    },
+    {
+      "kind": "map-only",
+      "id": "renovate",
+      "name": "Renovate",
+      "homepage": "https://docs.renovatebot.com/",
+      "summary": "AGPL-licensed bot that opens pull requests to update dependencies and lock files on GitHub, GitLab, Bitbucket, Azure DevOps, Gitea and Forgejo.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://docs.renovatebot.com/mend-hosted/overview/",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "AGPL-3.0-only",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.renovatebot.com/",
+        "repository": "https://github.com/renovatebot/renovate"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "devops-deployment",
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "track": "dependency-and-sbom-scanners",
+      "sharesDomainWith": "map-only:mend-renovate-community-oss-cloud",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 22571,
+        "evidence": {
+          "url": "https://github.com/renovatebot/renovate",
+          "checked": "2026-09-23"
+        }
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Finds package files automatically, including in monorepos, and opens pull requests that update dependencies and lock files, on a schedule you can set to reduce noise.",
+          "url": "https://docs.renovatebot.com/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Runs on Azure DevOps, AWS CodeCommit, Bitbucket Cloud and Server, Forgejo, Gitea, GitHub (.com and Enterprise Server), GitLab (.com and CE/EE) and, experimentally, Gerrit.",
+          "url": "https://docs.renovatebot.com/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Self-host the CLI from npm or container images, or use the Mend-hosted Community Cloud app, free for unlimited public and private repos on GitHub, Bitbucket Cloud and Azure DevOps.",
+          "url": "https://docs.renovatebot.com/mend-hosted/overview/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "The CLI is AGPL-3.0-only. The Mend Renovate App is a separate service hosted and run by Mend, under Mend's own terms.",
+          "url": "https://docs.renovatebot.com/",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "deps-dev",
+      "name": "Open Source Insights (deps.dev)",
+      "homepage": "https://deps.dev/",
+      "summary": "Free Google service that maps a package's full dependency graph, versions, licences and OSV advisories across seven ecosystems.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://docs.deps.dev/",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.deps.dev/",
+        "repository": "https://github.com/google/deps.dev"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety",
+        "evaluating-ai-outputs"
+      ],
+      "track": "package-and-project-trust",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Indexes Cargo, Go, Maven, npm, NuGet, PyPI and RubyGems plus GitHub, GitLab and Bitbucket projects and OSV advisories; the site lets you search a package, see its dependency graph and compare versions.",
+          "url": "https://docs.deps.dev/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Look a package up before adding one an assistant suggested; the same data is served by an HTTP and gRPC API whose documented examples use no API key.",
+          "url": "https://github.com/google/deps.dev",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The public BigQuery dataset needs a Google Cloud account; queries run in BigQuery's free usage tier or sandbox, and larger ones can be billed if billing is enabled.",
+          "url": "https://docs.deps.dev/bigquery/v1/",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "aikido-safe-chain",
+      "name": "Aikido Safe Chain",
+      "homepage": "https://github.com/AikidoSec/safe-chain",
+      "summary": "Free, tokenless wrapper for npm, pnpm, yarn, bun, pip, uv and poetry that blocks known-malicious packages and versions under 48 hours old.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/AikidoSec/safe-chain",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "AGPL-3.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/AikidoSec/safe-chain",
+        "changelog": "https://github.com/AikidoSec/safe-chain/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "track": "package-and-project-trust",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A local proxy checks every download, deep dependencies included, against Aikido's open malware feed and blocks matches before they reach the machine. By default it also hides versions published in the last 48 hours.",
+          "url": "https://github.com/AikidoSec/safe-chain",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Install from a pinned release with the checksum-verified script, restart the terminal, then run npm safe-chain-verify. In CI, the --ci flag installs PATH shims instead of shell aliases.",
+          "url": "https://github.com/AikidoSec/safe-chain",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The LICENSE offers AGPL or a commercial licence, and says the commercial one is required for commercial activities involving Safe Chain without disclosing your own source.",
+          "url": "https://github.com/AikidoSec/safe-chain/blob/main/LICENSE",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "Release 1.5.20 was published on 10 September 2026.",
+          "url": "https://github.com/AikidoSec/safe-chain/releases",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "npq",
+      "name": "npq",
+      "homepage": "https://github.com/lirantal/npq",
+      "summary": "Liran Tal's Apache-2.0 CLI that checks an npm package's age, maintainers, install scripts, typosquatting and provenance before handing off the install.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/lirantal/npq",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/lirantal/npq",
+        "changelog": "https://github.com/lirantal/npq/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "track": "package-and-project-trust",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Before installing, npq checks package and version age, downloads, maintainer changes, install scripts, look-alike names of popular packages, signatures and provenance. Its Snyk vulnerability check needs a Snyk API token.",
+          "url": "https://github.com/lirantal/npq",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "By default it auto-continues after 15 seconds when it finds only warnings; pass --disable-auto-continue or set NPQ_DISABLE_AUTO_CONTINUE=true to force a decision. It covers npm packages only.",
+          "url": "https://github.com/lirantal/npq",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "npx npq install express --dry-run tries it without installing anything; alias npm='npq-hero' makes it the default for every install.",
+          "url": "https://github.com/lirantal/npq",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "v3.27.0 was released on 25 August 2026.",
+          "url": "https://github.com/lirantal/npq/releases",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "zap-zed-attack-proxy",
+      "name": "ZAP (Zed Attack Proxy)",
+      "homepage": "https://www.zaproxy.org/",
+      "summary": "Apache-2.0 dynamic scanner that crawls a running web app and attacks it to find vulnerabilities, from a desktop app, Docker or scripts.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://www.zaproxy.org/",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://www.zaproxy.org/getting-started/",
+        "repository": "https://github.com/zaproxy/zaproxy"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-safety-security",
+        "web-development"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The quick start describes a first automated scan: enter a URL, let the spider crawl and passively scan each page, then run the active scanner against the pages it found.",
+          "url": "https://www.zaproxy.org/getting-started/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "The guide says to attack only applications you have permission to test, because an active scan acts like a real attack and can damage a site's functionality or data.",
+          "url": "https://www.zaproxy.org/getting-started/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "ZAP requires Java 17 or newer. The macOS installer bundles Java; Windows and Linux users install it separately or use the Docker images, which need no Java.",
+          "url": "https://www.zaproxy.org/getting-started/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone can download it: the homepage calls ZAP free and open source and 'an independent Open Source project', presented as ZAP by Checkmarx.",
+          "url": "https://www.zaproxy.org/",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "dynamic-app-scanners"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "bandit-python-security-linter",
+      "name": "Bandit",
+      "homepage": "https://bandit.readthedocs.io/en/latest/",
+      "summary": "Apache-2.0 PyCQA linter that parses Python files into syntax trees and reports common security issues, such as shell injection.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://bandit.readthedocs.io/en/latest/",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://bandit.readthedocs.io/en/latest/start.html",
+        "repository": "https://github.com/PyCQA/bandit"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The docs say Bandit 'is a tool designed to find common security issues in Python code': it builds a syntax tree for each file and runs its plugins against the nodes.",
+          "url": "https://bandit.readthedocs.io/en/latest/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "pip install bandit, then bandit -r path/to/project. A JSON baseline report passed with -b makes later runs show only new findings, so it can join an existing codebase.",
+          "url": "https://bandit.readthedocs.io/en/latest/start.html",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python and pip; optional extras add TOML configuration (bandit[toml]), SARIF output (bandit[sarif]) and the baseline tool (bandit[baseline]).",
+          "url": "https://bandit.readthedocs.io/en/latest/start.html",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache License 2.0. Release 1.9.4 was published on 2026-02-25, and the repository was receiving commits in September 2026.",
+          "url": "https://github.com/PyCQA/bandit/releases",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "Release 1.9.4 came out on 25 February 2026, and the repository was last pushed on 21 September 2026.",
+          "url": "https://github.com/PyCQA/bandit/releases",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "static-code-analysis"
+    },
+    {
+      "kind": "map-only",
+      "id": "sandbox-probe",
+      "name": "sandbox-probe (ControlPlane)",
+      "homepage": "https://github.com/controlplaneio/sandbox-probe",
+      "summary": "A static Go binary you run INSIDE an agent's sandbox to report what the kernel actually permits: readable keys, writable paths, DNS, egress, sockets.",
+      "cost": "free",
+      "added": "2026-09-15",
+      "costEvidence": {
+        "url": "https://github.com/controlplaneio/sandbox-probe",
+        "checked": "2026-09-15"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/controlplaneio/sandbox-probe",
+        "documentation": "https://github.com/controlplaneio/sandbox-probe/releases",
+        "community": "https://github.com/controlplaneio/sandbox-probe-reports"
+      },
+      "linksChecked": "2026-09-15",
+      "topics": [
+        "ai-safety-security",
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The catalogue holds many sandboxes and, until this, no way to check one. It runs tasks that each try one class of action and reports what actually worked: readable keys and credentials, writable system and home paths, DNS and egress, exposed sockets, visible processes and mounts.",
+          "url": "https://github.com/controlplaneio/sandbox-probe",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "application",
+          "value": "Drop the single static binary inside the sandbox and run it; a companion repository runs it weekly across Claude's sandbox, Codex, Gemini, firejail, nono and Sandbox Runtime at vendor defaults, so you can compare against a baseline.",
+          "url": "https://github.com/controlplaneio/sandbox-probe-reports",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "Read its own limitation before trusting a clean report: a finding's absence only proves the sandbox blocked something if the thing was there to find. An empty result on a machine with no cloud credentials proves nothing about cloud credentials.",
+          "url": "https://github.com/controlplaneio/sandbox-probe",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You need a sandbox already configured; this measures a configuration rather than creating one. Useful at two moments: after changing a rule, and after an agent upgrade.",
+          "url": "https://github.com/controlplaneio/sandbox-probe",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0, published by control-plane.io; no account.",
+          "url": "https://github.com/controlplaneio/sandbox-probe",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Release v6.19.1 is dated 2026-09-08, with a feature commit on 2026-08-25 adding Windows AppContainer detection.",
+          "url": "https://github.com/controlplaneio/sandbox-probe/releases",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "region",
+          "value": "Public repository with no stated gate.",
+          "url": "https://github.com/controlplaneio/sandbox-probe",
+          "checked": "2026-09-15"
+        }
+      ],
+      "track": "agent-and-mcp-audits"
+    },
+    {
+      "kind": "map-only",
+      "id": "snyk-agent-scan",
+      "name": "Snyk Agent Scan",
+      "homepage": "https://github.com/snyk/agent-scan",
+      "summary": "Apache-2.0 CLI that discovers local agent configurations and uses authenticated Snyk API analysis to report risks.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://snyk.io/plans/",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "lifecycle": "check",
+      "lifecycleNote": "v0.6.11 (November 6, 2026) is the latest stable release, with snapshot builds published as prereleases. Output and issue codes remain experimental, and the repository's terms still name Invariant Labs despite current Snyk branding.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/snyk/agent-scan/releases/tag/v0.6.11",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://github.com/snyk/agent-scan/blob/main/docs/scanning.md",
+        "repository": "https://github.com/snyk/agent-scan",
+        "pricing": "https://snyk.io/plans/",
+        "security": "https://github.com/snyk/agent-scan/blob/main/SECURITY.md",
+        "changelog": "https://github.com/snyk/agent-scan/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-safety-security",
+        "mcp-and-tools",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety",
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may inspect Apache-2.0 CLI source. Running scans requires Python 3.10 or a release binary, a Snyk signup and API token, and acceptance of the API terms.",
+          "url": "https://github.com/snyk/agent-scan/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install or verify a signed release, authenticate with Snyk, review discovered configurations and consent before scanning. Noninteractive execution of MCP commands needs a dangerous bypass flag.",
+          "url": "https://github.com/snyk/agent-scan/blob/main/docs/scanning.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The CLI discovers supported agent applications, MCP servers and skills, performs local checks, submits defined metadata for API analysis and emits human or JSON reports.",
+          "url": "https://github.com/snyk/agent-scan/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply the machine, configurations, network, Snyk account, API token and plan quota. The tool grants no offline-only analysis, cloud credit or unlimited scans.",
+          "url": "https://github.com/snyk/agent-scan/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Scanning stdio MCP entries can execute their configured commands. Sandbox untrusted configurations and review metadata before submission; a finding does not certify safety.",
+          "url": "https://github.com/snyk/agent-scan/blob/main/docs/scanning.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v0.6.11 was released November 6, 2026; snapshot builds are prereleases and CLI output and issue codes remain experimental.",
+          "url": "https://github.com/snyk/agent-scan/blob/main/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The checked API terms require users to be over 18, but still name Invariant Labs and January 2025. Snyk account, service-region and legal terms require current confirmation.",
+          "url": "https://github.com/snyk/agent-scan/blob/main/TERMS.md",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "agent-and-mcp-audits"
+    },
+    {
+      "kind": "map-only",
+      "id": "cisco-ai-defense-mcp-scanner",
+      "name": "Cisco AI Defense MCP Scanner",
+      "homepage": "https://github.com/cisco-ai-defense/mcp-scanner",
+      "summary": "Open-source scanner for MCP servers, tools, prompts, resources, instructions, source and dependencies using local analyzers plus optional YARA or LLM engines.",
+      "cost": "free",
+      "added": "2026-09-16",
+      "costEvidence": {
+        "url": "https://github.com/cisco-ai-defense/mcp-scanner",
+        "checked": "2026-09-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/cisco-ai-defense/mcp-scanner"
+      },
+      "linksChecked": "2026-09-16",
+      "topics": [
+        "mcp-and-tools",
+        "ai-safety-security",
+        "ai-evaluation"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The command-line scanner can inspect an MCP server before use and report findings from credential-free analyzers; optional engines have their own configuration.",
+          "url": "https://github.com/cisco-ai-defense/mcp-scanner",
+          "checked": "2026-09-16"
+        }
+      ],
+      "track": "agent-and-mcp-audits"
+    },
+    {
+      "kind": "map-only",
+      "id": "harden-runner",
+      "name": "Harden-Runner",
+      "homepage": "https://github.com/step-security/harden-runner",
+      "summary": "Apache-2.0 GitHub Action from StepSecurity that monitors a CI runner's network, file and process activity and can block unexpected outbound traffic.",
+      "cost": "free-tier",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://github.com/step-security/harden-runner",
+        "checked": "2026-09-25"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.stepsecurity.io/harden-runner",
+        "repository": "https://github.com/step-security/harden-runner",
+        "changelog": "https://github.com/step-security/harden-runner/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "ai-safety-security",
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "track": "ci-and-infrastructure-config",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Add step-security/harden-runner as the first step of each job with egress-policy: audit, review the observed endpoints, then optionally switch to an allow-list that blocks everything else.",
+          "url": "https://github.com/step-security/harden-runner",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Community tier is free for public repositories on GitHub-hosted runners; private repositories, self-hosted runners and advanced features need the Enterprise tier.",
+          "url": "https://github.com/step-security/harden-runner",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "benefit",
+          "value": "StepSecurity reports that it detected the tj-actions/changed-files compromise (CVE-2025-30066) and the malicious axios and Trivy releases; a global block list of known-malicious domains applies even in audit mode.",
+          "url": "https://github.com/step-security/harden-runner",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Security insights for each run open on StepSecurity's app.stepsecurity.io dashboard through a link in the job log, so the job's network and file events are reported to StepSecurity.",
+          "url": "https://github.com/step-security/harden-runner",
+          "checked": "2026-09-25"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "actionlint",
+      "name": "actionlint",
+      "homepage": "https://github.com/rhysd/actionlint",
+      "summary": "MIT static checker for GitHub Actions workflow files that type-checks expressions and, when ShellCheck is installed, lints run: scripts.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/rhysd/actionlint",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/rhysd/actionlint",
+        "changelog": "https://github.com/rhysd/actionlint/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README lists a syntax check for workflow files, a type check for ${{ }} expressions, ShellCheck and pyflakes on run: scripts when those tools are installed, and checks for script injection and hard-coded credentials.",
+          "url": "https://github.com/rhysd/actionlint",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Run the actionlint binary in a repository, or paste a workflow into the online playground linked from the README.",
+          "url": "https://github.com/rhysd/actionlint",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licence. Release v1.7.12 was published on 2026-03-30.",
+          "url": "https://github.com/rhysd/actionlint/releases",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "ci-and-infrastructure-config",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "betterleaks",
+      "name": "Betterleaks",
+      "homepage": "https://github.com/betterleaks/betterleaks",
+      "summary": "MIT secrets scanner for folders, git history, GitHub, GitLab, Hugging Face and S3, maintained by the people who made Gitleaks.",
+      "cost": "free",
+      "added": "2026-10-16",
+      "costEvidence": {
+        "url": "https://github.com/betterleaks/betterleaks/blob/main/LICENSE",
+        "checked": "2026-10-17"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/betterleaks/betterleaks",
+        "documentation": "https://github.com/betterleaks/betterleaks/blob/main/docs/scanning.md",
+        "changelog": "https://github.com/betterleaks/betterleaks/releases"
+      },
+      "linksChecked": "2026-10-17",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "skills": [
+        "git-and-version-control",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README lists scans of folders, git history, GitHub and GitLab projects, Hugging Face models and datasets, and S3 buckets, and says a scan makes no requests to credential providers unless you turn on validation or analysis.",
+          "url": "https://github.com/betterleaks/betterleaks",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with Homebrew, dnf on Fedora, Docker or go install, then point it at a folder or repository. The README says that until v2 is stable, package managers and the Docker latest tag may still install v1, documented on the v1.x branch.",
+          "url": "https://github.com/betterleaks/betterleaks",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT License. The README names no account or sign-up for scanning a folder or local repository, and says development is supported by Aikido Security.",
+          "url": "https://github.com/betterleaks/betterleaks",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Validation and analysis send found credentials to their providers' APIs to test them. The v2 scanning guide says remote sources can use the network in any mode, and asks for a site token for GitHub scans, GitLab group or API scans, and private Hugging Face content.",
+          "url": "https://github.com/betterleaks/betterleaks/blob/main/docs/scanning.md",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The v2.0.0-rc.1 notes say v2 removes CSV, SARIF, JUnit and template output, baseline-report suppression and the GITLEAKS_* aliases; its report files are JSON or JSONL.",
+          "url": "https://github.com/betterleaks/betterleaks/releases/tag/v2.0.0-rc.1",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. v1.9.0, published 2026-09-29, is the latest stable release; v2.0.0-rc.2 (2026-10-07) is a prerelease, and the rc.1 notes warn that breaking changes may still land before v2.0.0.",
+          "url": "https://github.com/betterleaks/betterleaks/releases",
+          "checked": "2026-10-17"
+        }
+      ],
+      "track": "secret-scanners"
+    },
+    {
+      "kind": "map-only",
+      "id": "cisco-ai-defense-skill-scanner",
+      "name": "Cisco AI Defense Skill Scanner",
+      "homepage": "https://github.com/cisco-ai-defense/skill-scanner",
+      "summary": "Apache-2.0 best-effort scanner from Cisco that checks agent skill folders for prompt injection, data exfiltration and malicious code.",
+      "cost": "free",
+      "costNote": "Rules need no key; the LLM judge every recommended setup uses needs a hosted model's key or credentials, or a local model.",
+      "added": "2026-10-16",
+      "costEvidence": {
+        "url": "https://github.com/cisco-ai-defense/skill-scanner/blob/main/LICENSE",
+        "checked": "2026-10-17"
+      },
+      "sharesDomainWith": [
+        "map-only:cisco-ai-defense-mcp-scanner"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/cisco-ai-defense/skill-scanner",
+        "documentation": "https://cisco-ai-defense.github.io/docs/skill-scanner",
+        "changelog": "https://github.com/cisco-ai-defense/skill-scanner/releases"
+      },
+      "linksChecked": "2026-10-17",
+      "topics": [
+        "ai-safety-security",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Static, bytecode, pipeline, correlation and behavioral analyzers need no key. The README lists an API key for the LLM judge, meta-analyzer, VirusTotal and AI Defense, though the judge can also run on a local model. Output formats include SARIF for GitHub code scanning.",
+          "url": "https://github.com/cisco-ai-defense/skill-scanner",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The README says rules alone catch 7.7% of held-out malicious skills at HIGH, so every recommended setup adds the LLM judge, and that a scan with no findings does not guarantee a skill is free of threats.",
+          "url": "https://github.com/cisco-ai-defense/skill-scanner",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "application",
+          "value": "pip install cisco-ai-skill-scanner (CPython 3.11 to 3.14), then skill-scanner scan ./skill, adding --use-llm for the judge. It reads Agent Skills folders with a SKILL.md; --lenient also reads Claude Code .claude/commands files.",
+          "url": "https://github.com/cisco-ai-defense/skill-scanner",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The judge sends skill content to the model you configure: a hosted one with your API key or cloud credentials, or a local one. The docs say the Ollama route takes only a loopback address, and a Mac with Apple Intelligence can run it on-device with no key (experimental).",
+          "url": "https://cisco-ai-defense.github.io/docs/skill-scanner/llm-providers",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache License 2.0, copyright 2026 Cisco Systems, Inc. and its affiliates. The keyless analyzers run with no Cisco account or key.",
+          "url": "https://github.com/cisco-ai-defense/skill-scanner",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Release 2.3.0, published 2026-10-15, attaches Cisco AI taxonomy codes to findings, with OWASP, MITRE ATLAS and NIST AML crosswalks, and reports symlinks it does not follow.",
+          "url": "https://github.com/cisco-ai-defense/skill-scanner/releases",
+          "checked": "2026-10-17"
+        }
+      ],
+      "track": "agent-and-mcp-audits"
+    },
+    {
+      "kind": "map-only",
+      "id": "github-actions-workflow-execution-protections",
+      "name": "GitHub Actions workflow execution protections",
+      "homepage": "https://docs.github.com/en/actions/concepts/about-actions-policies",
+      "summary": "GitHub Actions setting that allowlists who may start a workflow and which events may trigger it, per repository, organization or enterprise.",
+      "cost": "free-tier",
+      "added": "2026-10-16",
+      "costEvidence": {
+        "url": "https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution",
+        "checked": "2026-10-17"
+      },
+      "sharesDomainWith": [
+        "map-only:copilot-cloud-agent",
+        "map-only:github-secret-scanning",
+        "map-only:github-docs-review-ai-generated-code",
+        "map-only:github-copilot-docs",
+        "map-only:github-copilot-cloud-agent-risks",
+        "map-only:github-copilot-pro-open-source-maintainers",
+        "/docs/learn/documentation/github-actions-docs",
+        "/docs/learn/documentation/github-docs",
+        "/docs/learn/external-guides/copilot-best-practices",
+        "/docs/opportunities/cloud-compute/github-codespaces",
+        "/docs/tools/quality/dependabot",
+        "/docs/tools/terminal-agents/github-copilot-cli"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution"
+      },
+      "linksChecked": "2026-10-17",
+      "topics": [
+        "ai-safety-security",
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Actor rules set who may start workflows (users, repository roles, GitHub Apps, Copilot, Dependabot) and event rules which events may, such as push, pull_request_target and workflow_dispatch. When a policy is enforced, a run it disallows fails with an error.",
+          "url": "https://docs.github.com/en/actions/concepts/about-actions-policies",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Repository admins, organization owners and enterprise owners can use it on all public repositories, and on private ones on GitHub Team or Enterprise. Choosing Evaluate for your own policy, which only reports what it would block, is Enterprise Cloud only.",
+          "url": "https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "application",
+          "value": "In a repository or organization, open Settings, then Policies under Actions. Name the policy, pick its status and the workflows or repositories it targets, add actor or event rules, then read Policy insights for blocked runs.",
+          "url": "https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "deadline",
+          "value": "Generally available since 2026-09-17. On 2026-11-02 GitHub starts enforcing a default rule that blocks pull_request_target in affected public repositories that no event policy covers; private and internal ones are exempt.",
+          "url": "https://github.blog/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available/",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Where the default rule applies, a workflow that still needs pull_request_target must be allowed in an event policy. GitHub's docs say such a workflow should not check out, build or run code from an untrusted pull request with secrets or a privileged GITHUB_TOKEN.",
+          "url": "https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target",
+          "checked": "2026-10-17"
+        }
+      ],
+      "track": "ci-and-infrastructure-config"
+    },
+    {
+      "kind": "map-only",
+      "id": "github-secret-scanning",
+      "name": "GitHub secret scanning and push protection",
+      "homepage": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning",
+      "summary": "GitHub's built-in scan of a repository's git history, issues and pull requests for keys and tokens, with push protection that blocks new ones.",
+      "cost": "free-tier",
+      "added": "2026-10-16",
+      "costEvidence": {
+        "url": "https://github.com/security/plans",
+        "checked": "2026-10-17"
+      },
+      "sharesDomainWith": [
+        "map-only:copilot-cloud-agent",
+        "map-only:github-docs-review-ai-generated-code",
+        "map-only:github-copilot-docs",
+        "map-only:github-copilot-cloud-agent-risks",
+        "map-only:github-copilot-pro-open-source-maintainers",
+        "/docs/learn/documentation/github-actions-docs",
+        "/docs/learn/documentation/github-docs",
+        "/docs/learn/external-guides/copilot-best-practices",
+        "/docs/opportunities/cloud-compute/github-codespaces",
+        "/docs/tools/quality/dependabot",
+        "/docs/tools/terminal-agents/github-copilot-cli"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.github.com/en/code-security/reference/secret-security/supported-secret-scanning-patterns",
+        "pricing": "https://github.com/security/plans"
+      },
+      "linksChecked": "2026-10-17",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "git-and-version-control",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Free and automatic on public repositories. Organization-owned private and internal ones need GitHub Secret Protection on Team or Enterprise Cloud; user-owned private ones get it only on Enterprise Cloud with Enterprise Managed Users, or Enterprise Server with Secret Protection.",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Push protection for users is on by default on GitHub.com and stops your own pushes of supported secrets to public repositories. Repository push protection, which also turns bypasses into alerts, is off until an admin enables it.",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "application",
+          "value": "Alerts appear on the repository's Security and quality tab. GitHub's docs say to rotate the key at once; removing it from git history is time-intensive and often unnecessary once the key is revoked.",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Detectors added on 2026-10-05 cover Lovable API keys, Supabase OAuth and scoped personal access tokens, and Pydantic Logfire tokens and AI Gateway keys; a Lovable key found in a public repository is forwarded to Lovable to revoke or rotate.",
+          "url": "https://github.blog/changelog/2026-10-05-secret-scanning-adds-detectors-for-lovable-supabase-and-more/",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "GitHub Secret Protection is US$19 per active committer a month. The plan comparison lists secret scanning, push protection, provider patterns and provider notification on Free for public repositories only.",
+          "url": "https://github.com/security/plans",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Since 2026-10-13 push protection blocks Anthropic service account and user API keys by default, which GitHub says includes free public repositories.",
+          "url": "https://github.blog/changelog/2026-10-13-secret-scanning-blocks-anthropic-keys-by-default-adds-salesforce/",
+          "checked": "2026-10-17"
+        }
+      ],
+      "track": "secret-scanners"
+    },
+    {
+      "kind": "map-only",
+      "id": "aikido-security",
+      "name": "Aikido Security",
+      "homepage": "https://www.aikido.dev/",
+      "summary": "Application-security platform covering dependencies, SAST, secrets, IaC and cloud, with AI autofixes and an MCP setup that scans code as agents write it.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://www.aikido.dev/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "links": {
+        "pricing": "https://www.aikido.dev/pricing",
+        "documentation": "https://help.aikido.dev/ai-and-dev-tools/securing-ai-generated-code"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Developer plan is $0, free forever, with no credit card: 2 users, 10 repositories, 2 container images, 1 domain, 1 cloud account and 10 AI AutoFixes a month.",
+          "url": "https://www.aikido.dev/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "The AI coding assistant (MCP) setup connects Aikido to your agent environment so code is scanned while it is generated; Safe Chain is one of the controls it recommends.",
+          "url": "https://help.aikido.dev/ai-and-dev-tools/securing-ai-generated-code",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": "/docs/opportunities/students/aikido-for-education",
+      "track": "ai-native-security-platforms",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "deepsource",
+      "name": "DeepSource",
+      "homepage": "https://deepsource.com/",
+      "summary": "Code quality and security analysis with AI review and autofix on every pull request, plus an MCP server that gives coding assistants its findings.",
+      "cost": "freemium",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://deepsource.com/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "links": {
+        "pricing": "https://deepsource.com/pricing",
+        "documentation": "https://deepsource.com/docs/developers/mcp"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "An Open source plan covers unlimited public repositories (no private ones), with AI Review pay-as-you-go. Team costs $24 per user a month billed yearly, after a 14-day trial with up to $50 of AI Review credits and no card.",
+          "url": "https://deepsource.com/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Add the MCP server to Claude Code with claude mcp add --transport http deepsource https://mcp.deepsource.com/mcp; the browser completes OAuth on first use.",
+          "url": "https://deepsource.com/docs/developers/mcp",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "DeepSource has joined Harness; the pricing page carries that notice.",
+          "url": "https://deepsource.com/pricing",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "static-code-analysis",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "endor-labs-auri",
+      "name": "AURI for Developers (Endor Labs)",
+      "homepage": "https://www.endorlabs.com/platform/developer",
+      "summary": "Endor Labs' MCP server, run locally for free, that lets coding agents fix vulnerabilities, detect secrets and block malicious dependencies.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://www.endorlabs.com/platform/developer",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "local",
+      "topics": [
+        "ai-safety-security",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "AURI for Developers runs the MCP server locally for free; paid Endor Labs plans add full-stack reachability, deeper code reasoning and audit evidence.",
+          "url": "https://www.endorlabs.com/platform/developer",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Install guides are given for Cursor, Claude Code, Codex, VS Code with Copilot and Antigravity.",
+          "url": "https://www.endorlabs.com/platform/developer",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "dependency-and-sbom-scanners",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "dryrun-security",
+      "name": "DryRun Security",
+      "homepage": "https://www.dryrun.security/",
+      "summary": "AI security review of pull requests and code that looks for exploitable risks, with an MCP server that gives coding agents its findings.",
+      "cost": "unknown",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://www.dryrun.security/",
+        "checked": "2026-11-01"
+      },
+      "costNote": "No price is published; the site offers a demo, and the MCP server needs an account API key.",
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "links": {
+        "documentation": "https://docs.dryrun.security/mcp"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Finds exploitable risks through automated adversarial review; coding agents get the context for fixes while your team decides what ships.",
+          "url": "https://www.dryrun.security/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The MCP server uses API key authentication: generate a key under Settings, Access Keys in the DryRun Security dashboard.",
+          "url": "https://docs.dryrun.security/mcp",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "ai-native-security-platforms",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "opengrep",
+      "name": "Opengrep",
+      "homepage": "https://www.opengrep.dev/",
+      "summary": "LGPL static-analysis engine for semantic code-pattern search and security rules, forked from Semgrep CE and backed by several AppSec companies.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/opengrep/opengrep",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "LGPL-2.1",
+      "deployment": "local",
+      "links": {
+        "repository": "https://github.com/opengrep/opengrep"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Searches code for patterns with semantic grep and runs security rules across large code bases.",
+          "url": "https://github.com/opengrep/opengrep",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "A fork of Semgrep v1.100.0 under LGPL 2.1, backed by a consortium that includes Aikido, Amplify, Endor Labs, Kodem and Orca Security; it is not affiliated with Semgrep Inc.",
+          "url": "https://github.com/opengrep/opengrep",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "static-code-analysis"
+    },
+    {
+      "kind": "map-only",
+      "id": "ggshield",
+      "name": "ggshield (GitGuardian)",
+      "homepage": "https://github.com/GitGuardian/ggshield",
+      "summary": "MIT command-line secret scanner for commits, CI and AI coding-tool prompts and tool calls; needs a GitGuardian account and sends scans to its API.",
+      "cost": "free-tier",
+      "added": "2026-11-11",
+      "costEvidence": {
+        "url": "https://www.gitguardian.com/pricing",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.gitguardian.com/ggshield-docs/integrations/ai-coding-tools/secret-scanning-for-ai-coding-tools",
+        "repository": "https://github.com/GitGuardian/ggshield",
+        "pricing": "https://www.gitguardian.com/pricing",
+        "changelog": "https://github.com/GitGuardian/ggshield/releases"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-safety-security",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety",
+        "git-and-version-control"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Hooks into AI coding tools and scans at three points: the prompt before it is sent, commands, file reads and MCP calls before they run, and tool output afterwards. An action that contains a secret is blocked before it reaches the model.",
+          "url": "https://docs.gitguardian.com/ggshield-docs/integrations/ai-coding-tools/secret-scanning-for-ai-coding-tools",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install with the script, Homebrew, pipx or a package, run 'ggshield auth login', then 'ggshield machine setup' to configure AI-tool and git hooks. It also runs as a pre-commit, pre-push or pre-receive hook and in CI.",
+          "url": "https://github.com/GitGuardian/ggshield",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Needs a GitGuardian account and API key. The pricing page lists the Starter plan at $0 with no credit card required, for up to 25 developers and 10K API calls a month; larger teams use paid plans.",
+          "url": "https://www.gitguardian.com/pricing",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Scanned content goes to GitGuardian's public API, so it needs a network connection. The README says only metadata such as call time, request size and scan mode is stored, not your files or secrets.",
+          "url": "https://github.com/GitGuardian/ggshield",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The AI-tool hooks need ggshield 1.53.0 or later and support Cursor, Claude Code, Codex, Copilot CLI, VS Code, Mistral Vibe, Kiro and Junie CLI; what each hook can block differs by tool.",
+          "url": "https://docs.gitguardian.com/ggshield-docs/integrations/ai-coding-tools/secret-scanning-for-ai-coding-tools",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "secret-scanners"
+    },
+    {
+      "kind": "map-only",
+      "id": "sage-gen-digital",
+      "name": "Sage (Gen Digital)",
+      "homepage": "https://github.com/gendigitalinc/sage",
+      "summary": "Apache-2.0 plugin that checks a coding agent's shell commands, URL fetches and file writes before they run; it fails open and uses Gen cloud lookups by default.",
+      "cost": "free",
+      "added": "2026-11-11",
+      "costEvidence": {
+        "url": "https://ai.gendigital.com/sage",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://github.com/gendigitalinc/sage/blob/main/docs/user-guide.md",
+        "repository": "https://github.com/gendigitalinc/sage",
+        "changelog": "https://github.com/gendigitalinc/sage/releases"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-safety-security",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Intercepts an agent's tool calls (shell commands, URL fetches, file writes) and checks them against URL reputation, more than 300 local threat patterns, prompt-injection detection and npm or PyPI package checks, then allows, asks or blocks.",
+          "url": "https://github.com/gendigitalinc/sage",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "In Claude Code (Node.js 18 or later) run '/plugin marketplace add https://github.com/gendigitalinc/sage.git' then '/plugin install sage@sage'; Cursor and VS Code install the Gen Sage extension from the marketplace.",
+          "url": "https://github.com/gendigitalinc/sage",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "By default it sends URLs from tool calls, package hashes and the contents of skills its service does not know to Gen Digital cloud services. The guide shows how to switch every cloud check off and run on local patterns only.",
+          "url": "https://github.com/gendigitalinc/sage/blob/main/docs/user-guide.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The guide describes a fail-open design: every internal error path returns an allow verdict, and if the URL reputation service is down it falls back to local patterns. Treat it as an extra check, not as a sandbox.",
+          "url": "https://github.com/gendigitalinc/sage/blob/main/docs/user-guide.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The product page says it is Apache 2.0 licensed and that no API keys are needed for basic protection. It may appear under another product name, such as Norton Sage or Avast Sage, depending on how it was installed.",
+          "url": "https://ai.gendigital.com/sage",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "agent-and-mcp-audits"
+    }
+  ],
+  "overview": [
+    "codeql",
+    "snyk",
+    "trivy",
+    "sonarqube",
+    "osv-scanner",
+    "renovate",
+    "trufflehog",
+    "checkov",
+    "zap-zed-attack-proxy",
+    "github-secret-scanning",
+    "socket-supply-chain-security",
+    "sigstore",
+    "syft-sbom-generator",
+    "owasp-dependency-track",
+    "openssf-scorecard",
+    "bandit-python-security-linter",
+    "zizmor-ci-security-linter",
+    "guarddog",
+    "opengrep",
+    "aikido-security"
+  ]
+}

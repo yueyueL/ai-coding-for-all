@@ -1,0 +1,1301 @@
+/* The Language Navigator's atlas and language homes (discovery round,
+   2026-10-30). Site tokens only (--hub-* and --ifm-* in src/css/custom.css),
+   so dark mode follows them; no text under the 12px floor
+   (scripts/test-type-scale.mjs); radii from the radius tokens. */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ================================================================ atlas */
+
+.atlas {
+  margin-top: 0;
+}
+
+.atlasTitle {
+  margin: 0 0 var(--hub-space-4);
+  font-size: var(--hub-text-h2);
+}
+
+.atlasTitle:focus,
+.homeTitle:focus {
+  outline: none;
+}
+
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hub-space-2);
+  align-items: center;
+  max-width: 46rem;
+  margin: 0 0 var(--hub-space-4);
+  padding: var(--hub-space-1) var(--hub-space-3);
+  border-left: 3px solid var(--ifm-color-primary);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-selected-bg);
+  color: var(--hub-body-text);
+  font-size: var(--hub-text-md);
+}
+
+.hintLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.find {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: var(--hub-space-1) var(--hub-space-4);
+  align-items: center;
+  margin-bottom: var(--hub-space-5);
+}
+
+.find label {
+  grid-column: 1 / -1;
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+}
+
+.find input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--hub-search-height);
+  padding: 0 var(--hub-space-3);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-card-bg);
+  color: var(--hub-body-text);
+  font: inherit;
+}
+
+.find input:focus-visible,
+.switch select:focus-visible,
+.alsoField select:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+.findStatus {
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* What choosing a language does (SiteLanguageNote). */
+.siteNote {
+  margin: var(--hub-space-2) 0 var(--hub-space-3);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+}
+
+.unlisted {
+  margin: 0 0 var(--hub-space-4);
+  font-size: var(--hub-text-md);
+}
+
+.unlisted a {
+  display: inline-block;
+  padding-block: 0.7rem;
+  font-weight: 600;
+}
+
+.tier {
+  padding: var(--hub-space-4) 0 var(--hub-space-5);
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.tierTitle {
+  margin: 0 0 var(--hub-space-2);
+  color: var(--hub-body-text);
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+}
+
+.tierCount {
+  margin-left: var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-weight: 400;
+}
+
+.tierGrid,
+.tierDense {
+  margin: 0;
+  padding: 0;
+}
+
+.tierGrid > li,
+.tierDense > li {
+  list-style: none;
+}
+
+.tierGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--hub-space-1) var(--hub-space-5);
+}
+
+.tierDense {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hub-space-5);
+}
+
+.lang {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--hub-space-2) 0;
+  color: var(--hub-body-text);
+  text-decoration: none;
+}
+
+.lang:hover {
+  text-decoration: none;
+}
+
+.tierDense .lang {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 var(--hub-space-2);
+  align-items: baseline;
+  justify-content: flex-start;
+  padding: var(--hub-space-2) 0;
+}
+
+.langName {
+  color: var(--ifm-link-color);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+[data-size='100'] .langName {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+[data-size='25'] .langName {
+  font-size: 1.25rem;
+}
+
+.lang:hover .langName,
+.lang:focus-visible .langName {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.langEnglish {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.langCounts {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The complete catalogue: the page without JavaScript, the full list with it. */
+.catalogue {
+  margin-top: var(--hub-space-6);
+  padding-top: var(--hub-space-4);
+  border-top: 1px solid var(--hub-border);
+}
+
+.catalogue > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ifm-link-color);
+  font-weight: 600;
+  cursor: pointer;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+}
+
+.catalogueHeading {
+  margin: var(--hub-space-5) 0 var(--hub-space-2);
+  font-size: var(--hub-text-h3);
+}
+
+/* ================================================================= home */
+
+.home {
+  margin-top: 0;
+}
+
+.homeNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hub-space-2) var(--hub-space-5);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.switch {
+  display: inline-flex;
+  gap: var(--hub-space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.switch label,
+.alsoField label {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.switch select,
+.alsoField select {
+  min-width: 0;
+  max-width: 18rem;
+  min-height: 44px;
+  padding: 0 var(--hub-space-2);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-card-bg);
+  color: var(--hub-body-text);
+  font: inherit;
+  font-size: var(--hub-text-md);
+}
+
+.hero,
+.heroSingle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hub-space-5) var(--hub-space-7);
+  padding: var(--hub-space-5) 0 var(--hub-space-4);
+}
+
+@media (min-width: 997px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(19rem, 1fr);
+    align-items: start;
+  }
+}
+
+.homeTitle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hub-space-3);
+  align-items: baseline;
+  margin: 0;
+  font-size: clamp(2.25rem, 7vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+}
+
+.homeEnglish {
+  color: var(--hub-muted-text);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.homeCounts {
+  margin: var(--hub-space-2) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.coverage {
+  max-width: 40rem;
+  margin: var(--hub-space-3) 0 0;
+  font-size: var(--hub-text-lede);
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------- what exists (contents) */
+
+.contents {
+  padding: var(--hub-space-4) var(--hub-space-4) var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-card-bg);
+}
+
+@media (min-width: 997px) {
+  .contents {
+    position: sticky;
+    top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+  }
+}
+
+.contentsTitle {
+  margin: 0 0 var(--hub-space-2);
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem var(--hub-space-4);
+  margin: 0 0 var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+}
+
+.key > span {
+  display: inline-flex;
+  gap: var(--hub-space-2);
+  align-items: center;
+}
+
+.keyMade,
+.keyOther {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 10px;
+  border-radius: var(--hub-radius-pill);
+}
+
+.contentsList {
+  margin: 0;
+  padding: 0;
+}
+
+.contentsList > li {
+  list-style: none;
+}
+
+.contentsRow {
+  display: grid;
+  grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr) 3rem;
+  gap: var(--hub-space-3);
+  align-items: center;
+  min-height: 44px;
+  color: var(--hub-body-text);
+  font-size: var(--hub-text-md);
+  text-decoration: none;
+}
+
+a.contentsRow:hover {
+  text-decoration: none;
+}
+
+a.contentsRow:hover .contentsLabel,
+a.contentsRow:focus-visible .contentsLabel {
+  color: var(--ifm-link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+a.contentsRow:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--hub-radius-sm);
+}
+
+.contentsLabel {
+  line-height: 1.3;
+}
+
+[data-empty] .contentsLabel {
+  color: var(--hub-muted-text);
+}
+
+.contentsCount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.contentsNone {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* Two tones, told apart by fill, not only by colour: made in the language
+   is solid; other editions are a primary hatch inside a primary outline.
+   Both sit on the page, separated by a 2px gap, so each meets 3:1 against
+   what it touches in both themes; the track is a hairline, not a fill. */
+.bar {
+  position: relative;
+  display: block;
+  height: 10px;
+}
+
+.bar::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--hub-border-muted);
+}
+
+.barFill {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 100%;
+}
+
+.barMade,
+.keyMade {
+  background: var(--ifm-color-primary);
+}
+
+.barMade,
+.barOther {
+  display: block;
+  min-width: 3px;
+  height: 100%;
+  border-radius: var(--hub-radius-pill);
+}
+
+.barOther,
+.keyOther {
+  box-shadow: inset 0 0 0 1.5px var(--ifm-color-primary);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ifm-color-primary) 0 1.5px,
+    transparent 1.5px 4px
+  );
+}
+
+.gaps {
+  margin: var(--hub-space-2) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+}
+
+.gaps strong {
+  color: var(--hub-body-text);
+  font-weight: 600;
+}
+
+.contentsPeople {
+  margin: var(--hub-space-2) 0 0;
+  padding-top: var(--hub-space-1);
+  border-top: 1px solid var(--hub-border-muted);
+  font-size: var(--hub-text-md);
+}
+
+.contentsPeople a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.contentsPeople:not(:has(a)) {
+  padding-top: var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* ----------------------------------------------------------- where to begin */
+
+.begin {
+  max-width: 44rem;
+  margin-top: var(--hub-space-5);
+  padding: var(--hub-space-4) var(--hub-space-5) var(--hub-space-2);
+  border: 1px solid var(--hub-border);
+  border-left: 3px solid var(--ifm-color-primary);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-card-bg);
+}
+
+.beginHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hub-space-1) var(--hub-space-4);
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--hub-space-1);
+}
+
+.beginTitle {
+  margin: 0;
+  font-size: var(--hub-text-h3);
+}
+
+.how {
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+}
+
+.begin > .rows,
+.begin > .beginPeopleBlock {
+  padding: var(--hub-space-3) 0;
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.begin > .beginHead + * {
+  border-top: 0;
+}
+
+.begin > .rows > .row {
+  padding: 0;
+  border-top: 0;
+}
+
+.beginPeople {
+  display: grid;
+  gap: var(--hub-space-3);
+  margin: var(--hub-space-2) 0 0;
+  padding: 0;
+}
+
+/* ----------------------------------------------------------------- rows */
+
+.rows {
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  padding: var(--hub-space-3) 0;
+  border-top: 1px solid var(--hub-border-muted);
+  list-style: none;
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.rowLead {
+  margin: 0 0 var(--hub-space-1);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.rowName {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.rowText {
+  max-width: 68ch;
+  margin: var(--hub-space-1) 0 0;
+  font-size: var(--hub-text-md);
+  line-height: 1.5;
+}
+
+.rowFor {
+  max-width: 68ch;
+  margin: var(--hub-space-2) 0 0;
+  font-size: var(--hub-text-md);
+  line-height: 1.5;
+}
+
+.rowFor strong {
+  font-weight: 600;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem var(--hub-space-4);
+  margin: var(--hub-space-2) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.45;
+}
+
+.facts [data-language-fact='note'] {
+  flex-basis: 100%;
+  max-width: 68ch;
+}
+
+.school {
+  color: var(--hub-body-text);
+  font-weight: 600;
+}
+
+/* "One of 53 languages" is itself the disclosure, in the facts line: a
+   dotted underline says it opens, and the list it opens is the record's. */
+.languageList > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+  color: var(--hub-muted-text);
+  cursor: pointer;
+}
+
+.languageList > summary > span {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+.languageList > summary:hover > span {
+  color: var(--ifm-link-color);
+}
+
+.languageList[open] {
+  flex-basis: 100%;
+}
+
+.languageList > p {
+  max-width: 76ch;
+  margin: 0 0 var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------- names (folds) */
+
+.more {
+  margin: var(--hub-space-1) 0 0;
+}
+
+.more > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ifm-link-color);
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.moreList {
+  margin: 0 0 var(--hub-space-3);
+  padding: 0;
+}
+
+.moreList > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hub-space-3);
+  align-items: baseline;
+  padding: var(--hub-space-1) 0;
+  list-style: none;
+  font-size: var(--hub-text-md);
+  line-height: 1.45;
+}
+
+.moreName {
+  font-weight: 500;
+}
+
+.moreFacts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hub-space-3);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* A visible disclosure mark: inline-flex drops the native marker. */
+.more > summary::before,
+.catalogue > summary::before,
+.languageList > summary::before {
+  content: '';
+  flex: none;
+  width: 0;
+  height: 0;
+  margin-right: var(--hub-space-2);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid currentColor;
+  transition: transform 120ms ease;
+}
+
+.languageList > summary::before {
+  margin-right: var(--hub-space-1);
+  border-top-width: 4px;
+  border-bottom-width: 4px;
+  border-left-width: 5px;
+}
+
+.more[open] > summary::before,
+.catalogue[open] > summary::before,
+.languageList[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.more > summary::-webkit-details-marker,
+.catalogue > summary::-webkit-details-marker,
+.languageList > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more > summary:focus-visible,
+.catalogue > summary:focus-visible,
+.languageList > summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--hub-radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more > summary::before,
+  .catalogue > summary::before,
+  .languageList > summary::before {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------ kinds */
+
+.kinds {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--hub-space-7);
+  margin-top: var(--hub-space-4);
+}
+
+@media (min-width: 997px) {
+  .kinds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .moreList {
+    columns: 2 18rem;
+    column-gap: var(--hub-space-6);
+  }
+
+  .moreList > li {
+    break-inside: avoid;
+  }
+}
+
+.kind {
+  padding: var(--hub-space-5) 0 var(--hub-space-3);
+  border-top: 1px solid var(--hub-border);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-3));
+}
+
+.kindWide {
+  grid-column: 1 / -1;
+}
+
+.kindTitle {
+  margin: 0 0 var(--hub-space-1);
+  font-size: var(--hub-text-h3);
+  line-height: 1.3;
+}
+
+.kindCount {
+  margin-left: var(--hub-space-1);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.kindNote {
+  max-width: 68ch;
+  margin: 0 0 var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+}
+
+/* programmes: led by who can join */
+.programmes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0 var(--hub-space-6);
+  margin: 0;
+  padding: 0;
+}
+
+.programme {
+  padding: var(--hub-space-3) 0;
+  border-top: 1px solid var(--hub-border-muted);
+  list-style: none;
+}
+
+.programmeName {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.programmeWho {
+  margin: var(--hub-space-1) 0 0;
+  font-size: var(--hub-text-md);
+  line-height: 1.45;
+}
+
+.programme .facts {
+  margin-top: var(--hub-space-1);
+}
+
+/* people */
+.peopleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--hub-space-4) var(--hub-space-6);
+  margin: var(--hub-space-3) 0 0;
+  padding: 0;
+}
+
+.person {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--hub-space-3);
+  align-items: start;
+  list-style: none;
+}
+
+.personBody {
+  min-width: 0;
+}
+
+.personName {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.personRole {
+  margin: 0.1rem 0 0;
+  font-size: var(--hub-text-md);
+  line-height: 1.45;
+}
+
+.personFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hub-space-3);
+  margin: 0.15rem 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.toMap {
+  margin: var(--hub-space-3) 0 0;
+}
+
+.toMap a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* thin route */
+.everything {
+  padding-top: var(--hub-space-5);
+  border-top: 1px solid var(--hub-border);
+}
+
+/* ------------------------------------------------------------ keep going */
+
+.keepGoing {
+  margin-top: var(--hub-space-6);
+  padding: var(--hub-space-5);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-surface);
+}
+
+.keepHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hub-space-2) var(--hub-space-5);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.keepTitle {
+  margin: 0;
+  font-size: var(--hub-text-h3);
+}
+
+.alsoField {
+  display: inline-flex;
+  gap: var(--hub-space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.keepLead {
+  max-width: 68ch;
+  margin: var(--hub-space-2) 0 var(--hub-space-4);
+}
+
+.steps {
+  display: grid;
+  gap: var(--hub-space-4);
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.step::marker {
+  color: var(--hub-muted-text);
+  font-weight: 600;
+}
+
+.step > .rows > .row {
+  padding-top: 0;
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.prompt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--hub-space-3);
+  align-items: start;
+  margin: var(--hub-space-1) 0 0;
+  padding: var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-card-bg);
+}
+
+.promptText {
+  margin: 0;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: var(--hub-text-sm);
+  line-height: 1.55;
+}
+
+.copy {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--hub-space-3);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-surface);
+  color: var(--hub-body-text);
+  font: inherit;
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copy:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.caveat {
+  max-width: 68ch;
+  margin: var(--hub-space-2) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------- onward */
+
+.onward {
+  margin-top: var(--hub-space-6);
+  padding-top: var(--hub-space-3);
+  border-top: 1px solid var(--hub-border);
+}
+
+.onward p {
+  margin: 0 0 var(--hub-space-2);
+}
+
+.onwardLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.suggestMissing {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* ================================================================ phones */
+
+@media (max-width: 600px) {
+  .find {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tierGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--hub-space-4);
+  }
+
+  [data-size='100'] .langName {
+    font-size: 1.4rem;
+  }
+
+  [data-size='25'] .langName {
+    font-size: 1.15rem;
+  }
+
+  .homeNav {
+    flex-wrap: nowrap;
+    gap: var(--hub-space-3);
+  }
+
+  .switch label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .switch select {
+    max-width: 12rem;
+  }
+
+  .hero,
+  .heroSingle {
+    padding-top: var(--hub-space-3);
+  }
+
+  .begin {
+    margin-inline: calc(var(--hub-space-2) * -1);
+    padding: var(--hub-space-3) var(--hub-space-4) var(--hub-space-1);
+  }
+
+  .contentsRow {
+    grid-template-columns: minmax(0, 1fr) minmax(3rem, 5.5rem) 2.25rem;
+    gap: var(--hub-space-2);
+  }
+
+  .kind {
+    padding-top: var(--hub-space-4);
+  }
+
+  /* One row in full per kind on a phone; the second keeps its name and
+     facts, so nothing leaves the page, it is only drawn shorter. */
+  .kindRows > .row:nth-child(2) .rowText {
+    display: none;
+  }
+
+  .keepGoing {
+    margin-inline: calc(var(--hub-space-2) * -1);
+    padding: var(--hub-space-4);
+  }
+
+  .keepHead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .steps {
+    padding-left: 1.1rem;
+  }
+
+  .prompt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .copy {
+    justify-self: start;
+  }
+}
+
+/* ======================================================= round 1 (2026-10-31) */
+
+/* Links with an arrow are inline blocks, so the arrow follows the last word
+   when the text wraps (in a flex box it was pushed to the far edge), and a
+   word-space apart; padding keeps the 44px target. */
+.back,
+.hintLink,
+.toMap a,
+.onwardLink,
+.inline {
+  display: inline-block;
+  min-height: 0;
+  padding-block: 0.7rem;
+  line-height: 1.45;
+}
+
+.back > span[aria-hidden],
+.hintLink > span[aria-hidden],
+.toMap a > span[aria-hidden],
+.onwardLink > span[aria-hidden],
+.inline > span[aria-hidden] {
+  margin-inline: 0.3em;
+}
+
+.back > span[aria-hidden] {
+  margin-left: 0;
+}
+
+.contentsPeople a {
+  display: block;
+  padding: var(--hub-space-2) 0;
+  line-height: 1.45;
+}
+
+.contentsPeople a > span[aria-hidden] {
+  margin-left: 0.35em;
+}
+
+/* A record's language note, whole, on its own line. */
+.rowNote {
+  max-width: 68ch;
+  margin: var(--hub-space-2) 0 0;
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+}
+
+.rowNoteLabel {
+  color: var(--hub-muted-text);
+  font-weight: 600;
+}
+
+/* A thin language's two routes, as jump links with what each holds. */
+.routes {
+  margin: 0;
+  padding: var(--hub-space-2) 0 var(--hub-space-2);
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.begin > .beginHead + .routes {
+  border-top: 0;
+}
+
+.routes > li {
+  list-style: none;
+}
+
+.route {
+  display: grid;
+  gap: 0.1rem;
+  min-height: 44px;
+  padding: var(--hub-space-2) 0;
+  text-decoration: none;
+}
+
+.route:hover {
+  text-decoration: none;
+}
+
+.routeName {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.route:hover .routeName,
+.route:focus-visible .routeName {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.route:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--hub-radius-sm);
+}
+
+.routeName::after {
+  content: ' ↓';
+}
+
+.routeWhat {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.everything,
+.keepGoing h3 {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+}
+
+@media (max-width: 600px) {
+  /* A phone shows one row in full per kind; its description in two lines
+     (the whole text stays in the page for screen readers and on the entry page). */
+  .kindRows .rowText {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .peopleGrid .personRole {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* The "another language you read" select wraps under its label and never
+   grows past its column: its longest option is wider than a phone. */
+.keepHead > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.alsoField {
+  flex-wrap: wrap;
+}
+
+.alsoField select {
+  flex: 1 1 12rem;
+  max-width: 100%;
+}
+
+/* Its label wraps too. With Arial-width fonts (Linux, Android) at 200% text,
+   "Another language you read" on one line is 11px wider than a 390px phone. */
+.alsoField label {
+  white-space: normal;
+}
+
+.switch select {
+  max-width: min(24rem, 100%);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* The home's nav row: "← All 92 languages" never wraps; the select takes
+   what is left (round 2: at 390px the select's longest option pushed the
+   back link onto two lines). */
+.back {
+  flex: none;
+  white-space: nowrap;
+}
+
+.switch {
+  flex: 0 1 auto;
+}
+
+.switch select {
+  width: 100%;
+}
+
+.keepPeople,
+.keepCourse {
+  margin-top: var(--hub-space-3);
+  padding-top: var(--hub-space-3);
+  border-top: 1px solid var(--hub-border-muted);
+}

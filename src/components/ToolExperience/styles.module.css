@@ -1,0 +1,67 @@
+/* The Learn, Access and Compare panels of the repository-style tool page
+   (2026-10-26, src/components/ToolPage). Each panel opens with its own
+   heading; lists are rows with hairlines, not cards. */
+.panelHeading {margin: 0 0 var(--hub-space-3); padding: 0 0 .45rem; font-size: var(--hub-type-section); line-height: 1.3; font-weight: var(--hub-weight-strong); border: 0; border-bottom: 1px solid var(--hub-border-muted);}
+/* After the guide's own sections in the same panel (2026-11-11): the records
+   are the next section, at the guide's section size and spacing. */
+[data-tool-guide-part] + * > .panelHeading:first-child {margin-top: var(--hub-space-6);}
+.group {padding-top: 1.25rem; margin-top: 1.5rem; border-top: 1px solid var(--hub-border-muted); scroll-margin-top: calc(var(--ifm-navbar-height) + 4rem);}
+.group h3 {margin: 0 0 .5rem; font-size: var(--hub-type-body); line-height: 1.35;}
+.groupNote {margin: 0 0 .75rem; color: var(--hub-muted-text); font-size: var(--hub-type-small); line-height: 1.6; max-width: 46rem;}
+.learningAll {margin: .5rem 0 0;}
+.learningAll a {display: inline-flex; align-items: center; min-height: 44px; font-size: var(--hub-type-small);}
+
+/* "Learn it in" a language: a filter over the list, only after hydration
+   (the list is complete without it). Selected uses the site's selected role. */
+.filter {display: flex; flex-wrap: wrap; gap: .4rem; margin: .25rem 0 .5rem;}
+.filter button {display: inline-flex; align-items: center; gap: .4rem; min-height: 2.25rem; padding: 0 .75rem; font: inherit; font-size: var(--hub-type-small); color: var(--ifm-font-color-base); background: var(--hub-page-bg); border: 1px solid var(--hub-control-border); border-radius: var(--hub-radius-sm); cursor: pointer;}
+.filter button:hover {background: var(--hub-surface);}
+.filter button[aria-pressed='true'] {background: var(--hub-selected-bg); border-color: var(--hub-selected-border); color: var(--hub-selected-ink); font-weight: var(--hub-weight-strong);}
+.filter button:focus-visible {outline: 3px solid var(--ifm-color-primary); outline-offset: 2px;}
+.count {font-size: var(--hub-type-meta); font-weight: var(--hub-weight-strong); min-width: 1.25rem; padding: 0 .4rem; border-radius: var(--hub-radius-pill); background: var(--hub-surface-muted); color: var(--hub-body-text, var(--ifm-font-color-base)); text-align: center;}
+
+/* Lists: a name, a quiet facts line, the source's own sentences. */
+.items, .toolGrid {padding: 0; margin: 0; list-style: none;}
+.items > li {border-bottom: 1px solid var(--hub-border-muted); padding: .75rem 0;}
+.items > li:last-child {border-bottom: 0;}
+.items li p {font-size: var(--hub-type-small); line-height: 1.55; margin: .25rem 0 0; color: var(--hub-muted-text);}
+.items li p strong {font-weight: var(--hub-weight-strong); color: var(--ifm-font-color-base);}
+.itemLink {display: inline-flex; align-items: center; gap: .6rem; min-height: 32px; max-width: 100%; font-weight: var(--hub-weight-strong); line-height: 1.45;}
+.itemLink > [data-logo-state] {flex: none;}
+.itemLink > span:last-child {min-width: 0;}
+/* Facts as one dotted line, not a row of pills. Every fact carries its
+   leading dot, and the box starts one dot-width early and clips it, so a
+   line never opens with "·" when the facts wrap (review 1, fix 3). Each
+   fact is its own flex row, so a fact that wraps keeps its text clear of
+   the clipped strip. */
+.itemFacts {display: flex; flex-wrap: wrap; align-items: baseline; margin: .15rem 0 0 -.9rem; clip-path: inset(0 0 0 .9rem); font-size: var(--hub-type-meta); color: var(--hub-muted-text); line-height: 1.6;}
+.itemFacts > * {display: inline-flex; min-width: 0;}
+.itemFacts > *::before {content: '·'; flex: none; width: .9rem; text-align: center;}
+.cost {font: inherit; color: inherit;}
+/* A program's deciding facts, free or paid and its window ("Closes 30 Jun
+   2027"), in body ink; the check date stays muted (round 3). */
+[data-tool-opportunity] > .itemFacts > .cost, [data-tool-opportunity] > .itemFacts > [data-tool-program-window] {color: var(--ifm-font-color-base); font-weight: var(--hub-weight-strong);}
+.items li p.costNote {font-size: var(--hub-type-meta);}
+
+.more {border: 0; padding: 0; margin: .25rem 0 0; background: transparent; box-shadow: none;}
+.more > summary {display: flex; align-items: center; min-height: 44px; color: var(--ifm-link-color); font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong); cursor: pointer;}
+.eligibility {margin-top: .1rem; scroll-margin-top: calc(var(--ifm-navbar-height) + 5rem);}
+.eligibility > summary {display: flex; align-items: center; min-height: 44px; color: var(--ifm-link-color); cursor: pointer; font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong);}
+.eligibility p {font-size: var(--hub-type-small);}
+.setup {border: 0; margin: .4rem 0 0; padding: 0; background: transparent; box-shadow: none;}
+.setup summary {min-height: 44px; display: flex; align-items: center; font-size: var(--hub-type-small); color: var(--ifm-link-color); cursor: pointer;}
+.setup p {font-size: var(--hub-type-small); line-height: 1.5;}
+.more > summary::before, .eligibility > summary::before, .setup summary::before {content: '▸'; margin-inline-end: .4rem;}
+.more[open] > summary::before, .eligibility[open] > summary::before, .setup[open] summary::before {content: '▾';}
+[id].more, .items[id] {scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);}
+
+[data-tool-panel] a:focus-visible, [data-tool-panel] summary:focus-visible {outline: 3px solid var(--ifm-color-primary); outline-offset: 2px; border-radius: var(--hub-radius-sm);}
+
+@media (max-width: 600px) {
+  .itemLink {min-height: 44px;}
+  .items > li {padding: .55rem 0;}
+}
+
+/* The Access tab's two parts when the entry's record has a "How to get it"
+   sentence: that, then the programs (refinement fix 3). */
+.subHeading {margin: 1rem 0 .5rem; font-size: var(--hub-type-body); line-height: 1.35; font-weight: var(--hub-weight-strong);}

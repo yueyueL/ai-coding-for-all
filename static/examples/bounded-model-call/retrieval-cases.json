@@ -1,0 +1,39 @@
+[
+  {
+    "name": "device route",
+    "question": "Does the workshop have a phone execution route?",
+    "answerable": true,
+    "expected_chunk_ids": ["access#devices"]
+  },
+  {
+    "name": "secret storage",
+    "question": "Where should I store an API key?",
+    "answerable": true,
+    "expected_chunk_ids": ["safety#keys"]
+  },
+  {
+    "name": "model fallback",
+    "question": "What happens if the model is unavailable?",
+    "answerable": true,
+    "expected_chunk_ids": ["reliability#fallback"]
+  },
+  {
+    "name": "current schedule",
+    "question": "What time does the Saturday workshop start?",
+    "answerable": true,
+    "expected_chunk_ids": ["schedule#saturday"]
+  },
+  {
+    "name": "known lexical miss",
+    "question": "May I bring a visitor?",
+    "answerable": true,
+    "expected_chunk_ids": ["access#guests"],
+    "known_baseline_miss": true
+  },
+  {
+    "name": "not in corpus",
+    "question": "Does the club provide childcare?",
+    "answerable": false,
+    "expected_chunk_ids": []
+  }
+]

@@ -1,0 +1,1117 @@
+{
+  "key": "agent-memory",
+  "label": "Memory for agents you build",
+  "group": "ai-application-stack",
+  "intents": {
+    "note": "Grouped by how the memory is kept. Whether you host it yourself or use a managed service is on each card.",
+    "restLabel": "Other memory tools",
+    "groups": [
+      {
+        "key": "layers",
+        "question": "Add long-term memory to an agent you are building",
+        "hint": "Libraries and servers that pull facts out of conversations, store them and recall them later.",
+        "match": {
+          "track": [
+            "memory-layers"
+          ]
+        },
+        "starts": [
+          "mem0",
+          "langmem"
+        ]
+      },
+      {
+        "key": "graph",
+        "question": "Keep memory as a graph that tracks when facts were true",
+        "hint": "Knowledge-graph memory with entities, relations and time.",
+        "match": {
+          "track": [
+            "graph-memory"
+          ]
+        },
+        "starts": [
+          "graphiti"
+        ]
+      },
+      {
+        "key": "files",
+        "question": "Keep an agent's memory in files you can read",
+        "hint": "Memory stored as Markdown, a wiki or a browsable file tree.",
+        "match": {
+          "track": [
+            "file-based-memory"
+          ]
+        }
+      },
+      {
+        "key": "stateful",
+        "question": "Let the agent manage and evolve its own memory",
+        "hint": "Stateful-agent platforms and methods where the agent edits its own context over time.",
+        "match": {
+          "track": [
+            "stateful-agent-platforms"
+          ]
+        },
+        "starts": [
+          "letta"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "letta",
+      "name": "Letta",
+      "homepage": "https://www.letta.com",
+      "summary": "Stateful-agent platform with persistent memory, a free hosted plan, paid model and tool usage, and Apache-2.0 client components.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://docs.letta.com/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.letta.com/",
+        "pricing": "https://docs.letta.com/pricing",
+        "repository": "https://github.com/letta-ai/letta",
+        "changelog": "https://github.com/letta-ai/letta/releases",
+        "privacy": "https://www.letta.com/privacy-policy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Free supports up to three stateful agents, limited requests and BYOK model access.",
+          "url": "https://docs.letta.com/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Hosted overages, model calls and server-side tools can consume purchased credits.",
+          "url": "https://docs.letta.com/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Local or custom-server operation needs user infrastructure, model and embedding providers, storage and security.",
+          "url": "https://docs.letta.com/v1-sdk/docker",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 24310,
+        "evidence": {
+          "url": "https://github.com/letta-ai/letta",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "stateful-agent-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "mem0",
+      "name": "Mem0",
+      "homepage": "https://mem0.ai",
+      "summary": "Apache-2.0 memory layer for agents, available as a self-hosted library/server and a hosted API with free and paid request allowances.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://mem0.ai/pricing",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://docs.mem0.ai/introduction",
+        "repository": "https://github.com/mem0ai/mem0",
+        "security": "https://docs.mem0.ai/open-source/features/rest-api",
+        "pricing": "https://mem0.ai/pricing",
+        "privacy": "https://mem0.ai/privacy-policy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The hosted Free plan has unlimited end users, 10,000 adds and 1,000 retrievals a month for the first 30 days with model calls on Mem0, or 50,000 adds and 10,000 retrievals a month with your own LLM key. Usage past the limits is billed, up to a monthly cap you set.",
+          "url": "https://mem0.ai/pricing",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Operators supply a language model, embedder, vector store, host resources and credentials.",
+          "url": "https://docs.mem0.ai/open-source/configuration",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Production exposure requires authentication, HTTPS, secret management and data governance.",
+          "url": "https://docs.mem0.ai/open-source/features/rest-api",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "memory-layers",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 68800,
+        "evidence": {
+          "url": "https://github.com/mem0ai/mem0",
+          "checked": "2026-11-11"
+        }
+      },
+      "landmark": "Apache-2.0 memory layer: self-host it with your own model, embedder and vector store, or start on the hosted Free plan's allowance.",
+      "recommendedFor": "App builders who want an agent to remember users across conversations",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "zep",
+      "name": "Zep",
+      "homepage": "https://www.getzep.com",
+      "summary": "Managed temporal agent-memory and context-graph service with a limited Free plan plus paid Cloud, BYOK and BYOC options.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.getzep.com/pricing/",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://help.getzep.com/",
+        "pricing": "https://www.getzep.com/pricing/",
+        "security": "https://help.getzep.com/security-compliance",
+        "privacy": "https://help.getzep.com/legal/privacy-policy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "rag-and-data",
+        "ai-safety-security"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Free publishes 10,000 monthly credits, two projects, no rollover and variable rate limits.",
+          "url": "https://www.getzep.com/pricing/",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "graph-memory"
+    },
+    {
+      "kind": "map-only",
+      "id": "cognee",
+      "name": "Cognee",
+      "homepage": "https://www.cognee.ai/",
+      "summary": "Apache-2.0 memory engine that turns agent data into a knowledge graph and vector index, self-hosted or on a metered cloud with a free plan.",
+      "cost": "freemium",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://www.cognee.ai/pricing",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.cognee.ai/",
+        "repository": "https://github.com/topoteretes/cognee",
+        "pricing": "https://www.cognee.ai/pricing",
+        "changelog": "https://github.com/topoteretes/cognee/releases"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Free plan is listed at $0 per month with one workspace, one million included tokens, unlimited users and unlimited API calls, and states that no card is required.",
+          "url": "https://www.cognee.ai/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Past the free allowance the Standard plan bills $2.50 per million tokens processed plus $5 per month for each extra workspace, and Enterprise is contact-only.",
+          "url": "https://www.cognee.ai/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install the Python package, run the Docker image, or use the TypeScript or Rust clients, then call remember, recall, forget and improve against your own store.",
+          "url": "https://github.com/topoteretes/cognee",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting means choosing an LLM provider such as OpenAI, Gemini, Anthropic, Ollama or vLLM, an embedding engine, a vector store, a graph database and SQLite or PostgreSQL.",
+          "url": "https://docs.cognee.ai/setup-configuration/overview",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The repository carries the Apache License 2.0, so the memory engine can be self-hosted without a Cognee Cloud account.",
+          "url": "https://github.com/topoteretes/cognee/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 30139,
+        "evidence": {
+          "url": "https://github.com/topoteretes/cognee",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "graph-memory"
+    },
+    {
+      "kind": "map-only",
+      "id": "graphiti",
+      "name": "Graphiti",
+      "homepage": "https://github.com/getzep/graphiti",
+      "links": {
+        "repository": "https://github.com/getzep/graphiti"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Open-source temporal context graph engine from Zep, also on this shelf: every fact it derives carries a validity window.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/getzep/graphiti",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Requires Python 3.10+, a supported graph database and model/embedding access. Neo4j, FalkorDB and Amazon Neptune are documented; Kuzu is deprecated and not recommended for new projects.",
+          "url": "https://github.com/getzep/graphiti",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "benefit",
+          "value": "Facts are stored with validity windows that record when something became true and when it changed, and retrieval combines semantic search, keyword matching and graph traversal.",
+          "url": "https://github.com/getzep/graphiti",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Operate the graph database, model access and surrounding service yourself. The example MCP/REST servers lack authentication, authorization and prompt-injection controls; supply these before exposing a service.",
+          "url": "https://github.com/getzep/graphiti",
+          "checked": "2026-11-02"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 30123,
+        "evidence": {
+          "url": "https://github.com/getzep/graphiti",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "graph-memory"
+    },
+    {
+      "kind": "map-only",
+      "id": "memos-memtensor",
+      "name": "MemOS",
+      "homepage": "https://memos.openmem.net/",
+      "links": {
+        "documentation": "https://memos.openmem.net/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Memory service from MemTensor that unifies storing, retrieving and managing long-term memory for LLM applications.",
+      "cost": "freemium",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://memos.openmem.net/pricing",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Free plan is listed at $0 /month with 50K memory adds and 20K searches per month, 3M input and 1M output chat tokens, up to 10 knowledge bases at 1G each, and community support.",
+          "url": "https://memos.openmem.net/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Paid tiers are listed with original prices of $19 per month (Starter) and $286 per month (Pro), currently shown at $0 as a promotion, with Enterprise priced on request.",
+          "url": "https://memos.openmem.net/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The code carries the Apache License, Version 2.0, copyright MemTensor Research, so it can be self-hosted without a MemTensor account.",
+          "url": "https://github.com/MemTensor/MemOS/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting via Docker needs Neo4j and Qdrant, plus your own LLM provider and embedder configuration.",
+          "url": "https://github.com/MemTensor/MemOS",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "A Chinese README (README_ZH.md) is in the repository and the documentation site publishes Chinese versions.",
+          "url": "https://github.com/MemTensor/MemOS",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "memory-layers"
+    },
+    {
+      "kind": "map-only",
+      "id": "honcho",
+      "name": "Honcho",
+      "homepage": "https://github.com/plastic-labs/honcho",
+      "links": {
+        "repository": "https://github.com/plastic-labs/honcho"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Memory server from Plastic Labs that stores messages and events, reasons over them in a background worker, then answers queries about a peer's representation.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/plastic-labs/honcho",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting needs Python 3.10 or newer, PostgreSQL with pgvector, the uv package manager, and an API key for Google Gemini, Anthropic or OpenAI.",
+          "url": "https://github.com/plastic-labs/honcho",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "It models peers rather than only users, so it can keep separate representations for users, other agents, groups and projects, and offers hybrid search plus a context endpoint.",
+          "url": "https://github.com/plastic-labs/honcho",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The managed service is metered: memory ingestion is listed at $2.00/M, with reasoning queries from $0.001 per query up to $0.50 per query at the highest tier.",
+          "url": "https://honcho.dev/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Run it locally with Docker or a virtual environment; the hosted alternative is a signup at app.honcho.dev.",
+          "url": "https://github.com/plastic-labs/honcho",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "memory-layers"
+    },
+    {
+      "kind": "map-only",
+      "id": "memmachine",
+      "name": "MemMachine",
+      "homepage": "https://github.com/MemMachine/MemMachine",
+      "links": {
+        "repository": "https://github.com/MemMachine/MemMachine"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Open-source long-term memory layer for AI agents that separates episodic graph memory, profile facts in SQL and short-term working memory.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/MemMachine/MemMachine",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It provides three memory types: episodic graph-based conversational context, profile memory holding long-term user facts in SQL, and short-term working memory for the current session.",
+          "url": "https://github.com/MemMachine/MemMachine",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Backends are Neo4j for episodic graph memory and a SQL database for profile memory; the client is `pip install memmachine-client` and works with OpenAI, Anthropic, Bedrock or Ollama.",
+          "url": "https://github.com/MemMachine/MemMachine",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The project site says 'An Enterprise version of MemMachine with additional features and dedicated support will be available soon', so the free build is the community one.",
+          "url": "https://memmachine.ai/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "memory-layers"
+    },
+    {
+      "kind": "map-only",
+      "id": "supermemory",
+      "name": "Supermemory",
+      "homepage": "https://supermemory.ai/",
+      "links": {
+        "documentation": "https://supermemory.ai/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Memory and retrieval engine that extracts facts from conversations and documents and serves them back with hybrid search.",
+      "cost": "freemium",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://supermemory.ai/pricing",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "rag-and-data",
+        "mcp-and-tools"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Free plan is $0/month with about $5 a month of usage included, plus the MCP server and community support.",
+          "url": "https://supermemory.ai/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Paid plans are Pro at $19/month, Max at $100/month, Scale at $399/month and a custom Enterprise tier; the officially supported self-hosted option is listed under the $399 Scale plan.",
+          "url": "https://supermemory.ai/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The repository is MIT licensed and the self-hosted build includes embedded graph and local embeddings, so it works without the hosted API.",
+          "url": "https://github.com/supermemoryai/supermemory",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "memory-layers"
+    },
+    {
+      "kind": "map-only",
+      "id": "everos",
+      "name": "EverOS",
+      "homepage": "https://github.com/EverMind-AI/EverOS",
+      "links": {
+        "repository": "https://github.com/EverMind-AI/EverOS"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Python memory runtime that keeps an agent's memory as readable Markdown files on your machine, indexed with SQLite and LanceDB for keyword and vector search.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/EverMind-AI/EverOS",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Install with `pip install everos` or `uv pip install everos`.",
+          "url": "https://github.com/EverMind-AI/EverOS",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "One LLM key is enough for core features (an OpenRouter key is sufficient); embedding and reranking providers are optional add-ons for the advanced features.",
+          "url": "https://github.com/EverMind-AI/EverOS",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Markdown files are the source of truth, with SQLite handling state and queues and LanceDB handling vectors, BM25 and scalar filters, so the memory is not locked inside a vector database.",
+          "url": "https://github.com/EverMind-AI/EverOS",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The repository publishes a Chinese README at README.zh-CN.md alongside the English one.",
+          "url": "https://github.com/EverMind-AI/EverOS",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "file-based-memory"
+    },
+    {
+      "kind": "map-only",
+      "id": "openviking",
+      "name": "OpenViking",
+      "homepage": "https://github.com/volcengine/OpenViking",
+      "links": {
+        "repository": "https://github.com/volcengine/OpenViking"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Context database from Volcengine that stores an agent's memory, resources and skills as a virtual filesystem the agent browses with ls and find.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/volcengine/OpenViking/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Install with `pip install openviking --upgrade`, then run `openviking-server init` followed by `openviking-server`.",
+          "url": "https://github.com/volcengine/OpenViking",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs Python 3.10 or newer, disk space for stored context, and a supported LLM provider such as Volcengine, OpenAI or Ollama.",
+          "url": "https://github.com/volcengine/OpenViking",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Content is split into L0 abstract, L1 overview and L2 detail tiers loaded on demand, and every retrieval leaves a trajectory you can inspect when results look wrong.",
+          "url": "https://github.com/volcengine/OpenViking",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The main project is AGPLv3 while the CLI tools and examples are Apache 2.0, which matters if you plan to ship a service built on it.",
+          "url": "https://github.com/volcengine/OpenViking",
+          "checked": "2026-08-17"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 30699,
+        "evidence": {
+          "url": "https://github.com/volcengine/OpenViking",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "file-based-memory"
+    },
+    {
+      "kind": "map-only",
+      "id": "hindsight",
+      "name": "Hindsight",
+      "homepage": "https://github.com/vectorize-io/hindsight",
+      "links": {
+        "repository": "https://github.com/vectorize-io/hindsight"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Agent memory server that separates world facts, past experiences and mental models, and exposes retain, recall and reflect operations over them.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/vectorize-io/hindsight/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "rag-and-data",
+        "ai-evaluation"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Run the Docker image ghcr.io/vectorize-io/hindsight:latest, or install bare metal from pip packages; Linux, macOS and Windows are supported.",
+          "url": "https://github.com/vectorize-io/hindsight",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You need an LLM provider key (OpenAI, Anthropic, Gemini, Groq, Ollama and others are supported) and either the embedded database or PostgreSQL.",
+          "url": "https://github.com/vectorize-io/hindsight",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "An LLM wrapper adds memory to an existing agent in about two lines, storing and retrieving memories automatically around your model calls.",
+          "url": "https://github.com/vectorize-io/hindsight",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Vectorize also runs a managed Hindsight Cloud with a separate signup; the product page states the software is 'Open source, MIT licensed' but does not publish cloud prices.",
+          "url": "https://vectorize.io/hindsight",
+          "checked": "2026-08-17"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 20361,
+        "evidence": {
+          "url": "https://github.com/vectorize-io/hindsight",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "memory-layers"
+    },
+    {
+      "kind": "map-only",
+      "id": "memoryos",
+      "name": "MemoryOS",
+      "homepage": "https://github.com/BAI-LAB/MemoryOS",
+      "links": {
+        "repository": "https://github.com/BAI-LAB/MemoryOS"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "University-built memory system for personal agents, splitting recall into short-term, mid-term and long-term stores with its own retrieval modules.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/BAI-LAB/MemoryOS",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "rag-and-data",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "It is built by the BaiJia AI research team led by Associate Professor Bai Ting at Beijing University of Posts and Telecommunications, and the work was accepted to EMNLP 2025.",
+          "url": "https://github.com/BAI-LAB/MemoryOS",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install memoryos-pro`, clone and set up manually, run the Docker containers, use the web playground, or connect it over MCP.",
+          "url": "https://github.com/BAI-LAB/MemoryOS",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Four modules (Storage, Updating, Retrieval, Generation) manage a hierarchy of short-, mid- and long-term memory; the authors report average gains of 49.11% F1 and 46.18% BLEU-1 on the LoCoMo benchmark.",
+          "url": "https://github.com/BAI-LAB/MemoryOS",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "It supports Chromadb as a vector database and needs your own model provider.",
+          "url": "https://github.com/BAI-LAB/MemoryOS",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "memory-layers"
+    },
+    {
+      "kind": "map-only",
+      "id": "langmem",
+      "name": "LangMem",
+      "homepage": "https://langchain-ai.github.io/langmem/",
+      "links": {
+        "documentation": "https://langchain-ai.github.io/langmem/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Python SDK from LangChain for pulling durable facts out of conversations, storing them, and refining an agent's prompt over time.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/langchain-ai/langmem",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "prompt-engineering",
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Install with `pip install -U langmem`.",
+          "url": "https://langchain-ai.github.io/langmem/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You configure your own LLM provider key, for example Anthropic; the library does not include model access.",
+          "url": "https://github.com/langchain-ai/langmem",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "It offers functional primitives usable with any storage system plus a native integration with LangGraph's storage layer, and in-memory storage is enough for development.",
+          "url": "https://langchain-ai.github.io/langmem/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "memory-layers"
+    },
+    {
+      "kind": "map-only",
+      "id": "memu",
+      "name": "memU",
+      "homepage": "https://github.com/NevaMind-AI/memU",
+      "links": {
+        "repository": "https://github.com/NevaMind-AI/memU"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Memory system that turns what an agent learned in past sessions into a shared wiki-style store and hands the relevant parts back on later tasks.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/NevaMind-AI/memU",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Local deployment uses your own storage and embedding provider, configured through environment variables and a config file at ~/.memu/config.env.",
+          "url": "https://github.com/NevaMind-AI/memU",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Storage backends are SQLite by default for a single user, PostgreSQL for concurrent access, or in-memory; memory is shared across sessions, agents and devices.",
+          "url": "https://github.com/NevaMind-AI/memU",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "A separate hosted memU Cloud exists and requires signing in at memu.so to obtain an API key; the local build does not.",
+          "url": "https://github.com/NevaMind-AI/memU",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The core logic is small (about 500 lines) but you still supply an LLM and an embedding provider.",
+          "url": "https://github.com/NevaMind-AI/memU",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "file-based-memory"
+    },
+    {
+      "kind": "map-only",
+      "id": "memori-agent-memory",
+      "name": "Memori",
+      "homepage": "https://github.com/MemoriLabs/Memori",
+      "summary": "Apache-2.0 memory layer that turns agent runs and conversations into structured, persistent state across LLM providers.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/MemoriLabs/Memori",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "track": "memory-layers",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/MemoriLabs/Memori"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "\"Memori is agent-native memory infrastructure. A LLM-agnostic layer that turns agent execution and conversation into structured, persistent state for production systems.\"",
+          "url": "https://github.com/MemoriLabs/Memori",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python and TypeScript SDKs connect to Anthropic, Bedrock, DeepSeek, Gemini, Grok (xAI) and OpenAI; the README says Memori deploys across managed cloud, single-tenant cloud, VPC and on-premises, with an enterprise build available on request by email.",
+          "url": "https://github.com/MemoriLabs/Memori",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "The Apache-2.0 library and separately offered Memori Enterprise build are different routes. The vendor publishes no enterprise price and asks interested teams to request preview access.",
+          "url": "https://github.com/MemoriLabs/Memori",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "agentic-context-engineering-ace",
+      "name": "Agentic Context Engineering (ACE)",
+      "homepage": "https://github.com/ace-agent/ace",
+      "summary": "Apache-2.0 research framework for evolving agent context through generator, reflector and curator roles.",
+      "cost": "free",
+      "added": "2026-08-11",
+      "costEvidence": {
+        "url": "https://github.com/ace-agent/ace/blob/main/LICENSE.txt",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "Research code with no published releases; install from the main branch and check the repository before adopting it.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/ace-agent/ace/releases",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "repository": "https://github.com/ace-agent/ace",
+        "documentation": "https://github.com/ace-agent/ace/blob/main/README.md",
+        "community": "https://github.com/ace-agent/ace/issues"
+      },
+      "linksChecked": "2026-08-11",
+      "topics": [
+        "ai-agents",
+        "prompt-engineering",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can inspect and run the public Apache-2.0 source subject to dependency, model and dataset terms.",
+          "url": "https://github.com/ace-agent/ace/blob/main/LICENSE.txt",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Clone the repository, install its environment, supply provider keys and configure an evaluation task and data processor.",
+          "url": "https://github.com/ace-agent/ace",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "ACE implements generation, reflection and curation workflows for evolving context playbooks; it bundles no hosted inference, API credit, dataset, GPU, credential or support.",
+          "url": "https://github.com/ace-agent/ace",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users provide model access, compute, data and evaluation logic and must protect keys, trajectories, playbooks and sensitive outputs.",
+          "url": "https://github.com/ace-agent/ace",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The repository is research code with no published releases; published benchmark gains do not guarantee other tasks or deployments.",
+          "url": "https://github.com/ace-agent/ace/releases",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The source itself has no country gate; package, model-provider, dataset and export restrictions remain separate.",
+          "url": "https://github.com/ace-agent/ace/blob/main/LICENSE.txt",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "stateful-agent-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "memvid",
+      "name": "Memvid",
+      "homepage": "https://www.memvid.com/",
+      "summary": "Apache-2.0 memory layer that packs an agent's data, embeddings, search index and metadata into one portable file, with no database server.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/memvid/memvid",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/memvid/memvid",
+        "documentation": "https://docs.memvid.com"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Retrieval runs directly from the single file instead of a RAG pipeline or vector database server; the file is versioned and portable.",
+          "url": "https://github.com/memvid/memvid",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Use the CLI (npm install -g memvid-cli) or the Node.js, Python or Rust SDKs.",
+          "url": "https://github.com/memvid/memvid",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "memory-layers"
+    },
+    {
+      "kind": "map-only",
+      "id": "mcp-memory-service",
+      "name": "MCP Memory Service",
+      "homepage": "https://github.com/doobidoo/mcp-memory-service",
+      "summary": "Apache-2.0 self-hosted memory backend for agents, reachable over REST, MCP, CLI and a dashboard, with SQLite, Cloudflare or hybrid storage.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/doobidoo/mcp-memory-service",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/doobidoo/mcp-memory-service",
+        "documentation": "https://mcpmemory.services"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "One service shared by agent frameworks such as LangGraph, CrewAI and AutoGen and by MCP clients such as Claude Desktop and OpenCode.",
+          "url": "https://github.com/doobidoo/mcp-memory-service",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install mcp-memory-service, then add it to your AI client's configuration; storage can be local SQLite, Cloudflare, or both.",
+          "url": "https://github.com/doobidoo/mcp-memory-service",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "memory-layers"
+    },
+    {
+      "kind": "map-only",
+      "id": "reme",
+      "name": "ReMe (AgentScope)",
+      "homepage": "https://github.com/agentscope-ai/ReMe",
+      "summary": "Apache-2.0 local-first memory for agents that stores knowledge as editable Markdown files, searched with BM25, optional embeddings and wikilinks.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/agentscope-ai/ReMe",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/agentscope-ai/ReMe",
+        "documentation": "https://reme.agentscope.io/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Memory is ordinary Markdown with frontmatter and wikilinks that people and agents can both edit; several agents can share one workspace through CLI, HTTP, MCP or Python APIs.",
+          "url": "https://github.com/agentscope-ai/ReMe",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3.11 or newer; install with pip install \"reme-ai[core]\".",
+          "url": "https://github.com/agentscope-ai/ReMe",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:agentscope",
+        "map-only:agentscope-java"
+      ],
+      "track": "file-based-memory"
+    }
+  ],
+  "overview": [
+    "letta",
+    "graphiti",
+    "langmem",
+    "zep",
+    "cognee",
+    "supermemory",
+    "mcp-memory-service",
+    "memvid",
+    "reme",
+    "memos-memtensor",
+    "memmachine",
+    "hindsight",
+    "honcho",
+    "everos",
+    "memori-agent-memory",
+    "openviking",
+    "memu",
+    "memoryos"
+  ]
+}

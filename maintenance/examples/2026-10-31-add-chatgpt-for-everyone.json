@@ -1,0 +1,46 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-10-31-add-chatgpt-for-everyone",
+  "title": "Add Learn Prompting's ChatGPT for Everyone and connect it to ChatGPT",
+  "actor": {"kind": "agent", "name": "discovery run", "model": "claude-opus-5-5 (demonstration run)"},
+  "rationale": "A free one-hour beginner course specifically about using ChatGPT. Writing `about: [\"chatgpt\"]` once makes it appear as 'Learn it' on ChatGPT's card and guide, in /learning, in search and in Explore; nothing else is edited by hand. The certificate is a paid extra, so the cost is free-tier.",
+  "tasks": [],
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "resources/courses-you-can-finish",
+      "row": {
+        "kind": "map-only",
+        "id": "learn-prompting-chatgpt-for-everyone",
+        "name": "ChatGPT for Everyone (Learn Prompting)",
+        "homepage": "https://learnprompting.org/courses/chatgpt-for-everyone",
+        "summary": "One-hour self-paced video course for beginners on what ChatGPT is and how to use it, with no prior AI experience assumed.",
+        "cost": "free-tier",
+        "costEvidence": {"url": "https://learnprompting.org/courses/chatgpt-for-everyone", "checked": "2026-10-31"},
+        "lifecycle": "open",
+        "scope": "course",
+        "level": "newcomer",
+        "topics": ["prompt-engineering", "llm-foundations"],
+        "skills": ["prompting-and-context", "evaluating-ai-outputs"],
+        "about": ["chatgpt"],
+        "facts": [
+          {"kind": "benefit", "value": "Five modules of short video lessons taught by Sander Schulhoff of Learn Prompting and Shyamal Anadkat of OpenAI's Applied AI team; the course materials are free.", "url": "https://learnprompting.org/courses/chatgpt-for-everyone", "checked": "2026-10-31"},
+          {"kind": "prerequisite", "value": "Written for beginners: the page says it requires no prior experience with AI.", "url": "https://learnprompting.org/courses/chatgpt-for-everyone", "checked": "2026-10-31"},
+          {"kind": "commitment", "value": "About one hour, self-paced. A certificate of completion comes only with the paid Learn Prompting Plus plan.", "url": "https://learnprompting.org/courses/chatgpt-for-everyone", "checked": "2026-10-31"}
+        ],
+        "sharesDomainWith": "auto",
+        "track": "short-courses",
+        "madeBy": "commercial-publisher"
+      },
+      "evidence": [
+        {"url": "https://learnprompting.org/courses/chatgpt-for-everyone", "quote": "Designed for beginners, this course requires no prior experience with AI."},
+        {"url": "https://learnprompting.org/courses/chatgpt-for-everyone", "quote": "Duration: 1 Hour (self-paced) with concise video lessons."},
+        {"url": "https://learnprompting.org/courses/chatgpt-for-everyone", "quote": "By upgrading to Learn Prompting Plus, you automatically receive a certificate of completion for every course you complete."}
+      ],
+      "notDuplicateOf": [
+        {"id": "learn-prompting", "reason": "That row is Learn Prompting's free prompting reference guide on the same site; this is one separate course."}
+      ]
+    }
+  ]
+}

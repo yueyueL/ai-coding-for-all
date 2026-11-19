@@ -1,0 +1,92 @@
+/* A diagram that is never cut off (src/theme/Mermaid). Tokens only. */
+
+.figure {
+  margin: 0 0 var(--ifm-spacing-vertical);
+}
+
+/* The diagram's own sentence, first, where the drawing is too wide to read
+   at the column's width. Body ink: it is the content, not a caption. */
+.words {
+  max-width: 46rem;
+  margin: 0 0 var(--hub-space-3);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.frame {
+  position: relative;
+}
+
+/* Overview and "fits": nothing to scroll. */
+.figure .scroll {
+  overflow: hidden;
+}
+
+/* Full size: a scroll region, its edge faded while more of the drawing is to
+   the right, so a reader on a phone sees there is more (convention 8). */
+.figure .scroll.scrolling {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.more::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2.5rem;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--hub-page-bg));
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hub-space-2) var(--hub-space-3);
+  margin: var(--hub-space-2) 0 0;
+  font-size: var(--hub-text-sm);
+}
+
+/* A quiet secondary button: the drawing's own control, not the page's. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  border-color: var(--hub-muted-text);
+}
+
+.toggle:focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* The full-size region when it has focus (it takes focus when opened). */
+.figure .scroll.scrolling:focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--hub-radius-sm);
+}
+
+@media (pointer: coarse) {
+  .toggle {
+    min-height: 44px;
+  }
+}
+
+.hint {
+  color: var(--hub-muted-text);
+}

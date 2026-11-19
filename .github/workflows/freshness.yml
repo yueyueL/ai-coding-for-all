@@ -1,0 +1,102 @@
+name: Freshness
+
+# `npm run check` proves the site is internally consistent. Nothing proved it
+# was still TRUE. Stale verification dates, status/prose conflicts, watchlist
+# drift and dead canonical URLs were only visible to
+# scripts/freshness-report.mjs, which no workflow ran — so the project's stated
+# top risk, silent content rot, was unmonitored. This job runs that report
+# weekly, once scheduled reports are switched on (see deadlines.yml), and fails
+# when there is something to act on; GitHub emails the maintainer when a
+# scheduled workflow fails.
+#
+# Date-based checks live in workflows, not in `npm run check`: they become
+# true by time passing, not by anything a pull request changed. Passed
+# deadlines, the one that cannot wait a week, run every morning in
+# deadlines.yml, under their own name.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: freshness
+  cancel-in-progress: false
+
+jobs:
+  freshness:
+    name: Report content rot
+    # Scheduled runs need SCHEDULED_REPORTS=on (see deadlines.yml); by hand, always.
+    if: github.event_name != 'schedule' || vars.SCHEDULED_REPORTS == 'on'
+    runs-on: ubuntu-latest
+    # --fetch probes canonical source URLs serially; the limit catches a hung
+    # host without imposing a stale source-count estimate on this workflow.
+    # The audit controls add about six minutes.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+      # No `npm ci` on purpose: both scripts import only Node builtins and the
+      # repo's own plugins/lib, so this scheduled job never installs or
+      # executes a third-party package.
+      - name: Report stale entries and probe canonical URLs
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/freshness-report.mjs --fetch --strict 2>&1 | tee freshness.txt
+      # The negative controls: each auditor this job and deadlines.yml rely on
+      # is shown to fail on a planted problem. Without them, an edit that made
+      # one always exit 0 would leave both jobs green. Built-ins only.
+      - name: Prove the auditors can still fail
+        if: always()
+        timeout-minutes: 15
+        run: node scripts/test-audit-controls.mjs
+      - name: Publish the report to the run summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## Freshness report'
+            echo
+            echo '```text'
+            if [ -f freshness.txt ]; then cat freshness.txt; else echo 'The report did not run.'; fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Content rot has a sibling nobody was watching: DEPLOYMENT rot. The
+  # post-deploy smoke check in deploy.yml only runs when a deploy succeeds, so
+  # the one failure mode it cannot see is the deploy that dies before uploading
+  # an artifact — Pages then keeps serving the previous build indefinitely and
+  # every signal stays green. That happened on 2026-09-13: main carried a
+  # corrected opportunity deadline for two hours while the public site still
+  # served the old one, and the only way to notice was to fetch /landscape and
+  # grep it for a date a recent commit had changed.
+  #
+  # Same script as the post-deploy job, pointed at the public URL with main's
+  # own SHA. On a weekly cadence a mismatch cannot be a deploy still in flight,
+  # so it means the site is stale. One attempt, because there is nothing to wait
+  # for here.
+  deployment-current:
+    name: Is the public site serving main?
+    # Scheduled runs need SCHEDULED_REPORTS=on (see deadlines.yml); by hand, always.
+    if: github.event_name != 'schedule' || vars.SCHEDULED_REPORTS == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+      # url + baseUrl from docusaurus.config.ts. No npm ci: the script is
+      # Node built-ins only, on purpose.
+      - name: Compare the live revision with this checkout
+        run: |
+          node scripts/smoke-deployment.mjs \
+            --base=https://yueyuel.github.io/ai-coding-for-all \
+            --attempts=1

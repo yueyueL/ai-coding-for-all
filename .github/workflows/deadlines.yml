@@ -1,0 +1,67 @@
+name: Deadlines
+
+# The one date check that cannot wait a week: a live entry that still invites
+# a reader to a deadline already gone. Once scheduled reports are switched on
+# (see the job's `if:`), it runs every morning and fails when there is one;
+# GitHub emails the maintainer when a scheduled workflow fails, under this
+# workflow's own name.
+#
+# It lives here and not in `npm run check`, on purpose. A date becomes stale
+# by time passing, not by anything a pull request changed, and between
+# 2026-09-10 and 2026-09-20 this check turned four unrelated PRs red and
+# blocked two deploys (#178, and #185 on an ICLR date that had passed the day
+# before). Blocking the deploy protected no reader: the stale LASR Labs card
+# stayed live throughout. After the page loads, Landscape tiles and cards,
+# shelf-page cards and the Opportunity Navigator mark a passed date on the
+# reader's own clock; a reader without JavaScript, and the maintainer, rely on
+# this job.
+#
+# It is separate from the weekly Freshness report (freshness.yml) so that a
+# newly passed deadline is never one more line in an email that is already
+# red for the long-running 90-day re-check backlog.
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deadlines
+  cancel-in-progress: false
+
+jobs:
+  deadlines:
+    name: Passed deadlines on live entries
+    # Scheduled runs wait until the maintainer switches them on: set the
+    # repository variable SCHEDULED_REPORTS to `on` (Settings > Secrets and
+    # variables > Actions > Variables). The same switch gates freshness.yml and
+    # external-links.yml. A run started by hand from the Actions tab always runs.
+    if: github.event_name != 'schedule' || vars.SCHEDULED_REPORTS == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+      # No `npm ci`: the script imports only Node built-ins and plugins/lib.
+      # 2>&1 because the findings are printed on stderr; without it the run
+      # summary showed only the header.
+      - name: Report passed deadlines
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/audit-stale-deadlines.mjs 2>&1 | tee stale-deadlines.txt
+      - name: Publish the report to the run summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## Passed deadlines'
+            echo
+            echo '```text'
+            if [ -f stale-deadlines.txt ]; then cat stale-deadlines.txt; else echo 'The check did not run.'; fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

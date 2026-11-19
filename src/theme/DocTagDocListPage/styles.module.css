@@ -1,0 +1,102 @@
+.header {
+  margin-bottom: 2.5rem;
+}
+
+.headerHint {
+  margin-top: 0.75rem;
+  color: var(--hub-muted-text);
+  font-size: 0.95rem;
+}
+
+.group {
+  margin-bottom: 2.5rem;
+}
+
+.groupHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--hub-border);
+  font-size: 1.35rem;
+}
+
+.groupCount {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.docList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.doc:last-child {
+  border-bottom: 0;
+}
+
+.docTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.docTitle a:hover,
+.docTitle a:focus-visible {
+  color: var(--ifm-color-primary);
+}
+
+.docTitle a:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+  border-radius: var(--ifm-global-radius);
+}
+
+.docDescription {
+  margin: 0.35rem 0 0;
+  color: var(--hub-muted-text);
+  font-size: 0.95rem;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0;
+}
+
+/* Badges are plain text in a bordered pill rather than colour-coded, because
+   colour alone would carry the meaning (WCAG 1.4.1) and the level and cost
+   vocabularies already have words a reader has met on the entry itself. */
+.badge {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-surface);
+  color: var(--hub-muted-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* The one badge that answers "did you write this or vet it?" — given a little
+   more weight than level and cost, since it is the distinction the old flat
+   list lost entirely. */
+.kind {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary-darkest);
+}
+
+[data-theme='dark'] .kind {
+  color: var(--ifm-color-primary-lightest);
+}

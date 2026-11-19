@@ -1,0 +1,1366 @@
+{
+  "key": "retrieval-vector-stores",
+  "label": "Search your data: RAG & vector stores",
+  "group": "ai-application-stack",
+  "intents": {
+    "note": "Grouped by where the vectors live, then retrieval over a knowledge graph. A first retrieval feature can start inside the database you already use.",
+    "restLabel": "Other retrieval tools",
+    "groups": [
+      {
+        "key": "extension",
+        "question": "Add vector search to a database or file you already use",
+        "hint": "Extensions and embedded libraries: no separate server to run.",
+        "match": {
+          "track": [
+            "embedded-and-extension-stores"
+          ]
+        },
+        "starts": [
+          "pgvector",
+          "sqlite-vec"
+        ]
+      },
+      {
+        "key": "database",
+        "question": "Run a dedicated vector database",
+        "hint": "Servers built for vector and hybrid search at larger scale.",
+        "match": {
+          "track": [
+            "vector-databases"
+          ]
+        },
+        "starts": [
+          "qdrant",
+          "chroma"
+        ]
+      },
+      {
+        "key": "hosted",
+        "question": "Use a hosted vector service",
+        "hint": "Managed indexes you call over an API.",
+        "match": {
+          "track": [
+            "hosted-vector-services"
+          ]
+        }
+      },
+      {
+        "key": "embed",
+        "question": "Turn text into embeddings",
+        "hint": "Embedding models and the libraries that compute them.",
+        "match": {
+          "track": [
+            "embedding-models-and-libraries"
+          ]
+        },
+        "starts": [
+          "sentence-transformers"
+        ]
+      },
+      {
+        "key": "graph",
+        "question": "Retrieve over a knowledge graph built from your documents",
+        "hint": "Frameworks that use a model to extract entities and relations, then search the graph and vectors together; indexing calls a model for every chunk.",
+        "match": {
+          "track": [
+            "graph-retrieval"
+          ]
+        },
+        "starts": [
+          "lightrag"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "chroma",
+      "name": "Chroma",
+      "homepage": "https://www.trychroma.com/",
+      "summary": "Apache-2.0 retrieval database for dense, sparse, metadata and full-text search, available locally, self-hosted or as usage-priced Chroma Cloud.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://www.trychroma.com/pricing",
+        "checked": "2026-08-12"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "links": {
+        "documentation": "https://docs.trychroma.com/docs/overview/introduction",
+        "pricing": "https://www.trychroma.com/pricing",
+        "repository": "https://github.com/chroma-core/chroma",
+        "privacy": "https://www.trychroma.com/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "rag-and-data",
+        "data-and-sql"
+      ],
+      "lifecycle": "open",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Cloud Starter has a $0 base and included credits, then meters writes, storage, queries and network.",
+          "url": "https://www.trychroma.com/pricing",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 29098,
+        "evidence": {
+          "url": "https://github.com/chroma-core/chroma",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "vector-databases"
+    },
+    {
+      "kind": "map-only",
+      "id": "milvus",
+      "name": "Milvus",
+      "homepage": "https://milvus.io/docs/overview.md",
+      "summary": "Apache-2.0 vector database with Lite, standalone and distributed modes; managed Zilliz Cloud is a separately billed service.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://milvus.io/docs/overview.md",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://milvus.io/docs/overview.md",
+        "repository": "https://github.com/milvus-io/milvus",
+        "community": "https://milvus.io/community"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "rag-and-data",
+        "ai-safety-security"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosters supply hardware, storage, networking, embeddings and security configuration.",
+          "url": "https://milvus.io/docs/install-overview.md",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 45708,
+        "evidence": {
+          "url": "https://github.com/milvus-io/milvus",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "vector-databases"
+    },
+    {
+      "kind": "map-only",
+      "id": "pgvector",
+      "landmark": "Adds vector columns and HNSW or IVFFlat indexes to PostgreSQL, so retrieval can live in a database you already run.",
+      "name": "pgvector",
+      "homepage": "https://github.com/pgvector/pgvector",
+      "summary": "PostgreSQL-licensed extension for exact and approximate vector similarity search through SQL operators and indexes.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/pgvector/pgvector/blob/master/LICENSE",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "PostgreSQL",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "check",
+      "lifecycleNote": "v0.8.7 (October 1, 2026) was the latest stable version checked; the unreleased 0.9.0 on master drops support for Postgres 13 and 14. Pin a stable extension build and validate approximate-index recall and tenant isolation on the deployed PostgreSQL version.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://github.com/pgvector/pgvector/blob/master/README.md",
+        "repository": "https://github.com/pgvector/pgvector",
+        "changelog": "https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "rag-and-data",
+        "data-and-sql",
+        "devops-deployment"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may use the extension under the PostgreSQL License with a supported PostgreSQL 13 or newer installation and separately licensed dependencies.",
+          "url": "https://github.com/pgvector/pgvector/blob/master/LICENSE",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Build or install the extension for a compatible PostgreSQL server, enable it in a database, then define vector columns, distance queries and optional HNSW or IVFFlat indexes.",
+          "url": "https://github.com/pgvector/pgvector/blob/master/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "pgvector adds vector columns, exact distance operators, HNSW and IVFFlat indexes, filtering, partitioning, monitoring and upgrade guidance to PostgreSQL.",
+          "url": "https://github.com/pgvector/pgvector/blob/master/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Operators supply PostgreSQL, CPU, RAM, storage, backups, access controls, monitoring and embeddings. pgvector includes no database instance, model API, cloud credit or SLA.",
+          "url": "https://github.com/pgvector/pgvector/blob/master/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Approximate indexes trade memory, build time, speed and recall; filtered results can be incomplete. Shared indexes do not guarantee tenant isolation, so partitioning or separate tables may be needed.",
+          "url": "https://github.com/pgvector/pgvector/blob/master/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v0.8.7 was dated October 1, 2026, while the checked master changelog described 0.9.0 as unreleased.",
+          "url": "https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The extension source states no country, age or institution gate. PostgreSQL hosts, cloud vendors, package mirrors and export controls can impose separate limits.",
+          "url": "https://github.com/pgvector/pgvector",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 23600,
+        "evidence": {
+          "url": "https://github.com/pgvector/pgvector",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "embedded-and-extension-stores",
+      "recommendedFor": "Adding vector search to an app that already runs on PostgreSQL",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "pinecone",
+      "name": "Pinecone",
+      "homepage": "https://docs.pinecone.io/guides/get-started/overview",
+      "summary": "Managed vector database, inference and Assistant service with limited free Starter access, a one-time Standard trial and paid production plans.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://www.pinecone.io/pricing/",
+        "checked": "2026-08-06"
+      },
+      "links": {
+        "documentation": "https://docs.pinecone.io/guides/get-started/quickstart",
+        "pricing": "https://www.pinecone.io/pricing/",
+        "changelog": "https://docs.pinecone.io/release-notes/2026",
+        "community": "https://discord.gg/qU3yVdqRda"
+      },
+      "linksChecked": "2026-08-06",
+      "topics": [
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Starter includes up to five indexes, 2 GB database storage, 1 million read units and 2 million write units monthly, plus limited Assistant, embedding and reranking usage.",
+          "url": "https://www.pinecone.io/pricing/",
+          "checked": "2026-08-06"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A Pinecone account and API key. The knowledge-agent quickstart also needs an Anthropic or OpenAI API key; the IDE-assistant and direct SDK paths do not.",
+          "url": "https://docs.pinecone.io/guides/get-started/quickstart",
+          "checked": "2026-08-06"
+        },
+        {
+          "kind": "region",
+          "value": "Starter indexes are limited to AWS us-east-1. Builder and Standard permit supported cloud and region selection; availability still varies by feature and plan.",
+          "url": "https://www.pinecone.io/pricing/",
+          "checked": "2026-08-06"
+        }
+      ],
+      "track": "hosted-vector-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "qdrant",
+      "name": "Qdrant",
+      "homepage": "https://qdrant.tech/documentation/overview/",
+      "summary": "Apache-licensed vector database for self-hosted retrieval, plus a managed free cluster and usage-based paid cloud tiers.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://qdrant.tech/pricing/",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "Qdrant v1.20.0 was released October 22, 2026. The managed Free cluster suspends after one inactive week and is deleted after four unless reactivated.",
+      "sharesDomainWith": [
+        "map-only:qdrant-academy",
+        "map-only:qdrant-for-startups"
+      ],
+      "links": {
+        "documentation": "https://qdrant.tech/documentation/overview/",
+        "pricing": "https://qdrant.tech/pricing/",
+        "repository": "https://github.com/qdrant/qdrant",
+        "security": "https://qdrant.tech/documentation/security/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "rag-and-data"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0 software can run without a Qdrant account; managed Cloud needs an account and a supported provider and region.",
+          "url": "https://github.com/qdrant/qdrant/blob/master/LICENSE",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install or containerize Qdrant and secure it, or create a Cloud account and select a Free or Standard cluster.",
+          "url": "https://qdrant.tech/documentation/cloud/create-cluster/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Free Cloud provides one node with 0.5 vCPU, 1 GB RAM, 4 GB disk and selected free inference; self-hosting uses supplied infrastructure.",
+          "url": "https://qdrant.tech/pricing/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosters supply compute, storage, network, backups and security; Free Cloud lacks dedicated resources, high availability and broad regions.",
+          "url": "https://qdrant.tech/documentation/security/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Inactive Free clusters suspend after one week and delete after four; paid clusters bill resource, backup and inference usage.",
+          "url": "https://qdrant.tech/documentation/cloud/create-cluster/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "The software and free tier are standing with no enrollment deadline; releases, Cloud limits and inference models can change.",
+          "url": "https://github.com/qdrant/qdrant/releases",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The open-source licence has no country gate; Cloud provider, region, sanctions, export and legal availability apply separately.",
+          "url": "https://qdrant.tech/documentation/cloud/create-cluster/",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 35500,
+        "evidence": {
+          "url": "https://github.com/qdrant/qdrant",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "vector-databases",
+      "landmark": "Apache-2.0 vector database you can self-host, or try on a free 1 GB cloud cluster that suspends after a week idle.",
+      "recommendedFor": "Retrieval that has outgrown a database extension and needs its own service",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "weaviate",
+      "name": "Weaviate",
+      "homepage": "https://docs.weaviate.io/weaviate",
+      "summary": "BSD-3-Clause vector database for object storage, vector and keyword search, available self-hosted or as a managed service.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://weaviate.io/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.weaviate.io/weaviate",
+        "pricing": "https://weaviate.io/pricing",
+        "repository": "https://github.com/weaviate/weaviate",
+        "community": "https://forum.weaviate.io/",
+        "privacy": "https://weaviate.io/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "BSD-3-Clause",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "sharesDomainWith": "map-only:weaviate-academy",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Cloud Free includes one cluster, 100,000 objects, one collection, 1 GB memory and 10 GB disk.",
+          "url": "https://weaviate.io/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting requires user infrastructure; hosted use requires a Weaviate account.",
+          "url": "https://docs.weaviate.io/weaviate",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Hosted embeddings and Query Agent have separate request allowances and paid usage paths.",
+          "url": "https://weaviate.io/pricing",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "vector-databases"
+    },
+    {
+      "kind": "map-only",
+      "id": "lancedb",
+      "name": "LanceDB",
+      "homepage": "https://docs.lancedb.com/",
+      "summary": "Apache-2.0 embedded retrieval library giving vector, full-text and SQL search over the Lance columnar format, in-process with no server.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/lancedb/lancedb/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.lancedb.com/",
+        "repository": "https://github.com/lancedb/lancedb",
+        "changelog": "https://github.com/lancedb/lancedb/releases"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "rag-and-data",
+        "data-and-sql"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The repository carries the Apache License 2.0, so the embedded library can be used, modified and redistributed without a separate agreement.",
+          "url": "https://github.com/lancedb/lancedb/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Documentation describes LanceDB OSS as the open-source embedded library with Python, TypeScript and Rust SDKs, run locally in a few steps to explore datasets and serve search and retrieval for agents.",
+          "url": "https://docs.lancedb.com/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Vector similarity search, full-text search and SQL queries run in-process over the Lance columnar format, with zero-copy reads, automatic versioning and Arrow, Pandas, Polars and DuckDB integrations.",
+          "url": "https://github.com/lancedb/lancedb",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "LanceDB Enterprise is a separate distributed multimodal lakehouse for private deployments; documentation positions it as the step up for managed infrastructure and gives no public price.",
+          "url": "https://docs.lancedb.com/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "embedded-and-extension-stores"
+    },
+    {
+      "kind": "map-only",
+      "id": "faiss",
+      "name": "Faiss",
+      "homepage": "https://github.com/facebookresearch/faiss",
+      "summary": "Meta's MIT-licensed C++ and Python library for finding similar items fast: it searches and clusters embeddings (numbers that stand for text) on CPU or GPU.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/facebookresearch/faiss/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://github.com/facebookresearch/faiss/wiki",
+        "repository": "https://github.com/facebookresearch/faiss",
+        "changelog": "https://github.com/facebookresearch/faiss/releases"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "rag-and-data",
+        "data-and-sql"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The repository states Faiss is MIT-licensed with copyright held by Meta Platforms, so use and redistribution need no separate agreement or account.",
+          "url": "https://github.com/facebookresearch/faiss/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install the precompiled faiss-cpu, faiss-gpu or faiss-gpu-cuvs packages from Anaconda, or build from source with CMake; the only required dependency is a BLAS implementation.",
+          "url": "https://github.com/facebookresearch/faiss/blob/main/INSTALL.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The library compares dense vectors by L2 distance, dot product or cosine similarity, with a C++ core, Python and NumPy wrappers, and GPU backends for CUDA, AMD ROCm and NVIDIA cuVS.",
+          "url": "https://github.com/facebookresearch/faiss",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Faiss is built around an Index object that holds the database vectors; callers must know the vector dimensionality up front and supply 32-bit floating point matrices.",
+          "url": "https://github.com/facebookresearch/faiss/wiki/Getting-started",
+          "checked": "2026-08-16"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 40771,
+        "evidence": {
+          "url": "https://github.com/facebookresearch/faiss",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "embedded-and-extension-stores"
+    },
+    {
+      "kind": "map-only",
+      "id": "sqlite-vec",
+      "name": "sqlite-vec",
+      "homepage": "https://github.com/asg017/sqlite-vec",
+      "links": {
+        "repository": "https://github.com/asg017/sqlite-vec"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "A SQLite extension written in C that stores and queries vectors in virtual tables through ordinary SQL.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://alexgarcia.xyz/sqlite-vec/",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "data-and-sql"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Stores float, int8 and binary vectors in vec0 virtual tables and supports non-vector metadata in auxiliary or partition key columns; it is the successor to sqlite-vss.",
+          "url": "https://github.com/asg017/sqlite-vec",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install through the ordinary package manager for your language: pip install sqlite-vec, npm install sqlite-vec, gem install sqlite-vec, or Go, Rust, Datasette, rqlite and sqlite-utils packages, or download from GitHub releases.",
+          "url": "https://github.com/asg017/sqlite-vec",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply the embeddings and the SQLite installation; the extension performs KNN search over vectors you have already computed.",
+          "url": "https://alexgarcia.xyz/sqlite-vec/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "No country, age or institution gate is stated; it is a dual MIT and Apache-2.0 licensed extension installed from public package registries.",
+          "url": "https://github.com/asg017/sqlite-vec",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "embedded-and-extension-stores"
+    },
+    {
+      "kind": "map-only",
+      "id": "duckdb-vss",
+      "name": "DuckDB VSS extension",
+      "homepage": "https://duckdb.org/docs/stable/core_extensions/vss.html",
+      "links": {
+        "documentation": "https://duckdb.org/docs/stable/core_extensions/vss.html"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Experimental DuckDB extension for HNSW vector indexes and SQL similarity search, with important persistent-index recovery limits.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/duckdb/duckdb-vss",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "data-and-sql"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Two SQL statements install and load it: INSTALL vss; then LOAD vss;",
+          "url": "https://duckdb.org/docs/current/core_extensions/vss.html",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Creates HNSW indexes over fixed-size array columns and supports three distance metrics: L2 squared (the default), cosine distance and negative inner product.",
+          "url": "https://duckdb.org/docs/current/core_extensions/vss.html",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The extension is documented as experimental. HNSW indexes are limited to in-memory databases by default; experimental disk persistence exists but the docs warn that a crash can end in data loss or corruption.",
+          "url": "https://duckdb.org/docs/current/core_extensions/vss.html",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Only 32-bit FLOAT vectors are supported, the index must fit in RAM and does not count toward DuckDB's memory limit, and deletions are only marked, so index quality degrades over time.",
+          "url": "https://duckdb.org/docs/current/core_extensions/vss.html",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "embedded-and-extension-stores"
+    },
+    {
+      "kind": "map-only",
+      "id": "txtai",
+      "name": "txtai",
+      "homepage": "https://neuml.github.io/txtai/",
+      "links": {
+        "documentation": "https://neuml.github.io/txtai/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "A Python framework whose embeddings database combines sparse and dense vector indexes, graph networks and a relational database in one local component.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://neuml.github.io/txtai/",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The embeddings database combines vector indexes (sparse and dense), graph networks and relational databases, and can act as the knowledge source for language-model applications, agents and RAG.",
+          "url": "https://github.com/neuml/txtai",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "The documentation describes running it locally or scaling out with container orchestration, so there is no required hosted service.",
+          "url": "https://neuml.github.io/txtai/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "It is a Python framework; you supply the machine, the Python environment and any local models the workflow loads.",
+          "url": "https://github.com/neuml/txtai",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "embedded-and-extension-stores"
+    },
+    {
+      "kind": "map-only",
+      "id": "usearch",
+      "name": "USearch",
+      "homepage": "https://github.com/unum-cloud/usearch",
+      "links": {
+        "repository": "https://github.com/unum-cloud/usearch"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "A compact HNSW similarity-search engine with bindings for more than ten languages, small enough to embed in mobile apps, WebAssembly and SQLite.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/unum-cloud/usearch",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README reports roughly 3K lines of code against Faiss's 84K and a Python binding under 1 MB against roughly 10 MB, and claims up to 10x faster search.",
+          "url": "https://github.com/unum-cloud/usearch",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Python installation is pip install usearch.",
+          "url": "https://github.com/unum-cloud/usearch",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "It indexes vectors you supply; embedding models, storage and any serving layer are your responsibility.",
+          "url": "https://github.com/unum-cloud/usearch",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "embedded-and-extension-stores"
+    },
+    {
+      "kind": "map-only",
+      "id": "upstash-vector",
+      "name": "Upstash Vector",
+      "homepage": "https://upstash.com/docs/vector/overall/getstarted",
+      "links": {
+        "documentation": "https://upstash.com/docs/vector/overall/getstarted"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "A hosted serverless vector index with dense, sparse and hybrid index types, queried over REST or SDKs.",
+      "cost": "freemium",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://upstash.com/pricing/vector",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Free plan is listed at $0 per month with 10K daily queries and updates, 1 GB storage, up to 1,536 dimensions, a 200 million max vectors x dimensions figure and up to 100 namespaces.",
+          "url": "https://upstash.com/pricing/vector",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Create an Upstash account, then create an index by choosing a name, a region and an index type of Dense, Sparse or Hybrid; Dense is recommended for semantic search and Sparse for keyword search.",
+          "url": "https://upstash.com/docs/vector/overall/getstarted",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "No credit card is needed to start, but the FAQ states that once you enter a credit card the index is upgraded to the pay-as-you-go plan.",
+          "url": "https://upstash.com/pricing/vector",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "An Upstash account is required before an index can be created.",
+          "url": "https://upstash.com/docs/vector/overall/getstarted",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "hosted-vector-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "cloudflare-vectorize",
+      "name": "Cloudflare Vectorize",
+      "homepage": "https://developers.cloudflare.com/vectorize/",
+      "links": {
+        "documentation": "https://developers.cloudflare.com/vectorize/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "A vector database that runs beside Cloudflare Workers and is queried from a Worker or the API.",
+      "cost": "freemium",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://developers.cloudflare.com/vectorize/platform/pricing/",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Workers Free includes 30 million queried vector dimensions per month and 5 million stored vector dimensions.",
+          "url": "https://developers.cloudflare.com/vectorize/platform/pricing/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Workers Paid includes the first 50 million queried and 10 million stored dimensions monthly, then charges $0.01 per million queried dimensions and $0.05 per 100 million stored dimensions.",
+          "url": "https://developers.cloudflare.com/vectorize/platform/pricing/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "It is built around Cloudflare Workers, so a Cloudflare account and a Workers project are the entry point.",
+          "url": "https://developers.cloudflare.com/vectorize/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/opportunities/model-apis/cloudflare-workers-ai",
+        "/docs/tools/backend-data/cloudflare-d1"
+      ],
+      "track": "hosted-vector-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "vespa",
+      "name": "Vespa",
+      "homepage": "https://docs.vespa.ai/en/getting-started.html",
+      "links": {
+        "documentation": "https://docs.vespa.ai/en/getting-started.html"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "An Apache-2.0 search and serving engine that combines vector, lexical and structured search with machine-learned ranking in one query path.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/vespa-engine/vespa",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The project describes searching, making inferences in and organizing vectors, tensors, text and structured data at serving time, covering vector search, lexical search, hybrid search and machine-learned model evaluation.",
+          "url": "https://github.com/vespa-engine/vespa",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The local quick start needs Linux, macOS or Windows 10 Pro on x86_64 or arm64 with Podman Desktop or Docker Desktop, at least 4 GB of RAM allocated to the container runtime, and the Vespa CLI.",
+          "url": "https://docs.vespa.ai/en/vespa-quick-start.html",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "The quick start installs the Vespa CLI, targets a local deployment, starts a container exposing ports 8080 and 19071, deploys a sample application, feeds documents and runs queries.",
+          "url": "https://docs.vespa.ai/en/vespa-quick-start.html",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Vespa Cloud is a separate managed service; its free trial is a credit grant, stated as $300 in usage credits with no credit card required, and when credits run out the application stops rather than billing you.",
+          "url": "https://vespa.ai/free-trial/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "vector-databases"
+    },
+    {
+      "kind": "map-only",
+      "id": "infinity-infiniflow",
+      "name": "Infinity",
+      "homepage": "https://github.com/infiniflow/infinity",
+      "links": {
+        "repository": "https://github.com/infiniflow/infinity"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "An Apache-2.0 database from InfiniFlow that searches dense vectors, sparse vectors, tensors and full text in one hybrid query.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/infiniflow/infinity",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Provides hybrid search over dense vectors, sparse vectors, tensors (multi-vector) and full text, with rerankers including RRF, weighted sum and ColBERT.",
+          "url": "https://github.com/infiniflow/infinity",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Runs as a server from the infiniflow/infinity Docker image, or as an embedded Python module, with the client installed by pip install infinity-sdk.",
+          "url": "https://github.com/infiniflow/infinity",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply the embedding models and the documents; the database performs storage, search and fusion.",
+          "url": "https://github.com/infiniflow/infinity",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "vector-databases"
+    },
+    {
+      "kind": "map-only",
+      "id": "sentence-transformers",
+      "name": "Sentence Transformers",
+      "homepage": "https://www.sbert.net/",
+      "links": {
+        "documentation": "https://www.sbert.net/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "A Python library for computing and training embedding, reranker and sparse encoder models, maintained by Hugging Face after being created at UKP Lab.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/huggingface/sentence-transformers",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "machine-learning",
+        "model-customization"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Computes embeddings from text, images, audio or video and supports three model types: embedding models, reranker (cross-encoder) models and sparse encoder models, for uses such as semantic search, semantic textual similarity and paraphrase mining.",
+          "url": "https://www.sbert.net/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install -U sentence-transformers; the project recommends Python 3.10 or newer and PyTorch 1.11.0 or newer.",
+          "url": "https://www.sbert.net/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "It was created by UKP Lab and is maintained by Hugging Face.",
+          "url": "https://www.sbert.net/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "embedding-models-and-libraries"
+    },
+    {
+      "kind": "map-only",
+      "id": "bge-flagembedding",
+      "name": "BGE models (FlagEmbedding)",
+      "homepage": "https://github.com/FlagOpen/FlagEmbedding",
+      "links": {
+        "repository": "https://github.com/FlagOpen/FlagEmbedding"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "The Beijing Academy of Artificial Intelligence's toolkit and open-weight BGE embedding and reranker models for search and RAG.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/FlagOpen/FlagEmbedding",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The toolkit and models are MIT licensed, which the project describes as completely free for both academic and commercial use.",
+          "url": "https://github.com/FlagOpen/FlagEmbedding",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "BGE-M3 performs dense retrieval, sparse (lexical) retrieval and multi-vector ColBERT-style retrieval from one model, supports more than 100 working languages and accepts inputs up to 8,192 tokens.",
+          "url": "https://huggingface.co/BAAI/bge-m3",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "These are model weights and a toolkit, not a service: you supply the machine, the Python environment and the vector store that holds the output.",
+          "url": "https://github.com/FlagOpen/FlagEmbedding",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "embedding-models-and-libraries"
+    },
+    {
+      "kind": "map-only",
+      "id": "model2vec",
+      "name": "Model2Vec",
+      "homepage": "https://github.com/MinishLab/model2vec",
+      "links": {
+        "repository": "https://github.com/MinishLab/model2vec"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "A library that distills a sentence transformer into a small static embedding model that runs on CPU.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/MinishLab/model2vec",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "machine-learning",
+        "model-customization"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Distillation turns a sentence transformer into a static model in around 30 seconds on CPU with no training data required, reducing model size by up to a factor of 50 and running up to 500 times faster.",
+          "url": "https://github.com/MinishLab/model2vec",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The repository is MIT licensed, so the code and the distilled models can be used and redistributed without a separate agreement.",
+          "url": "https://github.com/MinishLab/model2vec",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "embedding-models-and-libraries"
+    },
+    {
+      "kind": "map-only",
+      "id": "opensearch-vector-search",
+      "name": "OpenSearch",
+      "homepage": "https://docs.opensearch.org/latest/vector-search/",
+      "summary": "Apache-2.0 search engine with k-NN vector fields and hybrid lexical-plus-vector queries, self-hosted.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://opensearch.org/faq/",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "rag-and-data",
+        "devops-deployment",
+        "data-and-sql"
+      ],
+      "track": "vector-databases",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/opensearch-project/OpenSearch",
+        "documentation": "https://docs.opensearch.org/latest/vector-search/"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Supports raw vector search and AI-powered methods such as semantic, hybrid, multimodal and neural sparse search, with lexical search and a search pipeline for hybrid search.",
+          "url": "https://docs.opensearch.org/latest/vector-search/",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "\"OpenSearch is a community-driven, Apache 2.0-licensed open source search and analytics suite\", created as \"a fork from the last Apache 2.0 version of Elasticsearch and Kibana\" after Elastic moved to non-open licences.",
+          "url": "https://opensearch.org/faq/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "\"The OpenSearch Project is a project of The Linux Foundation\", established as a Series of LF Projects, LLC — so governance sits with a foundation rather than a single vendor.",
+          "url": "https://opensearch.org/faq/",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "meilisearch",
+      "name": "Meilisearch",
+      "homepage": "https://www.meilisearch.com/",
+      "summary": "Search engine for apps and sites with typo-tolerant keyword search plus vector and hybrid search, self-hosted free or on Meilisearch Cloud.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://www.meilisearch.com/pricing",
+        "checked": "2026-09-25"
+      },
+      "costNote": "Self-hosting is free; Cloud has a 14-day trial with no card and plans from $20 a month.",
+      "openness": "open-source",
+      "license": "MIT AND BUSL-1.1",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://www.meilisearch.com/docs",
+        "pricing": "https://www.meilisearch.com/pricing",
+        "repository": "https://github.com/meilisearch/meilisearch"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "rag-and-data",
+        "web-development",
+        "data-and-sql"
+      ],
+      "track": "vector-databases",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Keyword search with typo tolerance and filters, plus vector and hybrid search, so one engine can serve both a site search box and the retrieval step of a RAG app.",
+          "url": "https://github.com/meilisearch/meilisearch",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "The MIT Community Edition includes full-text, semantic and hybrid search and allows commercial use; Enterprise Edition features such as sharding are BUSL-1.1 and need a commercial agreement for production.",
+          "url": "https://github.com/meilisearch/meilisearch",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 59404,
+        "evidence": {
+          "url": "https://github.com/meilisearch/meilisearch",
+          "checked": "2026-09-25"
+        }
+      }
+    },
+    {
+      "kind": "map-only",
+      "id": "lightrag",
+      "name": "LightRAG",
+      "homepage": "https://github.com/HKUDS/LightRAG",
+      "summary": "MIT-licensed graph RAG framework from HKU that extracts a knowledge graph from documents and retrieves over graph and vectors, with a web UI.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://github.com/HKUDS/LightRAG",
+        "checked": "2026-09-25"
+      },
+      "costNote": "The framework is free; indexing calls an LLM for every chunk, so hosted-model costs scale with the corpus.",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/HKUDS/LightRAG",
+        "changelog": "https://github.com/HKUDS/LightRAG/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "track": "graph-retrieval",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Builds a knowledge graph plus vector index from your documents and answers over both; a web UI inserts documents, runs queries and visualises the graph. It describes itself as an alternative to Microsoft GraphRAG.",
+          "url": "https://github.com/HKUDS/LightRAG",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Entity and relation extraction runs an LLM on every chunk; the README names Qwen3-30B-A3B-Instruct as a reasonable local minimum. The embedding model is fixed at indexing time, and changing it means re-embedding everything.",
+          "url": "https://github.com/HKUDS/LightRAG",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "The default in-memory stores are for testing only; for production the README recommends PostgreSQL, with MongoDB, OpenSearch, Neo4j, Milvus or Qdrant as options. Release v1.5.7 was published on 2026-09-02.",
+          "url": "https://github.com/HKUDS/LightRAG",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 39844,
+        "evidence": {
+          "url": "https://github.com/HKUDS/LightRAG",
+          "checked": "2026-09-25"
+        }
+      }
+    },
+    {
+      "kind": "map-only",
+      "id": "typesense",
+      "name": "Typesense",
+      "homepage": "https://typesense.org/",
+      "summary": "GPL-3.0 search server with typo-tolerant keyword search, vector and hybrid search, and conversational search with built-in RAG.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/typesense/typesense",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "GPL-3.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/typesense/typesense",
+        "documentation": "https://typesense.org/docs/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "rag-and-data",
+        "web-development"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Index embeddings from your own models for nearest-neighbour search, combine semantic and keyword search, or ask questions and get answers built from your indexed data.",
+          "url": "https://github.com/typesense/typesense",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "vector-databases"
+    },
+    {
+      "kind": "map-only",
+      "id": "zvec",
+      "name": "zvec (Alibaba)",
+      "homepage": "https://zvec.org/en/",
+      "summary": "Apache-2.0 vector database that runs inside your application process, with dense, sparse and hybrid search and SDKs for several languages.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/alibaba/zvec",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/alibaba/zvec",
+        "documentation": "https://zvec.org/en/docs/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Dense and sparse embeddings, multi-vector queries and hybrid search that fuses vectors, full text and filters in one query, with no server to run.",
+          "url": "https://github.com/alibaba/zvec",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install zvec or npm install @zvec/zvec; Go, Rust and Java SDKs are also published.",
+          "url": "https://github.com/alibaba/zvec",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "embedded-and-extension-stores"
+    },
+    {
+      "kind": "map-only",
+      "id": "seekdb",
+      "name": "seekdb (OceanBase)",
+      "homepage": "https://github.com/oceanbase/seekdb",
+      "summary": "Apache-2.0 MySQL-compatible database for agent data: vector, full-text and SQL filters in one query, embedded or as a server.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/oceanbase/seekdb",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/oceanbase/seekdb",
+        "documentation": "https://seekdb.ai"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "rag-and-data",
+        "ai-agents",
+        "data-and-sql"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Vector, full-text and scalar conditions in one SQL query, with full ACID and the MySQL protocol, plus fork-and-merge copies of the data for agents to experiment on.",
+          "url": "https://github.com/oceanbase/seekdb",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Try it with pip install -U pyseekdb, run the Docker image, or start a free seven-day cloud instance with one curl call and no signup.",
+          "url": "https://github.com/oceanbase/seekdb",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "vector-databases"
+    }
+  ],
+  "overview": [
+    "chroma",
+    "milvus",
+    "weaviate",
+    "pinecone",
+    "faiss",
+    "lancedb",
+    "sentence-transformers",
+    "opensearch-vector-search",
+    "sqlite-vec",
+    "vespa",
+    "typesense",
+    "meilisearch",
+    "bge-flagembedding",
+    "upstash-vector",
+    "cloudflare-vectorize",
+    "lightrag",
+    "usearch",
+    "txtai",
+    "infinity-infiniflow",
+    "model2vec"
+  ]
+}

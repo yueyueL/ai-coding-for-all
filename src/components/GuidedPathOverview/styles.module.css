@@ -1,0 +1,138 @@
+/* The full path's overview (src/components/GuidedPathOverview): the path's
+   scale and its one action as a band, then /learning's timeline at the
+   column's full width. No panel around it: the timeline is the page's
+   content, as it is on /learning. Tokens only. */
+
+.overview {
+  margin: var(--hub-space-5) 0 var(--hub-space-6);
+  /* The rail's nodes sit on the page's own ground. */
+  --timeline-bg: var(--hub-page-bg);
+}
+
+.title {
+  margin: 0 0 var(--hub-space-3);
+}
+
+/* The path's scale on the left, the action at the end of the same line — the
+   way a repository's About facts and its Code button share a header. It wraps
+   to two lines in a narrow column, the button under the facts. */
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hub-space-3) var(--hub-space-5);
+  padding: 0 0 var(--hub-space-4);
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+/* The steps read as /learning's: blue names, underlined on hover, in a list
+   whose shape already says they are links (the article's own links keep
+   their underline). */
+.rail a[data-guided-activity] {
+  text-decoration: none;
+}
+
+.rail a[data-guided-activity]:hover {
+  text-decoration: underline;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hub-space-1) var(--hub-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+}
+
+.facts li {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.glyph {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.12rem;
+  color: var(--hub-muted-text);
+}
+
+/* The site's one blue button, its one height (convention 3). */
+.overview a.resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 36px;
+  margin: 0;
+  white-space: normal;
+  text-align: start;
+  text-decoration: none;
+}
+
+@media (pointer: coarse) {
+  .overview a.resume {
+    min-height: 44px;
+  }
+}
+
+.count {
+  margin: var(--hub-space-2) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.rail {
+  margin-top: var(--hub-space-5);
+}
+
+.storageNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hub-space-2) var(--hub-space-4);
+  margin-top: var(--hub-space-4);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.storageNote p {
+  margin: 0;
+  max-width: 40rem;
+}
+
+.clear {
+  min-height: 36px;
+  padding: 0 var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  cursor: pointer;
+}
+
+.clear:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .clear {
+    min-height: 44px;
+  }
+}
+
+/* A phone: the button takes the line's width, under the facts. */
+@media (max-width: 600px) {
+  .overview a.resume {
+    width: 100%;
+    justify-content: center;
+  }
+}

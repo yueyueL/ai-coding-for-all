@@ -1,0 +1,595 @@
+.main {
+  background: var(--ifm-background-color);
+}
+
+/* The header is the site's PageHeader inside PageFrame (round 3); the
+   sections below share its left edge. */
+.content {
+  min-width: 0;
+}
+
+/* The header's hairline already opens the page: the first section starts
+   at the header's own spacing. */
+.content > .section:first-child {
+  padding-top: 0;
+}
+
+.section {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--hub-border-muted);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.section:last-child {
+  border-bottom: 0;
+}
+
+.section > h2 {
+  margin-bottom: 0.45rem;
+}
+
+.sectionIntro {
+  max-width: 720px;
+  margin-bottom: 1.25rem;
+  color: var(--hub-muted-text);
+}
+
+.chatChooser {
+  margin-bottom: 1.25rem;
+}
+
+.chatChooser > p {
+  margin: 0;
+}
+
+.chatChooserLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
+
+.chatChooserLink > span {
+  margin-left: .25em;
+}
+
+.linkGroup,
+.chipList,
+.materialList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facetGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.facetGrid h3 {
+  margin-bottom: 0.65rem;
+  font-size: 1.1rem;
+}
+
+.facetHint {
+  margin: -0.25rem 0 0.65rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+}
+
+/* Custom pages are outside .markdown, so the global "no color-only links"
+   rule does not reach them (WCAG 1.4.1). Measured 1.17:1 between this link
+   and its surrounding text before the underline. */
+.facetHint a {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+/* A form label that reads as a section heading without being one: the four
+   navigator filters were wrapped in <h3> elements, which skipped h1 -> h3 and
+   put four "questions" in the heading outline with no parent. */
+.navLabel {
+  display: block;
+  margin-bottom: 0.65rem;
+  color: var(--ifm-font-color-base);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: var(--ifm-heading-line-height);
+}
+
+.linkGroup {
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-surface-color);
+}
+
+.linkGroup li:first-child > a {
+  border-radius: var(--ifm-global-radius) var(--ifm-global-radius) 0 0;
+}
+
+.linkGroup li:last-child > a {
+  border-radius: 0 0 var(--ifm-global-radius) var(--ifm-global-radius);
+}
+
+.linkGroup li:only-child > a {
+  border-radius: var(--ifm-global-radius);
+}
+
+.linkGroup li + li {
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+/* The label and its count sit on one row and wrap to two rather than pushing
+   the page sideways: at 200% text zoom on a 320px viewport these rows measured
+   403px and scrolled the whole /materials document 133px horizontally
+   (SC 1.4.4, measured 2026-07-28). */
+.linkGroup a {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.65rem 0.85rem;
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* The label gives way first: it wraps inside itself beside its count, and
+   only a row too narrow for 8rem of label (200% text on a phone) puts the
+   count under it (round 3 refinement: "Do it — exercises, notebooks,
+   tools" dropped "127 pages →" to a line of its own in a 396px column). */
+.linkGroup a > span:first-child {
+  flex: 1 1 min(8rem, 100%);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Label on the left, then how many pages are behind the link, then the arrow.
+   The count keeps its unit word ("259 pages") rather than a bare number in
+   parentheses: it costs one word and it reads correctly in a screen reader
+   without a visually-hidden label or an aria-label that would fight the
+   visible text. */
+.facetMeta {
+  display: flex;
+  max-width: 100%;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.facetCount {
+  color: var(--hub-muted-text);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.linkGroup a:hover,
+.linkGroup a:focus-visible {
+  background: var(--hub-accent-muted);
+  color: var(--ifm-color-primary-darkest);
+  text-decoration: none;
+}
+
+.linkGroup a:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+}
+
+/* The muted grey is AA against the resting background but not against the
+   lighter hover background in dark mode (measured ~3.6:1, under the 4.5:1 this
+   13px text needs), so on hover the count takes the link's own hover colour,
+   which is already checked. */
+.linkGroup a:hover .facetCount,
+.linkGroup a:focus-visible .facetCount {
+  color: inherit;
+}
+
+[data-theme='dark'] .linkGroup a:hover,
+[data-theme='dark'] .linkGroup a:focus-visible {
+  color: var(--ifm-color-primary-lightest);
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* At 200% text zoom on a 320px viewport the longest chip ("Women &
+   underrepresented groups · 10 pages") measured 403px and pushed /materials
+   into horizontal scrolling (SC 1.4.4 Resize Text) — the same failure, and the
+   same fix, as the footer links at custom.css:137-144. An inline-flex row will
+   not break internally, so the chip is allowed to wrap onto a second line and
+   capped at the container width. Measured 2026-07-28. */
+.chipList a {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.5rem 0.85rem;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Same idea as .facetCount, on a pill: the number tells you how big the slice
+   is before you click. It inherits colour on hover for the same contrast
+   reason, and keeps its unit word so it reads correctly on its own. */
+.chipCount {
+  margin-left: 0.45rem;
+  color: var(--hub-muted-text);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.chipList a:hover .chipCount,
+.chipList a:focus-visible .chipCount {
+  color: inherit;
+}
+
+.chipList a:hover,
+.chipList a:focus-visible {
+  border-color: var(--ifm-color-primary);
+  background: var(--hub-accent-muted);
+  color: var(--ifm-color-primary-darkest);
+  text-decoration: none;
+}
+
+.chipList a:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+}
+
+[data-theme='dark'] .chipList a:hover,
+[data-theme='dark'] .chipList a:focus-visible {
+  color: var(--ifm-color-primary-lightest);
+}
+
+.materialCount {
+  color: var(--hub-muted-text);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Sentence-length group headings on the navigator. */
+.resultGroupHeading {
+  margin: 1.35rem 0 0.4rem;
+  color: var(--ifm-font-color-base);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* The navigator's "start here" answer keeps the 4px primary inline-start
+   border, because it IS the answer. That token was being spent on 537 panels
+   site-wide of which 24 were a recommendation (measured 2026-07-28); the
+   evidence panel, the related-learning box, the guided-path progress box and
+   the homepage trust note have all given it up. What is left wearing it is the
+   docs "Short answer" and this — the two places on the site that say "start
+   here". Neither renders at rest: this one appears only once a reader has
+   chosen a language or a filter, so it costs nothing on an unfiltered page. */
+.recommendation {
+  margin: 1rem 0 1.35rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--hub-border);
+  border-inline-start: 4px solid var(--ifm-color-primary);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+}
+
+.recommendation > h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1.2rem;
+}
+
+.recommendation > p {
+  max-width: 76ch;
+}
+
+.decisionNote {
+  max-width: 76ch;
+  margin-top: 1rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+}
+
+/* The navigator inventories are native disclosures so their full lists remain
+   available without JavaScript. Give the summary the same visible control
+   boundary and 44px target as the filters instead of relying on a browser's
+   small default disclosure marker. */
+.catalogDetails {
+  margin-top: 1rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-surface-color);
+}
+
+.catalogDetails > summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.65rem 0.85rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.catalogDetails > summary:hover,
+.catalogDetails > summary:focus-visible {
+  background: var(--hub-accent-muted);
+}
+
+.catalogDetails > summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+}
+
+.catalogDetails[open] > summary {
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.catalogDetails > .materialList {
+  padding: 0 0.85rem;
+}
+
+.materialList li {
+  display: flex;
+  min-height: 56px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55rem 1rem;
+  padding: 0.75rem 0;
+}
+
+.materialList li + li {
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.materialList a {
+  font-weight: 600;
+}
+
+.materialSummary {
+  display: flex;
+  min-width: min(100%, 30rem);
+  flex: 1 1 30rem;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.materialDescription {
+  max-width: 70ch;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+  line-height: 1.45;
+}
+
+.materialMeta {
+  display: flex;
+  max-width: 100%;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem 0.65rem;
+}
+
+.materialBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Badges wrap rather than clip: the longest one is a full sentence ("Check
+   current intake on the official page"), which at 200% zoom on a 320px
+   viewport measured 493px and scrolled the whole document sideways
+   (SC 1.4.4). */
+.materialBadge {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--ifm-background-surface-color);
+  color: var(--hub-muted-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.materialChecked {
+  color: var(--hub-muted-text);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Every value in this meta column is prose, not the one-word `language:` tag
+   .materialLanguage was first written for. Clipping them hid the facts these
+   pages exist to state, and with no title attribute and no hover on a phone
+   the hidden half was simply unreachable: 11 of 84 regions and 8 of 9
+   deadlines were cut mid-sentence, and .materialLanguage, missed by that
+   first fix, cut 8 of 14 results at 360px and 320px — worst case 299px shown
+   of 648px, "English + 13 or more languages (Spanish, French, Arabic, ...)"
+   rendered as "English + 13 or more lang…", 54% of the answer hidden.
+   They wrap. Do not put white-space: nowrap or text-overflow: ellipsis back
+   on any of them.
+   Left-aligned even in the right-hand meta column: a short value ("Global",
+   "English") still hugs the right edge because the flex item is
+   content-sized, while a 141-character eligibility note wraps into readable
+   lines. */
+.materialLanguage,
+.materialRegion {
+  max-width: 100%;
+  color: var(--hub-muted-text);
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.materialDeadline {
+  flex: 1 1 100%;
+  margin: 0.2rem 0 0;
+  color: var(--hub-muted-text);
+  font-size: 0.8rem;
+}
+
+/* Four facet lists (level, cost, format, maker): two by two from 700px up.
+   Three across from 1000px left "Browse by who made it" alone on a second
+   row with 820px empty beside it. Each facet takes three rows it shares with
+   its neighbour (title, description, list), so the two lists of a row start
+   level whether or not a facet has a description: "Find your level" has
+   none, and its list sat 52px above the cost list beside it. */
+@media (min-width: 700px) {
+  .facetGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2rem;
+  }
+
+  .facetGrid > * {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .facetGrid > * > :last-child {
+    grid-row: 3;
+    align-self: start;
+  }
+}
+
+@media (max-width: 699px) {
+  .materialMeta {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* --hub-control-border, not Infima's --ifm-color-emphasis-300: the latter is
+   #dadde1 in light mode, i.e. a 1.36:1 boundary on a white control on a white
+   page — the only thing marking these as controls (SC 1.4.11 needs 3:1).
+   font-size 1rem also stops mobile Safari from zooming the viewport when the
+   control takes focus, and 44px matches every other control on the site. */
+.navControl {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font-size: 1rem;
+}
+
+.navControl:focus {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--hub-shadow-focus);
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Available to assistive technology, out of the visual layout. Used for the
+   navigator's result-count status message, whose number is already visible in
+   the results heading. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* An empty Navigator result keeps a short route back into the same search.
+   Native anchors retain their complete query in a separate tab and without
+   scripting; wrapping text stays readable on narrow phones. */
+.emptyRecovery {
+  margin: 1rem 0;
+  font-size: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+}
+
+.emptyRecovery h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.emptyRecovery p {
+  margin-bottom: 0.75rem;
+}
+
+.recoveryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recoveryLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.emptyRecovery .recoveryReset {
+  margin: 0.75rem 0 0;
+}
+
+.recoveryReset a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+/* A Navigator moves focus to its results heading after a choice, so a
+   screen reader hears the results. The ring is for the keyboard only
+   (round 3): on every click and tap it drew a square blue box past the
+   column's edge. */
+.resultsHeading:focus {
+  outline: none;
+}
+
+.resultsHeading:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 0.2em;
+}
+
+@media (max-width: 767px) {
+  select.navControl {
+    height: max(44px, 2.75rem);
+  }
+}

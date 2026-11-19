@@ -1,0 +1,1569 @@
+{
+  "key": "agent-sandboxes-code-execution",
+  "label": "Sandboxes for agents & generated code",
+  "group": "ai-application-stack",
+  "intents": {
+    "note": "Grouped by what you are isolating. A sandbox narrows what code can reach; it is not a complete security boundary on its own, so read what each one restricts.",
+    "restLabel": "Other sandboxes",
+    "groups": [
+      {
+        "key": "coding-agent",
+        "question": "Keep a coding agent you run away from your real files and network",
+        "hint": "Containers, devcontainers and process sandboxes for Claude Code and similar agents.",
+        "match": {
+          "track": [
+            "coding-agent-containment"
+          ]
+        },
+        "starts": [
+          "anthropic-sandbox-runtime",
+          "container-use"
+        ]
+      },
+      {
+        "key": "mcp-servers",
+        "question": "Run MCP servers in isolation",
+        "hint": "Each server in its own container with limited network and file access.",
+        "match": {
+          "track": [
+            "mcp-server-isolation"
+          ]
+        },
+        "starts": [
+          "toolhive"
+        ]
+      },
+      {
+        "key": "self-hosted",
+        "question": "Run model-generated code on machines you control",
+        "hint": "Libraries and servers that execute code from your app’s agent in a sandbox you host.",
+        "match": {
+          "track": [
+            "self-hosted-sandboxes"
+          ]
+        },
+        "starts": [
+          "llm-sandbox"
+        ]
+      },
+      {
+        "key": "hosted",
+        "question": "Run model-generated code in a hosted sandbox",
+        "hint": "Managed sandboxes you call from your app, billed by use.",
+        "match": {
+          "track": [
+            "hosted-sandboxes"
+          ]
+        },
+        "starts": [
+          "e2b"
+        ]
+      },
+      {
+        "key": "primitives",
+        "question": "Understand the isolation layers other sandboxes build on",
+        "hint": "MicroVMs and application kernels, for readers building or auditing a sandbox.",
+        "match": {
+          "track": [
+            "isolation-primitives"
+          ]
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "amazon-bedrock-agentcore",
+      "name": "Amazon Bedrock AgentCore",
+      "homepage": "https://aws.amazon.com/bedrock/agentcore/",
+      "summary": "Usage-priced AWS platform for operating model-agnostic agents with managed runtime, memory, gateways, sandboxes, evaluation, and observability.",
+      "cost": "paid",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://aws.amazon.com/bedrock/agentcore/pricing/",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/",
+        "pricing": "https://aws.amazon.com/bedrock/agentcore/pricing/"
+      },
+      "linksChecked": "2026-08-10",
+      "sharesDomainWith": [
+        "map-only:amazon-bedrock"
+      ],
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Use requires an AWS account with valid payment method, IAM permission, a supported region and component, and any applicable model, identity-provider, storage, network or third-party service access.",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Choose the needed AgentCore components, configure IAM and networking, deploy or connect agent code and tools, and monitor each resource's usage, security, retention and dependent-service charges.",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The modular platform provides managed Runtime, Memory, Gateway, Identity, Browser, Code Interpreter, Evaluations, Registry and observability for agents using different models and frameworks.",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Agent code, integrations and IAM configuration are required. Models, ECR, S3, networking, identity providers, payment services and external tools retain separate accounts, terms, regions and charges.",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Runtime, Browser and Code Interpreter meter CPU and memory, with dependent AWS charges separate. External integrations can add provider fees, and customers remain responsible for data and security controls.",
+          "url": "https://aws.amazon.com/bedrock/agentcore/pricing/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "AgentCore is standing with no application deadline. Component meters, allowances, previews, regions and capabilities can change independently, so current documentation and pricing must be checked.",
+          "url": "https://aws.amazon.com/bedrock/agentcore/pricing/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Availability is component- and AWS-Region-specific. Connected models, identity providers, tools and storage can process data in different regions and remain subject to their own regional terms.",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "hosted-sandboxes"
+    },
+    {
+      "kind": "map-only",
+      "id": "cloudflare-sandbox-sdk",
+      "name": "Cloudflare Sandbox SDK",
+      "homepage": "https://developers.cloudflare.com/sandbox/",
+      "summary": "Apache-2.0 TypeScript SDK for executing code in Cloudflare-hosted VM-isolated containers through Workers and Durable Objects, with metered runtime charges.",
+      "cost": "paid",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://developers.cloudflare.com/sandbox/platform/pricing/",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "check",
+      "lifecycleNote": "Sandbox SDK 1.0 is the current version, and its containers use the Durable Object scheduling policy, which is in public beta. Sandbox SDK 0.x receives only bug and security fixes until 31 December 2026. Moving a class to 1.0 is a one-way switch, so recheck the package, container image and API pages before implementation.",
+      "lifecycleEvidence": {
+        "url": "https://developers.cloudflare.com/sandbox/sdk/migrate/",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://developers.cloudflare.com/sandbox/",
+        "pricing": "https://developers.cloudflare.com/sandbox/platform/pricing/",
+        "repository": "https://github.com/cloudflare/sandbox-sdk",
+        "security": "https://developers.cloudflare.com/sandbox/concepts/security/",
+        "changelog": "https://developers.cloudflare.com/changelog/post/2026-06-09-deprecating-sandbox-sdk-features/"
+      },
+      "linksChecked": "2026-08-10",
+      "sharesDomainWith": [
+        "/docs/opportunities/model-apis/cloudflare-workers-ai",
+        "/docs/tools/backend-data/cloudflare-d1",
+        "map-only:cloudflare-vectorize"
+      ],
+      "topics": [
+        "ai-agents",
+        "devops-deployment",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Hosted Sandbox is available on Workers Paid. Development needs a Cloudflare account, Node.js and Wrangler, Docker for image builds, an appropriate instance configuration and compatible SDK-package and container-image versions.",
+          "url": "https://developers.cloudflare.com/sandbox/get-started/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Create a Worker from the Sandbox template, export the Sandbox Durable Object, configure the binding and Dockerfile, authenticate Wrangler and deploy. There is no selection application, award or cohort enrollment.",
+          "url": "https://developers.cloudflare.com/sandbox/get-started/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The SDK provides VM-isolated Linux execution, commands, files, processes, code interpreters, sessions, terminals, tunnels, file watching and optional S3-compatible mounts or R2-backed backups from Workers applications.",
+          "url": "https://developers.cloudflare.com/sandbox/api/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Runtime state is ephemeral: after the default idle stop or explicit destruction, files, processes, shell state and interpreter contexts are deleted. Persistent object-storage mounts and backups must be configured separately.",
+          "url": "https://developers.cloudflare.com/sandbox/concepts/sandboxes/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Separate VMs isolate sandboxes, but sessions inside one sandbox share files, processes and localhost. Developers must add authentication, authorization, input validation and rate limits and protect public URLs and credentials.",
+          "url": "https://developers.cloudflare.com/sandbox/concepts/security/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "No enrollment deadline is published. Sandbox SDK 1.0 is the current version; 0.x receives only bug and security fixes until 31 December 2026, and its HTTP and WebSocket transports and other features are deprecated, so migration guidance is version-sensitive.",
+          "url": "https://developers.cloudflare.com/sandbox/sdk/migrate/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "No universal country list is published. Cloudflare account, Workers Paid and container placement availability, export controls, egress region, object-storage provider and connected API terms can independently limit use.",
+          "url": "https://www.cloudflare.com/terms/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "hosted-sandboxes"
+    },
+    {
+      "kind": "map-only",
+      "id": "daytona",
+      "name": "Daytona",
+      "homepage": "https://www.daytona.io/docs/en/sandboxes/",
+      "summary": "Hosted container, VM, Windows and GPU sandboxes for agent code execution, with SDK lifecycle controls and usage-based resource billing.",
+      "cost": "free-tier",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://www.daytona.io/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://www.daytona.io/docs/en/sandboxes/",
+        "pricing": "https://www.daytona.io/pricing",
+        "privacy": "https://www.daytona.io/privacy-policy",
+        "security": "https://www.daytona.io/docs/en/network-limits/"
+      },
+      "topics": [
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "sharesDomainWith": [
+        "map-only:daytona-startup-grid"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The public page advertises an introductory compute allowance and five included storage GiB before metered use.",
+          "url": "https://www.daytona.io/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Sandboxes expose dedicated kernels, filesystems, networks and configurable CPU, memory, disk or GPU resources.",
+          "url": "https://www.daytona.io/docs/en/sandboxes/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Usage is billed by reserved resource and lifecycle state; stopped resources can continue incurring storage charges.",
+          "url": "https://www.daytona.io/docs/billing",
+          "checked": "2026-08-12"
+        }
+      ],
+      "linksChecked": "2026-08-19",
+      "track": "hosted-sandboxes"
+    },
+    {
+      "kind": "map-only",
+      "id": "docker-mcp-catalog-and-toolkit",
+      "name": "Docker MCP Catalog and Toolkit",
+      "homepage": "https://www.docker.com/products/mcp-catalog-and-toolkit/",
+      "summary": "Beta Docker Desktop and CLI stack for discovering and running local or remote MCP servers through catalogs, profiles and an isolation-focused gateway.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://docs.docker.com/subscription/desktop-license/",
+        "checked": "2026-08-10"
+      },
+      "deployment": "hybrid",
+      "lifecycle": "check",
+      "lifecycleNote": "MCP Toolkit remains beta and the current interface documentation targets Docker Desktop 4.62 and later. Recheck version requirements, security defaults and licensing before deployment.",
+      "lifecycleEvidence": {
+        "url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/",
+        "repository": "https://github.com/docker/mcp-gateway",
+        "pricing": "https://docs.docker.com/subscription/desktop-license/",
+        "security": "https://github.com/docker/mcp-gateway/blob/main/docs/security.md"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Desktop UI requires version 4.62+ with MCP Toolkit beta enabled and a compatible client. Desktop is free only for personal, education, non-commercial OSS and small-business use below both licence thresholds.",
+          "url": "https://docs.docker.com/subscription/desktop-license/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Enable Toolkit, create a profile, choose catalog servers and connect an MCP client; there is no selection or enrollment. Individual servers can require OAuth, API keys, provider accounts or subscriptions.",
+          "url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Catalogs, profiles and the Gateway centralize server discovery, lifecycle, configuration, credentials and client routing. Local servers run as containers; catalog entries can also point to provider-hosted remote services.",
+          "url": "https://www.docker.com/products/mcp-catalog-and-toolkit/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Local use needs Docker Desktop or Engine, a supported machine, image downloads, disk and memory, and an MCP client. Servers may need explicit mounts, network access, OAuth grants, API keys and external service access.",
+          "url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Local servers default to 1 CPU, 2 GB memory and no host files until mounts are granted. Docker-built mcp/ images are signed with SBOMs, but enabled tools, remote services, permissions, data flows and server licences still need review.",
+          "url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "No enrollment deadline is published. Toolkit is an active beta whose UI, version floor, catalog contents and security behavior can change; the open-source Gateway remains active but does not make beta interfaces stable.",
+          "url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The public product page states no country gate. Actual access depends on Docker Desktop OS and hardware support, Docker licensing, Docker Hub availability and each remote server, OAuth provider or client region.",
+          "url": "https://www.docker.com/products/mcp-catalog-and-toolkit/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "sharesDomainWith": "map-only:docker-sponsored-open-source-program",
+      "track": "mcp-server-isolation"
+    },
+    {
+      "kind": "map-only",
+      "id": "e2b",
+      "landmark": "Code a model writes runs on E2B's hosted Linux machines rather than yours, driven from Apache-2.0 SDKs; usage is metered.",
+      "name": "E2B",
+      "homepage": "https://e2b.dev/docs",
+      "summary": "Apache-2.0 SDKs and hosted isolated Linux sandboxes for running agent-generated code with metered CPU, memory and session capacity.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://e2b.dev/pricing",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "repository": "https://github.com/e2b-dev/E2B"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "sharesDomainWith": [
+        "map-only:e2b-for-research"
+      ],
+      "track": "hosted-sandboxes",
+      "recommendedFor": "App builders who must run model-written code without running it locally",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "modal-sandboxes",
+      "name": "Modal Sandboxes",
+      "homepage": "https://modal.com/docs/guide/sandbox-resources",
+      "summary": "Proprietary hosted isolated containers for arbitrary, untrusted or agent-generated code, billed by resource use after monthly workspace credits.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://modal.com/pricing",
+        "checked": "2026-11-11"
+      },
+      "sharesDomainWith": [
+        "/docs/opportunities/cloud-compute/modal",
+        "map-only:modal-academic-credits",
+        "map-only:modal-for-startups"
+      ],
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "check",
+      "lifecycleNote": "Sandbox resource, snapshot and billing behavior is versioned and fast-moving; current snapshot retention is product-specific.",
+      "lifecycleEvidence": {
+        "url": "https://modal.com/docs/guide/sandbox-snapshots",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://modal.com/docs/guide/sandboxes",
+        "pricing": "https://modal.com/pricing",
+        "security": "https://modal.com/docs/guide/security",
+        "privacy": "https://modal.com/legal/privacy-policy"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-agents",
+        "devops-deployment",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "testing-with-ai",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "A Modal workspace on Starter or another plan; Starter includes $30 monthly compute credits, 3 seats, 100 containers and 10-GPU concurrency.",
+          "url": "https://modal.com/pricing",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Create a workspace, add the required payment method, install the Modal client and create Sandboxes through the API with user-selected image, resources and permissions.",
+          "url": "https://modal.com/docs/guide/billing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Hosted isolated containers run arbitrary or model-generated code, commands, git checkouts and tests with configurable files, networking, resources and snapshots.",
+          "url": "https://modal.com/docs/guide/sandboxes",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply code, images, secrets, target authorization and budgets. CPU/memory is billed per second using the greater of requested and actual usage; GPU has separate rates.",
+          "url": "https://modal.com/docs/guide/sandbox-resources",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Treat untrusted execution as shared responsibility: review network/secret access, dependencies, persistence and outputs. Modal uses gVisor but does not guarantee risk-free execution.",
+          "url": "https://modal.com/docs/guide/security",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Starter credits recur monthly. Default Sandbox run time and snapshot lifetime are configurable within current limits; memory snapshots retain 7 days and filesystem/directory snapshots normally 30.",
+          "url": "https://modal.com/docs/guide/sandbox-snapshots",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "Region selection is a separately priced platform feature; service, hardware and legal availability vary and no universal country entitlement is claimed.",
+          "url": "https://modal.com/pricing",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "hosted-sandboxes"
+    },
+    {
+      "kind": "map-only",
+      "id": "container-use",
+      "name": "Container Use",
+      "homepage": "https://container-use.com/",
+      "summary": "Apache-2.0 MCP server that gives coding agents throwaway containers and git branches so parallel runs stay off your working tree.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/dagger/container-use/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "The repository carries an experimental stability badge and says the project is in early development; the newest tagged release is v0.4.2 from August 2025, although commits continue on the main branch.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/dagger/container-use/releases",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://container-use.com/quickstart",
+        "repository": "https://github.com/dagger/container-use"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-agents",
+        "ai-safety-security",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Apache-2.0 binary installs from Homebrew, a shell script or source and works with any MCP-compatible agent, including Claude Code, Cursor, Goose and VSCode. No Dagger account is described in the quickstart.",
+          "url": "https://container-use.com/quickstart",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Run `brew install dagger/tap/container-use` or the install script, check `container-use version`, then register it as an MCP server, for example `claude mcp add container-use -- container-use stdio`.",
+          "url": "https://container-use.com/quickstart",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Each agent run gets its own container and git branch built on Dagger and git worktrees, with the commands and file changes visible in real time and reviewable as an ordinary diff before anything merges.",
+          "url": "https://container-use.com/introduction",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The quickstart requires Docker and Git installed before starting, plus local disk and CPU for the containers. Container Use performs no inference itself, so the agent's own model access and cost still apply.",
+          "url": "https://container-use.com/quickstart",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The project is labelled experimental and in early development, so interfaces can break between commits. Container images, installed packages and any MCP-connected agent keep their own licences and terms.",
+          "url": "https://github.com/dagger/container-use",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "coding-agent-containment"
+    },
+    {
+      "kind": "map-only",
+      "id": "docker-sandboxes-sbx",
+      "name": "Docker Sandboxes (sbx)",
+      "homepage": "https://docs.docker.com/ai/sandboxes/",
+      "links": {
+        "documentation": "https://docs.docker.com/ai/sandboxes/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Docker Sandboxes is a command-line tool, sbx, that runs an AI coding agent inside a microVM with its own Docker daemon, file system, and network.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://docs.docker.com/ai/sandboxes/",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "ai-safety-security",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "\"Docker Sandboxes run AI coding agents in isolated microVM sandboxes. Each sandbox gets its own Docker daemon, filesystem, and network.\" The comparison table rates the isolation as \"Full (hypervisor)\".",
+          "url": "https://docs.docker.com/ai/sandboxes/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "macOS Sonoma 14 or later on Apple silicon, Windows 11 with the Windows Hypervisor Platform enabled, or Ubuntu 24.04 or later with KVM. \"You don't need Docker Desktop or Docker Engine to use `sbx`.\"",
+          "url": "https://docs.docker.com/ai/sandboxes/install/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `brew trust docker/tap` then `brew install docker/tap/sbx` on macOS, `winget install -h Docker.sbx` on Windows, or the apt package or a binary download on Linux. There is no application or approval step.",
+          "url": "https://docs.docker.com/ai/sandboxes/install/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The CLI is free including for commercial work, but organization governance features require a separate paid subscription. All outbound TCP traffic from the sandbox routes through a proxy on the host, where policies are enforced.",
+          "url": "https://docs.docker.com/ai/sandboxes/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "coding-agent-containment",
+      "sharesDomainWith": [
+        "map-only:docker",
+        "map-only:docker-docs"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "vercel-sandbox",
+      "name": "Vercel Sandbox",
+      "homepage": "https://vercel.com/docs/sandbox",
+      "summary": "Vercel Sandbox runs arbitrary or agent-generated code in ephemeral Linux microVMs, driven from a JavaScript or Python SDK or the CLI.",
+      "cost": "freemium",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://vercel.com/docs/sandbox/pricing",
+        "checked": "2026-08-27"
+      },
+      "topics": [
+        "ai-agents",
+        "devops-deployment",
+        "ai-safety-security"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "\"Each sandbox runs in a secure Firecracker microVM with its own filesystem and network. Run untrusted code without affecting production.\" Sandboxes support system-privileged processes, snapshots, and per-agent Linux users.",
+          "url": "https://vercel.com/docs/sandbox",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Hobby plan includes, per billing cycle at no cost: 5 hours Active CPU, 420 GB-hours provisioned memory, 5,000 sandbox creations, 20 GB data transfer, 10 concurrent sandboxes, and a 45-minute maximum runtime.",
+          "url": "https://vercel.com/docs/sandbox/pricing",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "\"Once you exceed the quotas, sandbox creation is paused until 30 days have passed since you first used the feature\" and you \"will not be charged\" for extra usage on Hobby. Pro usage is charged against a $20/month credit and then billed at metered rates.",
+          "url": "https://vercel.com/docs/sandbox/pricing",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "region",
+          "value": "\"Currently, Vercel Sandbox is only available in the `iad1` region.\"",
+          "url": "https://vercel.com/docs/sandbox/pricing",
+          "checked": "2026-08-27"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/tools/hosting-deployment/vercel",
+        "map-only:vercel-ai-gateway",
+        "map-only:vercel-ai-sdk"
+      ],
+      "links": {
+        "documentation": "https://vercel.com/docs/sandbox"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "hosted-sandboxes"
+    },
+    {
+      "kind": "map-only",
+      "id": "microsandbox",
+      "name": "microsandbox",
+      "homepage": "https://github.com/superradcompany/microsandbox",
+      "summary": "microsandbox is a self-hosted runtime and library that boots a microVM with its own kernel for each sandbox, with SDKs so code can start one directly.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/microsandbox/microsandbox",
+        "checked": "2026-08-27"
+      },
+      "topics": [
+        "ai-agents",
+        "ai-safety-security",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The project describes itself as an \"easy, fast, local-first microVM runtime and library\" giving \"Hardware-level isolation with microVM technology,\" with \"No setup server. No long-running daemon.\"",
+          "url": "https://github.com/microsandbox/microsandbox",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Apple silicon on macOS, KVM enabled on Linux, or the Windows Hypervisor Platform enabled on Windows. Windows support is marked preview.",
+          "url": "https://github.com/superradcompany/microsandbox",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "\"Microsandbox is still beta software. Expect breaking changes, missing features, and rough edges.\"",
+          "url": "https://github.com/superradcompany/microsandbox",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "The open source runtime is installed and run locally. Separately, the microsandbox.dev site advertises a hosted service in \"private beta. access is by request\" where \"every sandbox is a small computer, billed for the time it actually runs\" — that hosted service is not free.",
+          "url": "https://microsandbox.dev/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "links": {
+        "documentation": "https://github.com/superradcompany/microsandbox"
+      },
+      "linksChecked": "2026-11-11",
+      "track": "self-hosted-sandboxes"
+    },
+    {
+      "kind": "map-only",
+      "id": "alibaba-opensandbox",
+      "name": "OpenSandbox (Agentic AI Foundation, formerly Alibaba)",
+      "homepage": "https://github.com/opensandbox-group/OpenSandbox",
+      "links": {
+        "repository": "https://github.com/opensandbox-group/OpenSandbox"
+      },
+      "linksChecked": "2026-11-11",
+      "summary": "OpenSandbox is a sandbox platform for AI applications with a unified sandbox API, SDKs in five languages, and Docker or Kubernetes runtimes.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/alibaba/OpenSandbox",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "ai-safety-security",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It \"supports secure container runtimes like gVisor, Kata Containers, and Firecracker microVM for enhanced isolation between sandbox workloads and the host,\" and covers coding agents, GUI agents, agent evaluation, and RL training.",
+          "url": "https://github.com/alibaba/OpenSandbox",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "SDKs are published for Python, Java/Kotlin, JavaScript/TypeScript, C#/.NET, and Go against one sandbox API, so the same code runs against a local Docker runtime or a Kubernetes cluster.",
+          "url": "https://github.com/alibaba/OpenSandbox",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Docker is required to run it locally, plus Python 3.10 or later for the examples and local runtime. Stronger isolation runtimes such as gVisor or Kata must be installed and configured separately.",
+          "url": "https://github.com/alibaba/OpenSandbox",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "self-hosted-sandboxes"
+    },
+    {
+      "kind": "map-only",
+      "id": "aio-sandbox",
+      "name": "AIO Sandbox",
+      "homepage": "https://github.com/agent-infra/sandbox",
+      "links": {
+        "repository": "https://github.com/agent-infra/sandbox"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "AIO Sandbox packs a browser, shell, file system, Jupyter, MCP and VS Code Server.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/agent-infra/sandbox/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "\"All-in-One Sandbox for AI Agents that combines Browser, Shell, File, MCP and VSCode Server in a single Docker container,\" reachable through one API or SDK.",
+          "url": "https://github.com/agent-infra/sandbox",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Run it with `docker run --security-opt seccomp=unconfined --rm -it -e SANDBOX_API_KEY=your-secret-key -p 127.0.0.1:8080:8080 ghcr.io/agent-infra/sandbox:latest`.",
+          "url": "https://github.com/agent-infra/sandbox",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The documented run commands pass `--security-opt seccomp=unconfined`, which relaxes syscall filtering, and every component shares one container and file system. Treat it as a convenient workspace for an agent, not as a hard boundary against hostile code.",
+          "url": "https://github.com/agent-infra/sandbox",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Docker and enough disk and memory for a single large image that carries a VNC browser, VS Code, Jupyter, a file manager, and a terminal.",
+          "url": "https://sandbox.agent-infra.com/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "self-hosted-sandboxes"
+    },
+    {
+      "kind": "map-only",
+      "id": "sandboxfusion",
+      "name": "SandboxFusion",
+      "homepage": "https://github.com/bytedance/SandboxFusion",
+      "links": {
+        "repository": "https://github.com/bytedance/SandboxFusion"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "SandboxFusion is a server from ByteDance that runs model-generated code in a container and grades it against coding benchmarks, covering about twenty languages.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/bytedance/SandboxFusion",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-evaluation",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Described as \"a secure sandbox for running and judging code generated by LLMs,\" it combines a code runner with an online judge over datasets including HumanEval, MBPP, MultiPL-E, CodeContests, and CRUXEval.",
+          "url": "https://github.com/bytedance/SandboxFusion",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Deploy the published Docker images, build locally from Dockerfile.base and Dockerfile.server, or install manually with conda and poetry.",
+          "url": "https://github.com/bytedance/SandboxFusion",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Language support spans Python, C++, C#, Go, Java, Node.js, TypeScript, Scala, Kotlin, PHP, Rust, Bash, Lua, R, Perl, D, Ruby, Julia, Verilog, and CUDA variants, so the image is large.",
+          "url": "https://github.com/bytedance/SandboxFusion",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Recent commits removed the privileged flag from the documented docker run command and made the service bind to localhost by default. Do not expose the port publicly, and check these defaults on the version you deploy.",
+          "url": "https://github.com/bytedance/SandboxFusion/commits/main",
+          "checked": "2026-08-17"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:trae-agent"
+      ],
+      "track": "self-hosted-sandboxes"
+    },
+    {
+      "kind": "map-only",
+      "id": "anthropic-sandbox-runtime",
+      "name": "Sandbox Runtime (srt)",
+      "homepage": "https://github.com/anthropics/sandbox-runtime",
+      "links": {
+        "repository": "https://github.com/anthropics/sandbox-runtime"
+      },
+      "linksChecked": "2026-11-11",
+      "summary": "Sandbox Runtime restricts any process's file system and network access at the operating system level without using a container.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/anthropic-experimental/sandbox-runtime",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "\"A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container.\"",
+          "url": "https://github.com/anthropic-experimental/sandbox-runtime",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `npm install -g @anthropic-ai/sandbox-runtime`, then wrap the command you want confined.",
+          "url": "https://github.com/anthropic-experimental/sandbox-runtime",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "macOS: sandbox-exec Seatbelt profiles; Linux: bubblewrap with network namespace isolation; Windows (alpha): srt-sandbox user with WFP egress fencing. All platforms filter network via HTTP/SOCKS5 proxies with domain allowlists.",
+          "url": "https://github.com/anthropic-experimental/sandbox-runtime",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "\"The Sandbox Runtime is a research preview developed for Claude Code to enable safer AI agents.\" Version numbers are still 0.0.x and change several times a month, so pin a version.",
+          "url": "https://github.com/anthropic-experimental/sandbox-runtime",
+          "checked": "2026-08-27"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:claude-plugins-official",
+        "map-only:anthropic-api-fundamentals",
+        "map-only:anthropic-prompt-evaluations-course",
+        "map-only:claude-cookbooks",
+        "map-only:anthropic-skills-repository",
+        "/docs/learn/external-guides/anthropic-prompt-engineering-tutorial"
+      ],
+      "track": "coding-agent-containment"
+    },
+    {
+      "kind": "map-only",
+      "id": "kubernetes-agent-sandbox",
+      "name": "Kubernetes Agent Sandbox",
+      "homepage": "https://github.com/kubernetes-sigs/agent-sandbox",
+      "links": {
+        "repository": "https://github.com/kubernetes-sigs/agent-sandbox"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Agent Sandbox is a Kubernetes custom resource and controller for running isolated, stateful, single-instance workloads such as agent runtimes.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/kubernetes-sigs/agent-sandbox",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "devops-deployment",
+        "ai-safety-security"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "\"Agent-sandbox enables easy management of isolated, stateful, singleton workloads, ideal for use cases like AI agent runtimes.\"",
+          "url": "https://github.com/kubernetes-sigs/agent-sandbox",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A Kubernetes cluster is required — the project ships a CRD and controller. \"Agent Sandbox is a sandbox orchestrator. It delegates low-level container isolation to secure 'Sandbox Runtimes' (like gVisor or Kata Containers),\" which you install yourself.",
+          "url": "https://github.com/kubernetes-sigs/agent-sandbox",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "It is a kubernetes-sigs project developed under the umbrella of SIG Apps, so it is open to any contributor or user with no vendor account.",
+          "url": "https://github.com/kubernetes-sigs/agent-sandbox",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "v0.5.0 graduated the core and extension APIs to v1beta1 and deprecated v1alpha1, with multi-version support only during the transition. The API is still pre-1.0, so expect migration work.",
+          "url": "https://github.com/kubernetes-sigs/agent-sandbox/releases",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "self-hosted-sandboxes"
+    },
+    {
+      "kind": "map-only",
+      "id": "llm-sandbox",
+      "name": "LLM Sandbox",
+      "homepage": "https://github.com/vndee/llm-sandbox",
+      "links": {
+        "repository": "https://github.com/vndee/llm-sandbox"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "LLM Sandbox is a Python library that runs model-generated code inside a Docker, Podman, or Kubernetes container and returns the result.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/vndee/llm-sandbox",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "ai-safety-security",
+        "programming-foundations"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Described as a \"lightweight and portable LLM sandbox runtime (code interpreter) Python library\" for running AI-generated code in isolated container environments.",
+          "url": "https://github.com/vndee/llm-sandbox",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install llm-sandbox`, or with a backend extra such as `pip install 'llm-sandbox[docker]'`, `[k8s]`, or `[podman]`.",
+          "url": "https://github.com/vndee/llm-sandbox",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply the container backend: Docker, Podman, or a Kubernetes cluster. The isolation is whatever that backend provides, so an ordinary Docker container is the boundary unless you harden it.",
+          "url": "https://github.com/vndee/llm-sandbox",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "self-hosted-sandboxes"
+    },
+    {
+      "kind": "map-only",
+      "id": "firecracker",
+      "name": "Firecracker",
+      "homepage": "https://firecracker-microvm.github.io/",
+      "summary": "AWS's Apache-2.0 microVM monitor giving each workload its own kernel; the isolation layer under Lambda and many agent sandboxes.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://firecracker-microvm.github.io/",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-safety-security",
+        "devops-deployment",
+        "ai-agents"
+      ],
+      "track": "isolation-primitives",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Open-source virtualization purpose-built for secure, multi-tenant container and function-based services: workloads run in lightweight microVMs with enhanced security and isolation over traditional VMs, at the speed and resource efficiency of containers.",
+          "url": "https://firecracker-microvm.github.io/",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "\"Firecracker was developed at Amazon Web Services to accelerate the speed and efficiency of services like AWS Lambda and AWS Fargate\" — it is a virtual machine monitor you operate yourself, not a hosted API, so running it means running the host infrastructure too.",
+          "url": "https://github.com/firecracker-microvm/firecracker",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The licence is Apache 2.0, \"allowing you to freely use, copy, and distribute your changes under the terms of your choice\"; for teams that would rather not operate it, AWS sells Lambda MicroVMs as a managed service built on the same technology.",
+          "url": "https://firecracker-microvm.github.io/",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "repository": "https://github.com/firecracker-microvm/firecracker",
+        "documentation": "https://firecracker-microvm.github.io/"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "gvisor",
+      "name": "gVisor",
+      "homepage": "https://gvisor.dev/",
+      "summary": "Google's Apache-2.0 application kernel that intercepts syscalls in user space, a drop-in container runtime for untrusted agent code.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/google/gvisor",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-safety-security",
+        "devops-deployment",
+        "ai-agents"
+      ],
+      "track": "isolation-primitives",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "\"gVisor provides a strong layer of isolation between running applications and the host operating system. It is an application kernel that implements a Linux-like interface.\"",
+          "url": "https://gvisor.dev/docs/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The current installation guide requires Linux 5.6+ on x86_64 or ARM64. Install runsc and integrate it with a supported container runtime; review application syscall compatibility.",
+          "url": "https://gvisor.dev/docs/user_guide/install/",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "Named production adopters include Google Cloud, Anthropic, OpenAI, Modal, Cloudflare, Docker, DigitalOcean, Northflank, Beam, Ant Group and Tailscale.",
+          "url": "https://github.com/google/gvisor/blob/master/ADOPTERS.md",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "links": {
+        "repository": "https://github.com/google/gvisor",
+        "documentation": "https://gvisor.dev/docs/"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "cua",
+      "name": "Cua",
+      "homepage": "https://github.com/trycua/cua",
+      "summary": "Open-source computer-use stack: a CLI and MCP server for native macOS, Windows and Linux desktops, plus separate ephemeral sandboxes.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/trycua/cua/blob/main/LICENSE.md",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "software-engineering-practice"
+      ],
+      "track": "self-hosted-sandboxes",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Cua Drivers provide a CLI and MCP server for native desktop automation on macOS, Windows and Linux. A separate Python SDK provides local (QEMU) or cloud (cua.ai) ephemeral computer sandboxes.",
+          "url": "https://github.com/trycua/cua",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The local framework is MIT licensed and free to run on your own machine.",
+          "url": "https://github.com/trycua/cua/blob/main/LICENSE.md",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Sandboxes run locally with the open-source framework; the hosted option, Cua Fleet, is priced per use at $0.044625 per vCPU-hour and $0.0223125 per GB-hour, for workloads that need more concurrency.",
+          "url": "https://cua.ai/pricing",
+          "checked": "2026-09-02"
+        }
+      ],
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/trycua/cua",
+        "documentation": "https://cua.ai/docs"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "trailofbits-claude-code-devcontainer",
+      "name": "claude-code-devcontainer (Trail of Bits)",
+      "homepage": "https://github.com/trailofbits/claude-code-devcontainer",
+      "summary": "A devcontainer and CLI for running Claude Code with permission prompts off, published by a security firm with a written threat model of its own limits.",
+      "cost": "free",
+      "added": "2026-09-14",
+      "costEvidence": {
+        "url": "https://github.com/trailofbits/claude-code-devcontainer",
+        "checked": "2026-09-14"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/trailofbits/claude-code-devcontainer",
+        "documentation": "https://github.com/trailofbits/claude-code-devcontainer/blob/main/README.md",
+        "changelog": "https://github.com/trailofbits/claude-code-devcontainer/commits/main/"
+      },
+      "linksChecked": "2026-09-14",
+      "topics": [
+        "ai-safety-security",
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety",
+        "collaborating-with-ai-and-humans"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Answers a question the Hub's security pages raise and leave open: readers turn permission prompts off anyway, so this is a published configuration for doing it inside containment, built for security audits and untrusted code review.",
+          "url": "https://github.com/trailofbits/claude-code-devcontainer",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "application",
+          "value": "Use the devcontainer template and the devc helper; its post-install step sets Claude Code's permission mode to bypass automatically rather than asking you to.",
+          "url": "https://github.com/trailofbits/claude-code-devcontainer/blob/main/post_install.py",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "commitment",
+          "value": "Read the Threat Model section first. It states plainly what the container does not stop, including that 'a container is containment, not a strong security boundary'.",
+          "url": "https://github.com/trailofbits/claude-code-devcontainer/blob/main/README.md",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Docker and a Claude Code subscription or API access; the isolation is local but the model is not.",
+          "url": "https://github.com/trailofbits/claude-code-devcontainer",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0, public repository, published by Trail of Bits.",
+          "url": "https://github.com/trailofbits/claude-code-devcontainer",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Twenty-four commits from 2026-01-30 to 2026-08-28, the newest clarifying the threat model.",
+          "url": "https://github.com/trailofbits/claude-code-devcontainer/commits/main/",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "region",
+          "value": "Public GitHub repository with no stated gate.",
+          "url": "https://github.com/trailofbits/claude-code-devcontainer",
+          "checked": "2026-09-14"
+        }
+      ],
+      "track": "coding-agent-containment"
+    },
+    {
+      "kind": "map-only",
+      "id": "toolhive",
+      "name": "ToolHive",
+      "homepage": "https://github.com/stacklok/toolhive",
+      "summary": "Runs every MCP server in its own container with network isolation by default, and gates which client may call which tool through per-request Cedar policies.",
+      "cost": "free",
+      "added": "2026-09-14",
+      "costEvidence": {
+        "url": "https://github.com/stacklok/toolhive",
+        "checked": "2026-09-14"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/stacklok/toolhive",
+        "documentation": "https://docs.stacklok.com/toolhive/concepts/cedar-policies",
+        "security": "https://docs.stacklok.com/toolhive/guides-cli/network-isolation",
+        "changelog": "https://github.com/stacklok/toolhive/releases"
+      },
+      "linksChecked": "2026-09-14",
+      "topics": [
+        "mcp-and-tools",
+        "ai-safety-security",
+        "devops-deployment"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Two controls the Hub's other MCP isolation answers do not both carry: network access restricted to the hosts and ports a permission profile declares, and Cedar policies deciding which authenticated client may reach which tool, prompt or resource.",
+          "url": "https://docs.stacklok.com/toolhive/concepts/cedar-policies",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "application",
+          "value": "Install the desktop app or the thv command line, or run the Kubernetes operator for a shared deployment.",
+          "url": "https://github.com/stacklok/toolhive",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A container runtime, and for the operator path a Kubernetes cluster you administer.",
+          "url": "https://github.com/stacklok/toolhive",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "commitment",
+          "value": "Network isolation is on by default, which means a server that needs an undeclared host will fail until its permission profile says so. That is the point, and it is work.",
+          "url": "https://docs.stacklok.com/toolhive/guides-cli/network-isolation",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0 with no licence threshold; published by Stacklok.",
+          "url": "https://github.com/stacklok/toolhive",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Release v0.49.0 is dated 2026-09-11.",
+          "url": "https://github.com/stacklok/toolhive/releases",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "region",
+          "value": "Public repository with no stated gate.",
+          "url": "https://github.com/stacklok/toolhive",
+          "checked": "2026-09-14"
+        }
+      ],
+      "track": "mcp-server-isolation"
+    },
+    {
+      "kind": "map-only",
+      "id": "httpjail",
+      "name": "httpjail",
+      "homepage": "https://github.com/coder/httpjail",
+      "summary": "Experimental local HTTP/HTTPS policy layer that isolates a process, denies by default, evaluates request-aware rules and logs attempted traffic.",
+      "cost": "free",
+      "added": "2026-09-16",
+      "costEvidence": {
+        "url": "https://github.com/coder/httpjail",
+        "checked": "2026-09-16"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "The project explicitly calls itself experimental and does not promise CLI or API compatibility; pin and test it before relying on a rule set.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/coder/httpjail",
+        "checked": "2026-09-16"
+      },
+      "openness": "open-source",
+      "license": "CC0-1.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/coder/httpjail"
+      },
+      "linksChecked": "2026-09-16",
+      "topics": [
+        "ai-agents",
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Rules can inspect request host, method and URL; the tool also supports DNS-exfiltration protection and an allow/deny request log.",
+          "url": "https://github.com/coder/httpjail",
+          "checked": "2026-09-16"
+        }
+      ],
+      "track": "coding-agent-containment"
+    },
+    {
+      "kind": "map-only",
+      "id": "pydantic-monty",
+      "name": "Pydantic Monty",
+      "homepage": "https://github.com/pydantic/monty",
+      "summary": "MIT-licensed sandbox, written in Rust, that runs model-written code in a Python subset with no file, network or environment access unless the host grants it.",
+      "cost": "free",
+      "added": "2026-10-18",
+      "costEvidence": {
+        "url": "https://github.com/pydantic/monty/blob/main/LICENSE",
+        "checked": "2026-10-18"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/pydantic/monty",
+        "documentation": "https://pydantic.dev/docs/monty/",
+        "security": "https://pydantic.dev/docs/monty/concepts/security/",
+        "changelog": "https://github.com/pydantic/monty/releases"
+      },
+      "linksChecked": "2026-10-18",
+      "topics": [
+        "ai-agents",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The docs call it a language-level sandbox with no container or virtual machine: unless you hand it host functions or mounts, code inside cannot read files or environment variables, open sockets or start processes.",
+          "url": "https://pydantic.dev/docs/monty/concepts/security/",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "application",
+          "value": "Install with uv add pydantic-monty for Python or npm install @pydantic/monty for JavaScript and TypeScript, then pass the model's code, its inputs and any host functions to a session checked out of a pool.",
+          "url": "https://github.com/pydantic/monty",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Code must fit a Python subset meant to behave like CPython 3.14 where implemented: class inheritance is rejected, there are no third-party packages, and modules such as enum, io and logging are absent.",
+          "url": "https://pydantic.dev/docs/monty/limitations/",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "commitment",
+          "value": "Host functions you pass in run with your process's full authority, and the docs say Monty \"cannot guarantee that what you handed it is safe\". Set a request timeout and a duration limit, since untrusted code will try to loop or allocate forever.",
+          "url": "https://pydantic.dev/docs/monty/concepts/security/",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "eligibility",
+          "value": "OSS Monty is MIT licensed and free to use; Full Monty, the server that runs the same sandbox behind a WebSocket as a service, is a separate commercial product.",
+          "url": "https://github.com/pydantic/monty",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. v1.0.0 is dated 2026-09-25, after three 1.0 betas, and v1.1.0 followed on 2026-10-05.",
+          "url": "https://github.com/pydantic/monty/releases",
+          "checked": "2026-10-18"
+        }
+      ],
+      "track": "self-hosted-sandboxes"
+    },
+    {
+      "kind": "map-only",
+      "id": "nvidia-openshell",
+      "name": "NVIDIA OpenShell",
+      "homepage": "https://github.com/NVIDIA/OpenShell",
+      "summary": "Self-hosted runtime that applies filesystem, process and network policies to coding agents in isolated sandboxes, with mediated credentials.",
+      "cost": "free",
+      "costNote": "Apache-2.0 software; you supply the host, sandbox runtime and any model API access. Model and cloud bills are separate.",
+      "added": "2026-10-18",
+      "costEvidence": {
+        "url": "https://github.com/NVIDIA/OpenShell/blob/main/LICENSE",
+        "checked": "2026-10-18"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/NVIDIA/OpenShell",
+        "documentation": "https://docs.nvidia.com/openshell/latest/",
+        "changelog": "https://github.com/NVIDIA/OpenShell/releases"
+      },
+      "linksChecked": "2026-10-18",
+      "topics": [
+        "ai-agents",
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "coding-agent-containment",
+      "madeBy": "product-company",
+      "sharesDomainWith": [
+        "map-only:garak"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Policies govern file access, system calls and network connections. Credentials are added outside the agent only for approved endpoints; policy changes are checked for newly granted access before approval.",
+          "url": "https://github.com/NVIDIA/OpenShell",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The support matrix lists Linux on x86_64 or ARM64 and Apple Silicon macOS; Windows through WSL 2 is experimental. Choose Docker, Podman, Kubernetes or the documented MicroVM runtime and meet its prerequisites.",
+          "url": "https://docs.nvidia.com/openshell/latest/about/support-matrix",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "application",
+          "value": "The quickstart creates a minimal Ubuntu sandbox without an agent installed. Follow Run Your First Agent to install OpenCode, connect a model and review requests for additional access.",
+          "url": "https://github.com/NVIDIA/OpenShell",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "commitment",
+          "value": "OpenShell enforces the policy you configure, rather than proving that an agent task or retrieved material is safe. Its repository distributes the software as-is and asks operators to verify the suitability of external materials.",
+          "url": "https://github.com/NVIDIA/OpenShell",
+          "checked": "2026-10-18"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "fly-sprites",
+      "name": "Sprites (Fly.io)",
+      "homepage": "https://fly.io/sprites/",
+      "summary": "Hosted Linux machines for agents whose disk survives sleep, with filesystem checkpoints and restore, driven by a CLI, REST API or SDKs.",
+      "cost": "paid",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://fly.io/pricing/",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "pricing": "https://fly.io/pricing/",
+        "documentation": "https://docs.fly.io/sprites/working-with-sprites"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "devops-deployment",
+        "ai-safety-security"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A real disk that persists between runs, and checkpoints of the whole filesystem that take about a second and can be restored when something goes wrong.",
+          "url": "https://fly.io/sprites/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "No plans or tiers: CPU is $0.0385 per CPU-hour and memory $0.021875 per GB-hour of active use; hot storage bills while the Sprite is awake and cold storage until you delete the data.",
+          "url": "https://fly.io/pricing/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install the sprite CLI, log in, then create a Sprite and run commands in it; JavaScript, Go, Elixir and Python SDKs are also documented.",
+          "url": "https://fly.io/sprites/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": "map-only:fly-io",
+      "track": "hosted-sandboxes"
+    }
+  ],
+  "overview": [
+    "docker-sandboxes-sbx",
+    "daytona",
+    "vercel-sandbox",
+    "amazon-bedrock-agentcore",
+    "fly-sprites",
+    "anthropic-sandbox-runtime",
+    "toolhive",
+    "alibaba-opensandbox",
+    "gvisor",
+    "firecracker",
+    "kubernetes-agent-sandbox",
+    "llm-sandbox",
+    "nvidia-openshell",
+    "microsandbox",
+    "pydantic-monty",
+    "cua",
+    "trailofbits-claude-code-devcontainer",
+    "aio-sandbox",
+    "sandboxfusion"
+  ]
+}

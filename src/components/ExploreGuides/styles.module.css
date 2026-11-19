@@ -1,0 +1,1071 @@
+/* An area guide (/explore/<topic>), one open chapter (2026-10-17). Phone
+   first: the header (the area's drawing, name, sentence and why it matters),
+   then the card with "Read first" and "Do this first", then the sections,
+   each open, one column. From 996px the card and the list of sections sit
+   in a column beside the chapter and stay in view while it scrolls. Cards
+   for the things a reader picks from (a job's tools, a connection, the next
+   stop); hairlines and type for the rest. Only --hub-explore-* tokens
+   (src/css/custom.css, both themes), the --hub-type-* and --hub-weight-*
+   roles (DESIGN.md §5; things in the flow are flat)
+   and Infima's layout variables. */
+
+.main {
+  background: var(--ifm-background-color);
+  color: var(--hub-explore-text);
+}
+
+/* The area's zone tint, by its place in the registry (the module's
+   zone.hue), for its drawing: the same tint its tile has on /explore. */
+.main[data-zone-hue='0'] {
+  --zone-bg: var(--hub-explore-hue-0-bg);
+  --zone-ink: var(--hub-explore-hue-0-ink);
+}
+
+.main[data-zone-hue='1'] {
+  --zone-bg: var(--hub-explore-hue-1-bg);
+  --zone-ink: var(--hub-explore-hue-1-ink);
+}
+
+.main[data-zone-hue='2'] {
+  --zone-bg: var(--hub-explore-hue-2-bg);
+  --zone-ink: var(--hub-explore-hue-2-ink);
+}
+
+.main[data-zone-hue='3'] {
+  --zone-bg: var(--hub-explore-hue-3-bg);
+  --zone-ink: var(--hub-explore-hue-3-ink);
+}
+
+.main[data-zone-hue='4'] {
+  --zone-bg: var(--hub-explore-hue-4-bg);
+  --zone-ink: var(--hub-explore-hue-4-ink);
+}
+
+.main[data-zone-hue='5'] {
+  --zone-bg: var(--hub-explore-hue-5-bg);
+  --zone-ink: var(--hub-explore-hue-5-ink);
+}
+
+/* Links in running text are underlined, so they never differ from the text
+   around them by color alone; a link that is the whole item (a card, a
+   chip, a list of names) says what it is by its place. */
+.main p a:not([data-explore-count]),
+.main dd a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+/* A count link ("All 136 things to learn RAG & retrieval from, on the
+   Learning map →") stands on its own line, set apart by its weight and its
+   arrow: one run of text that wraps as words do, not the primitive's three
+   flex items stacked on a phone; the padding keeps a tall enough target. */
+.main a[data-explore-count] {
+  display: inline-block;
+  min-height: 0;
+  padding: 0.45rem 0;
+  text-decoration: none;
+}
+
+.main a[data-explore-count]:hover {
+  text-decoration: underline;
+}
+
+.main a:focus-visible,
+.main summary:focus-visible {
+  outline: 2px solid var(--hub-explore-link);
+  outline-offset: 2px;
+  border-radius: var(--hub-radius-sm);
+}
+
+/* ---- Header ------------------------------------------------------------- */
+
+/* The site's PageHeader on its page frame (round 3, convention 1; it was a
+   grey band on a 1080px frame, the h1 at x=260 at 1440). Only what is the
+   guide's own is styled here: the kicker's link, the area's drawing beside
+   its name, "why it matters" in body ink under the lead, and the field map
+   drawn small as the header's action. */
+.header a {
+  color: var(--hub-explore-link);
+}
+
+/* The locator is taller than the title block: both start at the top
+   (PageHeader aligns its parts at the bottom). */
+header.header {
+  align-items: flex-start;
+}
+
+/* On a phone the Explore tab row above the title already says "The field"
+   and links it, and the zone's name leads the locator's line under the
+   title (ExploreField/Locator), so the kicker's own line ("Explore the field
+   · <zone>") gives its 30px back: with the row added, the guide's first step
+   and its time had left the first screen (explore.spec.ts, "an area guide on
+   a phone"). From 576px the kicker stays. */
+@media (max-width: 575px) {
+  .zoneInLocator [data-page-kicker] {
+    display: none;
+  }
+}
+
+/* The name breaks inside a word only when that word cannot fit beside the
+   icon: "customization" alone is 384px at 200% text on a 390 phone, wider
+   than the 326px title line (round 4c). Normal text keeps its lines. */
+.titleRow {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.titleIcon {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border-radius: var(--hub-radius-md);
+  background: var(--zone-bg, var(--hub-explore-chip-bg));
+  color: var(--zone-ink, var(--hub-explore-chip-text));
+}
+
+.why {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--hub-explore-text);
+  line-height: 1.55;
+}
+
+.whyLabel {
+  font-weight: var(--hub-weight-strong);
+}
+
+.source {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+}
+
+.why .source,
+.connection .source {
+  color: var(--hub-explore-link);
+}
+
+/* "Read: <its page>" moves to a line of its own as one piece rather than
+   breaking after "Read:". */
+.why .source {
+  display: inline-block;
+}
+
+/* The field map drawn small (src/components/ExploreField/Locator): beside
+   the title on a wide screen; on a phone its names only, one line under the
+   header's text (its drawing is wide-screen only, locator.module.css). */
+.headerMap {
+  width: 17.5rem;
+  max-width: 100%;
+  align-self: flex-start;
+}
+
+@media (max-width: 899.98px) {
+  .headerMap {
+    width: auto;
+  }
+}
+
+/* ---- Layout ------------------------------------------------------------- */
+
+/* Inside the page frame (PageFrame: 1280px, the site's gutter), so the
+   chapter starts where the header's title does. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 3rem;
+}
+
+.content,
+.side {
+  min-width: 0;
+}
+
+@media (min-width: 996px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 18.5rem;
+    column-gap: 3rem;
+  }
+
+  /* The chapter takes its whole column (round 3 refinement: capped at
+     72ch inside the 1232px frame it stopped 213px short of the side card
+     for the page's 4,000px). Running prose keeps its measure; the card
+     grids (tools, people, connections) use the width, by the column's own
+     size (container queries below), and so do the boxes and the closing
+     rule between them (the safety note, the next stop), so every edge in
+     the column meets the same right line. */
+  .content {
+    grid-column: 1;
+    grid-row: 1;
+    container-type: inline-size;
+  }
+
+  .content > :not(.section, .safety, .closing),
+  .section > :not(.toolGroups, .connects, .peopleList, :has(> .peopleList), .nextCard) {
+    max-width: 72ch;
+  }
+
+  .side {
+    position: sticky;
+    top: calc(var(--ifm-navbar-height) + 1rem);
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    max-height: calc(100vh - var(--ifm-navbar-height) - 2rem);
+    overflow-y: auto;
+    /* Room for the focus rings of the card's links. */
+    padding: 3px;
+  }
+}
+
+/* ---- Start here, do this first ---------------------------------------- */
+
+.startCard {
+  box-sizing: border-box;
+  margin: 0 0 1rem;
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--hub-explore-border);
+  border-top: 3px solid var(--zone-ink, var(--hub-explore-link));
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-card);
+}
+
+.startBlock {
+  padding: 0.8rem 0 0.9rem;
+}
+
+.startBlock + .startBlock {
+  border-top: 1px solid var(--hub-explore-border);
+}
+
+/* The card's two headings are labels over the one thing each offers. */
+.startBlock > .sectionTitle {
+  margin: 0 0 0.3rem;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.3;
+}
+
+/* A reader can reach a useful course, evidence or access route from the
+   opening card. The full chapter remains below in its original order. */
+/* One row whenever the four fit; a tab that does not moves to the next row
+   whole (200% text on a phone read "Acce" at the edge and broke "Try it"
+   inside its tab, round 4). */
+.intentTabs {display: flex; flex-wrap: wrap; border-top: 1px solid var(--hub-explore-border); gap: .15rem; padding-top: .4rem;}
+.intentTabs [role='tab'] {display: inline-flex; flex: 1; justify-content: center; align-items: center; min-height: 44px; padding: .35rem .1rem; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--hub-explore-muted); font: inherit; font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong); text-decoration: none; white-space: nowrap; cursor: pointer;}
+.intentTabs [role='tab']:focus-visible {outline: 2px solid var(--hub-explore-link); outline-offset: 2px;}
+.intentTabs [aria-selected='true'] {border-bottom-color: var(--hub-explore-link); color: var(--hub-explore-link); background: var(--zone-bg, var(--hub-explore-surface));}
+.startPanel {padding: .65rem 0 .8rem; scroll-margin-top: calc(var(--ifm-navbar-height) + 4.5rem);}
+.startPanel:focus-visible {outline: 2px solid var(--hub-explore-link); outline-offset: 3px; border-radius: var(--hub-radius-sm);}
+.startPanel > .startBlock {padding: 0;}
+.choiceTitle {margin: 0 0 .65rem; color: var(--hub-explore-muted); font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong);}
+.choiceList {list-style: none; padding: 0; margin: 0;}
+.choiceList li + li {margin-top: .7rem;}
+.choiceList a {display: inline; color: var(--hub-explore-link); font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong); line-height: 1.5; text-decoration: underline; text-underline-offset: .15em;}
+.choiceLabel {display: block; color: var(--hub-explore-muted); font-size: var(--hub-type-meta); line-height: 1.5; margin: .1rem 0;}
+.choiceMore {display: inline-flex; align-items: center; min-height: 44px; margin-top: .55rem; font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong);}
+html:not([data-has-hydrated='true']) .intentTabs {display: none;}
+html:not([data-has-hydrated='true']) .startPanel:target {display: block;}
+
+.routeLink,
+.activityLink {
+  display: inline-block;
+  min-height: 24px;
+  color: var(--hub-explore-link);
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.routeLink:hover,
+.activityLink:hover {
+  text-decoration: underline;
+}
+
+/* One compact bridge back to the topic's live connections. It follows the
+   start card on phones and stays beside the chapter on wide screens. */
+.discoveryLink {
+  display: flex;
+  min-height: 44px;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 1.25rem;
+  padding: 0.55rem 0.75rem;
+  border-left: 2px solid var(--zone-ink, var(--hub-explore-link));
+  border-radius: 0 var(--hub-radius-sm) var(--hub-radius-sm) 0;
+  background: var(--zone-bg, var(--hub-explore-surface));
+  color: var(--hub-explore-link);
+  text-decoration: none;
+}
+
+.discoveryTitle {
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+}
+
+.discoveryHint {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+  line-height: 1.45;
+}
+
+.discoveryLink:hover .discoveryTitle {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* "On this page": a few chips on a phone, a plain list beside the chapter. */
+.toc {
+  margin: 0 0 0.5rem;
+}
+
+.tocLabel {
+  margin: 0 0 0.4rem;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+}
+
+.tocList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tocLink {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: 36px;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: var(--hub-radius-pill);
+  color: var(--hub-explore-link);
+  font-size: var(--hub-type-small);
+  text-decoration: none;
+}
+
+.tocLink:hover {
+  border-color: var(--hub-explore-link);
+  text-decoration: underline;
+}
+
+@media (min-width: 996px) {
+  .toc {
+    margin-top: 1.25rem;
+  }
+
+  .tocList {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .tocLink {
+    width: 100%;
+    min-height: 32px;
+    padding: 0.2rem 0.75rem;
+    border: 0;
+    border-left: 2px solid var(--hub-explore-border);
+    border-radius: 0;
+    color: var(--hub-explore-text);
+    font-size: var(--hub-type-small);
+  }
+
+  .tocLink:hover {
+    border-left-color: var(--hub-explore-link);
+    color: var(--hub-explore-link);
+  }
+}
+
+/* ---- Sections ----------------------------------------------------------- */
+
+.section {
+  margin-top: 2.5rem;
+}
+
+.content > .section:first-child,
+.content > noscript + .section {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 996px) {
+  .content > .section:first-child,
+  .content > noscript + .section {
+    margin-top: 0;
+  }
+}
+
+.sectionTitle {
+  margin: 0 0 0.8rem;
+  font-size: var(--hub-type-section);
+  line-height: 1.25;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.lead {
+  max-width: 68ch;
+  margin: 0 0 1rem;
+  line-height: 1.55;
+}
+
+.muted {
+  color: var(--hub-explore-muted);
+}
+
+.strongLink {
+  font-weight: var(--hub-weight-strong);
+}
+
+.allLine {
+  margin: 0.6rem 0 0;
+}
+
+/* A label after a name: a page's kind, a platform, who can apply. */
+.kind {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-regular);
+}
+
+/* ---- Named things: a mark, a name, its tags ---------------------------- */
+
+.namedList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.named {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.named > [data-logo-state] {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+.namedText {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+  padding-top: 0.15rem;
+  line-height: 1.4;
+}
+
+.namedLink {
+  color: var(--hub-explore-link);
+  font-weight: var(--hub-weight-strong);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.namedLink:hover {
+  text-decoration: underline;
+}
+
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+}
+
+/* ---- Tools to try -------------------------------------------------------- */
+
+.toolGroups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .toolGroups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.toolGroup {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 0.85rem 0.95rem 0.35rem;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-card);
+}
+
+.toolGroup > a[data-explore-count] {
+  margin-top: auto;
+  font-size: var(--hub-type-small);
+}
+
+.groupTitle {
+  margin: 0 0 0.55rem;
+  font-size: var(--hub-type-body);
+  line-height: 1.35;
+}
+
+.groupHome {
+  margin: -0.35rem 0 0.5rem;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+}
+
+/* The jobs behind "Show all": one link each, a hairline apart. */
+.jobList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jobList > li {
+  border-bottom: 1px solid var(--hub-explore-border);
+  overflow-wrap: anywhere;
+}
+
+.jobList > li > .jobLink {
+  display: block;
+  padding: 0.55rem 0;
+  color: var(--hub-explore-link);
+  line-height: 1.4;
+}
+
+.jobName {
+  font-weight: var(--hub-weight-strong);
+}
+
+.jobCount {
+  color: var(--hub-explore-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Learn it ------------------------------------------------------------ */
+
+.learnBlock + .learnBlock {
+  margin-top: 1.35rem;
+}
+
+.learnBlock > .groupTitle {
+  margin-bottom: 0.5rem;
+}
+
+.guideList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.45;
+}
+
+.guideList a {
+  font-weight: var(--hub-weight-strong);
+}
+
+.guideList .kind {
+  margin-left: 0.35rem;
+}
+
+.skillList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skillChip {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: 36px;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--hub-explore-chip-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-explore-chip-bg);
+  color: var(--hub-explore-chip-text);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+  text-decoration: none;
+}
+
+.skillChip:hover {
+  color: var(--hub-explore-chip-text);
+  text-decoration: underline;
+}
+
+/* ---- Words you'll meet --------------------------------------------------- */
+
+.terms {
+  margin: 0;
+}
+
+.term {
+  margin: 0 0 0.65rem;
+  line-height: 1.55;
+}
+
+.term dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--hub-space-3);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* The secondary way to the word: its glossary entry, quiet beside it. */
+.termGlossary {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-regular);
+}
+
+.termGlossary:hover {
+  color: var(--hub-explore-link);
+}
+
+.term dd {
+  margin: 0.1rem 0 0;
+}
+
+.termLink {
+  display: inline-block;
+  min-height: 24px;
+  color: var(--hub-explore-link);
+}
+
+/* ---- People to follow ---------------------------------------------------- */
+
+.peopleList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.person {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.personText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.personHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+}
+
+.reason {
+  color: var(--hub-explore-muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.reasonLabel {
+  color: var(--hub-explore-text);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* ---- Staying safe -------------------------------------------------------- */
+
+.safety {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 2.25rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--hub-explore-border);
+  border-left: 3px solid var(--hub-explore-hue-1-ink);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-surface);
+  line-height: 1.5;
+}
+
+.safetyIcon {
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--hub-explore-hue-1-ink);
+}
+
+/* ---- How it connects, and the next stop ---------------------------------- */
+
+.connects {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.connection {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-card);
+}
+
+.connectionArea {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.5rem;
+  min-height: 32px;
+  color: var(--hub-explore-link);
+  font-weight: var(--hub-weight-strong);
+  text-decoration: none;
+}
+
+.connectionArea:hover {
+  text-decoration: underline;
+}
+
+.connectionIcon {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  place-items: center;
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-explore-chip-bg);
+  color: var(--hub-explore-chip-text);
+}
+
+.connectionText {
+  line-height: 1.5;
+}
+
+.connection .source {
+  align-self: flex-start;
+}
+
+.nextCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-card);
+  color: var(--hub-explore-text);
+  text-decoration: none;
+  transition: border-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+/* A bordered card darkens its edge and underlines its title (DESIGN.md §5). */
+.nextCard:hover {
+  border-color: var(--hub-control-border);
+  color: var(--hub-explore-text);
+  text-decoration: none;
+}
+
+.nextCard:hover .nextName {
+  text-decoration: underline;
+}
+
+.nextIcon {
+  display: inline-grid;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  place-items: center;
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-chip-bg);
+  color: var(--hub-explore-chip-text);
+}
+
+.nextText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.nextName {
+  color: var(--hub-explore-link);
+  font-size: var(--hub-type-lead);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.3;
+}
+
+.nextCard:hover .nextName {
+  text-decoration: underline;
+}
+
+.nextGist {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+}
+
+.nextWhy {
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nextCard {
+    transition: none;
+  }
+}
+
+/* ---- Close ------------------------------------------------------------- */
+
+.closing {
+  margin: 2.5rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--hub-explore-border);
+  color: var(--hub-explore-muted);
+}
+
+.keepExploring {
+  display: block;
+  width: fit-content;
+  min-height: 44px;
+  align-content: center;
+  margin-bottom: 0.2rem;
+  font-weight: var(--hub-weight-strong);
+}
+
+.method {
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.55;
+}
+
+.method li + li {
+  margin-top: 0.45rem;
+}
+
+/* ---- The pipeline strip (Pipeline.tsx) --------------------------------- */
+
+.pipeline {
+  margin: 0;
+  padding: 1rem 1rem 0.5rem;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-surface);
+}
+
+.pipelineLead {
+  margin: 0 0 1rem;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.pipelineLead a {
+  color: var(--hub-explore-link);
+}
+
+.subLead {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+}
+
+.stages {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* One stage per row: a numbered marker on a line that joins them, the name,
+   then what the stage is and the groups that fill it. */
+.stage {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0.85rem 2.5rem;
+}
+
+.stage::before {
+  content: '';
+  position: absolute;
+  top: 1.85rem;
+  bottom: 0.15rem;
+  left: calc(0.875rem - 1px);
+  border-left: 2px solid var(--hub-explore-edge-moderate);
+}
+
+.stage:last-child::before {
+  display: none;
+}
+
+.stageName {
+  margin: 0 0 0.15rem;
+  font-size: var(--hub-type-body);
+  line-height: 1.75rem;
+}
+
+.stageNumber {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  box-sizing: border-box;
+  border: 2px solid var(--hub-explore-link);
+  border-radius: 50%;
+  background: var(--hub-explore-link);
+  color: var(--hub-explore-surface);
+  font-weight: var(--hub-weight-strong);
+  font-size: var(--hub-type-meta);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.stagePractice .stageNumber,
+.stagePage .stageNumber {
+  border-color: var(--hub-explore-edge-strong);
+  background: var(--hub-explore-surface);
+  color: var(--hub-explore-text);
+}
+
+.stageLink {
+  display: inline-block;
+  min-height: 24px;
+  color: var(--hub-explore-text);
+  text-decoration: underline;
+  text-decoration-color: var(--hub-explore-edge-moderate);
+  text-underline-offset: 0.15em;
+}
+
+.stageLink:hover {
+  color: var(--hub-explore-link);
+}
+
+/* A stage's tools, each with its cost label: as small as a note, so the
+   group's link stays the line's title. */
+.stageTools {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+}
+
+.stageTool {
+  overflow-wrap: anywhere;
+}
+
+/* "· mostly AI agents": said as small as the example names beside it. */
+.home {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+}
+
+.stageBody {
+  min-width: 0;
+}
+
+.stageNote {
+  margin: 0 0 0.25rem;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.practiceTag {
+  margin-right: 0.25rem;
+  padding: 0 0.35rem;
+  border: 1px dashed var(--hub-explore-edge-strong);
+  border-radius: var(--hub-radius-pill);
+  color: var(--hub-explore-text);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  /* Wraps only when the line cannot hold it (290px at 200% text on a phone,
+     round 4c); an inline-block would move normal-text lines by 1-2px. */
+  white-space: normal;
+}
+
+.stagePartList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stagePartList > li {
+  margin: 0;
+  padding: 0.2rem 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.pageLink {
+  color: var(--hub-explore-link);
+  font-weight: var(--hub-weight-strong);
+}
+
+@media (min-width: 600px) {
+  .stage {
+    display: grid;
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+  }
+
+  .stageName {
+    margin: 0;
+  }
+
+  .stageBody {
+    padding-top: 0.2rem;
+  }
+}
+
+/* A wide chapter column (48rem and up, from about 1200px; last in the file
+   so it wins over each list's own rule): a guide's three
+   kinds of tool in one row, its people three across (17 of 18 guides show
+   three of each), its connections two across, a card's text at a reading
+   measure either way. */
+@container (min-width: 48rem) {
+  .toolGroups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .peopleList {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+  }
+
+  .connects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}

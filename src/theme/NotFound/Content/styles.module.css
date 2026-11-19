@@ -1,0 +1,114 @@
+/* The 404 in the site's frame: the shared header (PageHeader), then the ways
+   back in at a reading width with the comic standing beside them from 768px
+   (2026-11-11: it stood at the page's far edge, about 270px of white from
+   the text it illustrates). */
+
+.main {
+  padding-bottom: var(--hub-space-7);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hub-space-6);
+  align-items: start;
+}
+
+.ways {
+  min-width: 0;
+}
+
+/* The search form, under the header; its label ("Search the site") stays
+   visible here, and its blue button is the page's one filled control:
+   search is the main way back. */
+.search {
+  margin-bottom: var(--hub-space-6);
+}
+
+.heading {
+  margin: 0 0 var(--hub-space-2);
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+}
+
+/* The header's seven places as a ruled list: the name, then what is there. */
+.places {
+  margin: 0 0 var(--hub-space-5);
+  padding: 0;
+  border-top: 1px solid var(--hub-border-muted);
+  list-style: none;
+}
+
+.places li {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 var(--hub-space-4);
+  padding: var(--hub-space-2) 0;
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+/* A name alone in its column: no underline is needed to tell it from text;
+   it comes back on hover. 28px tall where a mouse points, 44px on touch. */
+.places a {
+  display: inline-flex;
+  min-height: 1.75rem;
+  align-items: center;
+  font-weight: var(--hub-weight-strong);
+}
+
+.what {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+  line-height: 1.5;
+}
+
+.more {
+  margin: 0;
+}
+
+/* The site's arrow icon after a door's last word, as on the homepage. */
+.helpArrow {
+  margin-inline-start: 0.3em;
+  vertical-align: -0.2em;
+}
+
+@media (pointer: coarse) {
+  .places a {
+    min-height: 44px;
+  }
+}
+
+/* A phone: the name over its line. */
+@media (max-width: 479px) {
+  .places li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The comic, in the shared frame (.hub-comic-frame, custom.css), beside the
+   ways back in from 768px; below 768px it is not drawn (and
+   src/components/Comic does not download it). */
+.comic {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .body {
+    grid-template-columns: minmax(0, 720px) 228px;
+    gap: var(--hub-space-7);
+  }
+
+  .comic {
+    display: block;
+  }
+
+  /* The panel without the lettered caption box under it (the caption is the
+     figcaption): 760 x 812 of the 760 x 950 drawing. */
+  figure.comic img {
+    height: auto;
+    aspect-ratio: 760 / 812;
+    object-position: 50% 0;
+  }
+}

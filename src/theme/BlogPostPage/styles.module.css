@@ -1,0 +1,45 @@
+/* A post in the Updates frame (src/theme/BlogPostPage): the post at a
+   reading measure from the site's gutter, its contents beside it on a
+   laptop. Tokens only. */
+
+.page {
+  padding: var(--hub-space-5) 0 var(--hub-space-8);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 48rem);
+}
+
+/* Upstream's TOC hides itself below 997px. */
+@media (min-width: 997px) {
+  .withToc {
+    grid-template-columns: minmax(0, 48rem) 15rem;
+    justify-content: space-between;
+    gap: var(--hub-space-8);
+  }
+}
+
+.column {
+  min-width: 0;
+}
+
+/* The way back, set as the site's pages set their kicker (PageHeader): the
+   parent page's name as a link above the title. */
+.back {
+  margin: 0 0 var(--hub-space-2);
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+}
+
+@media (pointer: coarse) {
+  .back a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.toc {
+  min-width: 0;
+}

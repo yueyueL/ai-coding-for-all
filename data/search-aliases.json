@@ -1,0 +1,149 @@
+{
+  "comment": "The other names search finds a page by, and the search results for pages no docs file indexes. Read by plugins/scalable-search.js, which builds the search index from it. `docs`: a docs page's path and the phrases added to its search title only (the result still shows the page's own title). They are short concepts and ordinary synonyms the title does not carry: a controlled vocabulary, not stored reader questions; each is one to four concept words and describes the page outside any benchmark. `rows` (optional, none yet): a map-only catalogue row's id and the names it goes by in another language or before a rename that its name does not carry (index side only, like `docs`; a row with its own page takes aliases under `docs`). `pages`: a page the docs index never sees (a React page or a generated route: the navigators, the maps, /made-by, /explore, /closing-soon, /new), with `title` exactly the page's own <title> and its `aliases` (usually none). Each group's `note` says when and why its routes were added. A change goes in a new group, at the end, with its own dated note: the order here is the search index's document order, which the benchmark measures, so keep it. Frozen: scripts/test-search-benchmark.mjs hashes every route, title and alias here (not the notes; FIXED_SEMANTIC_MAP_SHA256, with the history of every change beside it), so a change to them fails it until the hash is replaced with its evidence beside it: a new blind holdout for an alias, a before-and-after measurement of the whole benchmark for a title-only page. npm run validate:build checks that every route here is in the index and built, that each /explore title is the page's own, and that every built /explore page is here; the plugin refuses a malformed file. A hub page that moves or is removed takes its entry with it, by hand, as with data/redirects.json. Since 2026-11-01; until then these were SEMANTIC_SEARCH_ALIASES and SYNTHETIC_SEARCH_PAGES in plugins/scalable-search.js.",
+  "docs": [
+    {
+      "note": "Added 2026-08-01, from the Blind2 holdout misses. Both navigators carried no aliases at all, which is the worst place to have none: they are the two pages that answer \"what fits my situation\", and a reader asking in plain language reached neither (the navigators are under pages). Each phrase checked against the page first. Deliberately not added: anything to make \"which assistant has independent proof it is most accurate\" resolve. This site does not rank, so that query has no honest destination here and should keep missing.",
+      "routes": {
+        "/docs/tools/editors": ["AI editor", "in-editor autocomplete", "editor privacy", "code completion tool"],
+        "/docs/skills/studying-with-ai": ["learn not copy", "study habits with AI", "avoid copying answers", "homework help boundaries"],
+        "/docs/learn/collections/hands-on-activities": ["try something now", "one short activity", "first experiment", "practise before committing"],
+        "/docs/opportunities/cloud-compute": ["browser workspace", "nothing to install", "hosted notebook", "GPU access", "cloud credits"],
+        "/docs/start-here/paths/the-full-path": ["never coded before", "start from zero", "one hour tonight", "complete beginner route"],
+        "/docs/start-here/paths/working-developer": ["already a developer", "existing engineering workflow", "bounded repository change", "experienced programmer route"]
+      }
+    },
+    {
+      "note": "Added 2026-08-01. Each phrase was checked against the page before being added: the destination genuinely concerns it. Deliberately not added: \"stack trace\" and \"traceback\" for the error-message tutorial, because that lesson teaches reading a browser console error and its line number, not a Python traceback. A blind-set query asking for stack traces should keep missing it; the page is not a good answer to that question.",
+      "routes": {
+        "/docs/learn/courses/coding-foundations/freecodecamp": ["interactive curriculum", "certification projects", "self-paced coding course", "beginner curriculum"],
+        "/docs/tutorials/basics/read-your-first-error-message": ["browser console", "console error", "first bug", "line number"],
+        "/docs/tutorials/basics/your-first-git-commit": ["checkpoint", "snapshot before changes", "revert edits", "version control first step"]
+      }
+    },
+    {
+      "note": "The map as it stood before 2026-08-01 (in the code since 2026-07-28), when it was cut to concept words and frozen with Blind3 as the evidence (the history beside FIXED_SEMANTIC_MAP_SHA256 in scripts/test-search-benchmark.mjs). The code gave no reason per page. Added on 2026-08-01 from the Blind2 misses, each checked against its page: \"VoiceOver\", \"JAWS\" and \"Orca screen reader\" (accessible-ai-coding), \"iPad\", \"iOS device\" and \"tablet only\" (limited-device), \"persistent storage\" (backend-data), \"production reliability\" and \"quality monitoring\" (evals-observability), \"postmortem\" and \"outage write-up\" (write-a-small-incident-note), and \"coursework\", \"academic integrity\" and \"exam rules\" (is-using-ai-allowed-at-my-school). She Code Africa's path changed from /docs/learn/communities/ to /docs/opportunities/communities/ with its page on 2026-08-29.",
+      "routes": {
+        "/docs/learn/courses/coding-foundations/harvard-cs50x": ["computer science MOOC", "introductory CS", "university foundation", "no-cost study", "open course", "free class"],
+        "/docs/learn/courses/coding-foundations/harvard-cs50p": ["Python MOOC", "college beginner class", "gentle introduction", "university course"],
+        "/docs/learn/forums-qa": ["programming help", "developer Q&A", "ask community", "ask question", "post problem", "moderated answers"],
+        "/docs/learn/practice-platforms/exercism": ["coding exercises", "mentor feedback", "Python practice", "automatic checking", "practice attempt"],
+        "/docs/learn/research-evidence/package-hallucinations": ["invented dependency names", "supply-chain evidence", "package fabrication", "software research"],
+        "/docs/learn/research-evidence/injecagent": ["retrieved content attack", "hidden malicious instruction", "retrieval attack study"],
+        "/docs/learn/collections/accessible-ai-coding": ["VoiceOver", "JAWS", "Orca screen reader", "NVDA setup", "screen-reader workflow", "assistive coding"],
+        "/docs/learn/collections/offline-and-low-bandwidth": ["unstable broadband", "connection drops", "offline coding lessons"],
+        "/docs/learn/collections/private-and-local": ["proprietary repository", "on-device computer", "keep entirely local"],
+        "/docs/learn/collections/public-data-and-apis-for-projects": ["public-sector dataset", "open data beginner project", "government information"],
+        "/docs/learn/collections/under-18-and-signing-up": ["teenager signup", "minor account eligibility", "youth chat service", "legal age", "free youth"],
+        "/docs/learn/collections/free-training-in-your-country": ["no-cost skills program", "local availability", "regional training"],
+        "/docs/opportunities/communities/she-code-africa": ["Africa women developers", "free mentoring community", "software network"],
+        "/docs/start-here/paths/limited-device": ["iPad", "iOS device", "tablet only", "mobile-only pathway", "Android curriculum", "low-spec hardware", "older notebook", "old laptop", "learning route"],
+        "/docs/handbook/grow/learning-paths": ["continuing study", "next curriculum", "after beginner track", "guided curriculum", "learn guided", "path continuation"],
+        "/docs/handbook/grow/teach-with-this-site": ["instructor workshop", "classroom facilitation", "educator lesson plan", "AI programming", "coding education", "class teaching"],
+        "/docs/handbook/practice/what-ai-coding-costs": ["pricing budget billing", "spending limits", "free allowance", "surprise charges", "learning expenses"],
+        "/docs/handbook/practice/where-your-code-goes": ["hosted assistant privacy", "pasted source code", "data destination"],
+        "/docs/handbook/practice/whose-code-is-it-licensing-and-attribution": ["model-suggested code", "ownership attribution", "license obligation", "own attribution", "owns code"],
+        "/docs/tools/app-builders": ["browser IDE", "no-install creation", "web application publishing", "browser app builder", "publish web app", "app creation", "browser publishing", "app browser", "build publishing"],
+        "/docs/tools/backend-data": ["persistent storage", "managed database", "user login authentication", "free plan", "sign-in service"],
+        "/docs/tools/chat-assistants": ["browser assistant", "web AI helper", "no-install conversation", "general chat tool", "quick start", "available now"],
+        "/docs/tools/evals-observability": ["production reliability", "quality monitoring", "model evaluation", "LLM testing", "tracing graders", "evaluate models", "backed application"],
+        "/docs/tools/hosting-deployment": ["static site hosting", "free deployment", "HTML publishing", "web page", "online publishing", "pay-free hosting"],
+        "/docs/tools/local-models": ["desktop GUI", "8 GB memory", "graphical interface", "laptop notebook hardware", "run local LLM"],
+        "/docs/tools/quality": ["security scanner", "code audit", "vulnerability analysis", "code scanning", "security code review"],
+        "/docs/tools/terminal-agents": ["command-line coding assistant", "shell agent"],
+        "/docs/opportunities/competitions-hackathons": ["virtual coding event", "team challenge", "novice competition", "online event", "beginner entry"],
+        "/docs/opportunities/funding-grants/hugging-face-community-gpu-grants": ["compute sponsorship", "open-source funding", "graphics processor award", "machine learning", "project support"],
+        "/docs/opportunities/students": ["education cloud benefits", "academic credit", "hosted development"],
+        "/docs/opportunities/model-apis": ["hosted inference service", "prompt retention", "free API route", "privacy minimization"],
+        "/docs/opportunities/fellowships-mentorships/outreachy": ["remote paid fellowship", "underrepresented contributors", "technology participation"],
+        "/docs/opportunities/smart-budget/your-library-card-is-a-free-tier": ["public library membership", "online class access", "course unlock", "free library", "card courses"],
+        "/docs/tutorials/basics/protect-an-api-key": ["API secret storage", "front-end exposure", "credential protection", "source code", "expose credentials"],
+        "/docs/tutorials/first-steps/your-first-conversation-with-an-ai": ["anonymous AI chat", "guest conversation", "account-free access", "use without signup"],
+        "/docs/tutorials/operate/back-up-and-restore-sqlite": ["SQLite recovery", "saved database copy", "backup restore"],
+        "/docs/tutorials/operate/roll-back-a-bad-change": ["undo broken revision", "AI-written change", "restore previous version"],
+        "/docs/tutorials/operate/write-a-small-incident-note": ["postmortem", "outage write-up", "production incident document", "post-incident record", "small event report"],
+        "/docs/tools/quality/accessibility-insights": ["disabled user audit", "web accessibility page", "assistive testing"],
+        "/docs/start-here/is-using-ai-allowed-at-my-school": ["coursework", "academic integrity", "exam rules", "school policy", "code generator permission", "academic rules", "permit code"]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "note": "The language navigator is a React page with no indexable prose of its own, but a canonical learner answer, so it is one title document in the complete index (never in a pillar's shard: no docs pillar owns it). The bare language names from \"Portuguese\" on were added 2026-08-01: the holdout asked for \"Brazilian Portuguese\" and \"learn coding in Spanish\" and reached nothing, and they are the words a reader actually types.",
+      "routes": {
+        "/language-navigator": {"title": "Find learning in your language", "aliases": ["multilingual resource finder", "localized courses", "Spanish programming materials", "coding translations", "recursos cursos tutoriales materiales", "código programación desarrollo", "idioma español castellano", "para aprendizaje en español", "aprender estudiar", "Portuguese", "Chinese", "Arabic", "French", "learn in my language", "non-English materials", "native language study"]}
+      }
+    },
+    {
+      "note": "Added 2026-08-01. Until then the page that answers \"what am I eligible for, where I live, right now\" was in no search index at all, so it could not be found by searching for it; it is registered for the same reason as /language-navigator, a React page with no indexable prose of its own. Its title still says \"you can apply for\", which /explore no longer does (promises judge P17): this list is the frozen semantic map, and it changes only with a new blind holdout.",
+      "routes": {
+        "/opportunity-navigator": {"title": "Find opportunities you can apply for", "aliases": ["programmes in my country", "eligibility check", "open right now", "filter by region", "application deadline", "free programme finder", "country programmes"]}
+      }
+    },
+    {
+      "note": "The organizations (/made-by, and one page per organization in data/entities.json): generated routes the docs index never sees, so each is a title document, exactly the page's own title, with no aliases. /made-by's title is the page's own since 2026-10-17 (\"Organisations this site describes\" before). Seven were added on 2026-08-19 and the rest on 2026-08-20, when the AWS title became \"Amazon and AWS\" (its registry name); /made-by/mongodb was removed on 2026-09-07 because no such page is built. The history is beside FIXED_SEMANTIC_MAP_SHA256 in scripts/test-search-benchmark.mjs.",
+      "routes": {
+        "/made-by": {"title": "Companies & organizations", "aliases": []},
+        "/made-by/openai": {"title": "OpenAI — everything on this site", "aliases": []},
+        "/made-by/google": {"title": "Google — everything on this site", "aliases": []},
+        "/made-by/microsoft": {"title": "Microsoft — everything on this site", "aliases": []},
+        "/made-by/github": {"title": "GitHub — everything on this site", "aliases": []},
+        "/made-by/anthropic-and-claude": {"title": "Anthropic and Claude — everything on this site", "aliases": []},
+        "/made-by/hugging-face": {"title": "Hugging Face — everything on this site", "aliases": []},
+        "/made-by/jetbrains": {"title": "JetBrains — everything on this site", "aliases": []},
+        "/made-by/vercel": {"title": "Vercel — everything on this site", "aliases": []},
+        "/made-by/aws": {"title": "Amazon and AWS — everything on this site", "aliases": []}
+      }
+    },
+    {
+      "note": "The maps, added 2026-09-07. /landscape is reached by typing a tool's name (the catalogue rows search derives from data/landscape.json are /landscape?q=<name>), but those rows, and the people rows (/people?q=<name>), match a name and nothing else: searching \"people\", \"who to follow\" or \"creators to follow\" returned the People map nowhere, and /learning, the new third map, had no row pointing at it, so each is registered here, as /opportunity-navigator is. Titles are the pages' own since 2026-10-17 (\"People landscape\" and \"The learning landscape — what can I learn from?\" before). Aliases are concept words only, one to four each, noun phrases rather than questions: the benchmark rejects a longer phrase, because a long alias is a query in disguise and tuning one is how a ranking gets hand-written.",
+      "routes": {
+        "/people": {"title": "People map", "aliases": ["people to follow", "creators and maintainers", "people directory"]},
+        "/learning": {"title": "The Learning map — what can I learn from?", "aliases": ["learning map", "courses by level", "learn my language"]}
+      }
+    },
+    {
+      "note": "More organization pages, under the same rule as the first group of them (titles only, each the page's own, no aliases). The maps were inserted between the two groups on 2026-09-07; the order is the index's document order, which the benchmark measures, so it is kept.",
+      "routes": {
+        "/made-by/mistral-ai": {"title": "Mistral AI — everything on this site", "aliases": []},
+        "/made-by/cloudflare": {"title": "Cloudflare — everything on this site", "aliases": []},
+        "/made-by/cursor": {"title": "Cursor — everything on this site", "aliases": []},
+        "/made-by/cohere": {"title": "Cohere — everything on this site", "aliases": []},
+        "/made-by/nvidia": {"title": "NVIDIA — everything on this site", "aliases": []},
+        "/made-by/ollama": {"title": "Ollama — everything on this site", "aliases": []},
+        "/made-by/gitlab": {"title": "GitLab — everything on this site", "aliases": []}
+      }
+    },
+    {
+      "note": "The /explore pages (2026-09-29): the field overview, the security board and one guide per area. Generated routes, like /made-by, so the docs index never saw them, and a reader who searched \"RAG\" or \"MCP\" was never offered the page that lays the area out. Each title is exactly the page's own <title> (scripts/validate-build.mjs compares them with the built pages, so a renamed area cannot leave a stale result), and validate-build fails when a built /explore page is missing here. Aliases added the same day, and only of one kind: another name the area goes by that its title does not carry: an expansion (Model Context Protocol, large language models, AI-assisted coding, agentic AI, context engineering), an abbreviation (ML, a11y, DevOps) or the usual other word for it (fine-tuning, screen reader, voice coding). A guide whose title already holds every name it goes by has none. Fewer than first drafted, measured: every alias lengthens the title a search scores, so in the navbar dropdown \"RAG\" fell from 3rd to 7th with two aliases on its guide, \"SQL\" from 5th to 7th and \"web development\" from 1st to 2nd with one, and those went (retrieval-augmented generation, vector search, evals, databases, frontend, deep learning, LoRA, WCAG). The exact-name promotion that puts a guide first for its area's own name is AREA_GUIDE_NAMES in src/theme/SearchPage/index.tsx; the measurements are beside FIXED_SEMANTIC_MAP_SHA256 in scripts/test-search-benchmark.mjs.",
+      "routes": {
+        "/explore": {"title": "Explore the field", "aliases": []},
+        "/explore/security": {"title": "Security board", "aliases": []},
+        "/explore/ai-assisted-coding": {"title": "Coding with AI — area guide", "aliases": ["AI-assisted coding"]},
+        "/explore/prompt-engineering": {"title": "Prompt engineering — area guide", "aliases": ["context engineering"]},
+        "/explore/ai-agents": {"title": "AI agents — area guide", "aliases": ["agentic AI"]},
+        "/explore/mcp-and-tools": {"title": "MCP & tool integration — area guide", "aliases": ["Model Context Protocol"]},
+        "/explore/llm-foundations": {"title": "How LLMs work — area guide", "aliases": ["large language models"]},
+        "/explore/machine-learning": {"title": "Machine learning — area guide", "aliases": ["ML"]},
+        "/explore/model-customization": {"title": "Model customization & post-training — area guide", "aliases": ["fine-tuning"]},
+        "/explore/rag-and-data": {"title": "RAG & retrieval — area guide", "aliases": []},
+        "/explore/ai-evaluation": {"title": "Evaluation & benchmarks — area guide", "aliases": []},
+        "/explore/ai-safety-security": {"title": "AI safety & security — area guide", "aliases": []},
+        "/explore/programming-foundations": {"title": "Programming foundations — area guide", "aliases": []},
+        "/explore/web-development": {"title": "Web development — area guide", "aliases": []},
+        "/explore/software-engineering-practice": {"title": "Software engineering practice — area guide", "aliases": []},
+        "/explore/devops-deployment": {"title": "Deployment & operations — area guide", "aliases": ["DevOps"]},
+        "/explore/data-and-sql": {"title": "Data & SQL — area guide", "aliases": []},
+        "/explore/coding-with-a-disability": {"title": "Coding with a disability — area guide", "aliases": ["screen reader", "voice coding"]},
+        "/explore/building-accessible-software": {"title": "Building accessible software — area guide", "aliases": ["a11y"]},
+        "/explore/career-and-community": {"title": "Career & community — area guide", "aliases": []}
+      }
+    },
+    {
+      "note": "The catalogue's two dated lists (2026-10-17, plugins/time-pages.js): generated routes with no indexable prose of their own, like the two navigators, so without a document here the search box could not offer them at all. Titles only, each the page's own <title>; no aliases.",
+      "routes": {
+        "/closing-soon": {"title": "Closing soon", "aliases": []},
+        "/new": {"title": "Recently added", "aliases": []}
+      }
+    }
+  ]
+}

@@ -1,0 +1,2354 @@
+{
+  "key": "model-customization-training",
+  "label": "Fine-tuning & training",
+  "group": "train-adapt",
+  "intents": {
+    "note": "Skip this shelf for a first AI feature: measure prompting and retrieval first. Grouped by the job in a training project.",
+    "restLabel": "Other training tools",
+    "groups": [
+      {
+        "key": "fine-tune",
+        "question": "Fine-tune an open model",
+        "hint": "Frameworks for supervised fine-tuning, preference tuning and adapters such as LoRA; check each one’s hardware needs.",
+        "match": {
+          "track": [
+            "fine-tuning-frameworks"
+          ]
+        },
+        "starts": [
+          "unsloth",
+          "hugging-face-peft"
+        ]
+      },
+      {
+        "key": "compress",
+        "question": "Make a model smaller or faster to fit your hardware",
+        "hint": "Quantization, pruning, merging and faster kernels.",
+        "match": {
+          "track": [
+            "quantisation-and-compression"
+          ]
+        },
+        "starts": [
+          "bitsandbytes"
+        ]
+      },
+      {
+        "key": "dataset",
+        "question": "Build a training or eval dataset",
+        "hint": "Tools that generate, clean, label or load training data.",
+        "match": {
+          "track": [
+            "dataset-tooling"
+          ]
+        },
+        "starts": [
+          "datasets"
+        ]
+      },
+      {
+        "key": "reinforcement",
+        "question": "Train a model or agent with reinforcement learning",
+        "hint": "Reinforcement-learning libraries for language models and agents.",
+        "match": {
+          "track": [
+            "reinforcement-learning-training"
+          ]
+        }
+      },
+      {
+        "key": "scale",
+        "question": "Train across many GPUs or tune hyperparameters",
+        "hint": "Distributed-training libraries, reference training code and hyperparameter search.",
+        "match": {
+          "track": [
+            "training-infrastructure"
+          ]
+        },
+        "starts": [
+          "accelerate"
+        ]
+      },
+      {
+        "key": "track",
+        "question": "Track training experiments",
+        "hint": "Record runs, datasets, metrics and models so results can be compared and reproduced.",
+        "match": {
+          "track": [
+            "experiment-tracking"
+          ]
+        },
+        "starts": [
+          "mlflow",
+          "tensorboard"
+        ]
+      },
+      {
+        "key": "managed",
+        "question": "Write training loops while a service operates the GPUs",
+        "hint": "Managed training APIs separate the client code from paid remote compute; check supported models, export and billing.",
+        "match": {
+          "track": [
+            "managed-training-apis"
+          ]
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "hugging-face-peft",
+      "name": "Hugging Face PEFT",
+      "homepage": "https://github.com/huggingface/peft",
+      "summary": "Apache-2.0 library for parameter-efficient model adaptation methods such as LoRA, prompt tuning and adapter injection on user-supplied models and compute.",
+      "cost": "free",
+      "added": "2026-08-12",
+      "costEvidence": {
+        "url": "https://github.com/huggingface/peft/blob/main/LICENSE",
+        "checked": "2026-08-12"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://huggingface.co/docs/peft/index",
+        "repository": "https://github.com/huggingface/peft"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "llm-foundations"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "sharesDomainWith": [
+        "map-only:hugging-face-trl",
+        "map-only:transformers",
+        "map-only:datasets",
+        "map-only:diffusers",
+        "map-only:accelerate",
+        "map-only:timm"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Apache-2.0 library is public and has no PEFT service application. Use still requires lawful access to a compatible base model, dataset and local or rented training environment.",
+          "url": "https://github.com/huggingface/peft/blob/main/LICENSE",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Install PEFT, load a supported model, choose an adapter or prompt method, wrap the model with a PEFT configuration, then train and save the smaller adaptation weights.",
+          "url": "https://huggingface.co/docs/peft/quicktour",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "PEFT reduces trainable parameters and checkpoint size for methods including LoRA, AdaLoRA, prompt tuning and adapter injection, with Transformers, Diffusers and Accelerate integrations.",
+          "url": "https://huggingface.co/docs/peft/index",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply Python dependencies, memory, accelerator or CPU capacity, storage, data preparation and any external model-host credentials. Efficiency does not make every model fit every device.",
+          "url": "https://huggingface.co/docs/peft/main/conceptual_guides/lora",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0 covers PEFT code, not base-model weights, training data, generated adapters or hosted compute. Validate data rights, model terms, evaluation quality and the security of downloaded artifacts.",
+          "url": "https://github.com/huggingface/peft/blob/main/LICENSE",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 21563,
+        "evidence": {
+          "url": "https://github.com/huggingface/peft",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "fine-tuning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "hugging-face-trl",
+      "name": "Hugging Face TRL",
+      "homepage": "https://github.com/huggingface/trl",
+      "summary": "Apache-2.0 post-training library for supervised fine-tuning, preference optimization, reward modeling and reinforcement-learning workflows.",
+      "cost": "free",
+      "added": "2026-08-12",
+      "costEvidence": {
+        "url": "https://github.com/huggingface/trl/blob/main/LICENSE",
+        "checked": "2026-08-12"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://huggingface.co/docs/trl/index",
+        "repository": "https://github.com/huggingface/trl"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "sharesDomainWith": [
+        "map-only:hugging-face-peft",
+        "map-only:transformers",
+        "map-only:datasets",
+        "map-only:diffusers",
+        "map-only:accelerate",
+        "map-only:timm"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Apache-2.0 source and documentation are public. Training requires a compatible model and method plus datasets, reward logic or preference labels appropriate to the selected workflow.",
+          "url": "https://github.com/huggingface/trl/blob/main/LICENSE",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Install TRL and use its Python trainers or CLI for workflows such as SFT, DPO, GRPO and reward modeling; distributed and vLLM integrations add separate configuration.",
+          "url": "https://huggingface.co/docs/trl/quickstart",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "TRL provides offline and online post-training methods, reward-model training, dataset utilities, memory and distribution guidance, and integrations with Transformers, PEFT and vLLM.",
+          "url": "https://huggingface.co/docs/trl/index",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply models, datasets, reward functions, compute, storage and experiment tracking. Online reinforcement-learning methods can also require generation servers or sandboxed task environments.",
+          "url": "https://huggingface.co/docs/trl/index",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Library licensing does not grant rights to models or data and does not validate a reward design. Review usage-stat collection, evaluate regressions and safety, and isolate untrusted generated code or environments.",
+          "url": "https://huggingface.co/docs/trl/usage_stats",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "fine-tuning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "unsloth",
+      "name": "Unsloth",
+      "homepage": "https://unsloth.ai/docs/get-started/fine-tuning-llms-guide",
+      "summary": "Open-source toolkit for memory-efficient fine-tuning, reinforcement learning, quantization and export across supported language and multimodal models.",
+      "cost": "free",
+      "added": "2026-08-12",
+      "costEvidence": {
+        "url": "https://github.com/unslothai/unsloth/blob/main/LICENSE",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://unsloth.ai/docs/get-started/fine-tuning-llms-guide",
+        "repository": "https://github.com/unslothai/unsloth"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "llm-foundations"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The core package is publicly available under Apache-2.0. Supported hardware, operating systems, Python stacks and individual base-model licences determine which training route a user can actually run.",
+          "url": "https://github.com/unslothai/unsloth/blob/main/LICENSE",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Pick a supported model and notebook, prepare a dataset, train LoRA adapters and save them. The official Llama 3.2 (1B and 3B) notebook says to press Run all \"on a free Tesla T4 Google Colab instance\", and saves locally or to Hugging Face.",
+          "url": "https://github.com/unslothai/notebooks/blob/main/nb/Llama3.2_%281B_and_3B%29-Conversational.ipynb",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "benefit",
+          "value": "The project combines optimized fine-tuning, preference and reinforcement-learning recipes, quantization and export paths for supported text, vision, audio and embedding models.",
+          "url": "https://github.com/unslothai/unsloth",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply compatible RAM or VRAM, storage, dependencies, models and datasets. Free notebook capacity is third-party, variable and not bundled or guaranteed by the core library.",
+          "url": "https://unsloth.ai/docs/get-started/fine-tuning-for-beginners/unsloth-requirements.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The core package is Apache-2.0 while optional Studio components are AGPL-3.0. Model, dataset and exported-weight licences remain separate; users must evaluate outputs and secure local or hosted runtimes.",
+          "url": "https://github.com/unslothai/unsloth",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 79300,
+        "evidence": {
+          "url": "https://github.com/unslothai/unsloth",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "fine-tuning-frameworks",
+      "landmark": "Its own Colab notebooks run a small-model LoRA fine-tune with Run all on a free T4 GPU; the core library is Apache-2.0.",
+      "recommendedFor": "A first LoRA fine-tune on a free Colab or Kaggle GPU",
+      "landmarkReviewed": "2026-09-23"
+    },
+    {
+      "kind": "map-only",
+      "id": "axolotl",
+      "name": "Axolotl",
+      "homepage": "https://docs.axolotl.ai/index.html",
+      "summary": "Apache-2.0 framework for supervised fine-tuning, preference learning, reinforcement learning and reward modeling on user-provided compute.",
+      "cost": "free",
+      "added": "2026-08-12",
+      "costEvidence": {
+        "url": "https://github.com/axolotl-ai-cloud/axolotl/blob/main/LICENSE",
+        "checked": "2026-08-12"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.axolotl.ai/index.html",
+        "repository": "https://github.com/axolotl-ai-cloud/axolotl"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Apache-2.0 framework is public. Actual use depends on a supported Python and PyTorch stack, compatible models and accelerators, and lawful access to all training data and weights.",
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/blob/main/LICENSE",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Install Axolotl or use its container, select a YAML configuration and dataset format, preprocess, train, evaluate and optionally merge, quantize or export the resulting weights.",
+          "url": "https://docs.axolotl.ai/docs/getting-started.html",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Axolotl supports full and parameter-efficient fine-tuning, supervised and preference methods, GRPO and reward modeling, plus multi-GPU and multi-node execution.",
+          "url": "https://docs.axolotl.ai/docs/choosing_method.html",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users provide models, datasets, storage and compatible compute. Hardware and memory needs vary by model, sequence length, precision, adapter, optimizer and distribution strategy.",
+          "url": "https://docs.axolotl.ai/index.html",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Anonymous system, hardware, runtime, configuration and sanitized error telemetry is enabled by default and can be disabled with AXOLOTL_DO_NOT_TRACK=1 or DO_NOT_TRACK=1.",
+          "url": "https://docs.axolotl.ai/docs/telemetry.html",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "fine-tuning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "llm-compressor",
+      "name": "LLM Compressor",
+      "homepage": "https://github.com/vllm-project/llm-compressor",
+      "summary": "Library that applies quantisation and pruning recipes to language models and writes compressed-tensors checkpoints for serving with vLLM.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/vllm-project/llm-compressor/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "links": {
+        "documentation": "https://docs.vllm.ai/projects/llm-compressor/en/latest/",
+        "repository": "https://github.com/vllm-project/llm-compressor"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "model-customization",
+        "machine-learning"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The documentation states compression \"Reduces memory requirements by 50-75%, enabling deployment on fewer GPUs\", and lists weight-only schemes such as W4A16 and W8A16.",
+          "url": "https://docs.vllm.ai/projects/llm-compressor/en/latest/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install llmcompressor, then apply a recipe; the README names Simple PTQ, GPTQ, AWQ, SmoothQuant, AutoRound, rotation-based SpinQuant and QuIP, and REAP expert pruning.",
+          "url": "https://github.com/vllm-project/llm-compressor",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Output is written in the compressed-tensors format for loading with vLLM, so the compressed checkpoint targets that serving stack rather than an arbitrary runtime.",
+          "url": "https://github.com/vllm-project/llm-compressor",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache License 2.0. No account, application or payment; you supply the model and the machine that runs the compression pass.",
+          "url": "https://github.com/vllm-project/llm-compressor/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:vllm"
+      ],
+      "track": "quantisation-and-compression"
+    },
+    {
+      "kind": "map-only",
+      "id": "bitsandbytes",
+      "name": "bitsandbytes",
+      "homepage": "https://github.com/bitsandbytes-foundation/bitsandbytes",
+      "summary": "PyTorch library for 8-bit and 4-bit quantisation and 8-bit optimizers, cutting the memory a model needs to run or to be fine-tuned.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "links": {
+        "documentation": "https://huggingface.co/docs/bitsandbytes/main/en/index",
+        "repository": "https://github.com/bitsandbytes-foundation/bitsandbytes"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "model-customization",
+        "machine-learning"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The documentation states: \"LLM.int8() or 8-bit quantization enables large language model inference with only half the required memory and without any performance degradation.\"",
+          "url": "https://huggingface.co/docs/bitsandbytes/main/en/index",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs Python 3.10+ and PyTorch 2.4+. The support table marks CPU as supported for all three features on Linux x86-64 (AVX2 minimum) and aarch64, and on Windows x86-64.",
+          "url": "https://github.com/bitsandbytes-foundation/bitsandbytes",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Import the quantisation primitives - bitsandbytes.nn.Linear8bitLt and Linear4bit for inference, bitsandbytes.optim for 8-bit optimizers - or use the QLoRA 4-bit path for training.",
+          "url": "https://github.com/bitsandbytes-foundation/bitsandbytes",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT licensed. No account, application or payment; the library is installed from PyPI alongside PyTorch.",
+          "url": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "quantisation-and-compression"
+    },
+    {
+      "kind": "map-only",
+      "id": "llama-factory",
+      "name": "LLaMA-Factory",
+      "homepage": "https://github.com/hiyouga/LlamaFactory",
+      "links": {
+        "repository": "https://github.com/hiyouga/LlamaFactory"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Framework that fine-tunes over 100 open language and vision-language models from a command line or a browser page.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/hiyouga/LlamaFactory/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "llm-foundations"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The README estimates 7B-model VRAM at 60 GB for pure 16-bit full tuning, 16 GB for 16-bit LoRA, 6 GB for 4-bit QLoRA and 4 GB for 2-bit QLoRA. These are method-specific estimates, not universal hardware guarantees.",
+          "url": "https://github.com/hiyouga/LlamaFactory",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "application",
+          "value": "Install the package and either run `llamafactory-cli webui` to get the Gradio \"LLaMA Board\" interface, or drive training from YAML configs on the command line. No account or registration.",
+          "url": "https://github.com/hiyouga/LlamaFactory",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Supports pre-training, supervised fine-tuning, reward modeling, PPO, DPO, KTO, ORPO and SimPO, with full-parameter, freeze, LoRA, QLoRA and OFT tuning.",
+          "url": "https://github.com/hiyouga/LlamaFactory",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0. There is nothing to apply for; you supply the base model weights, the dataset and the GPU, and each base model carries its own separate licence.",
+          "url": "https://github.com/hiyouga/LlamaFactory/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The README is published in English and Chinese, and the documentation site mirrors both.",
+          "url": "https://llamafactory.readthedocs.io/en/latest/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 74250,
+        "evidence": {
+          "url": "https://github.com/hiyouga/LlamaFactory",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "fine-tuning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "ms-swift",
+      "name": "ms-swift",
+      "homepage": "https://github.com/modelscope/ms-swift",
+      "links": {
+        "repository": "https://github.com/modelscope/ms-swift"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "ModelScope's framework for fine-tuning, quantizing, evaluating and deploying open language and multimodal models.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/modelscope/ms-swift/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "llm-foundations"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The quick start reports LoRA fine-tuning of Qwen3-4B-Instruct-2507 on a single RTX 3090 using 13GB, and training on quantized models needing about 9GB for 7B models.",
+          "url": "https://swift.readthedocs.io/en/latest/GetStarted/Quick-start.html",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "The project describes itself as \"a large model and multimodal large model fine-tuning and deployment framework provided by the ModelScope community\", covering 600+ text models and 400+ multimodal models with CPT, SFT, LoRA, QLoRA, DPO, KTO and GRPO.",
+          "url": "https://swift.readthedocs.io/en/latest/GetStarted/Quick-start.html",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install from PyPI and use the CLI, the Python API, or the Gradio Web-UI for training, inference, evaluation and quantization. No ModelScope account is required to use the library itself.",
+          "url": "https://swift.readthedocs.io/en/latest/GetStarted/Quick-start.html",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0. Base-model and dataset licences are separate from the framework licence.",
+          "url": "https://github.com/modelscope/ms-swift/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "fine-tuning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "kiln",
+      "name": "Kiln",
+      "homepage": "https://kiln.tech/",
+      "links": {
+        "documentation": "https://kiln.tech/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Desktop application for building fine-tuning datasets, generating synthetic data, running evaluations and launching fine-tuning jobs.",
+      "cost": "freemium",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/Kiln-AI/Kiln",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "ai-evaluation",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Covers synthetic data generation, dataset management, fine-tuning, LLM-as-judge evaluations, RAG and structured outputs from one interface, and installs on macOS, Windows and Linux.",
+          "url": "https://kiln.tech/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Only part of the project is open source: the Python library and REST server under /libs are MIT, while the desktop app in /app is \"Free to download and use under the Kiln AI Desktop EULA\". The Kiln name and logo are trademarks.",
+          "url": "https://github.com/Kiln-AI/Kiln/blob/main/LICENSE.txt",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The pricing page lists an Individual tier at no cost including the open-source Python library, the desktop app, local datasets with git sync and rate-limited standard models; Team and Enterprise tiers are paid.",
+          "url": "https://kiln.tech/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Fine-tuning and generation run against models you connect: your own API keys for hosted providers, or Ollama for local models. Any token costs on a connected provider are yours, not Kiln's.",
+          "url": "https://github.com/Kiln-AI/Kiln",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Download the installer for your operating system and open it. Datasets and evals are stored on your machine.",
+          "url": "https://kiln.tech/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "dataset-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "easy-dataset",
+      "name": "Easy Dataset",
+      "homepage": "https://github.com/ConardLi/easy-dataset",
+      "links": {
+        "repository": "https://github.com/ConardLi/easy-dataset"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Application that turns your own documents into question-and-answer datasets for fine-tuning, retrieval and evaluation.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/ConardLi/easy-dataset/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "rag-and-data",
+        "machine-learning"
+      ],
+      "lifecycle": "check",
+      "lifecycleNote": "The repository has had no push since May 1, 2026; the latest release is 1.7.3 from April 9, 2026.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/ConardLi/easy-dataset/commits/main",
+        "checked": "2026-11-11"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Ingests PDF, Markdown, DOCX, TXT and EPUB, segments the text, generates questions and answers, and exports fine-tuning, evaluation, multi-turn dialogue and image QA datasets.",
+          "url": "https://github.com/ConardLi/easy-dataset/blob/main/README.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install as a desktop app (Windows installer, macOS builds for Intel and Apple Silicon, Linux AppImage), run the official Docker image, or clone and run with npm on port 1717.",
+          "url": "https://github.com/ConardLi/easy-dataset/blob/main/README.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You must connect a model to do the generation. It supports Ollama for local models as well as OpenAI-compatible hosted providers, so it can be run without paying anyone if you have a machine that runs a local model.",
+          "url": "https://github.com/ConardLi/easy-dataset/blob/main/README.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The licence is AGPL-3.0, not a permissive licence. If you modify it and offer it to others over a network, the AGPL requires you to make your modified source available.",
+          "url": "https://github.com/ConardLi/easy-dataset/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The interface is available in Chinese, English, Turkish and Portuguese.",
+          "url": "https://github.com/ConardLi/easy-dataset/blob/main/README.md",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "dataset-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "data-juicer",
+      "name": "Data-Juicer",
+      "homepage": "https://github.com/datajuicer/data-juicer",
+      "links": {
+        "repository": "https://github.com/datajuicer/data-juicer"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Data processing system for building training datasets, with a library of operators for filtering.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/datajuicer/data-juicer/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "rag-and-data",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Ships \"200+ operators spanning text, image, audio, video, and multimodal data\" for cleaning, filtering and deduplicating training corpora.",
+          "url": "https://github.com/datajuicer/data-juicer",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The README describes processing \"from your laptop to thousand-node clusters—no glue code required\", so a single machine is a supported starting point rather than a degraded mode.",
+          "url": "https://github.com/datajuicer/data-juicer",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install the Python package and compose a pipeline in Python or a YAML recipe, then run it locally or on Ray for larger data.",
+          "url": "https://github.com/datajuicer/data-juicer",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0, no account or application. Note the project has moved out of the modelscope organisation to its own datajuicer organisation; the old URL redirects.",
+          "url": "https://github.com/datajuicer/data-juicer/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The README and documentation are published in English and Chinese.",
+          "url": "https://github.com/datajuicer/data-juicer",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "dataset-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "mergekit",
+      "name": "mergekit",
+      "homepage": "https://github.com/arcee-ai/mergekit",
+      "links": {
+        "repository": "https://github.com/arcee-ai/mergekit"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Toolkit that merges the weights of several pre-trained models into one, using methods such as linear, SLERP, TIES and DARE.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/arcee-ai/mergekit/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "llm-foundations"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The README states \"Merges can be run entirely on CPU or accelerated with as little as 8 GB of VRAM\", using lazy tensor loading and an out-of-core approach for constrained machines.",
+          "url": "https://github.com/arcee-ai/mergekit",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Combines the behaviour of several checkpoints without the compute cost of training or of running an ensemble at inference time.",
+          "url": "https://github.com/arcee-ai/mergekit",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Clone the repository and install it with pip, write a YAML merge configuration naming the source models and method, then run the merge command.",
+          "url": "https://github.com/arcee-ai/mergekit",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Licensed LGPL-3.0, which carries copyleft obligations the Apache-2.0 tools on this shelf do not. Merged weights also remain governed by the licences of every source model you combined.",
+          "url": "https://github.com/arcee-ai/mergekit/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "quantisation-and-compression"
+    },
+    {
+      "kind": "map-only",
+      "id": "liger-kernel",
+      "name": "Liger-Kernel",
+      "homepage": "https://github.com/linkedin/Liger-Kernel",
+      "links": {
+        "repository": "https://github.com/linkedin/Liger-Kernel"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Collection of Triton GPU kernels that replace parts of a Hugging Face model to cut memory use and speed up training.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/linkedin/Liger-Kernel/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README claims the kernels \"increase multi-GPU training throughput by 20%\" and \"reduce memory usage by 60%\", with up to 80% memory savings on post-training alignment losses.",
+          "url": "https://github.com/linkedin/Liger-Kernel",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requires a supported accelerator and matching stack: CUDA with torch >= 2.1.2 and triton >= 2.3.0, or ROCm with torch >= 2.5.0 and triton >= 3.0.0. Intel GPU and Ascend NPU are also listed. There is no CPU path.",
+          "url": "https://github.com/linkedin/Liger-Kernel",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip and either use the AutoModel wrapper or apply a model-specific patching call; it plugs into TRL's SFTTrainer, Axolotl, LLaMA-Factory, ms-swift, Oumi, FSDP and DeepSpeed.",
+          "url": "https://github.com/linkedin/Liger-Kernel",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "BSD-2-Clause, published by LinkedIn Corporation. No account, application or payment.",
+          "url": "https://github.com/linkedin/Liger-Kernel/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "quantisation-and-compression"
+    },
+    {
+      "kind": "map-only",
+      "id": "torchao",
+      "name": "torchao",
+      "homepage": "https://github.com/pytorch/ao",
+      "links": {
+        "repository": "https://github.com/pytorch/ao"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "PyTorch-native library for quantizing and sparsifying weights, activations and optimizer state for both inference and training.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/pytorch/ao/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The documentation describes it as a way to \"Quantize and sparsify weights, gradients, optimizers, and activations for inference and training using native PyTorch\", and reports int4 quantization of Llama-3-8B giving \"1.89x faster inference with 58% less memory\".",
+          "url": "https://docs.pytorch.org/ao/main/index.html",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Installs for CUDA 12.6 to 12.9, Intel XPU, or CPU-only. The headline speed figures are measured on datacentre NVIDIA cards (H100, H200, B200), not on consumer GPUs.",
+          "url": "https://github.com/pytorch/ao",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install from PyPI and call its quantization APIs, or reach it indirectly through Hugging Face Transformers, PEFT, Unsloth, Axolotl or Ludwig, which all integrate it.",
+          "url": "https://github.com/pytorch/ao",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "BSD-3-Clause, maintained in the pytorch organisation. No account, application or payment.",
+          "url": "https://github.com/pytorch/ao/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "quantisation-and-compression"
+    },
+    {
+      "kind": "map-only",
+      "id": "gptqmodel",
+      "name": "GPTQModel",
+      "homepage": "https://github.com/ModelCloud/GPTQModel",
+      "links": {
+        "repository": "https://github.com/ModelCloud/GPTQModel"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Toolkit that compresses language models with GPTQ, AWQ, GGUF, FP8 and related quantization methods and loads the result in Transformers, vLLM or SGLang.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/ModelCloud/GPTQModel/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The README's hardware list includes \"NVIDIA GPU: Turing+ (sm_75+)\", \"AMD GPU: 7900XT+, ROCm 6.2+\", \"Intel XPU: Arc, Datacenter Max\", \"Intel/AMD CPU: avx, amx\", \"Apple Silicon M1+\" and \"Huawei Ascend NPU: Ascend 910B\".",
+          "url": "https://github.com/ModelCloud/GPTQModel",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Supports GPTQ, AWQ, ParoQuant, QQQ, GGUF, FP8 and EXL3 quantization from one API, and states it \"has fully supplanted AutoGPTQ and AutoAWQ for HF Transformers/Optimum/Peft integration\".",
+          "url": "https://github.com/ModelCloud/GPTQModel",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install from PyPI, load a model, pick a quantization config and run the quantize step; quantized models then load in Transformers, vLLM or SGLang with no code change.",
+          "url": "https://github.com/ModelCloud/GPTQModel",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The core is Apache-2.0 but the optional Swordfish kernel sources are AGPL-3.0-or-later, so check which components you ship.",
+          "url": "https://github.com/ModelCloud/GPTQModel/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "quantisation-and-compression"
+    },
+    {
+      "kind": "map-only",
+      "id": "oumi",
+      "name": "Oumi",
+      "homepage": "https://github.com/oumi-ai/oumi",
+      "links": {
+        "repository": "https://github.com/oumi-ai/oumi"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Open platform that covers data preparation, training, evaluation and deployment of open-weight models through one command line and config format.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/oumi-ai/oumi/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "ai-evaluation"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The quickstart uses SmolLM-135M because \"the examples can run fast on both CPU and GPU\", so the first end-to-end run needs no accelerator. GPU support is an optional install, `pip install oumi[gpu]`.",
+          "url": "https://oumi.ai/docs/en/latest/get_started/quickstart.html",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Supports SFT, LoRA, QLoRA, full fine-tuning, pre-training, DPO, KTO, GRPO and vision DPO, plus evaluation and an LLM-as-judge path for curating data.",
+          "url": "https://github.com/oumi-ai/oumi",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install from PyPI, pick or write a YAML config, and run `oumi train`. No account or application; cloud launches use your own provider credentials and are billed by that provider.",
+          "url": "https://oumi.ai/docs/en/latest/get_started/quickstart.html",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0. No registration to use the library.",
+          "url": "https://github.com/oumi-ai/oumi/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "fine-tuning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "h2o-llm-studio",
+      "name": "H2O LLM Studio",
+      "homepage": "https://github.com/h2oai/h2o-llmstudio",
+      "links": {
+        "repository": "https://github.com/h2oai/h2o-llmstudio"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Framework with a graphical interface for fine-tuning language models using LoRA, 8-bit training and preference methods, with no code required.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/h2oai/h2o-llmstudio/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "ai-evaluation"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Requires Ubuntu 16.04+ and a recent NVIDIA GPU with driver version 580 or newer for CUDA 13. The README recommends at least 24 GB of GPU memory for larger models.",
+          "url": "https://github.com/h2oai/h2o-llmstudio",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "benefit",
+          "value": "Described as \"a framework and no-code GUI designed for fine-tuning state-of-the-art large language models\", supporting LoRA, 8-bit training and DPO/IPO/KTO alignment without writing code.",
+          "url": "https://github.com/h2oai/h2o-llmstudio",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Clone the repository, install with the provided make target, and open the web interface to configure and track experiments.",
+          "url": "https://github.com/h2oai/h2o-llmstudio",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0 and self-hosted, so no H2O account or subscription is needed to run it on your own machine.",
+          "url": "https://github.com/h2oai/h2o-llmstudio/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "fine-tuning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "openpipe-art",
+      "name": "ART (Agent Reinforcement Trainer)",
+      "homepage": "https://github.com/OpenPipe/ART",
+      "links": {
+        "repository": "https://github.com/OpenPipe/ART"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Open-source reinforcement-learning framework for training multi-step LLM agents with GRPO and verifiable reward loops.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/OpenPipe/ART/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "ai-agents",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Described as \"an open-source RL framework that improves agent reliability by allowing LLMs to learn from experience\", training models such as Qwen and Llama with GRPO over multi-step trajectories.",
+          "url": "https://github.com/OpenPipe/ART",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The Python client can run separately from training. The local server requires a GPU and backend dependencies; the setup page gives no universal minimum VRAM. Managed training is a separate service route.",
+          "url": "https://art.openpipe.ai/getting-started/installation-setup",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "application",
+          "value": "Install the Python package, wrap your existing agent loop so its trajectories are recorded, define a reward, and run training against a local backend.",
+          "url": "https://art.openpipe.ai/getting-started/installation-setup",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "A managed alternative exists: a serverless backend that sends inference and training to the W&B Training cluster. The documentation does not publish its price, so treat the hosted path as paid until you have checked.",
+          "url": "https://art.openpipe.ai/getting-started/installation-setup",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0. The library itself needs no account; the hosted backend does.",
+          "url": "https://github.com/OpenPipe/ART/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "reinforcement-learning-training"
+    },
+    {
+      "kind": "map-only",
+      "id": "rllm",
+      "name": "rLLM",
+      "homepage": "https://github.com/rllm-org/rllm",
+      "links": {
+        "repository": "https://github.com/rllm-org/rllm"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Framework from Berkeley's Sky Computing Lab for training language agents with reinforcement learning.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/rllm-org/rllm/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "ai-agents",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Described as \"a framework for training language agents with reinforcement learning\", covering agent and environment definition, trajectory collection and the training loop.",
+          "url": "https://rllm-project.readthedocs.io/en/latest/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Choose a training backend and its compute requirements. The Tinker example uses a CPU-side Python client and API key while sampling and LoRA optimization run remotely on Tinker GPUs.",
+          "url": "https://rllm-project.readthedocs.io/en/latest/examples/tinker_rl/",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0, maintained by the Berkeley Sky Computing Lab, with support acknowledged from Laude Institute, AWS, Hyperbolic, Fireworks AI and Modal. No application or account for the code itself.",
+          "url": "https://github.com/rllm-org/rllm",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install the package, define your agent and environment against its interfaces, choose a backend and start a training run. Sandboxes can be Docker, Modal, Daytona or local.",
+          "url": "https://rllm-project.readthedocs.io/en/latest/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The sandbox and backend choices you plug in may bill you separately; only the framework is free.",
+          "url": "https://rllm-project.readthedocs.io/en/latest/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "reinforcement-learning-training"
+    },
+    {
+      "kind": "map-only",
+      "id": "verl",
+      "name": "verl",
+      "homepage": "https://github.com/verl-project/verl",
+      "links": {
+        "repository": "https://github.com/verl-project/verl"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Reinforcement-learning training library for large language models, implementing PPO, GRPO and related algorithms on top of FSDP, Megatron-LM, vLLM and SGLang.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/verl-project/verl/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Described as \"a flexible, efficient and production-ready RL training library for large language models (LLMs)\", the open-source implementation of the HybridFlow RLHF framework.",
+          "url": "https://github.com/verl-project/verl",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The PPO/GSM8K quickstart uses Qwen2.5-0.5B-Instruct and a GPU with at least 24 GB HBM. Larger models, algorithms and distributed configurations have different requirements.",
+          "url": "https://verl.readthedocs.io/en/latest/start/quickstart.html",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0, initiated by the ByteDance Seed team and now maintained by a community that includes Anyscale, LMSys.org, the Alibaba Qwen team, Tsinghua University and UC Berkeley. No application or account.",
+          "url": "https://github.com/verl-project/verl/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install from source or the provided container images, pick a recipe for PPO or GRPO, and launch against your cluster.",
+          "url": "https://github.com/verl-project/verl",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The project moved from the volcengine organisation to verl-project in January 2026; older links and tutorials point at the previous location and redirect.",
+          "url": "https://github.com/verl-project/verl",
+          "checked": "2026-08-17"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 23042,
+        "evidence": {
+          "url": "https://github.com/verl-project/verl",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "reinforcement-learning-training"
+    },
+    {
+      "kind": "map-only",
+      "id": "maxtext",
+      "name": "MaxText",
+      "homepage": "https://github.com/AI-Hypercomputer/maxtext",
+      "links": {
+        "repository": "https://github.com/AI-Hypercomputer/maxtext"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Reference implementation in JAX for pre-training and post-training large language models on Google Cloud TPUs and GPUs.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/AI-Hypercomputer/maxtext/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "llm-foundations"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README describes it as \"a high performance, highly scalable, open-source LLM library and reference implementation written in pure Python/JAX and targeting Google Cloud TPUs and GPUs for training\", covering pre-training, supervised fine-tuning and RL post-training.",
+          "url": "https://github.com/AI-Hypercomputer/maxtext/blob/main/README.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "It targets TPU and GPU accelerators and scales from a single host up to tens of thousands of chips. The code is free; the accelerators are not, and you supply them.",
+          "url": "https://github.com/AI-Hypercomputer/maxtext/blob/main/README.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0, maintained in Google's AI-Hypercomputer organisation. No application to use the code.",
+          "url": "https://github.com/AI-Hypercomputer/maxtext/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Clone the repository, install the JAX dependencies for your accelerator, and launch a training config; the repository ships end-to-end reference configs.",
+          "url": "https://github.com/AI-Hypercomputer/maxtext",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Running it on Google Cloud incurs that provider's charges. Only free-allocation routes such as academic TPU grants make it genuinely free to run.",
+          "url": "https://github.com/AI-Hypercomputer/maxtext/blob/main/README.md",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "training-infrastructure"
+    },
+    {
+      "kind": "map-only",
+      "id": "nemo-curator",
+      "name": "NVIDIA NeMo Curator",
+      "homepage": "https://github.com/NVIDIA-NeMo/Curator",
+      "links": {
+        "repository": "https://github.com/NVIDIA-NeMo/Curator"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Toolkit for building repeatable, GPU-accelerated pipelines that load, filter, deduplicate and transform text, image, video and audio datasets before training.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/NVIDIA-NeMo/Curator/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "rag-and-data",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The documentation describes it as \"an open-source, scalable data curation platform for curating large datasets across text, image, video, and audio modalities to improve AI model training\".",
+          "url": "https://docs.nvidia.com/nemo/curator/latest/index.html",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A CPU smoke-test path exists for verifying the install with a tiny text pipeline, but the GPU text quickstart states a prerequisite of roughly 16 GB of GPU memory with CUDA 12. Video and audio pipelines are recommended via Docker because of codec dependencies.",
+          "url": "https://github.com/NVIDIA-NeMo/Curator",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install the Python package or pull the container, compose a pipeline of curation stages, and run it locally on Ray or across a Slurm cluster.",
+          "url": "https://github.com/NVIDIA-NeMo/Curator",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0. No NVIDIA account, NGC subscription or application is needed for the open-source package, though you supply the hardware.",
+          "url": "https://github.com/NVIDIA-NeMo/Curator/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "dataset-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "intel-neural-compressor",
+      "name": "Intel Neural Compressor",
+      "homepage": "https://github.com/intel/neural-compressor",
+      "links": {
+        "repository": "https://github.com/intel/neural-compressor"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Python library for quantization (static, dynamic, SmoothQuant, weight-only, QAT) and mixed precision across PyTorch, TensorFlow and JAX.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/intel/neural-compressor/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "README: wide Intel hardware support (Gaudi, Core Ultra, Xeon Scalable/Max, Data Center GPU Flex/Max) with extensive testing; AMD CPU, ARM CPU, and NVIDIA GPU have limited testing.",
+          "url": "https://github.com/intel/neural-compressor",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "benefit",
+          "value": "Covers \"SOTA low-bit LLM quantization (INT8/FP8/MXFP8/INT4/MXFP4/NVFP4) & sparsity\", including static and dynamic quantization, SmoothQuant, weight-only quantization and quantization-aware training.",
+          "url": "https://github.com/intel/neural-compressor",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install from PyPI, pick a quantization approach, pass your model and a calibration dataloader, and export the compressed model for PyTorch, TensorFlow or ONNX Runtime.",
+          "url": "https://github.com/intel/neural-compressor",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The public code is Apache-2.0 licensed. Individual backends and acceleration paths have their own supported-hardware and installation requirements.",
+          "url": "https://github.com/intel/neural-compressor/blob/main/LICENSE",
+          "checked": "2026-11-02"
+        }
+      ],
+      "track": "quantisation-and-compression"
+    },
+    {
+      "kind": "map-only",
+      "id": "ludwig",
+      "name": "Ludwig",
+      "homepage": "https://ludwig.ai/latest/",
+      "links": {
+        "documentation": "https://ludwig.ai/latest/",
+        "repository": "https://github.com/ludwig-ai/ludwig"
+      },
+      "linksChecked": "2026-11-02",
+      "summary": "Declarative framework where you describe a model and a fine-tuning setup in a YAML file instead of writing training code.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/ludwig-ai/ludwig/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "programming-foundations"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The LLM quick start requires a GPU with at least 12 GiB of VRAM, a Hugging Face token and access approval for the chosen base model.",
+          "url": "https://ludwig.ai/latest/",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "benefit",
+          "value": "Supports parameter-efficient fine-tuning, 4-bit QLoRA quantization, torchao QAT, multi-adapter PEFT, GRPO alignment and larger-than-memory datasets, all configured through YAML rather than code.",
+          "url": "https://ludwig.ai/latest/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0 and hosted by the Linux Foundation AI & Data, so governance sits with a foundation rather than a single vendor. No account or application.",
+          "url": "https://github.com/ludwig-ai/ludwig/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install from PyPI, write a config file describing inputs, outputs and the adapter, then run `ludwig train`. Requires Python 3.12+ and PyTorch 2.7+.",
+          "url": "https://github.com/ludwig-ai/ludwig",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Training runs record the configuration and logs for reproducibility; users still supply their dataset, model access and compute.",
+          "url": "https://github.com/ludwig-ai/ludwig",
+          "checked": "2026-11-02"
+        }
+      ],
+      "track": "fine-tuning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "deepspeed",
+      "name": "DeepSpeed",
+      "homepage": "https://www.deepspeed.ai/",
+      "links": {
+        "documentation": "https://www.deepspeed.ai/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Training optimization library whose ZeRO memory techniques let a model far larger than one card's memory be trained by offloading state to CPU RAM or NVMe.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "model-customization",
+        "machine-learning",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The ZeRO-Offload tutorial states \"ZeRO-Offload enables large models with up to 13 billion parameters to be efficiently trained on a single GPU\", and walks through training a 10-billion-parameter GPT-2 on one V100 with 32GB.",
+          "url": "https://www.deepspeed.ai/tutorials/zero-offload/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The ZeRO-Offload tutorial trains a specific 10B GPT-2 configuration using one 32 GB Tesla V100 and host-CPU optimizer offload. Required GPU, RAM and storage depend on the selected model and configuration.",
+          "url": "https://www.deepspeed.ai/tutorials/zero-offload/",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "application",
+          "value": "Install from PyPI and enable it through a JSON config; Axolotl, LLaMA-Factory, ms-swift, Oumi and Hugging Face Transformers all accept a DeepSpeed config rather than requiring direct use.",
+          "url": "https://www.deepspeed.ai/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0, maintained under the deepspeedai organisation as a Microsoft open-source project. No account, application or payment.",
+          "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "training-infrastructure"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "datasets",
+      "name": "Hugging Face Datasets",
+      "homepage": "https://github.com/huggingface/datasets",
+      "summary": "Free Apache-2.0 library to download and prep ML datasets with streaming and caching helpers.",
+      "license": "Apache-2.0",
+      "sharesDomainWith": [
+        "map-only:hugging-face-peft",
+        "map-only:hugging-face-trl",
+        "map-only:transformers",
+        "map-only:diffusers",
+        "map-only:accelerate",
+        "map-only:timm"
+      ],
+      "links": {
+        "documentation": "https://huggingface.co/docs/datasets",
+        "repository": "https://github.com/huggingface/datasets"
+      },
+      "topics": [
+        "machine-learning",
+        "rag-and-data",
+        "data-and-sql"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Datasets loads Hub and local corpora into efficient structures for training and evaluation scripts.",
+          "url": "https://github.com/huggingface/datasets",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://github.com/huggingface/datasets",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install datasets` and follow the quickstart docs.",
+          "url": "https://huggingface.co/docs/datasets",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3 and disk/network for dataset downloads.",
+          "url": "https://huggingface.co/docs/datasets",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "Datasets is Apache-2.0 open source.",
+          "url": "https://github.com/huggingface/datasets",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://github.com/huggingface/datasets",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://github.com/huggingface/datasets",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "dataset-tooling"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "accelerate",
+      "name": "Hugging Face Accelerate",
+      "homepage": "https://github.com/huggingface/accelerate",
+      "summary": "Free Apache-2.0 library to run PyTorch training on CPU/GPU/multi-GPU with minimal code changes.",
+      "license": "Apache-2.0",
+      "sharesDomainWith": [
+        "map-only:hugging-face-peft",
+        "map-only:hugging-face-trl",
+        "map-only:transformers",
+        "map-only:datasets",
+        "map-only:diffusers"
+      ],
+      "links": {
+        "documentation": "https://huggingface.co/docs/accelerate",
+        "repository": "https://github.com/huggingface/accelerate"
+      },
+      "topics": [
+        "machine-learning",
+        "model-customization",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Accelerate wraps PyTorch training loops so the same script can target local CPU or a free cloud GPU.",
+          "url": "https://github.com/huggingface/accelerate",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://github.com/huggingface/accelerate",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install accelerate` and run `accelerate config` as in the docs.",
+          "url": "https://huggingface.co/docs/accelerate",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3 and PyTorch.",
+          "url": "https://huggingface.co/docs/accelerate",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "Accelerate is Apache-2.0 open source.",
+          "url": "https://github.com/huggingface/accelerate",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://github.com/huggingface/accelerate",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://github.com/huggingface/accelerate",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "training-infrastructure"
+    },
+    {
+      "kind": "map-only",
+      "id": "dvc",
+      "name": "DVC (Data Version Control)",
+      "homepage": "https://dvc.org/",
+      "summary": "Apache-2.0 Git extension that versions datasets and models outside the repository and records metrics, parameters and plots per experiment run.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://dvc.org/",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://doc.dvc.org/start/experiments",
+        "repository": "https://github.com/treeverse/dvc"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-evaluation",
+        "rag-and-data",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "git-and-version-control"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The site describes DVC as a free and open source Git extension for data version control on small data science projects, alongside a paid lakeFS Enterprise product.",
+          "url": "https://dvc.org/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "DVCLive automatically logs metrics, parameters and plots from the ML framework and any data tracked by DVC; `dvc exp show` tabulates the runs and `dvc plots diff $(dvc exp list --name-only)` charts the difference between them.",
+          "url": "https://doc.dvc.org/start/experiments/experiment-tracking",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Logging starts with `pip install dvclive`; sharing runs additionally requires a Git remote such as GitHub plus a DVC Studio project, reached with `dvc studio login`.",
+          "url": "https://doc.dvc.org/start/experiments/experiment-tracking",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The repository now sits in the treeverse organisation, which builds lakeFS, and github.com/iterative/dvc redirects there; the page states the Apache license version 2.0.",
+          "url": "https://github.com/treeverse/dvc",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "experiment-tracking"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "tensorboard",
+      "name": "TensorBoard",
+      "homepage": "https://www.tensorflow.org/tensorboard",
+      "summary": "Free Apache-2.0 visualization toolkit for ML experiments; plot losses, graphs and embeddings from training runs.",
+      "license": "Apache-2.0",
+      "sharesDomainWith": "map-only:tensorflow",
+      "links": {
+        "documentation": "https://www.tensorflow.org/tensorboard/get_started",
+        "repository": "https://github.com/tensorflow/tensorboard"
+      },
+      "topics": [
+        "machine-learning",
+        "model-customization",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "TensorBoard shows training metrics and model graphs in a browser dashboard used by many TF/Keras courses.",
+          "url": "https://www.tensorflow.org/tensorboard",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://www.tensorflow.org/tensorboard",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install tensorboard` and launch `tensorboard --logdir=logs` as in the docs.",
+          "url": "https://www.tensorflow.org/tensorboard/get_started",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3 and log directories written by your training code.",
+          "url": "https://www.tensorflow.org/tensorboard/get_started",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "TensorBoard is Apache-2.0 open source.",
+          "url": "https://github.com/tensorflow/tensorboard",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://www.tensorflow.org/tensorboard",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://www.tensorflow.org/tensorboard",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "experiment-tracking"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "mlflow",
+      "name": "MLflow",
+      "homepage": "https://mlflow.org/",
+      "summary": "Free Apache-2.0 platform for experiment tracking, model packaging and the ML lifecycle; GenAI docs (mlflow.org/docs/latest/genai/) cover tracing and evaluation.",
+      "license": "Apache-2.0",
+      "links": {
+        "documentation": "https://mlflow.org/docs/latest/index.html",
+        "repository": "https://github.com/mlflow/mlflow",
+        "changelog": "https://github.com/mlflow/mlflow/releases",
+        "security": "https://github.com/mlflow/mlflow/security/policy"
+      },
+      "topics": [
+        "machine-learning",
+        "devops-deployment",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "MLflow records parameters and metrics across runs so beginners can compare models without a paid experiment tracker.",
+          "url": "https://mlflow.org/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://mlflow.org/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install mlflow` and run `mlflow ui` after logging a first experiment.",
+          "url": "https://mlflow.org/docs/latest/getting-started/index.html",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3 and disk space for tracking artifacts.",
+          "url": "https://mlflow.org/docs/latest/getting-started/index.html",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "MLflow is Apache-2.0 open source.",
+          "url": "https://github.com/mlflow/mlflow",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://mlflow.org/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "region",
+          "value": "The Apache licence has no country gate; deployment, storage and model-provider regions and data-transfer rules apply independently.",
+          "url": "https://github.com/mlflow/mlflow/blob/master/LICENSE.txt",
+          "checked": "2026-08-10"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://mlflow.org/",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-10",
+      "track": "experiment-tracking"
+    },
+    {
+      "kind": "map-only",
+      "id": "clearml",
+      "name": "ClearML",
+      "homepage": "https://clear.ml/",
+      "summary": "Experiment tracker and MLOps platform with a free hosted plan for small teams; its Python client is Apache-2.0 and server is SSPL.",
+      "cost": "free-tier",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://clear.ml/pricing",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "machine-learning",
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "track": "experiment-tracking",
+      "openness": "source-available",
+      "license": "Apache-2.0 AND LicenseRef-SSPL-1.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/clearml/clearml",
+        "documentation": "https://clear.ml/docs/latest/docs/",
+        "pricing": "https://clear.ml/pricing"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The free Community plan is priced \"$0 No credit card required\" and is described as \"Best for individuals, researchers, academia, and small teams working on projects\".",
+          "url": "https://clear.ml/pricing",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "For teams up to 3, the free plan includes 100 GB of artifact storage, 1 GB of metric events and 1M API calls per month.",
+          "url": "https://clear.ml/pricing",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The ClearML Server is provided under the Server Side Public License v1.0.",
+          "url": "https://github.com/clearml/clearml-server/blob/master/LICENSE",
+          "checked": "2026-09-02"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "optuna",
+      "name": "Optuna",
+      "homepage": "https://optuna.org/",
+      "summary": "Free MIT hyperparameter optimization framework for Python; tune ML models with define-by-run trials.",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://optuna.readthedocs.io/",
+        "repository": "https://github.com/optuna/optuna"
+      },
+      "topics": [
+        "machine-learning",
+        "model-customization",
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Optuna searches hyperparameters automatically so beginners can improve models without hand-tuning every value.",
+          "url": "https://optuna.org/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://optuna.org/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install optuna` and follow the Optuna tutorial on readthedocs.",
+          "url": "https://optuna.readthedocs.io/en/stable/tutorial/index.html",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3 and an ML training script to wrap.",
+          "url": "https://optuna.readthedocs.io/en/stable/tutorial/index.html",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "Optuna is MIT open source.",
+          "url": "https://github.com/optuna/optuna",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://optuna.org/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://optuna.org/",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "training-infrastructure"
+    },
+    {
+      "kind": "map-only",
+      "id": "litgpt",
+      "name": "LitGPT (Lightning AI)",
+      "homepage": "https://github.com/Lightning-AI/litgpt",
+      "summary": "Apache-2.0 toolkit of 20+ LLMs written from scratch, with command-line recipes to pretrain, fine-tune (LoRA, QLoRA), evaluate and serve them.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/Lightning-AI/litgpt",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/Lightning-AI/litgpt"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "model-customization",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Install with pip install 'litgpt[extra]', then run commands such as litgpt finetune or litgpt serve on a supported model.",
+          "url": "https://github.com/Lightning-AI/litgpt",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Implementations are written without abstraction layers and support LoRA, QLoRA and adapters, low-precision memory saving, and FSDP across many GPUs.",
+          "url": "https://github.com/Lightning-AI/litgpt",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": "map-only:litserve",
+      "track": "fine-tuning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "tunix",
+      "name": "Tunix",
+      "homepage": "https://github.com/google/tunix",
+      "summary": "Apache-2.0 JAX library from Google for post-training LLMs, supervised fine-tuning, RL and agentic RL, tuned for TPUs and integrated with MaxText.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/google/tunix",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/google/tunix"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "model-customization",
+        "machine-learning"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Supports supervised fine-tuning, reinforcement learning and agentic RL, with vLLM or SGLang-JAX for rollouts and native MaxText model integration.",
+          "url": "https://github.com/google/tunix",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Built on JAX and Flax NNX and aimed at TPUs.",
+          "url": "https://github.com/google/tunix",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:flax",
+        "map-only:langextract",
+        "map-only:oss-fuzz-gen"
+      ],
+      "track": "fine-tuning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "areal",
+      "name": "AReaL (Tsinghua IIIS and Ant Group)",
+      "homepage": "https://github.com/areal-project/AReaL",
+      "summary": "Apache-2.0 asynchronous reinforcement-learning system for training reasoning and agent models, from Tsinghua IIIS and Ant Group, with Chinese docs.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/areal-project/AReaL",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/areal-project/AReaL"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "model-customization",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Fully asynchronous RL training aimed at large reasoning and agentic models; examples include end-to-end SWE RL training.",
+          "url": "https://github.com/areal-project/AReaL",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Runs on NVIDIA GPUs, and since June 2026 has stable support for Huawei Ascend NPUs.",
+          "url": "https://github.com/areal-project/AReaL",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "region",
+          "value": "Documentation is published in English and Chinese.",
+          "url": "https://github.com/areal-project/AReaL",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "reinforcement-learning-training"
+    },
+    {
+      "kind": "map-only",
+      "id": "skyrl",
+      "name": "SkyRL (NovaSky, UC Berkeley)",
+      "homepage": "https://github.com/NovaSky-AI/SkyRL",
+      "summary": "Apache-2.0 full-stack RL library for LLMs on your own hardware: a training framework, an agent layer for long tasks, and a Tinker-compatible backend.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/NovaSky-AI/SkyRL",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/NovaSky-AI/SkyRL",
+        "documentation": "https://docs.skyrl.ai/docs"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "model-customization",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Combines skyrl-train for RL training, skyrl-agent for long-horizon agents and skyrl-tx, which implements the Tinker API so Tinker-style code can run on your own GPUs.",
+          "url": "https://github.com/NovaSky-AI/SkyRL",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "reinforcement-learning-training"
+    },
+    {
+      "kind": "map-only",
+      "id": "slime-rl",
+      "name": "slime (THUDM / Z.ai)",
+      "homepage": "https://github.com/THUDM/slime",
+      "summary": "Apache-2.0 RL training framework that joins Megatron training with SGLang rollouts and custom data generation; it is the RL framework behind GLM models.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/THUDM/slime",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/THUDM/slime",
+        "documentation": "https://thudm.github.io/slime"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "model-customization",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Connects Megatron training to SGLang rollouts, with interfaces for your own data generation, rewards and verifier feedback.",
+          "url": "https://github.com/THUDM/slime",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "region",
+          "value": "The README says it is the RL framework behind GLM-4.5 through GLM-5.3, and it has a Chinese version.",
+          "url": "https://github.com/THUDM/slime",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "reinforcement-learning-training"
+    },
+    {
+      "kind": "map-only",
+      "id": "prime-rl",
+      "name": "prime-rl (Prime Intellect)",
+      "homepage": "https://github.com/PrimeIntellect-ai/prime-rl",
+      "summary": "Apache-2.0 asynchronous RL framework for post-training agents, from SFT and RL to evals, with built-in software-engineering environments.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/PrimeIntellect-ai/prime-rl",
+        "checked": "2026-11-02"
+      },
+      "costNote": "You supply NVIDIA GPU capacity or rent it from a compute provider; GPU time is separate from the open-source software.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/PrimeIntellect-ai/prime-rl"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "model-customization",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "End-to-end post-training (SFT, RL and evals) with native verifiers environments from the Environments Hub, including SWE and agentic ones; Slurm handles multi-node runs.",
+          "url": "https://github.com/PrimeIntellect-ai/prime-rl",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs NVIDIA GPU capacity. The documented full RL-stack setup check uses two GPUs; smaller component checks and some examples use one.",
+          "url": "https://github.com/PrimeIntellect-ai/prime-rl",
+          "checked": "2026-11-02"
+        }
+      ],
+      "track": "reinforcement-learning-training"
+    },
+    {
+      "kind": "map-only",
+      "id": "openrlhf",
+      "name": "OpenRLHF",
+      "homepage": "https://github.com/OpenRLHF/OpenRLHF",
+      "summary": "Apache-2.0 RLHF and agentic RL framework built on Ray and vLLM, supporting PPO, DAPO and REINFORCE++, with docs in English, Chinese and Japanese.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/OpenRLHF/OpenRLHF",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/OpenRLHF/OpenRLHF",
+        "documentation": "https://openrlhf.readthedocs.io/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "model-customization",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Combines a Ray and vLLM distributed architecture with an agent-based design for reinforcement learning from human feedback and agentic RL.",
+          "url": "https://github.com/OpenRLHF/OpenRLHF",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "region",
+          "value": "The README is in English, Chinese and Japanese.",
+          "url": "https://github.com/OpenRLHF/OpenRLHF",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "reinforcement-learning-training"
+    },
+    {
+      "kind": "map-only",
+      "id": "thinking-machines-tinker",
+      "name": "Tinker (Thinking Machines Lab)",
+      "homepage": "https://tinker-docs.thinkingmachines.ai/",
+      "summary": "Paid training API: you write the fine-tuning or RL loop in Python on your machine, and Tinker runs it on its GPUs with LoRA adapters.",
+      "cost": "paid",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://tinker-docs.thinkingmachines.ai/",
+        "pricing": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
+        "repository": "https://github.com/thinking-machines-lab/tinker"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "model-customization",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "commitment",
+          "value": "Prices are per million tokens by model, with an 80% discount on cached prefill tokens; checkpoint storage costs $0.10 per GB per month.",
+          "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Training uses LoRA fine-tuning; you control the loss and the loop, and the docs include RL recipes and OpenAI- and Anthropic-compatible sampling.",
+          "url": "https://tinker-docs.thinkingmachines.ai/tinker/lora-primer/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "managed-training-apis"
+    }
+  ],
+  "overview": [
+    "hugging-face-peft",
+    "hugging-face-trl",
+    "llama-factory",
+    "axolotl",
+    "datasets",
+    "accelerate",
+    "bitsandbytes",
+    "mlflow",
+    "tensorboard",
+    "deepspeed",
+    "h2o-llm-studio",
+    "ms-swift",
+    "dvc",
+    "torchao",
+    "llm-compressor",
+    "litgpt",
+    "mergekit",
+    "optuna",
+    "nemo-curator",
+    "verl"
+  ]
+}

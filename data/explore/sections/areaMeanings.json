@@ -1,0 +1,77 @@
+{
+  "_about": "What each of the 18 areas IS, in one plain sentence, for every /explore page that names an area: the outline's areas, each guide's 'In one line', the map figure's areas. A foundation section, not a view's: plugins/lib/explore-model.js reads and checks it (areaMeaningsProblems) and every view prints topics[<area>].meaning. Owner-edited prose — change the words freely, within the rules the checker enforces: one sentence, at most 200 characters, ending with a full stop; no statistics words (lift, chance, expected, z); never a docs page's front-matter description (that says what the page is) and never a glossary term's definition verbatim (that defines one thing in the area, not the area). 'more' is the glossary term a reader opens to go further (its heading anchor in docs/start-here/glossary.md), or null when no term fits the whole area — or when the one that comes closest is already among that area's key words (data/explore/sections/areaGuides.json), which link it with its definition: machine learning (neural network), AI safety & security (prompt injection), programming foundations (programming language) and web development (HTML). Drafted on 2026-09-29 from the Hub's own wording: the glossary entries named in 'more', the TOPIC_ROUTES pages, the handbook (the tool landscape, understanding agents, security basics, the development lifecycle, how models learned to follow instructions) and what each area's shelves hold.",
+  "areas": {
+    "ai-assisted-coding": {
+      "text": "Using AI tools to write, explain and fix code: a chat in the browser, an assistant inside your editor, or an agent that edits files and runs commands while you review the result.",
+      "more": "coding-assistant"
+    },
+    "prompt-engineering": {
+      "text": "Writing the prompts and context an AI model works from so that its answers are useful: saying clearly what you want, showing an example and giving it the right material to read.",
+      "more": "prompting"
+    },
+    "ai-agents": {
+      "text": "AI set up to take several steps on its own toward a goal, such as editing files, running commands and checking the result, and the tools and frameworks for running or building one.",
+      "more": "agent"
+    },
+    "mcp-and-tools": {
+      "text": "Connecting AI tools and agents to outside things such as files, databases, browsers and other services, mostly through MCP, the open standard for plugging in a new ability.",
+      "more": "mcp-model-context-protocol"
+    },
+    "llm-foundations": {
+      "text": "How the large language models inside AI tools work, trained on text and code to predict what comes next, and the model families you can call online or download to run yourself.",
+      "more": "llm-large-language-model"
+    },
+    "machine-learning": {
+      "text": "How programs learn patterns from data instead of following hand-written rules, from classic methods to the neural networks behind today's models, and the courses and computing to study it.",
+      "more": null
+    },
+    "model-customization": {
+      "text": "Changing a model rather than calling it, by fine-tuning, reinforcement learning or shrinking it to fit your hardware; most people never need to, because a sharper prompt or retrieval comes first.",
+      "more": "fine-tuning"
+    },
+    "rag-and-data": {
+      "text": "Looking things up first, then answering: a tool finds the passages that matter in your documents, code or notes and puts them in front of the model with your question.",
+      "more": "rag-retrieval-augmented-generation"
+    },
+    "ai-evaluation": {
+      "text": "Measuring what AI systems produce: repeatable tests (evals) on your own prompts and agents, tracing what an app did, published benchmark scores, and research on what those scores leave out.",
+      "more": "eval-evaluation"
+    },
+    "ai-safety-security": {
+      "text": "Keeping AI tools and the code they write from doing harm: secrets, packages, prompt injection, sandboxed agents, guardrails for AI apps, red-teaming, and research on making models safe.",
+      "more": null
+    },
+    "programming-foundations": {
+      "text": "Learning to read and write code yourself, from a first language, the editor and the terminal to making a program work, so that you can judge and change what an AI writes.",
+      "more": null
+    },
+    "web-development": {
+      "text": "Building websites and web apps: the HTML, CSS and JavaScript a browser runs, the frameworks and app builders that produce them, and the checks that keep them working.",
+      "more": null
+    },
+    "software-engineering-practice": {
+      "text": "The work around the code that lets people rely on it: specifying, reviewing, testing, version control and maintenance, which tie AI-written code to a real need and keep it working.",
+      "more": null
+    },
+    "devops-deployment": {
+      "text": "Putting software and models where people can use them and keeping them running: hosting a project, serving a model from a GPU, and the cloud accounts and credits that pay for it.",
+      "more": "deploy-and-hosting"
+    },
+    "data-and-sql": {
+      "text": "Working with the data a program keeps: databases and SQL, hosted backends, notebooks and datasets, so that the data outlives the program and can be queried and checked.",
+      "more": "database"
+    },
+    "coding-with-a-disability": {
+      "text": "Learning to code and using AI coding tools with a disability: screen readers, voice coding, braille and keyboard-only routes, and the programs and communities for disabled developers.",
+      "more": null
+    },
+    "building-accessible-software": {
+      "text": "Building software that people with disabilities can use too, with screen readers, keyboards, captions or high contrast, and the checks that catch the barriers AI-made pages often have.",
+      "more": "accessibility"
+    },
+    "career-and-community": {
+      "text": "Growing as a developer alongside other people: communities, mentoring and fellowships, events and competitions, grants and funded training, certificates, and the route to a first job.",
+      "more": null
+    }
+  }
+}

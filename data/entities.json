@@ -1,0 +1,487 @@
+{
+  "comment": "Human-reviewed clusters of catalogue items that belong to one tool, product, or institution. Brand groups are names from data/logo-brand-aliases.json. keys are identityOf() outputs measured from the captured rows (identityOf is lifted verbatim from scripts/validate-landscape.mjs). alsoIncludes and excludes are human overrides and must be declared, never inferred — claude.ai and platform.claude.com fold into Anthropic and Claude only because they are listed here. Platform-deny hosts never appear in keys. Gated by scripts/validate-entities.mjs. Inclusion is not a recommendation.",
+  "checked": "2026-10-22",
+  "entities": [
+    {
+      "slug": "openai",
+      "name": "OpenAI",
+      "keys": [
+        "chatgpt.com",
+        "community.openai.com",
+        "developers.openai.com",
+        "github.com/openai",
+        "help.openai.com",
+        "learn.chatgpt.com",
+        "model-spec.openai.com",
+        "openai.com",
+        "platform.openai.com"
+      ],
+      "brandGroups": [
+        "OpenAI"
+      ],
+      "alsoIncludes": [
+        "openai-guardrails-python"
+      ],
+      "excludes": [],
+      "summary": "OpenAI is an AI research company. It makes ChatGPT, the Codex coding agent and the OpenAI API, which lets your own code use its models, and it also releases open-weight models you can download.",
+      "startHere": {
+        "slug": "chatgpt",
+        "caveat": "A ChatGPT plan does not include OpenAI API usage; API billing is separate on platform.openai.com. Signed-out and Free routes have capped, independently resetting tool quotas."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "google",
+      "name": "Google",
+      "keys": [
+        "abseil.io",
+        "adk.dev",
+        "ai.google.dev",
+        "aistudio.google.com",
+        "angular.dev",
+        "antigravity.google",
+        "blog.google",
+        "cloud.google.com",
+        "codeassist.google",
+        "codelabs.developers.google.com",
+        "colab.research.google.com",
+        "datacommons.org",
+        "datasetsearch.research.google.com",
+        "deepmind.google",
+        "deps.dev",
+        "developer.android.com",
+        "developer.chrome.com",
+        "developers.google.com",
+        "discuss.ai.google.dev",
+        "docs.flutter.dev",
+        "dora.community",
+        "dora.dev",
+        "edu.google.com",
+        "firebase.google.com",
+        "firebase.studio",
+        "gdg.community.dev",
+        "genkit.dev",
+        "github.com/google",
+        "github.com/google-ai-edge",
+        "github.com/google-gemini",
+        "github.com/google-labs-code",
+        "go.dev",
+        "google.com",
+        "grow.google",
+        "gvisor.dev",
+        "jules.google",
+        "labs.google",
+        "mcp-toolbox.dev",
+        "notebook.google.com",
+        "one.google.com",
+        "opal.google",
+        "opensource.google",
+        "pair.withgoogle.com",
+        "playacademy.withgoogle.com",
+        "research.google",
+        "saif.google",
+        "sites.research.google",
+        "skills.google",
+        "sre.google",
+        "stitch.withgoogle.com",
+        "summerofcode.withgoogle.com",
+        "support.google.com",
+        "tensorflow.org",
+        "testing.googleblog.com",
+        "web.dev"
+      ],
+      "brandGroups": [
+        "Google",
+        "Google Developers",
+        "Google Gemini",
+        "DORA"
+      ],
+      "alsoIncludes": [
+        "osv-scanner",
+        "google-agents-cli",
+        "how-to-scale-your-model",
+        "maxtext",
+        "chrome-devtools-mcp",
+        "kaggle-5-day-ai-agents-intensive"
+      ],
+      "excludes": [],
+      "summary": "Google is the search, cloud and research company behind the Gemini AI models and the Gemini assistant. It also makes tools and free courses for people who code, such as Colab, which runs Python in your browser.",
+      "startHere": {
+        "slug": "gemini",
+        "caveat": "The free plan needs no card, but you need a Google Account to save chats and upload files: usually age 13 or the minimum age where you live, and 18 for work accounts. Free limits change and reset every five hours up to a weekly cap, and most free answers come from Flash-Lite, a model made for quick, light tasks."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "microsoft",
+      "name": "Microsoft",
+      "keys": [
+        "abilitysummit.event.microsoft.com",
+        "accessibilityinsights.io",
+        "azure.microsoft.com",
+        "code.visualstudio.com",
+        "developer.microsoft.com",
+        "github.com/microsoft",
+        "imaginecup.microsoft.com",
+        "learn.microsoft.com",
+        "microsoft.com",
+        "mvp.microsoft.com",
+        "onnxruntime.ai",
+        "playwright.dev",
+        "support.microsoft.com",
+        "typescriptlang.org",
+        "vscode.dev"
+      ],
+      "brandGroups": [
+        "Microsoft"
+      ],
+      "alsoIncludes": [
+        "language-server-protocol",
+        "swe-bench-live"
+      ],
+      "excludes": [],
+      "summary": "Microsoft is the software and cloud company behind the Copilot assistant, the Azure cloud and VS Code, a free code editor. It also publishes free beginner courses on AI and web development.",
+      "startHere": {
+        "slug": "microsoft-generative-ai-for-beginners",
+        "caveat": "This is Microsoft's free 21-lesson course, not Microsoft Copilot. Reading needs no account; running the code needs a local backend or an Azure-backed model resource."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "keys": [
+        "accessibility.github.com",
+        "cli.github.com",
+        "codeql.github.com",
+        "docs.github.com",
+        "education.github.com",
+        "github.blog",
+        "github.careers",
+        "github.com/advisories",
+        "github.com/education",
+        "github.com/enterprise",
+        "github.com/features",
+        "github.com/github",
+        "github.com/open-source",
+        "github.com/orgs",
+        "github.com/resources",
+        "github.com/skills",
+        "github.com/solutions",
+        "github.github.com",
+        "githubcampus.expert",
+        "innovationgraph.github.com",
+        "learn.github.com",
+        "octoverse.github.com",
+        "opensource.guide",
+        "pages.github.com",
+        "review-bench.ai",
+        "stars.github.com"
+      ],
+      "brandGroups": [],
+      "alsoIncludes": [
+        "github-sponsors",
+        "github-spec-kit",
+        "github-copilot-agents-workshop"
+      ],
+      "excludes": [],
+      "summary": "GitHub is a website where people store, share and work together on code. It makes GitHub Copilot, an AI assistant for your code editor and your terminal, and Codespaces, a coding setup that opens in your browser.",
+      "startHere": {
+        "slug": "github-copilot",
+        "caveat": "Copilot Free needs a personal GitHub account but no payment method; it gives up to 2,000 code completions a month and GitHub AI Credits for limited chat and agent use. On Free and other individual plans, GitHub may train its AI models on your interactions unless you turn this off in Copilot settings."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "anthropic-and-claude",
+      "name": "Anthropic and Claude",
+      "maker": "Anthropic",
+      "keys": [
+        "academy.claude.com",
+        "alignment.anthropic.com",
+        "anthropic-partners.skilljar.com",
+        "anthropic.com",
+        "anthropic.skilljar.com",
+        "claude.com",
+        "code.claude.com",
+        "github.com/anthropics",
+        "red.anthropic.com",
+        "support.claude.com"
+      ],
+      "brandGroups": [
+        "Anthropic and Claude"
+      ],
+      "alsoIncludes": [
+        "claude.ai",
+        "platform.claude.com",
+        "mastering-claude-code-in-30-minutes"
+      ],
+      "excludes": [],
+      "summary": "Anthropic is an AI safety and research company. It makes the Claude assistant, the Claude Code coding agent and the Claude API, which lets your own code use Claude, plus free courses on Claude and AI.",
+      "startHere": {
+        "slug": "claude",
+        "caveat": "The free plan needs no payment details but requires SMS verification from a supported location. Consumer terms: 18 or the local consent age, whichever is higher. The Anthropic API and Claude Code are separate billed surfaces."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "hugging-face",
+      "name": "Hugging Face",
+      "keys": [
+        "discuss.huggingface.co",
+        "github.com/huggingface",
+        "huggingface.co",
+        "huggingface.co/classrooms",
+        "huggingface.co/docs",
+        "huggingface.co/learn"
+      ],
+      "brandGroups": [
+        "Hugging Face"
+      ],
+      "alsoIncludes": [
+        "hf-model-memory-utility"
+      ],
+      "excludes": [],
+      "summary": "Hugging Face runs the Hub, a website where the AI community shares models, datasets and demo apps called Spaces. It also makes open-source AI code libraries, such as Transformers, and free AI courses.",
+      "startHere": {
+        "slug": "hugging-face-spaces",
+        "caveat": "Static Spaces are free. Creating regular compute Spaces needs a paid plan; the remaining free compute exception is up to two Gradio Spaces on shared ZeroGPU for personal accounts in good standing (verified email, older than 30 days)."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "jetbrains",
+      "name": "JetBrains",
+      "keys": [
+        "academy.jetbrains.com",
+        "blog.jetbrains.com",
+        "jetbrains.com",
+        "junie.jetbrains.com"
+      ],
+      "brandGroups": [
+        "JetBrains"
+      ],
+      "alsoIncludes": [
+        "koog"
+      ],
+      "excludes": [],
+      "summary": "JetBrains is a developer-tools company that makes code editors (IDEs) such as IntelliJ IDEA and PyCharm. Its JetBrains AI adds code completion, chat and a coding agent inside those editors.",
+      "startHere": {
+        "slug": "jetbrains-ai",
+        "caveat": "AI Free is not available in Android Studio or in the Community Editions of IntelliJ IDEA and PyCharm, so it assumes a paid IDE. The cloud half of that tier is 3 AI Credits per 30 days; unlimited local models via Ollama, LM Studio, or another OpenAI-compatible server are the part that lasts."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "vercel",
+      "name": "Vercel",
+      "keys": [
+        "agent-browser.dev",
+        "ai-python.dev",
+        "ai-sdk.dev",
+        "chat-sdk.dev",
+        "elements.ai-sdk.dev",
+        "nextjs.org",
+        "v0.app",
+        "vercel.com"
+      ],
+      "brandGroups": [
+        "Vercel"
+      ],
+      "alsoIncludes": [],
+      "excludes": [],
+      "summary": "Vercel is a cloud platform for putting web apps and AI agents online. It makes the Next.js web framework, the AI SDK for adding AI to apps, and v0, which writes a web app's code from your request.",
+      "startHere": {
+        "slug": "vercel",
+        "caveat": "The Hobby plan is for personal, non-commercial use. Monetized or commercial sites are expected to move to a paid plan. Hobby also cannot connect a project to Git repositories owned by a Git organization."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "aws",
+      "name": "Amazon and AWS",
+      "maker": "Amazon",
+      "keys": [
+        "amazon.science",
+        "aws.amazon.com/ai",
+        "aws.amazon.com/bedrock",
+        "aws.amazon.com/education",
+        "aws.amazon.com/events",
+        "aws.amazon.com/free",
+        "aws.amazon.com/government-education",
+        "aws.amazon.com/nova",
+        "aws.amazon.com/startups",
+        "aws.amazon.com/training",
+        "aws.amazon.com/transform",
+        "github.com/amazon-science",
+        "kiro.dev",
+        "partyrock.aws",
+        "skillbuilder.aws",
+        "strandsagents.com"
+      ],
+      "brandGroups": [
+        "Amazon Nova",
+        "Amazon Web Services",
+        "AWS Skill Builder"
+      ],
+      "alsoIncludes": [
+        "mlu-explain",
+        "firecracker"
+      ],
+      "excludes": [],
+      "summary": "Amazon Web Services (AWS) is Amazon's cloud platform. It makes Amazon Bedrock for building apps with AI models and the Kiro AI coding tool, and it teaches cloud skills through Skill Builder courses.",
+      "startHere": {
+        "slug": "aws-free-tier",
+        "caveat": "Eligible new customers get a six-month Free plan that starts with $100 in credits and can earn up to $100 more; a valid payment method is required. Joining AWS Organizations or Control Tower, and some partner, business, HIPAA, or training workflows, automatically convert the account to Paid. AWS Educate is a separate training route, not this plan."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "mistral-ai",
+      "name": "Mistral AI",
+      "keys": [
+        "docs.mistral.ai",
+        "github.com/mistralai",
+        "mistral.ai"
+      ],
+      "brandGroups": [
+        "Mistral AI"
+      ],
+      "alsoIncludes": [],
+      "excludes": [],
+      "summary": "Mistral AI is a French AI company that makes AI models, some with open weights you can download. It also makes the Mistral API for using its models from your own code, and Mistral Vibe, a chat and coding agent.",
+      "startHere": {
+        "slug": "mistral",
+        "caveat": "The default free mode is a rate-limited evaluation tier, not a dollar credit; limits show per-account in the console. Training use is on by default for Free, Pro, and Education accounts unless you opt out. EU and rest-of-world terms are separate."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "cloudflare",
+      "name": "Cloudflare",
+      "keys": [
+        "cloudflare.com",
+        "developers.cloudflare.com",
+        "github.com/cloudflare",
+        "pages.cloudflare.com",
+        "radar.cloudflare.com"
+      ],
+      "brandGroups": [
+        "Cloudflare"
+      ],
+      "alsoIncludes": [],
+      "excludes": [],
+      "summary": "Cloudflare runs a global network and Workers, a platform for running your code without managing servers. For AI apps it makes Workers AI, for running AI models in the cloud, and AI Gateway, for managing your app's AI requests.",
+      "startHere": {
+        "slug": "cloudflare-workers-ai",
+        "caveat": "The free allocation is 10,000 neurons per day, resetting at 00:00 UTC; further calls fail unless you take the paid Workers plan. Catalog access is hosted inference, not a right to download weights. Model licences differ."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "cursor",
+      "name": "Cursor",
+      "keys": [
+        "cursor.com",
+        "forum.cursor.com"
+      ],
+      "brandGroups": [
+        "Cursor"
+      ],
+      "alsoIncludes": [],
+      "excludes": [],
+      "summary": "Cursor is an AI code editor and coding agent made by Anysphere, which is now part of SpaceX. Anysphere also makes Cursor CLI, for using the agent in a terminal, and the Bugbot code reviewer.",
+      "startHere": {
+        "slug": "cursor",
+        "caveat": "The Free plan lists limited agent and Chat requests and no third-party models, and Plus at $8/month runs only Cursor's own Grok and Composer models; Claude, GPT and Gemini need Premium at $30/month plus usage at API list price. The earlier free student-year offer ended in June 2026."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "cohere",
+      "name": "Cohere",
+      "keys": [
+        "cohere.com",
+        "docs.cohere.com"
+      ],
+      "brandGroups": [
+        "Cohere",
+        "Cohere documentation"
+      ],
+      "alsoIncludes": [],
+      "excludes": [],
+      "summary": "Cohere is an AI company that builds models for businesses, such as Command, which writes text, and Embed, which helps search. It also offers LLM University, free courses on large language models.",
+      "startHere": {
+        "slug": "cohere",
+        "caveat": "The trial key is limited to 1,000 API calls a month and is not permitted for production or commercial use. Trial inputs and outputs may be used for Cohere research and development; the documented deletion route for trial users is email to privacy@cohere.com."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "nvidia",
+      "name": "NVIDIA",
+      "keys": [
+        "build.nvidia.com",
+        "docs.nvidia.com",
+        "huggingface.co/nvidia",
+        "jetson-ai-lab.com",
+        "nvidia.com"
+      ],
+      "brandGroups": [
+        "NVIDIA",
+        "NVIDIA Developer"
+      ],
+      "alsoIncludes": [
+        "garak",
+        "nemo-curator"
+      ],
+      "excludes": [],
+      "summary": "NVIDIA makes GPUs (graphics chips) and CUDA, the software for programming them. It also makes the Nemotron open models and teaches AI through Deep Learning Institute courses, some of them free.",
+      "startHere": {
+        "slug": "nvidia-deep-learning-institute",
+        "caveat": "Only a subset of the DLI catalog is free, and that subset can change. Use the \"Show Me All Free Courses\" filter. A course-completion certificate on selected courses is not an NVIDIA professional certification exam."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "ollama",
+      "name": "Ollama",
+      "keys": [
+        "docs.ollama.com",
+        "ollama.com"
+      ],
+      "brandGroups": [
+        "Ollama"
+      ],
+      "alsoIncludes": [],
+      "excludes": [],
+      "summary": "Ollama is a free, open-source app for running open AI models on your own computer; local use needs no account. It has a library of models to download, a local API for your own programs and an optional cloud service.",
+      "startHere": {
+        "slug": "ollama",
+        "caveat": "Local use needs no account, API key, or subscription. Cloud models and sign-in are optional. The local API has no authentication and binds to 127.0.0.1:11434 by default — do not change the bind address or tunnel that port without adding an authentication boundary."
+      },
+      "checked": "2026-10-22"
+    },
+    {
+      "slug": "gitlab",
+      "name": "GitLab",
+      "keys": [
+        "about.gitlab.com",
+        "docs.gitlab.com",
+        "forum.gitlab.com",
+        "gitlab.com/gitlab-org"
+      ],
+      "brandGroups": [
+        "GitLab Duo"
+      ],
+      "alsoIncludes": [],
+      "excludes": [],
+      "summary": "GitLab is a platform for storing code, working on it together, and testing and releasing it automatically. It makes the GitLab Duo AI assistant and GitLab Pages for hosting websites.",
+      "startHere": {
+        "slug": "gitlab-pages",
+        "caveat": "Pages is static only and publishing needs a CI/CD pipeline, which consumes monthly compute minutes (400 on GitLab.com Free). GitLab does not supply a custom domain; you must already control one. Duo is a separate, billed add-on."
+      },
+      "checked": "2026-10-22"
+    }
+  ]
+}

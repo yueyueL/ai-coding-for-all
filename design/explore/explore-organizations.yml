@@ -1,0 +1,104 @@
+# Explore's organization registry (read by plugins/lib/explore-organizations.js).
+#
+# For an organization that has a /made-by page (data/entities.json), this
+# file adds only what Explore shows and the entity does not carry: its
+# official site and one plain sentence saying what it is. Membership stays
+# /made-by's reviewed data and is never changed here.
+#
+# An organization with no /made-by page can be declared here with its own
+# reviewed member list. It gets an Explore node; its "Open full page" link goes
+# to its official site, because the Hub has no page for it. Meta is the first
+# (2026-10-22): its rows fail the /made-by promotion gate, which needs all
+# three pillars and a hub page. Move it to data/entities.json when it passes.
+#
+# Every `what` and `official` is checked at the organization's own site; the
+# date is on each entry. On 2026-10-22 one agent read each site and a second
+# re-read it: all 17 held, and Anthropic's sentence now says "the Claude API",
+# the name Anthropic's own docs use.
+
+organizations:
+  - slug: openai
+    official: https://openai.com/
+    what: "OpenAI is the AI research company behind ChatGPT, the Codex coding agent, the OpenAI API and the open-weight gpt-oss models."
+    checked: 2026-10-22
+  - slug: google
+    official: https://about.google/
+    what: "Google is the search, cloud and research company behind the Gemini models, the Gemini API, Gemini CLI and the Agent Development Kit."
+    checked: 2026-10-22
+  - slug: microsoft
+    official: https://www.microsoft.com/
+    what: "Microsoft is the software and cloud company behind Copilot, the Azure cloud and its Foundry AI platform, and free Microsoft Learn courses."
+    checked: 2026-10-22
+  - slug: github
+    official: https://github.com/
+    what: "GitHub is the code hosting and collaboration platform behind GitHub Copilot, Copilot CLI, GitHub Actions and Codespaces."
+    checked: 2026-10-22
+  - slug: anthropic-and-claude
+    official: https://www.anthropic.com/
+    what: "Anthropic is an AI safety and research company that makes Claude, the Claude Code coding agent and the Claude API."
+    checked: 2026-10-22
+  - slug: hugging-face
+    official: https://huggingface.co/
+    what: "Hugging Face runs the Hub, where the AI community shares models, datasets and Spaces apps, and makes the Transformers and smolagents libraries."
+    checked: 2026-10-22
+  - slug: jetbrains
+    official: https://www.jetbrains.com/
+    what: "JetBrains is a developer-tools company that makes IDEs such as IntelliJ IDEA and PyCharm, plus JetBrains AI and the Junie coding agent."
+    checked: 2026-10-22
+  - slug: vercel
+    official: https://vercel.com/
+    what: "Vercel is a cloud platform for deploying web apps and agents; it makes the AI SDK, the AI Gateway for reaching many models, and Vercel Sandbox."
+    checked: 2026-10-22
+  - slug: aws
+    official: https://aws.amazon.com/
+    what: "Amazon Web Services is Amazon's cloud platform; it makes Amazon Bedrock for building with AI models, the Amazon Nova models, AWS Transform and Skill Builder courses."
+    checked: 2026-10-22
+  - slug: mistral-ai
+    official: https://mistral.ai/
+    what: "Mistral AI is a French AI company that makes open-weight and commercial models, the Mistral API with Mistral Studio, and Mistral Vibe, a chat and coding agent with a CLI."
+    checked: 2026-10-22
+  - slug: cloudflare
+    official: https://www.cloudflare.com/
+    what: "Cloudflare runs a global network and serverless platform; for AI apps it makes Workers, Workers AI, AI Gateway and the Vectorize vector database."
+    checked: 2026-10-22
+  - slug: cursor
+    official: https://cursor.com/
+    what: "Anysphere, now part of SpaceX, makes the Cursor AI code editor and coding agent, plus Cursor CLI, Cloud Agents and the Bugbot code reviewer."
+    checked: 2026-10-22
+  - slug: cohere
+    official: https://cohere.com/
+    what: "Cohere is an enterprise AI company that makes the Command, Embed and Rerank models and the free LLM University courses."
+    checked: 2026-10-22
+  - slug: nvidia
+    official: https://www.nvidia.com/
+    what: "NVIDIA is the GPU maker behind CUDA, the Nemotron open models, NIM inference microservices and Deep Learning Institute courses."
+    checked: 2026-10-22
+  - slug: ollama
+    official: https://ollama.com/
+    what: "Ollama is a free, open-source app for running open models on your own computer, with a model library, a local API and the optional Ollama Cloud."
+    checked: 2026-10-22
+  - slug: gitlab
+    official: https://about.gitlab.com/
+    what: "GitLab is a DevSecOps platform for code hosting and CI/CD that makes the GitLab Duo AI assistant, the Duo Agent Platform and GitLab Pages hosting."
+    checked: 2026-10-22
+  - slug: meta
+    name: Meta
+    official: https://www.meta.com/about/
+    what: "Meta, the company behind Facebook, Instagram and WhatsApp, makes the Meta AI assistant, the open-weight Llama models and the Muse Code coding agent."
+    checked: 2026-10-22
+    start: meta-ai
+    # Rows published on Meta's own sites (each re-read 2026-10-22).
+    members:
+      - meta-ai
+      - muse
+      - muse-code
+      - llama-model
+      - llama-guard-4
+      - llamafirewall
+      - faiss
+      - llama-cookbook
+      - meta-developer-docs-resources
+      - meta-agents-rule-of-two
+      - gaia2-meta-agents-research-environments
+      - cyberseceval
+      - programbench

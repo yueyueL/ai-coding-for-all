@@ -1,0 +1,21 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-19-correct-openai-codex-cost",
+  "title": "OpenAI Codex CLI: Freemium, not Free tier",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The guide is about the Codex CLI, and its own description (checked 2026-10-22) says the plan page lists the CLI from ChatGPT Plus up, with Free and Go only in the desktop app. Its cost label said 'Free tier', which this site defines as a genuinely usable free version; beside Claude Code, Cursor and GitHub Copilot in the comparison table it made Codex look like the most generous free option of the four, the opposite of what its page says. 'Freemium' (free to start, but important features cost money) is the label the site defines for this case, and the one ChatGPT, Cursor and GitHub Copilot carry. OpenAI's plan page was re-read on 2026-11-19: the quoted line is the only Codex surface its Free and Go cards list, which agrees with the guide; that the CLI and editor extension begin at Plus rests on the guide's 2026-10-22 reading, which this re-read did not contradict.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "openai-codex",
+      "set": {"cost": "freemium"},
+      "expect": {"cost": "free-tier"},
+      "evidence": {
+        "url": "https://learn.chatgpt.com/docs/pricing",
+        "checked": "2026-11-19",
+        "quote": "GPT-6 Luna at Standard speed in the desktop app, subject to rollout"
+      }
+    }
+  ]
+}

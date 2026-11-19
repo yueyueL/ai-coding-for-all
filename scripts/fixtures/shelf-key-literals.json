@@ -1,0 +1,797 @@
+{
+  "comment": "Every quoted string in src/, plugins/ and scripts/ (tests and fixtures excluded) that exactly equals a shelf key, with the role it plays and how many times the file says it. Checked by scripts/test-shelf-key-literals.mjs before the build: a new literal must be listed, a listed one that is gone or recounted fails, and a listed one whose key is no longer a live shelf fails — that is the role a rename, merge or split would otherwise switch off silently. A role beginning 'Coincidence' is a string that happens to spell a shelf key (a docs folder, a search word) and plays no shelf role. When a split or merge touches a role-bearing shelf, give the new shelf its role explicitly (mechanics audit E3, step two: move the role into the shelf file). Started 2026-09-24 from the sites the mechanics audit listed by hand.",
+  "literals": [
+    {
+      "file": "plugins/lib/dated-windows.js",
+      "key": "bootcamps-apprenticeships",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/dated-windows.js): the /closing-soon kind filter a dated row on this shelf answers — 'training'; renamed, its rows fall back to their group's kind (KIND_FOR_GROUP, programmes-pathways), which is also 'training'."
+    },
+    {
+      "file": "plugins/lib/dated-windows.js",
+      "key": "communities-networks",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/dated-windows.js): the /closing-soon kind filter a dated row on this shelf answers — 'events'; renamed, its rows fall back to their group's kind (KIND_FOR_GROUP, funding-participation) and would be filed under Money & scholarships instead of Events & competitions."
+    },
+    {
+      "file": "plugins/lib/dated-windows.js",
+      "key": "competitions-hackathons",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/dated-windows.js): the /closing-soon kind filter a dated row on this shelf answers — 'events'; renamed, its rows fall back to their group's kind (KIND_FOR_GROUP, funding-participation) and would be filed under Money & scholarships instead of Events & competitions."
+    },
+    {
+      "file": "plugins/lib/dated-windows.js",
+      "key": "fellowships-mentorships",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/dated-windows.js): the /closing-soon kind filter a dated row on this shelf answers — 'money'; fellowships pay a stipend more often than not; renamed, its rows fall back to their group's kind (KIND_FOR_GROUP, funding-participation), which is also 'money'."
+    },
+    {
+      "file": "plugins/lib/dated-windows.js",
+      "key": "funding-grants",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/dated-windows.js): the /closing-soon kind filter a dated row on this shelf answers — 'money'; renamed, its rows fall back to their group's kind (KIND_FOR_GROUP, funding-participation), which is also 'money'."
+    },
+    {
+      "file": "plugins/lib/dated-windows.js",
+      "key": "sponsored-training",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/dated-windows.js): the /closing-soon kind filter a dated row on this shelf answers — 'training'; renamed, its rows fall back to their group's kind (KIND_FOR_GROUP, programmes-pathways), which is also 'training'."
+    },
+    {
+      "file": "plugins/lib/dated-windows.js",
+      "key": "startup-research-credits",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/dated-windows.js): the /closing-soon kind filter a dated row on this shelf answers — 'compute': credit against a cloud or API bill; renamed, its rows fall back to their group's kind (KIND_FOR_GROUP, plans-by-status) and would be filed under Free & discounted plans instead of Computing & credits."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "cloud-compute-gpu",
+      "count": 1,
+      "role": "NEED_FOR_SHELF (plugins/lib/navigator-need.js): the Opportunity Navigator's \"What do you need?\" answer for rows on this shelf — 'build'; renamed, its map-only rows answer no need and appear only under \"every kind of access\"."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "communities-networks",
+      "count": 1,
+      "role": "NEED_FOR_SHELF (plugins/lib/navigator-need.js): the Opportunity Navigator's \"What do you need?\" answer for rows on this shelf — 'people' (meet people or join a community), never funding; renamed, its rows answer no need."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "competitions-hackathons",
+      "count": 2,
+      "role": "NEED_FOR_SHELF (plugins/lib/navigator-need.js): the Opportunity Navigator's \"What do you need?\" answer for rows on this shelf — 'experience', and NEED_FOR_FOLDER's docs folder of the same name for unshelved pages; renamed, shelf rows answer no need."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "developer-memberships",
+      "count": 1,
+      "role": "NEED_FOR_SHELF (plugins/lib/navigator-need.js): the Opportunity Navigator's \"What do you need?\" answer for rows on this shelf — 'tools' (a free tool, plan or sandbox); renamed, its rows answer no need."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "educator-programmes",
+      "count": 1,
+      "role": "NEED_FOR_SHELF (plugins/lib/navigator-need.js): the Opportunity Navigator's \"What do you need?\" answer for rows on this shelf — 'students' (offers for students and teachers); renamed, its rows answer no need."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "fellowships-mentorships",
+      "count": 2,
+      "role": "NEED_FOR_SHELF (plugins/lib/navigator-need.js): the Opportunity Navigator's \"What do you need?\" answer for rows on this shelf — 'experience', and NEED_FOR_FOLDER's docs folder of the same name for unshelved pages; renamed, its map-only rows answer no need (its group, funding-participation, has no fallback) and appear only under \"every kind of access\"."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "funding-grants",
+      "count": 2,
+      "role": "NEED_FOR_SHELF (plugins/lib/navigator-need.js): the Opportunity Navigator's \"What do you need?\" answer for rows on this shelf — 'money', and NEED_FOR_FOLDER's docs/opportunities/funding-grants folder for unshelved guides (the folder shares the key); renamed, shelf rows answer no need."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "hosting-deployment",
+      "count": 1,
+      "role": "Coincidence: the docs/tools/hosting-deployment folder in BUILD_TOOL_FOLDERS (plugins/lib/navigator-need.js), matched against a Tools page's docs folder, which happens to share the shelf's key."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "model-api-access",
+      "count": 1,
+      "role": "NEED_FOR_SHELF (plugins/lib/navigator-need.js): the Opportunity Navigator's \"What do you need?\" answer for rows on this shelf — 'build' (call or run a model); renamed, its rows fall to their docs folder or to no answer."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "research-computing",
+      "count": 1,
+      "role": "NEED_FOR_SHELF (plugins/lib/navigator-need.js): the Opportunity Navigator's \"What do you need?\" answer for rows on this shelf — 'build'; renamed, its rows answer no need and appear only under \"every kind of access\"."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "sponsored-training",
+      "count": 1,
+      "role": "NEED_FOR_SHELF (plugins/lib/navigator-need.js): the Opportunity Navigator's \"What do you need?\" answer for rows on this shelf — 'learn'; renamed, its rows still answer 'learn' through the programmes-pathways group fallback."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "startup-research-credits",
+      "count": 1,
+      "role": "NEED_FOR_SHELF (plugins/lib/navigator-need.js): the Opportunity Navigator's \"What do you need?\" answer for rows on this shelf — 'credits'; renamed, its rows answer no need."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "student-programmes",
+      "count": 1,
+      "role": "NEED_FOR_SHELF (plugins/lib/navigator-need.js): the Opportunity Navigator's \"What do you need?\" answer for rows on this shelf — 'students'; renamed, its map-only rows answer no need (hub pages fall back to their students/ folder)."
+    },
+    {
+      "file": "plugins/lib/explore-discovery.js",
+      "key": "model-api-access",
+      "count": 2,
+      "role": "Related opportunities on a tool card: general model API services follow targeted programmes and access offers. Renamed, API services would lose this ordering distinction; no eligibility or product access is inferred from the shelf."
+    },
+    {
+      "file": "plugins/lib/explore-discovery.js",
+      "key": "general-assistants",
+      "count": 1,
+      "role": "completeTools (plugins/lib/explore-discovery.js): /explore puts every row of this shelf on its canvas, so every chat assistant (Grok, Kimi, Poe) can be found and compared in its panels; renamed, only the sampled assistants would be nodes again (the tool guides' projection does not use the option)."
+    },
+    {
+      "file": "plugins/lib/explore-connections.js",
+      "key": "official-docs",
+      "count": 2,
+      "role": "Explore panels (plugins/lib/explore-connections.js) name this shelf's rows as documentation: a tool's 'Documentation' section and a resource's 'Documentation for' link; renamed, a tool's docs would read as 'Courses for this' and a docs row's link as 'Learning for'."
+    },
+    {
+      "file": "plugins/lib/explore-connections.js",
+      "key": "research-benchmarks",
+      "count": 1,
+      "role": "isResearch (plugins/lib/explore-connections.js): an Explore panel lists this shelf's rows as research, not learning: 'Research about it' on a tool, 'Research' on an organization, 'Research on' from the study, and studies stay out of the next ring around other panels; renamed, studies would show as courses again."
+    },
+    {
+      "file": "plugins/lib/relationships.js",
+      "key": "research-benchmarks",
+      "count": 1,
+      "role": "A tool card lists resources about it under 'Evidence:' when they sit on this shelf and under 'Learn it:' otherwise; renamed, every study reads 'Learn it:'."
+    },
+    {
+      "file": "plugins/materials-index.js",
+      "key": "bootcamps-apprenticeships",
+      "count": 1,
+      "role": "navigatorGroupForShelf: split off sponsored-training on 2026-09-24, its map-only rows keep the Opportunity Navigator group 'free-training', which needForEntry answers as 'learn'; renamed, they fall to 'support'."
+    },
+    {
+      "file": "plugins/materials-index.js",
+      "key": "cloud-compute-gpu",
+      "count": 1,
+      "role": "navigatorGroupForShelf: map-only rows here carry the Opportunity Navigator group 'cloud-compute', the docs-folder name the shelf's hub pages already carry, so both kinds of row share one group (the Language Navigator's course grouping reads it). Since 2026-09-24 the Navigator's purpose keys on the shelf itself (plugins/lib/navigator-need.js), not on this group."
+    },
+    {
+      "file": "plugins/materials-index.js",
+      "key": "model-api-access",
+      "count": 1,
+      "role": "navigatorGroupForShelf: map-only rows here carry the Opportunity Navigator group 'model-apis', the docs-folder name the shelf's hub pages already carry, so both kinds of row share one group (the Language Navigator's course grouping reads it). Since 2026-09-24 the Navigator's purpose keys on the shelf itself (plugins/lib/navigator-need.js), not on this group."
+    },
+    {
+      "file": "plugins/materials-index.js",
+      "key": "sponsored-training",
+      "count": 1,
+      "role": "navigatorGroupForShelf: map-only rows here carry the Opportunity Navigator group 'free-training', the docs-folder name the shelf's hub pages already carry, so both kinds of row share one group (the Language Navigator's course grouping reads it). Since 2026-09-24 the Navigator's purpose keys on the shelf itself (plugins/lib/navigator-need.js), not on this group."
+    },
+    {
+      "file": "scripts/lib/maintenance-worklist.mjs",
+      "key": "cloud-compute-gpu",
+      "count": 1,
+      "role": "CONSEQUENTIAL_SHELVES (scripts/lib/maintenance-worklist.mjs): stale evidence on this shelf is a priority-2 verification task, because a wrong price or gate here costs a reader money or an opportunity (CONTRIBUTING.md, 'Order by consequence'); renamed, its stale rows drop to priority 3 and wait behind less consequential ones."
+    },
+    {
+      "file": "scripts/lib/maintenance-worklist.mjs",
+      "key": "developer-memberships",
+      "count": 1,
+      "role": "CONSEQUENTIAL_SHELVES (scripts/lib/maintenance-worklist.mjs): stale evidence on this shelf is a priority-2 verification task, because a wrong price or gate here costs a reader money or an opportunity (CONTRIBUTING.md, 'Order by consequence'); renamed, its stale rows drop to priority 3 and wait behind less consequential ones."
+    },
+    {
+      "file": "scripts/lib/maintenance-worklist.mjs",
+      "key": "educator-programmes",
+      "count": 1,
+      "role": "CONSEQUENTIAL_SHELVES (scripts/lib/maintenance-worklist.mjs): stale evidence on this shelf is a priority-2 verification task, because a wrong price or gate here costs a reader money or an opportunity (CONTRIBUTING.md, 'Order by consequence'); renamed, its stale rows drop to priority 3 and wait behind less consequential ones."
+    },
+    {
+      "file": "scripts/lib/maintenance-worklist.mjs",
+      "key": "fellowships-mentorships",
+      "count": 1,
+      "role": "CONSEQUENTIAL_SHELVES (scripts/lib/maintenance-worklist.mjs): stale evidence on this shelf is a priority-2 verification task, because a wrong price or gate here costs a reader money or an opportunity (CONTRIBUTING.md, 'Order by consequence'); renamed, its stale rows drop to priority 3 and wait behind less consequential ones."
+    },
+    {
+      "file": "scripts/lib/maintenance-worklist.mjs",
+      "key": "funding-grants",
+      "count": 1,
+      "role": "CONSEQUENTIAL_SHELVES (scripts/lib/maintenance-worklist.mjs): stale evidence on this shelf is a priority-2 verification task, because a wrong price or gate here costs a reader money or an opportunity (CONTRIBUTING.md, 'Order by consequence'); renamed, its stale rows drop to priority 3 and wait behind less consequential ones."
+    },
+    {
+      "file": "scripts/lib/maintenance-worklist.mjs",
+      "key": "hosted-inference-apis",
+      "count": 1,
+      "role": "CONSEQUENTIAL_SHELVES (scripts/lib/maintenance-worklist.mjs): stale evidence on this shelf is a priority-2 verification task, because a wrong price or gate here costs a reader money or an opportunity (CONTRIBUTING.md, 'Order by consequence'); renamed, its stale rows drop to priority 3 and wait behind less consequential ones."
+    },
+    {
+      "file": "scripts/lib/maintenance-worklist.mjs",
+      "key": "model-api-access",
+      "count": 1,
+      "role": "CONSEQUENTIAL_SHELVES (scripts/lib/maintenance-worklist.mjs): stale evidence on this shelf is a priority-2 verification task, because a wrong price or gate here costs a reader money or an opportunity (CONTRIBUTING.md, 'Order by consequence'); renamed, its stale rows drop to priority 3 and wait behind less consequential ones."
+    },
+    {
+      "file": "scripts/lib/maintenance-worklist.mjs",
+      "key": "research-computing",
+      "count": 1,
+      "role": "CONSEQUENTIAL_SHELVES (scripts/lib/maintenance-worklist.mjs): stale evidence on this shelf is a priority-2 verification task, because a wrong price or gate here costs a reader money or an opportunity (CONTRIBUTING.md, 'Order by consequence'); renamed, its stale rows drop to priority 3 and wait behind less consequential ones."
+    },
+    {
+      "file": "scripts/lib/maintenance-worklist.mjs",
+      "key": "startup-research-credits",
+      "count": 1,
+      "role": "CONSEQUENTIAL_SHELVES (scripts/lib/maintenance-worklist.mjs): stale evidence on this shelf is a priority-2 verification task, because a wrong price or gate here costs a reader money or an opportunity (CONTRIBUTING.md, 'Order by consequence'); renamed, its stale rows drop to priority 3 and wait behind less consequential ones."
+    },
+    {
+      "file": "scripts/lib/maintenance-worklist.mjs",
+      "key": "student-programmes",
+      "count": 1,
+      "role": "CONSEQUENTIAL_SHELVES (scripts/lib/maintenance-worklist.mjs): stale evidence on this shelf is a priority-2 verification task, because a wrong price or gate here costs a reader money or an opportunity (CONTRIBUTING.md, 'Order by consequence'); renamed, its stale rows drop to priority 3 and wait behind less consequential ones."
+    },
+    {
+      "file": "scripts/validate-content.mjs",
+      "key": "accessible-input",
+      "count": 1,
+      "role": "Coincidence: the docs/tools/accessible-input guide folder in EXPECTED_CATALOGUE_SHELVES (the Tools chooser's Pick the job list), which happens to share the shelf's key."
+    },
+    {
+      "file": "scripts/lib/country-shelf.mjs",
+      "key": "bootcamps-apprenticeships",
+      "count": 2,
+      "role": "TRAINING_SHELVES and COUNT_PAGES: the country guide lists this shelf's rows that name eligible countries, and writes region counts on its overview; renamed, the generator lists none of them and the guide silently shrinks."
+    },
+    {
+      "file": "scripts/lib/country-shelf.mjs",
+      "key": "sponsored-training",
+      "count": 2,
+      "role": "TRAINING_SHELVES and COUNT_PAGES: the country guide lists this shelf's rows that name eligible countries, and writes region counts on its overview; renamed, the generator lists none of them and the guide silently shrinks."
+    },
+    {
+      "file": "scripts/validate-content.mjs",
+      "key": "hosting-deployment",
+      "count": 2,
+      "role": "Coincidence: the docs/tools/hosting-deployment folder in EXPECTED_CATALOGUE_SHELVES and CATALOGUE_ONLY_SHELVES (the Tools overview's guide categories), which happens to share the shelf's key."
+    },
+    {
+      "file": "scripts/validate-landscape.mjs",
+      "key": "bootcamps-apprenticeships",
+      "count": 1,
+      "role": "The second Opportunities shelf allowed languageCodes, because it teaches (split off sponsored training with its language evidence); renamed, that evidence is refused."
+    },
+    {
+      "file": "scripts/validate-landscape.mjs",
+      "key": "courses-you-can-finish",
+      "count": 2,
+      "role": "STRUCTURED_LEARNING_SHELF_SCOPE pins scope 'course' to this shelf (the README's 2026-09-12 placement rule), and the scope error names it as where a 'course' row belongs; renamed, the rule stops applying."
+    },
+    {
+      "file": "scripts/validate-landscape.mjs",
+      "key": "forums-qa",
+      "count": 1,
+      "role": "ABOUT_FORBIDDEN_SHELVES: rows on this shelf may not declare `about` (a forum is not about one tool); renamed, the ban silently lifts."
+    },
+    {
+      "file": "scripts/lib/maintenance-worklist.mjs",
+      "key": "learning-platforms",
+      "count": 1,
+      "role": "The fields command explains the narrow single-assessment exception on certification-exams. A shelf rename must preserve that guidance alongside the validator rule."
+    },
+    {
+      "file": "scripts/validate-landscape.mjs",
+      "key": "learning-platforms",
+      "count": 3,
+      "role": "STRUCTURED_LEARNING_SHELF_SCOPE pins scope 'catalog' to this shelf, the scope error names it as the catalogue destination, and certification-exams narrowly permits a single assessment. A rename must preserve the scope rule and its exception."
+    },
+    {
+      "file": "scripts/validate-landscape.mjs",
+      "key": "research-benchmarks",
+      "count": 1,
+      "role": "ABOUT_RESEARCH_SHELF: on this shelf only the developer-studies and field-reports tracks may carry `about`; renamed, any row here may."
+    },
+    {
+      "file": "scripts/validate-landscape.mjs",
+      "key": "single-lessons-and-material",
+      "count": 2,
+      "role": "STRUCTURED_LEARNING_SHELF_SCOPE pins scope 'single' to this shelf, and the scope error names it as where a 'single' row belongs; renamed, the rule stops applying."
+    },
+    {
+      "file": "scripts/validate-landscape.mjs",
+      "key": "sponsored-training",
+      "count": 1,
+      "role": "The one Opportunities shelf allowed languageCodes, because it teaches; renamed, its language evidence is refused."
+    },
+    {
+      "file": "src/components/RelatedLearning/index.tsx",
+      "key": "competitions-hackathons",
+      "count": 1,
+      "role": "Coincidence: a docs/opportunities folder in APPLICATION_SECTIONS, matched against a page's docs path to offer the honest-application workbook; not the shelf key."
+    },
+    {
+      "file": "src/components/RelatedLearning/index.tsx",
+      "key": "fellowships-mentorships",
+      "count": 1,
+      "role": "Coincidence: a docs/opportunities folder in APPLICATION_SECTIONS, matched against a page's docs path to offer the honest-application workbook; not the shelf key."
+    },
+    {
+      "file": "src/components/RelatedLearning/index.tsx",
+      "key": "funding-grants",
+      "count": 1,
+      "role": "Coincidence: a docs/opportunities folder in APPLICATION_SECTIONS, matched against a page's docs path to offer the honest-application workbook; not the shelf key."
+    },
+    {
+      "file": "src/components/ShelfLandscape/index.tsx",
+      "key": "bootcamps-apprenticeships",
+      "count": 1,
+      "role": "Free-training wording on a shelf card: bootcamps teach, so the skills line reads 'Skills it teaches:' instead of 'Skills it uses:'; renamed, courses read as prerequisites."
+    },
+    {
+      "file": "src/components/ShelfLandscape/index.tsx",
+      "key": "sponsored-training",
+      "count": 1,
+      "role": "Free-training wording on a shelf card: this Opportunities shelf teaches, so its skills line reads 'Skills it teaches:' instead of 'Skills it uses:'; renamed, courses read as prerequisites."
+    },
+    {
+      "file": "src/data/catalogLabels.tsx",
+      "key": "accessible-input",
+      "count": 2,
+      "role": "Coincidence: the docs/tools/accessible-input folder in GROUP_ORDER and GROUP_LABELS (section-group ordering for the sidebar folders), which happens to share the shelf's key."
+    },
+    {
+      "file": "src/data/catalogLabels.tsx",
+      "key": "competitions-hackathons",
+      "count": 2,
+      "role": "Coincidence: a docs/opportunities folder in GROUP_ORDER and GROUP_LABELS (the /materials section groups), which happens to share the shelf's key."
+    },
+    {
+      "file": "src/data/catalogLabels.tsx",
+      "key": "fellowships-mentorships",
+      "count": 2,
+      "role": "Coincidence: a docs/opportunities folder in GROUP_ORDER and GROUP_LABELS (the /materials section groups), which happens to share the shelf's key."
+    },
+    {
+      "file": "src/data/catalogLabels.tsx",
+      "key": "forums-qa",
+      "count": 2,
+      "role": "Coincidence: the docs/learn/forums-qa folder in GROUP_ORDER and GROUP_LABELS (the /materials section groups), which happens to share the shelf's key."
+    },
+    {
+      "file": "src/data/catalogLabels.tsx",
+      "key": "funding-grants",
+      "count": 2,
+      "role": "Coincidence: a docs/opportunities folder in GROUP_ORDER and GROUP_LABELS (the /materials section groups), which happens to share the shelf's key."
+    },
+    {
+      "file": "src/data/catalogLabels.tsx",
+      "key": "hosting-deployment",
+      "count": 2,
+      "role": "Coincidence: the docs/tools/hosting-deployment folder in GROUP_ORDER and GROUP_LABELS (the /materials section groups), which happens to share the shelf's key."
+    },
+    {
+      "file": "plugins/lib/navigator-need.js",
+      "key": "accessible-input",
+      "count": 1,
+      "role": "ASSISTIVE_INPUT_SHELF (isAssistiveInputRoute): a Tools page or map row on this shelf is a tool built for voice, screen-reader or switch input, kept in every Opportunity Navigator list and never its one pick for everyone; renamed, such a tool can be the pick again (Cursorless was, for \"a free AI coding tool\", on 2026-10-16). tests/e2e/window-dates.spec.ts and scripts/test-navigator-projection.mjs read the same key."
+    },
+    {
+      "file": "src/data/recommendations.ts",
+      "key": "courses-you-can-finish",
+      "count": 1,
+      "role": "COURSE_GROUPS: the Language Navigator ranks a course ahead of loose lecture material, matching this shelf key on map-only rows; renamed, courses lose that place."
+    },
+    {
+      "file": "plugins/lib/landscape-related.js",
+      "key": "evaluation",
+      "count": 1,
+      "role": "Coincidence: a search synonym word ('evaluate', 'evaluation', 'evals') in the query expansion, not the tools/evaluation shelf."
+    },
+    {
+      "file": "src/lib/learningFilter.ts",
+      "key": "blogs-newsletters",
+      "count": 2,
+      "role": "LEARNING_SHELF_ORDER: this kind's place in /learning's Kind axis (the learner order, 2026-09-23); renamed, it sorts after every listed kind. Also LADDER_KIND_TIERS (2026-10-26): the kind tier a 'What to learn next' rung orders its named picks by — a structural order of kinds, not a ranking; renamed, the shelf falls to the last tier."
+    },
+    {
+      "file": "src/lib/learningFilter.ts",
+      "key": "books",
+      "count": 2,
+      "role": "LEARNING_SHELF_ORDER: this kind's place in /learning's Kind axis (the learner order, 2026-09-23); renamed, it sorts after every listed kind. Also LADDER_KIND_TIERS (2026-10-26): the kind tier a 'What to learn next' rung orders its named picks by — a structural order of kinds, not a ranking; renamed, the shelf falls to the last tier."
+    },
+    {
+      "file": "src/lib/learningFilter.ts",
+      "key": "courses-you-can-finish",
+      "count": 2,
+      "role": "LEARNING_SHELF_ORDER: first on /learning's Kind axis, chosen 2026-09-23 after courses measured 10,404px down a phone; renamed, courses sort last. Also LADDER_KIND_TIERS (2026-10-26): the kind tier a 'What to learn next' rung orders its named picks by — a structural order of kinds, not a ranking; renamed, the shelf falls to the last tier."
+    },
+    {
+      "file": "src/lib/learningFilter.ts",
+      "key": "forums-qa",
+      "count": 2,
+      "role": "LEARNING_SHELF_ORDER: this kind's place in /learning's Kind axis (the learner order, 2026-09-23); renamed, it sorts after every listed kind. Also LADDER_KIND_TIERS (2026-10-26): the kind tier a 'What to learn next' rung orders its named picks by — a structural order of kinds, not a ranking; renamed, the shelf falls to the last tier."
+    },
+    {
+      "file": "src/lib/learningFilter.ts",
+      "key": "guides-cookbooks",
+      "count": 2,
+      "role": "LEARNING_SHELF_ORDER: this kind's place in /learning's Kind axis (the learner order, 2026-09-23); renamed, it sorts after every listed kind. Also LADDER_KIND_TIERS (2026-10-26): the kind tier a 'What to learn next' rung orders its named picks by — a structural order of kinds, not a ranking; renamed, the shelf falls to the last tier."
+    },
+    {
+      "file": "src/lib/learningFilter.ts",
+      "key": "learning-platforms",
+      "count": 2,
+      "role": "LEARNING_SHELF_ORDER: last on /learning's Kind axis on purpose (a directory, browsed inside); renamed, it would still sort last but by accident. Also LADDER_KIND_TIERS (2026-10-26): the kind tier a 'What to learn next' rung orders its named picks by — a structural order of kinds, not a ranking; renamed, the shelf falls to the last tier."
+    },
+    {
+      "file": "src/lib/learningFilter.ts",
+      "key": "official-docs",
+      "count": 2,
+      "role": "LEARNING_SHELF_ORDER: this kind's place in /learning's Kind axis (the learner order, 2026-09-23); renamed, it sorts after every listed kind. Also LADDER_KIND_TIERS (2026-10-26): the kind tier a 'What to learn next' rung orders its named picks by — a structural order of kinds, not a ranking; renamed, the shelf falls to the last tier."
+    },
+    {
+      "file": "src/lib/learningFilter.ts",
+      "key": "practice-projects",
+      "count": 3,
+      "role": "LEARNING_SHELF_ORDER: this kind's place in /learning's Kind axis (the learner order, 2026-09-23); renamed, it sorts after every listed kind. Also LADDER_KIND_TIERS (2026-10-26): the kind tier a 'What to learn next' rung orders its named picks by — a structural order of kinds, not a ranking; renamed, the shelf falls to the last tier. Also the supported unqualified practice/exercise/challenge search intent (2026-10-29) requires this exact shelf, so incidental Software engineering practice topics on research papers do not imply exercises; a rename must move that matching role too."
+    },
+    {
+      "file": "src/lib/learningFilter.ts",
+      "key": "research-benchmarks",
+      "count": 2,
+      "role": "LEARNING_SHELF_ORDER: this kind's place in /learning's Kind axis (the learner order, 2026-09-23); renamed, it sorts after every listed kind. Also LADDER_KIND_TIERS (2026-10-26): the kind tier a 'What to learn next' rung orders its named picks by — a structural order of kinds, not a ranking; renamed, the shelf falls to the last tier."
+    },
+    {
+      "file": "src/lib/learningFilter.ts",
+      "key": "single-lessons-and-material",
+      "count": 2,
+      "role": "LEARNING_SHELF_ORDER: second on /learning's Kind axis (the learner order, 2026-09-23); renamed, it sorts after every listed kind. Also LADDER_KIND_TIERS (2026-10-26): the kind tier a 'What to learn next' rung orders its named picks by — a structural order of kinds, not a ranking; renamed, the shelf falls to the last tier."
+    },
+    {
+      "file": "src/lib/learningFilter.ts",
+      "key": "specifications-references",
+      "count": 2,
+      "role": "LEARNING_SHELF_ORDER: this kind's place in /learning's Kind axis (the learner order, 2026-09-23); renamed, it sorts after every listed kind. Also LADDER_KIND_TIERS (2026-10-26): the kind tier a 'What to learn next' rung orders its named picks by — a structural order of kinds, not a ranking; renamed, the shelf falls to the last tier."
+    },
+    {
+      "file": "src/lib/learningFilter.ts",
+      "key": "university-class-materials",
+      "count": 2,
+      "role": "LEARNING_SHELF_ORDER: this kind's place in /learning's Kind axis (the learner order, 2026-09-23); renamed, it sorts after every listed kind. Also LADDER_KIND_TIERS (2026-10-26): the kind tier a 'What to learn next' rung orders its named picks by — a structural order of kinds, not a ranking; renamed, the shelf falls to the last tier."
+    },
+    {
+      "file": "src/lib/learningFilter.ts",
+      "key": "video-podcasts",
+      "count": 2,
+      "role": "LEARNING_SHELF_ORDER: this kind's place in /learning's Kind axis (the learner order, 2026-09-23); renamed, it sorts after every listed kind. Also LADDER_KIND_TIERS (2026-10-26): the kind tier a 'What to learn next' rung orders its named picks by — a structural order of kinds, not a ranking; renamed, the shelf falls to the last tier."
+    },
+    {
+      "file": "src/pages/landscape.tsx",
+      "key": "bootcamps-apprenticeships",
+      "count": 1,
+      "role": "Free-training wording on a /landscape card: bootcamps teach, so the skills line keeps the learning wording; renamed, courses read as prerequisites."
+    },
+    {
+      "file": "src/pages/landscape.tsx",
+      "key": "sponsored-training",
+      "count": 1,
+      "role": "Free-training wording on a /landscape card: this Opportunities shelf teaches, so its skills line keeps the learning wording; renamed, courses read as prerequisites."
+    },
+    {
+      "file": "src/pages/learning.tsx",
+      "key": "blogs-newsletters",
+      "count": 1,
+      "role": "SHELF_BLURBS: the second line under this kind on /learning; renamed, the kind renders with no blurb."
+    },
+    {
+      "file": "src/pages/learning.tsx",
+      "key": "books",
+      "count": 1,
+      "role": "SHELF_BLURBS: the second line under this kind on /learning; renamed, the kind renders with no blurb."
+    },
+    {
+      "file": "src/pages/learning.tsx",
+      "key": "courses-you-can-finish",
+      "count": 2,
+      "role": "SHELF_BLURBS line on /learning, and the 'take a course I can finish' route chip's query; renamed, the blurb goes and the chip counts zero and disappears."
+    },
+    {
+      "file": "src/pages/learning.tsx",
+      "key": "forums-qa",
+      "count": 1,
+      "role": "SHELF_BLURBS: the second line under this kind on /learning; renamed, the kind renders with no blurb."
+    },
+    {
+      "file": "src/pages/learning.tsx",
+      "key": "guides-cookbooks",
+      "count": 1,
+      "role": "SHELF_BLURBS: the second line under this kind on /learning; renamed, the kind renders with no blurb."
+    },
+    {
+      "file": "src/pages/learning.tsx",
+      "key": "learning-platforms",
+      "count": 1,
+      "role": "SHELF_BLURBS: the second line under this kind on /learning; renamed, the kind renders with no blurb."
+    },
+    {
+      "file": "src/pages/learning.tsx",
+      "key": "official-docs",
+      "count": 1,
+      "role": "SHELF_BLURBS: the second line under this kind on /learning; renamed, the kind renders with no blurb."
+    },
+    {
+      "file": "src/pages/learning.tsx",
+      "key": "practice-projects",
+      "count": 2,
+      "role": "SHELF_BLURBS line on /learning, and the 'practice, not just read' route chip's query; renamed, the blurb goes and the chip counts zero and disappears."
+    },
+    {
+      "file": "src/pages/learning.tsx",
+      "key": "research-benchmarks",
+      "count": 1,
+      "role": "SHELF_BLURBS: the second line under this kind on /learning; renamed, the kind renders with no blurb."
+    },
+    {
+      "file": "src/pages/learning.tsx",
+      "key": "single-lessons-and-material",
+      "count": 2,
+      "role": "SHELF_BLURBS line on /learning, and the 'take one lesson, not a course' route chip's query; renamed, the blurb goes and the chip counts zero and disappears."
+    },
+    {
+      "file": "src/pages/learning.tsx",
+      "key": "specifications-references",
+      "count": 1,
+      "role": "SHELF_BLURBS: the second line under this kind on /learning; renamed, the kind renders with no blurb."
+    },
+    {
+      "file": "src/pages/learning.tsx",
+      "key": "university-class-materials",
+      "count": 2,
+      "role": "SHELF_BLURBS line on /learning, and the 'follow a real class' route chip's query; renamed, the blurb goes and the chip counts zero and disappears."
+    },
+    {
+      "file": "src/pages/learning.tsx",
+      "key": "video-podcasts",
+      "count": 1,
+      "role": "SHELF_BLURBS: the second line under this kind on /learning; renamed, the kind renders with no blurb."
+    },
+    {
+      "file": "src/lib/learningPlaces.ts",
+      "key": "learning-platforms",
+      "count": 4,
+      "role": "Where to learn: university, free-academy, product-academy and MOOC doors derive their rows and routes from this shelf; a rename must preserve all four doors."
+    },
+    {
+      "file": "src/lib/learningPlaces.ts",
+      "key": "practice-projects",
+      "count": 1,
+      "role": "Where to learn: the practice door projects this shelf and its authored starting points; a rename must reconnect the practice category."
+    },
+    {
+      "file": "src/lib/learningPlaces.ts",
+      "key": "forums-qa",
+      "count": 1,
+      "role": "Where to learn: the community door uses this shelf’s searchable-answer route; a rename must reconnect its examples and destination."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "courses-you-can-finish",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'course' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "learning-platforms",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'platform' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "university-class-materials",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'university' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "video-podcasts",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'watch' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "books",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'read' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "guides-cookbooks",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'read' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "single-lessons-and-material",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'read' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "blogs-newsletters",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'read' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "official-docs",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'lookup' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "specifications-references",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'lookup' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "research-benchmarks",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'lookup' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "practice-projects",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'practise' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "forums-qa",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'ask' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "competitions-hackathons",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'programme' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/language-homes.js",
+      "key": "funding-grants",
+      "count": 1,
+      "role": "KINDS (plugins/lib/language-homes.js): a language home files the rows whose materials-index group is this shelf under the kind of help 'programme' (its section, bar and count). Renamed, kindKeyOf returns null for those rows and plugins/language-homes.js fails the build naming the unmapped group, so no row drops silently into another kind."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "developer-memberships",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/opportunity-offers.js): the Opportunity Navigator files every row on this shelf under what you get, 'tools', on the group pages and need views; renamed, scripts/test-opportunity-pages.mjs fails ('opportunities shelf … has a kind') until the new key is given one, so its rows never fall to the default kind unnoticed."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "cloud-compute-gpu",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/opportunity-offers.js): the Opportunity Navigator files every row on this shelf under what you get, 'compute', on the group pages and need views; renamed, scripts/test-opportunity-pages.mjs fails ('opportunities shelf … has a kind') until the new key is given one, so its rows never fall to the default kind unnoticed."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "research-computing",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/opportunity-offers.js): the Opportunity Navigator files every row on this shelf under what you get, 'compute', on the group pages and need views; renamed, scripts/test-opportunity-pages.mjs fails ('opportunities shelf … has a kind') until the new key is given one, so its rows never fall to the default kind unnoticed."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "model-api-access",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/opportunity-offers.js): the Opportunity Navigator files every row on this shelf under what you get, 'models', on the group pages and need views; renamed, scripts/test-opportunity-pages.mjs fails ('opportunities shelf … has a kind') until the new key is given one, so its rows never fall to the default kind unnoticed."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "sponsored-training",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/opportunity-offers.js): the Opportunity Navigator files every row on this shelf under what you get, 'learning', on the group pages and need views; renamed, scripts/test-opportunity-pages.mjs fails ('opportunities shelf … has a kind') until the new key is given one, so its rows never fall to the default kind unnoticed."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "bootcamps-apprenticeships",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/opportunity-offers.js): the Opportunity Navigator files every row on this shelf under what you get, 'learning', on the group pages and need views; renamed, scripts/test-opportunity-pages.mjs fails ('opportunities shelf … has a kind') until the new key is given one, so its rows never fall to the default kind unnoticed."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "communities-networks",
+      "count": 1,
+      "role": "KIND_FOR_SHELF (plugins/lib/opportunity-offers.js): the Opportunity Navigator files every row on this shelf under what you get, 'people', on the group pages and need views; renamed, scripts/test-opportunity-pages.mjs fails ('opportunities shelf … has a kind') until the new key is given one, so its rows never fall to the default kind unnoticed."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "funding-grants",
+      "count": 3,
+      "role": "Three roles in plugins/lib/opportunity-offers.js: KIND_FOR_SHELF files this shelf's rows under 'money'; KIND_FOR_TRACK files its compute-and-credits track under 'compute'; and KIND_FOR_FOLDER maps the docs folder of the same name (authored pages on no shelf) to 'money'. Shelf renamed, scripts/test-opportunity-pages.mjs fails ('opportunities shelf … has a kind') until the new key is given one, so its rows never fall to the default kind unnoticed."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "fellowships-mentorships",
+      "count": 2,
+      "role": "Two roles in plugins/lib/opportunity-offers.js: KIND_FOR_SHELF files this shelf's rows under 'experience', and KIND_FOR_FOLDER maps the docs folder of the same name (authored pages on no shelf) to 'experience'. Shelf renamed, scripts/test-opportunity-pages.mjs fails ('opportunities shelf … has a kind') until the new key is given one, so its rows never fall to the default kind unnoticed."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "competitions-hackathons",
+      "count": 2,
+      "role": "Two roles in plugins/lib/opportunity-offers.js: KIND_FOR_SHELF files this shelf's rows under 'compete', and KIND_FOR_FOLDER maps the docs folder of the same name (authored pages on no shelf) to 'compete'. Shelf renamed, scripts/test-opportunity-pages.mjs fails ('opportunities shelf … has a kind') until the new key is given one, so its rows never fall to the default kind unnoticed."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "student-programmes",
+      "count": 1,
+      "role": "KIND_FOR_TRACK (plugins/lib/opportunity-offers.js): this shelf groups by who you are, so what you get is each row's track (student tool plans → tools, cloud credits → compute, course access → learning, campus ambassador roles → people). scripts/test-opportunity-pages.mjs fails when the shelf has a track the table does not name; renamed, scripts/test-opportunity-pages.mjs fails ('opportunities shelf … has a kind') until the new key is given one, so its rows never fall to the default kind unnoticed."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "educator-programmes",
+      "count": 1,
+      "role": "KIND_FOR_TRACK (plugins/lib/opportunity-offers.js): this shelf groups by who you are, so what you get is each row's track (classroom tool plans and school programmes → tools, educator training and roles → learning). scripts/test-opportunity-pages.mjs fails when the shelf has a track the table does not name; renamed, scripts/test-opportunity-pages.mjs fails ('opportunities shelf … has a kind') until the new key is given one, so its rows never fall to the default kind unnoticed."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "startup-research-credits",
+      "count": 1,
+      "role": "KIND_FOR_TRACK (plugins/lib/opportunity-offers.js): this shelf groups by who you are, so what you get is each row's track (cloud, data-platform and accelerator credits → compute, model API credits and research model access → models, research, product and nonprofit product credits → tools). scripts/test-opportunity-pages.mjs fails when the shelf has a track the table does not name; renamed, scripts/test-opportunity-pages.mjs fails ('opportunities shelf … has a kind') until the new key is given one, so its rows never fall to the default kind unnoticed."
+    },
+    {
+      "file": "plugins/lib/opportunity-offers.js",
+      "key": "hosting-deployment",
+      "count": 1,
+      "role": "KIND_FOR_TOOL_FOLDER (plugins/lib/opportunity-offers.js): a free or low-cost Tools row whose navigator group is this key (the docs/tools folder, which shares the shelf's key) is filed under 'compute' on the Opportunity Navigator. Renamed, those rows fall back to 'tools' — still listed, under Tools and plans; this entry is what flags the rename."
+    },
+    {
+      "file": "plugins/lib/search-kinds.js",
+      "key": "courses-you-can-finish",
+      "count": 1,
+      "role": "COURSE_SHELVES (plugins/lib/search-kinds.js): a row on this shelf is a 'Course' in search results (its kind word, glyph and the Learning filter). Renamed, its rows read 'Resource' — still found, under Learning; this entry is what flags the rename. scripts/test-search-kinds.mjs also holds the set equal to LADDER_KIND_TIERS[0]."
+    },
+    {
+      "file": "plugins/lib/search-kinds.js",
+      "key": "learning-platforms",
+      "count": 1,
+      "role": "COURSE_SHELVES (plugins/lib/search-kinds.js): a row on this shelf is a 'Course' in search results (its kind word, glyph and the Learning filter). Renamed, its rows read 'Resource' — still found, under Learning; this entry is what flags the rename. scripts/test-search-kinds.mjs also holds the set equal to LADDER_KIND_TIERS[0]."
+    },
+    {
+      "file": "plugins/lib/search-kinds.js",
+      "key": "university-class-materials",
+      "count": 1,
+      "role": "COURSE_SHELVES (plugins/lib/search-kinds.js): a row on this shelf is a 'Course' in search results (its kind word, glyph and the Learning filter). Renamed, its rows read 'Resource' — still found, under Learning; this entry is what flags the rename. scripts/test-search-kinds.mjs also holds the set equal to LADDER_KIND_TIERS[0]."
+    },
+    {
+      "file": "plugins/lib/search-kinds.js",
+      "key": "forums-qa",
+      "count": 1,
+      "role": "COMMUNITY_SHELVES (plugins/lib/search-kinds.js): a row on this shelf is a 'Community' in search results, under the People filter as in the header. Renamed, its rows read 'Resource' or 'Opportunity' by pillar — still found; this entry is what flags the rename."
+    },
+    {
+      "file": "plugins/lib/search-kinds.js",
+      "key": "communities-networks",
+      "count": 1,
+      "role": "COMMUNITY_SHELVES (plugins/lib/search-kinds.js): a row on this shelf is a 'Community' in search results, under the People filter as in the header. Renamed, its rows read 'Resource' or 'Opportunity' by pillar — still found; this entry is what flags the rename."
+    },
+    {
+      "file": "plugins/materials-index.js",
+      "key": "communities-networks",
+      "count": 1,
+      "role": "The homepage index's 'Communities & networks' row (plugins/lib/home-index.js shelfDoor, written into landscape-summary.json): the shelf's own label, its size and the page that mounts it. Renamed, shelfDoor returns null and the homepage drops the row rather than linking nowhere; this entry is what flags the rename."
+    },
+    {
+      "file": "plugins/materials-index.js",
+      "key": "forums-qa",
+      "count": 1,
+      "role": "The homepage index's 'Forums & Q&A' row (plugins/lib/home-index.js shelfDoor, written into landscape-summary.json): the shelf's own label, its size and the page that mounts it. Renamed, shelfDoor returns null and the homepage drops the row rather than linking nowhere; this entry is what flags the rename."
+    }
+  ]
+}

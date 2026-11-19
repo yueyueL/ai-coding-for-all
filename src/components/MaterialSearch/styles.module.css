@@ -1,0 +1,162 @@
+/* The site search as a plain form: a label, the field with its button, and a
+   line of things to try. No panel of its own (2026-11-11): on the homepage it
+   sits in the hero and on the 404 under the page's header, so the page is its
+   frame. The field and the button are the site's one search height
+   (--hub-search-height, custom.css), the navbar field's.
+
+   The form is a container: where it is too narrow for its own text to keep
+   the field readable beside the button, the button goes under the field. */
+.search {
+  width: 100%;
+  container: material-search / inline-size;
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--hub-space-2);
+  color: var(--ifm-font-color-base);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* Kept for assistive technology where the page already says "search". */
+.quietLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  align-items: stretch;
+  gap: var(--hub-space-2);
+}
+
+/* --hub-page-bg, not --ifm-background-color: Infima leaves the latter
+   transparent in light mode. The control edge is 4.55:1 on the field in
+   light and 4.27:1 in dark (#0d1117). */
+.input {
+  width: 100%;
+  min-width: 0;
+  height: var(--hub-search-height);
+  padding: 0 var(--hub-space-3);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-type-body);
+  text-overflow: ellipsis;
+}
+
+.input::placeholder {
+  color: var(--hub-muted-text);
+  opacity: 1;
+}
+
+.input:focus {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--hub-shadow-focus);
+}
+
+/* The page's filled button, on both pages that hold this form: search is
+   the main thing to do there. Primer's primary button, in the site blue. */
+.button {
+  flex: none;
+  min-width: 5.5rem;
+  height: var(--hub-search-height);
+  padding: 0 var(--hub-space-4);
+  border: 1px solid var(--ifm-color-primary-darkest);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-color-primary);
+  color: var(--hub-on-primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--hub-weight-strong);
+  transition: background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.button:hover,
+.button:focus-visible {
+  background: var(--ifm-color-primary-dark);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--hub-shadow-focus);
+}
+
+[data-theme='dark'] .button {
+  border-color: var(--ifm-color-primary-lightest);
+  color: var(--hub-on-primary);
+}
+
+/* Things to try, as links: muted label, the words in link colour. Each is
+   24px tall where a mouse points and 44px on a touch screen. A run of text,
+   balanced, so a wrap never leaves one word alone on the second line
+   ("Cursor" at 320px, review round 2). */
+.hint {
+  display: block;
+  text-wrap: balance;
+  margin: var(--hub-space-1) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.5;
+}
+
+.hintLabel {
+  margin-inline-end: 0.35em;
+}
+
+.example {
+  display: inline-flex;
+  align-items: center;
+  white-space: pre;
+}
+.example a {
+  display: inline-flex;
+  min-height: 1.5rem;
+  align-items: center;
+}
+
+@media (pointer: coarse) {
+  .example a {
+    min-height: 44px;
+    padding-inline: 0.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
+
+/* A narrow phone keeps the button beside the field (it was stacked under it
+   until 2026-11-11, which cost the first screen 52px): the button narrows to
+   its word. */
+@container material-search (max-width: 25rem) {
+  .button {
+    min-width: 0;
+    padding-inline: var(--hub-space-3);
+  }
+}
+
+/* Too narrow for its text: about 18rem holds a field of some 12 characters
+   beside the button, so a 320px phone at the default size keeps both on one
+   row, while text at 200% on a phone puts the button under a full-width
+   field (review round 1: the field had shrunk to "Sear…" beside a button
+   half the row wide). */
+@container material-search (max-width: 17.49rem) {
+  .controls {
+    flex-direction: column;
+  }
+
+  .button {
+    width: 100%;
+  }
+}

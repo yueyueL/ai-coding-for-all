@@ -1,0 +1,30 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-19-verify-bunny-net-hopstart",
+  "title": "bunny.net HopStart: fifth-cohort applications still close 30 November 2026",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The HopStart page, which backs the row's date and every fact, was re-read today. It still reads \"Apply between October 1 and November 30\" and \"Applications for the fifth cohort close on November 30\", with three teams announced in December 2026 and quarterly reopening. Eligibility (\"open to early-stage startups that are just getting off the ground\"), the ,000 / ,000 / ,000 credits for use within a year, the form fields with two 200-word answers, and the check-ins and early access still match.",
+  "tasks": [
+    "closing-soon:bunny-net-hopstart"
+  ],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "bunny-net-hopstart",
+      "checked": "2026-11-19",
+      "urls": [
+        "https://bunny.net/HopStart/"
+      ],
+      "quotes": [
+        {
+          "url": "https://bunny.net/HopStart/",
+          "quote": "Applications for the fifth cohort close on November 30."
+        }
+      ]
+    }
+  ]
+}

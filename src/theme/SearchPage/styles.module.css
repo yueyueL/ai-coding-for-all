@@ -1,0 +1,593 @@
+.page {
+  /* PageFrame gives the page measure and the gutter; this is its vertical
+     room. */
+  padding-bottom: var(--hub-space-7);
+}
+
+/* One reading column: the title, the form, the filters and the list share
+   its left edge, and a result line stops at about 90 characters (the list
+   ran 1232px wide with 770px used; home/nav critic, 2026-11-11). */
+.column {
+  max-width: 50rem;
+  /* Under a query the footer starts below the first screen, whatever the
+     search has found yet: results arriving above it no longer push it down
+     in view (layout shift on a phone, review 2026-11-12). */
+  min-height: 100vh;
+}
+
+/* No query: nothing will arrive, so no screen is kept for it (a phone
+   showed about 900px of blank above the footer; review 2, 2026-11-12).
+   Without JavaScript the page's <noscript> rule does the same. */
+.column.columnIdle,
+:global(html[data-search-idle='true']) .column {
+  min-height: 0;
+}
+
+/* Before the script has read the address, the first paint is laid out as
+   the page will be: with no query (marked on <html> by the inline script)
+   the hint is in place and the filter row and the status line keep no
+   room; otherwise the hint is not shown. */
+:global(html:not([data-search-idle='true'])) .emptyStatePending {
+  display: none;
+}
+
+:global(html[data-search-idle='true']) .filters {
+  display: none;
+}
+
+:global(html[data-search-idle='true']) .status {
+  min-height: 0;
+  padding: 0;
+}
+
+/* The shared header without its rule: the form right under it is the
+   header's continuation, and a phone needs its results high. */
+.page .header {
+  margin-bottom: var(--hub-space-4);
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.searchForm {
+  margin: 0;
+}
+
+.control label {
+  display: block;
+  margin-bottom: var(--hub-space-1);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+}
+
+.searchInput {
+  width: 100%;
+  /* The site's one search height: an explicit height so it matches the
+     navbar's field; the rem token grows with text. */
+  box-sizing: border-box;
+  height: var(--hub-search-height);
+  padding: 0 var(--hub-space-3);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-type-body);
+}
+
+.searchInput:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-color: var(--ifm-color-primary);
+}
+
+/* The kind filter: a row of chips. Selected is the site's selected tint,
+   never a filled blue (DESIGN.md §5). On a phone, one sideways row (below). */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hub-space-2);
+  margin-top: var(--hub-space-3);
+}
+
+.filters[hidden] {
+  display: none;
+}
+
+/* Nothing to filter yet (see the page): the row keeps its place, unseen
+   and out of the accessibility tree. */
+.filters[data-pending='true'] {
+  visibility: hidden;
+}
+
+.filtersLabel {
+  margin-inline-end: var(--hub-space-1);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hub-space-2);
+  min-height: 2rem;
+  padding: 0 var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-type-small);
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color var(--hub-motion-fast) var(--hub-ease),
+    border-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.filter:hover {
+  border-color: var(--hub-control-border);
+  background: var(--hub-surface);
+}
+
+.filter[aria-pressed='true'] {
+  border-color: var(--hub-selected-border);
+  background: var(--hub-selected-bg);
+  color: var(--hub-selected-ink);
+  font-weight: var(--hub-weight-strong);
+}
+
+.filter:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.filterCount {
+  /* Room for three figures before any count is known, so a count arriving
+     does not widen its chip and re-wrap the row. */
+  min-width: 3ch;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A kind with nothing in these results stays a choice, quieter. */
+.filter[data-empty='true']:not([aria-pressed='true']) {
+  color: var(--hub-muted-text);
+}
+
+.filter[aria-pressed='true'] .filterCount {
+  color: inherit;
+}
+
+@media (pointer: coarse) {
+  .filter {
+    min-height: 44px;
+  }
+}
+
+/* A phone: one row that scrolls sideways. Wrapped, the six chips took three
+   rows (about 150px) and put the first result near the fold at 390px
+   (review 2, 2026-11-12). The row runs to the screen's edges, so the chip
+   cut at the edge says there is more; the chosen chip is scrolled into view
+   (the page). */
+@media (max-width: 575px) {
+  .filters {
+    position: relative;
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--hub-gutter));
+    padding-inline: var(--hub-gutter);
+    padding-block: 2px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--hub-gutter);
+    scrollbar-width: none;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filtersLabel,
+  .filter {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+.status {
+  min-height: 2.75rem;
+  padding: var(--hub-space-3) 0 var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+}
+
+/* On a phone the loading line ("Showing title and heading matches.
+   Searching full page text…") takes two lines and the count after it one:
+   two lines are kept, so the list does not jump up when it settles. */
+@media (max-width: 575px) {
+  .status {
+    min-height: calc(var(--hub-space-3) + var(--hub-space-2) + 3em);
+  }
+}
+
+/* No query: nothing to say, so no room kept (the live region stays). */
+.status.statusIdle {
+  min-height: 0;
+  padding: 0;
+}
+
+/* Announced, not shown: the dead-end panel under it says it in full. */
+.statusQuiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.errorRecovery {
+  margin: 0 0 var(--hub-space-4);
+  padding: var(--hub-space-3) var(--hub-space-4);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-surface);
+}
+
+.errorRecovery a,
+.deadEnd a,
+.landscapeBridge a,
+.definitionMore a,
+.emptyHint a {
+  font-weight: var(--hub-weight-strong);
+}
+
+.secondaryButton {
+  min-height: 44px;
+  padding: 0 var(--hub-space-4);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-weight: var(--hub-weight-strong);
+  cursor: pointer;
+  transition: border-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.secondaryButton:hover {
+  border-color: var(--ifm-font-color-base);
+}
+
+.secondaryButton:focus-visible,
+.linkButton:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-link-color);
+  font: inherit;
+  font-weight: var(--hub-weight-strong);
+  cursor: pointer;
+}
+
+.linkButton:hover {
+  text-decoration: underline;
+}
+
+/* Nothing typed yet: the hint, and from 768px the comic beside it. Below
+   768px the comic is neither drawn nor downloaded (src/components/Comic). */
+.emptyState {
+  display: flex;
+  align-items: center;
+  gap: var(--hub-space-6);
+  margin: var(--hub-space-6) 0 var(--hub-space-5);
+}
+
+.emptyComic {
+  display: none;
+}
+
+.emptyHint {
+  margin: 0;
+  font-size: var(--hub-type-body);
+  line-height: 1.5;
+}
+
+.costLine {
+  display: block;
+  margin-top: var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+}
+
+@media (min-width: 768px) {
+  .emptyComic {
+    display: block;
+    flex: 0 0 240px;
+  }
+
+  /* The two panels, without the lettered caption box under them (the
+     caption is the figcaption): 800 x 725 of the 800 x 1000 drawing. */
+  figure.emptyComic img {
+    height: auto;
+    aspect-ratio: 800 / 725;
+    object-position: 50% 0;
+  }
+}
+
+/* ---- A glossary definition, before the results ----------------------- */
+
+.definition {
+  margin: 0 0 var(--hub-space-4);
+  padding: var(--hub-space-4);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-surface);
+}
+
+.definition .resultMeta {
+  margin: 0;
+}
+
+.definitionTerm {
+  margin: var(--hub-space-2) 0 var(--hub-space-1);
+  font-size: var(--hub-type-subsection);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.3;
+}
+
+.definitionText {
+  margin: 0;
+  font-size: var(--hub-type-body);
+  line-height: 1.55;
+}
+
+.definitionMore {
+  margin: var(--hub-space-2) 0 0;
+  font-size: var(--hub-type-small);
+}
+
+/* ---- The list ---------------------------------------------------------- */
+
+/* The list's top rule only when there is a list under it. */
+.resultsFilled {
+  border-top: 1px solid var(--hub-border);
+}
+
+.result {
+  padding: var(--hub-space-4) 0;
+  border-bottom: 1px solid var(--hub-border);
+}
+
+/* A name in primary navigates (DESIGN.md §5); underline on hover. */
+.resultTitle {
+  margin: 0;
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+}
+
+.resultTitle a {
+  text-decoration: none;
+}
+
+.resultTitle a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+/* What it is and where it sits: glyph, kind word, shelf or section, fact. */
+.resultMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--hub-space-2);
+  margin: var(--hub-space-1) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.45;
+}
+
+.glyph {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--hub-muted-text);
+}
+
+.glyph[data-tone='tools'] {
+  color: var(--land-tools-ink);
+}
+
+.glyph[data-tone='learning'] {
+  color: var(--land-resources-ink);
+}
+
+.glyph[data-tone='opportunities'] {
+  color: var(--land-opps-ink);
+}
+
+.glyph[data-tone='people'] {
+  color: var(--land-people-ink);
+}
+
+.kindWord {
+  color: var(--ifm-font-color-base);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* The dot belongs to the kind word, so a narrow row wraps after it and
+   never starts its second line with "·" (seen at 320px). */
+.kindWord:has(+ .where)::after {
+  content: '·';
+  margin-inline-start: var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-weight: var(--hub-weight-regular);
+}
+
+.resultSummary {
+  margin: var(--hub-space-2) 0 0;
+  color: var(--hub-body-text, var(--ifm-font-color-base));
+  font-size: var(--hub-type-small);
+  line-height: 1.55;
+}
+
+/* Room for a catalogue row's one line while its chunk is fetched (two lines
+   of it on a wide screen, three on a phone: most are 100 to 160 characters),
+   so the rows below do not move when it lands. */
+.resultSummaryPending {
+  min-height: calc(2 * 1.55em);
+}
+
+@media (max-width: 600px) {
+  .resultSummaryPending {
+    min-height: calc(3 * 1.55em);
+  }
+}
+
+.summaryLead {
+  font-weight: var(--hub-weight-strong);
+}
+
+/* The words that matched, marked only inside the text under a name. */
+.result :global(mark) {
+  padding: 0 0.08em;
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-highlight-bg);
+  color: var(--hub-highlight-ink, var(--ifm-font-color-base));
+}
+
+.moreMatches {
+  margin-top: var(--hub-space-2);
+  font-size: var(--hub-type-small);
+}
+
+.moreMatches > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hub-muted-text);
+  cursor: pointer;
+  font-weight: var(--hub-weight-strong);
+}
+
+.moreMatches > summary:hover {
+  color: var(--ifm-font-color-base);
+}
+
+.moreMatches ul {
+  margin: 0 0 0 var(--hub-space-2);
+  padding: 0 0 0 var(--hub-space-4);
+  border-inline-start: 2px solid var(--hub-border);
+  list-style: none;
+}
+
+.moreMatches li {
+  padding: var(--hub-space-1) 0;
+}
+
+.moreMatches a {
+  font-weight: var(--hub-weight-strong);
+}
+
+.moreMatches .resultSummary {
+  margin-top: 2px;
+}
+
+.showMore {
+  margin-top: var(--hub-space-4);
+}
+
+.filterEmpty {
+  margin: var(--hub-space-4) 0 0;
+  color: var(--hub-muted-text);
+}
+
+/* ---- Recovery: nothing found, or nothing that contains the words -------- */
+
+.deadEnd {
+  margin: 0 0 var(--hub-space-5);
+  padding: var(--hub-space-4);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-surface);
+}
+
+.deadEndLead {
+  margin: 0 0 var(--hub-space-2);
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+}
+
+.deadEndPrimary {
+  margin: 0 0 var(--hub-space-2);
+  font-size: var(--hub-type-body);
+  line-height: 1.4;
+}
+
+.deadEndWhy {
+  margin: 0 0 var(--hub-space-3);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+  line-height: 1.55;
+}
+
+.deadEndHead {
+  margin: 0 0 var(--hub-space-1);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* Ruled rows, each a 44px target: four places, not a sentence of links that
+   wraps mid-name on a phone. */
+.browseList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.browseList li + li {
+  border-top: 1px solid var(--hub-border);
+}
+
+.browseList a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--hub-type-small);
+}
+
+.landscapeBridge {
+  margin: var(--hub-space-5) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter,
+  .secondaryButton {
+    transition: none;
+  }
+}

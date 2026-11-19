@@ -1,0 +1,24 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-19-lifecycle-anais-annual-nepal-ai-school",
+  "title": "Annual Nepal AI School: the extended 25 November 2026 deadline still stands",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The applications page, re-read today, still strikes out 31 October and shows \"25 November 2026 (Deadline extended)\" for Nepal-resident student-scholarship applicants. It also still strikes out 15 November and shows 25 November 2026 (Deadline extended) for the Nepal general category. The international deadlines (10 October and 15 November 2026) are unchanged and have passed. The date and the note stand. This is a lifecycle with the same date and note, not a verify. A verify would move every date this page backs, including the registration-fee figures. The page shows those only as an image, which returned 403 when fetched, so they were not re-read. Only lifecycleEvidence moves to today.",
+  "tasks": ["closing-soon:anais-annual-nepal-ai-school"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "anais-annual-nepal-ai-school",
+      "to": "deadline",
+      "date": "2026-11-25",
+      "note": "Nepal-resident student-scholarship and general applications are extended to 25 November 2026. International student-scholarship (10 October) and international general (15 November 2026) deadlines have passed.",
+      "expect": {"lifecycle": "deadline"},
+      "evidence": {
+        "url": "https://anais.naamii.org.np/applications",
+        "checked": "2026-11-19",
+        "quote": "Applicants Residing in Nepal (Student Scholarship): … 25 November 2026 (Deadline extended)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1443 @@
+{
+  "key": "model-gateways-routing",
+  "label": "Model gateways: one API, many models",
+  "group": "models-inference",
+  "intents": {
+    "note": "OpenRouter and its free model access are listed under Free model APIs & trial credit in Opportunities; cloud platforms that host the models themselves are on Model APIs & GPU hosting. This shelf distinguishes hosted gateways, operated proxies and client libraries.",
+    "restLabel": "Other gateways",
+    "groups": [
+      {
+        "key": "hosted",
+        "question": "Use one hosted endpoint for many providers",
+        "hint": "Managed gateways that pass your request on to the provider you name; the gateway sees every request that passes through.",
+        "match": {
+          "track": [
+            "hosted-gateways"
+          ]
+        },
+        "starts": [
+          "vercel-ai-gateway"
+        ]
+      },
+      {
+        "key": "self-hosted",
+        "question": "Run your own gateway",
+        "hint": "Gateways you deploy yourself to hold keys, budgets, logging and fallbacks in one place.",
+        "match": {
+          "track": [
+            "self-hosted-gateways"
+          ]
+        },
+        "starts": [
+          "litellm"
+        ]
+      },
+      {
+        "key": "routing",
+        "question": "Route between local or self-hosted models",
+        "hint": "Small proxies in front of inference servers that pick, swap or improve the model per request.",
+        "match": {
+          "track": [
+            "routing-and-proxy-layers"
+          ]
+        },
+        "starts": [
+          "llama-swap"
+        ]
+      },
+      {
+        "key": "client-libraries",
+        "question": "Call many providers from one client library",
+        "hint": "Libraries inside your code rather than a separate service.",
+        "match": {
+          "track": [
+            "multi-provider-client-libraries"
+          ]
+        },
+        "starts": [
+          "any-llm"
+        ]
+      },
+      {
+        "key": "coding-agents",
+        "question": "Point a coding agent at a different model provider",
+        "hint": "Local tools that switch or route the model behind Claude Code, Codex and similar CLIs. Third-party relays these projects advertise are separate services with their own terms.",
+        "match": {
+          "track": [
+            "coding-agent-model-routers"
+          ]
+        },
+        "starts": [
+          "claude-code-router"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "cloudflare-ai-gateway",
+      "name": "Cloudflare AI Gateway",
+      "homepage": "https://www.cloudflare.com/products/ai-gateway/",
+      "summary": "Hosted control plane for model-provider requests, with analytics, optional logging, caching, traffic controls, routing and provider billing integration.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://developers.cloudflare.com/ai-gateway/reference/pricing/",
+        "checked": "2026-08-10"
+      },
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "lifecycleNote": "Standing self-service product available on all Cloudflare plans with no enrollment deadline. Core and premium features, plan limits, provider support and prices can change.",
+      "links": {
+        "documentation": "https://developers.cloudflare.com/ai-gateway/",
+        "pricing": "https://developers.cloudflare.com/ai-gateway/reference/pricing/",
+        "security": "https://developers.cloudflare.com/ai-gateway/configuration/authentication/"
+      },
+      "linksChecked": "2026-08-10",
+      "sharesDomainWith": [
+        "map-only:cloudflare-for-startups",
+        "/docs/opportunities/model-apis/cloudflare-workers-ai"
+      ],
+      "topics": [
+        "devops-deployment",
+        "llm-foundations",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Available on all Cloudflare plans. Operational use requires a Cloudflare account, authority to accept its terms, a gateway and API token, plus valid provider credentials, Workers AI access or Unified Billing where applicable.",
+          "url": "https://developers.cloudflare.com/ai-gateway/reference/pricing/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Create or select a gateway, configure authentication and an endpoint, then supply an upstream provider key, store a key with BYOK or use an eligible Unified Billing route. There is no selection application or cohort enrollment.",
+          "url": "https://developers.cloudflare.com/ai-gateway/configuration/authentication/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The hosted gateway adds request analytics, optional logs, exact-response caching, rate and spend limits, retries, fallbacks, dynamic routing, DLP and guardrails across supported model providers.",
+          "url": "https://developers.cloudflare.com/ai-gateway/features/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The free Gateway core does not include model inference or compute. Provider keys retain provider prices and quotas; Unified Billing purchases add a 5% fee, Guardrails uses billed Workers AI tokens, and Logpush needs Workers Paid.",
+          "url": "https://developers.cloudflare.com/ai-gateway/reference/pricing/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Logs are on by default and can include prompts and responses. Collection can be disabled by gateway or request, and payload storage can be skipped while retaining metadata; plan storage limits still apply.",
+          "url": "https://developers.cloudflare.com/ai-gateway/observability/logging/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "No enrollment deadline is published. AI Gateway is a standing service, while free and premium features, limits, provider support and prices remain changeable; pricing states that future features may be premium.",
+          "url": "https://developers.cloudflare.com/ai-gateway/reference/pricing/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "No universal product-country list is published. Cloudflare account and service eligibility, export controls, provider accounts, model availability and upstream billing regions can independently limit end-to-end access.",
+          "url": "https://www.cloudflare.com/terms/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "litellm",
+      "landmark": "MIT SDK and self-hosted gateway that puts many providers behind one OpenAI-style API, with budgets, virtual keys and fallbacks.",
+      "name": "LiteLLM",
+      "homepage": "https://docs.litellm.ai/",
+      "summary": "MIT Python SDK and self-hosted model gateway that normalizes provider APIs and adds routing, virtual keys, budgets, rate limits and logging.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.litellm.ai/pricing",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://docs.litellm.ai/",
+        "pricing": "https://www.litellm.ai/pricing",
+        "repository": "https://github.com/BerriAI/litellm",
+        "security": "https://docs.litellm.ai/docs/proxy/security_best_practices"
+      },
+      "topics": [
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The MIT core supports more than 100 providers, OpenAI-compatible routing, virtual keys, budgets and fallbacks.",
+          "url": "https://www.litellm.ai/pricing",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Operators supply provider credentials, infrastructure and model access, and configure proxy authentication before network exposure.",
+          "url": "https://docs.litellm.ai/docs/proxy/virtual_keys",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Enterprise governance, support and air-gapped arrangements use separate commercial licensing.",
+          "url": "https://www.litellm.ai/pricing",
+          "checked": "2026-11-11"
+        }
+      ],
+      "linksChecked": "2026-08-19",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 63100,
+        "evidence": {
+          "url": "https://github.com/BerriAI/litellm",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "self-hosted-gateways",
+      "recommendedFor": "Teams sharing model keys who need per-user budgets and fallbacks",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "portkey",
+      "name": "Portkey",
+      "homepage": "https://portkey.ai",
+      "summary": "MIT AI gateway plus managed observability, guardrails, keys and routing; provider inference and model charges remain separate.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://portkey.ai/docs/product/product-feature-comparison",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://portkey.ai/docs/introduction/what-is-portkey",
+        "repository": "https://github.com/Portkey-AI/gateway",
+        "privacy": "https://portkey.ai/privacy-policy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "ai-evaluation"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Managed Dev publishes 10,000 monthly gateway requests with no overage and short log retention.",
+          "url": "https://portkey.ai/docs/product/product-feature-comparison",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "vercel-ai-gateway",
+      "name": "Vercel AI Gateway",
+      "homepage": "https://vercel.com/ai-gateway",
+      "summary": "Hosted model gateway with one API across providers, routing, fallbacks, usage controls and observability, plus public anonymized traffic data.",
+      "cost": "free-tier",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://vercel.com/docs/ai-gateway/pricing",
+        "checked": "2026-08-09"
+      },
+      "sharesDomainWith": [
+        "/docs/tools/hosting-deployment/vercel",
+        "map-only:vercel-academy",
+        "map-only:vercel-ai-sdk",
+        "map-only:vercel-open-source-program"
+      ],
+      "links": {
+        "documentation": "https://vercel.com/docs/ai-gateway",
+        "pricing": "https://vercel.com/docs/ai-gateway/pricing",
+        "changelog": "https://vercel.com/changelog/open-data-and-shareable-charts-for-ai-gateway-leaderboards"
+      },
+      "linksChecked": "2026-08-09",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "topics": [
+        "devops-deployment",
+        "llm-foundations"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Gateway use requires a Vercel team and API key or supported Vercel OIDC flow. Free-tier access covers only eligible models at lower per-model limits; other models require purchased credits.",
+          "url": "https://vercel.com/docs/ai-gateway/pricing",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "application",
+          "value": "Create a Gateway key, then use the AI SDK provider or the documented OpenAI-compatible endpoint. The public leaderboards, CSV downloads and JSON export can be used without a Gateway account.",
+          "url": "https://vercel.com/docs/ai-gateway",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "benefit",
+          "value": "One endpoint provides model discovery, routing, retries, fallbacks, budgets and observability. Daily leaderboard views expose request, token, spend and media shares, with CC-BY-4.0 JSON data.",
+          "url": "https://vercel.com/ai-gateway/leaderboards",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "commitment",
+          "value": "The free tier includes $5 per month beginning with the team's first request. Buying credits moves the team to paid tier and ends the monthly free credit; requests remain rate-limited and metered.",
+          "url": "https://vercel.com/docs/ai-gateway/pricing",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing metered service and public dataset with no application deadline. Pricing, eligible models, provider availability, rate limits and exported traffic coverage can change over time.",
+          "url": "https://vercel.com/docs/ai-gateway/pricing",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "region",
+          "value": "No single public page establishes universal country access for every Gateway model. Vercel, model-provider, sanctions and regional-service terms can limit account creation or a selected route.",
+          "url": "https://vercel.com/docs/ai-gateway",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Applications need network access, credentials and controls for spend, rate limits, failures and model differences. Leaderboards measure shares within Gateway traffic, not model quality or whole-market adoption.",
+          "url": "https://vercel.com/changelog/open-data-and-shareable-charts-for-ai-gateway-leaderboards",
+          "checked": "2026-08-09"
+        }
+      ],
+      "track": "hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "pydantic-ai-gateway",
+      "name": "Pydantic AI Gateway",
+      "homepage": "https://pydantic.dev/docs/ai/overview/gateway/",
+      "summary": "Account-based multi-provider model gateway with BYOK routing, managed-provider billing, observability and spend controls.",
+      "cost": "freemium",
+      "added": "2026-08-11",
+      "costEvidence": {
+        "url": "https://pydantic.dev/pricing",
+        "checked": "2026-08-11"
+      },
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "sharesDomainWith": [
+        "map-only:pydantic-ai"
+      ],
+      "links": {
+        "documentation": "https://pydantic.dev/docs/ai/overview/gateway/",
+        "pricing": "https://pydantic.dev/pricing",
+        "privacy": "https://pydantic.dev/legal/privacy-policy"
+      },
+      "linksChecked": "2026-08-11",
+      "topics": [
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "A Pydantic Logfire account is required. Personal includes Gateway access and up to three bring-your-own provider credentials.",
+          "url": "https://pydantic.dev/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "application",
+          "value": "Create a Logfire organization, add Gateway keys and configure BYOK or built-in providers and optional routing groups.",
+          "url": "https://pydantic.dev/docs/ai/overview/gateway/",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "The service provides one key across supported providers, routing, failover, cost limits and Logfire observability.",
+          "url": "https://pydantic.dev/docs/ai/overview/gateway/",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply prompts, applications and either provider credentials or a funded managed-provider billing route; provider access and model rights remain separate.",
+          "url": "https://pydantic.dev/docs/ai/overview/gateway/",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "BYOK has no Gateway markup on current plans, while built-in providers carry plan-specific markup and underlying inference cost.",
+          "url": "https://pydantic.dev/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "region",
+          "value": "Logfire offers US or EU hosted data regions; model and provider availability, pricing and data paths differ by selected route.",
+          "url": "https://pydantic.dev/pricing",
+          "checked": "2026-08-11"
+        }
+      ],
+      "track": "hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "agent-router",
+      "name": "Agent Router (formerly Envoy AI Gateway)",
+      "homepage": "https://theagentrouter.ai/",
+      "summary": "Apache-2.0 Kubernetes gateway built on Envoy Gateway that routes application traffic to hosted and self-hosted model providers.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/envoyproxy/ai-gateway/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://theagentrouter.ai/docs/",
+        "repository": "https://github.com/theagentrouter/agent-router",
+        "changelog": "https://github.com/theagentrouter/agent-router/releases"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The repository carries the Apache License 2.0, so the gateway can be run, modified and redistributed without a separate agreement with the project.",
+          "url": "https://github.com/envoyproxy/ai-gateway/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Installation requires Kubernetes 1.32 or higher and Envoy Gateway 1.8.1 or higher, with kubectl, helm and curl available; existing Envoy Gateway deployments should be uninstalled first.",
+          "url": "https://aigateway.envoyproxy.io/docs/getting-started/prerequisites",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "One Envoy-based entry point routes to providers including OpenAI, Azure OpenAI, Google Gemini, Vertex AI, AWS Bedrock, Anthropic, Mistral, Cohere, Groq and self-hosted model serving clusters.",
+          "url": "https://github.com/envoyproxy/ai-gateway",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Documentation covers backend rate limiting, policy control, upstream authentication for egress to external providers, and failover across providers; the operator runs and secures the cluster.",
+          "url": "https://aigateway.envoyproxy.io/docs/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "self-hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "bifrost-gateway",
+      "name": "Bifrost",
+      "homepage": "https://www.getbifrost.ai/",
+      "summary": "Apache-2.0 self-hosted LLM gateway exposing one OpenAI-compatible endpoint across many providers, with failover, caching and budget controls.",
+      "cost": "freemium",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://www.getbifrost.ai/pricing",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.getbifrost.ai/quickstart/gateway/setting-up",
+        "repository": "https://github.com/maximhq/bifrost",
+        "pricing": "https://www.getbifrost.ai/pricing",
+        "changelog": "https://github.com/maximhq/bifrost/releases"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The pricing page lists the open-source tier at no cost, labelled free forever, for self-managed Docker, Kubernetes or Go binary deployments, covering fallbacks, caching, budgets and observability.",
+          "url": "https://www.getbifrost.ai/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The Enterprise tier is listed as custom pricing reached by contacting the company, and covers VPC, on-premises and air-gapped deployments.",
+          "url": "https://www.getbifrost.ai/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Start the gateway with npx -y @maximhq/bifrost or docker run -p 8080:8080 maximhq/bifrost, then add provider credentials through the web UI or a config.json file.",
+          "url": "https://docs.getbifrost.ai/quickstart/gateway/setting-up",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Operators supply their own provider API keys as environment variables or stored values, and gateway configuration is held in SQLite by default or PostgreSQL for production.",
+          "url": "https://docs.getbifrost.ai/quickstart/gateway/setting-up",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Apache License 2.0 in the repository permits use, modification and redistribution of the gateway without a separate agreement.",
+          "url": "https://github.com/maximhq/bifrost/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "self-hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "higress",
+      "name": "Higress",
+      "homepage": "https://higress.cn/en/",
+      "summary": "Open-source cloud-native API gateway, built on Istio and Envoy, that can be run as an AI gateway in front of many model providers.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/higress-group/higress/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "devops-deployment",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Built-in ai-proxy speaks the OpenAI API and proxies 30+ providers including OpenAI, Azure OpenAI, Gemini, Bedrock, Vertex, Anthropic, DeepSeek, Qwen, ERNIE, Zhipu, Moonshot, MiniMax and Ollama, with protocol conversion and auth.",
+          "url": "https://higress.cn/en/docs/latest/user/plugins/ai/api-provider/ai-proxy/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "The AI gateway quick start installs with a single shell command, curl -sS https://higress.cn/ai-gateway/install.sh | bash, and then asks for model-provider API keys, which can also be added later in the console at http://localhost:8001/.",
+          "url": "https://higress.cn/en/docs/ai/quick-start/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The repository carries the Apache License 2.0, so the gateway can be run, modified and redistributed without a separate agreement with the project.",
+          "url": "https://github.com/higress-group/higress/blob/main/LICENSE",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply your own provider API keys and run and secure the gateway yourself; the quick start deploys it locally with Docker and exposes a management console.",
+          "url": "https://higress.cn/en/docs/ai/quick-start/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "links": {
+        "documentation": "https://higress.cn/en/docs/latest/overview/what-is-higress/",
+        "repository": "https://github.com/higress-group/higress"
+      },
+      "linksChecked": "2026-11-11",
+      "track": "self-hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "new-api",
+      "name": "New API",
+      "homepage": "https://docs.newapi.pro/",
+      "summary": "Self-hosted gateway written in Go that pools API keys from many model providers behind OpenAI-, Claude- and Gemini-compatible APIs.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/QuantumNous/new-api/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "devops-deployment",
+        "ai-safety-security"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The gateway converts between model formats, exposing OpenAI-compatible, Claude-compatible and Gemini-compatible endpoints over upstream providers including OpenAI, Azure, Claude, Gemini, DeepSeek, Qwen and custom endpoints, with usage tracking and cost accounting.",
+          "url": "https://github.com/QuantumNous/new-api",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Deployment is by cloning the repository and running docker-compose up -d, or by running the published image directly with docker run calciumion/new-api:latest, using SQLite by default or MySQL for larger installs.",
+          "url": "https://github.com/QuantumNous/new-api",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The project is licensed under AGPLv3; the README requires that modified versions keep attribution and that copyright notices are not removed.",
+          "url": "https://github.com/QuantumNous/new-api/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The README states users must lawfully obtain upstream API keys, accounts and model permissions, comply with upstream terms of service, and meet any filing, licensing, content-safety, real-name verification, log-retention and tax obligations in their jurisdiction when serving.",
+          "url": "https://github.com/QuantumNous/new-api",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The README is published in Simplified Chinese, Traditional Chinese, English, French and Japanese.",
+          "url": "https://github.com/QuantumNous/new-api",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://github.com/QuantumNous/new-api/blob/main/README.md",
+        "repository": "https://github.com/QuantumNous/new-api"
+      },
+      "linksChecked": "2026-11-11",
+      "track": "self-hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "llm-gateway-io",
+      "name": "LLM Gateway",
+      "homepage": "https://llmgateway.io/",
+      "summary": "Gateway that routes OpenAI-compatible requests to 200+ models across 40+ providers, with analytics, caching and failover.",
+      "cost": "freemium",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://llmgateway.io/pricing",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Pricing lists '200+ unique models across 40+ providers', automatic provider routing, prompt caching, and 'unified analytics, caching, and failover' when you bring your own keys.",
+          "url": "https://llmgateway.io/pricing",
+          "checked": "2026-08-22"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Free plan is listed as $0 forever with no credit card, including three zero-cost models rate limited to 20 requests per minute, API and chat access, and 30 days of activity logs.",
+          "url": "https://llmgateway.io/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "If you buy credits instead of using your own keys, there is a flat 5% platform fee on credit usage, non-US cards add a 1.5% international fee, and enabling full payload retention costs $0.01 per 1M tokens.",
+          "url": "https://llmgateway.io/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The core is licensed AGPLv3 and can be self-hosted for free; content under the ee/ directory is under a separate commercial licence.",
+          "url": "https://github.com/theopenco/llmgateway/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Self-hosting uses the published unified Docker image ghcr.io/theopenco/llmgateway-unified:latest with PostgreSQL and Redis volumes.",
+          "url": "https://github.com/theopenco/llmgateway",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://docs.llmgateway.io/",
+        "repository": "https://github.com/theopenco/llmgateway"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "agentgateway",
+      "name": "agentgateway",
+      "homepage": "https://agentgateway.dev/",
+      "summary": "Open-source HTTP and gRPC proxy, donated by Solo.io to the Linux Foundation's Agentic AI Foundation.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/agentgateway/agentgateway/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It is a general-purpose HTTP and gRPC data plane with load balancing, timeouts, retries, TLS, rate limits, authorization and traffic policies, used for LLM inference, MCP tool servers and A2A agent traffic through one proxy instead of separate regular and AI gateways.",
+          "url": "https://agentgateway.dev/docs/standalone/latest/about/introduction",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install the binary with curl -sL https://agentgateway.dev/install | bash, then configure a route to a provider such as the OpenAI chat completions API; Docker, Helm and Kubernetes deployments are also documented.",
+          "url": "https://agentgateway.dev/docs/standalone/latest/quickstart/llm",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The project is hosted as part of the Linux Foundation and the repository carries the Apache License 2.0, so it can be run, modified and redistributed without a separate agreement.",
+          "url": "https://agentgateway.dev/docs/standalone/latest/about/introduction",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply the upstream provider credentials and run and secure the proxy; configuration is a JSON or YAML file describing gateways, listeners and routes.",
+          "url": "https://agentgateway.dev/docs/standalone/latest/quickstart/llm",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://agentgateway.dev/docs/",
+        "repository": "https://github.com/agentgateway/agentgateway"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "self-hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "kong-ai-gateway",
+      "name": "Kong AI Gateway",
+      "homepage": "https://developer.konghq.com/ai-gateway/",
+      "summary": "Set of AI plugins for Kong Gateway that proxy, secure and observe LLM traffic.",
+      "cost": "freemium",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/Kong/kong/blob/master/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "devops-deployment",
+        "ai-safety-security"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The AI Proxy plugin's source lives inside the Kong Gateway repository, which is licensed Apache 2.0, so it can be self-hosted without a paid Kong plan.",
+          "url": "https://github.com/Kong/kong/tree/master/kong/plugins/ai-proxy",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "AI Proxy proxies one request format to 17 providers, including OpenAI, Azure OpenAI, Amazon Bedrock, Anthropic, Gemini, Vertex AI, Cohere, Mistral, Hugging Face, Llama, xAI, Alibaba Cloud DashScope, Cerebras, DeepSeek, Ollama, Databricks and vLLM.",
+          "url": "https://developer.konghq.com/plugins/ai-proxy/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Kong separately sells Konnect: the pricing page lists a 30-day free trial described as $0 for 30 days with no credit card required, a Plus plan charged per gateway per month, and Enterprise on custom annual pricing.",
+          "url": "https://konghq.com/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You run and secure Kong Gateway yourself and supply upstream provider credentials; the AI plugins sit on top of an existing gateway deployment rather than replacing it.",
+          "url": "https://developer.konghq.com/ai-gateway/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://developer.konghq.com/ai-gateway/",
+        "repository": "https://github.com/Kong/kong"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "self-hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "apache-apisix-ai-gateway",
+      "name": "Apache APISIX AI Gateway",
+      "homepage": "https://apisix.apache.org/ai-gateway/",
+      "summary": "Apache Software Foundation API gateway with plugins that proxy requests to LLM providers, balance load across models, cap token spend and apply prompt guards.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/apache/apisix/blob/master/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "devops-deployment",
+        "ai-safety-security"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "ai-proxy maps config to each provider’s format for OpenAI, DeepSeek, Azure OpenAI, Anthropic, Bedrock, Vertex, Gemini, OpenRouter, AIMLAPI and OpenAI-compatible APIs, logging token usage, model and latency.",
+          "url": "https://apisix.apache.org/docs/apisix/plugins/ai-proxy/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The repository carries the Apache License 2.0 and the project is governed by the Apache Software Foundation, so it can be run, modified and redistributed without a separate agreement.",
+          "url": "https://github.com/apache/apisix/blob/master/LICENSE",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You run APISIX yourself and configure the plugin with your own provider credentials; the AI features are plugins on an existing gateway rather than a standalone product.",
+          "url": "https://apisix.apache.org/docs/apisix/plugins/ai-proxy/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "links": {
+        "documentation": "https://apisix.apache.org/ai-gateway/",
+        "repository": "https://github.com/apache/apisix"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "self-hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "vllm-semantic-router",
+      "name": "vLLM Semantic Router",
+      "homepage": "https://vllm-sr.ai/",
+      "links": {
+        "documentation": "https://vllm-sr.ai/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Envoy-based routing layer that inspects each request and sends it to one of several model backends according to policy.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/vllm-project/semantic-router/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "ai-evaluation",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It is an Envoy-based control plane for signal-aware LLM routing that selects among heterogeneous model backends using request signals, user preferences and policy rules, and records routing decisions, token usage and cost for replay and debugging.",
+          "url": "https://vllm-sr.ai/docs/intro",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with curl -fsSL https://vllm-sr.ai/install.sh | bash or pip install vllm-sr, then start it with vllm-sr serve, which opens a dashboard on port 8700 and metrics on port 9190.",
+          "url": "https://vllm-sr.ai/docs/installation",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Local operation needs Python 3.10 or newer, Docker, and Linux, macOS or WSL2; it runs on CPU with no GPU and downloads about 1.5 GB of models once on first run. Kubernetes and OpenShift deployment via an operator is separate.",
+          "url": "https://vllm-sr.ai/docs/installation",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The repository carries the Apache License 2.0, so it can be run, modified and redistributed without a separate agreement.",
+          "url": "https://github.com/vllm-project/semantic-router/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "routing-and-proxy-layers"
+    },
+    {
+      "kind": "map-only",
+      "id": "plano-gateway",
+      "name": "Plano",
+      "homepage": "https://planoai.dev/",
+      "links": {
+        "documentation": "https://planoai.dev/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Envoy-based proxy for agent applications that handles model routing, orchestration, guardrails and tracing outside the application code.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/katanemo/plano/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It routes requests by model name, by alias or semantic name, or automatically by stated preferences, and uses lightweight purpose-built routing models such as a 4-billion-parameter orchestrator rather than a large model for the routing decision.",
+          "url": "https://github.com/katanemo/plano",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The repository carries the Apache License 2.0, so the proxy can be run, modified and redistributed without a separate agreement.",
+          "url": "https://github.com/katanemo/plano/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You run the proxy yourself and configure providers; the documentation is versioned per release, currently 0.4.33, and covers supported providers and configuration.",
+          "url": "https://docs.planoai.dev/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "self-hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "llama-swap",
+      "name": "llama-swap",
+      "homepage": "https://github.com/mostlygeek/llama-swap",
+      "summary": "Small proxy that sits in front of local inference servers and loads the right model on demand when a request arrives.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/mostlygeek/llama-swap/blob/main/LICENSE.md",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "devops-deployment",
+        "ai-assisted-coding"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It runs multiple generative AI models on one machine and hot-swaps between them on demand, automatically starting the right inference server for each incoming request and replacing the running one as needed.",
+          "url": "https://github.com/mostlygeek/llama-swap",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install via Docker, Homebrew, MacPorts, WinGet, a pre-built binary, or by building from source.",
+          "url": "https://github.com/mostlygeek/llama-swap",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The project is under the MIT License, so it can be used, modified and redistributed without a separate agreement.",
+          "url": "https://github.com/mostlygeek/llama-swap/blob/main/LICENSE.md",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://github.com/mostlygeek/llama-swap/blob/main/README.md",
+        "repository": "https://github.com/mostlygeek/llama-swap"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "routing-and-proxy-layers"
+    },
+    {
+      "kind": "map-only",
+      "id": "optillm",
+      "name": "optillm",
+      "homepage": "https://github.com/algorithmicsuperintelligence/optillm",
+      "summary": "OpenAI-compatible proxy that applies inference-time techniques to a request before returning an answer.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/algorithmicsuperintelligence/optillm/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "ai-evaluation",
+        "prompt-engineering"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README describes it as an OpenAI API-compatible optimizing inference proxy implementing more than 20 techniques to improve accuracy on reasoning tasks without any model training or fine-tuning.",
+          "url": "https://github.com/algorithmicsuperintelligence/optillm",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install optillm and run optillm, or run the container with docker run -p 8000:8000 ghcr.io/algorithmicsuperintelligence/optillm:latest, or build from source.",
+          "url": "https://github.com/algorithmicsuperintelligence/optillm",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "It works in front of OpenAI, Anthropic, Google Gemini, Cerebras and Azure OpenAI, more than 100 models via LiteLLM, and local HuggingFace models; you supply the provider credentials, and extra sampling means more tokens billed per request.",
+          "url": "https://github.com/algorithmicsuperintelligence/optillm",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The repository carries the Apache License 2.0, so it can be run, modified and redistributed without a separate agreement.",
+          "url": "https://github.com/algorithmicsuperintelligence/optillm/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://github.com/algorithmicsuperintelligence/optillm/blob/main/README.md",
+        "repository": "https://github.com/algorithmicsuperintelligence/optillm"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "routing-and-proxy-layers"
+    },
+    {
+      "kind": "map-only",
+      "id": "aisuite",
+      "name": "aisuite",
+      "homepage": "https://github.com/andrewyng/aisuite",
+      "summary": "Python library that gives one chat-completions interface across many model providers, plus an agents layer with tools.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/andrewyng/aisuite/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "programming-foundations"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README describes two layers: a unified Chat Completions API across providers, and an Agents API with tools and toolkits on top of it, with providers including OpenAI, Anthropic, Google, Mistral, Hugging Face, AWS, Cohere, Ollama, OpenRouter and Requesty.",
+          "url": "https://github.com/andrewyng/aisuite",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install aisuite for the base package, pip install 'aisuite[anthropic]' for a single provider, or pip install 'aisuite[all]' to pull in every provider SDK.",
+          "url": "https://github.com/andrewyng/aisuite",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "It is a client library, not a proxy: there is no gateway process, spend cap or shared key, so you still need an account and API key with each provider you call and you carry each provider's own charges.",
+          "url": "https://github.com/andrewyng/aisuite",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The project is under the MIT License, so it can be used, modified and redistributed without a separate agreement.",
+          "url": "https://github.com/andrewyng/aisuite/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://github.com/andrewyng/aisuite/blob/main/README.md",
+        "repository": "https://github.com/andrewyng/aisuite"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "multi-provider-client-libraries"
+    },
+    {
+      "kind": "map-only",
+      "id": "any-llm",
+      "name": "any-llm",
+      "homepage": "https://docs.mozilla.ai/any-llm/",
+      "summary": "Python library from Mozilla.ai that calls many model providers through one interface, using each provider's official SDK underneath.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/mozilla-ai/any-llm/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "programming-foundations"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The docs describe it as a Python library providing a single interface to different LLM providers, covering chat completions, embeddings, moderation and agentic workflows, and it uses each provider's official SDK rather than reimplementing the API.",
+          "url": "https://docs.mozilla.ai/any-llm/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install any-llm-sdk[all], or pick individual providers such as pip install any-llm-sdk[mistral,ollama]; library authors can install just the base package and let users add providers.",
+          "url": "https://docs.mozilla.ai/any-llm/quickstart/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requirements are Python 3.11 or newer and API keys for your chosen provider. The docs state it needs no proxy servers, so there is no shared spend cap or rate limit; a separate project, mozilla-ai/otari, covers budget and key management.",
+          "url": "https://docs.mozilla.ai/any-llm/quickstart/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The repository carries the Apache License 2.0, so it can be used, modified and redistributed without a separate agreement.",
+          "url": "https://github.com/mozilla-ai/any-llm/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:any-guardrail"
+      ],
+      "links": {
+        "documentation": "https://github.com/mozilla-ai/any-llm/blob/main/README.md",
+        "repository": "https://github.com/mozilla-ai/any-llm"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "multi-provider-client-libraries"
+    },
+    {
+      "kind": "map-only",
+      "id": "requesty",
+      "name": "Requesty",
+      "homepage": "https://www.requesty.ai/",
+      "links": {
+        "documentation": "https://www.requesty.ai/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Hosted router with an OpenAI-compatible API across 600+ models, with fallbacks, caching, spend tracking and EU data residency.",
+      "cost": "freemium",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://www.requesty.ai/pricing",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Free plan is listed at $0 with access to all free models, 200 requests per day, routing, caching and fallbacks, spend tracking and analytics, EU data residency, and no credit card required.",
+          "url": "https://www.requesty.ai/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Pay-as-you-go adds a 5% markup on base model costs, so a model costing $10 per 1M tokens from OpenAI costs $10.50 through Requesty; there is no subscription, seat fee or minimum spend, and you can bring your own keys.",
+          "url": "https://www.requesty.ai/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Routing, caching and EU data residency are included on every plan, and the paid tier adds spend limits and budget caps, routing policies and an MCP gateway across 600+ models.",
+          "url": "https://www.requesty.ai/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "It is used as an OpenAI-compatible API: change the base URL in an existing client to route across the supported providers.",
+          "url": "https://www.requesty.ai/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "EU data residency is offered on every plan, including the free one, and the site has a dedicated EU section.",
+          "url": "https://www.requesty.ai/pricing",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "hosted-gateways"
+    },
+    {
+      "kind": "map-only",
+      "id": "cc-switch",
+      "name": "CC Switch",
+      "homepage": "https://ccswitch.io/",
+      "summary": "MIT desktop app that switches provider settings, MCP servers, prompts and skills for Claude Code, Codex, Gemini CLI, OpenCode and other agents.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/farion1231/cc-switch",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/farion1231/cc-switch",
+        "changelog": "https://github.com/farion1231/cc-switch/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "One tray app replaces hand-editing config files for nine tools — Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, OpenCode, OpenClaw, Hermes and MiniMax Code — with 50+ provider presets and shared MCP servers, prompts and skills.",
+          "url": "https://github.com/farion1231/cc-switch",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "The README opens with 20+ sponsor blocks, mostly API relays (中转) with referral codes advertising Claude or Codex at a fraction of list price, and the presets include community relays. A relay sees every prompt and file you send.",
+          "url": "https://github.com/farion1231/cc-switch",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The README names ccswitch.io as the only official website — download from there or GitHub releases, not look-alike sites.",
+          "url": "https://github.com/farion1231/cc-switch",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "Released every week or two: v3.20.4 on 2026-09-22.",
+          "url": "https://github.com/farion1231/cc-switch/releases",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 135277,
+        "evidence": {
+          "url": "https://github.com/farion1231/cc-switch",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "coding-agent-model-routers"
+    },
+    {
+      "kind": "map-only",
+      "id": "claude-code-router",
+      "name": "Claude Code Router",
+      "homepage": "https://github.com/musistudio/claude-code-router",
+      "summary": "MIT local gateway that routes Claude Code, Codex, Kimi CLI and other agents to DeepSeek, OpenRouter, Gemini, Kimi or custom endpoints, with fallbacks and logs.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/musistudio/claude-code-router",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/musistudio/claude-code-router",
+        "documentation": "https://ccrdesk.top/",
+        "changelog": "https://github.com/musistudio/claude-code-router/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-assisted-coding",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Supports OpenAI Chat/Responses, Anthropic Messages and Gemini formats plus OpenRouter, DeepSeek, SiliconFlow, Moonshot/Kimi, Mistral, Z.AI and Bailian, with retries, fallbacks, request logs, token and cost estimates.",
+          "url": "https://github.com/musistudio/claude-code-router",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Install the desktop app, the npm CLI (npm install -g @musistudio/claude-code-router, Node.js 22+) or Docker, then add provider keys and routes.",
+          "url": "https://github.com/musistudio/claude-code-router",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Every routed request is billed by the provider you pick. The README opens with a Kimi sponsorship whose links carry an affiliate code, and Kimi ships as a built-in provider preset.",
+          "url": "https://github.com/musistudio/claude-code-router",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "Released every few weeks: v3.1.1 on 2026-09-16.",
+          "url": "https://github.com/musistudio/claude-code-router/releases",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 37389,
+        "evidence": {
+          "url": "https://github.com/musistudio/claude-code-router",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "coding-agent-model-routers"
+    },
+    {
+      "kind": "map-only",
+      "id": "llm-cli",
+      "name": "LLM CLI",
+      "homepage": "https://llm.datasette.io/en/stable/",
+      "summary": "Apache-2.0 command-line tool and Python library for local or hosted models, tools, schemas, embeddings, plugins and local SQLite history.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/simonw/llm",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://llm.datasette.io/en/stable/",
+        "repository": "https://github.com/simonw/llm",
+        "changelog": "https://llm.datasette.io/en/stable/changelog.html"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "llm-foundations"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The core CLI, Python API, plugin system, schemas, tools and local log browser are Apache-2.0.",
+          "url": "https://github.com/simonw/llm",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users install plugins and supply local models, hardware or provider credentials for inference.",
+          "url": "https://llm.datasette.io/en/stable/plugins/index.html",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Prompts and responses are written to local SQLite by default; logging can be disabled globally or per request.",
+          "url": "https://llm.datasette.io/en/stable/logging.html",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "multi-provider-client-libraries"
+    },
+    {
+      "kind": "map-only",
+      "id": "hugging-face-inference-providers",
+      "name": "Hugging Face Inference Providers",
+      "homepage": "https://huggingface.co/docs/inference-providers",
+      "summary": "Unified clients and OpenAI-compatible API routing model requests across partner providers with one token, central billing or a custom key.",
+      "cost": "paid",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://huggingface.co/docs/inference-providers/pricing",
+        "checked": "2026-10-17"
+      },
+      "links": {
+        "pricing": "https://huggingface.co/docs/inference-providers/pricing"
+      },
+      "linksChecked": "2026-10-17",
+      "sharesDomainWith": [
+        "/docs/opportunities/funding-grants/hugging-face-community-gpu-grants",
+        "/docs/tools/hosting-deployment/hugging-face-spaces",
+        "map-only:hugging-face-docs",
+        "map-only:hugging-face-zerogpu",
+        "map-only:smolagents",
+        "map-only:transformers-js",
+        "map-only:hugging-face-hub-ollama-gguf"
+      ],
+      "topics": [
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The pricing table lists monthly credits for Free users as \"None\": a free Hugging Face account can use Inference Providers by buying credits or by upgrading to PRO.",
+          "url": "https://huggingface.co/docs/inference-providers/pricing",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "PRO users get $2.00 of compute credits a month and Team or Enterprise organizations $2.00 per seat, also spendable on Inference Endpoints, Spaces hardware, ZeroGPU use beyond the quota and Jobs.",
+          "url": "https://huggingface.co/docs/inference-providers/pricing",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Routed requests are billed pay-as-you-go to your Hugging Face account at the provider's own rates, with no markup. With your own provider key set, the provider bills you and Hugging Face does not charge for the call.",
+          "url": "https://huggingface.co/docs/inference-providers/pricing",
+          "checked": "2026-10-17"
+        },
+        {
+          "kind": "application",
+          "value": "Create a fine-grained Hugging Face token with the \"Make calls to Inference Providers\" permission, then call the SDKs or the OpenAI-compatible chat endpoint at https://router.huggingface.co/v1.",
+          "url": "https://huggingface.co/docs/inference-providers",
+          "checked": "2026-10-17"
+        }
+      ],
+      "track": "hosted-gateways"
+    }
+  ],
+  "overview": [
+    "vercel-ai-gateway",
+    "cloudflare-ai-gateway",
+    "portkey",
+    "bifrost-gateway",
+    "agent-router",
+    "kong-ai-gateway",
+    "apache-apisix-ai-gateway",
+    "agentgateway",
+    "llm-cli",
+    "any-llm",
+    "higress",
+    "llama-swap",
+    "new-api",
+    "cc-switch",
+    "claude-code-router",
+    "vllm-semantic-router",
+    "requesty",
+    "pydantic-ai-gateway"
+  ]
+}

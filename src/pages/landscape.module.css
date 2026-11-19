@@ -1,0 +1,3786 @@
+/**
+ * /landscape — the field-wide reference map. This page is the ONE place the site
+ * uses a categorical palette; the rest of the site stays monochrome + blue
+ * (custom.css:1-14). Four hues from the validated categorical theme (dataviz
+ * skill references/palette.md, slots 1–4), re-validated 2026-07-28 against
+ * THIS site's surfaces with the skill's validator:
+ *
+ *   light on #f7f6f3: CVD worst adjacent ΔE 9.1, normal-vision 22.9 — PASS
+ *   dark  on #161b22: CVD worst adjacent ΔE 8.4, normal-vision 19.8 — PASS
+ *
+ * Where color attaches (and nowhere else): the panel top border, the panel
+ * header tint, and the subcategory heading's inline-start border. Never tile
+ * fill, never text, never the local-page/landscape-only distinction — every
+ * color-bearing surface carries its text label, so the map reads in
+ * grayscale (relief rule for the light-mode WARN band).
+ *
+ * Contrast, measured (WCAG ratio, both against the panel surface and the
+ * page background where the border spans both):
+ *   LIGHT accents (borders; hue kept, stepped to the nearest value ≥3:1 —
+ *   SC 1.4.11 — because slots 2–4 of the raw palette sit at 2.96/2.60/2.00
+ *   on #f7f6f3):
+ *     tools    blue   #2a78d6  4.09 on surface · 4.42 on page (raw slot passes)
+ *     resources aqua  #12855c  4.28 · 4.63
+ *     opps     yellow #a87200  3.83 · 4.14
+ *   DARK accents (validated dark steps, unchanged):
+ *     #3987e5 4.75 · #d95926 4.45 · #199e70 5.08 · #c98500 5.63 on #161b22
+ *   Tints (header fills; body text on tint):
+ *     light #e3eefb 13.46 · #fbe9e0 13.42 · #dff3ea 13.65 · #faf0d4 13.90
+ *     dark  #152a47 12.22 · #3a2116 12.61 · #13301f 12.09 · #332a12 12.00
+ */
+
+/* overflow-x: clip is the backstop that keeps anything on the board — a card,
+   a hover label — from scrolling the page sideways. Without it a phone card
+   opened from the third or fourth column ran off the right edge, and on a
+   mobile browser that widened the layout viewport to 507-635px before the
+   card could measure where it was (judged 2026-09-27). `clip`, not `hidden`:
+   it makes no scroll container, so the sticky filter bar and compare tray
+   inside <main> still stick. The mosaic variant had it; this build lost it. */
+.main {
+  overflow-x: clip;
+  background: var(--ifm-background-color);
+  /* Where the details drawer starts (src/components/MobileMapSheet): under
+     the navbar and the index bar that is fixed below it under 1100px. */
+  --map-drawer-top: calc(var(--ifm-navbar-height) + 3.85rem);
+}
+
+/* ...and from 1100px under the sticky filter bar, whose height the page
+   measures. */
+@media (min-width: 1100px) {
+  .main {
+    --map-drawer-top: calc(var(--ifm-navbar-height) + var(--land-bar-height, 3.4rem));
+  }
+}
+
+:root {
+  --land-tools-accent: #2a78d6;
+  --land-tools-tint: #e3eefb;
+  --land-resources-accent: #12855c;
+  --land-resources-tint: #dff3ea;
+  --land-opps-accent: #a87200;
+  --land-opps-tint: #faf0d4;
+  /* Monogram tokens for items with no publishable logo — see .logoBox. */
+  --land-tools-ink: #1f5eae;
+  --land-tools-wash: #eef4fc;
+  --land-resources-ink: #0e6f4d;
+  --land-resources-wash: #e9f6f0;
+  --land-opps-ink: #8f6100;
+  --land-opps-wash: #fcf5e2;
+  /* Saturated header bars, white text — measured 6.42 / 5.41 / 6.18 / 5.42,
+     all above CNCF's own header blue at 4.60. */
+  --land-tools-bar: #1f5eae;
+  --land-resources-bar: #0e6f4d;
+  --land-opps-bar: #8f6100;
+}
+
+[data-theme='dark'] {
+  --land-tools-accent: #3987e5;
+  --land-tools-tint: #152a47;
+  --land-resources-accent: #199e70;
+  --land-resources-tint: #13301f;
+  --land-opps-accent: #c98500;
+  --land-opps-tint: #332a12;
+  --land-tools-ink: #8dbdfb;
+  --land-tools-wash: #16243a;
+  --land-resources-ink: #6fd3ab;
+  --land-resources-wash: #0f2a1d;
+  --land-opps-ink: #e0b45c;
+  --land-opps-wash: #2c2410;
+  --land-tools-bar: #1a4d94;
+  --land-resources-bar: #0b5b40;
+  --land-opps-bar: #75500a;
+}
+
+/* ---------------------------------------------------------------- header */
+
+/* THE HEADER is the site's PageHeader since round 2 (2026-10-27): the title
+   at --hub-title-page, the lead in body ink, the facts line (the sibling maps
+   and "About this map") and the three modes as its actions. What is here is
+   the maps' tighter spacing — the same declarations as learning.module.css's
+   and people.module.css's — and this page's facts line. A returning reader
+   still reaches the map in about 300px at 1440. */
+.mapHeader[data-page-header] {
+  margin-bottom: 0;
+  padding-top: var(--hub-space-5);
+  padding-bottom: var(--hub-space-4);
+}
+
+/* Shared with filter / mode / jump chrome: same left edge as the header.
+   Bare Infima .container alone is the XL shell (1520) and ran ~160px wider
+   than the header measure at a 1440 viewport.
+
+   ONE LEFT EDGE (2026-10-17). The header, the sticky filter bar and the key
+   used the 1280px page measure (x=96 at 1440) while the map they control
+   used its own 1720px measure and gutter (x=24): two grids on one page, and
+   a sticky bar sliding over the map 72px inset from it. They take the map's
+   measure and the map's gutter now, so everything starts at the map's edge:
+   24px at 1440, about 20px at 1024. On a phone both were already 1rem. */
+.pageHeaderInner,
+.pageMeasure {
+  max-width: var(--hub-map-measure, 1720px);
+}
+
+/* The site's one gutter (--hub-gutter: 16px, 24px from 997px), as the
+   People and Learning maps use (round 2 refinement, critique fix 10a). It
+   was clamp(0.75rem, 2vw, 1.5rem): 24px at 1440 but 20.5px at 1024, so the
+   Landscape's title and board sat 3.5px left of its sibling maps'. The
+   board (.map) takes the same gutter; the tiles themselves are unchanged. */
+@media (min-width: 701px) {
+  .pageHeaderInner,
+  .pageMeasure {
+    padding-inline: var(--hub-gutter, 1.5rem);
+  }
+}
+
+.leadRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1rem;
+}
+
+/* "About this map": a link-coloured summary on the lead's line; opened, its
+   body takes the full row under it. */
+.about {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.about > summary {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 32px;
+  align-items: center;
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.aboutCompact {
+  display: none;
+}
+
+.about[open] {
+  flex-basis: 100%;
+}
+
+/* "People map · Learning map", after "About this map" on the lead's line. */
+.otherMaps {
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* The People map's facts-row links' weight (people.module.css .metaLinks):
+   one link style on the three maps' facts rows (round 2 refinement). */
+.otherMaps a {
+  font-weight: 500;
+}
+
+.aboutBody {
+  max-width: 80ch;
+  margin: 0.15rem 0 0.35rem;
+  padding: 0.1rem 0 0.1rem 0.8rem;
+  border-left: 3px solid var(--hub-border);
+}
+
+.aboutBody p {
+  margin: 0 0 0.45rem;
+}
+
+.aboutBody p:last-child {
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------ filter bar */
+
+/* Sticky: the map below is the longest surface on the site; the filter must
+   stay under the reader's hand the whole way down. Page background + one
+   hairline, nothing else. */
+/* --hub-page-bg, NOT --ifm-background-color. The latter is `transparent` in
+   light mode (custom.css:34-40 says so and exists for exactly this reason),
+   so this sticky bar had nothing behind it: scrolling ran the map straight
+   through the filter controls and the two sets of text interleaved. Anything
+   that must occlude uses the opaque token. */
+.filterBar {
+  position: sticky;
+  /* Quick cards use z-index:40 inside the map. The persistent controls must
+     remain above a card when the reader scrolls, otherwise the card obscures
+     the very filter needed to change the result set. */
+  z-index: 50;
+  top: var(--ifm-navbar-height);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--hub-border-muted);
+  background: var(--hub-page-bg);
+}
+
+/* In flow under 1100px and on short screens, as /people already is below
+   576px. (Under 1100px the bar that stays is the index bar, fixed under the
+   navbar once the map's top has scrolled away; the two used to stick at the
+   same place between 768 and 1099px, one over the other.)
+   Pinned, the bar took 331px of an 800px phone screen, and at 400% zoom
+   (320x256 CSS px) it covered every row under the navbar so no tile was ever
+   visible or clickable. 767px is the breakpoint FilterDrawer uses. The pillar
+   jump links and "Skip the N entries" stay for getting around. */
+@media (max-width: 1099.98px), (max-height: 500px) {
+  .filterBar {
+    position: static;
+  }
+}
+
+/* And wherever it wraps to a second row (the page sets data-wrapped from its
+   measured height): at 200% text on a laptop the stuck navbar and a two-row
+   bar took 405px of a 900px screen. */
+.filterBar[data-wrapped] {
+  position: static;
+}
+
+/* The control row itself is the shared FilterDrawer's row
+   (src/components/FilterDrawer/styles.module.css), and since 2026-11-11 it is
+   all the sticky bar holds: one row, whatever is chosen. */
+.filterPrimaryRow {
+  position: relative;
+}
+
+/* One height for every control in the bar, in rem so it grows with the
+   reader's text size, and one centre line: at 200% text the toggles were
+   44px beside a 62px field, on another baseline. */
+.filterPrimaryRow [data-filter-drawer] > div:first-child {
+  align-items: center;
+}
+
+.filterPrimaryRow .shortlistToggle,
+.filterPrimaryRow .advancedFilters > summary,
+.filterPrimaryRow button[aria-controls='landscape-filter-drawer'],
+.filterPrimaryRow [data-filter-drawer-placeholder] {
+  min-height: max(44px, 2.75rem);
+}
+
+/* What used to stack inside the bar — the chips, the routes out of a
+   narrowed map, the notes — sits under it and scrolls with the page. Empty
+   (nothing chosen), it takes no room at all. */
+.filterBelowRows {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.filterBelowRows:not(:empty) {
+  padding-top: 0.5rem;
+}
+
+/* The phone drawer is `position: fixed` INSIDE this sticky bar, whose
+   z-index:50 is a stacking context under the navbar (z-index 200) — so the
+   drawer's Close button sat under the navbar search and did not take the
+   tap (measured 2026-09-09: elementFromPoint at its centre hit the navbar).
+   Lift the bar while its drawer is open; the drawer's own z-index then
+   counts from here. Same rule as .controls on /people. */
+.filterBar:has([data-filter-drawer-open]) {
+  z-index: calc(var(--ifm-z-index-fixed, 200) + 20);
+}
+
+/* A label and the control it names are one unit. Less-used axes live in the
+   More filters disclosure below, so the default sticky bar stays one compact
+   row on a laptop instead of covering the map with two rows of dropdowns. */
+.filterField {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.filterPrimaryRow label {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.filterPrimaryRow select {
+  max-width: 14rem;
+  text-overflow: ellipsis;
+}
+
+.filterPrimaryRow input,
+.filterPrimaryRow select {
+  /* min-width: 0 overrides the flex-item default of min-width:auto; without
+     it an input's intrinsic size refuses to shrink at 200% zoom on a 320px
+     viewport and scrolls the document sideways (SC 1.4.4 — the exact failure
+     class fixed three times on /materials; see materials.module.css). */
+  min-width: 0;
+  min-height: max(44px, 2.75rem);
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-body);
+}
+
+.searchInput {
+  flex: 1 1 15rem;
+  max-width: 24rem;
+}
+
+/* Wide sticky bars left a dead band: search capped at 24rem while status
+   used margin-inline-start:auto. Flex-grow runs before auto margins, so a
+   higher cap lets search claim that free space; cost/topic/More stay in the
+   primary row (drawer is display:contents on desktop). Soft 40rem cap keeps
+   ultrawide search from swallowing the row. Mobile keeps 24rem and the
+   narrow drawer path unchanged. */
+@media (min-width: 1100px) {
+  .searchInput {
+    /* Basis 15rem, not 20rem (corrected 2026-09-08). Wrapping is decided by
+       the row's HYPOTHETICAL sizes, and on 2026-09-08 the cost select gained
+       counts (+47px) and the topic select its unabridged labels (+30px): with
+       a 20rem search basis the row summed to ~1262px against a 1248px
+       measure, the status line fell to its own band above the order note,
+       and the sticky bar measured 123px against its 120px ceiling. At 15rem
+       everything sits on one row (92.8px measured at 1280-1920) and the
+       search still grows into any free space up to the 40rem cap. */
+    flex: 1 1 15rem;
+    max-width: 40rem;
+  }
+}
+
+.primaryFilterField {
+  flex: 0 1 auto;
+}
+
+.shortlistToggle {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--hub-control-border);
+  /* Match Filters / search controls (Primer-style medium radius), not a
+     pill — the only full-round chips in this bar are count badges. */
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Pressed is the selection tint, not the call to action's fill
+   (DESIGN.md §5). */
+.shortlistToggle[aria-pressed='true'] {
+  border-color: var(--hub-selected-border);
+  background: var(--hub-selected-bg);
+  color: var(--hub-selected-ink);
+}
+
+.shortlistToggle:focus-visible {
+  outline-offset: 2px;
+}
+
+.advancedFilters {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.advancedFilters > summary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  cursor: pointer;
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.advancedFilters > summary::-webkit-details-marker {
+  display: none;
+}
+
+.advancedFilters > summary::after {
+  content: '▾';
+  color: var(--hub-muted-text);
+}
+
+.advancedFilters[open] > summary {
+  border-color: var(--ifm-color-primary);
+}
+
+.advancedFilters > summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.advancedCount {
+  display: inline-grid;
+  min-width: 1.35rem;
+  min-height: 1.35rem;
+  place-items: center;
+  border-radius: var(--hub-radius-pill);
+  background: var(--ifm-color-primary);
+  color: var(--hub-on-primary);
+  font-size: var(--hub-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* THE POPOVER: anchored under its button, over the map, never in the bar's
+   flow (it used to add 430px to the sticky bar). Three columns of labelled
+   selects, each label above its control so no track is wasted on the widest
+   label; it scrolls inside itself on a short screen. A shadow, because it
+   floats (DESIGN.md §3). */
+.advancedPanel {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--hub-gutter, 1rem));
+  max-height: min(70vh, 30rem);
+  grid-template-columns: repeat(3, minmax(0, 13.5rem));
+  gap: 0.75rem 1rem;
+  padding: 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  box-shadow: var(--hub-shadow-floating);
+}
+
+.advancedPanel .filterField {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+}
+
+/* A label may wrap ("Where the AI runs" in another language): it sits above
+   its select, so a second line costs height, never an overlap. */
+.advancedPanel .filterField > label {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.advancedPanel select {
+  width: 100%;
+  max-width: none;
+}
+
+@media (max-width: 899.98px) {
+  .advancedPanel {
+    grid-template-columns: repeat(2, minmax(0, 13.5rem));
+  }
+}
+
+/* The phone drawer lists every select (audit/landscape.md problem 8): no
+   second "More filters" to press inside "Filters". The page keeps the
+   disclosure open there; this takes its button and its box away. */
+@media (max-width: 767px) {
+  .advancedFilters > summary {
+    display: none;
+  }
+
+  .advancedPanel {
+    position: static;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .advancedPanel .filterField > label {
+    color: var(--hub-body-text);
+    font-size: var(--hub-type-body);
+  }
+}
+
+/* Centered on the controls' line: the shared row aligns its items to the
+   bottom, which left "3713 of 3713 shown" 11px below the middle of the 44px
+   controls beside it. */
+.statusLine {
+  align-self: center;
+  margin: 0 0 0 auto;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.searchRecovery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .75rem;
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.searchRecovery > span {
+  flex: 1 1 20rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.searchRetry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .35rem .65rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  color: var(--ifm-color-primary);
+  font: inherit;
+  font-weight: 600;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.searchRetry:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.searchRetry:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.sortNote {
+  flex: 1 1 100%;
+  margin: 0.6rem 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+@media (max-width: 1100px) {
+  .statusLine {
+    margin-left: 0;
+  }
+}
+
+/* Between the phone drawer and the wide bar (768-1099px) the row is tight:
+   the count keeps its numbers and drops its last word from sight (it stays
+   in the text a screen reader hears), the search field may shrink further
+   and the cost select is narrower, so the sticky bar stays one row. */
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .statusWord {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .filterBar .statusLine {
+    margin-left: auto;
+  }
+
+  .filterBar .searchInput {
+    flex: 1 1 6rem;
+  }
+
+  /* Room for the field's whole placeholder ("Find in these 4,041 entries")
+     at 768px: tighter gaps, toggles and cost select, as on a phone. The
+     gap is FilterDrawer's row's (its root's first child). */
+  .filterBar .filterPrimaryRow > * > :first-child {
+    column-gap: 0.4rem;
+  }
+
+  .filterBar .shortlistToggle {
+    padding: 0 0.5rem;
+  }
+
+  /* The bar's own cost select only: the More filters popover lives inside
+     this row too, and its selects fill their columns (review round 2: they
+     read "Any fo…" at 768-1099px). */
+  .filterBar .primaryFilterField select {
+    max-width: 6.75rem;
+  }
+}
+
+/* A FIXED SLOT FOR THE COUNT on a wide screen. The search box grows into
+   whatever the row leaves, so a count that changed length while a reader
+   typed resized the box under their cursor: 432 -> 441 -> 458 -> 577px for
+   "supabase" (judged 2026-09-27), the last step when the related-entries
+   sentence pushed the count onto a row of its own. The slot holds the longest
+   count and "Searching for “…”…" for a word of a dozen letters; the related-
+   entries sentence is drawn in the chip row (.nearNote) and read with the
+   count. */
+@media (min-width: 1100px) {
+  .statusLine {
+    flex: 0 0 12rem;
+    overflow: hidden;
+    text-align: end;
+    text-overflow: ellipsis;
+  }
+}
+
+.nearNote {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* The two views as ONE segmented control: a subtle track, and the chosen
+   view a neutral segment raised on it (DESIGN.md §5, 2026-11-11: selected is
+   never filled blue; filled blue is the one primary action in a view, and on
+   this page that is an entry's "Open"). 36px on a fine pointer, 44px on a
+   coarse one (convention 3). */
+.atlasTabs {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+}
+
+.atlasTabs button {
+  min-height: 32px;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--hub-radius-sm);
+  background: transparent;
+  color: var(--hub-muted-text);
+  cursor: pointer;
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+}
+
+.atlasTabs button:hover {
+  color: var(--hub-body-text);
+}
+
+.atlasTabs button[aria-selected='true'] {
+  border-color: var(--hub-control-border);
+  background: var(--hub-card-bg);
+  color: var(--hub-body-text);
+}
+
+.atlasTabs button:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .atlasTabs button {
+    transition: color var(--hub-motion-fast) var(--hub-ease), background-color var(--hub-motion-fast) var(--hub-ease);
+  }
+}
+
+@media (pointer: coarse) {
+  .atlasTabs button {
+    min-height: 44px;
+  }
+}
+/* The drawer panel itself — toggle, header, Close, backdrop, column layout —
+   is `.filterDrawer` in src/components/FilterDrawer; the two rules below are
+   what /landscape adds on top of it while the panel is open.
+
+   The drawer is a COLUMN and `.filterField` is an inline ROW of label and
+   control. Inside the open panel each primary field stacks its label above
+   its control, which is what the advanced-panel fields below them already do.
+   (The component already makes every direct child hug its content: the
+   toolbar's `flex: 1 1 calc(50% - 0.2rem)` basis became a HEIGHT in the
+   column and stretched each field to 344px on a 390px phone.) */
+[data-filter-drawer-open] .primaryFilterField {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+}
+
+/* And show the labels the toolbar hides.
+
+   Cost and Topic carry `.srOnly` labels because the desktop toolbar is tight
+   and each select's own default option ("All costs") carries the meaning.
+   The drawer has a whole screen, and it was rendering two unlabelled selects
+   directly above two labelled ones — the two unlabelled being the primary
+   filters. Same rule, opposite context. */
+[data-filter-drawer-open] .primaryFilterField .srOnly {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  font-weight: 600;
+}
+
+.newcomerHint {
+  margin: 0.55rem 0 0;
+  font-size: var(--hub-text-sm);
+}
+
+.newcomerHint a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 0.14em;
+}
+
+.textButton {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.compareAction {
+  margin: 0.65rem 0 0;
+}
+
+.compareToggle {
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.compareToggle[aria-pressed='true'] {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary-darkest);
+}
+
+.compareToggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.compareTray {
+  position: sticky;
+  z-index: 45;
+  bottom: 0;
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem 1rem 0.9rem;
+  border-top: 1px solid var(--hub-border);
+  background: var(--hub-page-bg);
+}
+
+.compareTrayStatus {
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: 0.88rem;
+}
+
+.compareTrayList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compareTrayList li {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.compareTrayList button,
+.compareTrayActions button {
+  min-height: 44px;
+}
+
+/* "Remove <name>": the site's small secondary button (they were the
+   browser's default grey buttons beside two styled ones). */
+.compareTrayList button {
+  padding: 0 0.7rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+  color: var(--hub-body-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+}
+
+.compareTrayList button:hover {
+  border-color: var(--hub-muted-text);
+}
+
+.compareTrayList button:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.compareTrayActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Above the navbar, like the shelf pages' own comparison
+   (ShelfLandscape/styles.module.css). It sat under it (z-index 90 against
+   the navbar's 200), so the bar covered the dialog's first 44px, its title
+   among them (review 2026-11-19). */
+.compareDialog {
+  position: fixed;
+  z-index: 400;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(31 35 40 / 42%);
+}
+
+/* The title and the Close button keep their places and the table scrolls
+   between them. The whole box used to scroll, and focus landing on Close,
+   its last element, opened it at its end: four tools showed "Who it suits"
+   to "Our guide" with no column names in view. */
+.compareDialogInner {
+  display: flex;
+  flex-direction: column;
+  width: min(72rem, 100%);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: 1.1rem 1.2rem 1.25rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+}
+
+.compareDialogInner > * {
+  flex: none;
+}
+
+.compareDialogInner > button {
+  align-self: flex-start;
+}
+
+.compareDialogInner > .compareTableWrap:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Where even a few rows cannot fit (large text on a small screen) the table
+   keeps this much and the box scrolls as a whole. */
+.compareDialogInner > .compareTableWrap {
+  flex: 1 1 auto;
+  min-height: 8rem;
+  overflow: auto;
+  margin: 0.75rem 0 1rem;
+}
+
+/* The table does not scroll or clip by itself (the site's base table style
+   makes every table its own scroll box): its wrapper scrolls, so the names
+   below can stay over their columns as the rows pass under them. */
+.compareTable {
+  width: 100%;
+  overflow: visible;
+  border-collapse: collapse;
+}
+
+.compareTable th,
+.compareTable td {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--hub-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.compareTable th {
+  background: var(--hub-surface);
+  font-weight: 700;
+}
+
+/* The names stay over their columns while the rows scroll. A collapsed
+   table's borders do not travel with a sticky cell; the lines are drawn on
+   the cell itself. */
+.compareTable thead th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  /* The third shadow covers the hairline above the held row, where the tops
+     of the letters scrolling under it showed. */
+  box-shadow: inset 0 1px 0 var(--hub-border), inset 0 -1px 0 var(--hub-border), 0 -3px 0 var(--hub-page-bg);
+}
+
+@media (max-width: 520px) {
+  .primaryFilterField {
+    flex: 1 1 calc(50% - 0.2rem);
+  }
+
+  .primaryFilterField select {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* On a phone the count ends the toggles' row instead of taking one of its
+   own; a longer sentence ("Searching for …") wraps inside its share. */
+@media (max-width: 767px) {
+  .statusLine {
+    flex: 1 1 3.5rem;
+    margin-left: auto;
+    text-align: end;
+    white-space: normal;
+  }
+
+  /* Three toggles and the count on one row of a 390px phone: the count keeps
+     its numbers (its last word is still read, .statusWord) and the toggles
+     their 44px height with a little less padding. */
+  .statusWord {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .shortlistToggle {
+    padding: 0 0.55rem;
+    font-size: var(--hub-text-md);
+  }
+}
+
+/* At 360px the count keeps one line beside the toggles: the row's gaps are
+   a little tighter. It never breaks inside ("All" over "4,041", review round
+   2); where it cannot fit (a longer translation, larger text) it takes the
+   row below as a whole. */
+@media (max-width: 380px) {
+  .filterBar .filterPrimaryRow > * > :first-child {
+    column-gap: 0.35rem;
+  }
+
+  .statusLine {
+    flex-basis: auto;
+    white-space: nowrap;
+  }
+
+  .shortlistToggle {
+    padding: 0 0.45rem;
+  }
+}
+
+/* Keep a concrete learning route visible beside the list action. Area and
+   skill context is available in a native disclosure. */
+.practicalGuide {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--hub-text-sm);
+}
+
+.contextGuides {
+  font-size: var(--hub-text-sm);
+}
+
+.contextGuides summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  color: var(--ifm-link-color);
+  cursor: pointer;
+  list-style: none;
+}
+
+.contextGuides summary::before {
+  content: '▸';
+  margin-inline-end: 0.35rem;
+}
+
+.contextGuides[open] summary::before {
+  content: '▾';
+}
+
+.contextGuides summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.contextGuides[open] {
+  flex: 1 1 100%;
+}
+
+.contextGuides a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Before hydration (and without JavaScript) an open card stays in the flow
+   under its row, full width, so its evidence can never cover the navbar.
+   Hydrated, it opens in the drawer or the phone's sheet (MobileMapSheet). */
+html:not([data-has-hydrated='true']) .tileWrap:has(.tileDetails[open]) {
+  grid-column: 1 / -1;
+}
+
+html:not([data-has-hydrated='true']) .tileWrap:has(.tileDetails[open]) .card {
+  width: 100%;
+  max-width: none;
+}
+
+/* The closed face fills its row. An open native card also occupies that
+   row, so a 100% summary would consume the card's height a second time and
+   push its evidence over the following shelf and Show all control. */
+html:not([data-has-hydrated='true']) .tileDetails[open] > .tile {
+  height: auto;
+}
+
+.tileDetails {
+  min-width: 0;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 7rem);
+}
+
+/* ...and the same value again for :target, which is not redundant.
+   Docusaurus ships `:target { scroll-margin-top: calc(var(--ifm-navbar-height)
+   + 2rem) }` at the same specificity, so which one wins would be decided by
+   bundle order; measured on 2026-09-18 with JavaScript off, /landscape lost
+   and a deep-linked entry sat 35px under the filter bar. (0,2,0) settles it. */
+.tileDetails:target {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 7rem);
+}
+
+/* Entry deep links (#landscape-entry-<id>) land on the exact evidence tile.
+   The native target remains useful before hydration and with JavaScript
+   disabled: it scrolls to the right record and marks it unambiguously. */
+.tileDetails:target > summary {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.tileDetails > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.tileDetails > summary::-webkit-details-marker {
+  display: none;
+}
+
+.cardLifecycle {
+  margin: 0 0 0.4rem;
+  padding: 0.3rem 0.5rem;
+  background: var(--hub-warning-surface);
+  font-size: 0.8rem;
+}
+
+/* ------------------------------------------------------------ quick card */
+
+/* Server-rendered inside native <details>, so the browser can open it with no
+   JavaScript at all; JS keeps one card open at a time and draws it as the
+   drawer at the right of a wide screen or the sheet at the foot of a phone
+   (src/components/MobileMapSheet, in the browser's top layer). These are the
+   card's in-flow looks, for a reader without JavaScript or the Popover API. */
+.card {
+  position: static;
+  z-index: 40;
+  margin-top: 0.25rem;
+  box-sizing: border-box;
+  max-width: 42rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  box-shadow: var(--hub-shadow-rest);
+  font-size: var(--hub-text-sm);
+  line-height: 1.45;
+  /* Long unbroken tokens (URLs in names) must wrap, not widen the shelf. */
+  overflow-wrap: anywhere;
+}
+
+/* Programmatic focus (so a drag-select does not SIGTRAP) must not paint a
+   ring around the whole card. Keyboard focus still gets a visible outline. */
+.card:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* A detail card contains prose as well as links. Keep those links visibly
+   distinct without relying on colour alone, including in either theme. */
+.card a {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+/* Says in words what the tile border says in line style. Deliberately quiet
+   and identically sized in both states: this marks how much WE wrote, so the
+   directory variant must not read as a demotion of the entry. */
+/* 0.68rem computed to 10.88px, below any readable floor, on the most-used
+   chip on the site — 3,893 rendered instances across /landscape, /docs/learn,
+   /docs/tools and /docs/opportunities (measured 2026-08-28). Raised to
+   0.75rem/12px, which is where GitHub's smallest label sits. These chips carry
+   coverage and lifecycle words a reader is meant to act on; they are not
+   decoration, and a reader on a cheap phone was being asked to read them at a
+   size the rest of the page never uses. */
+.coverageTag {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.coverageTagDirectory {
+  border-style: dashed;
+}
+
+/* The entry layer: the situation doors and the ready-made lists of the
+   Featured view. Rendered only after hydration, so the no-JS page never
+   shows buttons that cannot work. */
+.entryHeading {
+  margin: 0 0 0.6rem;
+  font-size: var(--hub-type-body);
+}
+
+.entryList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--hub-border);
+  /* Align list/entry cards with Filters and other Primer-style controls. */
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+  color: var(--hub-body-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.entryCard:hover,
+.entryCard:focus-visible {
+  border-color: var(--hub-accent);
+}
+
+.entryLabel {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.entryDetail {
+  color: var(--hub-muted-text);
+  font-size: 0.78rem;
+}
+
+.entryCount {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.entryNote {
+  margin: 0.55rem 0 0;
+  color: var(--hub-muted-text);
+  font-size: 0.78rem;
+}
+
+/* The entry cards are now links, not buttons; an anchor must not look like
+   prose. Same visual contract as before the swap. */
+a.entryCard,
+a.entryCard:hover,
+a.entryCard:focus-visible {
+  text-decoration: none;
+  color: var(--hub-body-text);
+}
+
+.subjectHeading {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.subjectRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subjectPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-surface);
+  color: var(--hub-body-text);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.subjectPill:hover,
+.subjectPill:focus-visible {
+  border-color: var(--hub-accent);
+  text-decoration: none;
+  color: var(--hub-body-text);
+}
+
+.subjectPillActive {
+  border-color: var(--hub-accent);
+  font-weight: 700;
+}
+
+.subjectCount {
+  color: var(--hub-muted-text);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--hub-text-xs);
+}
+
+.subjectMore {
+  margin-top: 0.5rem;
+}
+
+.subjectMore summary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  cursor: pointer;
+  color: var(--hub-muted-text);
+  font-size: 0.82rem;
+}
+
+.subjectMore[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+/* Phone: at 360×740 the header + entry routes measured 1,560px, so the
+   filter bar sat below the fold. Keep every word and tighten spacing.
+   Saved-filter cards stay one column: two 161px columns wrapped the
+   first-person labels into 4-line blocks taller than they were wide. */
+@media (max-width: 520px) {
+  .eyebrow {
+    margin-bottom: 0.2rem;
+    font-size: 0.78rem;
+  }
+
+  .breakdown {
+    font-size: 0.8rem;
+  }
+
+  .entryHeading {
+    margin-bottom: 0.35rem;
+    font-size: 0.95rem;
+  }
+
+  .entryList {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .entryCard {
+    gap: 0.05rem;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .entryLabel {
+    font-size: 0.82rem;
+  }
+
+  .entryDetail {
+    font-size: var(--hub-text-xs);
+  }
+
+  .entryNote {
+    margin-top: 0.35rem;
+    /* The only sub-12px size on the site, by 0.16px. Now on the floor. */
+    font-size: var(--hub-text-xs);
+  }
+
+  .subjectHeading {
+    margin: 0.55rem 0 0.3rem;
+    font-size: 0.88rem;
+  }
+
+  .subjectRow {
+    gap: 0.3rem;
+  }
+}
+
+/* Active-filter chips. Each is a button that removes its own axis; the row
+   only exists when something is actually narrowing the map. */
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.chip,
+.chipClear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-surface);
+  color: var(--hub-body-text);
+  font-size: 0.76rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.chip:hover,
+.chipClear:hover,
+.chip:focus-visible,
+.chipClear:focus-visible {
+  border-color: var(--hub-accent);
+}
+
+.chip:focus-visible,
+.chipClear:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+}
+
+.chipAxis {
+  color: var(--hub-muted-text);
+}
+
+.chipAxis::after {
+  content: ':';
+}
+
+.chipX {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.chipClear {
+  font-weight: 600;
+}
+
+/* "List these N with what each one is" (and back): the same result set in the
+   other mode. At the end of the chip row, because that row exists exactly
+   while something narrows the map, sits in the sticky bar at every width a
+   medium result set is scrolled at, and costs no row of its own. Drawn as a
+   link, not a chip — it changes how the set is shown, never what is in it. */
+.modeSwitch {
+  margin-inline-start: 0.4rem;
+  padding: 0 0.15rem;
+  font-size: var(--hub-text-sm);
+  text-align: start;
+}
+
+.modeSwitch:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Same implementation as materials.module.css. There is no global `sr-only`
+   here — writing one assumed Infima ships it, and the text would have
+   rendered visibly inside every chip. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cardMeta {
+  margin: 0 0 0.35rem;
+  color: var(--hub-muted-text);
+  font-size: 0.78rem;
+}
+
+.cardSummary {
+  margin: 0 0 0.4rem;
+}
+
+/* "Who and where:" under an opportunity's cost line (round 2): the decision
+   line, in body ink with its label in bold, as Closing soon prints it. */
+.cardWho {
+  margin: 0.15rem 0 0.5rem;
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-text-sm);
+  line-height: 1.45;
+}
+
+.cardWho strong {
+  font-weight: 600;
+}
+
+.cardChecked {
+  margin: 0 0 0.4rem;
+  color: var(--hub-muted-text);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardFacts {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, auto) 1fr;
+  column-gap: 0.35rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+}
+
+.cardFacts dt {
+  font-weight: 600;
+}
+
+.cardFacts dd {
+  min-width: 0;
+  margin: 0;
+}
+
+.cardFacts a,
+.cardLifecycle a,
+.cardChecked a {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.routeHint {
+  margin: 0.15rem 0 0;
+  font-size: var(--hub-text-sm);
+}
+
+.cardTopics {
+  margin: 0 0 0.4rem;
+  color: var(--hub-muted-text);
+  font-size: 0.8rem;
+}
+
+.cardMentions {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+}
+
+/* Evidence links (data/landscape.json `links`): docs, pricing, repo. The same
+   compact row as .cardMentions; every link remains underlined and keyboard
+   reachable even though it does not use a button treatment.
+   Contrast measured 2026-07-29 against the card surface (--hub-page-bg, the
+   only background these ever sit on), sRGB relative-luminance per WCAG 2.1:
+     light  link #0969da on #ffffff = 5.19:1
+     dark   link #4493f8 on #0d1117 = 6.11:1
+   The ' · ' separators are body ink, not links: 15.80:1 light, 16.02:1 dark.
+   Underline is set here rather than inherited: the global rule in custom.css
+   is `main p > a`, a direct-child selector, and one wrapper element in this
+   markup would silently drop these back to colour-only (SC 1.4.1). */
+.cardLinks {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+}
+
+.cardLinks a {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+
+.noscriptNote {
+  margin: 0.5rem 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* Skip past the entry list. Hidden until focused, like the site's skip-to-
+   content link — it must not occupy space for people who do not need it, and
+   must be unmissable for people who do. `clip-path` rather than
+   `display: none` so it stays in the tab order. */
+.skipCatalogue {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skipCatalogue:focus,
+.skipCatalogue:focus-visible {
+  position: static;
+  display: inline-block;
+  width: auto;
+  height: auto;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.9rem;
+  overflow: visible;
+  clip-path: none;
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--ifm-global-shadow-md);
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* The skip target. Visible, because a reader who lands here should be told
+   they arrived rather than left guessing whether the link worked. */
+.catalogueEnd {
+  margin: 1.25rem 0 0;
+  /* The same gutter as the map above it; this line sat at x=0. */
+  padding-inline: clamp(1rem, 2vw, 1.5rem);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+}
+
+/* The selected state of every toggle on this page, in forced-colors mode.
+   A UA that forces colours overrides color, background-color and
+   border-color — which is the whole of what marks these as chosen, so the
+   shortlist, compare, zoom and view toggles all became identical to their
+   unselected siblings. This site's own rule, stated in five stylesheets, is
+   "never colour alone"; these toggles are where it was never applied.
+
+   Highlight/HighlightText are the system's own selection pair, so each reads
+   as chosen in the palette the reader configured. forced-color-adjust: none
+   is required for the UA to honour them.
+
+   Deliberately NOT an outline: :764 already flips outline-color for the focus
+   ring on these exact buttons at outline-offset -4px, and a resting outline
+   would blur a focus indicator measured on 2026-08-28. Deliberately not a
+   box-shadow: forced-colors removes it. */
+@media (forced-colors: active) {
+  .atlasTabs button[aria-selected='true'],
+  .shortlistToggle[aria-pressed='true'],
+  .compareToggle[aria-pressed='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}
+
+/* Route from a narrowed topic view to the people who publish about it. Sits in
+   the filter row and appears only when a topic is chosen. */
+.peopleForTopic {
+  align-self: center;
+  white-space: nowrap;
+  font-size: var(--hub-text-md);
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: var(--hub-radius-pill);
+  text-decoration: none;
+}
+
+.peopleForTopic:hover,
+.peopleForTopic:focus-visible {
+  background: var(--hub-accent-muted);
+  text-decoration: none;
+}
+
+.peopleForTopicCount {
+  margin-left: 0.3rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+/* The scope half of a recommendation: who or what it is a strong choice for.
+   Muted because the reason leads and this qualifies it, but it is the half a
+   reader needs to know whether the recommendation is aimed at them. */
+.recommendedFor {
+  color: var(--hub-muted-text);
+}
+
+
+/* ------------------------------------------------------------ tablet */
+
+/* ------------------------------------------------------------- phone */
+
+/* The first entry near the top of a phone screen (judge.md: y ≤ 420 on
+   390x844): a 24px title with "About this map" beside it, the modes, the
+   search row, the pillar links in one row that scrolls sideways, and a 16px
+   gutter that lines the map up with the header. The one-line lead and the
+   picks line are in the About disclosure here. */
+@media (max-width: 700px) {
+  /* THE HEADER ON A PHONE (round 2): the title alone on its row at the
+     site's page size, then the modes with "About" at the end of the same
+     row — two rows, as before, so the first tile stays where it was. The
+     lead and the sibling maps are in the disclosure here. PageHeader's
+     column wrapper and facts line give their children to the header's own
+     wrapping row (display: contents), so the disclosure can follow the
+     modes; the selectors are its stable element types (div, h1, p). */
+  .mapHeader[data-page-header] {
+    align-items: center;
+    gap: 0.6rem 0.5rem;
+    padding-top: var(--hub-space-3);
+    padding-bottom: var(--hub-space-2);
+  }
+
+  .mapHeader[data-page-header] > div:first-child,
+  .mapHeader[data-page-header] > div:first-child > div {
+    display: contents;
+  }
+
+  .mapHeader[data-page-header] > div:first-child > h1 {
+    flex: 1 1 100%;
+  }
+
+  .mapHeader[data-page-header] > div:first-child > p,
+  .otherMaps,
+  .keyNote {
+    display: none;
+  }
+
+  .mapHeader[data-page-header] > div:last-child {
+    order: 1;
+  }
+
+  .leadRow {
+    display: contents;
+  }
+
+  .about {
+    order: 2;
+  }
+
+  /* Full platform-font headings still fit beside a compact label. Keeping
+     “About this map” here added a whole row with wider fallback fonts. The
+     summary retains that full accessible name and its native disclosure. */
+  .aboutFull {
+    display: none;
+  }
+
+  .aboutCompact {
+    display: inline;
+  }
+}
+
+@media (max-width: 700px) and (pointer: coarse) {
+  .about summary {
+    min-height: 44px;
+  }
+}
+
+/* On a phone the search field has a row of its own, so it can say what it
+   searches ("Find in these 4,041 entries" needs 220px); the toggles, Filters
+   and the count share the row under it. The bar is not sticky here. */
+@media (max-width: 767px) {
+  .searchInput {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+}
+
+/* Disclosures add useful controls, rather than another screen of spacing.
+   Keep the original first-screen reach with the same type and control sizes. */
+.filterBar {
+  padding-block: 0.25rem;
+}
+
+
+@media (max-width: 700px) {
+  .mapHeader[data-page-header] {
+    row-gap: var(--hub-space-1);
+    padding-top: var(--hub-space-2);
+    padding-bottom: var(--hub-space-1);
+  }
+}
+
+/* =====================================================================
+   THE MAP (discovery round, 2026-10-31; audits/evidence/discovery-2026-10-30
+   DESIGN.md "Landscape"). Contents first, an index that stays, flat
+   chapters, two tiers of entries decided by data. Everything below replaces
+   the boxed board (pillar band › group card › shelf card › tile mosaic) and
+   the Icons view. Site tokens only; the pillar hue appears as one rule over
+   a pillar's heading and its contents column, and as the icon's ink —
+   never as a fill, never as the only signal.
+   ===================================================================== */
+
+[data-pillar='tools'] {
+  --pillar-accent: var(--land-tools-accent);
+  --pillar-ink: var(--land-tools-ink);
+}
+
+[data-pillar='resources'] {
+  --pillar-accent: var(--land-resources-accent);
+  --pillar-ink: var(--land-resources-ink);
+}
+
+[data-pillar='opportunities'] {
+  --pillar-accent: var(--land-opps-accent);
+  --pillar-ink: var(--land-opps-ink);
+}
+
+.pillarIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--pillar-ink, currentColor);
+}
+
+.count {
+  margin-inline-start: 0.35em;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------ field map */
+
+/* The band itself is src/components/LandscapeFieldMap; this is its place on
+   the page: under the filter bar, above the first plate. */
+.contents {
+  padding: var(--hub-space-3) 0 var(--hub-space-2);
+}
+
+/* Hidden until focused, like the site's skip-to-content link. */
+.skipContents {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skipContents:focus,
+.skipContents:focus-visible {
+  position: static;
+  display: inline-block;
+  width: auto;
+  height: auto;
+  margin-bottom: var(--hub-space-2);
+  overflow: visible;
+  clip-path: none;
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+}
+
+/* The legend: one line under the field map saying what its one mark means. */
+.legend {
+  margin: var(--hub-space-2) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.legendMark {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  margin-inline-end: 0.4rem;
+  border: 2px solid var(--ifm-color-primary);
+  border-radius: var(--hub-radius-sm);
+  vertical-align: -1px;
+}
+
+/* ---- the contents list: the phone's Contents sheet (.sheet, below) */
+
+.contentsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.contentsAreas {
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contentsArea {
+  padding-bottom: 0.6rem;
+}
+
+.contentsAreaHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0 0.1rem;
+  margin: 0 0 0.15rem;
+  font-size: var(--hub-type-body);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.contentsAreaHead > a,
+.contentsShelves a,
+.contentsColumnTitle a {
+  color: var(--hub-body-text);
+  text-decoration: none;
+}
+
+.contentsAreaHead > a:hover,
+.contentsShelves a:hover,
+.contentsColumnTitle a:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* The count sits on the name's line. */
+.contentsAreaHead > .count {
+  flex-shrink: 0;
+  line-height: 1.55;
+}
+
+.contentsShelves {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--hub-text-md);
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------- atlas */
+
+.atlas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+/* ---- the index bar: under 1100px, the one bar that stays */
+
+.indexBar {
+  display: none;
+}
+
+.indexButton,
+.indexSearch,
+.sheetClose {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  color: var(--hub-body-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+}
+
+.indexButton {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.indexIcon {
+  color: var(--hub-muted-text);
+}
+
+.indexLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.indexButton:hover,
+.indexSearch:hover,
+.sheetClose:hover {
+  border-color: var(--hub-control-border);
+}
+
+.indexButton:focus-visible,
+.indexSearch:focus-visible,
+.sheetClose:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* In the server HTML since 2026-11-11, so nothing is inserted above the
+   board when the page hydrates. Drawn only where scripts run: Docusaurus's
+   inline colour-mode script sets html[data-theme] before the first paint,
+   and a page without JavaScript never has it (the FilterDrawer's rule). */
+.indexField {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-body);
+}
+
+/* Marks the top of the board for the index bar; a row of no height across
+   the atlas grid, so it takes no cell from the rail or the map. */
+.indexSentinel {
+  grid-column: 1 / -1;
+  height: 0;
+}
+
+/* Fixed under the navbar and out of the page's flow, so it takes no room at
+   the top of the page (where the field map and the search field already are)
+   and moves nothing when it comes in. Shown once the map's top has scrolled
+   under the navbar (data-shown, set by the page), and while its own search
+   field is open. */
+@media (max-width: 1099.98px) {
+  :global(html[data-theme]) .indexBar {
+    position: fixed;
+    top: var(--ifm-navbar-height);
+    right: 0;
+    left: 0;
+    z-index: 50;
+    display: flex;
+    gap: var(--hub-space-2);
+    padding: var(--hub-space-2) var(--hub-gutter, 1rem);
+    border-bottom: 1px solid var(--hub-border-muted);
+    background: var(--hub-page-bg);
+    visibility: hidden;
+    transform: translateY(-100%);
+  }
+
+  :global(html[data-theme]) .indexBar[data-shown] {
+    visibility: visible;
+    transform: none;
+  }
+}
+
+@media (max-width: 1099.98px) and (prefers-reduced-motion: no-preference) {
+  :global(html[data-theme]) .indexBar {
+    transition:
+      transform 160ms ease-out,
+      visibility 160ms;
+  }
+}
+
+/* ---- the contents sheet: a native modal <dialog> */
+
+.sheet {
+  position: fixed;
+  box-sizing: border-box;
+  inset: auto 0 0 0;
+  width: auto;
+  max-width: 34rem;
+  max-height: 85vh;
+  margin: 0 auto;
+  padding: 0 var(--hub-space-4) var(--hub-space-5);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-lg) var(--hub-radius-lg) 0 0;
+  background: var(--hub-card-bg);
+  color: var(--hub-body-text);
+}
+
+.sheet::backdrop {
+  background: rgb(1 4 9 / 45%);
+}
+
+.sheetHead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hub-space-3);
+  padding: var(--hub-space-3) 0;
+  background: var(--hub-card-bg);
+}
+
+.sheetTitle {
+  margin: 0;
+  font-size: var(--hub-type-body);
+}
+
+.contentsCompact {
+  row-gap: var(--hub-space-4);
+}
+
+.contentsCompact .contentsColumnTitle {
+  margin: 0;
+  padding-top: var(--hub-space-2);
+  border-top: 2px solid var(--pillar-accent);
+  font-size: var(--hub-type-body);
+}
+
+.contentsCompact .contentsArea {
+  padding-bottom: var(--hub-space-3);
+}
+
+.contentsCompact .contentsAreaHead > a,
+.contentsCompact .contentsShelves a,
+.contentsCompact .contentsColumnTitle a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.contentsCompact .contentsShelves {
+  line-height: 1.3;
+}
+
+.contentsCompact .contentsAreaHead {
+  align-items: center;
+}
+
+/* ---- the rail: 1100px and up, beside the chapters */
+
+.rail {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .atlas {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: var(--hub-space-6);
+  }
+
+  .atlas[data-results],
+  .atlas[data-empty] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Under the filter bar, whose height the page measures (--land-bar-height
+     on <main>; 3.4rem is the one-row bar before scripts run). */
+  .rail {
+    position: sticky;
+    top: calc(var(--ifm-navbar-height) + var(--land-bar-height, 3.4rem));
+    display: block;
+    max-height: calc(100vh - var(--ifm-navbar-height) - var(--land-bar-height, 3.4rem));
+    overflow: auto;
+    padding: var(--hub-space-5) 0 var(--hub-space-4);
+    font-size: var(--hub-text-sm);
+    scrollbar-width: thin;
+  }
+}
+
+.rail ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.railPillar + .railPillar {
+  margin-top: var(--hub-space-4);
+}
+
+.railPillarName {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 24px;
+  margin-bottom: 0.25rem;
+  color: var(--hub-body-text);
+  font-weight: 700;
+}
+
+.railPillarName:hover {
+  color: var(--hub-body-text);
+}
+
+.railArea {
+  display: block;
+  padding: 0.22rem 0.5rem;
+  border-inline-start: 2px solid var(--hub-border-muted);
+  color: var(--hub-muted-text);
+}
+
+.railArea:hover {
+  color: var(--hub-body-text);
+  text-decoration: none;
+}
+
+.railArea[aria-current] {
+  border-inline-start-color: var(--pillar-accent);
+  color: var(--hub-body-text);
+  font-weight: 600;
+}
+
+/* All sixty shelves are in the rail; the ones drawn are those of the area
+   in view (the page marks it aria-current as the reader scrolls). Without
+   scripts no area can be marked, so every shelf is listed: html[data-theme]
+   is set by the colour-mode script before the first paint and is never
+   there without JavaScript. */
+.railShelves {
+  padding: 0.05rem 0 0.35rem !important;
+  border-inline-start: 2px solid var(--hub-border-muted);
+}
+
+:global(html[data-theme]) .railArea:not([aria-current]) + .railShelves {
+  display: none;
+}
+
+/* At least WCAG 2.2's 24px target: the shelves stack with no gap between
+   them, so the spacing exception does not apply. */
+.railShelves a {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0.14rem 0.5rem 0.14rem 1.1rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+  line-height: 1.35;
+}
+
+.railShelves a:hover {
+  color: var(--hub-body-text);
+}
+
+/* ------------------------------------------------------------ chapters */
+
+/* The board is a size container: a plate's width in name-columns follows
+   the board's own width in rem (.plate, below), so a wide window at 200%
+   text gets the two columns a narrow window gets. */
+.map {
+  container: atlas / inline-size;
+  min-width: 0;
+  padding-bottom: var(--hub-space-6);
+}
+
+.map:focus {
+  outline: none;
+}
+
+/* A pillar: a heading over its colour rule. No band, no box. */
+.panel {
+  padding-top: var(--hub-space-6);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 4.5rem);
+}
+
+.panel:first-of-type {
+  padding-top: var(--hub-space-4);
+}
+
+/* The compatibility summary: what a browser that cannot paint a closed
+   <details> shows without JavaScript (validate-build.mjs reads this rule). */
+.panelSummary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.4rem 0.75rem;
+  border-top: 2px solid var(--panel-accent);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  font-size: var(--hub-text-h3);
+  font-weight: 700;
+  list-style: none;
+}
+
+/* Its native marker, in the header's own ink (validate-build.mjs). */
+.summaryMarker {
+  margin-inline-start: auto;
+  color: inherit;
+}
+
+.panelDetails[open] .summaryMarker::before {
+  content: '▾';
+}
+
+.panelDetails:not([open]) .summaryMarker::before {
+  content: '▸';
+}
+
+.panelSummary::-webkit-details-marker {
+  display: none;
+}
+
+.panelSummary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 3px;
+}
+
+/* A pillar's heading: the one strip on the page, on the shared neutral
+   surface under its colour rule — three chapter titles in 23,000px, so the
+   reader always knows which of the three they are in. Areas and shelves stay
+   on the page surface. */
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-top: 2px solid var(--panel-accent);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+}
+
+.panelBody {
+  min-width: 0;
+}
+
+/* On a phone in a browser that cannot paint a closed <details>, the summary
+   above is the visible heading; the h2 stays for heading navigation, visually
+   hidden (validate-build.mjs reads this rule). Where the browser can, and
+   once the page has hydrated, the h2 is the heading. */
+@media (max-width: 767px) {
+  .panelHeaderDesktop {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.panelHeaderTitle {
+  margin: 0;
+  font-size: var(--hub-text-h2);
+  line-height: 1.2;
+}
+
+/* The pillar's public address is its section (#tools), which the contents
+   and the index link; the heading's own "#" would only push its count away. */
+.panelHeaderTitle :global(.hash-link) {
+  display: none;
+}
+
+.panelCount {
+  align-self: baseline;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.categoryDescription {
+  max-width: 78ch;
+  margin: 0.25rem 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+}
+
+.categoryLink,
+.categoryLink:hover {
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  /* A closed <details> hides its non-summary children in the browser's
+     internal ::details-content box. Modern desktop browsers expose that box,
+     so the server's closed pillars paint their whole chapter before (or
+     without) hydration, and the compatibility summary steps aside. Browsers
+     without the pseudo-element keep the summary above, a usable no-JS
+     disclosure instead of an empty map. validate-build.mjs reads this. */
+  @supports selector(details::details-content) {
+    .panelDetails:not([open])::details-content {
+      content-visibility: visible;
+      height: auto;
+      overflow: visible;
+    }
+
+    .panelDetails > .panelSummary {
+      display: none;
+    }
+  }
+}
+
+/* ...and on phones too: the same override, repeated rather than widened,
+   because validate-build.mjs reads the one above. */
+@media (max-width: 767px) {
+  @supports selector(details::details-content) {
+    .panelDetails:not([open])::details-content {
+      content-visibility: visible;
+      height: auto;
+      overflow: visible;
+    }
+
+    .panelDetails > .panelSummary {
+      display: none;
+    }
+
+    .panelDetails > .panelHeaderDesktop {
+      position: static;
+      display: flex;
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0.5rem 0.75rem;
+      overflow: visible;
+      clip: auto;
+      clip-path: none;
+      white-space: normal;
+    }
+  }
+}
+
+/* Hydrated, every pillar is open (the page opens it) and is a chapter, not a
+   fold: its summary goes, its heading stays. */
+html[data-has-hydrated='true'] .panelDetails > .panelSummary {
+  display: none;
+}
+
+html[data-has-hydrated='true'] .panelDetails > .panelHeaderDesktop {
+  position: static;
+  display: flex;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+}
+
+/* THE LEAD PILLAR: the one under the field map, which names it already.
+   Its band and description step aside, visually only (the h2 stays for
+   heading navigation and the section keeps its address), and its first
+   area's line keeps to one line, its full text still read by assistive
+   technology: the band, the description and a three-line area line put the
+   first entry below the first screen at 1280x800, 1024x768 and 360x740. The
+   selectors outrank the hydrated rule above. */
+.panelLead .panelDetails > .panelHeaderDesktop,
+html[data-has-hydrated='true'] .panelLead .panelDetails > .panelHeaderDesktop,
+.panelLead .categoryDescription {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.panel.panelLead {
+  padding-top: 0;
+}
+
+.panelLead .categoryDescription + .area {
+  padding-top: var(--hub-space-2);
+}
+
+/* On a phone the tab and the cell just above name this area; its line, cut
+   to a few words at 360px, would only push the first entry off the screen. */
+@media (max-width: 700px) {
+  .panelLead .categoryDescription + .area .areaLine {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* An area: a heading over a hairline, its size, one line on what it holds. */
+.area {
+  padding-top: var(--hub-space-5);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 3.5rem);
+}
+
+.areaHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.45rem;
+  padding-top: var(--hub-space-3);
+  border-top: 1px solid var(--hub-border);
+}
+
+.areaTitle {
+  margin: 0;
+  font-size: var(--hub-text-h3);
+  line-height: 1.25;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 4.5rem);
+}
+
+.areaLine {
+  /* Two lines at most at a laptop's width: the sentences run to about 200
+     characters, and at 78ch the first area's took three lines of the first
+     screen (review round 2, which also ended its cut to one line). */
+  max-width: 110ch;
+  margin: 0.15rem 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+}
+
+/* A PLATE: an area's shelves as boxes packed side by side (whole-site
+   round, 2026-11-11). Where each box sits is decided at build time from
+   entry counts (plugins/lib/plate-layout.js) and arrives as custom
+   properties on the box: --c4, --w4, --r4, --h4 are its first column, its
+   width in columns, its first grid row and its height in grid rows when the
+   plate is four name-columns wide, and so on for 2, 3 and 5. The plate's
+   width in columns follows the board's width (below); the grid stretches the boxes
+   of a row to end level. Two or three short shelves may share a column,
+   stacked, beside a long one. On a phone, and while the map is narrowed to
+   labelled rows, the boxes are a plain stack. */
+.plate {
+  margin-top: var(--hub-space-3);
+}
+
+/* Where each box sits (--c3: first column at three tracks, ... from the
+   build-time layout, written on each box; then --plate-*, the set for the
+   width in use). Only the box reads them, so they do not inherit: left to
+   inherit, 4,041 entries carried and compared some twenty values on every
+   restyle (27ms of style before hydration, measured 2026-11-11). --plate-w
+   and --plate-f do inherit: the names grid and a Featured entry read them.
+   Universal syntax, so an unset one still falls back (var(--plate-c, auto)). */
+@property --c2 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --w2 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --r2 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --h2 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --f2 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --a2 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --c3 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --w3 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --r3 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --h3 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --f3 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --a3 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --c4 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --w4 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --r4 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --h4 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --f4 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --a4 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --c5 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --w5 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --r5 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --h5 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --f5 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --a5 {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --plate-c {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --plate-r {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --plate-h {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --plate-a {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --plate-tracks {
+  syntax: '*';
+  inherits: false;
+}
+
+/* A shelf: a box with its name (the door to its own page) and its size,
+   then its Featured entries and its names. */
+.shelf {
+  box-sizing: border-box;
+  min-width: 0;
+  margin-top: var(--hub-space-3);
+  padding: var(--hub-space-3) var(--hub-space-3) var(--hub-space-2);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+}
+
+@media (min-width: 700.02px) {
+  .map[data-density='map'] .plate {
+    display: grid;
+    grid-template-columns: repeat(var(--plate-tracks, 2), minmax(0, 1fr));
+    gap: var(--hub-space-3);
+  }
+
+  .map[data-density='map'] .plate > .shelf {
+    grid-column: var(--plate-c, auto) / span var(--plate-w, 1);
+    grid-row: var(--plate-r, auto) / span var(--plate-h, 1);
+    align-self: var(--plate-a, stretch);
+    margin-top: 0;
+  }
+
+  /* The names inside a box: as many columns as the box is wide. A Featured
+     entry takes two of them where pairs tile the box (2 or 4 columns) and
+     one otherwise (--plate-f, from the same layout). */
+  .map[data-density='map'] .plate .nameGrid {
+    grid-template-columns: repeat(var(--plate-w, 1), minmax(0, 1fr));
+  }
+
+  .map[data-density='map'] .plate .nameGrid > li[data-map-pick] {
+    grid-column: span var(--plate-f, 1);
+  }
+
+  .plate > .shelf {
+    --plate-c: var(--c2);
+    --plate-w: var(--w2);
+    --plate-r: var(--r2);
+    --plate-h: var(--h2);
+    --plate-f: var(--f2);
+    --plate-a: var(--a2);
+  }
+
+  /* A shelf opened whole ("Show all 57") needs the plate's full width, so
+     while one is open its plate is full-width shelves, in order; the page
+     keeps the pressed control where it was (landscape.tsx, foldPressedAt).
+     The path is spelled out (> .shelf > .names >) so the 329 cards' own
+     open "sources" folds, inserted while the page parses, never make the
+     browser search a whole plate again (measured 2026-11-11: 35ms of style
+     before hydration). */
+  .map[data-density='map'] .plate:has(> .shelf > .names > .nameFold[open]) {
+    display: block;
+  }
+
+  .map[data-density='map'] .plate:has(> .shelf > .names > .nameFold[open]) > .shelf {
+    margin-top: var(--hub-space-3);
+  }
+
+  .map[data-density='map'] .plate:has(> .shelf > .names > .nameFold[open]) .nameGrid {
+    grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  }
+
+  .map[data-density='map'] .plate:has(> .shelf > .names > .nameFold[open]) .nameGrid > li[data-map-pick] {
+    grid-column: span 2;
+  }
+}
+
+/* How many name-columns a plate is wide: by the room the board has, in rem
+   (a name-column wants about 15rem), not by the window. 2 from 701px (the
+   grid above), then: */
+@container atlas (min-width: 49rem) {
+  .plate {
+    --plate-tracks: 3;
+  }
+
+  .plate > .shelf {
+    --plate-c: var(--c3);
+    --plate-w: var(--w3);
+    --plate-r: var(--r3);
+    --plate-h: var(--h3);
+    --plate-f: var(--f3);
+    --plate-a: var(--a3);
+  }
+}
+
+@container atlas (min-width: 60rem) {
+  .plate {
+    --plate-tracks: 4;
+  }
+
+  .plate > .shelf {
+    --plate-c: var(--c4);
+    --plate-w: var(--w4);
+    --plate-r: var(--r4);
+    --plate-h: var(--h4);
+    --plate-f: var(--f4);
+    --plate-a: var(--a4);
+  }
+}
+
+@container atlas (min-width: 80rem) {
+  .plate {
+    --plate-tracks: 5;
+  }
+
+  .plate > .shelf {
+    --plate-c: var(--c5);
+    --plate-w: var(--w5);
+    --plate-r: var(--r5);
+    --plate-h: var(--h5);
+    --plate-f: var(--f5);
+    --plate-a: var(--a5);
+  }
+}
+
+/* Narrowed to labelled rows or to the List, a shelf is a heading over its
+   rows again: no box. */
+.map:not([data-density='map']) .shelf {
+  padding: 0;
+  border: 0;
+  margin-top: var(--hub-space-4);
+}
+
+/* The name wraps as text and the count follows its last word: in a narrow
+   box a flex row dropped the count to a line of its own. */
+.blockHeading {
+  margin: 0 0 var(--hub-space-2);
+  font-size: var(--hub-type-body);
+  line-height: 1.35;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 4.5rem);
+}
+
+.blockHeading a {
+  color: var(--hub-body-text);
+  text-decoration: underline;
+  text-decoration-color: var(--hub-border);
+  text-underline-offset: 3px;
+}
+
+.blockHeading a:hover,
+.blockHeading a:focus-visible {
+  color: var(--ifm-color-primary);
+  text-decoration-color: currentColor;
+}
+
+.blockCount {
+  margin-inline-start: 0.4rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.crumb {
+  display: none;
+}
+
+/* Nothing matched: the answer across the page, where the entries were, with
+   the way back as a button (it sat in the 14rem index column, five lines
+   beside 1,100px of nothing). */
+.empty {
+  max-width: 44rem;
+  margin: var(--hub-space-6) 0;
+}
+
+.emptyLine {
+  margin: 0 0 var(--hub-space-3);
+  font-size: var(--hub-type-lead);
+  font-weight: 600;
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hub-space-2) var(--hub-space-4);
+  margin: 0 0 var(--hub-space-2);
+}
+
+.emptyActions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.emptyClear {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+  color: var(--hub-body-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+}
+
+.emptyClear:hover {
+  border-color: var(--hub-muted-text);
+}
+
+.emptyClear:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.emptyNote {
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* ------------------------------------------------------------- entries */
+
+/* The names: a row-major grid (keyboard order is screen order; CSS columns
+   would read down while Tab reads across). */
+.names {
+  min-width: 0;
+}
+
+.nameGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 0 var(--hub-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tileWrap {
+  min-width: 0;
+}
+
+/* A NAME ROW: a small logo (or an empty plate that keeps the column), then
+   the full name at body size. It wraps; it is never cut. */
+.tile {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 0.55rem;
+  align-items: start;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 2rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: var(--hub-radius-sm);
+  color: var(--hub-body-text);
+  line-height: 1.35;
+}
+
+.tile > [data-logo-state] {
+  grid-row: 1;
+  grid-column: 1;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.05rem;
+  padding: 1px;
+  border-color: transparent;
+  border-radius: var(--hub-radius-sm);
+}
+
+.tile > [data-logo-state='image'] {
+  box-shadow: 0 0 0 1px var(--hub-border-muted);
+}
+
+:global([data-theme='dark']) .tile > [data-logo-state='image'] {
+  box-shadow: none;
+}
+
+/* A name row without a logo: its shelf's icon, bare and muted, like the file
+   icons in a repository list. Lighter than the logos beside it, so the logos
+   still lead and the column stays even. Directory rows, Start here and the
+   marks keep MapTile's tinted plate, where an icon fills a larger square. */
+.tile > [data-plate-glyph] {
+  box-shadow: none;
+}
+
+.map[data-density='map'] .tile:not(.tileMark, .tileStart) > [data-plate-glyph] {
+  --glyph-size: 16px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--hub-muted-text);
+}
+
+.name {
+  grid-column: 2;
+  min-width: 0;
+  font-size: var(--hub-text-md);
+  overflow-wrap: break-word;
+}
+
+/* On the Map a name is followed by one quiet fact (landscape.tsx quietFact:
+   a tool's cost when it is not plainly free, a resource's form and language,
+   an opportunity's date, state or who may apply, and on any row that it has
+   ended or gone quiet), so a short shelf shown whole never presents an
+   archived project as a live choice and a name says more than itself. The
+   List prints its chips instead.
+   Muted, smaller and two spaces after the name, with no middle dot: it
+   follows the name on its line when it fits and starts the next line, whole,
+   when it does not. The no-break spaces keep the gap; the zero-width space
+   after them is the one place the line may break, since the fact's own
+   spaces are no-break spaces. (With " · " a long name left the dot opening
+   a line of its own; and on a phone the fact had a line of its own under
+   every name, which made the page 20% longer.) */
+.map[data-density='map'] .name[data-fact]::after {
+  content: '\00a0\00a0\200b' attr(data-fact);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.tile:hover,
+.tileDetails[open] > .tile {
+  background: var(--hub-surface);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+/* A MARK (a Featured row, and since the terms round of 2026-10-31 nothing
+   else) leads its shelf's own grid, in the names' tracks and the names'
+   shape: a 40px logo ringed in the accent (a border, so forced colours keep
+   it), its name at the names' size in semibold, and who it is for on one
+   muted line under it. Two tracks wide where pairs tile its box, so the
+   line has room to be read (.plate, above). "featured" is in its accessible
+   name.
+   (2026-11-11: it was an upright 108px tile in a band of its own, its name
+   at 12px, with up to 1,000px of nothing beside it.) */
+.tileMark {
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0.65rem;
+  /* Top, so Featured names beside each other share a line whatever the
+     length of the phrase under each. */
+  align-content: start;
+  min-height: 3.25rem;
+  padding: 0.35rem 0.4rem;
+}
+
+.tileMark > [data-logo-state] {
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 4px;
+  border: 2px solid var(--ifm-color-primary);
+  border-radius: var(--hub-radius-md);
+  box-shadow: none;
+}
+
+/* The icon fills the plate as a logo would; the padding above is a logo's
+   white margin. */
+.tileMark > [data-plate-glyph] {
+  padding: 0;
+}
+
+:global([data-theme='dark']) .tileMark > [data-logo-state] {
+  border-color: var(--ifm-color-primary);
+}
+
+.tileMark .name {
+  align-self: end;
+  font-weight: 600;
+}
+
+/* A mark with no line under it (no phrase recorded): the name centres on
+   the logo. */
+.tileMark .name:last-child {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+/* The editor's phrase in full, wrapped: it is a clause ("Writing code by
+   voice or eye tracking when typing hurts"), and cut after a few words it
+   read as broken. validate-landscape.mjs caps it at 90 characters, about
+   three lines in one name-column. */
+.tileFor {
+  grid-column: 2;
+  align-self: start;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile {
+    transition: background-color 120ms ease;
+  }
+}
+
+/* ---- the fold: "Show all N", quiet, under the first twenty names; the rest
+   inside it. */
+
+.nameFold {
+  margin: 0;
+}
+
+@media (min-width: 701px) {
+  .nameFold[data-phone-only] {
+    display: none;
+  }
+}
+
+.nameFoldSummary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.25rem;
+  margin-top: var(--hub-space-1);
+  padding: 0 0.4rem;
+  border-radius: var(--hub-radius-sm);
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+  list-style: none;
+}
+
+.nameFoldSummary::-webkit-details-marker {
+  display: none;
+}
+
+.nameFoldSummary::after {
+  content: '▾';
+}
+
+.nameFold[open] > .nameFoldSummary::after {
+  content: '▴';
+}
+
+.nameFoldSummary:hover {
+  text-decoration: underline;
+}
+
+.nameFoldSummary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.nameFoldOpen,
+.nameFold[open] .nameFoldClosed {
+  display: none;
+}
+
+.nameFold[open] .nameFoldOpen {
+  display: inline;
+}
+
+.nameFold[open] > .nameFoldSummary {
+  margin-bottom: var(--hub-space-1);
+}
+
+/* -------------------------------------------------- narrowed: labels */
+
+.line {
+  grid-column: 2;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.4;
+}
+
+/* While a search or filter leaves 300 or fewer, every entry is a row with
+   one line on what it is; marks join the rows (their ring and name stay). */
+.map[data-density='labels'] .nameGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: var(--hub-space-1) var(--hub-space-4);
+}
+
+.map:not([data-density='map']) .tileMark {
+  grid-template-columns: 24px minmax(0, 1fr);
+  grid-template-rows: none;
+  align-content: start;
+  gap: 0 0.55rem;
+  min-height: 2rem;
+  padding: 0.35rem 0.4rem;
+}
+
+.map:not([data-density='map']) .tileMark > [data-logo-state] {
+  grid-row: 1;
+  align-self: start;
+  border-width: 1px;
+  border-radius: var(--hub-radius-sm);
+}
+
+.map:not([data-density='map']) .tileMark .name {
+  grid-row: auto;
+  align-self: start;
+}
+
+.map:not([data-density='map']) .tile > [data-logo-state] {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  border-radius: var(--hub-radius-sm);
+}
+
+.map:not([data-density='map']) .tilePick > [data-logo-state] {
+  padding: 1px;
+}
+
+.map:not([data-density='map']) .tile {
+  grid-template-columns: 24px minmax(0, 1fr);
+}
+
+.map:not([data-density='map']) .name,
+.map:not([data-density='map']) .tileMark .name {
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Narrowed, the chapters keep their names and counts but not their
+   descriptions: furniture over a handful of hits. */
+.map[data-density='labels'] .categoryDescription,
+.map[data-density='labels'] .areaLine {
+  display: none;
+}
+
+.map[data-density='labels'] .line {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* ------------------------------------------- rows: results and Directory */
+
+/* One row per entry, full width: its name, its facts on the right (a pick,
+   the cost as CostLabel, the language, level and format), what it is under
+   them. The pillar and area headings give way to one line per shelf:
+   "Tools › How you work › Chat assistants  2 of 15". */
+.map[data-density='rows'] .nameGrid,
+.namedList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map[data-density='rows'] .tile {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  column-gap: 0.75rem;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--hub-border-muted);
+  border-radius: 0;
+}
+
+.map[data-density='rows'] .tile > [data-logo-state] {
+  grid-row: 1 / span 2;
+  width: 28px;
+  height: 28px;
+}
+
+.map[data-density='rows'] .tile > [data-plate-glyph] {
+  --glyph-size: 18px;
+}
+
+.map[data-density='rows'] .facts {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.map[data-density='rows'] .line {
+  grid-column: 2 / -1;
+  grid-row: 2;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.fact {
+  white-space: nowrap;
+}
+
+.factLead {
+  display: contents;
+}
+
+/* A WIDE LIST IN COLUMNS (review round 2; audit/landscape.md, the List):
+   the cost, the one fact every row has, stands in a track of its own at the
+   row's end, so the costs line up down the list instead of following each
+   row's own words. On Resources, where every row also says its level and
+   form, those have tracks too. A kind only a few rows say (a tool's level,
+   an opportunity's language) takes room only on those rows. The status and
+   the two signals lead. Each fact brings its own gap, so a track a row does
+   not use costs nothing. */
+@container atlas (min-width: 60rem) {
+  .map[data-density='rows'] .facts {
+    display: grid;
+    grid-template-columns: [lead] auto [lang] auto [level] auto [scope] auto [cost] 7.5rem;
+    justify-content: end;
+    column-gap: 0;
+  }
+
+  .map[data-density='rows'] [data-pillar='resources'] .facts {
+    grid-template-columns: [lead] auto [lang] 7.25rem [level] 9rem [scope] 5.75rem [cost] 7.5rem;
+  }
+
+  .map[data-density='rows'] .factLead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.15rem 0.75rem;
+    grid-column: lead;
+  }
+
+  .map[data-density='rows'] .facts > * {
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .map[data-density='rows'] .facts > :not(.factLead) {
+    padding-inline-start: 0.75rem;
+  }
+
+  .map[data-density='rows'] .facts > [data-cost] {
+    grid-column: cost;
+  }
+
+  .map[data-density='rows'] .facts > [data-fact-col='lang'] {
+    grid-column: lang;
+  }
+
+  .map[data-density='rows'] .facts > [data-fact-col='level'] {
+    grid-column: level;
+  }
+
+  .map[data-density='rows'] .facts > [data-fact-col='scope'] {
+    grid-column: scope;
+  }
+}
+
+.factStatus {
+  padding: 0 0.35rem;
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-warning-surface);
+  color: var(--hub-body-text);
+}
+
+.factPick {
+  color: var(--hub-selected-ink);
+  font-weight: 600;
+}
+
+/* "Widely used" (terms round, 2026-10-31): a fact like the cost beside it,
+   in the same muted ink and weight. Featured is the one emphasised word; a
+   usage number is evidence, not a highlight, and the card shows its source. */
+.factUsed {
+  color: var(--hub-muted-text);
+}
+
+.factWhere {
+  white-space: normal;
+}
+
+/* Hidden from sight, not from a screen reader: heading navigation keeps the
+   pillar and the area (h2 › h3 › h4) while each shelf's line names both.
+   (Specific enough to win over the hydrated pillar heading's own rule.) */
+.map[data-density='rows'] .panelDetails > .panelHeader,
+.map[data-density='rows'] .areaHead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.map[data-density='rows'] .categoryDescription,
+.map[data-density='rows'] .areaLine {
+  display: none;
+}
+
+.map[data-density='rows'] .panel {
+  padding-top: 0;
+}
+
+.map[data-density='rows'] .area {
+  padding-top: 0;
+}
+
+.map[data-density='rows'] .shelf {
+  margin-top: 0;
+  padding-top: var(--hub-space-5);
+}
+
+.map[data-density='rows'] .plate {
+  margin-top: 0;
+}
+
+.map[data-density='rows'] .blockHeading {
+  margin-bottom: 0;
+  padding: 0 0 0.35rem 0.6rem;
+  border-inline-start: 3px solid var(--panel-accent);
+}
+
+.map[data-density='rows'] .crumb {
+  display: inline;
+  color: var(--hub-muted-text);
+  font-weight: 400;
+}
+
+/* The separator is drawn, and its alternative text is a comma: a screen
+   reader says "Tools, How you work, Chat assistants". */
+.map[data-density='rows'] .crumb > span::after {
+  content: '›' / ', ';
+  margin-inline: 0.35em;
+}
+
+/* ------------------------------------------------- the typed question */
+
+.sortNote {
+  max-width: 82ch;
+  margin: var(--hub-space-4) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.shelfLine {
+  margin: var(--hub-space-4) 0 0;
+  font-size: var(--hub-text-md);
+  line-height: 1.6;
+}
+
+.shelfLineLabel {
+  color: var(--hub-muted-text);
+}
+
+.shelfLine a {
+  font-weight: 600;
+}
+
+.named {
+  margin-top: var(--hub-space-4);
+}
+
+.namedTitle {
+  margin: 0 0 var(--hub-space-1);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.named .tile {
+  border-top: 0;
+}
+
+/* ----------------------------------------------------------- start here */
+
+.startHere {
+  padding: var(--hub-space-3) 0 var(--hub-space-7);
+}
+
+/* The eight situation doors, in ONE band: a row of plain doors divided by
+   hairlines, not eight cards — they are a choice of where to go, read once. */
+.sceneList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 var(--hub-space-6);
+  padding: 0;
+  border-block: 1px solid var(--hub-border);
+  list-style: none;
+}
+
+@media (min-width: 701px) and (max-width: 1279.98px) {
+  .sceneList > li:nth-child(4n + 1) {
+    border-inline-start: 0;
+  }
+
+  .sceneList > li:nth-child(n + 5) {
+    border-top: 1px solid var(--hub-border-muted);
+  }
+}
+
+@media (min-width: 1280px) {
+  .sceneList {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.sceneList > li {
+  display: flex;
+  min-width: 0;
+  border-inline-start: 1px solid var(--hub-border-muted);
+}
+
+.sceneList > li:first-child {
+  border-inline-start: 0;
+}
+
+.sceneDoor {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.7rem 0.75rem 0.75rem;
+  color: var(--hub-body-text);
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.sceneDoor::after {
+  content: '→';
+  flex-shrink: 0;
+  color: var(--hub-muted-text);
+}
+
+.sceneDoor:hover {
+  background: var(--hub-surface);
+  color: var(--hub-body-text);
+  text-decoration: none;
+}
+
+.sceneDoor:hover .entryLabel,
+.sceneDoor:hover::after {
+  color: var(--ifm-color-primary);
+}
+
+.sceneDoor:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+/* Shown on a phone only (the page draws it there): directly under the band. */
+.moreDoors {
+  margin: calc(-1 * var(--hub-space-5)) 0 var(--hub-space-4);
+}
+
+.startPicksHead {
+  padding-top: var(--hub-space-2);
+}
+
+.startPicksTitle {
+  margin: 0;
+  font-size: var(--hub-text-h2);
+}
+
+.startPicksLead {
+  max-width: 78ch;
+  margin: 0.3rem 0 0;
+  color: var(--hub-muted-text);
+}
+
+/* "How we choose" is never split over two lines. */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* The Featured entries the view leaves out, and where they are: a line of
+   its own under the lead, so its 44px target does not open a gap inside the
+   sentence. */
+.startPicksMore {
+  margin: 0;
+}
+
+.startPicksMore .textButton {
+  font-size: var(--hub-text-sm);
+  font-weight: 400;
+  text-align: start;
+  text-decoration: underline;
+}
+
+.startPillar {
+  padding-top: var(--hub-space-5);
+}
+
+.startPillarTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding-top: var(--hub-space-3);
+  border-top: 2px solid var(--pillar-accent);
+  font-size: var(--hub-text-h3);
+}
+
+.startArea {
+  padding-top: var(--hub-space-3);
+}
+
+.startAreaTitle {
+  margin: 0 0 0.2rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.startList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 0 var(--hub-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tileStart {
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 0.75rem;
+  padding: 0.55rem 0.45rem;
+}
+
+.tileStart > [data-logo-state] {
+  grid-row: 1 / span 3;
+  width: 32px;
+  height: 32px;
+  padding: 2px;
+  border-radius: var(--hub-radius-sm);
+}
+
+/* A shelf icon at the size a logo fills this plate (the padding above is a
+   logo's white margin). */
+.tileStart > [data-plate-glyph] {
+  --glyph-size: 20px;
+  padding: 0;
+}
+
+/* A Featured row that has ended, or opens on set dates, says so after its
+   name here too (quietFact's status words). */
+.tileStart .name[data-fact]::after {
+  content: '\00a0\00a0\200b' attr(data-fact);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-weight: 400;
+}
+
+.tileStart .name {
+  font-size: var(--hub-type-body);
+  font-weight: 600;
+}
+
+.startFor {
+  grid-column: 2;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.4;
+}
+
+.startCost {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 0.15rem;
+  font-size: var(--hub-text-sm);
+}
+
+/* ---------------------------------------------------------- mid widths */
+
+@media (max-width: 1099.98px) {
+  .panel,
+  .area,
+  .blockHeading,
+  .tileDetails,
+  .tileDetails:target {
+    scroll-margin-top: calc(var(--ifm-navbar-height) + 4.5rem);
+  }
+}
+
+/* --------------------------------------------------------------- phones */
+
+
+@media (max-width: 700px) {
+  .contents {
+    padding-top: var(--hub-space-2);
+  }
+
+  .panel {
+    padding-top: var(--hub-space-5);
+  }
+
+  .panelHeaderTitle {
+    font-size: var(--hub-type-subsection);
+  }
+
+  /* A phone's first screen is for the first entries: the pillar's one-line
+     description is in About and in the field map's tab above; the area's
+     line stays. */
+  .map[data-density='map'] .categoryDescription {
+    display: none;
+  }
+
+  .areaLine {
+    font-size: var(--hub-text-sm);
+  }
+
+  .area {
+    padding-top: var(--hub-space-3);
+  }
+
+  /* The first area starts under its pillar's heading: no rule between. */
+  .map[data-density='map'] .panelBody > .area:first-of-type {
+    padding-top: var(--hub-space-2);
+  }
+
+  .map[data-density='map'] .panelBody > .area:first-of-type > .areaHead {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .contents {
+    padding-bottom: 0;
+  }
+
+  /* A phone's first screen is for the first entries; the legend is in
+     About this map. */
+  .legend {
+    display: none;
+  }
+
+  .panel:first-of-type {
+    padding-top: var(--hub-space-3);
+  }
+
+  /* Stacked on a phone, a shelf is a section under a hairline, not a box:
+     a frame's border and padding took 26px from two columns of names
+     already 170px wide, and one name in two then wrapped. */
+  .shelf {
+    margin-top: var(--hub-space-1);
+    padding: var(--hub-space-3) 0 var(--hub-space-1);
+    border: 0;
+    border-top: 1px solid var(--hub-border);
+    border-radius: 0;
+  }
+
+  .nameGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--hub-space-2);
+  }
+
+  /* A Featured entry takes the row, so who it is for can be read. */
+  .map[data-density='map'] .nameGrid > li[data-map-pick] {
+    grid-column: 1 / -1;
+  }
+
+  /* A phone shows its share of the preview (plugins/lib/fold-rule.js) before the
+     fold; the names past it carry data-phone-rest. */
+  .folding:has(> .nameFold:not([open])):not(:has(:target)) > .nameGrid > [data-phone-rest] {
+    display: none;
+  }
+
+  /* Names start on one line across a row, whether or not a fact follows.
+     A one-line name fills the 44px a touch target needs; a wrapped one
+     adds its line and little else. */
+  .tile {
+    min-height: 44px;
+    align-content: start;
+    padding: 0.6rem 0.3rem 0.25rem;
+    line-height: 1.3;
+  }
+
+  .tileMark {
+    align-content: center;
+    padding-block: 0.4rem;
+  }
+
+  .tile > [data-logo-state] {
+    margin-top: 0;
+  }
+
+  .nameFoldSummary {
+    min-height: 44px;
+  }
+
+  .map[data-density='rows'] .tile {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+
+  .map[data-density='rows'] .facts {
+    grid-column: 2;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+
+  .map[data-density='rows'] .line {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .map[data-density='rows'] .tile > [data-logo-state] {
+    grid-row: 1 / span 3;
+  }
+
+  .sceneList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: var(--hub-space-5);
+  }
+
+  .sceneList > li:nth-child(odd) {
+    border-inline-start: 0;
+  }
+
+  .sceneList > li:nth-child(n + 3) {
+    border-top: 1px solid var(--hub-border-muted);
+  }
+
+  .startList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 359.98px) {
+  .nameGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* At 200% text on a phone two columns of names are about four words wide,
+   and names broke mid-word ("Micros-oft"). The board is a size container
+   measured in rem, so large text, not only a narrow window, gets one column
+   (review round 2). A 360px phone at 100% is 20.5rem of board. */
+@container atlas (max-width: 17.5rem) {
+  .nameGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (pointer: coarse) {
+  .tile,
+  .railArea,
+  .railShelves a {
+    min-height: 44px;
+  }
+}
+
+@media (forced-colors: active) {
+  .tilePick > [data-logo-state] {
+    border-color: Highlight;
+  }
+}
+
+/* Arriving on a #landscape-entry- deep link: hold the board and field map
+   hidden in place until the card's drawer room and scroll have settled, so
+   column repacking does not shift the page under the reader (CLS 1.66 -> 0).
+   Script errors lift the mark immediately; this lifts it after 5s regardless. */
+:global(html[data-landscape-arriving]) :is(.map, .contents) {
+  visibility: hidden;
+  animation: landscapeArrived 0s 5s forwards;
+}
+
+@keyframes landscapeArrived {
+  to {
+    visibility: visible;
+  }
+}

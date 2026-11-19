@@ -1,0 +1,633 @@
+{
+  "key": "hosting-deployment",
+  "label": "Hosting & deployment",
+  "group": "ship-run",
+  "items": [
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/hosting-deployment/cloudflare-pages",
+      "topics": [
+        "devops-deployment",
+        "web-development"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "track": "static-site-hosting"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/hosting-deployment/deno-deploy",
+      "links": {
+        "pricing": "https://deno.com/deploy/pricing",
+        "documentation": "https://docs.deno.com/deploy/"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "devops-deployment",
+        "web-development"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "track": "app-and-function-hosting"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/hosting-deployment/github-pages",
+      "landmark": "Push static files to a public repository and they are live at a URL you can send a mentor; free, with HTTPS and a custom domain.",
+      "topics": [
+        "devops-deployment",
+        "web-development"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "track": "static-site-hosting",
+      "recommendedFor": "Getting a first project onto a public link you can send to someone",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/hosting-deployment/gitlab-pages",
+      "links": {
+        "documentation": "https://docs.gitlab.com/user/project/pages/",
+        "pricing": "https://about.gitlab.com/pricing/",
+        "privacy": "https://about.gitlab.com/privacy/"
+      },
+      "linksChecked": "2026-08-11",
+      "topics": [
+        "devops-deployment",
+        "web-development"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "track": "static-site-hosting"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/hosting-deployment/hugging-face-spaces",
+      "links": {
+        "documentation": "https://huggingface.co/docs/hub/spaces-overview"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "devops-deployment",
+        "machine-learning"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "track": "ai-demo-hosting"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/hosting-deployment/netlify",
+      "links": {
+        "pricing": "https://www.netlify.com/pricing/",
+        "documentation": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/",
+        "privacy": "https://www.netlify.com/privacy/",
+        "changelog": "https://www.netlify.com/changelog/2026-04-14-pricing-updates-april-2026/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "devops-deployment",
+        "web-development"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "track": "app-and-function-hosting"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/hosting-deployment/render",
+      "topics": [
+        "devops-deployment",
+        "web-development"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "track": "app-and-function-hosting"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/hosting-deployment/val-town",
+      "links": {
+        "pricing": "https://www.val.town/pricing"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "devops-deployment",
+        "web-development"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "track": "app-and-function-hosting"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/hosting-deployment/vercel",
+      "links": {
+        "pricing": "https://vercel.com/pricing"
+      },
+      "linksChecked": "2026-07-28",
+      "topics": [
+        "devops-deployment",
+        "web-development"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "track": "app-and-function-hosting"
+    },
+    {
+      "kind": "map-only",
+      "id": "codeberg",
+      "name": "Codeberg",
+      "homepage": "https://codeberg.org/",
+      "summary": "Nonprofit Git hosting with issues, pull requests, Actions-style CI and Pages, running Forgejo software.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://codeberg.org/",
+        "checked": "2026-08-29"
+      },
+      "openness": "open-source",
+      "license": "GPL-3.0-or-later",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.codeberg.org/",
+        "repository": "https://codeberg.org/forgejo/forgejo"
+      },
+      "topics": [
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "skills": [
+        "git-and-version-control"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Codeberg documents free Git hosting with issues, pull requests, CI and Pages. The software it runs is Forgejo, whose repository is public.",
+          "url": "https://docs.codeberg.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A Codeberg account to create repositories. Docs describe registration and the published acceptable-use rules.",
+          "url": "https://docs.codeberg.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is hosted Git. Public repositories are reachable without an account; private work and CI minutes follow Codeberg’s published limits.",
+          "url": "https://codeberg.org/",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "static-site-hosting",
+      "added": "2026-08-29",
+      "linksChecked": "2026-08-29"
+    },
+    {
+      "kind": "map-only",
+      "id": "pythonanywhere",
+      "name": "PythonAnywhere",
+      "homepage": "https://www.pythonanywhere.com/",
+      "summary": "Browser-based Python hosting with consoles, an editor and one free web app at your-username.pythonanywhere.com.",
+      "cost": "free-tier",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://www.pythonanywhere.com/pricing/",
+        "checked": "2026-09-25"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://help.pythonanywhere.com/",
+        "pricing": "https://www.pythonanywhere.com/pricing/"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "devops-deployment",
+        "web-development",
+        "programming-foundations"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "app-and-function-hosting",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The free Beginner account gives one web app at your-username.pythonanywhere.com with one web worker, 512 MB of disk and two consoles; its 100 CPU-seconds a day cover consoles and tasks, not web apps. Developer is $10 a month.",
+          "url": "https://www.pythonanywhere.com/pricing/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "The free web app has a one-month expiry; PythonAnywhere says unused web apps expire after one month. Free accounts created from 2026-01-15 (2026-01-08 on the EU system) get no MySQL or daily scheduled task.",
+          "url": "https://help.pythonanywhere.com/pages/FreeAccountsFeatures/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Free accounts reach the internet only over HTTP(S) to allow-listed sites. The list checked on 2026-09-25 included api.openai.com, api.anthropic.com, api.groq.com, openrouter.ai, huggingface.co and a googleapis.com entry.",
+          "url": "https://www.pythonanywhere.com/whitelist/",
+          "checked": "2026-09-25"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "streamlit-community-cloud",
+      "name": "Streamlit Community Cloud",
+      "homepage": "https://streamlit.io/cloud",
+      "summary": "Free hosting for Streamlit apps deployed from a GitHub repository, redeployed when you push, with apps that sleep after 12 hours without traffic.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud",
+        "checked": "2026-09-25"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.streamlit.io/deploy/streamlit-community-cloud"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "devops-deployment",
+        "machine-learning",
+        "web-development"
+      ],
+      "track": "ai-demo-hosting",
+      "sharesDomainWith": [
+        "map-only:streamlit-creators",
+        "map-only:streamlit"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "A GitHub account and a repository holding the app. Community Cloud connects to public or private repositories, but only one private app is allowed at a time; others must be public.",
+          "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apps with no traffic for 12 hours go to sleep until a visitor wakes them. Limits as of February 2024, which may change without notice: about 2 CPU cores, 2.7 GB memory and 50 GB storage at most per app.",
+          "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app",
+          "checked": "2026-09-25"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "coolify",
+      "name": "Coolify",
+      "homepage": "https://coolify.io/",
+      "summary": "Apache-2.0 self-hosted platform that deploys apps, databases and 280+ one-click services to your servers over SSH, with an optional paid cloud dashboard.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://coolify.io/pricing",
+        "checked": "2026-09-25"
+      },
+      "costNote": "Self-hosting is free with all features; Coolify Cloud runs the dashboard from $5 a month. Your servers are yours to pay for.",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://coolify.io/docs/",
+        "pricing": "https://coolify.io/pricing",
+        "repository": "https://github.com/coollabsio/coolify"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "devops-deployment",
+        "web-development"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "self-hosted-platforms",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "A server with at least 2 CPU cores, 2 GB RAM and 10 GB free disk, running a supported Linux (Raspberry Pi OS 64-bit included), with root or sudo over SSH.",
+          "url": "https://coolify.io/docs/get-started/installation",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Create the admin account as soon as installation finishes: the docs warn that anyone who reaches the registration page first can become the instance admin and gain root access to the server.",
+          "url": "https://coolify.io/docs/get-started/installation",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "benefit",
+          "value": "Self-hosted is 'Free Forever' with all features; Coolify Cloud runs the dashboard for you from $5 a month for two connected servers plus $3 per additional server.",
+          "url": "https://coolify.io/pricing",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 62238,
+        "evidence": {
+          "url": "https://github.com/coollabsio/coolify",
+          "checked": "2026-09-25"
+        }
+      }
+    },
+    {
+      "kind": "map-only",
+      "id": "cloudflare-workers",
+      "name": "Cloudflare Workers",
+      "homepage": "https://developers.cloudflare.com/workers/",
+      "summary": "Cloudflare's serverless platform for full-stack apps, APIs and static assets at the edge; Cloudflare recommends it over Pages for new projects.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "links": {
+        "pricing": "https://developers.cloudflare.com/workers/platform/pricing/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "devops-deployment",
+        "web-development"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Every account starts on the Workers Free plan: 100,000 requests a day and 10 ms of CPU time per invocation. The Paid plan has a $5 a month minimum.",
+          "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Cloudflare calls Workers its primary platform for building applications and tells new projects to start with Workers rather than Pages.",
+          "url": "https://developers.cloudflare.com/pages/migrations/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/opportunities/model-apis/cloudflare-workers-ai",
+        "/docs/tools/backend-data/cloudflare-d1",
+        "map-only:cloudflare-remote-mcp-server-guide",
+        "map-only:cloudflare-sandbox-sdk",
+        "map-only:cloudflare-vectorize"
+      ],
+      "track": "app-and-function-hosting",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "railway",
+      "name": "Railway",
+      "homepage": "https://railway.com/",
+      "summary": "Platform that deploys apps, databases and templates from a repository and bills per second of use; an MCP server lets AI assistants manage projects.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://railway.com/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "links": {
+        "pricing": "https://railway.com/pricing",
+        "documentation": "https://docs.railway.com/ai/mcp-server"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "devops-deployment",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Free plan starts with a 30-day trial with $5 of credits and then gives $1 a month, up to 1 vCPU and 0.5 GB RAM per service, with no credit card. Hobby has a $5 monthly minimum.",
+          "url": "https://railway.com/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "The Railway MCP server lets AI assistants create projects, deploy templates, manage environments, pull variables and redeploy services; it needs a user sign-in, not a project token.",
+          "url": "https://docs.railway.com/ai/mcp-server",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "app-and-function-hosting",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "fly-io",
+      "name": "Fly.io",
+      "homepage": "https://fly.io/",
+      "summary": "Pay-as-you-go platform that runs apps as fast-starting virtual machines near users; an OAuth MCP server lets agents operate existing apps.",
+      "cost": "paid",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://fly.io/docs/about/pricing/",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "links": {
+        "pricing": "https://fly.io/docs/about/pricing/",
+        "documentation": "https://fly.io/mcp/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "devops-deployment",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "There is no free tier. New accounts get a trial of up to 2 hours of Machine runtime or 7 days, whichever comes first, with no card; after that a card is needed. The cheapest always-on Machine is $2.19 per 30 days.",
+          "url": "https://fly.io/docs/about/pricing/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Fly MCP signs in with OAuth and works with existing apps, Machines, volumes, secrets and Managed Postgres; deployments, app creation and machine configuration updates are not included.",
+          "url": "https://fly.io/mcp/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "app-and-function-hosting",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "koyeb",
+      "name": "Koyeb",
+      "homepage": "https://www.koyeb.com/",
+      "summary": "Serverless platform for apps, GPUs and Postgres with per-second billing; agent skills and an MCP server let coding agents deploy and inspect services.",
+      "cost": "paid",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://www.koyeb.com/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "links": {
+        "pricing": "https://www.koyeb.com/pricing",
+        "documentation": "https://www.koyeb.com/docs/integrations/coding-agents"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "devops-deployment",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Pro plan is $29 a month plus compute and includes $10 of compute; usage beyond that is billed per second.",
+          "url": "https://www.koyeb.com/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Coding agents can create apps, manage services and inspect deployments through Koyeb's agent skills or its MCP server.",
+          "url": "https://www.koyeb.com/docs/integrations/coding-agents",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The pricing page says Koyeb is joining Mistral AI; plans may change as that happens.",
+          "url": "https://www.koyeb.com/pricing",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "app-and-function-hosting",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "dokploy",
+      "name": "Dokploy",
+      "homepage": "https://dokploy.com/",
+      "summary": "Self-hosted platform for deploying apps, databases and Docker Compose stacks on your own server, with an MCP server for AI agents.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://raw.githubusercontent.com/Dokploy/dokploy/canary/LICENSE.MD",
+        "checked": "2026-11-01"
+      },
+      "costNote": "Self-hosting runs on a server you pay for; Dokploy Cloud manages servers from $4.50 a month each.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0 AND LicenseRef-Dokploy-Proprietary",
+      "deployment": "self-hosted",
+      "links": {
+        "repository": "https://github.com/Dokploy/dokploy",
+        "pricing": "https://dokploy.com/pricing"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "commitment",
+          "value": "Code outside any /proprietary directory is under the Apache License 2.0; content inside those directories has its own proprietary licence.",
+          "url": "https://raw.githubusercontent.com/Dokploy/dokploy/canary/LICENSE.MD",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Its MCP server lets AI agents work with your deployment environment, so an app built in an AI coding tool can go to a live URL.",
+          "url": "https://dokploy.com/deploy-ai",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Dokploy Cloud's Hobby plan costs $4.50 a month per server for one user and one organization, with a 7-day trial.",
+          "url": "https://dokploy.com/pricing",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "self-hosted-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "zeabur",
+      "name": "Zeabur",
+      "homepage": "https://zeabur.com/",
+      "summary": "Deployment platform for apps and databases on Zeabur's servers or your own, with an MCP server that lets AI assistants deploy and read logs.",
+      "cost": "freemium",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://zeabur.com/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "links": {
+        "pricing": "https://zeabur.com/pricing",
+        "documentation": "https://zeabur.com/docs/zh-CN/mcp"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "devops-deployment",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Free plan costs $0 and manages one server you own elsewhere; the Developer plan is $5 a month after 14 free days.",
+          "url": "https://zeabur.com/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "The Zeabur MCP server is free to use and lets an assistant create projects, deploy apps, bind domains and show logs; resources it creates are billed under your plan.",
+          "url": "https://zeabur.com/docs/zh-CN/mcp",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "app-and-function-hosting",
+      "madeBy": "product-company"
+    }
+  ],
+  "overview": [
+    "vercel",
+    "netlify",
+    "cloudflare-workers",
+    "render",
+    "railway",
+    "pythonanywhere",
+    "hugging-face-spaces",
+    "streamlit-community-cloud",
+    "cloudflare-pages",
+    "gitlab-pages",
+    "fly-io",
+    "coolify",
+    "codeberg",
+    "koyeb",
+    "dokploy",
+    "val-town",
+    "zeabur"
+  ]
+}

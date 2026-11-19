@@ -1,0 +1,415 @@
+/* The sections of /docs/learn (src/components/LearnOverview), drawn inside
+   the doc's Markdown column. The look is the area guides'
+   (src/components/ExploreGuides): a row is a logo plate, a name and small
+   tags; the things a reader picks from sit on cards; the rest are hairline
+   lists. Only --hub-* tokens from src/css/custom.css (both themes), the
+   --hub-text-* scale (nothing under 0.75rem) and the radius scale. Phone
+   first: one column inside the doc's 16px gutter; a grid adds a column only
+   when two fit, measured against the column it sits in, not the screen, so
+   the narrow column beside the docs sidebar stays one card wide. Everything
+   that holds a long name wraps (min-width: 0, overflow-wrap: anywhere). */
+
+.root {
+  min-width: 0;
+  color: var(--hub-explore-text);
+}
+
+/* A count link ("All 262 on the Learning map →") reads as one run of text
+   that wraps as words do, padded to a target a finger can hit. */
+.root a[data-explore-count] {
+  display: inline-block;
+  min-height: 0;
+  padding: 0.35rem 0;
+  overflow-wrap: anywhere;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* These lists space their items with gap or padding. Infima's
+   `.markdown li + li` margin (0,1,2) beats each list's own `> li` reset
+   (0,1,1), so in a two-column grid the second item of the first row sat
+   0.25rem below the first. This (0,2,2) takes that margin back. The method
+   list keeps its own spacing below. */
+.root :is(.namedList, .countLinks, .topicList, .pageList, .languageList) > li + li {
+  margin-top: 0;
+}
+
+/* ---- Named rows: a plate, a name, its tags ------------------------------ */
+
+.namedList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.namedList > li {
+  margin: 0;
+}
+
+.named {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.named > [data-logo-state] {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+.namedText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-top: 0.15rem;
+  line-height: 1.4;
+}
+
+.nameLine {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+}
+
+.namedLink {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tags {
+  display: inline-flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+}
+
+/* A label after a name: its kind or its level. */
+.kind {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-text-sm);
+}
+
+.reason {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.reasonLabel {
+  color: var(--hub-explore-text);
+  font-weight: 600;
+}
+
+/* ---- Start here ---------------------------------------------------------- */
+
+/* As wide as the Short answer panel above it (custom.css, 76ch). */
+.startCard {
+  box-sizing: border-box;
+  max-width: 76ch;
+  margin: 1rem 0 0;
+  padding: 0.25rem 1rem 0.5rem;
+  border: 1px solid var(--hub-explore-border);
+  border-top: 3px solid var(--hub-explore-link);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-card);
+  box-shadow: var(--hub-explore-card-shadow);
+}
+
+.startTitle {
+  margin: 0.75rem 0 0.7rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--ifm-heading-color);
+  font-weight: 600;
+}
+
+/* The card's two ways in: the path, then a single pick. */
+.startSub {
+  margin: 0 0 0.6rem;
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  color: var(--hub-muted-text);
+}
+
+.startSub a {
+  font-weight: 600;
+}
+
+.startCard nav + .startSub {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--hub-explore-border);
+}
+
+/* The rail's nodes sit on the card's ground. */
+.startCard {
+  --timeline-bg: var(--hub-explore-card);
+}
+
+/* ---- Every kind of material ---------------------------------------------- */
+
+.group {
+  margin-top: 1.75rem;
+}
+
+.group:first-child {
+  margin-top: 1rem;
+}
+
+.groupTitle {
+  margin: 0 0 0.35rem;
+  font-size: var(--hub-text-h3);
+  line-height: 1.3;
+}
+
+.groupLead {
+  max-width: 68ch;
+  margin: 0 0 0.85rem;
+  color: var(--hub-explore-muted);
+  line-height: 1.5;
+}
+
+.kindGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.75rem;
+}
+
+.kindCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 0.85rem 0.95rem 0.4rem;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-card);
+  box-shadow: var(--hub-explore-card-shadow);
+}
+
+.kindTitle {
+  margin: 0 0 0.65rem;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* A list of count links, one per line; on a card it sits at the bottom. */
+.countLinks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.4;
+}
+
+.countLinks > li {
+  margin: 0;
+}
+
+.kindCard > .countLinks {
+  margin-top: auto;
+  padding-top: 0.2rem;
+  border-top: 1px solid var(--hub-explore-border);
+  font-size: var(--hub-text-sm);
+}
+
+/* ---- By topic and by situation: hairline lists, two columns when they fit */
+
+.topicList,
+.pageList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic,
+.page {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--hub-explore-border);
+}
+
+.topicName {
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.topicRoute,
+.pageLink {
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pageLink {
+  font-weight: 600;
+}
+
+.topicLinks {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  font-size: var(--hub-text-sm);
+}
+
+.guideLink {
+  display: inline-block;
+  padding: 0.35rem 0;
+  overflow-wrap: anywhere;
+}
+
+.pageText {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ---- In your language ---------------------------------------------------- */
+
+.allLine {
+  margin: 0 0 0.5rem;
+}
+
+/* Two chips side by side on a phone, more as the column widens. */
+.languageList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  gap: 0.45rem 0.6rem;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.language {
+  min-width: 0;
+  margin: 0;
+}
+
+/* A chip: its border says it is a control, so it drops the underline every
+   other link in the doc keeps, and takes it back on hover. The language's own
+   name and the count share the first line; the English name sits under
+   them. */
+.root .languageLink {
+  display: grid;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 44px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-explore-card);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.root .languageLink:hover {
+  border-color: var(--hub-explore-link);
+  text-decoration: underline;
+}
+
+.endonym {
+  grid-column: 1;
+  grid-row: 1;
+  font-weight: 600;
+}
+
+.english {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.english,
+.languageCount {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-text-sm);
+}
+
+.languageCount {
+  grid-column: 2;
+  grid-row: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Browse the Learning map --------------------------------------------- */
+
+.subTitle {
+  margin: 1rem 0 0.15rem;
+  font-size: var(--hub-text-md);
+  font-weight: 650;
+}
+
+/* LearnScriptNote: once under the Every kind intro, once under Browse. */
+.scriptNote {
+  margin: 0.75rem 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--hub-explore-thin-border);
+  background: var(--hub-explore-thin-bg);
+  color: var(--hub-explore-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* ---- How we chose -------------------------------------------------------- */
+
+.method {
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.55;
+}
+
+.method > li + li {
+  margin-top: 0.45rem;
+}
+
+/* The cost label in a row of small facts (CostLabel): the row's size. */
+.cost {
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+}
+
+/* The short answer as the Start here card's lead: body ink, the card's
+   first line after its title. */
+.startLead {
+  max-width: 46rem;
+  margin: 0.25rem 0 0.9rem;
+}
+
+.startLead > p {
+  margin: 0;
+  color: var(--ifm-font-color-base);
+  line-height: 1.55;
+}

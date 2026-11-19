@@ -1,0 +1,24 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-10-31-gsoc-cohort-status",
+  "title": "Google Summer of Code: an annual programme on set dates, between rounds",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The owner asked for Google Summer of Code's status and dates to be clear on the students page. Its status was 'check', which every card prints as \"Status unclear — check its page\", although nothing about it is unclear: it runs one round a year on a published timeline, the 2026 round's applications closed on 31 March, and Google has not yet published 2027 dates. 'cohort' (\"Starts on set dates\") is what Outreachy, LFX Mentorship and NASA Space Apps use for the same shape, Outreachy while also between rounds. The note, which already gives the dates, is unchanged.",
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "google-summer-of-code",
+      "to": "cohort",
+      "note": "Between rounds: 2026 contributor applications ran 16-31 March 2026 (18:00 UTC), and Google has not published 2027 dates yet (checked 2026-10-31).",
+      "evidence": {
+        "url": "https://developers.google.com/open-source/gsoc/timeline",
+        "checked": "2026-10-31",
+        "quote": "The timeline for Google Summer of Code can shift a bit each year. Below is the current program's timeline"
+      }
+    }
+  ]
+}

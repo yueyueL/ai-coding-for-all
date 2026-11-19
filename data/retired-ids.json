@@ -1,0 +1,469 @@
+{
+  "comment": "Ids that no longer name a live entry, and why — one registry, four namespaces (landscape rows and people are separate: six people share an id with a row; shelves holds retired SHELF keys and groups holds retired GROUP keys, both keyed <pillar>/<key>). A live row or person may never reuse an id listed here, so an old link, bookmark or audit ledger keeps meaning one thing. Read an entry by its fields. WITH a removed date, it names something that was live here until that date. WITHOUT one, it is a standing exclusion: a product never catalogued that may not be added map-only, from the candidate ledger (research/candidates/2026-07-27-rejected.csv and the 2026-07-28 wave dispositions) — a rejected candidate may appear map-only only when its rejection class was cost-only, never archived, dead, stability or license. replacedBy says where a reader goes instead: beside a removed date it records a rename or a merge, and old links and bookmarks forward to that id; on a standing exclusion it names the catalogued product the excluded name now leads to. REMOVE: delete the row and add an entry (name, a 20-300 character reason, the removed date). MERGE or RENAME AN ID: delete the old row, add an entry with the removed date and a replacedBy naming the surviving id, and carry any useful facts and links to the survivor. replacedBy must name a live row (landscape) or a live person (people). rwaq and vercel-ai-sdk-docs also stay in their shelf files as status: \"retired\" tombstones, kept for audit-ledger cardinality. Checked by scripts/validate-landscape.mjs and scripts/validate-people.mjs. SHELVES: a shelf key is a public address too — /learning?kind=<key>, /landscape#<pillar>-<key> and #shelf-group-<key>-<group> — so a renamed, merged or split-away shelf is registered as \"<pillar>/<old key>\": {name (the old label), reason, removed, replacedBy \"<pillar>/<new key>\"}. For a split, replacedBy names the half that kept the promise. A live shelf may never reuse a registered key, replacedBy must reach a live shelf (chains are followed), and entries are never deleted. The pages forward old kind= values and anchors through it (plugins/lib/relationships.js).",
+  "landscape": {
+    "advanced-data-mining-with-weka": {
+      "name": "Advanced Data Mining with Weka",
+      "reason": "Third course of Waikato's three-course Weka sequence, folded in 80f5c713 into the entry that describes the whole sequence.",
+      "removed": "2026-09-09",
+      "replacedBy": "data-mining-with-weka"
+    },
+    "agent-client-protocol-registry": {
+      "name": "Agent Client Protocol Registry",
+      "reason": "A page of the Agent Client Protocol site listed as its own entry; folded in 80f5c713 into the protocol entry, which names the registry.",
+      "removed": "2026-09-09",
+      "replacedBy": "agent-client-protocol"
+    },
+    "aiverify-moonshot": {
+      "name": "Project Moonshot",
+      "reason": "Project Moonshot was catalogued twice under two URLs; one entry kept in 393708af.",
+      "removed": "2026-08-29",
+      "replacedBy": "project-moonshot"
+    },
+    "artificial-analysis-data-api": {
+      "name": "Artificial Analysis Data API",
+      "reason": "A feature of Artificial Analysis listed as its own entry; folded in 80f5c713 into the parent entry, which names the Data API.",
+      "removed": "2026-09-09",
+      "replacedBy": "artificial-analysis"
+    },
+    "cmu-cs-academy-professional-development": {
+      "name": "CMU CS Academy Professional Development",
+      "reason": "A one-organisation fan-out folded in 80f5c713; the CMU CS Academy entry names its teacher training.",
+      "removed": "2026-09-09",
+      "replacedBy": "cmu-cs-academy"
+    },
+    "codeium": {
+      "name": "Codeium",
+      "reason": "codeium.com 301s to devin.ai/desktop — same product line as windsurf",
+      "replacedBy": "devin-desktop"
+    },
+    "continue": {
+      "name": "Continue",
+      "reason": "acquired by Cursor — stability class (C-009)"
+    },
+    "continue-dev": {
+      "name": "Continue",
+      "reason": "acquired by Cursor — stability class (C-009)"
+    },
+    "cursor-hobby": {
+      "name": "Cursor Hobby",
+      "reason": "The hub page docs/tools/editors/cursor-hobby.md was named after Cursor's free Hobby plan; c6594289 renamed it to cursor so the id names the product, not a plan, and docusaurus.config.ts redirects the old URLs",
+      "removed": "2026-08-26",
+      "replacedBy": "cursor"
+    },
+    "deeplearning-ai-event-ambassadors": {
+      "name": "DeepLearning.AI Event Ambassadors",
+      "reason": "A one-organisation fan-out folded in 80f5c713; the DeepLearning.AI events entry says organisers can apply as ambassadors and links the page.",
+      "removed": "2026-09-09",
+      "replacedBy": "deeplearning-ai-events"
+    },
+    "dio-free-technology-bootcamps": {
+      "name": "DIO Free Technology Bootcamps",
+      "reason": "A one-organisation fan-out folded in 80f5c713; the DIO entry describes its free partner bootcamps.",
+      "removed": "2026-09-09",
+      "replacedBy": "dio-digital-innovation-one"
+    },
+    "dost-asti-coare-philippines": {
+      "name": "DOST-ASTI COARE (Philippines)",
+      "reason": "Duplicate record of one Philippine computing facility. Merged in 8229cbd6.",
+      "removed": "2026-08-28",
+      "replacedBy": "dost-asti-coare"
+    },
+    "eu-ai-act-regulatory-framework": {
+      "name": "EU AI Act (Regulation (EU) 2024/1689)",
+      "reason": "The same law listed twice from the European Commission: the AI Act Service Desk is its official hub, with the act explorer, timeline and compliance checker. Its dated timeline fact moved there on 2026-09-24.",
+      "removed": "2026-09-24",
+      "replacedBy": "eu-ai-act-service-desk"
+    },
+    "giga-digital-repository": {
+      "name": "Giga Digital Repository",
+      "reason": "The same offer twice: the Giga (UNICEF and ITU) row already links this catalogue as its documentation. Folded into that row in the 2026-09-24 reference regroup.",
+      "removed": "2026-09-24",
+      "replacedBy": "giga-unicef-and-itu"
+    },
+    "google-developer-events": {
+      "name": "Google Developer Events Directory",
+      "reason": "A one-organisation fan-out folded in 80f5c713; the Google Developer Groups entry links the events directory.",
+      "removed": "2026-09-09",
+      "replacedBy": "google-developer-groups-on-campus"
+    },
+    "hcl-guvi-campus-ambassador": {
+      "name": "HCL GUVI Campus Ambassador Program",
+      "reason": "A one-organisation fan-out folded in 80f5c713; the HCL GUVI entry links the ambassador programme.",
+      "removed": "2026-09-09",
+      "replacedBy": "hcl-guvi"
+    },
+    "hypothesis": {
+      "name": "Hypothesis",
+      "reason": "Removed in the 2026-08-27 cut (8c9dc4c3) and re-added under a new id with the same name and homepage in 21f42faf.",
+      "removed": "2026-08-27",
+      "replacedBy": "hypothesis-property-based-testing"
+    },
+    "litellm-proxy": {
+      "name": "LiteLLM Proxy",
+      "reason": "Duplicate: the proxy and the SDK are one repository (BerriAI/litellm) and one entry describes both. Removed in 04101c98.",
+      "removed": "2026-08-01",
+      "replacedBy": "litellm"
+    },
+    "llamaindex-docs": {
+      "name": "LlamaIndex docs",
+      "reason": "Duplicate: the framework's documentation was listed beside the framework itself, on the same homepage. Folded into the tool entry in 49b2c2c3.",
+      "removed": "2026-07-31",
+      "replacedBy": "llamaindex"
+    },
+    "magic": {
+      "name": "Magic",
+      "reason": "Research company with no public model, API or product; magic.dev offers only a mission statement and job listings, so there is nothing a reader can use.",
+      "removed": "2026-09-23"
+    },
+    "manning-content-creator-proposals": {
+      "name": "Manning Content Creator Proposals",
+      "reason": "A one-organisation fan-out folded in 80f5c713; the Manning entry records its standing proposal forms in one fact.",
+      "removed": "2026-09-09",
+      "replacedBy": "manning-publications"
+    },
+    "manning-user-group-program": {
+      "name": "Manning User Group Program",
+      "reason": "A one-organisation fan-out folded in 80f5c713; the Manning entry records its standing user-group and review forms in one fact.",
+      "removed": "2026-09-09",
+      "replacedBy": "manning-publications"
+    },
+    "mats-winter-2027-neel-nanda-stream": {
+      "name": "MATS Winter 2027 — Neel Nanda stream",
+      "reason": "One cohort stream of MATS, replaced by a page for the programme as a whole in f84ac8d3 so the entry stops going stale with each intake.",
+      "removed": "2026-08-22",
+      "replacedBy": "mats-program"
+    },
+    "mem0-open-source": {
+      "name": "Mem0 Open Source",
+      "reason": "Duplicate: the open-source library was described twice, once on its own and once inside the Mem0 entry, from the same repository (mem0ai/mem0). Merged on 2026-09-18; its facts moved to the Mem0 entry.",
+      "removed": "2026-09-18",
+      "replacedBy": "mem0"
+    },
+    "mi-jovunk-mesterseges-intelligencia-alapjai-hungary": {
+      "name": "MI Jövünk — Mesterséges Intelligencia alapjai (Hungary)",
+      "reason": "Duplicate of an existing entry on the same homepage, removed among the 47 duplicates and fan-outs in 80f5c713.",
+      "removed": "2026-09-09",
+      "replacedBy": "mi-jovunk-mesterseges-intelligencia-alapjai"
+    },
+    "mlflow-genai": {
+      "name": "MLflow GenAI",
+      "reason": "A section of MLflow's documentation listed as its own entry; folded in 80f5c713 into the MLflow entry, which names the GenAI docs.",
+      "removed": "2026-09-09",
+      "replacedBy": "mlflow"
+    },
+    "more-data-mining-with-weka": {
+      "name": "More Data Mining with Weka",
+      "reason": "Second course of Waikato's three-course Weka sequence, folded in 80f5c713 into the entry that describes the whole sequence.",
+      "removed": "2026-09-09",
+      "replacedBy": "data-mining-with-weka"
+    },
+    "nvidia-build": {
+      "name": "build.nvidia.com",
+      "reason": "The same free hosted-endpoint offer was added a second time from a different subdomain. Merged back in a925186d; the reason the README now says to search by brand, not by URL.",
+      "removed": "2026-08-20",
+      "replacedBy": "nvidia-nim-free-tier"
+    },
+    "nyu-deep-learning-francais": {
+      "name": "Cours d'apprentissage profond de NYU, version française",
+      "reason": "A translated edition of the same NYU course, folded in 80f5c713; the course entry links the French version and records it as a language.",
+      "removed": "2026-09-09",
+      "replacedBy": "nyu-dsga1008-deep-learning"
+    },
+    "open-webui": {
+      "name": "Open WebUI",
+      "reason": "license class — multiple licenses + branding clause"
+    },
+    "portkey-ai-gateway": {
+      "name": "Portkey AI Gateway",
+      "reason": "Duplicate: the open-source gateway (Portkey-AI/gateway) is what the portkey entry already describes. Removed in 04101c98.",
+      "removed": "2026-08-01",
+      "replacedBy": "portkey"
+    },
+    "prometheus-worldwide-university-ukraine": {
+      "name": "Prometheus Worldwide University (Ukraine)",
+      "reason": "Duplicate of an existing entry on the same homepage, removed in 80f5c713. The surviving entry is named in Ukrainian, so the English label is kept here.",
+      "removed": "2026-09-09",
+      "replacedBy": "prometheus-worldwide-university"
+    },
+    "qualitative-coding-with-generative-llms": {
+      "name": "Updating “The Future of Coding”: Qualitative Coding with Generative Large Language Models",
+      "reason": "Off topic: a sociology paper on LLM versus human qualitative content analysis, where coding means labelling text, not programming. Removed in the 2026-09-24 research regroup.",
+      "removed": "2026-09-24"
+    },
+    "react": {
+      "name": "React",
+      "reason": "Listed briefly as a tool on react.dev, removed in 8c9dc4c3; the same homepage returned as the official React documentation entry in 5fd9f876.",
+      "removed": "2026-08-27",
+      "replacedBy": "react-documentation"
+    },
+    "read-the-docs": {
+      "name": "Read the Docs",
+      "reason": "Removed in the 2026-08-27 cut (8c9dc4c3) and re-added under a new id with the same homepage in e1a1f7ed.",
+      "removed": "2026-08-27",
+      "replacedBy": "read-the-docs-community"
+    },
+    "roo-code": {
+      "name": "Roo Code",
+      "reason": "repository archived May 2026 (C-010)"
+    },
+    "rwaq": {
+      "name": "Rwaq (رواق)",
+      "reason": "The official host presents a certificate issued by a private Fortinet CA and fails public trust-chain verification, so its catalog, access terms and lifecycle cannot be re-read safely (checked 2026-07-29). Recheck only after it restores publicly trusted TLS.",
+      "removed": "2026-07-29"
+    },
+    "scratch": {
+      "name": "Scratch",
+      "reason": "Short-lived duplicate id for scratch.mit.edu, removed the day it appeared (8c9dc4c3); the scratch-mit entry has the same homepage.",
+      "removed": "2026-08-27",
+      "replacedBy": "scratch-mit"
+    },
+    "shanghai-jiao-tong-nis3353-ai-security": {
+      "name": "Shanghai Jiao Tong NIS3353 人工智能安全技术",
+      "reason": "Duplicate: the course's only public material is the Dive into LLMs repository, which is catalogued on its own. Merged on 2026-09-18.",
+      "removed": "2026-09-18",
+      "replacedBy": "sjtu-dive-into-llms"
+    },
+    "socket": {
+      "name": "Socket",
+      "reason": "Removed in the 2026-08-27 cut (8c9dc4c3) and re-added under a new id, with the same name, in 21f42faf.",
+      "removed": "2026-08-27",
+      "replacedBy": "socket-supply-chain-security"
+    },
+    "sovereign-tech-standards": {
+      "name": "Sovereign Tech Standards",
+      "reason": "One programme of the Sovereign Tech Agency listed as its own entry; folded in 80f5c713 into the Agency entry, which names it and records its call status.",
+      "removed": "2026-09-09",
+      "replacedBy": "sovereign-tech-agency"
+    },
+    "syft": {
+      "name": "Syft",
+      "reason": "Removed in the 2026-08-27 cut (8c9dc4c3) and re-added under a new id with the same name and repository in 21f42faf.",
+      "removed": "2026-08-27",
+      "replacedBy": "syft-sbom-generator"
+    },
+    "tafe-nsw-generative-ai-business": {
+      "name": "TAFE NSW Generative AI and its Business Applications",
+      "reason": "One of three one-course fan-outs from TAFE NSW, folded in 80f5c713 into one entry that names all three courses.",
+      "removed": "2026-09-09",
+      "replacedBy": "tafe-nsw-introduction-to-agentic-ai"
+    },
+    "tafe-nsw-responsible-ai": {
+      "name": "TAFE NSW Responsible Artificial Intelligence",
+      "reason": "One of three one-course fan-outs from TAFE NSW, folded in 80f5c713 into one entry that names all three courses.",
+      "removed": "2026-09-09",
+      "replacedBy": "tafe-nsw-introduction-to-agentic-ai"
+    },
+    "usp-pacific-tafe-cert-iv-ict-tuvalu": {
+      "name": "USP Pacific TAFE — Certificate IV ICT (Tuvalu)",
+      "reason": "The same certificate at a second campus; folded in 80f5c713 into one entry covering Nauru and Tuvalu.",
+      "removed": "2026-09-09",
+      "replacedBy": "usp-pacific-tafe-cert-iv-ict-nauru"
+    },
+    "vercel-ai-sdk-docs": {
+      "name": "Vercel AI SDK docs",
+      "reason": "Reduced to a tombstone in the 2026-08-09 Vercel AI SDK audit (037de25d), the same change that put its https://ai-sdk.dev/docs link on the vercel-ai-sdk row as links.documentation.",
+      "removed": "2026-08-09",
+      "replacedBy": "vercel-ai-sdk"
+    },
+    "windsurf": {
+      "name": "Windsurf",
+      "reason": "The hub page docs/tools/editors/windsurf.md was renamed to devin-desktop in c6594289, with redirects: Windsurf is now Cognition's Devin Desktop, and windsurf.com/pricing 308s to devin.ai/pricing",
+      "removed": "2026-08-26",
+      "replacedBy": "devin-desktop"
+    },
+    "coles-ai-coach": {
+      "name": "Cole's AI Coach",
+      "reason": "Only an undated launch waitlist at coach.dynamous.ai (checked 2026-08-22): no lesson or product anyone can open yet. Re-add as a new row once it is released and its material can be read.",
+      "removed": "2026-09-24"
+    },
+    "geogebra": {
+      "name": "GeoGebra",
+      "reason": "Maths graphing and geometry software for classrooms, not a place to learn to build software; outside this hub's scope (2026-09-24 taxonomy review).",
+      "removed": "2026-09-24"
+    },
+    "google-career-dreamer": {
+      "name": "Google Career Dreamer",
+      "reason": "A US career-exploration tool, not teaching material or a tool for building software; outside this hub's scope (2026-09-24 taxonomy review).",
+      "removed": "2026-09-24"
+    },
+    "csa-startup-showcase-registry": {
+      "name": "CSA Startup Showcase Registry",
+      "reason": "A vendor directory of startup security products, not a specification, reference or place to learn; outside this hub’s scope (2026-09-24 taxonomy review).",
+      "removed": "2026-09-24"
+    },
+    "docker-desktop": {
+      "name": "Docker Desktop",
+      "reason": "Added twice by two research batches on 2026-09-25; merged into the Docker row, which covers the engine and the desktop app and now carries the Windows prerequisite.",
+      "removed": "2026-09-25",
+      "replacedBy": "docker"
+    },
+    "tongyi-lingma": {
+      "name": "Tongyi Lingma",
+      "reason": "Alibaba Cloud renamed Tongyi Lingma to Qoder CN on 20 May 2026 and says it is the same product (docs.qoder.cn, read 2026-11-01). It stays separate from the international Qoder row.",
+      "removed": "2026-11-01",
+      "replacedBy": "qoder-cn"
+    },
+    "sarvam-30b": {
+      "name": "Sarvam-30B",
+      "reason": "The row named one version, Sarvam-30B; Sarvam-105B is also Apache-2.0 open weights, so the row now covers the family.",
+      "removed": "2026-11-01",
+      "replacedBy": "sarvam-models"
+    },
+    "x-platform": {
+      "name": "X",
+      "reason": "A general social network without a bounded coding-learning or technical-support workflow does not add a distinct reference route. Named people and community profile links remain available.",
+      "removed": "2026-11-02"
+    },
+    "joplin": {
+      "name": "Joplin",
+      "reason": "General note-taking app with no concrete AI/software-development use documented in this row. Agent/project memory entries cover the relevant workflow. Remove from Landscape; being extensible alone does not establish catalogue relevance.",
+      "removed": "2026-11-02"
+    },
+    "jupyterlab": {
+      "name": "JupyterLab",
+      "reason": "The existing Project Jupyter record already covers installing and using JupyterLab. Consolidate duplicate onramps while preserving course relationships and old IDs; JupyterLite and Jupyter AI retain distinct browser/plugin workflows.",
+      "removed": "2026-11-02",
+      "replacedBy": "jupyter"
+    },
+    "openi-ai-collaboration-platform": {
+      "name": "OpenI AI Collaboration Platform",
+      "reason": "The OpenI umbrella homepage links its AI collaboration and compute platform directly to openi.pcl.ac.cn. Keep one platform record with the existing registration/real-name caveats; preserve the old id as a forward.",
+      "removed": "2026-11-02",
+      "replacedBy": "openi-qizhi-platform"
+    },
+    "bluesky": {
+      "name": "Bluesky",
+      "reason": "A general social network without a bounded coding-learning or technical-support workflow does not add a distinct reference route. Named people and community profile links remain available.",
+      "removed": "2026-11-02"
+    },
+    "amazon-q-developer": {
+      "name": "Amazon Q Developer",
+      "reason": "New IDE sign-ups closed on 15 May 2026 and the IDE plugins end on 30 April 2027; AWS names Kiro as the path forward. The Console assistant that remains serves existing AWS customers, not someone choosing an AI coding tool, so the row no longer has a distinct role on the editor shelf.",
+      "removed": "2026-11-04",
+      "replacedBy": "kiro"
+    },
+    "super-simple-software-factory": {
+      "name": "Super Simple Software Factory",
+      "reason": "A single-author companion to a YouTube video that demonstrates code-owned agent workflows; it is a demonstration rather than a maintained tool, and maintained frameworks for the same workflow are already listed.",
+      "removed": "2026-11-04"
+    },
+    "envoy-ai-gateway": {
+      "name": "Envoy AI Gateway",
+      "reason": "The project renamed Envoy AI Gateway to Agent Router (same code, same maintainers) and moved to the Agentic AI Foundation.",
+      "removed": "2026-11-11",
+      "replacedBy": "agent-router"
+    },
+    "hacettepe-ain440-bbm495-introduction-to-nlp": {
+      "name": "Hacettepe University AIN440/BBM495 Introduction to Natural Language Processing",
+      "reason": "Ilyas Cicekli's undergraduate NLP course now runs as CMP476 (Fall 2026) with the same lec01-lec13 lecture PDFs; the AIN440/BBM495 page was removed.",
+      "removed": "2026-11-11",
+      "replacedBy": "hacettepe-cmp476-introduction-to-nlp"
+    },
+    "uk-gdd-hub-ai-learning": {
+      "name": "Government Digital and Data Hub AI learning (UK Government)",
+      "reason": "Static third-party link directory containing paywalled Coursera (Google AI Essentials, Introduction to AI) and LinkedIn Learning courses rather than a free government-sponsored benefit or standalone course.",
+      "removed": "2026-11-18"
+    }
+  },
+  "people": {
+    "alexis-munsayac": {
+      "name": "Alexis Munsayac",
+      "reason": "Out of scope (people principal review, 2026-09-23): a recheck found current output only on SolidJS libraries and a game on GitHub, with no AI-assisted software work; the directory covers people whose ongoing output helps someone build software with AI.",
+      "removed": "2026-09-23"
+    },
+    "andrey-kurenkov": {
+      "name": "Andrey Kurenkov",
+      "reason": "Person out, resource in (People QC phase II): the value of this record was Last Week in AI, now catalogued as its own entry (last-week-in-ai).",
+      "removed": "2026-09-18"
+    },
+    "brais-moure-mouredev": {
+      "name": "Brais Moure (MoureDev)",
+      "reason": "Duplicate record of one person, dropped in 4fa0080a; the surviving record carries the mouredev accounts.",
+      "removed": "2026-09-03",
+      "replacedBy": "brais-moure"
+    },
+    "dani-sandoval": {
+      "name": "Dani Sandoval",
+      "reason": "Kept only until her resource could be catalogued; What's new in Svelte was re-read on 2026-09-18 and is a framework changelog digest, off this map's subject, so neither is listed.",
+      "removed": "2026-09-18"
+    },
+    "hassan-kibirige": {
+      "name": "Hassan Kibirige",
+      "reason": "Out of scope (people principal review, 2026-09-23): a recheck found current output only on plotnine, mizani and Python docs tooling, with no ongoing AI-assisted software work beyond a one-star agent-runner repo; the directory covers people whose output helps someone build software with AI.",
+      "removed": "2026-09-23"
+    },
+    "hubert-lubaczewski-depesz": {
+      "name": "Hubert Lubaczewski (depesz)",
+      "reason": "Out of scope (people principal review, 2026-09-23): a recheck found current output only on PostgreSQL feature posts and explain.depesz.com, with no AI-assisted software work; the directory covers people whose ongoing output helps someone build software with AI.",
+      "removed": "2026-09-23"
+    },
+    "hugo-van-kemenade": {
+      "name": "Hugo van Kemenade",
+      "reason": "Out of scope (people principal review, 2026-09-23): a recheck found current output only on CPython releases and his hugovk.dev posts, with no AI-assisted software work; the directory covers people whose ongoing output helps someone build software with AI.",
+      "removed": "2026-09-23"
+    },
+    "junbum-lee-beomi": {
+      "name": "Junbum Lee (이준범, Beomi)",
+      "reason": "Dropped in 4fa0080a and re-added as the same person under a new id in 87752581 (same Hugging Face account).",
+      "removed": "2026-09-03",
+      "replacedBy": "junbum-lee"
+    },
+    "lcolonq": {
+      "name": "LCOLONQ",
+      "reason": "Out of scope (people principal review, 2026-09-23): a recheck found current output only on Lisp, C and Emacs streams and game tooling, with no AI-assisted software work; the directory covers people whose ongoing output helps someone build software with AI.",
+      "removed": "2026-09-23"
+    },
+    "mario-souto-dev-soutinho": {
+      "name": "Mario Souto (Dev Soutinho)",
+      "reason": "Duplicate record of one person, merged in 8af54554; the surviving record keeps both sets of links.",
+      "removed": "2026-09-03",
+      "replacedBy": "mario-souto"
+    },
+    "mior-muhammad-zaki": {
+      "name": "Mior Muhammad Zaki",
+      "reason": "Out of scope (people principal review, 2026-09-23): a recheck found current output only on laravel/framework and Orchestral Testbench, with no ongoing AI work beyond one August 2026 commit to laravel/boost; the directory covers people whose output helps someone build software with AI.",
+      "removed": "2026-09-23"
+    },
+    "mohamed-rejeb": {
+      "name": "Mohamed Rejeb",
+      "reason": "Out of scope (people principal review, 2026-09-23): a recheck found current output only on Kotlin Multiplatform libraries, with no AI-assisted software work; the directory covers people whose ongoing output helps someone build software with AI.",
+      "removed": "2026-09-23"
+    },
+    "nathaniel-whittemore": {
+      "name": "Nathaniel Whittemore",
+      "reason": "Person out, resource in (People QC phase II): the value of this record was The AI Daily Brief, now catalogued as its own entry (the-ai-daily-brief).",
+      "removed": "2026-09-18"
+    },
+    "russell-keith-magee": {
+      "name": "Russell Keith-Magee",
+      "reason": "Out of scope (people principal review, 2026-09-23): a recheck found current output only on BeeWare status updates and Toga/Briefcase work, with no AI-assisted software work; the directory covers people whose ongoing output helps someone build software with AI.",
+      "removed": "2026-09-23"
+    },
+    "saltyaom": {
+      "name": "SaltyAom",
+      "reason": "Out of scope (people principal review, 2026-09-23): a recheck found current output only on the Elysia web framework, with no AI-assisted software work; the directory covers people whose ongoing output helps someone build software with AI.",
+      "removed": "2026-09-23"
+    },
+    "shawn-swyx-wang": {
+      "name": "Shawn \"swyx\" Wang",
+      "reason": "Duplicate record of one person (the latent.space links differed only by www and a slash), merged in 4561a93a.",
+      "removed": "2026-09-07",
+      "replacedBy": "shawn-wang-swyx"
+    },
+    "teo-calvo-teo-me-why": {
+      "name": "Téo Calvo (Téo Me Why)",
+      "reason": "Duplicate record of one person, merged in 8af54554; the surviving record keeps every distinct link and evidence item.",
+      "removed": "2026-09-03",
+      "replacedBy": "teo-calvo"
+    }
+  },
+  "shelves": {
+    "tools/model-hubs": {
+      "name": "Model & dataset hubs",
+      "reason": "Merged 2026-09-24 into the models shelf: three of its five rows were registries readers look for beside the models, the memory calculator went with them, and Qualcomm AI Hub moved to on-device runtimes.",
+      "removed": "2026-09-24",
+      "replacedBy": "tools/foundation-models"
+    }
+  },
+  "groups": {}
+}

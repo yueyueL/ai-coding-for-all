@@ -1,0 +1,360 @@
+/* /opportunity-navigator: the front door (discovery round, 2026-10-30).
+   The rows, Start here and the kinds are src/components/OpportunityViews;
+   this file is the landing's own: the doors, the needs, Closing soon and the
+   complete catalogue's fold. Only the site's tokens, so both themes follow. */
+
+.sectionTitle {
+  margin: 0 0 var(--hub-space-3);
+  font-size: var(--hub-type-section);
+  line-height: 1.3;
+}
+
+.sectionTitleSmall {
+  margin: 0;
+  font-size: var(--hub-type-subsection);
+  line-height: 1.3;
+}
+
+.count {
+  color: var(--hub-muted-text);
+  font-weight: var(--hub-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- doors */
+
+.doorsSection {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 var(--hub-space-7);
+}
+
+/* The country beside who you are: under the question from 768px, after the
+   seven doors on a phone (a door stays on the first screen). */
+.doorsProfile > section {
+  margin: 0 0 var(--hub-space-4);
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (max-width: 767px) {
+  .doorsProfile {
+    order: 3;
+  }
+  .doorsProfile > section {
+    margin: var(--hub-space-5) 0 0;
+    padding-top: var(--hub-space-4);
+    border-top: 1px solid var(--hub-border-muted);
+  }
+}
+
+/* A designed list, not cards: two columns of doors from 900px, each ruled
+   off above, its name large, what is inside named, five logos. */
+.doors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--hub-space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.door {
+  position: relative;
+  padding: var(--hub-space-4) 0 var(--hub-space-4);
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.doorHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--hub-space-3);
+  margin: 0;
+}
+
+.doorLink {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+  font-size: var(--hub-type-subsection);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.3;
+}
+
+/* The whole door is the link's target; its accessible name stays the
+   group's name. */
+.doorLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--hub-radius-sm);
+}
+
+.doorLink:focus-visible {
+  outline: none;
+}
+
+.doorLink:focus-visible::after {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.door:hover .doorLink {
+  text-decoration: underline;
+}
+
+.doorLink::before {
+  content: '';
+}
+
+.doorCount {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.doorNames {
+  margin: var(--hub-space-1) 0 var(--hub-space-3);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.doorName {
+  font-weight: var(--hub-weight-strong);
+}
+
+.doorLogos {
+  display: flex;
+  gap: var(--hub-space-2);
+}
+
+.otherDoors {
+  margin: var(--hub-space-2) 0 0;
+  padding-top: var(--hub-space-3);
+  border-top: 1px solid var(--hub-border-muted);
+  font-size: var(--hub-type-small);
+  line-height: 2.2;
+}
+
+.otherLabel {
+  color: var(--hub-muted-text);
+  font-weight: var(--hub-weight-strong);
+}
+
+.otherDoors a {
+  font-weight: var(--hub-weight-strong);
+}
+
+/* ------------------------------------------------- needs, closing soon */
+
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hub-space-6) var(--hub-space-7);
+  margin: 0 0 var(--hub-space-7);
+}
+
+@media (min-width: 997px) {
+  .lower {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.needsSection .sectionTitle {
+  font-size: var(--hub-type-subsection);
+}
+
+.needs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--hub-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .needs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.needs li {
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.needs a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hub-space-3);
+  min-height: 2.75rem;
+  padding: var(--hub-space-1) 0;
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-small);
+  line-height: 1.35;
+}
+
+.needs a:hover .needText {
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+}
+
+.pair {
+  white-space: nowrap;
+}
+
+.soonSection {
+  min-width: 0;
+}
+
+.soonHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hub-space-1) var(--hub-space-3);
+  margin-bottom: var(--hub-space-3);
+  font-size: var(--hub-type-small);
+}
+
+.soon {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.soon li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  column-gap: var(--hub-space-3);
+  padding: var(--hub-space-2) 0;
+  border-top: 1px solid var(--hub-border-muted);
+  font-size: var(--hub-type-small);
+  line-height: 1.4;
+}
+
+.soonDay {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+
+.soonBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.soonMeta {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+}
+
+.soonLeft {
+  color: #9a6700;
+  font-weight: var(--hub-weight-strong);
+}
+
+:global([data-theme='dark']) .soonLeft {
+  color: #d29922;
+}
+
+.soonUnstated {
+  font-style: italic;
+}
+
+.soonNone,
+.soonMore {
+  margin: var(--hub-space-2) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+}
+
+/* ------------------------------------------------------------ catalogue */
+
+.catalogueSection {
+  margin: 0;
+  padding-top: var(--hub-space-5);
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.everyLink {
+  margin: var(--hub-space-2) 0 0;
+  font-size: var(--hub-type-body);
+  line-height: 1.5;
+}
+
+.everyLink > a {
+  font-weight: var(--hub-weight-strong);
+}
+
+.everyNote {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+}
+
+.catalogue > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ifm-color-primary);
+  font-weight: var(--hub-weight-strong);
+  cursor: pointer;
+}
+
+.catalogue > summary:hover {
+  text-decoration: underline;
+}
+
+.catalogueGroup {
+  margin-top: var(--hub-space-5);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+}
+
+.catalogueTitle {
+  margin: 0 0 var(--hub-space-1);
+  font-size: var(--hub-type-body);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+}
+
+/* ------------------------------------------------------------ need view */
+
+.loading {
+  /* The list's room, held while its modules load, so the footer does not
+     rise into view and drop again (review 2, 2026-11-12: CLS 0.78 at 1440
+     and 0.93 at 390 on ?need=any, all of it the footer). */
+  min-height: 100vh;
+  color: var(--hub-muted-text);
+}
+
+.aside {
+  margin: 0 0 var(--hub-space-5);
+  font-size: var(--hub-type-small);
+}
+
+.asideLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: var(--hub-weight-strong);
+}
+
+.asideNote {
+  color: var(--hub-muted-text);
+}
+
+:global(#navigator-results):focus:not(:focus-visible) {
+  outline: none;
+}

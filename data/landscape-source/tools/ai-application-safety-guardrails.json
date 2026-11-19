@@ -1,0 +1,1546 @@
+{
+  "key": "ai-application-safety-guardrails",
+  "label": "Guardrails & content filters",
+  "group": "ai-application-stack",
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "guardrails-ai",
+      "name": "Guardrails AI",
+      "homepage": "https://github.com/guardrails-ai/guardrails",
+      "summary": "Apache-2.0 Python framework for structured outputs and selected input or output validators around model applications.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/guardrails-ai/guardrails",
+        "checked": "2026-10-18"
+      },
+      "costNote": "Model-based validators run on your own CPU, GPU or endpoint; Guardrails' free hosted inference has ended.",
+      "links": {
+        "documentation": "https://github.com/guardrails-ai/guardrails/tree/main/docs",
+        "repository": "https://github.com/guardrails-ai/guardrails",
+        "changelog": "https://github.com/guardrails-ai/guardrails/releases"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-safety-security",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "lifecycle": "check",
+      "lifecycleNote": "Harvey acquired Guardrails AI in September 2026. The announcement does not say what happens to the open-source framework, and nothing has been committed to main since 2026-08-26. The documentation site answered 'page not found' on 2026-11-11; the GitHub README has the install steps. Pin a version and re-check before adopting it.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/guardrails-ai/guardrails/commits/main/",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Validators are pre-built checks for specific risks, such as PII or toxic language. Several combine into input and output guards that intercept a model's inputs and outputs, and the framework also generates structured data from LLMs.",
+          "url": "https://github.com/guardrails-ai/guardrails",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Validators install from public PyPI as guardrails-ai-<name> (such as pip install guardrails-ai-detect-pii), with no API key; the notice said 50 of the 64 were published, the rest to follow. Its 2026-08-25 hard cutoff shut down guardrails hub install and the private registry.",
+          "url": "https://github.com/guardrails-ai/guardrails/blob/main/HUB_UPDATE.md",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Guardrails' hosted inference servers, which some validators used for their models, shut down on 25 August 2026. Those validators must now run the model locally (use_local=True) or on an inference endpoint you host.",
+          "url": "https://github.com/guardrails-ai/guardrails/blob/main/HUB_UPDATE.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Harvey announced in September 2026 that it had acquired Guardrails AI and that the co-founders and their team will join Harvey's product and engineering organization. The announcement mentions the open-source framework but does not say what will happen to it.",
+          "url": "https://guardrailsai.com/blog/guardrails-ai-joins-harvey",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. The newest commit on the main branch is dated 2026-08-26.",
+          "url": "https://github.com/guardrails-ai/guardrails/commits/main/",
+          "checked": "2026-10-18"
+        }
+      ],
+      "track": "guardrail-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "llm-guard",
+      "name": "LLM Guard (archived)",
+      "homepage": "https://github.com/protectai/llm-guard",
+      "summary": "Archived MIT-licensed Python toolkit of input and output scanners for risks around language-model applications.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/protectai/llm-guard/blob/main/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "on-device",
+      "lifecycle": "retired",
+      "lifecycleNote": "Protect AI explicitly archived the project and associated Hugging Face models and says they are no longer actively developed or maintained. Existing source and docs remain available without a support promise.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/protectai/llm-guard/blob/main/README.md",
+        "checked": "2026-08-10"
+      },
+      "links": {
+        "documentation": "https://protectai.github.io/llm-guard/",
+        "repository": "https://github.com/protectai/llm-guard",
+        "changelog": "https://protectai.github.io/llm-guard/changelog/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-safety-security"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may inspect and run the archived MIT-licensed code, subject to separate dependency and scanner-model terms. There is no continuing-maintenance eligibility or support entitlement.",
+          "url": "https://github.com/protectai/llm-guard/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install the Python package and configure input/output scanners, or deploy the documented API on controlled infrastructure. Historical docs remain online after archival.",
+          "url": "https://protectai.github.io/llm-guard/get_started/quickstart/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The toolkit includes configurable scanners for prompt injection, sensitive data, toxicity, code, topics, relevance and other prompt/output risks, returning sanitization and risk results.",
+          "url": "https://protectai.github.io/llm-guard/get_started/quickstart/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Operators supply Python, dependencies, scanner-model downloads, CPU/GPU, storage, network and the protected LLM application. No hosted scanner, model API, GPU or service quota is included.",
+          "url": "https://protectai.github.io/llm-guard/api/overview/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "The project and associated models are unmaintained. Scanner accuracy is model- and threshold-dependent; outputs require testing and cannot replace authorization, isolation, monitoring or review.",
+          "url": "https://github.com/protectai/llm-guard/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application window. The repository is archived; 0.3.16 dated 19 May 2025 is the last completed changelog release, so continued use is a legacy-risk decision.",
+          "url": "https://protectai.github.io/llm-guard/changelog/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The public source states no residence, age or institution gate. GitHub, package indexes, model hosts, export controls, upstream licences and local law can restrict access or use.",
+          "url": "https://github.com/protectai/llm-guard",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "guardrail-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "nemo-guardrails",
+      "name": "NVIDIA NeMo Guardrails",
+      "homepage": "https://docs.nvidia.com/nemo/guardrails/latest/home",
+      "summary": "Apache-2.0 Python library for programmable input, output, retrieval and tool-call checks around local or remote model applications.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/NVIDIA-NeMo/Guardrails",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://docs.nvidia.com/nemo/guardrails/latest/home",
+        "repository": "https://github.com/NVIDIA-NeMo/Guardrails",
+        "changelog": "https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/release-notes"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-safety-security",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Version 0.24.1 supports programmable checks for model inputs, outputs, retrieval and tool traffic.",
+          "url": "https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/release-notes",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Applications supply local or remote model endpoints, credentials, guardrail models and deployment resources.",
+          "url": "https://docs.nvidia.com/nemo/guardrails/latest/about-nemo-guardrails-library/supported-llms",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The library sends anonymous usage telemetry to NVIDIA, without prompts or completions; opt out with NEMO_GUARDRAILS_NO_USAGE_STATS=1, DO_NOT_TRACK=1 or a do_not_track file. Per-request tracing is configured separately and goes to your own observability backend.",
+          "url": "https://github.com/NVIDIA-NeMo/Guardrails",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "guardrail-frameworks",
+      "landmark": "Checks sit around the model, not inside it: input, retrieval, tool calls and output each get a rail, for local or remote models.",
+      "recommendedFor": "Teams adding configurable safety rails to LLM and agent apps",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "presidio",
+      "name": "Presidio",
+      "homepage": "https://presidio.dataprivacystack.org/",
+      "summary": "MIT-licensed Python framework that detects and de-identifies PII in text, images and structured data around model calls.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/data-privacy-stack/presidio/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "topics": [
+        "ai-safety-security",
+        "rag-and-data"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "links": {
+        "documentation": "https://presidio.dataprivacystack.org/",
+        "repository": "https://github.com/data-privacy-stack/presidio",
+        "changelog": "https://github.com/data-privacy-stack/presidio/releases"
+      },
+      "linksChecked": "2026-08-16",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "Presidio is moving from Microsoft ownership to the community-run Data Privacy Stack organisation. Repository URLs, documentation links and container images are changing during the transition; legacy mcr.microsoft.com images are no longer updated.",
+      "lifecycleEvidence": {
+        "url": "https://presidio.dataprivacystack.org/project_transition/",
+        "checked": "2026-08-16"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The MIT licence lets anyone use, modify and redistribute the code. Separate terms still apply to the NLP models, the OCR engine and any external PII detection service you connect.",
+          "url": "https://github.com/data-privacy-stack/presidio/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The analyzer runs predefined and custom recognizers that combine regex, named-entity recognition and other logic to detect PII entities in unstructured text.",
+          "url": "https://presidio.dataprivacystack.org/analyzer/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Runs on Python 3.10 to 3.13 with at least one NLP engine (spaCy, transformers or stanza) and a downloaded language model; Docker images expose the same services over REST instead.",
+          "url": "https://presidio.dataprivacystack.org/installation/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The docs warn that because detection is automated there is no guarantee Presidio will find all sensitive information, so additional systems and protections should be employed.",
+          "url": "https://presidio.dataprivacystack.org/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "privacy-and-pii-tools"
+    },
+    {
+      "kind": "map-only",
+      "id": "llamafirewall",
+      "name": "LlamaFirewall",
+      "homepage": "https://meta-llama.github.io/PurpleLlama/LlamaFirewall/",
+      "summary": "MIT-licensed Python guardrail framework from Meta with prompt-injection, agent-alignment, code and regex scanners for LLM agents.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/meta-llama/PurpleLlama/blob/main/LlamaFirewall/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "topics": [
+        "ai-safety-security",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "links": {
+        "documentation": "https://meta-llama.github.io/PurpleLlama/LlamaFirewall/",
+        "repository": "https://github.com/meta-llama/PurpleLlama"
+      },
+      "linksChecked": "2026-08-16",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The LlamaFirewall directory carries an MIT licence naming Meta Platforms, Inc. and affiliates, so anyone may use, modify and redistribute the framework code.",
+          "url": "https://github.com/meta-llama/PurpleLlama/blob/main/LlamaFirewall/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "PromptGuard 2 is a BERT-style classifier that scans user prompts and untrusted data sources for direct and indirect universal jailbreak prompt injections.",
+          "url": "https://meta-llama.github.io/PurpleLlama/LlamaFirewall/docs/documentation/scanners/prompt-guard-2",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "AlignmentCheck reasons over an agent's whole execution trace with a language model rather than filtering content, so what it flags depends on that model's judgement.",
+          "url": "https://meta-llama.github.io/PurpleLlama/LlamaFirewall/docs/documentation/scanners/alignment-check",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs Python 3.10 or later, Hugging Face access to Meta's Llama 3.1 models and evals, local cache space for the downloaded guard models, and a TOGETHER_API_KEY for the AlignmentCheck scanner.",
+          "url": "https://github.com/meta-llama/PurpleLlama/blob/main/LlamaFirewall/README.md",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "guardrail-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "openai-guardrails-python",
+      "name": "OpenAI Guardrails (Python)",
+      "homepage": "https://openai.github.io/openai-guardrails-python/",
+      "summary": "MIT-licensed Python wrapper for the OpenAI client that runs configurable pre-flight, input and output checks on model traffic.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/openai/openai-guardrails-python/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "topics": [
+        "ai-safety-security",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "links": {
+        "documentation": "https://openai.github.io/openai-guardrails-python/",
+        "repository": "https://github.com/openai/openai-guardrails-python",
+        "changelog": "https://github.com/openai/openai-guardrails-python/releases"
+      },
+      "linksChecked": "2026-08-16",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "check",
+      "lifecycleNote": "The package README is titled Preview and v0.3.0 of 21 July 2026 is the latest tagged release, so pin the version and expect the configuration format to move.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/openai/openai-guardrails-python/releases/tag/v0.3.0",
+        "checked": "2026-08-16"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The MIT licence lets anyone use, modify and redistribute the package; the OpenAI accounts and APIs it calls are governed separately.",
+          "url": "https://github.com/openai/openai-guardrails-python/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Built-in checks cover moderation and jailbreak detection, PII detection and URL filtering, and hallucination detection and off-topic prompts, applied across pre-flight, input and output stages.",
+          "url": "https://openai.github.io/openai-guardrails-python/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The README states that Guardrails calls paid OpenAI APIs and that developers are responsible for the associated charges.",
+          "url": "https://github.com/openai/openai-guardrails-python/blob/main/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Install with pip install openai-guardrails; the Contains PII check also needs the spaCy en_core_web_sm model, which is validated and loaded at client initialisation.",
+          "url": "https://github.com/openai/openai-guardrails-python/blob/main/README.md",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "guardrail-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "arthur-engine",
+      "name": "Arthur Engine",
+      "homepage": "https://github.com/arthur-ai/arthur-engine",
+      "summary": "MIT-licensed self-hosted engine that applies configurable rules for PII, hallucination, prompt injection and toxic language.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/arthur-ai/arthur-engine/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "links": {
+        "documentation": "https://docs.arthur.ai/",
+        "repository": "https://github.com/arthur-ai/arthur-engine",
+        "changelog": "https://github.com/arthur-ai/arthur-engine/releases"
+      },
+      "linksChecked": "2026-08-16",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "An MIT licence dated 2023 to Arthur, so anyone may use, modify and redistribute the engine.",
+          "url": "https://github.com/arthur-ai/arthur-engine/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The GenAI Engine adds guardrails to LLM workflows with configurable metrics for real-time detection of PII or sensitive data leakage, hallucination, prompt injection attempts and toxic language.",
+          "url": "https://github.com/arthur-ai/arthur-engine/blob/main/genai-engine/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You deploy it yourself with Docker Compose, an AWS CloudFormation stack or a Helm chart, then create a task and configure its rules through the engine's own REST API.",
+          "url": "https://github.com/arthur-ai/arthur-engine/blob/main/genai-engine/README.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The root README puts ML model monitoring and benchmarking behind the Arthur Platform, and reserves proprietary evaluation models and air-gapped deployment for the enterprise version.",
+          "url": "https://github.com/arthur-ai/arthur-engine/blob/main/README.md",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "guardrail-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "qwen3guard",
+      "name": "Qwen3Guard",
+      "homepage": "https://github.com/QwenLM/Qwen3Guard",
+      "links": {
+        "repository": "https://github.com/QwenLM/Qwen3Guard"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "A family of open-weight safety classifier models from Alibaba's Qwen team that label prompts and model responses as safe, controversial or unsafe.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://huggingface.co/Qwen/Qwen3Guard-Gen-8B",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-safety-security",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Qwen3Guard-Gen labels Safe, Controversial or Unsafe across nine categories: violent, non-violent illegal, sexual, PII, suicide/self-harm, unethical, politically sensitive, copyright, and jailbreak (input only).",
+          "url": "https://huggingface.co/Qwen/Qwen3Guard-Gen-8B",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Three sizes are released — 0.6B, 4B and 8B. You supply the hardware and run them with Transformers 4.51.0 or later, or serve them behind an OpenAI-compatible endpoint with SGLang or vLLM.",
+          "url": "https://github.com/QwenLM/Qwen3Guard",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The streaming variant requires Qwen3's tokenizer; integrating it with a model that uses a different tokenizer means re-tokenizing into the Qwen3 vocabulary.",
+          "url": "https://github.com/QwenLM/Qwen3Guard",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The model card states coverage of 119 languages and dialects, which is the widest language coverage of any open safety classifier on this shelf.",
+          "url": "https://huggingface.co/Qwen/Qwen3Guard-Gen-8B",
+          "checked": "2026-08-17"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/tools/terminal-agents/qwen-code"
+      ],
+      "track": "safety-classifier-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "granite-guardian",
+      "name": "IBM Granite Guardian",
+      "homepage": "https://huggingface.co/ibm-granite/granite-guardian-4.1-8b",
+      "links": {
+        "documentation": "https://huggingface.co/ibm-granite/granite-guardian-4.1-8b"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "IBM's open-weight guardrail models that score whether a prompt or response meets safety criteria, including RAG groundedness and function-calling checks.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://huggingface.co/ibm-granite/granite-guardian-4.1-8b",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-safety-security",
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The model detects harm risks (social bias, jailbreaking, violence, profanity, unethical behavior), RAG hallucination risks (context relevance, groundedness, answer relevance), and function-calling hallucinations in agentic workflows.",
+          "url": "https://huggingface.co/ibm-granite/granite-guardian-4.1-8b",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "An 8B BF16 model you host yourself, runnable through Transformers, vLLM, SGLang or Docker; earlier 2B, 3B and 5B versions remain published for smaller hardware.",
+          "url": "https://huggingface.co/ibm-granite/granite-guardian-4.1-8b",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "IBM states the model is trained on English data only, that it must be used strictly in the prescribed yes/no scoring mode, and that its reasoning traces may themselves contain inaccurate or inappropriate content.",
+          "url": "https://huggingface.co/ibm-granite/granite-guardian-3.3-8b",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "safety-classifier-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "nemotron-content-safety",
+      "name": "NVIDIA Nemotron Content Safety",
+      "homepage": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety",
+      "links": {
+        "documentation": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Open-weight 4B NVIDIA safety classifier fine-tuned from Gemma-3-4B-it for prompt, image and response moderation.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It classifies text prompts, single images and model responses against 22 categories including violence, criminal planning, hate speech, PII and privacy violations, harassment, fraud, malware and copyright violation.",
+          "url": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "Twelve languages are supported: English, Arabic, German, Spanish, French, Hindi, Japanese, Thai, Dutch, Italian, Korean and Mandarin Chinese.",
+          "url": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A 4B model requiring Transformers 4.57.1 or later, or vLLM 0.11.0 or later, on NVIDIA H100, A100 or RTX PRO 6000 class hardware; images can be passed as URLs or base64.",
+          "url": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "NVIDIA notes the model was trained on roughly 86k multilingual samples and advises additional testing with your own use-case data before deployment.",
+          "url": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "safety-classifier-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "openai-privacy-filter",
+      "name": "OpenAI Privacy Filter",
+      "homepage": "https://github.com/openai/privacy-filter",
+      "links": {
+        "repository": "https://github.com/openai/privacy-filter"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Open-weight OpenAI token-classification model with the opf CLI for redacting or classifying sensitive text before it reaches an LLM.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://huggingface.co/openai/privacy-filter",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-safety-security",
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It detects and masks eight entity types — account numbers, private addresses, private emails, private person names, private phone numbers, private URLs, private dates and secrets — as character spans plus a redacted copy of the text.",
+          "url": "https://huggingface.co/openai/privacy-filter",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "1.5B total parameters with 50M active and a 128,000-token context window; it processes text in a single forward pass and is documented as runnable on a laptop or in the browser.",
+          "url": "https://huggingface.co/openai/privacy-filter",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "After pip install -e ., the opf command does one-shot redaction, batch evaluation against a labeled dataset, or fine-tuning on your own data.",
+          "url": "https://github.com/openai/privacy-filter",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The model card describes it as a redaction and data minimization aid, not an anonymization, compliance or safety guarantee, and lists under-detection of uncommon names, over-redaction of public entities and weaker performance on non-English text as failure modes.",
+          "url": "https://huggingface.co/openai/privacy-filter",
+          "checked": "2026-08-17"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/learn/external-guides/openai-cookbook",
+        "/docs/tools/terminal-agents/openai-codex",
+        "map-only:openai-whisper"
+      ],
+      "track": "privacy-and-pii-tools"
+    },
+    {
+      "kind": "map-only",
+      "id": "sea-guard",
+      "name": "SEA-Guard",
+      "homepage": "https://sea-lion.ai/blog/introducing-sea-guard-safety-collection-safety-first-ai-built-for-southeast-asia/",
+      "links": {
+        "documentation": "https://sea-lion.ai/blog/introducing-sea-guard-safety-collection-safety-first-ai-built-for-southeast-asia/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "A collection of four open-weight safety classifiers from AI Singapore, built on the SEA-LION family.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://huggingface.co/aisingapore/Llama-SEA-Guard-8B-2602",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-safety-security",
+        "career-and-community"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "region",
+          "value": "Native support for Burmese, English, Indonesian, Malay, Tagalog, Tamil, Thai and Vietnamese, with judgments trained on data reflecting Southeast Asian contexts.",
+          "url": "https://sea-lion.ai/blog/introducing-sea-guard-safety-collection-safety-first-ai-built-for-southeast-asia/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "The models perform binary safe/unsafe classification of both the user request and the assistant response, and the Qwen and Gemma variants also accept images.",
+          "url": "https://huggingface.co/aisingapore/Llama-SEA-Guard-8B-2602",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Four variants are published — Qwen-SEA-Guard-4B and 8B, Llama-SEA-Guard-8B and Gemma-SEA-Guard-12B — runnable through Transformers, vLLM or SGLang; the Gemma variant carries Google's Gemma terms rather than the Llama licence.",
+          "url": "https://huggingface.co/aisingapore/Gemma-SEA-Guard-12B-2602",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "AI Singapore states the models are subject to limitations common to generative AI, including hallucination, and advises human oversight rather than treating outputs as definitive.",
+          "url": "https://huggingface.co/aisingapore/Llama-SEA-Guard-8B-2602",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Weights download from Hugging Face without an access request; a separate API key is only needed for the hosted SEA-LION endpoint.",
+          "url": "https://huggingface.co/aisingapore/Gemma-SEA-Guard-12B-2602",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "safety-classifier-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "lionguard-2",
+      "name": "LionGuard 2",
+      "homepage": "https://huggingface.co/govtech/lionguard-2",
+      "links": {
+        "documentation": "https://huggingface.co/govtech/lionguard-2"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "A content-moderation classifier from GovTech Singapore that scores text across seven harm categories with severity levels.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://huggingface.co/govtech/lionguard-2/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-safety-security"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It returns fine-grained scores for overall safety plus hate (two levels), insults, sexual content (two levels), physical violence, self-harm (two levels) and other misconduct (two levels), with examples drawn from the Singapore context.",
+          "url": "https://huggingface.co/govtech/lionguard-2",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "LionGuard 2 is a 849k-parameter classifier that sits on top of OpenAI text-embedding-3-large embeddings, and LionGuard 2.1 needs a Gemini API key, so both add a paid embeddings dependency.",
+          "url": "https://huggingface.co/govtech/lionguard-2.1",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The licence file is an MIT-style GovTech Singapore licence permitting use, modification, redistribution and commercial use, excluding Singapore government logos, trademarks and third-party assets.",
+          "url": "https://huggingface.co/govtech/lionguard-2/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "safety-classifier-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "bielik-guard",
+      "name": "Bielik Guard",
+      "homepage": "https://huggingface.co/speakleash/Bielik-Guard-0.1B-v1.1",
+      "links": {
+        "documentation": "https://huggingface.co/speakleash/Bielik-Guard-0.1B-v1.1"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Polish-language safety classifier from SpeakLeash/Bielik.AI, with separate harm-category scores and two encoder sizes.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://huggingface.co/speakleash/Bielik-Guard-0.1B-v1.1",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-safety-security"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It emits an independent probability for each of five categories — hate/aggression, vulgarities, sexual content, crime and self-harm — with a configurable threshold, rather than a single safe/unsafe flag.",
+          "url": "https://docs.mozilla.ai/any-guardrail/api-reference/index/content-safety/bielik-guard/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "124M parameters built on the Polish RoBERTa encoder sdadas/mmlw-roberta-base; it loads through the standard Transformers text-classification pipeline, and a 0.5B variant is also published.",
+          "url": "https://huggingface.co/speakleash/Bielik-Guard-0.1B-v1.1",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "SpeakLeash states the model is not designed to detect disinformation, jailbreaking attempts or copyright violations, so it does not replace a prompt-injection defense.",
+          "url": "https://huggingface.co/speakleash/Bielik-Guard-0.1B-v1.1",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The model card lists Apache-2.0, but downloading files requires a Hugging Face login and accepting the access conditions, including sharing account information. Review the displayed conditions before access.",
+          "url": "https://huggingface.co/speakleash/Bielik-Guard-0.1B-v1.1",
+          "checked": "2026-11-02"
+        }
+      ],
+      "track": "safety-classifier-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "dynaguard",
+      "name": "DynaGuard",
+      "homepage": "https://huggingface.co/tomg-group-umd/DynaGuard-8B",
+      "links": {
+        "documentation": "https://huggingface.co/tomg-group-umd/DynaGuard-8B"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "An open-weight guardian model from University of Maryland and Capital One researchers that checks text against policies you write in plain language.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://huggingface.co/tomg-group-umd/DynaGuard-8B",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-safety-security",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It accepts arbitrary guardrail policies written in natural language and enforces application-specific rules, rather than only the fixed harm taxonomies other guardian models ship with.",
+          "url": "https://huggingface.co/tomg-group-umd/DynaGuard-8B",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Three sizes — 1.7B, 4B and 8B, built on Qwen3 — runnable through Transformers, vLLM, SGLang or Docker, with quantized versions for llama.cpp, Ollama and LM Studio.",
+          "url": "https://huggingface.co/tomg-group-umd/DynaGuard-8B",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache 2.0 weights from a university research group, downloadable without an access request or institutional affiliation.",
+          "url": "https://huggingface.co/tomg-group-umd/DynaGuard-8B",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "safety-classifier-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "any-guardrail",
+      "name": "any-guardrail",
+      "homepage": "https://docs.mozilla.ai/any-guardrail/",
+      "links": {
+        "documentation": "https://docs.mozilla.ai/any-guardrail/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "A Python library from Mozilla.ai that puts one interface in front of a few dozen guardrails.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/mozilla-ai/any-guardrail/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation",
+        "mcp-and-tools"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The API reference indexes 45 guardrails across six groups: 10 prompt-injection detectors, 16 content-safety models, PII detection, hallucination detection, off-topic detection and 8 general judges — each with its own page naming the underlying model.",
+          "url": "https://docs.mozilla.ai/any-guardrail/api-reference/index/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install any-guardrail; Python 3.11 or later is required.",
+          "url": "https://github.com/mozilla-ai/any-guardrail",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The library itself is Apache 2.0 (Copyright 2026 Mozilla.ai), but each wrapped guardrail keeps its own licence and its own model download, and several of them call paid hosted APIs such as Azure Content Safety, Bedrock Guardrails and Lakera Guard.",
+          "url": "https://github.com/mozilla-ai/any-guardrail/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "guardrail-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "detoxify",
+      "name": "Detoxify",
+      "homepage": "https://github.com/unitaryai/detoxify",
+      "links": {
+        "repository": "https://github.com/unitaryai/detoxify"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "A small Python library from Unitary that predicts whether a piece of text is toxic, with separate models for English, bias-reduced English, and seven languages.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/unitaryai/detoxify/blob/master/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-safety-security",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Three models are available: original (BERT, Wikipedia comments), unbiased (RoBERTa, Civil Comments, trained to reduce identity bias) and multilingual (XLM-RoBERTa), each predicting toxicity, severe toxicity, obscenity, threat, insult, identity attack and sexual explicitness.",
+          "url": "https://github.com/unitaryai/detoxify/blob/master/README.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The multilingual model was trained on English, French, Spanish, Italian, Portuguese, Turkish and Russian.",
+          "url": "https://github.com/unitaryai/detoxify/blob/master/README.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install detoxify; smaller Albert-based variants (original-small, unbiased-small) are available for constrained hardware.",
+          "url": "https://github.com/unitaryai/detoxify/blob/master/README.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The maintainers warn that words associated with swearing, insults or profanity may be classified toxic regardless of tone or intent, which can bias results against vulnerable groups, and recommend using it for research or to assist human moderators rather than for autonomous.",
+          "url": "https://github.com/unitaryai/detoxify/blob/master/README.md",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "output-checkers"
+    },
+    {
+      "kind": "map-only",
+      "id": "lettucedetect",
+      "name": "LettuceDetect",
+      "homepage": "https://github.com/KRLabsOrg/LettuceDetect",
+      "links": {
+        "repository": "https://github.com/KRLabsOrg/LettuceDetect"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "An open-source detector that flags which specific spans of a generated answer are not supported by the retrieved source text.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/KRLabsOrg/LettuceDetect/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-safety-security",
+        "rag-and-data",
+        "ai-evaluation"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It works at span level, returning the exact character ranges that are unsupported, contradictory or fabricated, instead of flagging a whole response.",
+          "url": "https://github.com/KRLabsOrg/LettuceDetect",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Install with pip install lettucedetect -U; English is the primary language, with additional coverage via EuroBERT-based models.",
+          "url": "https://github.com/KRLabsOrg/LettuceDetect",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT licence, copyright KR Labs 2025, permitting commercial and private use with attribution.",
+          "url": "https://github.com/KRLabsOrg/LettuceDetect/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "output-checkers"
+    },
+    {
+      "kind": "map-only",
+      "id": "kanana-safeguard",
+      "name": "Kanana Safeguard",
+      "homepage": "https://huggingface.co/kakaocorp/kanana-safeguard-8b",
+      "links": {
+        "documentation": "https://huggingface.co/kakaocorp/kanana-safeguard-8b"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Korean-language open-weight guardrail models for classifying risk in user messages and assistant replies.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://huggingface.co/kakaocorp/kanana-safeguard-8b",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Classifies risk across seven categories, based on the MLCommons safety taxonomy adapted for Korean. Siblings cover legal and policy risk and prompt-attack detection.",
+          "url": "https://huggingface.co/kakaocorp/kanana-safeguard-8b",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache 2.0 and not gated — a different and more permissive licence than the Kanana 2 chat model from the same organisation.",
+          "url": "https://huggingface.co/kakaocorp/kanana-safeguard-8b",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "safety-classifier-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "microsoft-agent-governance-toolkit",
+      "name": "Microsoft Agent Governance Toolkit",
+      "homepage": "https://github.com/microsoft/agent-governance-toolkit",
+      "summary": "MIT policy engine evaluating every agent tool call, message and delegation before it runs — policies in YAML, OPA Rego or Cedar, denying on any error.",
+      "cost": "free",
+      "added": "2026-09-15",
+      "costEvidence": {
+        "url": "https://github.com/microsoft/agent-governance-toolkit",
+        "checked": "2026-09-15"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "Version churn is heavy — v4.0.0 consolidated 45 Python packages into 5 — and commits land daily. Pin a version and re-read the policy semantics before upgrading.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/microsoft/agent-governance-toolkit/releases",
+        "checked": "2026-09-15"
+      },
+      "links": {
+        "repository": "https://github.com/microsoft/agent-governance-toolkit",
+        "documentation": "https://opensource.microsoft.com/blog/2026/04/02/introducing-the-agent-governance-toolkit-open-source-runtime-security-for-ai-agents/",
+        "changelog": "https://github.com/microsoft/agent-governance-toolkit/releases"
+      },
+      "linksChecked": "2026-09-15",
+      "topics": [
+        "ai-safety-security",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It fails CLOSED: any evaluation error denies. That is the opposite of the failure the previous generation of agent policy tooling shipped, where a guard that computed a deny and then exited badly let the call through.",
+          "url": "https://github.com/microsoft/agent-governance-toolkit",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "application",
+          "value": "Wrap a tool in one line and point it at a policy file; policies may be YAML, OPA Rego or Cedar, and the CLI carries verification and red-team subcommands.",
+          "url": "https://github.com/microsoft/agent-governance-toolkit",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "Read its own limitation: it is not at the OS kernel level, and the policy engine shares a process boundary with the agent. It is a decision layer, not containment — pair it with a sandbox rather than instead of one.",
+          "url": "https://github.com/microsoft/agent-governance-toolkit",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply the agent and the policy. Knowing what you want to forbid is the hard part and this does not decide it for you.",
+          "url": "https://github.com/microsoft/agent-governance-toolkit",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT, released under the Microsoft organisation.",
+          "url": "https://opensource.microsoft.com/blog/2026/04/02/introducing-the-agent-governance-toolkit-open-source-runtime-security-for-ai-agents/",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Commits dated 2026-09-14, and 2,549 on the main branch.",
+          "url": "https://github.com/microsoft/agent-governance-toolkit",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "region",
+          "value": "Public repository with no stated gate.",
+          "url": "https://github.com/microsoft/agent-governance-toolkit",
+          "checked": "2026-09-15"
+        }
+      ],
+      "track": "guardrail-frameworks",
+      "sharesDomainWith": [
+        "map-only:playwright-mcp",
+        "map-only:pyrit",
+        "map-only:markitdown",
+        "map-only:microsoft-phi-cookbook",
+        "map-only:microsoft-ai-red-teaming-playground-labs",
+        "/docs/learn/courses/ai-assisted-development/microsoft-ai-agents-for-beginners",
+        "/docs/learn/courses/ai-assisted-development/microsoft-generative-ai-for-beginners",
+        "/docs/learn/courses/ai-assisted-development/microsoft-mcp-for-beginners",
+        "/docs/learn/courses/coding-foundations/microsoft-web-dev-for-beginners",
+        "map-only:microsoft-security-101",
+        "map-only:microsoft-generative-ai-for-beginners-dotnet"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "gpt-oss-safeguard-openai-safety-models",
+      "name": "gpt-oss-safeguard (OpenAI safety models)",
+      "homepage": "https://github.com/openai/gpt-oss-safeguard",
+      "summary": "OpenAI's Apache-2.0 open-weight 20b and 120b safety-reasoning models; unlike general gpt-oss, they classify content against a developer-supplied policy.",
+      "cost": "free",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://openai.com/index/introducing-gpt-oss-safeguard/",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "Released as a research preview in October 2025 and still listed in OpenAI's current open-model catalog on 10 August 2026.",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "modelOpenness": "open-weights",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide",
+        "repository": "https://github.com/openai/gpt-oss-safeguard"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-safety-security",
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The public repository and linked 20b and 120b weights have no OpenAI application, institution, employment or stated residence gate. Applicable law and downstream host, runtime and provider terms still apply.",
+          "url": "https://github.com/openai/gpt-oss-safeguard",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Choose a variant, write the safety policy to be applied, format the policy and content through Harmony, run the model locally or with a provider, then parse and test its reasoning and classification output.",
+          "url": "https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The family specializes gpt-oss for safety classification against developer-supplied policies, allowing policy changes without training a new fixed classifier. It is distinct from the general gpt-oss assistant and reasoning family.",
+          "url": "https://openai.com/index/introducing-gpt-oss-safeguard/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Implementers supply policy design, evaluation data, human-review rules, storage and compute. The 20b variant targets lower-memory deployment; the 120b variant requires high-memory accelerator capacity for practical inference.",
+          "url": "https://github.com/openai/gpt-oss-safeguard",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0 applies to the distributed licensed works, not to every user policy or dataset. OpenAI says conventional classifiers can outperform this approach with enough labelled data; production use needs evaluation, pre-filtering, monitoring and human oversight.",
+          "url": "https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "The October 2025 research-preview family remains in OpenAI's current open-model catalog with no application deadline. Research-preview status is not a production SLA, permanence promise or guarantee that interfaces and guidance will not change.",
+          "url": "https://openai.com/open-models/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "OpenAI publishes no country list for reading the public repository or obtaining linked weights. Actual model-hub, provider, cloud, community and legal availability varies by service and jurisdiction.",
+          "url": "https://github.com/openai/gpt-oss-safeguard",
+          "checked": "2026-08-10"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/learn/external-guides/openai-cookbook",
+        "/docs/tools/terminal-agents/openai-codex",
+        "map-only:gpt-oss-openai-open-weight-models",
+        "map-only:openai-privacy-filter",
+        "map-only:openai-whisper"
+      ],
+      "track": "safety-classifier-models"
+    },
+    {
+      "kind": "map-only",
+      "id": "llama-guard-4",
+      "name": "Llama Guard 4",
+      "homepage": "https://github.com/meta-llama/PurpleLlama/tree/main/Llama-Guard4",
+      "summary": "Meta's 12B open-weight multimodal safety classifier that labels prompts and responses against 14 hazard categories, including code-interpreter abuse.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://huggingface.co/meta-llama/Llama-Guard-4-12B",
+        "checked": "2026-09-25"
+      },
+      "costNote": "Weights are free under the Llama 4 Community License after gated approval; you supply the GPU.",
+      "modelOpenness": "open-weights",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard4/12B/MODEL_CARD.md",
+        "repository": "https://github.com/meta-llama/PurpleLlama"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "ai-safety-security",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "safety-classifier-models",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Labels an LLM's input or output safe or unsafe and names the violated MLCommons hazards S1 to S13, plus S14 Code Interpreter Abuse for text-only tool calls; takes several images per prompt and text in English, French, German, Hindi, Italian, Portuguese, Spanish and Thai.",
+          "url": "https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard4/12B/MODEL_CARD.md",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Hugging Face repository is gated with manual approval under the Llama 4 Community License Agreement; request access before planning to use it.",
+          "url": "https://huggingface.co/meta-llama/Llama-Guard-4-12B",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "region",
+          "value": "The Llama 4 Acceptable Use Policy, part of the licence, withholds rights to Llama 4 multimodal models from EU-domiciled individuals and EU-based companies, except end users of a product built on them.",
+          "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/USE_POLICY.md",
+          "checked": "2026-09-25"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:llama-cookbook"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "azure-ai-content-safety",
+      "name": "Azure AI Content Safety",
+      "homepage": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+      "links": {
+        "documentation": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Microsoft's hosted moderation service, with APIs for harm categories in text and images.",
+      "cost": "free-tier",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/content-safety/",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-safety-security",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Prompt Shields detects both user prompt attacks (rule changes, conversation mockups, role-play, encoding attacks) and document attacks, where instructions are hidden in third-party content such as documents or emails.",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "You need an Azure subscription and a Content Safety resource created in one of the supported regions; the feature matrix differs by region, and groundedness detection is available in only a handful.",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The free F0 tier is rate-limited to 5 requests per second for moderation, Prompt Shields and protected-material detection, and has no groundedness detection at all; the pricing page caps it at 5,000 text records and 5,000 images per month with no overage allowed.",
+          "url": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/content-safety/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Models are trained and tested on Chinese, English, French, German, Spanish, Italian, Japanese and Portuguese; protected material, groundedness and custom categories (standard) work in English only.",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "deadline",
+          "value": "Selected preview features retire on 2027-04-30, including multimodal analysis, rapid custom categories, containers, embedded SDK and groundedness detection. This notice does not retire the core text/image moderation APIs. Review the affected feature migration pages.",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+          "checked": "2026-11-02"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/learn/courses/career-and-regional/microsoft-learn-localized-editions",
+        "map-only:wsl",
+        "map-only:microsoft-learn-mcp-server"
+      ],
+      "track": "hosted-guardrail-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "check-point-ai-guardrails",
+      "name": "Check Point AI Guardrails (Lakera Guard)",
+      "homepage": "https://docs.lakera.ai/guard",
+      "summary": "Hosted Guard API that screens LLM and agent traffic for prompt attacks, data leakage, content violations and off-policy agent actions.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://docs.lakera.ai/docs/platform",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://docs.lakera.ai/guard"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-safety-security",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A free Community account allows 10k screening requests a month; Enterprise adds larger request packages, RBAC, SIEM integration and data-retention control.",
+          "url": "https://docs.lakera.ai/docs/platform",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Sign up for a free account and call the Guard API; Enterprise customers can also run it self-hosted instead of the SaaS.",
+          "url": "https://docs.lakera.ai/guard",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "region",
+          "value": "Check Point says it detects threats in more than 100 languages, including major European and Asian languages.",
+          "url": "https://docs.lakera.ai/guard",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "hosted-guardrail-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "tencent-cloud-llm-waf",
+      "name": "Tencent Cloud LLM Web Application Firewall (LLM-WAF)",
+      "homepage": "https://cloud.tencent.com/product/llmwaf",
+      "summary": "Paid Tencent Cloud service that screens LLM app traffic for prompt injection, jailbreaks, sensitive data, risky tool calls and token abuse.",
+      "cost": "paid",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://cloud.tencent.com/product/llmwaf",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://cloud.tencent.com/document/product/627/132086"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-safety-security",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Blocks prompt injection and jailbreak attempts, filters sensitive content and personal data in inputs and outputs, and limits abnormal token use.",
+          "url": "https://cloud.tencent.com/product/llmwaf",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Billing is prepaid resource packs plus pay-as-you-go above them; the product page states no free tier.",
+          "url": "https://cloud.tencent.com/product/llmwaf",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Agents that use function calling can have each tool call checked for intent, so dangerous commands are stopped.",
+          "url": "https://cloud.tencent.com/document/product/627/132086",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Works with cloud and self-hosted models, connected through Tencent Cloud SaaS or CLB access; the pages are in Chinese.",
+          "url": "https://cloud.tencent.com/product/llmwaf",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": "map-only:tencent-cloud-campus",
+      "track": "hosted-guardrail-services"
+    },
+    {
+      "kind": "map-only",
+      "id": "google-cloud-model-armor",
+      "name": "Model Armor (Google Cloud)",
+      "homepage": "https://docs.cloud.google.com/model-armor/overview",
+      "summary": "Google Cloud service that screens prompts and model responses for prompt injection, jailbreaks, sensitive data and harmful content; billed per token.",
+      "cost": "free-tier",
+      "added": "2026-11-11",
+      "costEvidence": {
+        "url": "https://cloud.google.com/security-command-center/pricing",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://docs.cloud.google.com/model-armor/overview",
+        "pricing": "https://cloud.google.com/security-command-center/pricing"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-safety-security",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Screens LLM prompts and responses to block prompt injection and jailbreak attempts, find or redact sensitive data, and filter harmful content against configurable confidence thresholds, for AI deployed in Google Cloud or with other cloud providers.",
+          "url": "https://docs.cloud.google.com/model-armor/overview",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The overview lists limitations: each prompt and response is inspected independently as a single-turn request, with no conversation history, and encoded content such as Base64 or hexadecimal is not decoded or inspected.",
+          "url": "https://docs.cloud.google.com/model-armor/overview",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Used on its own, without a Security Command Center Premium or Enterprise tier, there is no cost up to 2 million tokens a month; beyond that it is billed at $0.10 per million tokens. It is a Google Cloud service, so it needs a Google Cloud project.",
+          "url": "https://cloud.google.com/security-command-center/pricing",
+          "checked": "2026-11-11"
+        }
+      ],
+      "sharesDomainWith": "map-only:google-cloud-run-gemma-ollama-gpu",
+      "track": "hosted-guardrail-services"
+    }
+  ],
+  "intents": {
+    "restLabel": "Other guardrails",
+    "note": "Choose an integration layer, not a security guarantee. Test each control against your application, language and threat model.",
+    "groups": [
+      {
+        "key": "framework",
+        "question": "Configure checks inside an application",
+        "match": {
+          "track": [
+            "guardrail-frameworks"
+          ]
+        },
+        "starts": [
+          "nemo-guardrails"
+        ],
+        "hint": "Libraries and policy runtimes require application integration and tests; preview and unmaintained projects remain labeled in the directory."
+      },
+      {
+        "key": "service",
+        "question": "Call a managed guardrail service",
+        "match": {
+          "track": [
+            "hosted-guardrail-services"
+          ]
+        },
+        "starts": [
+          "azure-ai-content-safety"
+        ],
+        "hint": "An external service adds account, request-billing and data-routing requirements."
+      },
+      {
+        "key": "privacy",
+        "question": "Find or redact personal data",
+        "match": {
+          "track": [
+            "privacy-and-pii-tools"
+          ]
+        },
+        "starts": [
+          "openai-privacy-filter"
+        ],
+        "hint": "Local privacy detection is a specific workflow; review entity coverage and errors rather than assuming complete anonymization."
+      },
+      {
+        "key": "classifier",
+        "question": "Run a safety classifier for your application",
+        "match": {
+          "track": [
+            "safety-classifier-models"
+          ]
+        },
+        "starts": [
+          "qwen3guard",
+          "granite-guardian"
+        ],
+        "hint": "Downloadable models require an inference runtime and compute. Qwen offers size and streaming variants; Granite includes RAG and function-call checks."
+      },
+      {
+        "key": "output",
+        "question": "Check a particular output property",
+        "match": {
+          "track": [
+            "output-checkers"
+          ]
+        },
+        "hint": "Specialist toxicity or hallucination checks complement broader policy and application tests."
+      }
+    ]
+  },
+  "overview": [
+    "azure-ai-content-safety",
+    "llamafirewall",
+    "qwen3guard",
+    "granite-guardian",
+    "openai-privacy-filter",
+    "llama-guard-4",
+    "check-point-ai-guardrails",
+    "nemotron-content-safety",
+    "gpt-oss-safeguard-openai-safety-models",
+    "arthur-engine",
+    "any-guardrail",
+    "detoxify",
+    "lettucedetect",
+    "sea-guard",
+    "kanana-safeguard",
+    "bielik-guard",
+    "lionguard-2",
+    "tencent-cloud-llm-waf",
+    "dynaguard"
+  ]
+}

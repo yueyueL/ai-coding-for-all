@@ -1,0 +1,490 @@
+[
+ {
+  "_expect": "PRESENT",
+  "name": "Simon Willison",
+  "urls": [
+   "https://simonwillison.net"
+  ],
+  "_must_not_match": []
+ },
+ {
+  "_expect": "MENTIONED_ONLY",
+  "name": "Alice and Bob Learn Secure Coding",
+  "_must_not_match": []
+ },
+ {
+  "_expect": "PRESENT",
+  "name": "Agent Client Protocol",
+  "urls": [
+   "https://agentclientprotocol.com"
+  ],
+  "_must_not_match": []
+ },
+ {
+  "_expect": "PRESENT",
+  "name": "ast-grep",
+  "urls": [
+   "https://ast-grep.github.io/"
+  ],
+  "_must_not_match": []
+ },
+ {
+  "_expect": "PRESENT_AS_PERSON_ONLY",
+  "name": "Miguel Angel Duran",
+  "_must_not_match": [],
+  "_why": "Durán must match Duran: the diacritic fold is what this case was written for. Since 2026-09-18 the verdict also says WHERE the match landed, and here it is only the People record (the midudev channel row mentions him in its summary but is not him), so PRESENT became PRESENT_AS_PERSON_ONLY. A person being listed is not their work being catalogued.",
+  "_must_match": [
+   "people:miguel-angel-duran"
+  ]
+ },
+ {
+  "_expect": "PRESENT",
+  "name": "bliki-ja",
+  "urls": [
+   "https://bliki-ja.github.io/"
+  ],
+  "_must_not_match": []
+ },
+ {
+  "_expect": "PRESENT",
+  "name": "Spring AI Alibaba",
+  "urls": [
+   "https://github.com/alibaba/spring-ai-alibaba"
+  ],
+  "_must_not_match": [],
+  "_why": "Until 2026-11-01 only prose mentioned it (MENTIONED_ONLY); the research intake of that day added it to agent-application-frameworks, so it is now PRESENT under its own row.",
+  "_must_match": [
+   "spring-ai-alibaba"
+  ]
+ },
+ {
+  "_expect": "MENTIONED_ONLY",
+  "name": "AgentScope Phase2Control",
+  "urls": [
+   "https://github.com/agentscope-ai/zzqq-not-a-real-repo"
+  ],
+  "_why": "A repo that does not exist under an owner the Hub DOES hold. The owner match must be demoted to advisory (mentioned_in), never counted as a match — this is the Phase II false-presence guard, asserted rather than assumed.",
+  "_must_not_match": []
+ },
+ {
+  "_expect": "NOT_FOUND",
+  "name": "Zzqq Invented Control",
+  "urls": [
+   "https://zzqq-invented-nothing.github.io/"
+  ],
+  "_must_not_match": []
+ },
+ {
+  "_expect": "NOT_FOUND",
+  "name": "Zzqq Invented Control",
+  "urls": [
+   "https://zzqq-invented-nonexistent.hatenablog.jp/"
+  ],
+  "_must_not_match": []
+ },
+ {
+  "_expect": "NOT_FOUND",
+  "name": "Quixotic Fennel Transmogrifier 9000",
+  "_must_not_match": []
+ },
+ {
+  "_expect": "NOT_FOUND",
+  "name": "Nonexistent Imaginary Tool XYZQ",
+  "urls": [
+   "https://nonexistent-imaginary-xyzq.example"
+  ],
+  "_must_not_match": []
+ },
+ {
+  "_why": "A YouTube RSS feed carries its channel in the QUERY (channel_id=). url_key stripped the query, so every channel on the site collapsed to the single key youtube.com/feeds/videos.xml and any person holding a feed URL matched all ~19 of them. Found 2026-09-15 while screening the People directory: Daniel Bourke reported 25 landscape matches, of which 24 were channels he has nothing to do with.",
+  "_expect": "NOT_FOUND",
+  "name": "Feedholder McInvented",
+  "urls": [
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCzzzzINVENTEDzzzzzzzz"
+  ],
+  "_must_not_match": [
+   "landscape:video-podcasts:"
+  ]
+ },
+ {
+  "_why": "The mirror of the case above: a feed URL that IS in the catalogue must still match its own row, so the fix must preserve the identifying query parameter rather than dropping the key altogether.",
+  "_expect": "PRESENT",
+  "name": "ArjanCodes",
+  "urls": [
+   "https://www.youtube.com/feeds/videos.xml?channel_id=UCVhQ2NnY5Rskt6UjCUkJ_DA"
+  ],
+  "_must_match": [
+   "landscape:video-podcasts:arjancodes"
+  ]
+ },
+ {
+  "_why": "youtube.com/watch has the same shape of defect: the path is identical for every video and the identity is in ?v=. Two unrelated videos must not read as the same page.",
+  "_expect": "NOT_FOUND",
+  "name": "Watchpage Nonesuch",
+  "urls": [
+   "https://www.youtube.com/watch?v=zzzINVENTEDvid"
+  ],
+  "_must_not_match": [
+   "landscape:"
+  ]
+ },
+ {
+  "_why": "substack.com puts the identity in the SUBDOMAIN, but the PATH_IDENTITY rule reads the first path segment, so every newsletter's /archive page produced the handle substack:archive. Found 2026-09-15: Ben Rogojan (seattledataguy.substack.com/archive) matched three unrelated catalogue newsletters on that handle alone.",
+  "_expect": "NOT_FOUND",
+  "name": "Invented Newsletterperson",
+  "urls": [
+   "https://zzzinventednewsletter.substack.com/archive"
+  ],
+  "_must_not_match": [
+   "landscape:"
+  ]
+ },
+ {
+  "_why": "The mirror: a substack that IS catalogued must still be found, so the fix must read the subdomain rather than simply dropping the handle.",
+  "_expect": "PRESENT",
+  "name": "Cameron R. Wolfe",
+  "urls": [
+   "https://cameronrwolfe.substack.com/archive"
+  ],
+  "_must_match": [
+   "deep-learning-focus"
+  ]
+ },
+ {
+  "_why": "huggingface.co/datasets/<user>/<name> reads `datasets` as the user, because the rule takes the first path segment and `datasets` is a namespace. Found 2026-09-15: Michael Mollel matched 11 unrelated research benchmarks on handle==huggingface:datasets.",
+  "_expect": "NOT_FOUND",
+  "name": "Invented Datasetperson",
+  "urls": [
+   "https://huggingface.co/datasets/zzzinventeduser/zzz-invented-set"
+  ],
+  "_must_not_match": [
+   "landscape:"
+  ]
+ },
+ {
+  "_why": "The mirror for Hugging Face: a real catalogued Space must still match.",
+  "_expect": "PRESENT",
+  "name": "Evaluation Guidebook",
+  "urls": [
+   "https://huggingface.co/spaces/OpenEvals/evaluation-guidebook"
+  ],
+  "_must_match": [
+   "landscape:"
+  ]
+ },
+ {
+  "_why": "Renamed rows keep the old name as '(formerly X)' so readers who still type X find them. The alias used to be 'formerly cipher', which nobody searches, so Cipher read as absent while ByteRover CLI sat in the catalogue.",
+  "_expect": "PRESENT",
+  "name": "Cipher",
+  "_must_match": [
+   "landscape:code-knowledge-maintenance:byterover-cli-formerly-cipher"
+  ]
+ },
+ {
+  "_why": "The same convention on a hub page title: 'Devin Desktop (formerly Windsurf)'.",
+  "_expect": "PRESENT",
+  "name": "Windsurf",
+  "_must_match": [
+   "docs:docs/tools/editors/devin-desktop.md"
+  ]
+ },
+ {
+  "_why": "'SWAYAM / NPTEL' is two names for one thing; each half is how somebody searches it.",
+  "_expect": "PRESENT",
+  "name": "NPTEL",
+  "_must_match": [
+   "docs:docs/learn/courses/career-and-regional/swayam-nptel.md"
+  ]
+ },
+ {
+  "_why": "Course platforms route every course through one path and put the identity in the query. url_key dropped the query on ordinary hosts, so this URL matched all four UC3M rows as the same page.",
+  "_expect": "PRESENT",
+  "name": "Zzqq Course Probe",
+  "urls": [
+   "https://ocw.uc3m.es/course/view.php?id=316"
+  ],
+  "_must_match": [
+   "landscape:university-class-materials:uc3m-nlp-aprendizaje-profundo"
+  ],
+  "_must_not_match": [
+   "uc3m-ocw-"
+  ]
+ },
+ {
+  "_why": "The negative control: an id the catalogue does not hold, on the same platform path, is not present — only the shared domain is mentioned.",
+  "_expect": "MENTIONED_ONLY",
+  "name": "Zzqq Course Probe",
+  "urls": [
+   "https://ocw.uc3m.es/course/view.php?id=99999"
+  ],
+  "_must_not_match": [
+   "landscape:"
+  ]
+ },
+ {
+  "_why": "Keeping the query must not make click-tracking parameters part of the identity: utm_*, fbclid, gclid and ref are dropped.",
+  "_expect": "PRESENT",
+  "name": "Zzqq Course Probe",
+  "urls": [
+   "https://ocw.uc3m.es/course/view.php?id=316&utm_source=newsletter&fbclid=abc123"
+  ],
+  "_must_match": [
+   "landscape:university-class-materials:uc3m-nlp-aprendizaje-profundo"
+  ]
+ },
+ {
+  "_why": "youtu.be/<id> is the share-button spelling of youtube.com/watch?v=<id>; the ?si= share token is not identity.",
+  "_expect": "PRESENT",
+  "name": "Zzqq Video Probe",
+  "urls": [
+   "https://youtu.be/6eBSHbLKuN0?si=zzqqshare"
+  ],
+  "_must_match": [
+   "landscape:single-lessons-and-material:mastering-claude-code-in-30-minutes"
+  ]
+ },
+ {
+  "_why": "m.youtube.com is the phone spelling of the same page.",
+  "_expect": "PRESENT",
+  "name": "Zzqq Video Probe",
+  "urls": [
+   "https://m.youtube.com/watch?v=6eBSHbLKuN0"
+  ],
+  "_must_match": [
+   "landscape:single-lessons-and-material:mastering-claude-code-in-30-minutes"
+  ]
+ },
+ {
+  "_why": "A clone URL names the repository it clones. With the .git kept, the repo key was docker/docker-agent.git and only the weak owner match survived.",
+  "_expect": "PRESENT",
+  "name": "Zzqq Repo Probe",
+  "urls": [
+   "https://github.com/docker/docker-agent.git"
+  ],
+  "_must_match": [
+   "landscape:agent-application-frameworks:docker-agent"
+  ]
+ },
+ {
+  "_why": "The negative control for the ' / ' split (2026-09-18). A slash INSIDE a parenthetical pairs other parties, not the record's own names: 'AI Skills Coalition (ITU / AI for Good)' is the coalition, not ITU. Splitting there made ITU a strong name alias of that page and turned NOT_FOUND into PRESENT; a seed-list review would have skipped ITU as already catalogued.",
+  "_expect_not": [
+   "PRESENT"
+  ],
+  "name": "ITU",
+  "_must_not_match": [
+   "ai-skills-coalition"
+  ]
+ },
+ {
+  "_why": "The same defect on a catalogue row: 'Fanar (QCRI / HBKU)' is Fanar, built by QCRI at HBKU. HBKU may be MENTIONED (Fanar's name carries it) but must never MATCH the Fanar row, and must not read as PRESENT.",
+  "_expect_not": [
+   "PRESENT"
+  ],
+  "name": "HBKU",
+  "_must_not_match": [
+   "fanar-qatar-arabic-ai-platform"
+  ]
+ },
+ {
+  "_why": "And on a course row: 'Building AI (University of Helsinki / MinnaLearn)' is a course, not its publisher.",
+  "_expect_not": [
+   "PRESENT"
+  ],
+  "name": "MinnaLearn",
+  "_must_not_match": [
+   "building-ai-university-of-helsinki-minnalearn"
+  ]
+ },
+ {
+  "_why": "The neighbour the fix must keep: a PERSON's parenthetical holds their own handles. 'Bo-Yi Wu 吳柏毅 (appleboy / 小惡魔)' answers to appleboy, which only the slash split inside the parenthetical provides.",
+  "_expect": "PRESENT_AS_PERSON_ONLY",
+  "name": "appleboy",
+  "_must_match": [
+   "people:bo-yi-wu"
+  ]
+ },
+ {
+  "_why": "Registry hit (fixture, since data/retired-ids.json may not exist): a candidate the Hub removed on purpose is RETIRED, not NOT_FOUND — reporting it absent sends somebody to re-add it without reading why it went.",
+  "_fixture_registry": {
+   "landscape": {
+    "qwixel-retired-fixture": {
+     "name": "Qwixel Retired Fixture",
+     "reason": "Fixture entry: the maker shut the product down.",
+     "removed": "2026-09-18"
+    }
+   }
+  },
+  "_expect": "RETIRED",
+  "name": "Qwixel Retired Fixture",
+  "_must_match": [
+   "registry:landscape:qwixel-retired-fixture"
+  ],
+  "_must_list_retired": [
+   "registry:landscape:qwixel-retired-fixture"
+  ]
+ },
+ {
+  "_why": "A registry entry never outranks a live row: if a live row IS the entity the verdict is PRESENT, with the retirement still listed under `retired`.",
+  "_fixture_registry": {
+   "landscape": {
+    "zzqq-docker-agent-old": {
+     "name": "Docker Agent",
+     "reason": "Fixture entry: an older record merged into the live row.",
+     "replacedBy": "docker-agent"
+    }
+   }
+  },
+  "_expect": "PRESENT",
+  "name": "Docker Agent",
+  "_must_match": [
+   "landscape:agent-application-frameworks:docker-agent"
+  ],
+  "_must_list_retired": [
+   "registry:landscape:zzqq-docker-agent-old"
+  ]
+ },
+ {
+  "_why": "The people half of the registry.",
+  "_fixture_registry": {
+   "people": {
+    "zzqq-retired-person": {
+     "name": "Zorblat Qwixelperson",
+     "reason": "Fixture entry: duplicate record merged."
+    }
+   }
+  },
+  "_expect": "RETIRED",
+  "name": "Zorblat Qwixelperson",
+  "_must_match": [
+   "registry:people:zzqq-retired-person"
+  ]
+ },
+ {
+  "_why": "On the watchlist but not catalogued (fixture, because the real watchlist changes monthly): known and waiting is not present.",
+  "_fixture_watchlist": [
+   {
+    "name": "Qwixel Watch Fixture Programme",
+    "url": "https://qwixel-watch-fixture.example/apply",
+    "next_check": "2026-10"
+   }
+  ],
+  "_expect": "TRACKED_ONLY",
+  "name": "Qwixel Watch Fixture Programme",
+  "urls": [
+   "https://qwixel-watch-fixture.example/apply"
+  ],
+  "_must_match": [
+   "watchlist:qwixel-watch-fixture-programme"
+  ]
+ },
+ {
+  "_fixture_registry": {
+   "landscape": {
+    "zzqq-qwixel-renamed": {
+     "name": "Qwixel Studio (formerly Zorpfix / Blamdex)",
+     "reason": "Fixture entry: a product renamed twice, both old names kept visible."
+    }
+   }
+  },
+  "_why": "The other neighbour: a parenthetical that announces a RENAME names this same record, so '(formerly Zorpfix / Blamdex)' is split and each old name finds it. Fixture, because no row in data/ carries a two-name rename today.",
+  "_expect": "RETIRED",
+  "name": "Blamdex",
+  "_must_match": [
+   "registry:landscape:zzqq-qwixel-renamed"
+  ]
+ },
+ {
+  "_fixture_registry": {
+   "landscape": {
+    "zzqq-qwixel-suite": {
+     "name": "Qwixel Suite (Zorpcorp / Blamlabs)",
+     "reason": "Fixture entry: a product named with the two companies behind it."
+    }
+   }
+  },
+  "_why": "Its mirror, with no rename prefix: the parenthetical names the companies behind the product, so 'Blamlabs' must not be a name match for it. The name still appears in the entry's text, so the honest verdict is MENTIONED_ONLY.",
+  "_expect": "MENTIONED_ONLY",
+  "name": "Blamlabs",
+  "_must_not_match": [
+   "registry:landscape:zzqq-qwixel-suite"
+  ]
+ },
+ {
+  "_fixture_registry": {
+   "landscape": {
+    "zzqq-qwixel-beta-suite": {
+     "name": "Qwixel Suite (beta) (Zorpcorp / Blamlabs)",
+     "reason": "Fixture entry: a product named with its release stage and the two companies behind it."
+    }
+   }
+  },
+  "_why": "The same companies in a SECOND parenthetical (2026-09-18). The rule was applied to the first parenthetical only; the text after it was split on its slashes as if it were top-level, so '(Zorpcorp / Blamlabs)' became the aliases 'zorpcorp' and 'blamlabs' and this read RETIRED. The real shape is 'Fanar (Arabic LLM) (QCRI / HBKU)', which gave 'qcri' and 'hbku'.",
+  "_expect": "MENTIONED_ONLY",
+  "name": "Blamlabs",
+  "_must_not_match": [
+   "registry:landscape:zzqq-qwixel-beta-suite"
+  ]
+ },
+ {
+  "_fixture_registry": {
+   "landscape": {
+    "zzqq-qwixel-beta-renamed": {
+     "name": "Qwixel Suite (beta) (formerly Zorpworks / Blamware)",
+     "reason": "Fixture entry: a renamed product whose old names sit in its second parenthetical."
+    }
+   }
+  },
+  "_why": "The neighbour the fix must honour: a RENAME in a second parenthetical names this record, so each old name finds it. Before 2026-09-18 the tail split gave 'formerly zorpworks', which nobody types, and Zorpworks read as absent.",
+  "_expect": "RETIRED",
+  "name": "Zorpworks",
+  "_must_match": [
+   "registry:landscape:zzqq-qwixel-beta-renamed"
+  ]
+ },
+ {
+  "_fixture_registry": {
+   "people": {
+    "zzqq-two-parentheticals": {
+     "name": "Zorblat Twohandle (zbt) (zorbhandle / 小惡魔夫)",
+     "reason": "Fixture entry: a person whose handles sit in a second parenthetical."
+    }
+   }
+  },
+  "_why": "And the person half: a People record's parentheticals hold the person's own handles, the second as much as the first, so 'zorbhandle' must still find it once the tail stops splitting across parentheses.",
+  "_expect": "RETIRED",
+  "name": "zorbhandle",
+  "_must_match": [
+   "registry:people:zzqq-two-parentheticals"
+  ]
+ },
+ {
+  "_why": "A tombstone (status \"retired\") is a row on no reader-facing surface. Until 2026-09-19 the landscape plane indexed it like any other row, so a query equal to its id answered PRESENT — the green light this matcher exists to refuse. The registry entry answers RETIRED and quotes the reason.",
+  "_expect": "RETIRED",
+  "name": "Rwaq",
+  "_must_not_match": [
+   "landscape:learning-platforms:rwaq"
+  ],
+  "_must_list_retired": [
+   "registry:landscape:rwaq"
+  ]
+ },
+ {
+  "_why": "An invented course named with a publisher in parentheses, as CONTRIBUTING asks. \"(DeepLearning.AI)\" is shared by a dozen rows; until 2026-11-01 the qualifier was an alias, so a new row named this way matched every one of them as a hard duplicate (first_qualifier(), drop_shared_qualifiers()). Invented so that no real addition can change the answer.",
+  "_expect_not": [
+   "PRESENT"
+  ],
+  "name": "Zqxv Prompting Workshop (DeepLearning.AI)"
+ },
+ {
+  "_why": "An invented event with a year in parentheses. As an alias, \"(2026)\" matched unrelated 2026 rows as hard duplicates (EDITION_ONLY).",
+  "_expect_not": [
+   "PRESENT"
+  ],
+  "name": "Zqxv Agent Hackathon (2026)"
+ },
+ {
+  "_why": "Positive control for the two above: a row named with a shared publisher qualifier is still found by its whole name.",
+  "_expect": "PRESENT",
+  "name": "The Batch (DeepLearning.AI)"
+ }
+]

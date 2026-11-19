@@ -1,0 +1,30 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-19-verify-kmooc-konyang-generative-ai-api",
+  "title": "K-MOOC generative-AI API course: enrolment still runs until 30 November 2026",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The K-MOOC course page, which backs the row's date and every fact, was re-read today. It still reads \"수강신청기간 : 2026년 2월 19일 ~ 2026년 11월 30일\" and \"강좌운영기간 : 2026년 2월 19일 ~ 2026년 12월 31일\", and the course card still shows 7 weeks (주차 7 주), 학습인정시간 21시간 00분, 이수 기준 \"전체 80% 이상 수강 및 종합 평가 70점 이상\", 이수증 발급, 난이도 전공기초 and 강좌언어 한국어(ko), with the CLOVA and Papago labs in the syllabus. The cost page (okep.moe.go.kr) was not re-read, so its date stays.",
+  "tasks": [
+    "closing-soon:kmooc-konyang-generative-ai-api"
+  ],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "kmooc-konyang-generative-ai-api",
+      "checked": "2026-11-19",
+      "urls": [
+        "https://www.kmooc.kr/view/course/detail/18103"
+      ],
+      "quotes": [
+        {
+          "url": "https://www.kmooc.kr/view/course/detail/18103",
+          "quote": "수강신청기간 : 2026년 2월 19일 ~ 2026년 11월 30일"
+        }
+      ]
+    }
+  ]
+}

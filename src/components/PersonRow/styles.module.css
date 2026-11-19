@@ -1,0 +1,832 @@
+/* One row for a person (src/components/PersonRow). What it shows follows
+   the width it is given, not the window: the queries below read the
+   container named person-row, which is the list the rows fill (/people's
+   .listBody) or, on the Faces wall, the cell itself. */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------ face */
+
+.face,
+.monogram {
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--face-size, 40px);
+  height: var(--face-size, 40px);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--hub-surface);
+  /* A hairline ring, as GitHub draws avatars: a light photo keeps its edge
+     on a white page and a dark one on a dark page. */
+  box-shadow: 0 0 0 1px var(--hub-border-muted);
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hub-border);
+  box-shadow: none;
+  background: var(--face-bg, var(--hub-accent-muted));
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1;
+  overflow: hidden;
+}
+
+.monogram[data-face-small] {
+  font-size: var(--hub-type-micro);
+}
+
+/* ------------------------------------------------------------------- row */
+
+.item {
+  --row-pad: var(--hub-space-4);
+  --row-actions: 20.5rem;
+  position: relative;
+  margin: 0;
+  border-top: 1px solid var(--hub-border-muted);
+  list-style: none;
+}
+
+.item:first-child {
+  border-top: 0;
+}
+
+.row {
+  display: block;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) minmax(0, 14rem) var(--row-actions) 16px;
+  grid-template-areas:
+    'face who facts actions chevron'
+    'face line line line line';
+  column-gap: var(--hub-space-3);
+  row-gap: 0;
+  align-items: center;
+  padding: var(--hub-space-2) var(--row-pad);
+  color: var(--ifm-font-color-base);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.head::-webkit-details-marker {
+  display: none;
+}
+
+.item:hover > .row > .head,
+.item[data-open] > .row > .head {
+  background: var(--hub-surface);
+}
+
+.head:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.faceSlot {
+  grid-area: face;
+  align-self: start;
+}
+
+.who {
+  grid-area: who;
+  min-width: 0;
+  min-height: 1.75rem;
+  padding-block: 2px;
+  line-height: var(--hub-leading-snug);
+  overflow-wrap: anywhere;
+}
+
+/* A name in body ink opens something in place (the ledger). */
+.name {
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* The space before it in the markup is the gap: a tag that wraps starts
+   flush with the name. */
+.kind {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-micro);
+  white-space: nowrap;
+}
+
+.facts {
+  grid-area: facts;
+  min-width: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: var(--hub-leading-snug);
+}
+
+.factPlatform {
+  display: none;
+}
+
+.facts > span:not(.factPlatform) ~ span::before {
+  content: '·';
+  margin-inline: 0.4em;
+}
+
+.line {
+  grid-area: line;
+  min-width: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+  line-height: var(--hub-leading-snug);
+  overflow-wrap: anywhere;
+}
+
+/* The editor's reason is body ink: it is the sentence the row is there for. */
+.reason {
+  color: var(--ifm-font-color-base);
+}
+
+.lineLead {
+  color: var(--hub-muted-text);
+}
+
+.line mark {
+  padding: 0 1px;
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-highlight-bg);
+  color: var(--ifm-font-color-base);
+}
+
+/* The query matched inside this word ("rust" in "trust"): the word, quietly. */
+.line mark[data-partial] {
+  padding: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+.chevron {
+  grid-area: chevron;
+  width: 16px;
+  height: 16px;
+  background-color: var(--hub-muted-text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: transform var(--hub-motion-base) var(--hub-ease);
+}
+
+.row[open] .chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------------------------------------------------------------- actions */
+
+/* Outside the <summary> (a link in a disclosure's button is a button in a
+   button), laid over the column the head keeps empty for it. Its height
+   follows the text, so it never spills into the name at large text sizes. */
+.actions {
+  position: absolute;
+  top: var(--hub-space-2);
+  inset-inline-end: calc(var(--row-pad) + 16px + var(--hub-space-3));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  width: var(--row-actions);
+  min-height: 1.75rem;
+}
+
+/* The open row's body starts with the same links, named. */
+.item[data-open] > .actions {
+  display: none;
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--hub-radius-sm);
+  color: var(--hub-muted-text);
+  transition: color var(--hub-motion-fast) var(--hub-ease), background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+/* Four other accounts at most beside the name, so the follow link keeps its
+   words whole; the open row lists every account. */
+.mark:nth-child(n + 5) {
+  display: none;
+}
+
+.mark:hover {
+  background: var(--hub-surface-muted);
+  color: var(--ifm-font-color-base);
+}
+
+.follow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 1.75rem;
+  margin-inline-start: var(--hub-space-2);
+  padding: 2px var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1;
+  text-decoration: none;
+  transition: border-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.follow:hover {
+  border-color: var(--hub-control-border);
+  color: var(--ifm-font-color-base);
+  text-decoration: underline;
+}
+
+/* Never cut off: followText keeps the words short enough for one line. */
+.followWords {
+  white-space: nowrap;
+}
+
+.mark:focus-visible,
+.follow:focus-visible,
+.followMain:focus-visible,
+.linkChip:focus-visible,
+.chip:focus-visible,
+.retry:focus-visible,
+.nameLink:focus-visible,
+.body a:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------- body */
+
+.body {
+  padding: var(--hub-space-1) var(--row-pad) var(--hub-space-4) calc(var(--row-pad) + 40px + var(--hub-space-3));
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.body:focus {
+  outline: none;
+}
+
+.body p {
+  margin: 0;
+}
+
+.sheetHead {
+  display: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hub-space-2);
+  margin: 0 0 var(--hub-space-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* The one filled button a view has: where to follow this person. */
+.followMain {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: var(--hub-space-1) var(--hub-space-3);
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: var(--hub-radius-sm);
+  background: var(--ifm-color-primary);
+  color: var(--hub-on-primary);
+  font-weight: var(--hub-weight-strong);
+  text-decoration: none;
+}
+
+.followMain:hover {
+  color: var(--hub-on-primary);
+  text-decoration: underline;
+}
+
+.followMain .followWords {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.linkChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hub-space-2);
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: var(--hub-space-1) var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.linkChip:hover {
+  border-color: var(--hub-control-border);
+  color: var(--ifm-font-color-base);
+  text-decoration: underline;
+}
+
+.bodyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  gap: var(--hub-space-4) var(--hub-space-6);
+  align-items: start;
+}
+
+.bodyMain,
+.bodyAside {
+  display: grid;
+  gap: var(--hub-space-3);
+  min-width: 0;
+}
+
+.bodyMain {
+  max-width: 44rem;
+}
+
+.bodyRole {
+  color: var(--hub-muted-text);
+}
+
+.publishes {
+  overflow-wrap: anywhere;
+}
+
+.note {
+  padding-inline-start: var(--hub-space-3);
+  border-inline-start: 3px solid var(--ifm-color-warning-dark);
+  color: var(--hub-muted-text);
+}
+
+/* A recommendation: the ledger's primary stripe. */
+.claim {
+  padding-inline-start: var(--hub-space-3);
+  border-inline-start: 3px solid var(--ifm-color-primary);
+}
+
+.claimDate {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  white-space: nowrap;
+}
+
+.label {
+  margin: 0 0 var(--hub-space-1);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-micro);
+  font-weight: var(--hub-weight-strong);
+  letter-spacing: 0.02em;
+}
+
+.record:focus {
+  outline: none;
+}
+
+.evidenceList {
+  display: grid;
+  gap: var(--hub-space-2);
+  margin: 0;
+  padding: 0 0 0 var(--hub-space-4);
+  border-inline-start: 2px solid var(--hub-border);
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.loading {
+  color: var(--hub-muted-text);
+}
+
+.retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-link-color);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.plainList {
+  display: grid;
+  gap: var(--hub-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiet {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hub-space-1) var(--hub-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hub-space-2);
+  padding: 2px var(--hub-space-2);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-type-meta);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--hub-control-border);
+  color: var(--ifm-font-color-base);
+  text-decoration: underline;
+}
+
+.chipCount {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.similar .label {
+  margin: 0;
+}
+
+.checked {
+  margin-top: var(--hub-space-3) !important;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+}
+
+.evidenceLink {
+  font-size: var(--hub-type-meta);
+}
+
+/* ----------------------------------------------------- narrower containers */
+
+/* In rem, so twice the text is the same as half the width. Under 880px at
+   the default size the facts take a line of their own and the other
+   accounts wait in the open row: the follow link stays. */
+/* 55–64rem (a laptop's list, about 880–1020px): the name keeps its kind
+   tag on one line. The language column and the actions give up width, and
+   three other accounts show instead of four. */
+@container person-row (55rem <= width < 64rem) {
+  .head {
+    --row-actions: 17rem;
+    grid-template-columns: 40px minmax(0, 1fr) minmax(0, 13rem) var(--row-actions) 16px;
+  }
+
+  .actions {
+    --row-actions: 17rem;
+  }
+
+  .mark:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* Narrower than 55rem, still wider than a phone: two lines, as wide rows
+   have. The language follows the name and kind on the first line; who they
+   are takes the second. */
+@container person-row (35rem <= width < 55rem) {
+  /* After the kind tag, in the same muted ink: a dot says where one ends.
+     It belongs to the first language, so the two stay on the line together. */
+  .item:not(.compact) .facts > .factPlatform + span::before {
+    content: '·';
+    margin-inline: 0 0.4em;
+  }
+
+  /* The column gap stands in for the space before the dot: the same 0.4em
+     on both sides of it, as between the facts. */
+  .item:not(.compact) .facts {
+    margin-inline-start: calc(0.4em - var(--hub-space-3));
+  }
+}
+
+/* 35–64rem: the facts keep to one line. The first language always shows
+   (shortened only if it alone is too long); each later language and the
+   region is whole or not shown (it wraps onto a second line that is cut
+   off), so the row never grows for a region. The open row and the sheet
+   print them all. */
+@container person-row (35rem <= width < 64rem) {
+  .item:not(.compact) .facts {
+    display: flex;
+    flex-wrap: wrap;
+    height: 1lh;
+    overflow: hidden;
+  }
+
+  .item:not(.compact) .facts > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@container person-row (width < 55rem) {
+  .head {
+    --row-actions: 13.5rem;
+    grid-template-columns: 40px minmax(0, max-content) minmax(4rem, 1fr) var(--row-actions) 16px;
+    grid-template-areas:
+      'face who facts actions chevron'
+      'face line line line line';
+  }
+
+  .actions {
+    --row-actions: 13.5rem;
+  }
+
+  .mark {
+    display: none;
+  }
+
+  .bodyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A phone: the face, the name, who they are in two lines, and where and in
+   what language. A tap opens the sheet, which holds every link. */
+@container person-row (width < 35rem) {
+  .head {
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-areas:
+      'face who'
+      'face line'
+      'face facts';
+    padding-block: var(--hub-space-3);
+  }
+
+  .who {
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  .line[data-row-role] {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .factPlatform {
+    display: inline;
+  }
+
+  .facts > span + span::before {
+    content: '·';
+    margin-inline: 0.4em;
+  }
+
+  .factRegion,
+  .chevron,
+  .actions {
+    display: none;
+  }
+
+  .body {
+    padding-inline-start: var(--row-pad);
+  }
+}
+
+/* ------------------------------------------------- the phone's bottom sheet */
+
+/* MobileMapSheet moves the open row's body to the top layer and sets
+   [data-map-sheet] on it; its own stylesheet gives the box. This is the
+   header (the person's name, Close) and the follow button's full width. */
+:global([data-map-sheet]) .sheetHead {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hub-space-3);
+  margin: 0 calc(-1 * var(--hub-space-4)) var(--hub-space-3);
+  padding: var(--hub-space-2) var(--hub-space-3) var(--hub-space-2) var(--hub-space-4);
+  border-bottom: 1px solid var(--hub-border);
+  background: var(--hub-page-bg);
+}
+
+.sheetName {
+  min-width: 0;
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: var(--hub-leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.sheetHead button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--hub-space-2);
+  min-height: 44px;
+  padding: var(--hub-space-1) var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-weight: var(--hub-weight-strong);
+  cursor: pointer;
+}
+
+:global([data-map-sheet]) .links > li:first-child {
+  flex: 1 0 100%;
+}
+
+:global([data-map-sheet]) .followMain {
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+}
+
+:global([data-map-sheet]) .linkChip {
+  min-height: 44px;
+}
+
+:global([data-map-sheet]) .chip {
+  min-height: 44px;
+  padding-inline: var(--hub-space-3);
+}
+
+/* ---------------------------------------------------------------- compact */
+
+.compact .head {
+  grid-template-columns: 40px minmax(0, 1fr) minmax(0, 13rem) var(--row-actions);
+  grid-template-areas:
+    'face who facts actions'
+    'face line line line';
+  --row-actions: 13.5rem;
+  cursor: default;
+}
+
+.compact:hover > .head {
+  background: none;
+}
+
+.compact .actions {
+  --row-actions: 13.5rem;
+  inset-inline-end: var(--row-pad);
+}
+
+/* A name in primary navigates (the ledger). */
+.nameLink {
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+}
+
+@container person-row (width < 55rem) {
+  .compact .head {
+    grid-template-columns: 40px minmax(0, 1fr) var(--row-actions);
+    grid-template-areas:
+      'face who actions'
+      'face line line'
+      'face facts facts';
+  }
+}
+
+@container person-row (width < 35rem) {
+  .compact .head {
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-areas:
+      'face who'
+      'face line'
+      'face facts';
+  }
+}
+
+@media (pointer: coarse) {
+  .follow,
+  .mark {
+    min-height: 44px;
+  }
+
+  .mark {
+    min-width: 44px;
+  }
+
+  .actions {
+    top: 0;
+    min-height: 44px;
+  }
+
+  .retry {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .head,
+  .chevron,
+  .mark,
+  .follow {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ faces */
+
+/* The list's "Faces" view (a list marked data-faces-list inside
+   [data-person-view='faces']): the same rows as a wall of faces with their
+   names, the one view that shows the directory as a crowd of people. A
+   pressed face opens as a full row across the wall. */
+/* A cell is narrower than the list: it is its own container, so the
+   queries above give it the narrowest row's rules. */
+:global([data-person-view='faces'] [data-faces-list]) > .item {
+  container: person-row / inline-size;
+}
+
+:global([data-person-view='faces'] [data-faces-list]) > .item:not([data-open]) {
+  border-top: 0;
+}
+
+:global([data-person-view='faces'] [data-faces-list]) > .item:not([data-open]) > .row > .head {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'face'
+    'who';
+  justify-items: center;
+  row-gap: var(--hub-space-2);
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--hub-space-3) var(--hub-space-2);
+  text-align: center;
+}
+
+:global([data-person-view='faces'] [data-faces-list]) > .item:not([data-open]) .faceSlot {
+  align-self: center;
+}
+
+:global([data-person-view='faces'] [data-faces-list]) > .item:not([data-open]) .faceSlot > .face,
+:global([data-person-view='faces'] [data-faces-list]) > .item:not([data-open]) .faceSlot > .monogram {
+  width: 56px;
+  height: 56px;
+  font-size: var(--hub-type-body);
+}
+
+:global([data-person-view='faces'] [data-faces-list]) > .item:not([data-open]) .who {
+  display: -webkit-box;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+:global([data-person-view='faces'] [data-faces-list]) > .item:not([data-open]) .name {
+  font-size: var(--hub-type-meta);
+}
+
+:global([data-person-view='faces'] [data-faces-list]) > .item:not([data-open]) :is(.kind, .facts, .line, .chevron),
+:global([data-person-view='faces'] [data-faces-list]) > .item:not([data-open]) > .actions {
+  display: none;
+}
+
+:global([data-person-view='faces'] [data-faces-list]) > .item[data-open] {
+  grid-column: 1 / -1;
+  border-block: 1px solid var(--hub-border-muted);
+}

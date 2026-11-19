@@ -1,0 +1,1036 @@
+/* /closing-soon. Only the site's own tokens (src/css/custom.css), so both
+   themes come from the same declarations and a reader without JavaScript gets
+   the light values. Contrast of every text pairing here, measured 2026-10-17
+   in Chromium on the built page, each colour composited over what is under it
+   (light / dark):
+     body text on a day                  15.8:1 / 16.0:1
+     muted text on a day                  6.1:1 /  6.5:1
+     links (names, actions, Details)      5.2:1 /  6.1:1
+     muted text on a leaf                 5.7:1 /  5.9:1
+     muted text on the soon leaf          5.7:1 /  5.4:1
+     a passed day's muted text            5.7:1 /  5.9:1
+     eyebrow (--land-opps-ink)            5.1:1 /  8.9:1 on the header band
+     lead on the header band              5.7:1 /  5.9:1
+     chip text, off                      15.8:1 / 16.0:1
+     chip text, on (--hub-selected-ink)  ~7:1 /  ~8:1 (round 2: the tint)
+   In light, --ifm-background-color is transparent (Infima), so a "page
+   background" here is whatever the block sits on. Graphics carrying meaning
+   are borders on controls (--hub-control-border: 4.3:1 light and 3.8:1 dark
+   at worst against either side, above SC 1.4.11's 3:1); the leaf's coloured
+   top edge is decoration, and "Closes today" says in words what the soon
+   leaf's warning surface says. */
+
+.main {
+  background: var(--ifm-background-color);
+}
+
+/* The header is the site's PageHeader now (round 2); this is its facts line:
+   the day of our last update and the calendar file for every date. Each
+   fact wraps within itself only when it must (200% text on a phone). */
+.headerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+}
+
+.headerMeta a {
+  font-weight: var(--hub-weight-strong);
+}
+
+/* ------------------------------------------------------------- controls */
+
+.controls {
+  margin: 1.25rem 0 0.25rem;
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.5rem;
+}
+
+/* No control until it works, as the maps' Show switch: before hydration a
+   tap on a chip was lost and a country chosen in the select was reset to
+   "Any country" at hydration, under a list that looked filtered and was not
+   (weight judge, W3: a 1.3-1.7 s window at 4x CPU, longer on a cheap phone).
+   The row keeps its space, so nothing moves when it appears. Without
+   JavaScript the <noscript> rule above hides it outright. /new shares it.
+   "For [group] in [country]" above it waits the same way (review 2 moved
+   it out of the row; its own noscript rule hides it without JavaScript). */
+:global(html:not([data-has-hydrated='true'])) .filterRow,
+:global(html:not([data-has-hydrated='true'])) .profileRow {
+  visibility: hidden;
+}
+
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Closing soon's own controls (not /new's, which shares .filterRow).
+
+   ROUND 2 (2026-10-27): beside the list from the site's laptop breakpoint, a
+   column of kinds over "Your country", the Navigator's side column in the
+   same place, so the pillar's two finders share one shape (SITE-REVIEW items
+   11, 12). The kinds there are a list, each name with its count at the end
+   and the chosen one marked by GitHub's short blue bar, as People's subjects
+   are. Sticky, so the filters stay under the hand down an 18-screen list.
+
+   On a phone and a tablet the six kinds WRAP, every one in view (SITE-REVIEW
+   item 13, convention 8). Until now they were one sideways row that bled off
+   the right edge, and a phone met "Course…" cut mid-word with nothing to say
+   there was more. Three rows at 390px. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.listPane {
+  min-width: 0;
+}
+
+/* "For [group] in [country]" spans the columns, under the header, as on the
+   Navigator (review 2, 2026-11-12). */
+.profileRow {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+@media (min-width: 997px) {
+  /* 18.5rem (296px, Primer's large pane): the pillar's ONE side-column
+     width, the Navigator's too (opportunity-navigator.module.css .layout),
+     and /new's, which shares this layout. At 15.5rem here the list started
+     48px left of the Navigator's, so it jumped when a reader switched tabs
+     in the local nav under a header that stayed put (round 2 refinement,
+     critique fix 8). */
+  .layout {
+    grid-template-columns: 18.5rem minmax(0, 1fr);
+    gap: 0 2.5rem;
+    align-items: start;
+    container: closing-layout / inline-size;
+  }
+
+  .side {
+    position: sticky;
+    top: calc(var(--ifm-navbar-height) + 1rem);
+  }
+
+  .side.controls {
+    margin-top: 0;
+  }
+
+  .closingFilters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+
+  .closingFilters .kinds {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+
+  .closingFilters .kinds > .chip,
+  .closingFilters .kinds > .chipOn {
+    position: relative;
+    justify-content: space-between;
+    min-height: 36px;
+    padding: 0.35rem 0.6rem 0.35rem 0.75rem;
+    border: 0;
+    border-radius: var(--hub-radius-sm);
+    background: transparent;
+    color: var(--ifm-font-color-base);
+    font-weight: var(--hub-weight-regular);
+    text-align: start;
+  }
+
+  .closingFilters .kinds > .chip:hover {
+    background: var(--hub-surface-muted);
+  }
+
+  .closingFilters .kinds > .chipOn {
+    background: var(--hub-surface-muted);
+    box-shadow: none;
+    color: var(--ifm-font-color-base);
+    font-weight: var(--hub-weight-strong);
+  }
+
+  .closingFilters .kinds > .chipOn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -0.5rem;
+    width: 4px;
+    height: 24px;
+    border-radius: var(--hub-radius-sm);
+    background: var(--ifm-color-primary);
+    transform: translateY(-50%);
+  }
+
+  .closingFilters .kinds > .chipOn:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* Primer's Counter at the end of the row. */
+  .closingFilters .kinds .chipCount {
+    min-width: 1.5rem;
+    padding: 0 6px;
+    border-radius: var(--hub-radius-pill);
+    background: var(--hub-border-muted);
+    color: var(--ifm-font-color-base);
+    font-size: var(--hub-type-micro);
+    font-weight: var(--hub-weight-strong);
+    line-height: 18px;
+    text-align: center;
+  }
+
+  /* The status line opens the list column, level with the filters' top. */
+  .listPane > .status:first-child {
+    margin-top: 0;
+  }
+}
+
+/* The list keeps at least 28rem beside the side column, or the two stack
+   as on a tablet. At normal text that never happens (the layout is 949px
+   or wider, the floor 784px). At 200% text on a 1024 laptop the side took
+   592px and left the day rows 8px, one letter a line, and the page ran to
+   1119px (round 4c). */
+@container closing-layout (max-width: 49rem) {
+  .layout > .side,
+  .layout > .listPane {
+    grid-column: 1 / -1;
+  }
+
+  .layout > .side {
+    position: static;
+  }
+
+  .listPane > .status:first-child {
+    margin-top: 1rem;
+  }
+}
+
+/* Closing soon's filters sit in the FilterDrawer's row (round 2
+   refinement): the whole row's width at every size, so the side column's
+   list and the tablet's wrapping chips keep the width they had. */
+.closingFilters {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+/* A coarse pointer keeps 44px rows even in the side column. */
+@media (min-width: 997px) and (pointer: coarse) {
+  .closingFilters .kinds > .chip,
+  .closingFilters .kinds > .chipOn {
+    min-height: 44px;
+  }
+}
+
+.chip,
+.chipOn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-type-small);
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--ifm-color-primary);
+  background: var(--hub-accent-muted);
+}
+
+/* The chosen kind wears the site's "selected" tint, as People's subjects and
+   the maps' switches do — not the solid blue of the one primary button, which
+   made a filter read as a call to action (SITE-REVIEW item 18). */
+.chipOn {
+  border-color: var(--hub-selected-border);
+  background: var(--hub-selected-bg);
+  color: var(--hub-selected-ink);
+  box-shadow: inset 0 0 0 1px var(--hub-selected-border);
+  font-weight: var(--hub-weight-strong);
+}
+
+.chip:focus-visible,
+.chipOn:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.chipCount {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--hub-weight-strong);
+}
+
+.chip .chipCount {
+  color: var(--hub-muted-text);
+}
+
+.status {
+  margin: 1rem 0 0;
+}
+
+.status strong {
+  font-weight: var(--hub-weight-strong);
+}
+
+.noscript {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-warning-surface);
+  color: var(--ifm-font-color-base);
+}
+
+/* --------------------------------------------------------------- groups */
+
+.group {
+  padding: 1.75rem 0 0.25rem;
+}
+
+.groupTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.65rem;
+  margin: 0 0 0.85rem;
+  font-size: var(--hub-type-section);
+}
+
+.groupRange,
+.groupCount {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+}
+
+.groupNote {
+  max-width: 44rem;
+  margin: -0.35rem 0 0.85rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+}
+
+.monthTitle {
+  margin: 1.25rem 0 0.6rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-body);
+}
+
+.monthTitle:first-child {
+  margin-top: 0;
+}
+
+.empty {
+  margin: 0 0 0.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  color: var(--hub-muted-text);
+}
+
+/* ----------------------------------------------------------------- rows */
+
+/* An agenda: one block per day, its leaf on the left and its windows beside
+   it, as a paper diary or a phone calendar's agenda view lays them out. */
+.days {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One ruled block per day, its leaf on the left (whole-site round,
+   2026-11-11: a bordered card per day, 12px apart, read as a stack of
+   cards; the ledger draws lists with hairlines). */
+.day {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--hub-space-4);
+  padding: var(--hub-space-3) 0;
+  border-top: 1px solid var(--hub-border-muted);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+}
+
+.day:first-child {
+  border-top-color: var(--hub-border);
+}
+
+.dayPassed .row {
+  color: var(--hub-muted-text);
+}
+
+/* The calendar leaf: weekday, day, month — what a wall calendar shows. Sticky
+   inside its day, under the navbar, so a day of ten windows keeps its date in
+   view while a reader scrolls through them. */
+.leaf {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + var(--hub-space-3));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: start;
+  padding: var(--hub-space-1) var(--hub-space-1) var(--hub-space-2);
+  border: 1px solid var(--hub-border);
+  border-top: 4px solid var(--land-opps-accent);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-surface);
+  line-height: 1.15;
+  text-align: center;
+}
+
+/* The warning tint laid over an opaque surface: in dark mode the tint is
+   15% amber, so the sticky leaf let the rows scrolling under it show
+   through ("TUE 27 Oct" over NCWIT's text, round 4). Light is unchanged
+   (#fff8c5 is opaque). */
+.leafSoon {
+  background: linear-gradient(var(--hub-warning-surface), var(--hub-warning-surface)), var(--hub-surface);
+}
+
+.dayPassed .leaf {
+  border-top-color: var(--hub-control-border);
+  background: var(--ifm-background-color);
+}
+
+.leafDay,
+.leafMonth {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-micro);
+  font-weight: var(--hub-weight-strong);
+}
+
+.leafDay {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.leafNumber {
+  margin: 0.05rem 0;
+  font-size: var(--hub-type-section);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--hub-weight-strong);
+}
+
+.dayRows {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The compact row: the name and its date words on one line, what it gives,
+   then cost · who · where · checked and the calendar, Details and the
+   official page. About 84px on a laptop (it was 158px). */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--hub-space-4);
+  align-items: baseline;
+  min-width: 0;
+}
+
+/* A hairline between two windows of the same day. */
+.row + .row {
+  margin-top: var(--hub-space-3);
+  padding-top: var(--hub-space-3);
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.row > p {
+  margin: 0;
+}
+
+.row > .name {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* A name in primary navigates (ledger): our page on it, with every source. */
+.row > .name a {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.row > .name a:hover {
+  text-decoration: underline;
+}
+
+.row > .when {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  max-width: 13rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+  text-align: right;
+}
+
+.when strong {
+  color: var(--ifm-font-color-base);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* Under 14 days, or the day itself: the attention ink. */
+.whenSoon strong {
+  color: #9a6700;
+}
+
+:global([data-theme='dark']) .whenSoon strong {
+  color: #d29922;
+}
+
+/* A cohort's start is not a deadline: plain ink, never the attention. */
+.whenStarts strong {
+  color: var(--hub-muted-text);
+}
+
+/* "— check the closing time on its page", under "Closes today" in the
+   date column. */
+.todayHint {
+  display: block;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  text-wrap: balance;
+}
+
+.aoe {
+  color: var(--hub-muted-text);
+}
+
+.named {
+  display: inline-block;
+  margin-left: var(--hub-space-2);
+  padding: 0 var(--hub-space-2);
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-accent-muted);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-micro);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* What it gives and an earlier closing sit under the name, beside the date
+   words; the facts and links take the row's width. */
+.row > .get,
+.row > .earlier {
+  grid-column: 1;
+}
+
+.row > .meta {
+  grid-column: 1 / -1;
+}
+
+/* What it gives: two lines for the eye; the record's full words are in the
+   DOM and on our page. */
+.row > .get {
+  display: -webkit-box;
+  margin-top: var(--hub-space-1);
+  overflow: hidden;
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.dayPassed .row > .get {
+  color: var(--hub-muted-text);
+}
+
+/* An earlier closing the note names (C1): a limit / date, so the attention
+   stripe (ledger). */
+.row > .earlier {
+  margin-top: var(--hub-space-1);
+  padding-left: var(--hub-space-2);
+  border-left: 3px solid var(--land-opps-accent);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.row > .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hub-space-1) var(--hub-space-4);
+  margin-top: var(--hub-space-1);
+  font-size: var(--hub-type-small);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--hub-space-3);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+}
+
+.unstated {
+  font-style: italic;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--hub-space-4);
+}
+
+/* Each action is at least 24px tall, the target size axe checks (SC 2.5.8). */
+.actions > a,
+.more > summary {
+  display: inline-block;
+  padding: var(--hub-space-1) 0;
+}
+
+.actions a {
+  text-decoration: none;
+}
+
+.actions a:hover,
+.more > summary:hover {
+  text-decoration: underline;
+}
+
+.official {
+  font-weight: var(--hub-weight-strong);
+}
+
+.officialIcon {
+  display: inline-block;
+  margin-left: 0.15em;
+  vertical-align: -0.2em;
+}
+
+.more > summary {
+  color: var(--ifm-link-color);
+  cursor: pointer;
+  list-style: none;
+}
+
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more > summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Open, the note takes the row's whole width under the links; the official
+   page stays on the links' line. */
+.more[open] {
+  order: 3;
+  flex-basis: 100%;
+}
+
+.note {
+  margin: var(--hub-space-1) 0 var(--hub-space-2);
+  padding: var(--hub-space-2) var(--hub-space-3);
+  border-left: 3px solid var(--hub-border);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  line-height: 1.5;
+}
+
+.note > p {
+  margin: 0;
+}
+
+.note > p + p {
+  margin-top: var(--hub-space-2);
+}
+
+.shelf {
+  color: var(--hub-muted-text);
+}
+
+@media (pointer: coarse) {
+  .actions > a,
+  .more > summary {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* --------------------------------------------------------- week strip */
+
+/* Twelve weeks and "Later", one cell each: its first day, how many dates,
+   a bar. A sideways row of chips on a phone; from 768px every cell in view,
+   one row where the list has room for thirteen 3.5rem cells and two rows of
+   seven where it does not (review round 1: beside the side column at 1024px
+   the row ran past the edge and cut "20 Ja" with no sign it scrolled). */
+.strip {
+  margin: var(--hub-space-4) 0 0;
+  container: strip / inline-size;
+}
+
+.stripWeeks {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--hub-space-1);
+  margin: 0;
+  padding: 0 0 var(--hub-space-1);
+  list-style: none;
+}
+
+@container strip (min-width: 49rem) {
+  .stripWeeks {
+    /* "This week" is the one label wider than a date: its cell takes its
+       width, the twelve others share the rest (review 2: it overflowed its
+       cell by 10px at 1280–1440). */
+    grid-template-columns: max-content repeat(12, minmax(0, 1fr));
+  }
+}
+
+.stripCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-height: 44px;
+  padding: var(--hub-space-1) var(--hub-space-2) var(--hub-space-2);
+  border: 1px solid var(--hub-border-muted);
+  border-radius: var(--hub-radius-sm);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  transition: border-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+a.stripCell:hover {
+  border-color: var(--hub-control-border);
+  text-decoration: none;
+}
+
+a.stripCell:hover .stripLabel {
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+}
+
+a.stripCell:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.stripEmpty {
+  border-style: dashed;
+  color: var(--hub-muted-text);
+}
+
+.stripLabel {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-micro);
+  white-space: nowrap;
+}
+
+.stripCount {
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.stripBar {
+  display: block;
+  height: 3px;
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-border-muted);
+}
+
+.stripBar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--land-opps-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stripCell {
+    transition: none;
+  }
+}
+
+/* A small calendar before "Add to calendar", drawn once here as a mask in
+   the link's own colour (so it follows both themes and the hover state),
+   rather than an inline SVG repeated in the HTML of all 94 rows. */
+.calendarLink::before {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.3em;
+  background-color: currentColor;
+  content: '';
+  vertical-align: -0.1em;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 1a.75.75 0 0 1 .75.75V2.5h5.5v-.75a.75.75 0 0 1 1.5 0v.75h.5A2.25 2.25 0 0 1 15 4.75v8A2.25 2.25 0 0 1 12.75 15h-9.5A2.25 2.25 0 0 1 1 12.75v-8A2.25 2.25 0 0 1 3.25 2.5h.5v-.75A.75.75 0 0 1 4.5 1Zm-2 6v5.75c0 .41.34.75.75.75h9.5c.41 0 .75-.34.75-.75V7Zm.75-3a.75.75 0 0 0-.75.75v.75h11v-.75a.75.75 0 0 0-.75-.75Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 1a.75.75 0 0 1 .75.75V2.5h5.5v-.75a.75.75 0 0 1 1.5 0v.75h.5A2.25 2.25 0 0 1 15 4.75v8A2.25 2.25 0 0 1 12.75 15h-9.5A2.25 2.25 0 0 1 1 12.75v-8A2.25 2.25 0 0 1 3.25 2.5h.5v-.75A.75.75 0 0 1 4.5 1Zm-2 6v5.75c0 .41.34.75.75.75h9.5c.41 0 .75-.34.75-.75V7Zm.75-3a.75.75 0 0 0-.75.75v.75h11v-.75a.75.75 0 0 0-.75-.75Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* In forced colours a mask paints nothing; the words carry the link. */
+@media (forced-colors: active) {
+  .calendarLink::before {
+    display: none;
+  }
+}
+
+/* The passed windows: a native disclosure, so it opens without JavaScript and
+   the open windows stay the first thing a reader meets. */
+.fold {
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-md);
+}
+
+.fold > summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  font-weight: var(--hub-weight-strong);
+}
+
+.fold > summary:hover,
+.fold > summary:focus-visible {
+  background: var(--hub-accent-muted);
+}
+
+.fold > summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.fold[open] > summary {
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.fold > .days {
+  padding: 0.75rem;
+}
+
+.about {
+  margin: 2rem 0 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hub-border);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+}
+
+.aboutTitle {
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-subsection);
+}
+
+.about ul {
+  max-width: 46rem;
+  padding-left: 1.2rem;
+}
+
+.about li + li {
+  margin-top: 0.4rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  /* The leaf goes above its windows on a phone, as one line ("SUN 25 Oct"),
+     so each window has the day's full width (2026-10-25, OPP-7). Beside them
+     it took 4.3rem of 390px, and an eligibility sentence ran to seven lines
+     in the 250px left over; the page was 35 phone screens. Still sticky, so
+     a day of ten windows keeps its date in view.
+
+     Round 2 review, fix 2: the leaf is the day's header band, the full width
+     of its card, as a Primer Box-header is, with a hairline under it. Only a
+     small label had a background before, so the windows it stuck over showed
+     around and beside it ("THU 31 Dec" over "Who can apply:"). It sticks
+     flush under the navbar, so nothing shows between the two. The card clips
+     the band's square corners to its own radius at rest; `clip`, not
+     `hidden`, which would make the card a scroll container and stop the
+     band sticking. */
+  .day {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hub-space-2);
+    padding: 0 0 var(--hub-space-3);
+    border-top: 0;
+  }
+
+  .leaf {
+    top: var(--ifm-navbar-height);
+    z-index: 1;
+    flex-direction: row;
+    align-items: baseline;
+    justify-self: stretch;
+    gap: 0.4rem;
+    padding: var(--hub-space-1) var(--hub-space-3) var(--hub-space-1) calc(var(--hub-space-3) - 4px);
+    border: 0;
+    border-bottom: 1px solid var(--hub-border-muted);
+    border-left: 4px solid var(--land-opps-accent);
+    border-radius: 0;
+  }
+
+  .dayPassed .leaf {
+    border-left-color: var(--hub-control-border);
+    background: var(--hub-surface);
+  }
+
+  .leafNumber {
+    margin: 0;
+    font-size: var(--hub-type-subsection);
+  }
+
+  /* Two chips to a row at 360-390px instead of one. */
+  .kinds {
+    gap: 0.4rem;
+  }
+
+  /* Closing soon's six kinds: two even columns, three rows, every kind in
+     view and its count at the end of its cell — People's phone subjects —
+     rather than four ragged rows of pills. */
+  .closingFilters .kinds {
+    display: grid;
+    /* The row's full width (a flex item would shrink to one column), in two
+       columns from 320px; one when the reader's text is enlarged (the
+       columns are in rem, so 200% text gets one, nothing cut). */
+    flex: 1 1 100%;
+    width: 100%;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+  }
+
+  .closingFilters .kinds > .chip,
+  .closingFilters .kinds > .chipOn {
+    justify-content: space-between;
+    border-radius: var(--hub-radius-sm);
+    text-align: start;
+    line-height: 1.25;
+  }
+
+  .chip,
+  .chipOn {
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem;
+    font-size: var(--hub-type-meta);
+  }
+}
+
+/* Round 2 refinement (critique fix 3): on a phone the filters are one
+   "Filters" button, so the soonest deadline is on the first screen. The
+   header already ends with its own 32px; the controls add none, and the
+   status and the first week's heading sit a little closer to it. */
+@media (max-width: 767px) {
+  .controls {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .status {
+    margin-top: 0.5rem;
+  }
+
+  .listPane > .status + .group {
+    padding-top: 1.25rem;
+  }
+
+  /* "For [group] in [country]" is one line above the "Filters" button
+     (review 2): no rule between them, so the soonest date stays on the
+     first screen. */
+  .statusExtra {
+    display: none;
+  }
+
+  .profileRow > section {
+    margin-top: calc(-1 * var(--hub-space-4));
+    margin-bottom: var(--hub-space-3);
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+/* On a phone the date words lead the row, above the name. */
+@media (max-width: 767px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .row > .when {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+    text-align: left;
+  }
+  .todayHint {
+    display: inline;
+  }
+  .row > .name {
+    grid-row: 2;
+  }
+  .row > .meta {
+    justify-content: flex-start;
+  }
+}
+
+/* Shown on request though it names other places only. */
+.other {
+  margin-left: var(--hub-space-2);
+  color: var(--hub-danger-ink);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* On a phone the strip is one sideways line of chips — "18 Nov  4" over
+   its bar, each as wide as its words — so the soonest date still starts on
+   the first screen. (Review round 1: in fixed 68px chips the count ran into
+   the label, "25 No13", "Today12".) */
+@media (max-width: 767px) {
+  .strip {
+    margin-top: var(--hub-space-3);
+  }
+  .stripWeeks {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .stripCell {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: baseline;
+    column-gap: var(--hub-space-2);
+    min-height: 2.25rem;
+    padding: var(--hub-space-1) var(--hub-space-3);
+  }
+  .stripCount {
+    font-size: var(--hub-type-small);
+  }
+  .stripBar {
+    grid-column: 1 / -1;
+  }
+  .listPane > .strip + .group {
+    padding-top: var(--hub-space-4);
+  }
+}
+
+@media (max-width: 767px) and (pointer: coarse) {
+  .stripCell {
+    min-height: 44px;
+  }
+}

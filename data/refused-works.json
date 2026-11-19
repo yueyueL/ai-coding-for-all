@@ -1,0 +1,35 @@
+{
+  "comment": "Person -> catalogue row pairs that pass the ownership test in scripts/lib/works-ownership.mjs and were READ AND REFUSED anyway. Without a written decision doctor offers the same pairs every morning, and the reason is the answer to \"has somebody already looked at this\" — which no field in data/people.json can hold, because a refusal is about a row that is NOT there. Delete an entry in the same change that re-opens it: adding the row to the person's works while the refusal stands is a contradiction, and scripts/test-doctor.mjs fails on it. The ids are the strings `npm run landscape:find -- <id> --refs` greps for, so removing one of these rows or people shows this file as a blocking reference.",
+  "refused": [
+    {
+      "person": "greg-kamradt",
+      "row": "arc-prize",
+      "reason": "the foundation he is president of: arcprize.org/about lists him \"President, Board Member\" and François Chollet \"Co-founder, Board Member, Creator of ARC-AGI\"",
+      "checked": "2026-09-19"
+    },
+    {
+      "person": "kyle-corbitt",
+      "row": "openpipe-art",
+      "reason": "a team product of the company he founded: the ART README citation lists Brad Hilton first of seven authors, and his own record says his colleagues ship it",
+      "checked": "2026-09-19"
+    },
+    {
+      "person": "priyanka-raghavan",
+      "row": "se-radio",
+      "reason": "an IEEE show with a roster of hosts: se-radio.net/team lists her among eleven hosts, with Robert Blumen as Show Editor",
+      "checked": "2026-09-19"
+    },
+    {
+      "person": "shawn-wang-swyx",
+      "row": "ai-engineer-2027-partner-event-organizers",
+      "reason": "a programme page (a call for partner organisers), not his work; the section names no one, and the conference itself is already in his works as ai-engineer",
+      "checked": "2026-09-19"
+    },
+    {
+      "person": "stella-biderman",
+      "row": "lm-evaluation-harness",
+      "reason": "an EleutherAI project: the README citation lists Leo Gao first and her fourth of 24 authors, and names no lead maintainer",
+      "checked": "2026-09-19"
+    }
+  ]
+}

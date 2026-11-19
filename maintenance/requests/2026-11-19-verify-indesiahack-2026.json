@@ -1,0 +1,23 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-19-verify-indesiahack-2026",
+  "title": "IndesIAhack 2026: registration still closes on 23 November 2026",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The homepage, which backs the row's date and its deadline, benefit and commitment facts, was re-read today. It still gives registration from 26 October to 23 November (23:59h) for the event on 25, 26 and 27 November 2026 at ETSIT UPM, Madrid, and still says that registering in advance does not guarantee a place. The five company challenges, the EUR 1,000 per challenge and EUR 2,000 grand prize, the teams of three to five formed on day one and the order-of-arrival places still match the facts. The legal rules page (cost, access and eligibility) was opened only to look for another closing date, and gives none; it is not listed, so its dates stay.",
+  "tasks": ["closing-soon:indesiahack-2026"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "indesiahack-2026",
+      "checked": "2026-11-19",
+      "urls": ["https://indesiahack.org/"],
+      "quotes": [
+        {
+          "url": "https://indesiahack.org/",
+          "quote": "Inscripciones del 26 de octubre al 23 de noviembre (23:59h)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+.controls,
+.nav {
+  display: none;
+}
+
+/* Only enhanced phone cards enter the top layer. No-JS details stay in flow;
+   all desktop card positioning and hover interactions stay with their maps. */
+:global([data-map-sheet]) {
+  position: fixed !important;
+  inset: auto 0 0 !important;
+  box-sizing: border-box;
+  width: min(100%, 40rem) !important;
+  max-width: 100% !important;
+  max-height: min(84dvh, calc(100dvh - max(1rem, env(safe-area-inset-top)))) !important;
+  margin: 0 auto !important;
+  padding: 0 1rem max(1rem, env(safe-area-inset-bottom)) !important;
+  border: 1px solid var(--hub-border) !important;
+  border-radius: var(--ifm-global-radius) var(--ifm-global-radius) 0 0 !important;
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  box-shadow: var(--hub-shadow-floating);
+  overflow: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  font-size: var(--hub-text-sm);
+  outline: none !important;
+}
+
+:global([data-map-sheet])::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+:global([data-map-sheet])::after {
+  display: none !important;
+}
+
+:global([data-map-sheet]) .controls {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -1rem 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-bottom: 1px solid var(--hub-border);
+  background: var(--hub-page-bg);
+  color: var(--hub-muted-text);
+}
+
+/* The entry's name as the sheet's header: one line, the name's own ink. */
+.title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ifm-font-color-base);
+  font-size: 1rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:global([data-map-sheet]) .controls {
+  gap: 0.75rem;
+}
+
+:global([data-map-sheet]):has([data-map-sheet-titled]) :global([data-map-card-title]) {
+  display: none;
+}
+
+.controls button {
+  flex: none;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:global([data-map-sheet]) :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+:global([data-map-sheet]) :is(button, summary) {
+  min-height: 44px;
+}
+
+:global([data-map-sheet]) :is([data-primary-link], [data-guide-link]) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:global([data-map-card-more]) > summary {
+  display: none;
+}
+
+:global([data-map-sheet] [data-map-card-more]) {
+  margin-top: 0.75rem;
+}
+
+:global([data-map-sheet] [data-map-card-more]) > summary {
+  display: list-item;
+  min-height: 44px;
+  padding: 0.65rem 0;
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:global(html[data-map-sheet-open] [data-map-name-tag]) {
+  display: none !important;
+}
+
+/* Browser versions predating the top-layer API still get readable native
+   details instead of a clipped absolute card. */
+@media (max-width: 767px), (max-width: 1024px) and (pointer: coarse) {
+  @supports not selector(:popover-open) {
+    :global([data-card-float]), :global([data-standard-card]) {
+      position: static !important;
+      width: 100% !important;
+      max-height: none !important;
+      margin-inline-start: 0 !important;
+    }
+  }
+}
+
+/* ------------------------------------------------- the desktop drawer */
+
+/* The open card as a panel at the right of the screen (index.tsx,
+   useMapDrawer): in the top layer, so no ancestor's containment or overflow
+   clips it; under the navbar (and whatever the page says sticks below it,
+   --map-drawer-top), so the site's own chrome stays in reach. The map beside
+   it is not covered by a backdrop and still scrolls. */
+:global([data-map-drawer]) {
+  position: fixed !important;
+  inset: var(--map-drawer-top, var(--ifm-navbar-height)) 0 0 auto !important;
+  box-sizing: border-box;
+  width: min(25rem, 100vw) !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 1rem !important;
+  border: 0 !important;
+  border-left: 1px solid var(--hub-border) !important;
+  border-radius: 0 !important;
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  box-shadow: var(--hub-shadow-floating);
+  overflow: hidden auto !important;
+  overscroll-behavior: contain;
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+  outline: none !important;
+}
+
+/* A column, so Previous / Next sit at the drawer's foot however short the
+   card is. */
+:global([data-map-drawer]:popover-open) {
+  display: flex !important;
+  flex-direction: column;
+}
+
+:global([data-map-drawer]) > * {
+  flex: none;
+}
+
+:global([data-map-drawer])::after {
+  display: none !important;
+}
+
+:global([data-map-drawer]) .controls {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 -1rem 0.75rem;
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
+  border-bottom: 1px solid var(--hub-border);
+  background: var(--hub-page-bg);
+  color: var(--hub-muted-text);
+}
+
+:global([data-map-drawer]) .controls button {
+  min-height: 32px;
+  padding: 0.2rem 0.6rem;
+  font-size: var(--hub-text-sm);
+}
+
+:global([data-map-drawer]):has([data-map-sheet-titled]) :global([data-map-card-title]) {
+  display: none;
+}
+
+:global([data-map-drawer]) :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Previous / Next: the foot of the sheet and of the drawer, always in reach
+   while the card scrolls above it. */
+:global([data-map-sheet]) .nav,
+:global([data-map-drawer]) .nav {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 1rem -1rem 0;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--hub-border);
+  background: var(--hub-page-bg);
+}
+
+:global([data-map-sheet]) .nav {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* ...at the drawer's foot however short the card is (after the shorthand
+   above, which it overrides). */
+:global([data-map-drawer]) .nav {
+  margin-top: auto;
+}
+
+.nav button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav button:hover:not([aria-disabled='true']) {
+  border-color: var(--hub-muted-text);
+}
+
+/* A step that does not exist (the first or last of the list): still a
+   button, so focus can stay on it, marked aria-disabled and drawn quiet. */
+.nav button[aria-disabled='true'] {
+  border-color: var(--hub-border-muted);
+  color: var(--hub-muted-text);
+  font-weight: 400;
+  cursor: default;
+}
+
+:global([data-map-sheet]) .nav button {
+  min-height: 44px;
+}
+
+/* With its foot inside it, the sheet's own bottom padding moves to the foot. */
+:global([data-map-sheet]):has(.nav) {
+  padding-bottom: 0 !important;
+}
+
+/* The drawer's "Checked … · sources" fold is a visible disclosure, as the
+   sheet's is. */
+:global([data-map-drawer] [data-map-card-more]) {
+  margin-top: 0.75rem;
+}
+
+:global([data-map-drawer] [data-map-card-more]) > summary {
+  display: list-item;
+  padding: 0.4rem 0;
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-map-drawer]:popover-open) {
+    animation: drawerIn 160ms ease-out;
+  }
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(1.5rem);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}

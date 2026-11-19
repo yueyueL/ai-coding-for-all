@@ -1,0 +1,29 @@
+.navigation {
+  margin-block: 0.75rem;
+}
+
+.disclosure {
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+}
+
+.disclosure > summary {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  padding: 0 0.5rem 0.5rem;
+}
+
+.links :global(.menu__link) {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}

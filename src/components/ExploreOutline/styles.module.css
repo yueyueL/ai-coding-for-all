@@ -1,0 +1,383 @@
+/* /explore: the page around the field map (src/components/ExploreField):
+   its head, the security board's line, the connections list the map shows
+   at rest, the word discovery and the practical ways in. Use the shared
+   Explore colors, type scale and layout variables. */
+
+.main {
+  background: var(--ifm-background-color);
+  color: var(--hub-explore-text);
+}
+
+/* ---- The stage's frame ---------------------------------------------------- */
+
+/* The stage (src/components/ExploreDiscovery) sets its two panes side by
+   side by this frame's width, not the screen's, so 200% text stacks them as
+   a narrow screen does. */
+.top {
+  container: explore / inline-size;
+}
+
+/* ---- The body ----------------------------------------------------------- */
+
+.body {
+  padding-bottom: var(--hub-space-7);
+}
+
+/* The security board, once, under the whole field: it is for every area,
+   and in the Trust column it stretched that row and left a hole under Build
+   with AI. */
+.boardNote {
+  margin: 0 0 2.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-card);
+  font-size: var(--hub-text-sm);
+  line-height: 1.45;
+}
+
+/* Wraps between its words: kept on one line, it ran 8px past a 320px
+   phone's edge at 200% text with Arial-width fonts (CI, 2026-11-12). A
+   no-break space keeps the arrow with "board". */
+.boardLink {
+  font-weight: var(--hub-weight-strong);
+}
+
+/* ---- Sections below the field ------------------------------------------ */
+
+.sectionHeading {
+  margin: 0 0 0.9rem;
+  font-size: var(--hub-text-h2);
+  line-height: 1.25;
+}
+
+.doorsSection {
+  margin-top: 0;
+}
+
+.connectSection {
+  margin: 0;
+}
+
+/* Under the map, at the size of the chosen area's own list there. */
+.connectSection .sectionHeading {
+  margin: 0 0 0.25rem;
+  font-size: var(--hub-text-h3);
+}
+
+/* The six situations as one compact reference (2026-10-27): side by side in
+   three columns on a wide screen, two on a tablet, one on a phone; each a
+   ruled entry, not a box. Every one is reached from the map's resting panel
+   and the page head, and the homepage asks the same question first. */
+.doors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 2rem;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .doors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.door {
+  min-width: 0;
+  padding: 1.05rem 0 1.25rem;
+  border-top: 1px solid var(--hub-explore-border);
+}
+
+/* Arrived at from the map's panel or the head: the entry shows it is the
+   answer, with a rule in the link colour. */
+.door:has(h3:target) {
+  box-shadow: inset 0 3px 0 var(--hub-explore-link);
+}
+
+.doorHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.4rem;
+  font-size: var(--hub-type-body);
+  line-height: 1.3;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.doorIcon {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  place-items: center;
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-explore-chip-bg);
+  color: var(--hub-explore-chip-text);
+}
+
+.doorLead {
+  margin: 0 0 0.7rem;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-text-md);
+  line-height: 1.5;
+}
+
+.doorLinks,
+.doorPeople {
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.doorLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: var(--hub-text-md);
+}
+
+.doorLink,
+.activityLink,
+.personName {
+  font-weight: var(--hub-weight-strong);
+}
+
+.doorActivity {
+  min-width: 0;
+}
+
+.doorActivity > ul {
+  margin-top: 0.1rem;
+}
+
+.doorPeople {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+}
+
+.doorPerson {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.personText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  font-size: var(--hub-text-sm);
+  line-height: 1.3;
+}
+
+.personMeta {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-text-xs);
+}
+
+/* The areas a situation suggests, as places on the map above. */
+.doorAreas {
+  margin: 0 0 0.45rem;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-text-sm);
+  line-height: 1.6;
+}
+
+.doorAreasWord {
+  margin-right: 0.15rem;
+}
+
+/* An area's name moves to the next line whole, and only a name wider than
+   the column itself (320px at 200% text) wraps inside. */
+.areaChip {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--hub-explore-link);
+  font-weight: var(--hub-weight-strong);
+}
+
+.doorAll {
+  margin: 0;
+  font-size: var(--hub-text-md);
+}
+
+/* ---- How the areas connect: one fold ------------------------------------ */
+
+.connectSection {
+  margin: var(--hub-space-6) 0 var(--hub-space-5);
+  border-top: 1px solid var(--hub-explore-border);
+  border-bottom: 1px solid var(--hub-explore-border);
+}
+
+.connectSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--hub-space-1) var(--hub-space-3);
+  min-height: 44px;
+  padding: var(--hub-space-3) 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.connectSummary::-webkit-details-marker {
+  display: none;
+}
+
+.connectSummary::before {
+  content: '';
+  align-self: center;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--hub-explore-muted);
+  border-bottom: 2px solid var(--hub-explore-muted);
+  transform: rotate(-45deg);
+}
+
+.connectSection[open] > .connectSummary::before {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .connectSummary::before {
+    transition: transform var(--hub-motion-fast) var(--hub-ease);
+  }
+}
+
+.connectSummary:hover .connectHeading {
+  text-decoration: underline;
+}
+
+.connectSummary:focus-visible {
+  outline: 2px solid var(--hub-explore-link);
+  outline-offset: 2px;
+}
+
+.connectHeading {
+  display: inline;
+  margin: 0;
+  font-size: var(--hub-type-subsection);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.3;
+}
+
+.connectCount {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+}
+
+.connections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 2rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 760px) {
+  .connections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* At rest the list has the frame's whole width under the map (ExploreField
+   .slot, round 3): three columns, the six it opens with in two rows. */
+@media (min-width: 1200px) {
+  .connections {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.connection {
+  min-width: 0;
+  padding: 0.75rem 0 0.8rem;
+  border-top: 1px solid var(--hub-explore-border);
+}
+
+/* Row-mates share two rows, the pair's names and its sentence (round 3
+   refinement: a pair that wrapped, "Model customization & post-training ↔
+   Deployment & operations", started its sentence 25px below the others in
+   its row). Where subgrid is missing, each keeps its own height, as before. */
+@supports (grid-template-rows: subgrid) {
+  /* One column the cell's width: the implicit `auto` column took the
+     longest name's width, 476px at 200% text, and pushed every sentence in
+     the list past a 390px phone (round 4). The rows stay subgrid. */
+  .connection {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .connectionAreas {
+    align-self: start;
+  }
+}
+
+.connectionAreas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.3rem;
+  font-size: var(--hub-text-sm);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* A name on one line whenever it fits; only one wider than its line wraps
+   (round 4). */
+.connectionArea {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.connectionAnd {
+  color: var(--hub-explore-muted);
+  font-weight: var(--hub-weight-regular);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.connectionText {
+  display: block;
+  margin-top: 0.3rem;
+  line-height: 1.5;
+}
+
+/* ---- Close ------------------------------------------------------------- */
+
+.method {
+  margin-top: 2.5rem;
+}
+
+.about {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.about li + li {
+  margin-top: 0.5rem;
+}
+
+.closing {
+  margin: 1.5rem 0 0;
+  color: var(--hub-explore-muted);
+}

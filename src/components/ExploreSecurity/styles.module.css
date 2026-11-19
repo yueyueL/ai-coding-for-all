@@ -1,0 +1,780 @@
+/* /explore/security. Only --hub-explore-* color tokens (src/css/custom.css,
+   with [data-theme='dark'] overrides) and the --hub-type-* and --hub-weight-*
+   roles (DESIGN.md §5). One DOM for every width: each row is a card — its heading, then
+   a <details> — closed on a phone (a short list of habits, each saying
+   what it holds), open from 900px, where the rows line up as a matrix under one
+   column-header row. The heading is outside the <summary>; a layer on the
+   summary (::before) spans the card, so the whole closed card is still the
+   control, and the cells sit above that layer so their links stay theirs. */
+
+.main {
+  background: var(--ifm-background-color);
+  color: var(--hub-explore-text);
+}
+
+.inner {
+  max-width: var(--hub-page-measure, 1280px);
+}
+
+/* --- header --------------------------------------------------------------- */
+
+/* Flush under the Explore tab row (src/theme/Layout) at every width: the
+   row's hairline is the band's top edge, so the two read as one block. A
+   16px gap with a second rule drew two hairlines a step apart (nav review
+   2, 2026-11-12). */
+.hero {
+  padding: 1.5rem 0 0.75rem;
+  border-bottom: 1px solid var(--hub-explore-border);
+  background: var(--hub-explore-surface);
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+  letter-spacing: 0.02em;
+}
+
+.eyebrow a {
+  color: var(--hub-explore-link);
+}
+
+.title {
+  margin: 0 0 0.6rem;
+  font-size: var(--hub-type-display);
+  line-height: 1.15;
+}
+
+.lede {
+  max-width: 48rem;
+  margin: 0 0 0.35rem;
+  font-size: var(--hub-type-body);
+  line-height: 1.5;
+}
+
+.heroLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  margin: 0;
+}
+
+.routeLink {
+  display: inline-block;
+  align-content: center;
+  min-height: 44px;
+  color: var(--hub-explore-link);
+  font-weight: var(--hub-weight-strong);
+}
+
+.discoveryLink {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.65rem;
+  margin: 0.55rem 0 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 2px solid var(--hub-explore-hue-1-ink);
+  border-radius: 0 8px 8px 0;
+  background: var(--hub-explore-hue-1-bg);
+  color: var(--hub-explore-link);
+  font-size: var(--hub-type-small);
+  text-decoration: none;
+}
+
+.discoveryTitle {
+  font-weight: var(--hub-weight-strong);
+}
+
+.discoveryHint {
+  color: var(--hub-explore-muted);
+  line-height: 1.45;
+}
+
+.discoveryLink:hover .discoveryTitle {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.keepExploring {
+  margin: 1.25rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--hub-explore-border);
+}
+
+.keepExploring a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: var(--hub-weight-strong);
+}
+
+/* The shared CountLink is an inline flexbox, which breaks a long label into
+   stacked pieces on a phone; here it flows as text and still keeps its
+   target height. */
+.heroLinks a[data-explore-count],
+.peopleAll a[data-explore-count] {
+  display: inline-block;
+  align-content: center;
+}
+
+.sectionLede {
+  max-width: 52rem;
+  margin: -0.25rem 0 0.75rem;
+  color: var(--hub-explore-muted);
+  line-height: 1.5;
+}
+
+.sectionLede a {
+  color: var(--hub-explore-link);
+}
+
+.main :global(section) {
+  padding-top: 1rem;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+/* The jump list: a wide screen's index of the habits, with their key words
+   (a phone reader has the closed rows for that). */
+.jump {
+  display: none;
+}
+
+/* --- the board: a list of closed rows first -------------------------------- */
+
+.board {
+  display: block;
+}
+
+.colHeads {
+  display: none;
+}
+
+.habit {
+  position: relative;
+  margin: 0 0 0.5rem;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: 0.6rem;
+  background: var(--ifm-background-color);
+}
+
+/* The row's address. A jump already clears the navbar: the site's
+   html {scroll-padding-top} (src/css/custom.css) is the navbar plus 1rem, and
+   a scroll-margin here adds to it (the old navbar-sized one landed a row
+   76px low). */
+.habitHeading {
+  margin: 0;
+  padding: 0.7rem 2.5rem 0 0.9rem;
+  font-size: var(--hub-type-body);
+  line-height: 1.3;
+  scroll-margin-top: 0;
+}
+
+.summary {
+  display: block;
+  min-height: 1rem;
+  padding: 0 2.5rem 0.7rem 0.9rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The summary's layer over the whole card: a tap on the heading opens or
+   closes the row, as it did when the heading sat inside the summary. */
+.summary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.6rem;
+}
+
+/* The disclosure's chevron, on the heading's line, turned down when the row
+   is open. */
+.summary::after {
+  content: '';
+  position: absolute;
+  top: 1.05rem;
+  right: 1rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--hub-explore-muted);
+  border-bottom: 2px solid var(--hub-explore-muted);
+  transform: rotate(-45deg);
+}
+
+.habitBody[open] > .summary::after {
+  transform: rotate(45deg);
+}
+
+/* The focus ring is the card's, drawn on the layer. */
+.main .summary:focus-visible {
+  outline: none;
+}
+
+.main .summary:focus-visible::before {
+  outline: 2px solid var(--hub-explore-link);
+  outline-offset: -3px;
+}
+
+.summaryTerms {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+  line-height: 1.35;
+}
+
+.summaryHolds {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--hub-explore-text);
+  font-size: var(--hub-type-small);
+  line-height: 1.35;
+}
+
+.cells {
+  position: relative;
+  margin: 0;
+  padding: 0 0.9rem 0.9rem;
+}
+
+/* A column's drawing, beside its name in the column heads and the phone's
+   labels: decorative (aria-hidden), the words carry the meaning. */
+.colIcon {
+  flex: none;
+  margin-right: 0.4rem;
+  vertical-align: -0.2em;
+}
+
+.cellLabel {
+  margin: 0.85rem 0 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--hub-explore-border);
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cellLabel:first-child {
+  margin-top: 0;
+}
+
+.cellBody {
+  margin: 0;
+  font-size: var(--hub-type-small);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.understand {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.read {
+  font-weight: var(--hub-weight-strong);
+}
+
+.rung {
+  flex-basis: 100%;
+}
+
+/* WCAG 2.5.8: 24px targets, measured at 360px (not only spaced). */
+.read,
+.rung {
+  min-height: 24px;
+  padding: 0.15rem 0;
+}
+
+.read,
+.rung,
+.entryLink {
+  color: var(--hub-explore-link);
+}
+
+/* An entry's link sits among the muted words of its cell, so it is
+   underlined, never told apart by color alone (axe: link-in-text-block). */
+.entryLink {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.term {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--hub-explore-chip-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-explore-chip-bg);
+  color: var(--hub-explore-chip-text);
+  font-size: var(--hub-type-small);
+  text-decoration: none;
+}
+
+.term:hover {
+  text-decoration: underline;
+}
+
+.acrossNote {
+  color: var(--hub-explore-muted);
+}
+
+/* A column with nothing for a habit: a muted dash, heard as "Nothing here
+   yet"; the board's foot invites a suggestion once. */
+.none,
+dd.emptyNote {
+  color: var(--hub-explore-muted);
+}
+
+.none a,
+dd.emptyNote a {
+  color: var(--hub-explore-link);
+  text-decoration: underline;
+}
+
+/* Below the matrix width, the columns that hold nothing for a row fold into
+   one pair at the row's end (emptyNote); from 900px each keeps its cell. */
+@media (max-width: 899.98px) {
+  .saidOnce {
+    display: none;
+  }
+}
+
+.pieces {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.piece + .piece {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--hub-explore-border);
+}
+
+/* A group: its link (with the heading's own count) reads as the group's
+   title; its entries follow as a list. */
+.groupLink {
+  display: inline-block;
+  padding: 0.2rem 0;
+  color: var(--hub-explore-text);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-color: var(--hub-explore-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.groupLink:hover {
+  color: var(--hub-explore-link);
+  text-decoration-color: currentColor;
+}
+
+/* Entry links shown as list items: one element each, not a second list. */
+.names,
+.moreNames {
+  margin: 0.1rem 0 0;
+  padding-left: 1.05rem;
+}
+
+.piece {
+  scroll-margin-top: 0.5rem;
+}
+
+/* The group a pointer ("Also see", or where defences are filed) landed on. */
+.piece:target {
+  margin-inline: -0.4rem;
+  padding-inline: 0.4rem;
+  border-radius: 0.35rem;
+  outline: 2px solid var(--hub-explore-chip-border);
+  outline-offset: 0.2rem;
+}
+
+/* Each entry is a bullet: its link, its cost as recorded, and an
+   opportunity's window on the line under them. The link is its own 24px
+   target (WCAG 2.5.8), 24px apart: at 360px the old 20px links on a 22px
+   pitch failed the spacing exception (88 of 143). */
+.names > .entry,
+.moreNames > .entry {
+  display: list-item;
+  margin: 0;
+  padding: 0.1rem 0;
+  list-style-type: disc;
+}
+
+.moreNames > .entry {
+  list-style-type: circle;
+}
+
+.entry > a {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  text-decoration: none;
+}
+
+.entry > a:hover {
+  text-decoration: underline;
+}
+
+.moreNames {
+  margin-left: -1.05rem;
+}
+
+.moreNames > summary {
+  display: list-item;
+  width: fit-content;
+  min-height: 32px;
+  padding: 0.3rem 0;
+  color: var(--hub-explore-link);
+  cursor: pointer;
+  font-size: var(--hub-type-small);
+}
+
+.moreNames[open] > .entry {
+  margin-left: 1.05rem;
+}
+
+/* "1 closing before … is left to the group's page": what a share holds back. */
+.heldBack {
+  margin: 0.1rem 0 0;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-meta);
+  line-height: 1.4;
+}
+
+.window {
+  display: block;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-meta);
+}
+
+.window :global(span) {
+  font-size: var(--hub-type-meta);
+}
+
+.moreGroups summary {
+  display: list-item;
+  width: fit-content;
+  min-height: 32px;
+  padding: 0.4rem 0;
+  color: var(--hub-explore-link);
+  cursor: pointer;
+  font-size: var(--hub-type-small);
+}
+
+.moreGroups {
+  margin-top: 0.5rem;
+  padding-top: 0.25rem;
+  border-top: 1px dashed var(--hub-explore-border);
+}
+
+.moreGroups[open] > summary {
+  margin-bottom: 0.4rem;
+}
+
+.alsoSee {
+  margin: 0.6rem 0 0;
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid var(--hub-explore-chip-border);
+  background: var(--hub-explore-surface);
+}
+
+.alsoSee a {
+  color: var(--hub-explore-link);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* Visible focus on everything a reader can reach. */
+.main a:focus-visible,
+.main summary:focus-visible {
+  outline: 2px solid var(--hub-explore-link);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* --- the board as a matrix ------------------------------------------------- */
+
+@media (min-width: 900px) {
+  .jump {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem 1rem;
+    margin: 0 0 1.25rem;
+    font-size: var(--hub-type-small);
+  }
+
+  .jump a {
+    display: block;
+    padding: 0.35rem 0.6rem;
+    border-left: 3px solid var(--hub-explore-chip-border);
+    color: var(--hub-explore-link);
+    font-weight: var(--hub-weight-strong);
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  .jump a:hover {
+    background: var(--hub-explore-surface);
+  }
+
+  .jumpTerms {
+    display: block;
+    color: var(--hub-explore-muted);
+    font-size: var(--hub-type-meta);
+    font-weight: var(--hub-weight-regular);
+  }
+
+  .board {
+    border-top: 1px solid var(--hub-explore-border);
+  }
+
+  .colHeads,
+  .cells {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .colHeads {
+    position: sticky;
+    top: var(--ifm-navbar-height);
+    z-index: 2;
+    border-bottom: 2px solid var(--hub-explore-border);
+    background: var(--hub-page-bg);
+  }
+
+  .colHead {
+    padding: 0.55rem 0.9rem;
+    color: var(--hub-explore-muted);
+    font-size: var(--hub-type-meta);
+    font-weight: var(--hub-weight-strong);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .colHead + .colHead {
+    border-left: 1px solid var(--hub-explore-border);
+  }
+
+  .habit {
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--hub-explore-border);
+    border-radius: 0;
+  }
+
+  .shaded {
+    background: var(--hub-explore-surface);
+  }
+
+  .summary::before {
+    border-radius: 0;
+  }
+
+  /* Before the page is enhanced (and without JavaScript), a closed row
+     shows its content at this width, so the matrix is whole from the first
+     paint; once enhanced, the rows are opened for real. */
+  .board:not([data-enhanced]) .habitBody::details-content {
+    content-visibility: visible;
+  }
+
+  .board:not([data-enhanced]) .summary {
+    cursor: default;
+  }
+
+  .board:not([data-enhanced]) .summary::after {
+    display: none;
+  }
+
+  /* The matrix names the columns and the key words; the closed row's
+     summary of them is for the phone, so here the summary is only its
+     layer and its chevron, on the heading's line. */
+  .summary {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .summary::after {
+    top: 1.15rem;
+  }
+
+  .summaryTerms,
+  .summaryHolds,
+  .emptyNote {
+    display: none;
+  }
+
+  /* An empty cell is a quiet dash in the matrix (2026-11-11): the board's
+     foot carries the one invitation to fill a gap. */
+  .emptyCell > .none[data-none-yet] {
+    display: block;
+    padding: var(--hub-space-2) var(--hub-space-3);
+  }
+
+  .colHead {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Below the sticky column heads, on top of the site's scroll padding. */
+  .habitHeading {
+    padding: 0.85rem 2.5rem 0.2rem 0.9rem;
+    font-size: var(--hub-type-lead);
+    scroll-margin-top: 1.5rem;
+  }
+
+  .piece {
+    scroll-margin-top: 2rem;
+  }
+
+  .cells {
+    position: relative;
+    padding: 0;
+  }
+
+  /* The <dt>s are taken out of the flow, so the five <dd>s fill the grid:
+     the first (understand) across the row under its heading, then one per
+     column. */
+  .cellLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .cellBody {
+    padding: 0.35rem 0.9rem 0.9rem;
+  }
+
+  .understand {
+    grid-column: 1 / -1;
+    column-gap: 0.9rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .rung {
+    flex-basis: auto;
+  }
+
+  .cellBody:not(.understand) + .cellLabel + .cellBody {
+    border-left: 1px solid var(--hub-explore-border);
+  }
+
+  .main a[data-explore-count] {
+    min-height: 32px;
+  }
+}
+
+/* --- people and method ----------------------------------------------------- */
+
+.peopleList {
+  display: flex;
+  max-width: 52rem;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.person {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.personText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.personHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+}
+
+.personName {
+  color: var(--hub-explore-link);
+  font-weight: var(--hub-weight-strong);
+}
+
+.platform {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+}
+
+.personReason {
+  color: var(--hub-explore-muted);
+  line-height: 1.5;
+}
+
+.personReason strong {
+  color: var(--hub-explore-text);
+}
+
+.peopleAll {
+  margin: 0;
+}
+
+.method {
+  max-width: 52rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--hub-explore-text);
+}
+
+.method li {
+  margin: 0.4rem 0;
+}
+
+.method a {
+  color: var(--hub-explore-link);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The board's one invitation, under its last row. */
+.boardFoot {
+  margin: 0;
+  padding: var(--hub-space-3) var(--hub-space-4);
+  border-top: 1px solid var(--hub-explore-border);
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.boardFoot a {
+  font-weight: var(--hub-weight-strong);
+}

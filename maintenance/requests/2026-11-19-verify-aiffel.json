@@ -1,0 +1,23 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-19-verify-aiffel",
+  "title": "AIFFEL: AI Agent intake 4 recruitment still runs until 22 November 2026",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The AI Agent page, which backs the row's date and every fact except the region fact, was re-read today. Its intake 4 overview still reads \"모집 기간 2026. 11. 22(일)까지\" (recruitment until Sunday 22 November 2026), the course still runs 25 November 2026 to 21 May 2027, and the apply button still reads \"선착순 지원하기\" (first come, first served). The page shows no closed or early-close notice. The eligibility conditions, the ₩15,246,000 → ₩0 tuition, the training allowance, the research budget, the weekday 10:00-18:00 schedule, the hybrid split and the application steps still match the row. Only this page is listed: the homepage (region fact) and the community link were not re-read, so their dates stay.",
+  "tasks": ["closing-soon:aiffel"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "aiffel",
+      "checked": "2026-11-19",
+      "urls": ["https://aiffel.io/ai-agent"],
+      "quotes": [
+        {
+          "url": "https://aiffel.io/ai-agent",
+          "quote": "모집 기간 2026. 11. 22(일)까지"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1445 @@
+/* The tile family shared by /landscape, /learning and the shelf pages — see
+   index.tsx. Every colour is a --hub-*, --ifm-* or --land-* token, so both
+   themes come from the site's own measured pairs; scripts/test-type-scale.mjs
+   rejects anything below --hub-text-xs (12px).
+
+   Accent and monogram colours come from the surface a list sits in:
+   --map-accent (a pillar accent), --map-wash / --map-ink (the pillar's
+   measured monogram pair). Each page sets them on its pillar or board. */
+
+/* ------------------------------------------------------------------ grid */
+
+/* The list's container sets the column count — 4 / 2 / 1 by the width the
+   list actually has, not the viewport — so a shelf page's 836px column gets
+   two tracks where /landscape's 1,400px gets four. Even counts only: a pick
+   spans two tracks, and with an odd count a two-track pick leaves a hole the
+   next row cannot fill without `dense`, which would put the screen order out
+   of step with the keyboard order (judge.md, finding 2). */
+.scope {
+  container: maplist / inline-size;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container maplist (min-width: 520px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container maplist (min-width: 1080px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* A browser without container queries gets the same counts by viewport. */
+@supports not (container-type: inline-size) {
+  @media (min-width: 700px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1240px) {
+    .grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.cell > details {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* A pick spans two tracks — slightly larger, inside its group. In a one-track
+   list it is the full row like every other tile, never narrower (on
+   2026-09-23 a phone pick on /landscape measured 127px beside 345px rows). */
+@container maplist (min-width: 520px) {
+  .cellPick {
+    grid-column: span 2;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (min-width: 700px) {
+    .cellPick {
+      grid-column: span 2;
+    }
+  }
+}
+
+/* No `content-visibility` here. (/landscape stopped using it on 2026-10-31:
+   skipped boxes replaced their size estimate when first drawn, and the page
+   jumped under a reader scrolling back up.) On /learning and the shelf pages
+   it made every style query over the board force layout of the skipped cells
+   (a Playwright role query went from 0.2s to 40s on /learning?by=topic), for
+   pages that rendered fine without it. */
+
+/* An open tile paints above the tiles after it in source order. */
+.cell:has(> details[open]) {
+  z-index: 40;
+}
+
+/* Without JavaScript the card opens in flow; give it the whole row rather
+   than one track's measure, so it reads as a card and not a column. */
+:global(html:not([data-has-hydrated='true'])) .cell:has(> details[open]) {
+  grid-column: 1 / -1;
+}
+
+/* ...and the tile stops claiming the whole cell. `height: 100%` is what makes
+   the tiles of one row equal; on an OPEN tile whose card is in flow, 100% is
+   the whole details box, so the tile filled it and pushed its card out under
+   the next row (measured: 293px past the cell with scripting off). */
+:global(html:not([data-has-hydrated='true'])) .cell > details[open] > .tile {
+  height: auto;
+}
+
+/* ------------------------------------------------------------------ tile */
+
+/* A grid, so the parts cost no wrapper elements: plate | name | fact slot on
+   the first line, the pick's reason and the filter-time summary under the
+   name. 44px minimum: the touch-target floor. */
+.tile {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 2px;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  list-style: none;
+  text-decoration: none;
+}
+
+.tile::-webkit-details-marker {
+  display: none;
+}
+
+.tile:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-color: var(--ifm-color-primary);
+}
+
+.tilePick {
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: start;
+  /* The one mark a pick carries besides its size: a left edge in the pillar's
+     accent, so it stays findable while scrolling. Never the only signal —
+     the accessible name says "featured" and the reason is text. */
+  border-left: 3px solid var(--map-accent, var(--ifm-color-primary));
+  padding-left: 9px;
+}
+
+/* ------------------------------------------------------------ the plate */
+
+/* The Landscape's light plate, in both themes: most marks are drawn for a
+   white ground. In dark mode it steps off page-white and gains a border that
+   reads against #0d1117 (the 2026-08-28 measurement in landscape.module.css). */
+.plate {
+  grid-row: 1;
+  grid-column: 1;
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-logo-plate);
+  object-fit: contain;
+  padding: 2px;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+:global([data-theme='dark']) .plate {
+  border-color: #3d444d;
+  background: var(--hub-logo-plate);
+}
+
+/* A pick's plate spans the name line and the reason line, so the reason sits
+   beside it rather than under it: that is what keeps a pick about 2-2.5x an
+   ordinary tile on a wide screen instead of 3-4x (judge.md). */
+.platePick {
+  grid-row: 1 / span 2;
+  width: 32px;
+  height: 32px;
+  margin-top: 1px;
+}
+
+/* ...and so does its fact slot, so two stacked chips (a status and a
+   language) sit beside the name and the reason instead of pushing the reason
+   a row down and out of the tile. */
+.tilePick .why {
+  grid-row: 2;
+  grid-column: 2;
+}
+
+.tilePick .fact,
+.tilePick .facts {
+  grid-row: 1 / span 2;
+}
+
+/* No publishable mark: the shelf's icon (src/lib/entryGlyph.ts), or a
+   monogram where no shelf is known, in the pillar's own measured ink on its
+   wash (landscape.module.css records the ratios, 4.8-8.5:1 in both themes).
+   An icon reads as the kind of thing the row is, not as a picture that
+   failed to load. */
+.plateGlyph,
+:global([data-theme='dark']) .plateGlyph,
+.monogram,
+:global([data-theme='dark']) .monogram {
+  padding: 0;
+  border-color: var(--map-wash, var(--hub-border));
+  background: var(--map-wash, var(--hub-surface));
+  color: var(--map-ink, var(--hub-muted-text));
+}
+
+/* mapTileClass(pick, wideReason): where a pick is two tracks wide, its reason
+   takes the whole width under the fact slot and the chips sit side by side on
+   the name's line. Opt-in (People, whose reasons run to 130 characters); in a
+   one-track list the pick keeps the layout above, where the plate and the
+   chips flank two short lines. */
+@container maplist (min-width: 520px) {
+  .tilePick.tileWideReason .why {
+    grid-column: 2 / -1;
+  }
+
+  .tilePick.tileWideReason .fact,
+  .tilePick.tileWideReason .facts {
+    grid-row: 1;
+  }
+
+  .tilePick.tileWideReason .facts {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  /* With a fact line (People, 2026-10-26): the facts go back onto the name's
+     line in the third column, as the chips sat, and the reason takes the
+     second row — a pick stays "slightly larger" (map-tiles.spec: median
+     ≤ 2.7 tiles), not a panel grown by an extra row. */
+  .tilePick.tileWideReason > .factLine {
+    grid-row: 1;
+    grid-column: 3;
+    align-self: center;
+    text-align: end;
+  }
+
+  .tilePick.tileWideReason > .why.afterFacts {
+    grid-row: 2;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (min-width: 700px) {
+    .tilePick.tileWideReason .why {
+      grid-column: 2 / -1;
+    }
+
+    .tilePick.tileWideReason .fact,
+    .tilePick.tileWideReason .facts {
+      grid-row: 1;
+    }
+
+    .tilePick.tileWideReason .facts {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    /* With a fact line (People, 2026-10-26): the facts go back onto the name's
+       line in the third column, as the chips sat, and the reason takes the
+       second row — a pick stays "slightly larger" (map-tiles.spec: median
+       ≤ 2.7 tiles), not a panel grown by an extra row. */
+    .tilePick.tileWideReason > .factLine {
+      grid-row: 1;
+      grid-column: 3;
+      align-self: center;
+      text-align: end;
+    }
+
+    .tilePick.tileWideReason > .why.afterFacts {
+      grid-row: 2;
+    }
+  }
+}
+
+/* ------------------------------------------------------------- the name */
+
+/* The full name, wrapping — up to three lines, never a one-line ellipsis
+   (61% of /learning's names ended in one, 2026-09-23). 14.4px/600. */
+.name {
+  grid-row: 1;
+  grid-column: 2;
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.tilePick .name {
+  font-size: 0.95rem;
+}
+
+/* ------------------------------------------------------- the fact slot */
+
+.fact,
+.facts {
+  grid-row: 1;
+  grid-column: 3;
+  align-self: center;
+}
+
+.tilePick .fact,
+.tilePick .facts {
+  align-self: start;
+  margin-top: 2px;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.fact {
+  padding: 1px 7px;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* A lifecycle or passed date: TEXT on the warning surface — never colour or
+   border alone. Body ink on it is documented 1.4.3-clean in custom.css. */
+.factStatus {
+  border-color: transparent;
+  background: var(--hub-warning-surface);
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+}
+
+/* --------------------------------------------- reason and summary line */
+
+/* A pick's authored reason: 13px, muted, two lines at most — the editorial
+   cap is about 90 characters, so it fits two lines on a phone. */
+.why,
+.line {
+  grid-column: 2 / -1;
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--hub-muted-text);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* ------------------------------------------------------- the fact line */
+
+/* MapTileFace's `factLine` (/learning and /people since 2026-10-25): the
+   facts as one quiet line of words under the name — "Newcomer · Paid ·
+   Taught in Español", "YouTube · Türkçe" — in place of pills beside it, so
+   the name has the tile's width and the facts read in one glance, the way
+   a GitHub list row prints its metadata. A status ("Closes 19 Dec") is still
+   a chip, the one fact that changes what to do: it leads this line (since
+   polish round 3; it was beside the name and took the name's width).
+   12px muted ink: the chips' own size and colour, without their boxes. */
+.factLine {
+  grid-row: 2;
+  grid-column: 2 / -1;
+  min-width: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* A status chip leads the fact line (MapTileFace says why): inline, on the
+   line's baseline, with the chip's own surface and words. */
+.factLine > .factStatus {
+  display: inline-block;
+  margin-right: 0.15rem;
+  line-height: 1.3;
+  vertical-align: baseline;
+}
+
+/* A date still more than 30 days off ("Closes 30 Jun 2027", eight months
+   away) led the line in the warning fill, ahead of the level PLAN §6 makes
+   the first fact read. It keeps its place and its chip, in the plain chip's
+   border and the body ink, without the fill (inspect3 review, fix 7). Only
+   tiles with a fact line pass `calm`; /landscape never does. */
+.factLine > .factCalm {
+  border-color: var(--hub-border);
+  background: transparent;
+}
+
+/* The separator between two facts is a real, aria-hidden span of text
+   (MapTileFace says why); it takes the line's muted ink. */
+
+/* The level is the deciding fact on /learning (PLAN §6, audit LRN-2): the
+   same size and weight as the rest of the line, in the name's ink, so a
+   reader skimming a row finds "Newcomer" before the cost and language. */
+/* Each fact keeps its words together when the line wraps: "Cost unknown"
+   and "Taught in Français" broke across lines once a status chip led the
+   line. A fact longer than the whole line still wraps inside itself. */
+.factWord {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.factWord[data-fact='level'] {
+  color: var(--ifm-font-color-base);
+}
+
+/* With a fact line the tile reads as a list row: the plate at the top beside
+   the name and its facts, not centred on a tile that grew a line. */
+.tile:has(> .factLine) {
+  align-content: start;
+  align-items: start;
+}
+
+.tile:has(> .factLine) > .plate {
+  grid-row: 1 / span 2;
+  margin-top: 1px;
+}
+
+/* A pick's reason and the summary line come after the facts. */
+.why.afterFacts,
+.line.afterFacts {
+  grid-row: 3;
+  margin-top: 2px;
+}
+
+/* ---------------------------------------------- the trailing fact line */
+
+/* MapTileFace's `factTrail` (/learning since polish round 4): the name and
+   its fact line are ONE text block. The line follows the name on the name's
+   last line where it fits — "Agentic AI  Intermediate · Free, paid extras",
+   a GitHub list row's title and its labels — and, being one inline box,
+   drops under it whole where it does not, exactly as the line under the
+   name read before. Counted live at 1440 (audits tool maps4-beside.mjs,
+   2026-10-26): 1,179 of the 1,897 ordinary tiles carry it beside the name
+   (1,242 of all 1,961 with the picks), and /learning is about 7 screens
+   shorter than with the line always under.
+   The block's own size and leading are the name's, so a one-line name is
+   one 18.7px line and a row of one-line tiles stays at the 44px floor. */
+.head {
+  grid-row: 1;
+  grid-column: 2 / -1;
+  min-width: 0;
+  font-size: var(--hub-text-md);
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.tilePick .head {
+  font-size: 0.95rem;
+}
+
+/* Inline, so its last line has room beside it; printed in full (no clamp to
+   cut it, and the longest name at 1440 is three lines). The margin and the
+   real space before the line keep the two apart: about 11px (polish round
+   4 review: at 9px "AI for Beginners Intermediate" could read as one title
+   at a glance; the size and weight step carries the rest). */
+.head > .name {
+  display: inline;
+  margin-right: 0.45rem;
+}
+
+.head > .factLine {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+
+/* A list row: 6px above and below, not 7 — 1px a side over ~530 rows is a
+   screen of /learning. The 44px floor still holds one-line rows. */
+.tile:has(> .head) {
+  padding-block: 6px;
+}
+
+/* ------------------------------------------------------------- the fold */
+
+/* Hidden on wide screens, where every row shows. On a phone it follows the
+   list and, closed, hides the rows past picks + six (.fx) — by CSS, so the
+   server HTML carries every row and a reader without JavaScript opens the
+   rest natively. A #fragment arrival (:target) inside the list never folds. */
+.fold {
+  display: none;
+}
+
+.foldOpen {
+  display: none;
+}
+
+.fold[open] .foldClosed {
+  display: none;
+}
+
+.fold[open] .foldOpen {
+  display: inline;
+}
+
+.foldSummary {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+  list-style: none;
+}
+
+.foldSummary::-webkit-details-marker {
+  display: none;
+}
+
+.foldSummary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.foldMore {
+  color: var(--hub-muted-text);
+  font-weight: 400;
+}
+
+@media (max-width: 700px) {
+  .fold {
+    display: block;
+  }
+
+  .scope:has(> .fold:not([open])):not(:has(:target)) .fx {
+    display: none;
+  }
+
+  .scope:has(:target) > .fold {
+    display: none;
+  }
+
+  .foldWideWords {
+    display: none;
+  }
+}
+
+/* A map that opts in (/learning, MapList's wideHidden) folds on a wide screen
+   too: after its picks and three rows (.fxWide), and only when that hides
+   enough to be worth a click (plugins/lib/fold-rule.js). The same native
+   <details> and :target rules as the phone fold. */
+@media (min-width: 701px) {
+  .fold[data-wide-fold] {
+    display: block;
+  }
+
+  .scope:has(> .fold[data-wide-fold]:not([open])):not(:has(:target)) .fxWide {
+    display: none;
+  }
+
+  .scope:has(:target) > .fold[data-wide-fold] {
+    display: none;
+  }
+
+  .foldPhoneWords {
+    display: none;
+  }
+}
+
+/* ------------------------------------------- People's topics, folded */
+
+/* /people (2026-10-26, design critique fixes 5 and 9): in browse mode every
+   topic's list is folded at every width, to a row of faces and "Show all N
+   people" — the directory reads as its 18 topics, each one press from its
+   people, where it was 1,109 tiles (the first topic alone 4,700px) on a
+   desktop and, on a phone, six names per topic that the alphabet chose. The
+   fold is the maps' own native <details>: every row is in the server HTML,
+   it opens without JavaScript, and a #person- arrival (:target) never folds.
+   A search or filter draws no fold (the page passes hidden=0), and the Icons
+   view draws every face (its rules below win). Only [data-map-board='people']
+   matches anything here; /landscape and /learning are untouched. */
+[data-map-board='people'] .fold {
+  display: block;
+}
+
+[data-map-board='people'] .scope:has(> .fold:not([open])):not(:has(:target)) .fx {
+  display: none;
+}
+
+[data-map-board='people'] .scope:has(:target) > .fold {
+  display: none;
+}
+
+/* Closed, the fold is the heading's own second line — faces, then the
+   words — not a second box under it. On the gutter, level with the heading
+   it belongs to (refinement, 2026-10-27): its 13px inset (12px padding and
+   the box's 1px border) was the grey band's, and after People's bands became
+   headings (look="heading", no padding, no border) the faces sat 14px right
+   of their title. */
+[data-map-board='people'] .fold:not([open]) > .foldSummary {
+  justify-content: flex-start;
+  gap: 0.75rem;
+  margin-top: 0;
+  padding: 4px 0;
+  min-height: 44px;
+  border-color: transparent;
+  border-inline-width: 0;
+  background: transparent;
+}
+
+[data-map-board='people'] .fold:not([open]) > .foldSummary:hover .foldClosed:not(.foldPreview) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* The faces: a quiet row, GitHub's contributors list in miniature. Ten on a
+   wide screen, five on a phone; decorative (the words say what it does). */
+.foldPreview {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.foldPreview > :nth-child(n + 11) {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .foldPreview > :nth-child(n + 6) {
+    display: none;
+  }
+}
+
+/* People's Names view on a wide screen: three columns, so each person's
+   sentence has the measure to say something in two lines (the phone list
+   and every narrowed board already print it; MapTile's summary line). */
+@container maplist (min-width: 1080px) {
+  :global(html:not([data-show-people='icons'])) [data-map-board='people'] .grid,
+  [data-map-board='people'][data-density='labels'] .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------ People's phone list */
+
+/* On a phone /people is a list (2026-10-22): each row is the face, the name
+   and what they publish — the summary line, which every People tile draws
+   (MapTileFace's lineAlways, since 2026-10-25), cut to two lines. The platform and language (the fact line) are on the card, which opens as
+   the full-width sheet (MobileMapSheet). Not in the Icons view, which draws
+   faces only, unless a filter has brought the named rows back. */
+@media (max-width: 700px) {
+  :global(html:not([data-show-people='icons'])) [data-map-board='people'] .tile,
+  [data-map-board='people'][data-density='labels'] .tile {
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    row-gap: 1px;
+  }
+
+  :global(html:not([data-show-people='icons'])) [data-map-board='people'] .plate,
+  [data-map-board='people'][data-density='labels'] .plate {
+    grid-row: 1 / span 2;
+    width: 32px;
+    height: 32px;
+    margin-top: 0;
+  }
+
+  :global(html:not([data-show-people='icons'])) [data-map-board='people'] .name,
+  [data-map-board='people'][data-density='labels'] .name {
+    -webkit-line-clamp: 2;
+    font-size: var(--hub-text-md);
+  }
+
+  :global(html:not([data-show-people='icons'])) [data-map-board='people'] .tile .fact,
+  :global(html:not([data-show-people='icons'])) [data-map-board='people'] .tile .facts,
+  :global(html:not([data-show-people='icons'])) [data-map-board='people'] .tile .factLine,
+  [data-map-board='people'][data-density='labels'] .tile .fact,
+  [data-map-board='people'][data-density='labels'] .tile .facts,
+  [data-map-board='people'][data-density='labels'] .tile .factLine {
+    display: none;
+  }
+
+  :global(html:not([data-show-people='icons'])) [data-map-board='people'] .tile .why,
+  :global(html:not([data-show-people='icons'])) [data-map-board='people'] .tile .line,
+  [data-map-board='people'][data-density='labels'] .tile .why,
+  [data-map-board='people'][data-density='labels'] .tile .line {
+    grid-row: 2;
+    grid-column: 2;
+    /* Two lines since 2026-10-26: one line cut the "why follow" sentence at
+       about 40 characters (design audit PPL-4). */
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* ------------------------------------------------------ bands and heads */
+
+.count {
+  display: inline-block;
+  min-width: 1.75rem;
+  margin-inline-start: 0.35rem;
+  padding: 0 7px;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-page-bg);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  text-align: center;
+  vertical-align: 0.15em;
+  white-space: nowrap;
+}
+
+/* A group: a surface band with a 3px accent on top. */
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--hub-border);
+  border-top: 3px solid var(--map-accent, var(--ifm-color-primary));
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+}
+
+.bandTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 7rem);
+}
+
+/* The title is the door to the group's overview page, so the link is always
+   underlined — a hover-only underline was undiscoverable on touch screens. */
+.bandTitle a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.bandTitle a:hover,
+.bandTitle a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+.blurb {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* A heading over a hairline, with no fill and no accent rule (Primer's
+   Subhead): the People directory's groups, which are rows of faces and read
+   as a stack of boxes under eighteen bands. Two classes, so it outranks the
+   band's phone padding below. */
+.band.bandHeading {
+  padding: 0 0 6px;
+  border: 0;
+  border-bottom: 1px solid var(--hub-border-muted);
+  border-radius: 0;
+  background: none;
+}
+
+/* An intent sub-group: 16px/600 with a hairline above and a one-line hint. */
+.subHead {
+  margin: 16px 0 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.subTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.hint {
+  margin: 2px 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+@media (max-width: 700px) {
+  .band {
+    padding: 6px 10px;
+  }
+
+  .bandTitle {
+    font-size: 1.05rem;
+  }
+
+  /* One line of blurb on a phone; the overview page has the rest. */
+  .blurb {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
+  /* A blurb that is links is never cut: "see it on the…" hid where the
+     link goes (People's Topic bands, polish round 3). Two short links wrap
+     to a second line instead. Only /learning and /people pass a blurb. */
+  .blurb:has(a) {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+  }
+
+  .subHead {
+    margin-top: 12px;
+    padding-top: 8px;
+  }
+
+  .hint {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+}
+
+/* ------------------------------------------------------------- the card */
+
+/* The anatomy only; each page's own `.card` owns the chrome and placement. */
+.cardName {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cardWhat {
+  margin: 0 0 8px;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.cardFacts {
+  margin: 0 0 10px;
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+:global([data-map-sheet]) .cardActions .btn {
+  min-height: 44px;
+}
+
+.btn {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: 36px;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+/* A card's links are underlined as prose (each page's `.card a`, specificity
+   (0,1,1)); a button is not, so this rule carries (0,2,0) and wins. */
+.cardActions .btn,
+.cardActions .btn:hover {
+  text-decoration: none;
+}
+
+.btn:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-font-color-base);
+}
+
+.btnPrimary,
+.btnPrimary:hover {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary);
+  color: var(--hub-on-primary);
+}
+
+/* "Leaves this site", drawn rather than typed: an element per card is what the
+   map's element budget cannot afford. The second declaration gives it empty
+   alternative text where supported, so it is not read as "north east arrow". */
+.btnPrimary::after {
+  content: '\2197';
+  content: '\2197' / '';
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+  }
+}
+
+.cardWhy {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+}
+
+.cardWhy p {
+  margin: 0;
+}
+
+.cardWhy p + p {
+  margin-top: 4px;
+  color: var(--hub-muted-text);
+}
+
+.cardLine {
+  margin: 0 0 6px;
+  font-size: var(--hub-text-sm);
+}
+
+/* ------------------------------------------- Show: Names · Icons only */
+
+/* The switch (./show.tsx), in the pattern of /learning's and /people's
+   "Browse by": a label and a joined pair of pressed-state buttons, with the
+   same measured colors (white on the primary, 5.19:1; on the darkest primary
+   in dark mode, 4.58:1). Invisible until hydration: a reader without
+   JavaScript never meets a control that does nothing, and the space it keeps
+   means nothing moves when it appears. */
+.show {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+}
+
+:global(html:not([data-has-hydrated='true'])) .show {
+  visibility: hidden;
+}
+
+.showLabel {
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+}
+
+.showGroup {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+}
+
+.showButton {
+  padding: 0.3rem 0.8rem;
+  border: 0;
+  border-right: 1px solid var(--hub-border);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  font-size: var(--hub-text-md);
+  white-space: nowrap;
+}
+
+.showButton:last-child {
+  border-right: 0;
+}
+
+.showButton:hover {
+  background: var(--hub-accent-muted);
+}
+
+.showButton[aria-pressed='true'] {
+  background: var(--ifm-color-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.showButton[aria-pressed='true']:hover,
+:global([data-theme='dark']) .showButton[aria-pressed='true'] {
+  background: var(--ifm-color-primary-darkest);
+}
+
+.showButton:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+/* A primary ring on a primary button measures 1:1. White, inset, as the
+   Landscape's selected mode tab does. */
+.showButton[aria-pressed='true']:focus-visible {
+  outline-color: #ffffff;
+  outline-offset: -4px;
+}
+
+@media (pointer: coarse) {
+  .showButton {
+    min-height: 44px;
+  }
+}
+
+/* Forced colors override every color that marks the pressed button; the
+   system's own selection pair keeps it chosen in the reader's palette. */
+@media (forced-colors: active) {
+  .showButton[aria-pressed='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* What the switch costs, beside it in both views: muted ink on the page
+   ground, 6.1:1 light and 6.4:1 dark, as the hint below. */
+.showCost {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* How to read icons, drawn only while this map's attribute says icons — so it
+   arrives with the icons, before paint for a returning reader. Muted ink on
+   the page ground, 6.1:1 light and 6.4:1 dark. */
+/* In the page's flex row of controls it takes a line of its own, the last. */
+.showHint {
+  display: none;
+  flex-basis: 100%;
+  order: 1;
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+:global(html[data-show-landscape='icons']) .showHint[data-map-show-hint='landscape'],
+:global(html[data-show-learning='icons']) .showHint[data-map-show-hint='learning'],
+:global(html[data-show-people='icons']) .showHint[data-map-show-hint='people'] {
+  display: block;
+}
+
+/* Like the switch, nothing before hydration. */
+:global(html:not([data-has-hydrated='true'])) .showHint {
+  visibility: hidden;
+}
+
+/* One of the two sentences, by what the screen can do: the same query that
+   opens the name-tag lane between icon rows. */
+.showHintPointer {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .showHintPointer {
+    display: inline;
+  }
+
+  .showHintTouch {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------ name tag */
+
+/* The tag is placed in this anchor's coordinates (./show.tsx), which scroll
+   with the page; a zero-height box, so placing it moves nothing. */
+.nameTagAnchor {
+  position: relative;
+  height: 0;
+}
+
+/* One line of 12px/600 body ink on the page ground — the pair every tile name
+   uses, 15.8:1 light and 16.0:1 dark — in the empty lane under an icon's row.
+   Its top 4px are transparent hit area (background-clip), from 1px inside
+   the icon to the outer edge of its focus ring, so the pointer moves from
+   the icon onto the tag without crossing a gap (./show.tsx, TAG_STRIP).
+   As wide as the name, up to 46rem: /learning's longest names (a course,
+   its institution and a translation) run to about 700px, and the script
+   keeps the tag inside the free span of the lane anyway. Under the sticky
+   filter bars (z-index 5 on /learning and /people, 50 on /landscape), above
+   the tiles. */
+.nameTag {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  display: flex;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 46rem;
+  /* At least the 18px lane, and taller when a reader's own text spacing
+     needs it: a fixed 18px cut the descenders of "Guillaume Laforge" under
+     WCAG 1.4.12 spacing (line-height 1.5), which loses text; growing 4px
+     into the next row's gap loses none (icons judge D6). */
+  min-height: 18px;
+  padding: 4px 4px 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--hub-page-bg);
+  background-clip: content-box;
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+  line-height: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The name, cut where the lane is too short, then the facts the Icons view
+   does not draw on the icon ("· Paid · Türkçe"), never cut (./show.tsx). */
+.nameTagName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nameTagFacts {
+  flex: none;
+  font-weight: 400;
+}
+
+.nameTag[hidden] {
+  display: none;
+}
+
+/* Where there is no lane — a touch screen reached with a keyboard — the tag
+   lies over the row below, so it is drawn as a label with an edge. */
+.nameTag[data-mode='over'] {
+  height: auto;
+  padding: 1px 6px 2px;
+  border: 1px solid var(--ifm-color-primary);
+  background-clip: border-box;
+  box-shadow: var(--hub-shadow-floating);
+}
+
+/* --------------------------------------- Icons only: /learning, /people */
+
+/* The same markup, drawn as icons on a 32px plate in 44px rows (the touch
+   floor), as many 44px tracks as the list holds, stretched to its edge, with
+   sparse flow and picks first, so the order on screen is still the order a
+   keyboard walks. Applies while the map's attribute says icons AND the board
+   is not narrowed (data-density, set by the page: a search or filter that
+   leaves 300 or fewer brings the named rows back). Each rule is written for
+   both maps rather than through :is(), so a browser that cannot read one
+   half still reads the other. */
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .grid,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .grid {
+  --map-name-tag: over;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  grid-auto-rows: 44px;
+  gap: 4px;
+}
+
+/* Before hydration a press opens a card in flow; let its row grow. */
+:global(html:not([data-has-hydrated='true'])[data-show-learning='icons']) [data-map-board='learning'] .grid,
+:global(html:not([data-has-hydrated='true'])[data-show-people='icons']) [data-map-board='people'] .grid {
+  grid-auto-rows: minmax(44px, auto);
+}
+
+/* Where a pointer can hover, rows are 18px apart and the last row has the
+   same lane under it: the room the name tag is printed in, so it never lies
+   over another tile. */
+@media (hover: hover) and (pointer: fine) {
+  :global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .grid,
+  :global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .grid {
+    --map-name-tag: lane;
+    row-gap: 18px;
+    padding-bottom: 18px;
+  }
+}
+
+/* NO HOLE BESIDE THE PICKS. A pick is two tracks wide and picks lead, so a
+   list whose picks do not all fit side by side, with an odd number of tracks,
+   leaves the odd column beside them empty for good (sparse flow never goes
+   back): seven tracks on a 390px phone and four picks, one hole two rows
+   tall. Exactly those lists — k or more picks (the k-th cell is a pick) in
+   fewer than 2k tracks — get an even number of tracks instead. A track is
+   44px and a 4px gap, so 2k tracks need 96k - 4px. Widest first: where two
+   of these match, the narrower one must win. */
+@container maplist (max-width: 475.98px) {
+  :global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .grid:has(> .cellPick:nth-child(5)),
+  :global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .grid:has(> .cellPick:nth-child(5)) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+@container maplist (max-width: 379.98px) {
+  :global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .grid:has(> .cellPick:nth-child(4)),
+  :global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .grid:has(> .cellPick:nth-child(4)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@container maplist (max-width: 283.98px) {
+  :global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .grid:has(> .cellPick:nth-child(3)),
+  :global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .grid:has(> .cellPick:nth-child(3)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container maplist (max-width: 187.98px) {
+  :global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .grid:has(> .cellPick:nth-child(2)),
+  :global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .grid:has(> .cellPick:nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Every entry is drawn: no phone fold. It exists because named rows are
+   tall, and seven icons fit a 390px row. */
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .scope > .grid > .cell,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .scope > .grid > .cell {
+  display: flex;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .scope > .fold,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .scope > .fold {
+  display: none;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .cellPick,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .cellPick {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tile,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .tile {
+  position: relative;
+  grid-template-columns: 100%;
+  grid-template-rows: 100%;
+  place-items: center;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+/* AN ICON IS ITS PLATE. The tile's frame around a plate that has its own
+   drew two boxes per entry, a wall of buttons (judged on the 2026-10-17
+   build, 390px and 1440px, both themes); without it the plates, faces and
+   letter tiles stand on the page ground as one mosaic. The 44px cell is still
+   the target, the frame comes back under the pointer and on the open tile,
+   and the focus ring is unchanged. A pick keeps its frame, edge and wash. */
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tile:not(.tilePick),
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .tile:not(.tilePick) {
+  border-color: transparent;
+  background: transparent;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tile:not(.tilePick):hover,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .tile:not(.tilePick):hover,
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] details[open] > .tile:not(.tilePick),
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] details[open] > .tile:not(.tilePick) {
+  border-color: var(--ifm-color-primary);
+}
+
+/* The ring ends 3px under the icon, where the name tag begins. */
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tile:focus-visible,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .tile:focus-visible {
+  outline-offset: 1px;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .plate,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .plate {
+  grid-row: 1;
+  grid-column: 1;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+}
+
+/* The name stays the tile's text, as the accessible name, the no-JavaScript
+   name and validate-build's per-tile count require — clipped, the .srOnly way.
+   The fact slot, a pick's reason and the filter-time line likewise. */
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tile:not(.tilePick) .name,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .tile:not(.tilePick) .name,
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tile .fact,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .tile .fact,
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tile .facts,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .tile .facts,
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tile .factLine,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .tile .factLine,
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tile .why,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .tile .why,
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tile .line,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .tile .line {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A pick: two tracks by two rows, its 40px plate and its name in up to three
+   lines of 12px bold under it, on its accent edge as before. Its reason is
+   the summary's aria-describedby. */
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tilePick,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .tilePick {
+  grid-template-rows: auto auto;
+  align-content: center;
+  row-gap: 4px;
+  height: 100%;
+  padding: 4px 4px 4px 3px;
+  text-align: center;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .platePick,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .platePick {
+  width: 40px;
+  height: 40px;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tilePick .name,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'] .tilePick .name {
+  grid-row: 2;
+  grid-column: 1;
+  max-width: 100%;
+  -webkit-line-clamp: 3;
+  font-size: var(--hub-text-xs);
+  font-weight: 700;
+  line-height: 14px;
+  overflow-wrap: break-word;
+}
+
+/* The trailing fact line's text block (/learning): it holds the name, so it
+   takes the plate's cell on an icon (its words are clipped, as above), and
+   on a pick the name's place under the plate, as a box again. */
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .head {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tilePick .head {
+  grid-row: 2;
+  max-width: 100%;
+  font-size: var(--hub-text-xs);
+  line-height: 14px;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .tilePick .head > .name {
+  display: -webkit-box;
+  margin: 0;
+}
+
+/* While a search keeps more than 300, skipped rows hold the icon's size. */
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'][data-filtering] .grid > li,
+:global(html[data-show-people='icons']) [data-map-board='people'][data-density='map'][data-filtering] .grid > li {
+  contain-intrinsic-size: auto 44px;
+}
+
+/* LETTER TILES on /learning, where 41% of the icons are two letters: a tint
+   by position, so neighbors at least look different (/people already draws
+   each person's own hue). Body ink on a 20% tint over the page ground — the
+   pair /people measured at 10.96:1 light and 10.12:1 dark over every hue —
+   and the tile's border, so the plate keeps an edge in dark mode. Costs no
+   byte of the page. */
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .monogram {
+  --mark-hue: 212;
+  border-color: var(--hub-border);
+  background: hsl(var(--mark-hue) 70% 50% / 0.2);
+  color: var(--ifm-font-color-base);
+}
+
+:global(html[data-theme='dark'][data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .monogram {
+  border-color: #3d444d;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .cell:nth-child(6n + 2) .monogram {
+  --mark-hue: 150;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .cell:nth-child(6n + 3) .monogram {
+  --mark-hue: 32;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .cell:nth-child(6n + 4) .monogram {
+  --mark-hue: 280;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .cell:nth-child(6n + 5) .monogram {
+  --mark-hue: 345;
+}
+
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .cell:nth-child(6n) .monogram {
+  --mark-hue: 185;
+}
+
+/* SHELF ICONS in Icons only (2026-10-31): since every /learning row knows its
+   shelf, the letter tiles above are gone from it and a row without a logo
+   draws its shelf's icon (src/lib/entryGlyph.ts). Bare and muted here, as on
+   /landscape's name rows: the logos make the picture, and 800 tinted squares
+   of the same cap read heavier than the logos between them. A pick keeps its
+   tinted plate, which fills its larger tile. */
+:global(html[data-show-learning='icons']) [data-map-board='learning'][data-density='map'] .plateGlyph:not(.platePick) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--hub-muted-text);
+}

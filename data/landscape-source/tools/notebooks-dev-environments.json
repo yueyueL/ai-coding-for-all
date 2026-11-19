@@ -1,0 +1,861 @@
+{
+  "key": "notebooks-dev-environments",
+  "label": "Notebooks",
+  "group": "ship-run",
+  "intents": {
+    "note": "Free GPU notebooks such as Google Colab and Kaggle are listed under cloud compute in Opportunities: the notebook is a tool, a free GPU quota is an opportunity.",
+    "restLabel": "Other notebook tools",
+    "groups": [
+      {
+        "key": "apps",
+        "question": "Run notebooks on your own computer or in the browser",
+        "hint": "Notebook applications you install, or run from a static web page.",
+        "match": {
+          "track": [
+            "notebook-apps"
+          ]
+        },
+        "starts": [
+          "jupyter",
+          "jupyterlite"
+        ]
+      },
+      {
+        "key": "hosted",
+        "question": "Use a hosted notebook workspace",
+        "hint": "Notebook services with an account, sharing and a free starting plan.",
+        "match": {
+          "track": [
+            "hosted-notebooks"
+          ]
+        }
+      },
+      {
+        "key": "tooling",
+        "question": "Version, package or reproduce a notebook project",
+        "hint": "Tools that pair notebooks with scripts, build packages from them or pin their environment.",
+        "match": {
+          "track": [
+            "notebook-and-project-tooling"
+          ]
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "apache-zeppelin",
+      "name": "Apache Zeppelin",
+      "homepage": "https://zeppelin.apache.org/docs/latest/",
+      "summary": "Apache-2.0 web notebook for interactive analytics through pluggable Spark, SQL, Python, R and other interpreter backends.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/apache/zeppelin",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://zeppelin.apache.org/docs/latest/",
+        "repository": "https://github.com/apache/zeppelin",
+        "security": "https://zeppelin.apache.org/security.html"
+      },
+      "topics": [
+        "programming-foundations",
+        "data-and-sql"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Zeppelin provides browser notebooks, visualizations and more than twenty pluggable language or data backends.",
+          "url": "https://zeppelin.apache.org/docs/latest/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Operators provide Java, the server environment and configured interpreter engines such as Spark, JDBC or Python.",
+          "url": "https://zeppelin.apache.org/docs/latest/usage/interpreter/overview.html",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Interpreter users can execute code with server privileges, so instances should be limited to trusted users and isolated resources.",
+          "url": "https://zeppelin.apache.org/security.html",
+          "checked": "2026-08-12"
+        }
+      ],
+      "linksChecked": "2026-08-12",
+      "track": "notebook-apps"
+    },
+    {
+      "kind": "map-only",
+      "id": "deepnote",
+      "name": "Deepnote",
+      "homepage": "https://deepnote.com/",
+      "summary": "Hosted collaborative Python and SQL notebook with Basic compute, data integrations, publishable apps and optional multi-provider AI.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://deepnote.com/pricing",
+        "checked": "2026-08-12"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "sharesDomainWith": [
+        "map-only:deepnote-education-plan"
+      ],
+      "links": {
+        "documentation": "https://deepnote.com/docs/getting-started",
+        "pricing": "https://deepnote.com/pricing",
+        "security": "https://deepnote.com/docs/security-overview",
+        "privacy": "https://deepnote.com/docs/ai-data-privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "data-and-sql",
+        "ai-assisted-coding",
+        "machine-learning"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs",
+        "collaborating-with-ai-and-humans"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Free supports up to three editors and five projects after account signup. Education, paid teams and enterprise deployments have separate verification or sales paths.",
+          "url": "https://deepnote.com/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Create a workspace and project in the browser, choose integrations and compute, and invite collaborators. Paid machines and overage require explicit workspace billing controls.",
+          "url": "https://deepnote.com/docs/getting-started",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Free combines Python, SQL, charts, apps, terminals, data connections and collaboration with 5 GB RAM, 2 vCPU Basic machines, limited AI and seven-day revision history; paid tiers add stronger compute, scheduling and controls.",
+          "url": "https://deepnote.com/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A browser, network and Deepnote account are required. Connected databases, packages, private images, model providers and stronger machines have separate credentials and costs.",
+          "url": "https://deepnote.com/docs/getting-started",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Free machines stop after inactivity, eight continuous hours or quota exhaustion, clearing live variables. Optional AI can send notebook code, text, schemas and row-level outputs to external providers, so restrict sensitive context and review generated code.",
+          "url": "https://deepnote.com/docs/long-running-jobs",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "region",
+          "value": "Multi-tenant processing uses AWS and can process AI context in the United States or worldwide; specialized residency or private deployment requires sales review.",
+          "url": "https://deepnote.com/docs/security-overview",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "hosted-notebooks"
+    },
+    {
+      "kind": "map-only",
+      "id": "hex",
+      "name": "Hex",
+      "homepage": "https://hex.tech/",
+      "summary": "Hosted collaborative SQL and Python notebook workspace with governed data apps and usage-metered AI agents, plus a bounded Community plan.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://hex.tech/pricing/",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://learn.hex.tech/docs",
+        "pricing": "https://hex.tech/pricing/",
+        "privacy": "https://learn.hex.tech/docs/legal/privacy",
+        "security": "https://trust.hex.tech"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "data-and-sql",
+        "machine-learning",
+        "ai-assisted-coding"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Community provides a bounded free workspace; paid plans and seat types control collaboration, compute, support and monthly AI-credit grants.",
+          "url": "https://hex.tech/pricing/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Create or join a workspace, connect authorized data sources and build notebooks or apps. Administrators control AI, web search, models and credit use.",
+          "url": "https://learn.hex.tech/docs/getting-started/ai-overview",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Hex combines SQL, Python, charts, data apps, threads and notebook agents; paid Editor and Explorer seats receive different monthly non-transferable credits.",
+          "url": "https://learn.hex.tech/docs/administration/credits",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Default cached-query and cell-output retention differ, with configurable Enterprise policies. AI providers do not train on customer data; BYOK is Enterprise-only.",
+          "url": "https://learn.hex.tech/docs/administration/workspace_settings/data-retention",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "hosted-notebooks"
+    },
+    {
+      "kind": "map-only",
+      "id": "jupyter",
+      "landmark": "Free, BSD-licensed notebooks that keep code, notes and output in one file; install with pip and run locally, no account.",
+      "name": "Project Jupyter",
+      "homepage": "https://jupyter.org/",
+      "summary": "BSD-licensed ecosystem for interactive notebooks, JupyterLab, kernels, open formats and local, self-hosted or hosted computing workflows.",
+      "cost": "free",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://jupyter.org/about",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "Project Jupyter's live homepage, installation, community, security and privacy routes are active. Individual subprojects, extensions, packages, kernels, hosted vendors and deployment versions follow separate release and support lifecycles.",
+      "openness": "open-source",
+      "license": "BSD-3-Clause",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://jupyter.org/install",
+        "repository": "https://github.com/jupyter",
+        "community": "https://jupyter.org/community",
+        "security": "https://jupyter.org/security",
+        "privacy": "https://jupyter.org/privacy"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "data-and-sql",
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "'Jupyter will always be 100% open-source software, free for all to use and released under the liberal terms of the modified BSD license.'",
+          "url": "https://jupyter.org/about",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install JupyterLab, Notebook or Voilà with pip from the Python Package Index, or install JupyterLab with Homebrew. The install page publishes no Project Jupyter enrollment form.",
+          "url": "https://jupyter.org/install",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "JupyterLab and Notebook combine code, narrative text, equations and rich output across 40-plus languages. Open JSON notebook and kernel protocols support extensions, alternate interfaces, sharing and deployment beside local or organizational data.",
+          "url": "https://jupyter.org/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The install page is 'Get up and running on your computer' via pip or Homebrew for JupyterLab, Notebook and Voilà. It publishes package commands, not a hosted GPU or model credit.",
+          "url": "https://jupyter.org/install",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "'Remember we are an open source project maintained by volunteers, we have limited resources to spare.' The Jupyter Team 'are not vendors, and cannot act as a vendor.'",
+          "url": "https://jupyter.org/security",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "'The usage of any instances of https://jupyter.org/try is meant only for evaluation of Jupyter and not long term usage. Theses instances are ephemeral and do not persist any data, or only store data in users’ browsers which can be deleted by clearing the browser’s cache.'",
+          "url": "https://jupyter.org/security",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "Source and packages publish no residence gate. Local access depends on device and package-network availability; self-hosting follows operator policy, and hosted providers control their own regions, accounts, data location and legal terms.",
+          "url": "https://jupyter.org/privacy",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "package-downloads-monthly",
+        "value": 52829946,
+        "evidence": {
+          "url": "https://pypistats.org/packages/notebook",
+          "checked": "2026-08-21"
+        }
+      },
+      "track": "notebook-apps",
+      "recommendedFor": "Learners running course notebooks locally instead of in a hosted service",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "jupyterlite",
+      "name": "JupyterLite",
+      "homepage": "https://jupyterlite.readthedocs.io/en/stable/",
+      "summary": "BSD-licensed static JupyterLab distribution whose WebAssembly kernels, files, and settings run in the browser without an application server.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/jupyterlite/jupyterlite/blob/main/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "BSD-3-Clause",
+      "deployment": "hybrid",
+      "inferenceLocation": "on-device",
+      "lifecycle": "check",
+      "lifecycleNote": "v0.8.7 was the latest stable release checked while v0.9.0b1 was a prerelease. Browser, kernel, package, extension, storage and static-host behavior are version-sensitive; pin a compatible deployment.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/jupyterlite/jupyterlite/releases/tag/v0.8.7",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://jupyterlite.readthedocs.io/en/stable/",
+        "repository": "https://github.com/jupyterlite/jupyterlite",
+        "changelog": "https://github.com/jupyterlite/jupyterlite/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may use the BSD-3-Clause software. A current browser is enough for a published site; building v0.8.1 requires Python 3.10+ and deployment-specific tooling.",
+          "url": "https://github.com/jupyterlite/jupyterlite/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Open an existing JupyterLite deployment or build static assets with JupyterLite and serve them over suitable HTTP(S). A host may impose its own authentication and terms.",
+          "url": "https://jupyterlite.readthedocs.io/en/stable/quickstart/deploy.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "JupyterLab-style notebooks, consoles, browser kernels, interactive visualizations, file editing and settings run without a dedicated Jupyter application server.",
+          "url": "https://jupyterlite.readthedocs.io/en/stable/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Execution uses browser CPU, memory and storage. WebAssembly package compatibility, service workers or SharedArrayBuffer headers, kernels, extensions and static hosting remain user- or operator-supplied.",
+          "url": "https://jupyterlite.readthedocs.io/en/stable/troubleshooting.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Files and settings normally live in origin-scoped IndexedDB or localStorage and can be lost when browser data is cleared. Extensions, packages and remote content can still use the network.",
+          "url": "https://jupyterlite.readthedocs.io/en/stable/howto/configure/storage.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v0.8.7 was the current stable release checked and a 0.9 beta existed, so pin the builder, kernels and docs used by a deployment.",
+          "url": "https://github.com/jupyterlite/jupyterlite/releases/tag/v0.9.0b1",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The project publishes no residence, age or institution gate. Browser support, static-host access, package networks and deployment policy can impose separate geographic or organizational limits.",
+          "url": "https://jupyterlite.readthedocs.io/en/stable/quickstart/deploy.html",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "notebook-apps"
+    },
+    {
+      "kind": "map-only",
+      "id": "marimo",
+      "name": "marimo",
+      "homepage": "https://marimo.io/",
+      "summary": "Apache-2.0 reactive Python notebook stored as scripts, runnable locally or through separate browser-hosted Molab sessions.",
+      "cost": "free",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://marimo.io/",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "repository": "https://github.com/marimo-team/marimo"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "data-and-sql",
+        "software-engineering-practice",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "sharesDomainWith": [
+        "map-only:marimo-ambassadors",
+        "map-only:marimo-learn"
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 22404,
+        "evidence": {
+          "url": "https://github.com/marimo-team/marimo",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "notebook-apps"
+    },
+    {
+      "kind": "map-only",
+      "id": "posit-cloud",
+      "name": "Posit Cloud",
+      "homepage": "https://posit.cloud/",
+      "summary": "Hosted RStudio and Jupyter projects for R and Python, with isolated containers and plan-metered compute and storage.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://posit.cloud/plans",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.posit.co/cloud/",
+        "pricing": "https://posit.cloud/plans",
+        "community": "https://forum.posit.co/",
+        "privacy": "https://posit.co/about/privacy-policy/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "programming-foundations",
+        "data-and-sql",
+        "machine-learning"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Cloud Free includes 25 projects and 25 monthly compute hours at 1 GB RAM and 1 CPU.",
+          "url": "https://posit.cloud/plans",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "hosted-notebooks"
+    },
+    {
+      "kind": "map-only",
+      "id": "jupytext",
+      "name": "Jupytext",
+      "homepage": "https://jupytext.org",
+      "summary": "Pairs notebooks with plain-text scripts or Markdown so they diff, review and merge like ordinary code.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/jupytext/jupytext/blob/main/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "software-engineering-practice",
+        "machine-learning",
+        "programming-foundations"
+      ],
+      "track": "notebook-and-project-tooling",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "\"Have you always wished Jupyter notebooks were plain text documents? Wished you could edit them in your favorite IDE? And get clear and meaningful diffs when doing version control?\"",
+          "url": "https://github.com/jupytext/jupytext/blob/main/README.md",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "A notebook in the `py:percent` format \"has a .py extension\", includes only inputs and optional metadata, and is \"well suited for version control\" — the file is a regular Python script that an IDE can refactor.",
+          "url": "https://github.com/jupytext/jupytext/blob/main/README.md",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "application",
+          "value": "Formats cover percent-format scripts for Julia, Python, R and many other languages, plus Markdown-based formats including MyST and Quarto for documentation-oriented notebooks.",
+          "url": "https://github.com/jupytext/jupytext/blob/main/README.md",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/jupytext/jupytext",
+        "documentation": "https://jupytext.org"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "nvidia-ai-workbench",
+      "name": "NVIDIA AI Workbench",
+      "homepage": "https://docs.nvidia.com/ai-workbench/user-guide/latest/overview/introduction.html",
+      "summary": "Free desktop and CLI platform for reproducible, containerized AI projects across local machines and remote GPU environments.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://docs.nvidia.com/ai-workbench/user-guide/latest/overview/introduction.html",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "machine-learning",
+        "devops-deployment",
+        "ai-agents"
+      ],
+      "track": "notebook-and-project-tooling",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.nvidia.com/ai-workbench/user-guide/latest/overview/introduction.html"
+      },
+      "linksChecked": "2026-09-01",
+      "sharesDomainWith": [
+        "/docs/learn/courses/ai-and-ml/nvidia-deep-learning-institute",
+        "map-only:nemo-guardrails",
+        "map-only:nvidia-connect",
+        "map-only:nvidia-dli-university-ambassador-program",
+        "map-only:nvidia-graduate-fellowship-program",
+        "map-only:nvidia-inception",
+        "map-only:nvidia-learn-openusd",
+        "map-only:nvidia-nemo-retriever",
+        "map-only:nvidia-nemotron",
+        "map-only:nvidia-nim-free-tier",
+        "map-only:nvidia-teaching-kits"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Workbench manages Git repositories, versioned environment specifications, containers and runtimes across a laptop, cloud instance, data-center server or remote workstation.",
+          "url": "https://docs.nvidia.com/ai-workbench/user-guide/latest/overview/introduction.html",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The desktop app installs on Windows, macOS or Ubuntu; projects run in containers, and GPU workloads require suitable local or remote hardware.",
+          "url": "https://docs.nvidia.com/ai-workbench/user-guide/latest/overview/introduction.html",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Each project runs in a sandboxed container, keeping IDEs and coding agents scoped away from the host while surfacing Git changes for review, selective commits or rollback.",
+          "url": "https://docs.nvidia.com/ai-workbench/user-guide/latest/overview/introduction.html",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "nbdev",
+      "name": "nbdev",
+      "homepage": "https://nbdev.fast.ai/",
+      "summary": "Apache-2.0 fast.ai tool that turns Jupyter notebooks into an installable Python package with generated documentation, tests and CI.",
+      "cost": "free",
+      "added": "2026-09-14",
+      "costEvidence": {
+        "url": "https://pypi.org/project/nbdev/",
+        "checked": "2026-09-14"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://nbdev.fast.ai/getting_started.html",
+        "repository": "https://github.com/AnswerDotAI/nbdev",
+        "changelog": "https://github.com/AnswerDotAI/nbdev/releases"
+      },
+      "linksChecked": "2026-09-14",
+      "topics": [
+        "software-engineering-practice",
+        "programming-foundations"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "git-and-version-control"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The notebook stays the source of truth: nbdev exports the module, builds the documentation with Quarto, runs the notebook cells as tests and writes the GitHub Actions workflow that repeats all of it.",
+          "url": "https://nbdev.fast.ai/getting_started.html",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "application",
+          "value": "Install from PyPI with pip and run the nbdev commands in a project; no account or hosted service is involved.",
+          "url": "https://pypi.org/project/nbdev/",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3.10 or newer, and a working Jupyter setup. Quarto is needed for the documentation step.",
+          "url": "https://pypi.org/project/nbdev/",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0 licensed and installable by anyone; the repository states the licence.",
+          "url": "https://github.com/AnswerDotAI/nbdev",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Five releases are dated between 2026-08-29 and 2026-09-09, and version 3.0.0 is dated 2026-01-28.",
+          "url": "https://pypi.org/project/nbdev/",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "region",
+          "value": "Distributed through PyPI and GitHub with no country or institution gate stated.",
+          "url": "https://github.com/AnswerDotAI/nbdev",
+          "checked": "2026-09-14"
+        }
+      ],
+      "track": "notebook-and-project-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "jupyter-ai",
+      "name": "Jupyter AI",
+      "homepage": "https://jupyter-ai.readthedocs.io/",
+      "summary": "Project Jupyter's open-source JupyterLab extension that lets AI agents chat with you, edit files, run terminal commands and work in notebooks.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/jupyterlab/jupyter-ai",
+        "checked": "2026-11-01"
+      },
+      "costNote": "No agent ships with it; install one such as Claude, Codex or Gemini, each with its own plan or key.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "BSD-3-Clause",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/jupyterlab/jupyter-ai",
+        "documentation": "https://jupyter-ai.readthedocs.io/en/stable/getting-started.html"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "data-and-sql"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Agents connect through the Agent Client Protocol (Claude, Codex, GitHub Copilot, Gemini, Goose, Kiro, Mistral Vibe, OpenCode) and work through a built-in Jupyter MCP server; they ask approval before writing files.",
+          "url": "https://github.com/jupyterlab/jupyter-ai",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install jupyter-ai (or conda), then install at least one agent, because none ships by default.",
+          "url": "https://jupyter-ai.readthedocs.io/en/stable/getting-started.html",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "It is incubating in Project Jupyter. A separate Jupyter AI Lite gives completions and chat in the browser for JupyterLab, Notebook 7 and JupyterLite.",
+          "url": "https://jupyter.org/ai",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "notebook-apps",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "mito-ai",
+      "name": "Mito",
+      "homepage": "https://www.trymito.io/",
+      "summary": "JupyterLab extensions with AI chat, an agent and autocomplete, plus a spreadsheet whose edits are written out as Python code.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://www.trymito.io/plans",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "deployment": "local",
+      "links": {
+        "pricing": "https://www.trymito.io/plans",
+        "repository": "https://github.com/mito-ds/mito"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "data-and-sql",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Open Source plan is $0 with 150 AI completions a month for chat, agent and autocomplete; Pro costs $20 per user a month with unlimited completions.",
+          "url": "https://www.trymito.io/plans",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install with python -m pip install mito-ai mitosheet, then start JupyterLab with jupyter lab.",
+          "url": "https://github.com/mito-ds/mito",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "notebook-apps",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "jetbrains-datalore",
+      "name": "Datalore (JetBrains)",
+      "homepage": "https://www.jetbrains.com/datalore/",
+      "summary": "JetBrains' collaborative data-science notebooks, in the cloud or on your own servers; paid plans add an AI assistant for Python, R and SQL.",
+      "cost": "freemium",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://www.jetbrains.com/help/datalore/datalore-plans.html",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "links": {
+        "documentation": "https://www.jetbrains.com/help/datalore/ask-ai.html",
+        "pricing": "https://www.jetbrains.com/help/datalore/datalore-plans.html"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "data-and-sql",
+        "machine-learning"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Cloud Free gives unlimited notebooks with real-time collaboration, coding assistance and two notebooks running at once; Datalore AI is a paid Cloud plan feature.",
+          "url": "https://www.jetbrains.com/help/datalore/datalore-plans.html",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "The AI assistant generates and modifies code from natural-language commands in Python, R, SQL and Markdown cells, in a cell or across further cells.",
+          "url": "https://www.jetbrains.com/help/datalore/ask-ai.html",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/opportunities/students/jetbrains-student-pack",
+        "/docs/tools/editors/jetbrains-ai",
+        "map-only:jetbrains-air",
+        "map-only:jetbrains-course-creators-program",
+        "map-only:jetbrains-internships",
+        "map-only:jetbrains-non-commercial-ide-licences",
+        "map-only:jetbrains-open-source-development-licence",
+        "map-only:jetbrains-teacher-pack"
+      ],
+      "track": "hosted-notebooks",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "datacamp-datalab",
+      "name": "DataLab (DataCamp)",
+      "homepage": "https://www.datacamp.com/datalab",
+      "summary": "DataCamp's browser notebook for Python, R and SQL with an AI Assistant that writes and fixes the code in the notebook.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://datalab-docs.datacamp.com/resources/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "links": {
+        "pricing": "https://datalab-docs.datacamp.com/resources/pricing"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "data-and-sql",
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Starter plan is free indefinitely: three public or private workbooks, 4 GB of RAM, and 20 AI Assistant prompts; paid plans add more.",
+          "url": "https://datalab-docs.datacamp.com/resources/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Starter sessions close after 30 minutes of inactivity and, for security, after 6 hours regardless of activity; you can restart them.",
+          "url": "https://datalab-docs.datacamp.com/resources/pricing",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:datacamp-ai-developer-learning",
+        "map-only:datacamp-ai-engineer-developers-certification",
+        "map-only:datacamp-classrooms",
+        "map-only:datacamp-donates",
+        "map-only:datacamp-hugging-face-fundamentals",
+        "map-only:datacamp-vibe-coding-with-replit"
+      ],
+      "track": "hosted-notebooks",
+      "madeBy": "commercial-publisher"
+    }
+  ],
+  "overview": [
+    "marimo",
+    "jupyter-ai",
+    "deepnote",
+    "posit-cloud",
+    "jetbrains-datalore",
+    "datacamp-datalab",
+    "hex",
+    "jupytext",
+    "nbdev",
+    "nvidia-ai-workbench",
+    "mito-ai",
+    "apache-zeppelin"
+  ]
+}

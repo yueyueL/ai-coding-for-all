@@ -1,0 +1,670 @@
+{
+  "key": "backend-data-auth",
+  "label": "Databases & sign-in",
+  "group": "ship-run",
+  "intents": {
+    "note": "Grouped by who runs the backend and which part of it you need. Some open-source backends can be hosted or run on your own server; each card says which.",
+    "restLabel": "Other backend tools",
+    "groups": [
+      {
+        "key": "managed",
+        "question": "Use a hosted database or backend",
+        "hint": "Someone else runs the server. Some bundle sign-in and file storage; others are the database alone, and your code handles sign-in.",
+        "match": {
+          "track": [
+            "managed-backends"
+          ]
+        }
+      },
+      {
+        "key": "self-host",
+        "question": "Run the backend on your own computer or server",
+        "hint": "Open-source backends you install yourself; you handle updates, backups and HTTPS.",
+        "match": {
+          "track": [
+            "self-hosted-backends"
+          ]
+        }
+      },
+      {
+        "key": "sign-in",
+        "question": "Add sign-in to an app you already have",
+        "hint": "Auth libraries that keep accounts in your database, and hosted sign-in services.",
+        "match": {
+          "track": [
+            "sign-in-and-identity"
+          ]
+        }
+      },
+      {
+        "key": "schema",
+        "question": "Define tables and migrations in code",
+        "hint": "ORMs that keep the schema in your repository and generate migrations from it.",
+        "match": {
+          "track": [
+            "orms-and-migrations"
+          ]
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/backend-data/cloudflare-d1",
+      "links": {
+        "pricing": "https://developers.cloudflare.com/d1/platform/pricing/",
+        "documentation": "https://developers.cloudflare.com/d1/platform/limits/",
+        "security": "https://developers.cloudflare.com/d1/reference/data-security/",
+        "privacy": "https://www.cloudflare.com/privacypolicy/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "data-and-sql",
+        "devops-deployment"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "track": "managed-backends"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/backend-data/firebase",
+      "links": {
+        "pricing": "https://firebase.google.com/pricing",
+        "documentation": "https://firebase.google.com/docs/firestore/manage-data/export-import"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "web-development",
+        "data-and-sql",
+        "devops-deployment"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "track": "managed-backends",
+      "landmark": "The Spark plan needs no payment method, and writing its security rules teaches sign-in and permissions; the database is not SQL.",
+      "recommendedFor": "Adding sign-in and stored data to a mobile or web app with no card",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/backend-data/neon",
+      "links": {
+        "pricing": "https://neon.com/pricing",
+        "documentation": "https://neon.com/docs/introduction/plans",
+        "security": "https://neon.com/security",
+        "privacy": "https://neon.com/privacy-policy"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "data-and-sql"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "track": "managed-backends"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/backend-data/supabase",
+      "links": {
+        "pricing": "https://supabase.com/pricing",
+        "documentation": "https://supabase.com/docs/guides/platform/free-project-pausing",
+        "security": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+        "privacy": "https://supabase.com/privacy"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "data-and-sql",
+        "web-development"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "track": "managed-backends"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/backend-data/turso",
+      "links": {
+        "pricing": "https://turso.tech/pricing",
+        "documentation": "https://docs.turso.tech/api-reference/groups/unarchive"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "data-and-sql"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "track": "managed-backends"
+    },
+    {
+      "kind": "map-only",
+      "id": "pocketbase",
+      "name": "PocketBase",
+      "homepage": "https://pocketbase.io/",
+      "summary": "MIT-licensed backend in one executable: an SQLite database with realtime updates, email and OAuth2 sign-in, file storage and an admin dashboard.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://github.com/pocketbase/pocketbase",
+        "checked": "2026-09-25"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://pocketbase.io/docs/",
+        "repository": "https://ganigeorgiev.com/pocketbase/pocketbase",
+        "changelog": "https://ganigeorgiev.com/pocketbase/pocketbase/releases"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "data-and-sql",
+        "web-development",
+        "devops-deployment"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "self-hosted-backends",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Download the prebuilt executable for Linux, Windows or macOS (x64 or ARM64), run './pocketbase serve', and open the dashboard at http://127.0.0.1:8090/_/ to create the first superuser.",
+          "url": "https://pocketbase.io/docs/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Collections with realtime subscriptions, email/password and OAuth2 sign-in, local or S3 file storage and a REST-style API, with JavaScript and Dart SDKs; it can also be extended as a Go framework or with JavaScript hooks.",
+          "url": "https://pocketbase.io/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The docs say full backward compatibility is not guaranteed before v1.0.0 and that it is 'NOT recommended for production critical applications yet'. They offered v0.42.0 on 2026-11-11; the code moved from GitHub to the author's own site.",
+          "url": "https://pocketbase.io/docs/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "To put it online you upload the executable to a server you run; passing a domain to 'serve' issues a Let's Encrypt certificate, and backups are ZIP snapshots of pb_data to local or S3 storage.",
+          "url": "https://pocketbase.io/docs/going-to-production/",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 61147,
+        "evidence": {
+          "url": "https://github.com/pocketbase/pocketbase",
+          "checked": "2026-09-25"
+        }
+      }
+    },
+    {
+      "kind": "map-only",
+      "id": "better-auth",
+      "name": "Better Auth",
+      "homepage": "https://www.better-auth.com/",
+      "summary": "MIT-licensed TypeScript sign-in library that runs inside your own app, with email, social login, passkeys, two-factor, organizations and MCP auth.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://github.com/better-auth/better-auth",
+        "checked": "2026-09-25"
+      },
+      "costNote": "The library is free; a separate hosted 'Better Auth Infrastructure' dashboard is optional.",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://www.better-auth.com/docs",
+        "repository": "https://github.com/better-auth/better-auth",
+        "changelog": "https://github.com/better-auth/better-auth/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "web-development",
+        "data-and-sql",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "sign-in-and-identity",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Email and password with verification and reset, social sign-on (Google, GitHub, Apple, Discord and more), two-factor, passkeys, organizations with roles and invitations, and MCP auth, token exchange and agent delegation for AI agents.",
+          "url": "https://www.better-auth.com/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Better Auth announced on 2026-07-07 that it is joining Vercel. It had earlier taken over Auth.js (NextAuth.js) and says it will keep maintaining it and fixing security issues while planning a long-term path to move users over.",
+          "url": "https://better-auth.com/blog/better-auth-joins-vercel",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Most setups need your own database (SQLite, PostgreSQL, MySQL, or Drizzle, Prisma or MongoDB adapters) and a BETTER_AUTH_SECRET of at least 32 characters; a stateless mode without a database exists, but most plugins need one.",
+          "url": "https://www.better-auth.com/docs/installation",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 30082,
+        "evidence": {
+          "url": "https://github.com/better-auth/better-auth",
+          "checked": "2026-09-25"
+        }
+      }
+    },
+    {
+      "kind": "map-only",
+      "id": "appwrite",
+      "name": "Appwrite",
+      "homepage": "https://appwrite.io/",
+      "summary": "BSD-licensed backend for web, mobile and AI apps: sign-in, databases, storage, functions and messaging, self-hosted with Docker or on Appwrite Cloud.",
+      "cost": "free-tier",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://appwrite.io/docs/advanced/billing/free",
+        "checked": "2026-09-25"
+      },
+      "openness": "open-source",
+      "license": "BSD-3-Clause",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://appwrite.io/docs",
+        "pricing": "https://appwrite.io/pricing",
+        "repository": "https://github.com/appwrite/appwrite",
+        "changelog": "https://appwrite.io/changelog"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "data-and-sql",
+        "web-development",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "self-hosted-backends",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "A Free-plan project stays active only while it shows development activity in the Console; after 7 consecutive days without any, it is paused and users cannot reach it until you reactivate it.",
+          "url": "https://appwrite.io/changelog/entry/2026-02-20-1",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Since 2026-06-29, a free project left paused for 90 days is deleted with all its resources, after email alerts; opening it in the Console resumes it. Pro and Enterprise projects are never paused for inactivity.",
+          "url": "https://appwrite.io/changelog/entry/2026-06-29",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting needs a machine that can run the Docker CLI; the docs say you manage updates and scaling yourself and configure compliance for your own requirements.",
+          "url": "https://appwrite.io/docs/advanced/self-hosting",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "benefit",
+          "value": "One stack for sign-in, databases, file storage, serverless functions, messaging, realtime and site hosting, with an MCP server for coding agents. Release 2.3.0 was published on 2026-09-23.",
+          "url": "https://github.com/appwrite/appwrite",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 57462,
+        "evidence": {
+          "url": "https://github.com/appwrite/appwrite",
+          "checked": "2026-09-25"
+        }
+      },
+      "sharesDomainWith": [
+        "map-only:appwrite-education",
+        "map-only:appwrite-startups-program"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "clerk",
+      "name": "Clerk",
+      "homepage": "https://clerk.com/",
+      "summary": "Hosted sign-in and user management with prebuilt sign-up, sign-in and profile components for React, Next.js and other frameworks.",
+      "cost": "free-tier",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://clerk.com/pricing",
+        "checked": "2026-09-25"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://clerk.com/docs",
+        "pricing": "https://clerk.com/pricing"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "web-development",
+        "devops-deployment"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "sign-in-and-identity",
+      "sharesDomainWith": [
+        "map-only:clerk-for-startups"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Hobby plan is free with 'No credit card required' and a '50,000 MRU limit per app'; a user counts as retained when they return 24+ hours after signing up.",
+          "url": "https://clerk.com/pricing",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Accounts and sessions live on Clerk's hosted service. Hobby has a fixed 7-day session lifetime and Clerk branding; multi-factor authentication and removing branding need Pro, from $25 a month or $20 billed annually.",
+          "url": "https://clerk.com/pricing",
+          "checked": "2026-09-25"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "tencent-cloudbase",
+      "name": "Tencent CloudBase (云开发)",
+      "homepage": "https://tcb.cloud.tencent.com/",
+      "summary": "Tencent Cloud backend with databases, storage, cloud functions, hosting and sign-in for web apps and WeChat Mini Programs, plus an AI ToolKit for coding agents.",
+      "cost": "free-tier",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://cloud.tencent.com/document/product/876/75213",
+        "checked": "2026-09-25"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.cloudbase.net/ai/cloudbase-ai-toolkit/",
+        "pricing": "https://cloud.tencent.com/document/product/876/75213",
+        "repository": "https://github.com/TencentCloudBase/CloudBase-AI-Toolkit"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "data-and-sql",
+        "web-development",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "managed-backends",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "PostgreSQL and document databases, cloud storage, cloud functions, static hosting, authentication and WeChat Mini Program integration in one service.",
+          "url": "https://docs.cloudbase.net/ai/cloudbase-ai-toolkit/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Each account can create one free trial environment with 3,000 resource points a month, valid for six months and renewable once per term within its last month; it cannot add resource packs until upgraded.",
+          "url": "https://cloud.tencent.com/document/product/876/75213",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "The MIT-licensed CloudBase AI ToolKit connects 26+ coding tools, including CodeBuddy, Cursor, Claude Code, Trae, Tongyi Lingma and Qwen Code, through a plugin, skills and an MCP server; its docs are in Simplified Chinese and English.",
+          "url": "https://docs.cloudbase.net/ai/cloudbase-ai-toolkit/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "The docs describe the free environment as a development environment: development is free, production use must be paid for, and some features stay locked until you upgrade; the Personal plan is ¥19.9 a month on a limited-time offer.",
+          "url": "https://docs.cloudbase.net/quick-start/create-env",
+          "checked": "2026-09-25"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "prisma-orm",
+      "name": "Prisma ORM",
+      "homepage": "https://www.prisma.io/orm",
+      "summary": "Apache-2.0 TypeScript ORM with type-safe queries, migrations and the Studio data browser; version 8, a TypeScript rewrite, is in release candidates.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://github.com/prisma/orm",
+        "checked": "2026-09-25"
+      },
+      "costNote": "The ORM is Apache-2.0; Prisma Studio's code is public if Prisma branding stays visible; Prisma Postgres is a separate product.",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://www.prisma.io/docs/orm",
+        "repository": "https://github.com/prisma/orm",
+        "changelog": "https://github.com/prisma/orm/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "data-and-sql",
+        "web-development"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "orms-and-migrations",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "In Prisma ORM 7, Prisma Client is a generated, type-safe query interface for Node.js and TypeScript, Prisma Migrate is the migration system, and Prisma Studio is a GUI to view and edit data.",
+          "url": "https://www.prisma.io/docs/orm/v7",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "'npm install prisma' now gives the Prisma ORM 8 release-candidate CLI, which does not read schema.prisma and has no generate, migrate dev or db push; Prisma 7 projects must pin prisma@7. General availability is expected in October 2026.",
+          "url": "https://www.prisma.io/docs/orm/release-status",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Prisma ORM 8 ships first-class support for PostgreSQL, MongoDB and SQLite; its docs say MySQL support is 'planned next'.",
+          "url": "https://www.prisma.io/docs/orm",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 47671,
+        "evidence": {
+          "url": "https://github.com/prisma/orm",
+          "checked": "2026-09-25"
+        }
+      }
+    },
+    {
+      "kind": "map-only",
+      "id": "convex",
+      "name": "Convex",
+      "homepage": "https://www.convex.dev/",
+      "summary": "Reactive backend where the database, server functions and file storage are written in TypeScript, with plugins and an MCP server for coding agents.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://www.convex.dev/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "license": "FSL-1.1-Apache-2.0",
+      "deployment": "hybrid",
+      "links": {
+        "pricing": "https://www.convex.dev/pricing",
+        "documentation": "https://docs.convex.dev/ai/convex-mcp-server"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "data-and-sql",
+        "web-development"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Free & Starter plan is free, or $0 a month with pay-as-you-go usage, for 1 to 6 developers; Professional costs $25 per developer a month.",
+          "url": "https://www.convex.dev/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Start the MCP server with npx -y convex@latest mcp start; for Claude Code or Cursor, Convex recommends its plugin, which starts the server for you.",
+          "url": "https://docs.convex.dev/ai/convex-mcp-server",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Setting --project-dir does not stop an agent from running tools in deployments that belong to other projects, so use separate credentials where that matters.",
+          "url": "https://docs.convex.dev/ai/convex-mcp-server",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The open backend is under FSL-1.1-Apache-2.0: source-available now, with each version becoming Apache-2.0 two years after release.",
+          "url": "https://raw.githubusercontent.com/get-convex/convex-backend/main/LICENSE.md",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": "map-only:convex-for-startups",
+      "track": "managed-backends",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "insforge",
+      "name": "InsForge",
+      "homepage": "https://insforge.dev/",
+      "summary": "Apache-licensed backend built for coding agents: Postgres database, auth, storage, functions and hosting, used in the cloud or with Docker Compose.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://insforge.dev/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "links": {
+        "pricing": "https://insforge.dev/pricing",
+        "repository": "https://github.com/InsForge/InsForge"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "data-and-sql",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Free plan is $0 a month with 50,000 monthly active users and a 500 MB database, but free projects pause after a week of inactivity. Pro costs $25 a month, or $20 a month billed yearly.",
+          "url": "https://insforge.dev/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Agents work with it through an MCP server, which works with self-hosted and cloud projects, or through a CLI with skills, which is cloud-only.",
+          "url": "https://github.com/InsForge/InsForge",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "managed-backends",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "auth0",
+      "name": "Auth0",
+      "homepage": "https://auth0.com/",
+      "summary": "Hosted sign-in and identity service for apps and AI agents, with social and passwordless login and an MCP server that coding agents can use.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://auth0.com/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "links": {
+        "pricing": "https://auth0.com/pricing"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "web-development",
+        "ai-safety-security"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Free plan is $0 a month for up to 25,000 monthly active users, with no credit card to sign up; paid plans start with Essentials at $35 a month.",
+          "url": "https://auth0.com/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Auth0's tutorial pairs Claude Code with the Auth0 MCP server (npx @auth0/auth0-mcp-server init) to audit JWT settings, set up machine-to-machine apps and refactor auth code; it advises granting only the scopes you need.",
+          "url": "https://auth0.com/blog/integrating-claude-code-with-auth0-apis/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": "map-only:auth0-for-startups",
+      "track": "sign-in-and-identity",
+      "madeBy": "product-company"
+    }
+  ],
+  "overview": [
+    "supabase",
+    "neon",
+    "convex",
+    "appwrite",
+    "pocketbase",
+    "turso",
+    "cloudflare-d1",
+    "clerk",
+    "auth0",
+    "better-auth",
+    "prisma-orm",
+    "tencent-cloudbase",
+    "insforge"
+  ]
+}

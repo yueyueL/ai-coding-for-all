@@ -1,0 +1,661 @@
+/* An organization's page (/made-by/<slug>) and the list of them (/made-by),
+   as GitHub's organization page (2026-10-26). One white page, hairlines
+   between parts, the list as rows (no card grid of numbers). The filled
+   shapes are the avatar, the counters and the cost dots. Hub tokens in both
+   themes; the --hub-text-* scale (0.75rem floor); the radius scale. */
+
+.main {
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+}
+
+/* On the site frame (PageFrame: the 1280px page measure and the one gutter,
+   round 3). Only the top and bottom are set here, as PageHeader's: the
+   header starts where every site page's does under the subject's tab row. */
+.page {
+  padding-block: var(--hub-space-4) var(--hub-space-7);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 997px) {
+  .page { padding-block: var(--hub-space-6) var(--hub-space-8); }
+}
+
+/* /made-by opens with PageHeader, which has its own top padding. */
+.page:has(> [data-page-header]) { padding-top: 0; }
+
+/* Links in running text are underlined, so they never differ from the text
+   around them by color alone; a link that is the whole item (a name in a
+   list) says what it is by its place. */
+.main p a,
+.factList a,
+.sideNote a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.main a:focus-visible,
+.main summary:focus-visible,
+.main button:focus-visible,
+.main input:focus-visible,
+.main select:focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--hub-radius-sm);
+}
+
+.glyph {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--hub-muted-text);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.counter {
+  display: inline-block;
+  min-width: 1.25rem;
+  padding: 0 0.4rem;
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-surface-muted);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.muted { color: var(--hub-muted-text); }
+
+/* ---- Header: GitHub's organization header ------------------------------ */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--hub-border);
+}
+
+.avatar,
+.avatarSmall { display: inline-flex; flex: none; }
+.avatar > * {
+  width: 5rem !important;
+  height: 5rem !important;
+  padding: 0.6rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-lg);
+  box-sizing: border-box;
+  font-size: 1.75rem;
+}
+.avatarSmall > * {
+  width: 3rem !important;
+  height: 3rem !important;
+  padding: 0.35rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  box-sizing: border-box;
+}
+
+.headerText { min-width: 0; }
+
+.title {
+  margin: 0 0 0.35rem;
+  font-size: var(--hub-title-page, 2rem);
+  line-height: var(--hub-title-leading, 1.2);
+  letter-spacing: var(--hub-title-tracking, -0.015em);
+}
+
+.meaning {
+  margin: 0 0 0.75rem;
+  max-width: 46rem;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--hub-body-text, var(--ifm-font-color-base));
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+}
+.meta li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.meta a { display: inline-flex; align-items: center; min-height: 2rem; color: inherit; text-decoration: none; }
+.meta a:hover { color: var(--ifm-link-color); }
+.meta strong { color: var(--ifm-font-color-base); margin-inline-end: 0.25rem; }
+
+@media (max-width: 600px) {
+  /* The avatar beside the name only; the sentence and counts take the
+     full width under both. */
+  .header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.75rem 0.9rem; }
+  .headerText { display: contents; }
+  .title { margin: 0; }
+  .meaning, .meta { grid-column: 1 / -1; }
+  .avatar > * { width: 3.5rem !important; height: 3.5rem !important; padding: 0.4rem; }
+  .meaning { font-size: 1rem; }
+}
+
+/* ---- Two columns: the organization's lists, and its sidebar ------------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+@media (min-width: 997px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 18rem; gap: 3rem; }
+  .sidebar { align-self: start; }
+}
+
+.content { min-width: 0; }
+
+/* ---- Pinned: README and the three picks --------------------------------- */
+
+.pinned { margin-bottom: 2rem; }
+
+.readme {
+  padding: 1rem 1.25rem 1.1rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  margin-bottom: 1.5rem;
+}
+.readmeTitle {
+  margin: 0 0 0.35rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.main .readmeTitle a { text-decoration: none; }
+.main .readmeTitle a:hover { text-decoration: underline; }
+.readmeText { margin: 0; max-width: 46rem; line-height: 1.6; }
+/* "Recommended for: …" under the suggested starting point, before its caveat: our
+   editors' reason in their words (round 3, convention 9). */
+.readmeReason { margin: 0 0 0.45rem; max-width: 46rem; line-height: 1.55; color: var(--hub-body-text, var(--ifm-font-color-base)); }
+/* The day that reason was reviewed: quiet, under it, before the caveat. */
+.readmeReason:has(+ .readmeReviewed) { margin-bottom: 0.1rem; }
+.readmeReviewed { margin: 0 0 0.45rem; font-size: var(--hub-text-xs); line-height: 1.5; color: var(--hub-muted-text); }
+
+.smallTitle {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* The editors' other picks, rows under Start here in the same card: the
+   role in a narrow column (GitHub's list "type" column), then the name, the
+   reason and the facts. */
+.picks {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--hub-border-muted);
+}
+.picksTitle {
+  margin: 0 0 0.35rem;
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+  color: var(--hub-muted-text);
+}
+.pickList { margin: 0; padding: 0; list-style: none; }
+.pick {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-items: start;
+  padding: 0.6rem 0;
+  font-size: var(--hub-text-sm);
+}
+.pick + .pick { border-top: 1px solid var(--hub-border-muted); }
+.pick:last-child { padding-bottom: 0; }
+.pickRole {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+  color: var(--hub-muted-text);
+}
+.pickBody { min-width: 0; }
+.pickReason {
+  margin: 0.1rem 0 0.35rem;
+  max-width: 44rem;
+  line-height: 1.5;
+  color: var(--hub-body-text, var(--ifm-font-color-base));
+}
+.pickReasonLabel { color: var(--hub-muted-text); font-weight: 600; }
+/* A kind with several picks says its role once: the rows after the first
+   keep it for a screen reader, and sit closer, without a hairline, so the
+   group reads as one (critique fix 2). */
+.pickRoleRepeat {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pick:not([data-first-of-role]) { border-top: 0; padding-top: 0.15rem; }
+.pick:not([data-first-of-role]) .pickBody { grid-column: 2; }
+@media (max-width: 600px) {
+  /* The role over the name: a 5.5rem column is a third of a phone. */
+  .pick { grid-template-columns: minmax(0, 1fr); }
+  .pickRole { min-height: 1.5rem; }
+  .pick:not([data-first-of-role]) .pickBody { grid-column: 1; }
+  .pick:not([data-first-of-role]) { padding-top: 0.5rem; }
+}
+
+/* Who can use the Start here tool: the tool header's lines, under the
+   caveat, with the same amber rule at their start — no box of their own
+   inside the card. */
+.startLimits {
+  margin: 0.85rem 0 0;
+  padding: 0.1rem 0 0.1rem 0.85rem;
+  border-inline-start: 3px solid var(--hub-highlight-ink);
+  max-width: 46rem;
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+}
+.startLimitsTitle { margin: 0 0 0.3rem; font-weight: 600; }
+.startLimitsList { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
+.startLimitsList li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.startLimitsList .glyph { margin-top: 0.2rem; }
+.startLimitsList li > span { color: var(--hub-body-text, var(--ifm-font-color-base)); }
+/* Whole on the next line when it fits there, wrapped inside only when it is
+   wider than the line (200% text on a phone, round 4): the tool header's
+   source link. */
+.startLimitsSource {
+  display: inline-block;
+  max-width: 100%;
+  font-size: var(--hub-text-xs);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+.startLimitsMore { margin: 0.35rem 0 0; padding-inline-start: 1.5rem; font-size: var(--hub-text-xs); }
+.startLimitsMore a { display: inline-flex; align-items: center; min-height: 1.5rem; }
+
+/* ---- A row: name, label, sentence, facts -------------------------------- */
+
+.itemHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+.itemHead > [data-logo-state] { margin-top: 0.15rem; }
+.itemTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.55rem;
+  min-width: 0;
+}
+.itemHead > [data-logo-state] { flex: none; }
+.itemName {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.itemName:hover { text-decoration: underline; }
+/* GitHub's "Public" label: the row's kind (its shelf, or a pin's role). */
+.label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.35rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  font-size: var(--hub-text-xs);
+  font-weight: 500;
+  color: var(--hub-muted-text);
+  /* One line whenever it fits; only a label wider than the whole row wraps
+     ("Cloud agents that hand back a pull request" ran 173px off a 390px
+     phone at 200% text, round 4). */
+  white-space: normal;
+  max-width: 100%;
+}
+/* A pill on one line, a rounded box on two: the tool header's kind. */
+@media (max-width: 600px) {
+  .label { border-radius: var(--hub-radius-md); }
+}
+
+.items { margin: 0; padding: 0; list-style: none; }
+.item { padding: 1rem 0; border-bottom: 1px solid var(--hub-border-muted); }
+.item:first-child { padding-top: 0.5rem; }
+.itemSummary {
+  margin: 0.25rem 0 0.4rem;
+  max-width: 46rem;
+  font-size: var(--hub-text-sm);
+  line-height: 1.55;
+  color: var(--hub-muted-text);
+}
+.itemMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 1.1rem;
+  margin: 0;
+  font-size: var(--hub-text-xs);
+  color: var(--hub-muted-text);
+}
+/* As wide as the summary above it: a group's way in now also quotes the
+   limit its record states on where (refinement fix 3), up to 220 letters. */
+.who { margin: 0.35rem 0 0; max-width: 46rem; font-size: var(--hub-text-xs); line-height: 1.5; color: var(--hub-muted-text); }
+.who strong { color: var(--ifm-font-color-base); font-weight: 600; }
+.state { color: var(--ifm-font-color-base); font-weight: 600; }
+
+.dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; flex: none; }
+[data-hue='0'] { background: var(--hub-explore-hue-0-ink); }
+[data-hue='1'] { background: var(--hub-explore-hue-1-ink); }
+[data-hue='2'] { background: var(--hub-explore-hue-2-ink); }
+[data-hue='3'] { background: var(--hub-explore-hue-3-ink); }
+[data-hue='4'] { background: var(--hub-explore-hue-4-ink); }
+[data-hue='5'] { background: var(--hub-explore-hue-5-ink); }
+/* A cost bar's parts in CostLabel's four classes (round 3): free green,
+   free with a condition blue, paid grey, unknown the light hairline grey —
+   never a free-looking part (a ring 6px wide read as a stray "o"). The
+   legend under it is CostLabel itself, ring and all. */
+.barPart[data-cost-class='free'] { background: var(--hub-explore-hue-1-ink); }
+.barPart[data-cost-class='conditional'] { background: var(--hub-explore-hue-0-ink); }
+.barPart[data-cost-class='paid'] { background: var(--hub-muted-text); }
+.barPart[data-cost-class='unknown'] { background: var(--hub-border); }
+@media (forced-colors: active) {
+  .barPart[data-cost-class] { forced-color-adjust: none; border: 1px solid CanvasText; }
+}
+/* What the bar counts: its own listings, not others' courses about it. */
+.costScope { margin: 0.5rem 0 0; font-size: var(--hub-text-xs); line-height: 1.5; color: var(--hub-muted-text); }
+
+/* ---- Everything from the organization ----------------------------------- */
+
+.listTitle {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 0 0 1rem;
+  margin-bottom: .5rem;
+  border-bottom: 1px solid var(--hub-border);
+}
+
+/* The kinds as GitHub's UnderlineNav with counters — the tool pages' tab row
+   — scrolling sideways when it is wider than the screen. */
+.kinds {
+  display: flex;
+  gap: .25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--hub-border);
+}
+.kinds::-webkit-scrollbar { display: none; }
+.kinds button {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  padding: 0 .75rem;
+  font: inherit;
+  font-size: var(--hub-text-md);
+  color: var(--ifm-font-color-base);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.kinds button:hover::after,
+.kinds button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto .5rem -1px;
+  height: 2px;
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-border);
+}
+.kinds button[aria-pressed='true'] { font-weight: 600; }
+.kinds button[aria-pressed='true']::after { background: var(--ifm-color-primary); }
+.kinds button[aria-pressed='true'] .glyph { color: var(--ifm-font-color-base); }
+.main .kinds button:focus-visible { outline-offset: -3px; }
+/* All four kinds fit from 360px (round 3: "Ways in", the eligibility list,
+   was cut at 320–375 with nothing to say so); below that the row fades and
+   scrolls a focused kind into view (ToolPage/scrollRow). */
+@media (max-width: 400px) {
+  .kinds button { padding: 0 .4rem; }
+}
+
+/* GitHub's "Find a repository… · Type · Language" row. */
+.findRow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.find {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+.find .glyph { position: absolute; left: 0.7rem; pointer-events: none; }
+.find input {
+  width: 100%;
+  /* The site's search height (round 3; it was 40px): convention 3. */
+  min-height: var(--hub-search-height);
+  padding: 0 0.75rem 0 2.2rem;
+  font: inherit;
+  font-size: var(--hub-text-md);
+  color: var(--ifm-font-color-base);
+  background: var(--hub-page-bg);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+}
+.select { display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; font-size: var(--hub-text-sm); }
+.select > span { white-space: nowrap; overflow-wrap: normal; }
+.select select {
+  min-height: var(--hub-control-height);
+  max-width: 12rem;
+  padding: 0 0.6rem;
+  font: inherit;
+  color: var(--ifm-font-color-base);
+  background: var(--hub-page-bg);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+}
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0; font-size: var(--hub-text-sm); color: var(--hub-muted-text); }
+.status:empty { display: none; }
+.clear {
+  min-height: 2rem;
+  padding: 0 .6rem;
+  font: inherit;
+  font-size: var(--hub-text-sm);
+  color: var(--ifm-link-color);
+  background: none;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .kinds { margin-inline: -1rem; padding-inline: 1rem; }
+  .kinds button { padding: 0 .55rem; gap: .3rem; }
+  .kinds button .glyph { display: none; }
+  /* The counts as plain muted numbers, as the tool tabs on a phone. */
+  .kinds .counter { min-width: 0; padding: 0; background: none; color: var(--hub-muted-text); }
+  .select { flex: 1 1 9rem; }
+  .select select { flex: 1 1 auto; min-width: 0; max-width: none; }
+}
+
+/* A row's kind, where it has no logo of its own: a quiet 32px square. */
+.kindMark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-top: 0;
+  border: 1px solid var(--hub-border-muted);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-surface);
+}
+
+.part { margin-top: 1.5rem; scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem); }
+.part[hidden] { display: none; }
+.partTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--hub-border);
+  font-size: 1.05rem;
+  font-weight: 600;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+.partTitle .glyph { color: var(--ifm-font-color-base); }
+.subTitle { margin: 1.25rem 0 0.25rem; font-size: 0.95rem; font-weight: 600; }
+
+.closed { margin: 0.5rem 0 0; border: 0; padding: 0; background: none; }
+.closedSummary { display: flex; align-items: center; min-height: 44px; font-size: var(--hub-text-sm); font-weight: 600; color: var(--ifm-link-color); cursor: pointer; }
+.allLine { margin: 1rem 0 0; font-size: var(--hub-text-sm); color: var(--hub-muted-text); }
+.reset {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  font: inherit;
+  font-size: var(--hub-text-sm);
+  color: var(--ifm-link-color);
+  background: none;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+  cursor: pointer;
+}
+
+/* ---- Sidebar ------------------------------------------------------------ */
+
+.sidebar { font-size: var(--hub-text-sm); }
+.sideBlock { padding: 0 0 1.1rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--hub-border-muted); }
+.sideBlock:last-child { border-bottom: 0; }
+.sideTitle { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.6rem; font-size: 1rem; font-weight: 600; scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem); }
+.sideList { margin: 0; padding: 0; list-style: none; }
+.sideList li { padding: 0.3rem 0; }
+.sideList a { font-weight: 600; }
+.sideNote { display: block; margin: 0.1rem 0 0; color: var(--hub-muted-text); font-size: var(--hub-text-xs); line-height: 1.5; }
+p.sideNote { font-size: var(--hub-text-sm); }
+
+.bar { display: flex; gap: 2px; height: 0.5rem; margin: 0.15rem 0 0.65rem; border-radius: var(--hub-radius-pill); overflow: hidden; }
+.barPart { display: block; min-width: 0.35rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0; padding: 0; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; }
+.legendCount { color: var(--hub-muted-text); font-weight: 400; }
+/* A legend entry that filters the list: a toggle, quiet until pressed. */
+.legendButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.75rem;
+  margin: 0 -0.35rem;
+  padding: 0 0.35rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ifm-font-color-base);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--hub-radius-sm);
+  cursor: pointer;
+}
+.legendButton:hover { background: var(--hub-surface); }
+.legendButton[aria-pressed='true'] { background: var(--hub-selected-bg); border-color: var(--hub-selected-border); color: var(--hub-selected-ink); }
+.barPart[data-dim] { opacity: 0.25; }
+.sideSub { display: flex; align-items: center; gap: 0.4rem; margin: 0.75rem 0 0.25rem; font-size: var(--hub-text-sm); font-weight: 600; color: var(--hub-muted-text); }
+.sideSub:first-of-type { margin-top: 0; }
+
+@media (max-width: 996px) {
+  .sidebar { padding-top: 1.5rem; border-top: 1px solid var(--hub-border); }
+}
+
+/* ---- Sources and checks ------------------------------------------------- */
+
+.sources { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--hub-border); }
+.lead { margin: 0 0 1rem; max-width: 46rem; color: var(--hub-muted-text); font-size: var(--hub-text-sm); }
+.sourceGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0.5rem 2rem; margin-bottom: 1.25rem; }
+.sourceGrid .subTitle { margin-top: 0.5rem; }
+.factList { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: var(--hub-text-sm); line-height: 1.6; }
+.factList ul { margin: 0.1rem 0 0.4rem; padding-left: 1.1rem; color: var(--hub-muted-text); }
+.method { margin: 0; padding-left: 1.1rem; font-size: var(--hub-text-sm); line-height: 1.6; }
+.method li + li { margin-top: 0.4rem; }
+.sectionTitle { margin: 0 0 0.75rem; font-size: 1.25rem; font-weight: 600; }
+
+/* ---- /made-by: the list of organizations -------------------------------- */
+
+.indexSection { max-width: 52rem; margin-bottom: 2.5rem; }
+/* The list itself uses the page's width: on a laptop each row is two
+   columns, what the organization is and what we list from it. */
+.indexSection:has(.orgList) { max-width: none; }
+.orgText { flex: 1 1 auto; }
+.orgFacts { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.75rem; }
+.org .meta { gap: 0.1rem 1.1rem; }
+.org .meta li { min-height: 1.5rem; }
+.orgStart { display: flex; align-items: flex-start; gap: 0.4rem; margin: 0.25rem 0 0; font-size: var(--hub-text-sm); line-height: 1.5; }
+.orgStart .glyph { margin-top: 0.15rem; }
+/* "Recommended for: …" under Start here, where our editors wrote it. */
+.orgStartReason { display: block; color: var(--hub-muted-text); }
+.orgStartReviewed { display: block; font-size: var(--hub-text-xs); color: var(--hub-muted-text); }
+.main .orgStart a { font-weight: 600; text-decoration: none; }
+.main .orgStart a:hover { text-decoration: underline; }
+.miniCost { display: flex; flex-direction: column; gap: 0.25rem; max-width: 18rem; }
+.miniCost .bar { margin: 0; height: 0.4rem; }
+.miniLabel { font-size: var(--hub-text-xs); font-weight: 600; color: var(--hub-muted-text); }
+.miniWords { font-size: var(--hub-text-xs); color: var(--hub-muted-text); line-height: 1.45; }
+.miniScope { display: block; }
+.orgLangs { margin: 0; font-size: var(--hub-text-sm); line-height: 1.5; }
+@media (min-width: 997px) {
+  .orgText { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 0 3rem; align-items: start; }
+  /* The cost label level with the summary's first line. */
+  .orgFacts { margin-top: 0.45rem; }
+}
+.orgList { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hub-border); }
+.org { display: flex; align-items: flex-start; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--hub-border-muted); }
+.orgText { min-width: 0; }
+.orgLink { display: inline-flex; align-items: center; min-height: 2rem; font-size: 1.15rem; font-weight: 600; text-decoration: none; }
+.orgLink:hover { text-decoration: underline; }
+.orgSummary { margin: 0.1rem 0 0.45rem; max-width: 44rem; font-size: var(--hub-text-md); line-height: 1.55; color: var(--hub-body-text, var(--ifm-font-color-base)); }
+.main .orgSummary a, .main .meta a { text-decoration: none; }
+.orgLine { font-size: var(--hub-text-sm); color: var(--hub-muted-text); }
+.org .meta a { color: var(--ifm-link-color); min-height: 1.75rem; }
+.prose { max-width: 46rem; line-height: 1.6; }
+
+@media (max-width: 600px) {
+  .org { gap: 0.75rem; }
+  .avatarSmall > * { width: 2.5rem !important; height: 2.5rem !important; }
+}
+
+/* Standalone sidebar links keep a 24px target (WCAG 2.5.8). */
+.sideList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+
+.nowrap { white-space: nowrap; }

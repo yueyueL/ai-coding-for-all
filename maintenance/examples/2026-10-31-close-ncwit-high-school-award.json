@@ -1,0 +1,35 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-10-31-close-ncwit-high-school-award",
+  "title": "NCWIT AiC High School Award: the 2026-27 window has closed",
+  "actor": {"kind": "agent", "name": "verification run", "model": "claude-opus-5-5 (demonstration run)"},
+  "rationale": "The window we listed closed on 29 October (UTC). The award page now says applications are closed and prints the final deadline as 27 October; the outage extension it showed on 29 October is gone. Per CONTRIBUTING.md a passed window becomes 'check' with the date removed and a present-tense note. The row, its id and every link to it stay.",
+  "tasks": ["deadline-passed:ncwit-aic-high-school-award"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "ncwit-aic-high-school-award",
+      "to": "check",
+      "expect": {"lifecycle": "deadline"},
+      "note": "Applications for the 2026-27 award are closed; the page gives the final deadline as 27 October 2026 at 10:00 p.m. ET and says applicants may reapply each year. The next window is not announced yet.",
+      "evidence": {
+        "url": "https://www.aspirations.org/award-programs/aic-high-school-award",
+        "checked": "2026-10-31",
+        "quote": "Applications are CLOSED."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "ncwit-aic-high-school-award",
+      "kind": "deadline",
+      "expect": "Application cutoff after the outage extension: 29 October 2026, 02:00 UTC (28 October, 10 p.m. ET). The calendar uses the UTC day. Older 27 October text is superseded. Optional educator endorsements: 5 November 2026, 10 p.m. ET.",
+      "value": "The 2026-27 application deadline has passed: the page gives it as 10:00 p.m. ET on 27 October 2026. Educator endorsements for submitted applications are due 5 November 2026 at 10:00 p.m. ET.",
+      "evidence": {
+        "url": "https://www.aspirations.org/award-programs/aic-high-school-award",
+        "checked": "2026-10-31",
+        "quote": "applicants must submit a completed application by the final deadline at 10:00 p.m. ET on October 27, 2026."
+      }
+    }
+  ]
+}

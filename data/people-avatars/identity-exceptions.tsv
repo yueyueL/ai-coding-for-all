@@ -1,0 +1,68 @@
+# Avatars whose GitHub source handle is not the handle in links.github.
+#
+# Grok populated these by matching a name to a GitHub account. That is the
+# step that produced three wrong faces on 2026-09-04 (luca-rossi,
+# paulo-silveira, tom-yeh — all common names on accounts belonging to other
+# people, see qa-reversions.txt). A name match is not identity evidence, so
+# each remaining one is recorded here with what actually corroborates it.
+#
+# scripts/audit-avatar-identity.mjs fails if a GitHub-sourced avatar is
+# neither self-corroborating (links.github names the same handle) nor
+# listed below. Format: id<TAB>handle<TAB>reason
+
+aaron-gustafson	aarongustafson	GitHub profile links https://www.aaron-gustafson.com, which is an account or domain this person already lists.
+adam-shostack	adamshostack	GitHub profile links https://shostack.org, which is an account or domain this person already lists.
+alex-albert	alexalbertt	GitHub profile links https://twitter.com/alexalbert__, which is an account or domain this person already lists.
+amber-hinds	AmberHinds	GitHub profile links equalizedigital.com and the bio reads "CEO of @equalizedigital", which is the org named on this record; ours co-hosts Accessibility Craft, produced by that company.
+arvid-kahl	ArvidKahl	GitHub profile links https://thebootstrappedfounder.com, which is an account or domain this person already lists.
+bycloud	bycloudai	GitHub profile links https://twitter.com/bycloudai, which is an account or domain this person already lists.
+clint-gibler	ClintGibler	GitHub profile links https://tldrsec.com, which is an account or domain this person already lists.
+dawn-foster	geekygirldawn	GitHub profile links http://fastwonderblog.com, which is an account or domain this person already lists.
+doji-creates	dojicreates	GitHub profile links https://dojicreates.com/, which is an account or domain this person already lists.
+eric-zakariasson	ericzakariasson	GitHub profile links https://anyblockers.com, which is an account or domain this person already lists.
+esad-k-l-c	esadcom	GitHub profile links https://www.youtube.com/@esadcom, which is an account or domain this person already lists.
+gergely-orosz	GergelyOrosz	GitHub profile links https://twitter.com/GergelyOrosz, which is an account or domain this person already lists.
+graham-neubig	neubig	GitHub profile links http://www.phontron.com, which is an account or domain this person already lists.
+henry-suryawirawan	henryken	GitHub profile links https://henrysuryawirawan.com/, which is an account or domain this person already lists.
+hidde-de-vries	hidde	GitHub profile links https://hidde.blog, which is an account or domain this person already lists.
+hugo-bowne-anderson	hugobowne	GitHub profile links https://twitter.com/hugobowne, which is an account or domain this person already lists.
+jack-herrington	jherr	GitHub profile links https://youtube.com/c/JackHerrington, which is an account or domain this person already lists.
+joe-reis	JoeReis	GitHub profile links josephreis.com, his personal site; matches the Fundamentals of Data Engineering co-author we describe.
+jon-krohn	jonkrohn	GitHub profile links https://www.jonkrohn.com/, which is an account or domain this person already lists.
+logan-kilpatrick	LoganKilpatrick	GitHub profile links https://logank.ai, which is an account or domain this person already lists.
+louis-lazaris	impressivewebs	GitHub login impressivewebs matches impressivewebs.com which we list; bio names the newsletter work we describe.
+lucas-montano	lucasmontano	GitHub profile links https://twitter.com/lucas_montano, which is an account or domain this person already lists.
+malte-ubl	cramforce	GitHub profile links https://www.industrialempathy.com/, which is an account or domain this person already lists.
+maria-vechtomova	MariaVechtomova	GitHub bio reads "ML engineer Ahold Delhaize", the employer behind the Marvelous MLOps newsletter she co-writes.
+mathias-biilmann	biilmann	GitHub profile links https://twitter.com/biilmann, which is an account or domain this person already lists.
+matt-johansen	mattjay	GitHub profile links https://twitter.com/mattjay, which is an account or domain this person already lists.
+nikki-siapno	NikkiSiapno	GitHub profile links https://www.linkedin.com/in/nikkisiapno, which is an account or domain this person already lists.
+pinoyfreecoder	pinoyfreecoder	GitHub profile links https://pinoyfreecoder.com/, which is an account or domain this person already lists.
+priyanka-raghavan	PriyankaRaghavan	GitHub profile links priyankaraghavan.com and the bio names security work (securacy, isecurity), matching the security architect we describe.
+ran-bar-zik	barzik	GitHub profile links https://internet-israel.com, which is an account or domain this person already lists.
+ray-fernando	RayFernando1337	GitHub profile links https://x.com/RayFernando1337, which is an account or domain this person already lists.
+silas-alberti	silasalberti	GitHub login silasalberti matches the X handle we list; bio "AI PhD @ Stanford" matches the Cognition research lead we describe.
+steve-krouse	stevekrouse	GitHub profile links https://stevekrouse.com, which is an account or domain this person already lists.
+sumit-saha	SumitSaha	GitHub profile links learnwithsumit.com, matching the YouTube channel @LearnwithSumit we list.
+tibo-sottiaux	tibo-openai	GitHub full name is "Thibault Sottiaux" and the account is tibo-openai; the card is deliberately X-only so there is no links.github to match. See SOURCES.md.
+vicki-boykis	veekaybee	GitHub profile links http://www.vickiboykis.com, which is an account or domain this person already lists.
+eberhard-wolff	ewolff	GitHub profile links ewolff.com and mastodon.social/@ewolff, and the bio reads "Head of Architecture at SWAGLab", the role on this record.
+hector-de-leon	powerhdeleon	GitHub profile links youtube.com/@hdeleonnet and twitter.com/powerhdeleon, both accounts this record already lists.
+lucas-dalto	soydalto	GitHub profile links the YouTube channel UCtoo4_P6ilCj7jwa4FmA5lQ, which is the @soydalto channel this record lists.
+rafael-quintanilha	rafaelquintanilha	GitHub profile links rafaelquintanilha.com, the personal site this record already lists.
+hannes-muhleisen	hannes	GitHub profile links hannes.muehleisen.org, the personal site this record already lists; bio reads "Mostly DuckDB".
+karl-groves	karlgroves	GitHub profile links karlgroves.com, the personal site this record already lists.
+mark-nottingham	mnot	GitHub profile links mnot.net, the personal site this record already lists.
+oikon	oikon48	GitHub profile links x.com/oikon48, the X account this record already lists, and oikon48.dev.
+rob-j-hyndman	RobJHyndman	GitHub profile links robjhyndman.com, the personal site this record already lists.
+troy-hunt	TroyHunt	GitHub profile links troyhunt.com, the personal site this record already lists.
+kai-kou	Kai-Kou	GitHub profile links qiita.com/kai_kou — the exact Qiita account this record lists — plus his Zenn and X, and the Japanese bio matches the engineering-manager role here.
+bramus-van-damme	bramus	GitHub profile links bram.us, the personal site this record already lists.
+maaret-pyhajarvi	maaretp	GitHub profile links visible-quality.blogspot.com, the blog this record already lists.
+ofir-press	OfirPress	GitHub profile links ofir.io, the personal site this record already lists.
+andrew-lock	andrewlock	GitHub profile links andrewlock.net, the site this record already lists.
+antonio-leiva	antoniolg	GitHub bio reads "AI for Developers @devexpert-io", which is the devexpert.io blog and YouTube channel this record lists.
+cassidy-williams	cassidoo	GitHub profile links cassidoo.co, the site and newsletter this record already lists.
+justin-gardner	rhynorater	GitHub bio reads "Full-time Bug Bounty Hunter && Host of CTBB" — the Critical Thinking Bug Bounty podcast this record says he hosts, at the show's other domain ctbb.show.
+nicolai-parlog	nipafx	GitHub profile links nipafx.dev, the site this record already lists.
+tibor-blaho	btibor91	GitHub profile links blaho.me and x.com/btibor91, both accounts this record already lists.

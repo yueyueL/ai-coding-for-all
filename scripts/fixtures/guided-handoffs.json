@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "measuredOn": "2026-07-28",
+  "why": "docs/start-here/paths/the-full-path.md declares a '**Next dependency:**' for every guided activity, and scripts/validate-content.mjs validated that machinery by COUNTING '**Artifact:**' markers and requiring ten non-empty contract fields. Both are shape checks. The path could therefore declare that activity N+1 consumes activity N's artifact while activity N+1 never mentions it, and four of the nine hand-offs did exactly that. This fixture makes each hand-off a claim that is executed against the consuming activity's own file.",
+  "kinds": {
+    "artifact": "Something the learner physically carries forward — a file, a note, a running page, a written brief. The consuming activity must reference it.",
+    "skill": "Nothing is carried; the learner arrives able to do something they could not do before. This is an honest hand-off and passes, but it must say what the capability is and the consuming activity must still reference that capability. Choosing 'skill' costs a written skillNote precisely so it cannot be used to escape a failing artifact assertion.",
+    "terminal": "The last activity. It hands nothing to an eleventh item because there is none."
+  },
+  "howToChangeThis": "declaredPattern is matched against the '**Next dependency:**' line as written on the page; it holds the key noun, so rewording is free but changing WHAT is carried is not. consumedPattern is matched against the consuming activity's markdown; a link to the producing activity counts as a reference, because that is a real way for a page to pick the thread back up.",
+  "handoffs": [
+    {
+      "from": 1,
+      "to": 2,
+      "kind": "skill",
+      "carries": "the learner's own decision about what they will never paste into an assistant",
+      "declaredPattern": "\\bwhat you will not paste\\b",
+      "consumedPattern": "do not paste|never paste|what you will not paste|private school",
+      "skillNote": "Rewritten 2026-07-28 after the old line — 'keep the note open for item 2' — was measured false: item 2 contains no reference to item 1's note and re-teaches three of its four points itself. Nothing is carried. What is carried is the decision, which item 2 exercises on invented content and item 10 audits."
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "kind": "skill",
+      "carries": "the ability to get a page onto a screen and check a claim against something other than the assistant's confidence",
+      "declaredPattern": "\\bcheck a claim\\b",
+      "consumedPattern": "confidence check|your own confidence|independent of the assistant",
+      "skillNote": "Rewritten 2026-07-28 after the old line — 'bring the running page to item 3' — was measured false: item 3 prints its own small program and contains no reference to item 2's page. The learner arrives able to run a page and to check a claim against something other than the assistant's confidence, and item 3 assumes both from its first step."
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "kind": "artifact",
+      "carries": "the before-and-after code and the confidence check",
+      "declaredPattern": "\\bboth versions\\b|\\bbefore-and-after\\b",
+      "consumedPattern": "change-code-you-didnt-write|Change code you didn't write|before-and-after|both versions"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "kind": "artifact",
+      "carries": "the two named versions and the recorded comparison",
+      "declaredPattern": "\\bversions\\b",
+      "consumedPattern": "your-first-git-commit|two dated whole-file versions|two named versions|both versions"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "kind": "skill",
+      "carries": "the habit of writing an invariant, which is what makes acceptance criteria testable rather than aspirational",
+      "declaredPattern": "\\binvariant\\b",
+      "consumedPattern": "\\bobservable\\b",
+      "skillNote": "Rewritten 2026-07-28 after the old line — 'turn observable checks into item 6's brief' — was measured false: item 6 contains no reference to Verify everything and does not read the trace or the invariant. What carries is the habit; item 6 asks for observable acceptance criteria and item 10 is the activity that reads the artifact itself."
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "kind": "artifact",
+      "carries": "the project brief — user story, acceptance criteria, constraints",
+      "declaredPattern": "\\bbrief\\b",
+      "consumedPattern": "write-a-project-brief|turn a real need into a project brief|your (own )?brief"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "kind": "artifact",
+      "carries": "the evidence packet — saved slices, filled check table, the checks you wrote",
+      "declaredPattern": "\\bpacket\\b",
+      "consumedPattern": "evidence packet|check table"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "kind": "artifact",
+      "carries": "the working project and its README",
+      "declaredPattern": "\\bREADME\\b",
+      "consumedPattern": "README"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "kind": "artifact",
+      "carries": "the core artifacts from items 1-4 and 7-9, plus any Stage 3 evidence the learner chose to make",
+      "declaredPattern": "\\bcore artifacts?\\b|\\bStage 3\\b",
+      "consumedPattern": "artifact|partially taken|branch not taken|Stage 3"
+    },
+    {
+      "from": 10,
+      "to": null,
+      "kind": "terminal",
+      "carries": "nothing — the path ends here and the reader chooses an optional direction",
+      "declaredPattern": "optional direction"
+    }
+  ]
+}

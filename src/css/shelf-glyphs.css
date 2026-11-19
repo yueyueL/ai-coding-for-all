@@ -1,0 +1,105 @@
+/* SHELF ICONS: what a row without a logo draws in its plate, on every map
+   (src/lib/entryGlyph.ts; owner's brief 2026-10-31). A plate carrying
+   data-plate-glyph="<name>" gets the drawing as a mask painted in its own
+   text colour, so each map's plate ink still applies.
+
+   Drawn by CSS, never as markup: /landscape has about 1,500 of these plates,
+   and an inline <svg> each put the page over its per-entry budget for
+   elements and HTML (landscape-filters.spec.ts). This way a plate costs one
+   attribute, and the drawings download once with the stylesheet.
+
+   The drawings follow src/components/Icon's rules: a 24px grid, stroke 1.75,
+   round caps and joins, no fills. Seven of them repeat that set's drawings
+   (book, cap, code, compass, gift, key, people). To add one, add a rule
+   below. validate-landscape reads the names a shelf group or shelf may give
+   as `glyph` from this file. */
+[data-plate-glyph]::before {
+  content: '';
+  display: block;
+  flex: none;
+  width: var(--glyph-size, 64%);
+  height: var(--glyph-size, 64%);
+  background: currentColor;
+  -webkit-mask: var(--glyph) center / contain no-repeat;
+  mask: var(--glyph) center / contain no-repeat;
+}
+
+/* Forced colours replace backgrounds, which would erase a masked drawing. */
+@media (forced-colors: active) {
+  [data-plate-glyph]::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+[data-plate-glyph='article'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='3' width='15' height='18' rx='2'/%3E%3Cpath d='M8 7.5h8M8 11.5h8M8 15.5h5'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='book'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10.5 5.2 8.2 4.5 4 4.5V18c4.2 0 6.5.7 8 2 1.5-1.3 3.8-2 8-2V4.5c-4.2 0-6.5.7-8 2z'/%3E%3Cpath d='M12 6.5V20'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='cap'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 9.5 12 5l9.5 4.5L12 14z'/%3E%3Cpath d='M6.5 11.6V16c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.4m4-2.1v5'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='chart'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 20.5h17M6.5 16.5v-5m5.5 5v-11m5.5 11v-8'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='chat'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 11.5c0 4-3.8 7-8.5 7a9.6 9.6 0 0 1-3.3-.6L3.5 19.5l1.4-3.8a6.4 6.4 0 0 1-1.4-4.2c0-4 3.8-7 8.5-7s8.5 3 8.5 7zM8.5 11.5h.01m3.49 0h.01m3.49 0h.01'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='code'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8.5 7.5-5 4.5 5 4.5m7-9 5 4.5-5 4.5M13.5 5l-3 14'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='compass'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m15.5 8.5-2.1 4.9-4.9 2.1 2.1-4.9z'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='cube'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.75 20 7.25v9.5l-8 4.5-8-4.5v-9.5z'/%3E%3Cpath d='m4 7.25 8 4.5 8-4.5m-8 4.5v9.5'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='gift'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7.5' width='18' height='4' rx='1'/%3E%3Cpath d='M4.5 11.5v8A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-8M12 7.5V21'/%3E%3Cpath d='M12 7.5S10.5 3 8 3a2.25 2.25 0 0 0 0 4.5m4 0S13.5 3 16 3a2.25 2.25 0 0 1 0 4.5'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='key'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8.5' cy='15.5' r='4.5'/%3E%3Cpath d='m11.7 12.3 8.3-8.3m-2.5 2.5 2.5 2.5M15 9l2 2'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='layers'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3.5 9 4.5-9 4.5L3 8zm-9 8.5 9 4.5 9-4.5M3 16l9 4.5 9-4.5'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='people'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8.5' r='3.5'/%3E%3Cpath d='M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M15 5.1a3.5 3.5 0 0 1 0 6.8m2.5 1.8c2.3.8 4 3.2 4 6.3'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='play'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='15' rx='2'/%3E%3Cpath d='M10 9v6l5-3z'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='shield-check'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 19.5 5.75v5.5c0 4.6-3.2 8.1-7.5 9.75-4.3-1.65-7.5-5.15-7.5-9.75v-5.5z'/%3E%3Cpath d='m8.75 12 2.25 2.25 4.25-4.5'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='sliders'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7h9m4 0h4m-17 10h4m4 0h9'/%3E%3Ccircle cx='14.5' cy='7' r='2'/%3E%3Ccircle cx='9.5' cy='17' r='2'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='terminal'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='15' rx='2'/%3E%3Cpath d='m7 9.5 3 2.5-3 2.5m5.5.5H17'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='trophy'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 4h9v5a4.5 4.5 0 0 1-9 0z'/%3E%3Cpath d='M7.5 6h-3c0 2.5 1.3 4 3.3 4.2M16.5 6h3c0 2.5-1.3 4-3.3 4.2M12 13.5v4m-4 3h8'/%3E%3C/svg%3E");
+}
+
+[data-plate-glyph='upload'] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14.5v4a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5v-4M12 15.5V4M7.5 8.5 12 4l4.5 4.5'/%3E%3C/svg%3E");
+}

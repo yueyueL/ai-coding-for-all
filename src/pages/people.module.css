@@ -1,0 +1,1048 @@
+/* /people — People to follow (2026-11-11). A rail on the left (Subject,
+   Where, Language) and one bordered list of PersonRow rows whose header is
+   the only sticky row; on a phone the rail is one sticky bar. Every size and
+   colour is a --hub-* or --ifm-* role (DESIGN.md §5). */
+
+.main {
+  /* The list's header row and, under 997px, the sticky bar, at their real
+     heights at the default text size. people.tsx measures them once the
+     page runs and writes only a different height (200% text, a wrapped
+     header): a change here restyles every row. */
+  --people-head: 49px;
+  /* What sticks under the navbar: the list's header (on a phone, the bar,
+     set below), and what a sticky letter clears. */
+  --people-over: var(--people-head);
+  --people-stick: calc(var(--ifm-navbar-height) + var(--people-over));
+  width: 100%;
+  max-width: var(--hub-map-measure);
+  margin: 0 auto;
+  padding: 0 var(--hub-gutter) var(--hub-space-8);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------ header */
+
+/* The title starts where every page's does under the subject's tab row
+   (src/components/PillarNav; pillar-nav.spec pins one top edge); below it
+   the header is short, 16px to the list, so the first screen is people. */
+.pageHead[data-page-header] {
+  margin-bottom: var(--hub-space-4);
+  padding-top: var(--hub-space-6);
+  padding-bottom: 0;
+}
+
+.pageHead[data-page-header] p {
+  text-wrap: pretty;
+}
+
+.summary {
+  margin: 0;
+}
+
+/* "Skip to the list": out of sight until the keyboard reaches it. */
+.skip {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  max-width: 100%;
+  padding: var(--hub-space-2) var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-page-bg);
+  box-shadow: var(--hub-shadow-floating);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* A 1px box until focused, so it never widens the page (320px, 200% text). */
+.skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ layout */
+
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: var(--hub-space-6);
+  align-items: start;
+}
+
+/* -------------------------------------------------------------------- rail */
+
+.rail {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + var(--hub-space-4));
+  min-width: 0;
+}
+
+.railScroll {
+  display: grid;
+  gap: var(--hub-space-5);
+  /* The rail scrolls on its own when it is taller than the window, as
+     GitHub's left columns do; the list beside it keeps the page's scroll.
+     At the rail's end the wheel goes on to the page: `overscroll-behavior:
+     contain` stopped it there, so after choosing a subject, with the pointer
+     still on the rail, the list would not scroll; and where the window held
+     the whole rail, Chrome took the wheel and moved nothing (2026-11-19). */
+  max-height: calc(100vh - var(--ifm-navbar-height) - var(--hub-space-6));
+  margin-inline: calc(-1 * var(--hub-space-2));
+  padding: 0 var(--hub-space-2) var(--hub-space-4);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.railSubjects,
+.railSection {
+  display: grid;
+  gap: var(--hub-space-1);
+  min-width: 0;
+}
+
+.railHead {
+  margin: 0;
+  padding: 0 var(--hub-space-2);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  line-height: var(--hub-leading-snug);
+}
+
+.railList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The 18 topics under the four non-topic subjects, after a hairline. */
+.railTopics {
+  margin-top: var(--hub-space-2);
+  padding-top: var(--hub-space-2);
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.railItem {
+  display: flex;
+  align-items: center;
+  gap: var(--hub-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 28px;
+  padding: var(--hub-space-1) var(--hub-space-2);
+  border: 0;
+  border-radius: var(--hub-radius-sm);
+  background: none;
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-type-small);
+  line-height: var(--hub-leading-snug);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.railItem:hover {
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.railItem:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+/* Chosen: the selected tint (the ledger), and for the subject the People
+   colour as a 2px rule. */
+.railItem[aria-current],
+.railItem[aria-pressed='true'] {
+  background: var(--hub-selected-bg);
+  color: var(--hub-selected-ink);
+  font-weight: var(--hub-weight-strong);
+}
+
+.railItem[aria-current] {
+  box-shadow: inset 2px 0 0 var(--land-people-accent);
+}
+
+.railLabel {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.railQuiet {
+  color: var(--hub-muted-text);
+  font-weight: var(--hub-weight-regular);
+}
+
+.railCount {
+  flex: none;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-micro);
+  font-weight: var(--hub-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.railItem[aria-current] .railCount,
+.railItem[aria-pressed='true'] .railCount {
+  color: inherit;
+}
+
+.railGlyph {
+  color: var(--hub-muted-text);
+}
+
+.railMore > summary {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding: var(--hub-space-1) var(--hub-space-2);
+  border-radius: var(--hub-radius-sm);
+  color: var(--ifm-link-color);
+  font-size: var(--hub-type-small);
+  cursor: pointer;
+}
+
+.railMore > summary:hover {
+  text-decoration: underline;
+}
+
+.railMore > summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+/* "Region and more" is a section of its own: its summary reads as a head. */
+.railSection.railMore > summary {
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+}
+
+.railFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hub-space-2);
+  padding: var(--hub-space-2);
+  font-size: var(--hub-type-small);
+}
+
+.railFields select,
+.drawerKind select {
+  width: 100%;
+}
+
+.railFields > label:first-child {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+}
+
+.railFields select,
+.subjectSelect select,
+.drawerKind select,
+.kind select {
+  box-sizing: border-box;
+  min-width: 0;
+  /* A height, not a minimum: WebKit ignores min-height on a native select.
+     In rem, so it grows with the text. */
+  height: 2rem;
+  padding: 0 var(--hub-space-6) 0 var(--hub-space-2);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+  background-color: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-type-small);
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--hub-space-2);
+  cursor: pointer;
+}
+
+.check input {
+  margin: 3px 0 0;
+}
+
+/* The drawer's own row is the rail's column on a wide screen; the Subject
+   select and the bar's count are the phone's. */
+.rail :global([data-filter-drawer]) > div {
+  display: grid;
+  gap: var(--hub-space-5);
+}
+
+.subjectSelect,
+.barCount,
+.drawerKind {
+  display: none;
+}
+
+.noscriptNote {
+  margin: 0;
+  padding: 0 var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+}
+
+/* "Clear filters", while anything in the rail narrows the list. */
+.railClear {
+  justify-self: start;
+  margin: 0 var(--hub-space-2);
+}
+
+/* -------------------------------------------------------------------- list */
+
+.list {
+  min-width: 0;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-page-bg);
+}
+
+/* The one sticky row: what the list is, how many, and its three tools. */
+.listHead {
+  position: sticky;
+  z-index: 3;
+  top: var(--ifm-navbar-height);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hub-space-2) var(--hub-space-4);
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: var(--hub-space-2) var(--hub-space-2) var(--hub-space-2) var(--hub-space-4);
+  border-bottom: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-sm) var(--hub-radius-sm) 0 0;
+  background: var(--hub-page-bg);
+}
+
+/* Too tall to stick (people.tsx measures it): it scrolls with the list. */
+.listHead[data-unstuck] {
+  position: static;
+}
+
+.listName {
+  display: flex;
+  flex: 1 1 12rem;
+  align-items: baseline;
+  gap: var(--hub-space-2);
+  min-width: 0;
+}
+
+.listTitle {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: var(--hub-leading-snug);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listTitle:focus {
+  outline: none;
+}
+
+.listTitle:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.listCount {
+  flex: none;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Search, Kind and A–Z/Faces. They wrap rather than run past the edge, at
+   200% text. */
+.listTools {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hub-space-2);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.search {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.search input {
+  box-sizing: border-box;
+  width: 16rem;
+  max-width: 100%;
+  min-height: 2rem;
+  padding: 2px var(--hub-space-3);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-type-small);
+}
+
+.search input::placeholder {
+  color: var(--hub-muted-text);
+}
+
+.search input:focus-visible,
+.kind select:focus-visible,
+.subjectSelect select:focus-visible,
+.railFields select:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -1px;
+  border-color: var(--ifm-color-primary);
+}
+
+.kind select {
+  max-width: 100%;
+}
+
+/* Wide enough for the longest chosen kind with its count ("Teachers &
+   full-time creators (163)"); at 12rem the box read "Working engineers ("
+   (review 2026-11-19). It still shrinks where the bar is tight. */
+.kind {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 17rem;
+}
+
+/* A segmented control: a neutral raised segment on a subtle track, as tall
+   as the search box beside it. */
+.segmented {
+  display: inline-flex;
+  flex: none;
+  box-sizing: border-box;
+  min-height: 2rem;
+  padding: 2px;
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-surface-muted);
+}
+
+.segmented button {
+  min-height: calc(2rem - 4px);
+  padding: 0 var(--hub-space-3);
+  border: 1px solid transparent;
+  border-radius: calc(var(--hub-radius-sm) - 2px);
+  background: none;
+  color: var(--hub-muted-text);
+  font: inherit;
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  cursor: pointer;
+}
+
+.segmented[data-inactive] button {
+  cursor: default;
+}
+
+.segmented[data-inactive] button[aria-pressed='false'] {
+  opacity: 0.55;
+}
+
+.segmented button[aria-pressed='true'] {
+  border-color: var(--hub-border);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+}
+
+.segmented button:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hub-space-2);
+  padding: var(--hub-space-2) var(--hub-space-4);
+  border-bottom: 1px solid var(--hub-border-muted);
+  font-size: var(--hub-type-meta);
+}
+
+.trailLead {
+  color: var(--hub-muted-text);
+}
+
+.trailChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hub-space-1);
+  min-height: 24px;
+  padding: 0 var(--hub-space-2);
+  border: 1px solid var(--hub-selected-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-selected-bg);
+  color: var(--hub-selected-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.trailChip:hover {
+  text-decoration: underline;
+}
+
+.trailX {
+  font-size: var(--hub-type-small);
+  line-height: 1;
+}
+
+.trailNote {
+  color: var(--hub-muted-text);
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-link-color);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.trailChip:focus-visible,
+.linkButton:focus-visible,
+.allLink:focus-visible,
+.letters a:focus-visible,
+.subjectIndex a:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.context {
+  margin: 0;
+  padding: var(--hub-space-2) var(--hub-space-4);
+  border-bottom: 1px solid var(--hub-border-muted);
+  font-size: var(--hub-type-small);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--hub-space-6) var(--hub-space-4);
+  max-width: 44rem;
+  color: var(--hub-muted-text);
+}
+
+/* -------------------------------------------------------- blocks and rows */
+
+.block + .block,
+.block + .everyone,
+[data-people-start] + .everyone,
+[data-people-start] + .block {
+  border-top: 1px solid var(--hub-border);
+}
+
+.blockHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hub-space-1) var(--hub-space-4);
+  padding: var(--hub-space-2) var(--hub-space-4) 6px;
+}
+
+.blockTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--hub-space-2);
+  margin: 0;
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: var(--hub-leading-snug);
+}
+
+.blockNote {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-regular);
+  text-wrap: pretty;
+}
+
+.allLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hub-space-1);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  white-space: nowrap;
+}
+
+.allLink svg {
+  transition: transform var(--hub-motion-fast) var(--hub-ease);
+}
+
+.allLink:hover svg {
+  transform: translateX(2px);
+}
+
+/* What PersonRow's container queries (person-row) measure: every row is as
+   wide as the list, so the list is the one container, not each of its
+   1,160 rows (sizing and restyling each row on its own slowed hydration). */
+.listBody {
+  container: person-row / inline-size;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hub-border-muted);
+  list-style: none;
+}
+
+/* A #person- jump lands clear of the sticky header and the letter. The
+   page's own scroll-padding (custom.css) already clears the navbar and 1rem,
+   about what a letter is tall; 10px is the rest of the letter. */
+.rows > li > details {
+  scroll-margin-top: calc(var(--people-over) + 10px);
+}
+
+/* A subject's place on the page (the rail's links without JavaScript, every
+   "All N" address): it lands just under the sticky header, not behind it.
+   The page's scroll-padding already clears the navbar and 1rem; a heading
+   keeps its block's 8px top padding above it. Without JavaScript
+   --people-over is the stylesheet's 49px, which is the header's height. */
+.blockTitle,
+.subjectIndex li {
+  scroll-margin-top: calc(var(--people-over) - var(--hub-space-2));
+}
+
+/* The section starts with its own 8px padding; 4px under the header keeps
+   its edge clear of the header's hairline (the no-JS header is 48.9px). */
+.everyone {
+  scroll-margin-top: calc(var(--people-over) - var(--hub-space-3));
+}
+
+.subjectIndex {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 0 var(--hub-space-6);
+  margin: 0;
+  padding: 0 var(--hub-space-4) var(--hub-space-4);
+  list-style: none;
+}
+
+.subjectIndex li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hub-space-2);
+  padding: var(--hub-space-2) 0;
+  border-bottom: 1px solid var(--hub-border-muted);
+  font-size: var(--hub-type-small);
+}
+
+.everyone:focus {
+  outline: none;
+}
+
+.letters {
+  /* A letter's box; its glyph is centred in it. */
+  --letter-box: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-size: var(--hub-type-meta);
+}
+
+.letters a {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--letter-box);
+  height: var(--letter-box);
+  border-radius: var(--hub-radius-sm);
+  color: var(--ifm-link-color);
+  font-size: var(--hub-type-meta);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.letters a:hover {
+  background: var(--hub-surface);
+  text-decoration: underline;
+}
+
+.letterGroup + .letterGroup .letter {
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+/* A letter sticks under the header while its people pass. */
+.letter {
+  position: sticky;
+  z-index: 2;
+  top: var(--people-stick);
+  margin: 0;
+  padding: var(--hub-space-1) var(--hub-space-4);
+  border-bottom: 1px solid var(--hub-border-muted);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  line-height: var(--hub-leading-snug);
+  /* A jump from the A–Z strip puts the letter under the header, where it
+     sticks: the page's scroll-padding is the navbar and 1rem. */
+  scroll-margin-top: calc(var(--people-over) - 1rem);
+}
+
+.letter + .rows {
+  border-top: 0;
+}
+
+.letterNote {
+  color: var(--hub-muted-text);
+  font-weight: var(--hub-weight-regular);
+}
+
+.everyone:last-child .letterGroup:last-child .rows {
+  border-radius: 0 0 var(--hub-radius-sm) var(--hub-radius-sm);
+}
+
+/* ------------------------------------------------------------------ method */
+
+.method {
+  max-width: 44rem;
+  margin-top: var(--hub-space-7);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+}
+
+.methodTitle {
+  margin: 0 0 var(--hub-space-2);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+}
+
+.method p {
+  margin: 0 0 var(--hub-space-2);
+}
+
+/* ------------------------------------------------------------- narrower */
+
+/* 997–1199px: the header keeps one row of 48px. Kind moves to the rail
+   (the drawer's own select, which a phone uses), and search takes what the
+   name leaves. */
+@media (min-width: 997px) and (max-width: 1199px) {
+  .kind {
+    display: none;
+  }
+
+  .drawerKind {
+    display: grid;
+  }
+
+  .listTools {
+    flex: 1 1 14rem;
+  }
+
+  .search input {
+    width: 100%;
+  }
+}
+
+/* No rail under 997px: one sticky bar holds the Subject select, Filters and
+   the count, and the list's header scrolls with the page. */
+@media (max-width: 996px) {
+  .pageHead[data-page-header] {
+    margin-bottom: var(--hub-space-3);
+    padding-top: var(--hub-space-4);
+    padding-bottom: var(--hub-space-3);
+  }
+
+  .main {
+    --people-bar: 61px;
+    --people-over: var(--people-bar);
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .railScroll {
+    display: block;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  :global(html[data-theme]) .rail {
+    z-index: 4;
+    top: var(--ifm-navbar-height);
+    margin: 0 calc(-1 * var(--hub-gutter));
+    padding: var(--hub-space-2) var(--hub-gutter);
+    border-bottom: 1px solid var(--hub-border);
+    background: var(--hub-page-bg);
+  }
+
+  /* A fixed drawer inside the sticky bar is trapped in the bar's stacking
+     context: lift the bar while its drawer is open. */
+  :global(html[data-theme]) .rail:has([data-filter-drawer-open]) {
+    z-index: 400;
+  }
+
+  :global(html[data-theme]) .railSubjects {
+    display: none;
+  }
+
+  /* Without JavaScript the rail is the subjects, in flow, above the list. */
+  :global(html:not([data-theme])) .rail {
+    position: static;
+    margin-bottom: var(--hub-space-4);
+  }
+
+  /* One line at body text size; at 200% text the select takes its own line
+     and Filters and the count the next. */
+  .rail :global([data-filter-drawer]) > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hub-space-2);
+  }
+
+  .subjectSelect {
+    display: block;
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+
+  .subjectSelect select {
+    width: 100%;
+    height: max(44px, 2.75rem);
+    font-size: var(--hub-type-body);
+  }
+
+  .barCount {
+    display: block;
+    flex: none;
+    min-width: 2.5rem;
+    color: var(--hub-muted-text);
+    font-size: var(--hub-type-meta);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  /* Before hydration, 768–996px with scripting on: the drawer's controls are
+     hidden and its toggle's place held, as FilterDrawer does under 768px. */
+  :global(html[data-theme]) .rail :global([data-filter-drawer]:not([data-narrow])) :global(#people-filter-drawer) {
+    display: none;
+  }
+
+  :global(html[data-theme]) .rail :global([data-filter-drawer-placeholder]) {
+    display: inline-flex;
+    visibility: hidden;
+  }
+
+  /* The open drawer: Where and Language as the rail's lists, at touch size. */
+  .rail :global(#people-filter-drawer[data-open]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--hub-space-5);
+  }
+
+  /* Under the bar's own rule: no second one 2px below it. */
+  .list {
+    margin-inline: calc(-1 * var(--hub-gutter));
+    border-inline: 0;
+    border-top: 0;
+    border-radius: 0;
+  }
+
+  .listTools {
+    flex: 1 1 100%;
+  }
+
+  .search input {
+    width: 100%;
+    min-height: max(44px, 2.75rem);
+    font-size: var(--hub-type-body);
+  }
+
+  .kind select {
+    height: max(44px, 2.75rem);
+  }
+
+  .segmented {
+    min-height: max(44px, 2.75rem);
+  }
+
+  .segmented button {
+    min-height: calc(max(44px, 2.75rem) - 4px);
+  }
+
+  .listHead {
+    position: static;
+    padding-inline: var(--hub-gutter);
+    border-radius: 0;
+  }
+
+  /* The bar above already says the subject and the count. */
+  .listName {
+    display: none;
+  }
+
+  .blockHead,
+  .trail,
+  .context,
+  .letter,
+  .empty {
+    padding-inline: var(--hub-gutter);
+  }
+
+  .subjectIndex {
+    padding-inline: var(--hub-gutter);
+  }
+
+  .list :global([data-person-row]) {
+    --row-pad: var(--hub-gutter);
+  }
+}
+
+/* A phone: the header's name line drops (the bar says it), the letters
+   scroll sideways in one line. */
+@media (max-width: 767px) {
+  .listName,
+  .kind {
+    display: none;
+  }
+
+  .drawerKind {
+    display: grid;
+  }
+
+  .drawerKind select {
+    width: 100%;
+    height: max(44px, 2.75rem);
+    font-size: var(--hub-type-body);
+  }
+
+  .listHead {
+    min-height: 0;
+  }
+
+  .blockHead {
+    flex-wrap: nowrap;
+  }
+
+  .blockTitle {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .letters {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .letters {
+    --letter-box: 32px;
+  }
+
+  .letters a {
+    flex: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .railItem,
+  .railMore > summary {
+    min-height: 44px;
+  }
+
+  .letters {
+    --letter-box: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .railItem,
+  .allLink svg {
+    transition: none;
+  }
+}
+
+/* Faces: each letter's people as a wall (PersonRow draws the cell). */
+.list[data-person-view='faces'] [data-faces-list] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(6.5rem, 100%), 1fr));
+}
+
+/* The A–Z head on a phone: its title, then the letters on a line of their own. */
+@media (max-width: 767px) {
+  .everyone > .blockHead {
+    flex-wrap: wrap;
+  }
+
+  .everyone > .blockHead > .blockTitle {
+    flex-basis: 100%;
+  }
+
+  /* On its own line the first glyph, not its box, meets the text edge. */
+  .everyone > .blockHead > .letters {
+    width: calc(100% + (var(--letter-box) - 1ch) / 2);
+    margin-inline-start: calc((1ch - var(--letter-box)) / 2);
+  }
+}
+
+/* The trail's retry, at touch size where the pointer is coarse. */
+@media (pointer: coarse) {
+  .linkButton {
+    min-height: 44px;
+  }
+}
+
+/* Arriving with a view in the address (ARRIVAL_SCRIPT in people.tsx): the
+   server's Start here and its numbers wait, in place, until the chosen view
+   has drawn, so nothing jumps. The script lifts it on an error; this lifts
+   it after 20 seconds whatever happens, far past a slow phone's hydration. */
+:global(html[data-people-arriving]) :is(.listBody, .listName, .railCount, .barCount) {
+  visibility: hidden;
+  animation: peopleArrived 0s 20s forwards;
+}
+
+@keyframes peopleArrived {
+  to {
+    visibility: visible;
+  }
+}

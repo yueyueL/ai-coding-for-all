@@ -1,0 +1,196 @@
+/* FilterDrawer — see index.tsx.
+   Inline at every width by default; only `.root[data-narrow='true']`, set
+   after mount on a phone, turns the drawer into a panel. Ported from the rules
+   under `.filterBar[data-narrow='true']` in src/pages/landscape.module.css. */
+
+.root {
+  min-width: 0;
+}
+
+/* The one row the page used to write itself: Search, the selects, Clear and
+   the count, wrapping as they need. The drawer is `display: contents` here,
+   so on a wide screen its children are this row's flex items, and the page
+   orders its block-level rows (More filters, quick chips) after the count
+   with `order`. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: flex-end;
+}
+
+.toggle {
+  display: none;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--hub-control-border, var(--hub-border));
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.count {
+  display: inline-grid;
+  min-width: 1.35rem;
+  min-height: 1.35rem;
+  place-items: center;
+  border-radius: var(--hub-radius-pill);
+  background: var(--ifm-color-primary);
+  color: var(--hub-on-primary);
+  font-size: var(--hub-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.drawer {
+  display: contents;
+}
+
+.header,
+.backdrop,
+.close {
+  display: none;
+}
+
+.root[data-narrow='true'] .toggle {
+  display: inline-flex;
+}
+
+/* Before hydration, on a phone, with scripting on: the drawer's controls are
+   hidden from the first paint instead of painting inline and collapsing a few
+   seconds later. `html[data-theme]` is set by Docusaurus's inline colour-mode
+   script before paint, and never exists when JavaScript is off, so a no-JS
+   reader still gets every control inline. Once mounted, `data-narrow` takes
+   over and the toggle appears. */
+@media (max-width: 767px) {
+  :global(html[data-theme]) .root:not([data-narrow]) .drawer {
+    display: none;
+  }
+
+  /* The toggle's place, held by its inert stand-in until mount (index.tsx),
+     so the count beside it is where it will stay. */
+  :global(html[data-theme]) .root:not([data-narrow]) .toggle {
+    display: inline-flex;
+    visibility: hidden;
+  }
+}
+
+.root[data-narrow='true'] .drawer {
+  display: none;
+}
+
+.root[data-narrow='true'] .drawer[data-open] {
+  display: flex;
+  position: fixed;
+  /* Above the sticky navbar (--ifm-z-index-fixed: 200). At 80 the landscape
+     drawer's own Close button rendered underneath the navbar search and could
+     not be clicked — measured with elementFromPoint on a 390px viewport. */
+  z-index: calc(var(--ifm-z-index-fixed, 200) + 20);
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(22rem, 100vw);
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  overflow: auto;
+  background: var(--hub-page-bg);
+  box-shadow: var(--hub-shadow-floating);
+}
+
+/* The drawer is a COLUMN; the controls were styled for a ROW.
+ *
+ * A field's `flex: 1 1 9rem` is right beside its neighbours and wrong inside
+ * the open drawer, where the container is a column and that basis becomes a
+ * HEIGHT: on the landscape each field stretched to 344px around a 40px
+ * select and pushed the later ones off an 844px screen. So every direct
+ * child hugs its content and takes the full width, and the column gap does
+ * the spacing the page's margins did in the row. */
+.root[data-narrow='true'] .drawer[data-open] > * {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin-top: 0;
+}
+
+.root[data-narrow='true'] .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.root[data-narrow='true'] .header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* 44px: the touch target the rest of the drawer's controls already meet. */
+.root[data-narrow='true'] .close {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 0.75rem;
+  border: 1px solid var(--hub-control-border, var(--hub-border));
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+}
+
+.root[data-narrow='true'] .close:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.root[data-narrow='true'] .backdrop {
+  display: block;
+  position: fixed;
+  /* Above the navbar too, just under the drawer it dismisses. */
+  z-index: calc(var(--ifm-z-index-fixed, 200) + 10);
+  inset: 0;
+  border: 0;
+  background: rgb(31 35 40 / 42%);
+  cursor: pointer;
+}
+
+/* "Show N of M": closes the drawer, at its foot, as the one primary action. */
+.show {
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-color-primary);
+  color: var(--hub-on-primary);
+  cursor: pointer;
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+}
+
+.show:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Native WebKit selects ignored min-height and shrank to 21–23px on phones.
+   An explicit, rem-aware height keeps the native picker and grows with text.
+   Scope this to the shared map drawer; desktop filter density stays intact. */
+@media (max-width: 767px) {
+  .root .drawer select {
+    height: max(44px, 2.75rem);
+    font-size: 1rem;
+  }
+}

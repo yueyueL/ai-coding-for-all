@@ -1,0 +1,1920 @@
+{
+  "key": "editor-assistants",
+  "label": "AI extensions for your editor",
+  "group": "work-surfaces",
+  "intents": {
+    "restLabel": "Other editor assistants",
+    "groups": [
+      {
+        "key": "plugin",
+        "question": "Add an assistant to the IDE you already use",
+        "hint": "Plugins for VS Code, JetBrains and other IDEs: completions and chat beside the code.",
+        "match": {
+          "track": [
+            "ide-plugins"
+          ]
+        },
+        "starts": [
+          "github-copilot",
+          "jetbrains-ai"
+        ]
+      },
+      {
+        "key": "agent",
+        "question": "Let the assistant edit files and run commands from the editor",
+        "hint": "Editor agents that plan multi-file changes, edit files and run tools. Configure approval rules and inspect each agent's defaults before granting access.",
+        "match": {
+          "track": [
+            "editor-agents"
+          ]
+        },
+        "starts": [
+          "cline",
+          "kilo"
+        ]
+      },
+      {
+        "key": "platform",
+        "question": "Use the assistant that comes with your cloud or DevOps platform",
+        "hint": "Assistants bundled with an AWS, GitLab, Google Cloud or Tencent account; most need that platform's paid plan, so check the card first.",
+        "match": {
+          "track": [
+            "platform-assistants"
+          ]
+        },
+        "starts": [
+          "codebuddy"
+        ]
+      },
+      {
+        "key": "selfhost",
+        "question": "Keep completions on a server you control",
+        "hint": "Operate the assistant and choose model endpoints. A hosted inference endpoint can still send code outside your infrastructure.",
+        "match": {
+          "track": [
+            "self-hosted-assistants"
+          ]
+        },
+        "starts": [
+          "tabby"
+        ]
+      },
+      {
+        "key": "text",
+        "question": "Connect an editor to a model you choose, with a lightweight plugin",
+        "hint": "Plugins for Neovim, Emacs and VS Code that talk to a model you point them at, often a local one.",
+        "match": {
+          "track": [
+            "text-editor-plugins"
+          ]
+        },
+        "starts": [
+          "gptel",
+          "codecompanion-nvim"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/editors/cline",
+      "landmark": "In the editor each file edit and command waits for your approval, and a free local model makes it $0; the CLI auto-approves.",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "skills": [
+        "debugging-with-ai"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "privacy": "https://cline.bot/privacy"
+      },
+      "linksChecked": "2026-11-18",
+      "track": "editor-agents",
+      "recommendedFor": "Running an agent inside VS Code on a free local model, approving each edit",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/editors/github-copilot",
+      "landmark": "Copilot Free runs inside current VS Code with no payment method, and verified students get a separate Student plan.",
+      "links": {
+        "documentation": "https://docs.github.com/en/copilot",
+        "privacy": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "debugging-with-ai",
+        "ai-assisted-code-review"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "vendor-cloud",
+      "adoption": {
+        "signal": "survey-share-percent",
+        "value": 21,
+        "evidence": {
+          "url": "https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "ide-plugins",
+      "recommendedFor": "Beginners in VS Code who want suggestions and chat without paying",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/editors/jetbrains-ai",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "privacy": "https://www.jetbrains.com/legal/docs/privacy/privacy/"
+      },
+      "linksChecked": "2026-11-18",
+      "track": "ide-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "codebuddy",
+      "name": "CodeBuddy",
+      "homepage": "https://www.codebuddy.ai/",
+      "summary": "Tencent Cloud AI coding editor with free monthly credits and paid plans for completion, chat, automated tasks and model-routed workflows.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.codebuddy.ai/docs/ide/Account/pricing",
+        "checked": "2026-08-10"
+      },
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "openness": "proprietary",
+      "modelOpenness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "lifecycleNote": "The product, Free plan and paid plans are active. A limited-time daily-credit promotion is running without a published end date; normal monthly quotas remain the durable baseline.",
+      "links": {
+        "documentation": "https://www.codebuddy.ai/docs/ide/Account/credits",
+        "pricing": "https://www.codebuddy.ai/docs/ide/Account/pricing",
+        "privacy": "https://www.codebuddy.ai/document/privacy-policy",
+        "security": "https://www.codebuddy.ai/docs/ide/Support/security-privacy"
+      },
+      "linksChecked": "2026-08-10",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Users must be 18 or the legal minimum age in their jurisdiction, or have a parent or guardian accept the terms on their behalf.",
+          "url": "https://www.codebuddy.ai/document/term",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Create a CodeBuddy account, optionally through Google or Apple, then install or open the supported editor and sign in.",
+          "url": "https://www.codebuddy.ai/document/term",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Free includes 100 base credits monthly, 5,000 completions and three automated tasks; the current temporary promotion also adds 30 daily credits.",
+          "url": "https://www.codebuddy.ai/docs/ide/Account/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "An internet connection, supported editor and account are required. AI operations use vendor-hosted models; no local model or compute allocation is included.",
+          "url": "https://www.codebuddy.ai/docs/ide/Account/credits",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Credit use varies by model, task and context. Monthly credits do not roll over; Pro top-ups expire in one month and Team top-ups in six months.",
+          "url": "https://www.codebuddy.ai/docs/ide/Account/credits",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "The Free plan is standing. The daily-credit promotion is explicitly limited-time but the official pricing page publishes no end date.",
+          "url": "https://www.codebuddy.ai/docs/ide/Account/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The feature is available globally but is primarily intended for users in the same country or region as the selected service region.",
+          "url": "https://www.codebuddy.ai/document/privacy-policy",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "platform-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "codecompanion-nvim",
+      "name": "CodeCompanion.nvim",
+      "homepage": "https://codecompanion.olimorris.dev/",
+      "summary": "Apache-2.0 Neovim plugin for chat, inline edits and agent workflows against hosted providers or a local Ollama server.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/olimorris/codecompanion.nvim/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://codecompanion.olimorris.dev/installation",
+        "repository": "https://github.com/olimorris/codecompanion.nvim"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone running Neovim 0.11.0 or greater can install the Apache-2.0 plugin from a package manager. The docs list an API key for your chosen LLM as optional, since local adapters such as Ollama need none.",
+          "url": "https://codecompanion.olimorris.dev/installation",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install with vim.pack, lazy.nvim or packer alongside nvim-lua/plenary.nvim and nvim-treesitter, run `:checkhealth codecompanion` to confirm requirements, then configure an adapter for your provider.",
+          "url": "https://codecompanion.olimorris.dev/installation",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Provides a chat buffer, inline code transformation, several simultaneous chats, slash commands, code review, image and PDF input, and Agent Client Protocol and Model Context Protocol support inside Neovim.",
+          "url": "https://codecompanion.olimorris.dev/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply Neovim 0.11.0 or greater, the plenary and treesitter dependencies, a yaml parser for markdown prompts in the prompt library, and either provider credentials or a local Ollama server.",
+          "url": "https://codecompanion.olimorris.dev/installation",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Adapters ship for Anthropic, OpenAI, Azure OpenAI, Gemini, GitHub Copilot, DeepSeek, Mistral, xAI, Kimi, HuggingFace, OpenRouter, Novita and Ollama. Each hosted provider keeps its own billing, retention and data terms.",
+          "url": "https://codecompanion.olimorris.dev/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "text-editor-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "codegpt",
+      "name": "CodeGPT",
+      "homepage": "https://www.codegpt.co/docs",
+      "summary": "Proprietary coding assistant for VS Code and JetBrains that connects to user-supplied cloud keys, local models or purchased CodeGPT credits.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.codegpt.co/docs/plans",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://www.codegpt.co/docs",
+        "pricing": "https://www.codegpt.co/docs/plans",
+        "privacy": "https://www.codegpt.co/privacy_policy/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Free supports unlimited BYOK interactions and local-model connections; provider limits still apply.",
+          "url": "https://www.codegpt.co/docs/plans",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users install the editor integration and configure a provider key, local model or purchased token credits.",
+          "url": "https://www.codegpt.co/docs",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Autocomplete and agent planning require a paid add-on, while purchased credits are pay-as-you-go.",
+          "url": "https://www.codegpt.co/docs/plans",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "ide-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "eca-editor-code-assistant",
+      "name": "ECA (Editor Code Assistant)",
+      "homepage": "https://eca.dev/",
+      "summary": "Open-source editor-agnostic coding assistant with chat, rewrites, completion, agents and one configuration for multiple model providers.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://eca.dev/",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "track": "self-hosted-assistants",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/editor-code-assistant/eca",
+        "documentation": "https://eca.dev/install/"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "One local server connects Emacs, VS Code, IntelliJ, Neovim or the desktop client to chat, rewrite, completion, agent, subagent, MCP, skill and hook workflows.",
+          "url": "https://eca.dev/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users configure a supported provider such as OpenAI, Anthropic, Copilot, Gemini or Ollama, or another OpenAI-compatible endpoint.",
+          "url": "https://eca.dev/config/models/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The ECA server is distributed under the Apache License, Version 2.0.",
+          "url": "https://github.com/editor-code-assistant/eca/blob/master/LICENSE",
+          "checked": "2026-09-02"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "firebender",
+      "name": "Firebender",
+      "homepage": "https://firebender.com/",
+      "summary": "Paid AI coding plugin for JetBrains IDEs with hosted models, BYOK routes, included usage and configurable on-demand overage.",
+      "cost": "paid",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://docs.firebender.com/get-started/pricing",
+        "checked": "2026-08-10"
+      },
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "The paid product and documentation are active; the checked changelog lists v1.0.10 from May 12, 2026. Plans, model prices and bonus capacity can change.",
+      "links": {
+        "documentation": "https://docs.firebender.com/about/ides",
+        "pricing": "https://docs.firebender.com/get-started/pricing",
+        "privacy": "https://firebender.com/privacy/privacy-policy",
+        "security": "https://docs.firebender.com/account/business/security",
+        "changelog": "https://docs.firebender.com/about/changelog"
+      },
+      "linksChecked": "2026-08-10",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "A paid subscription and supported JetBrains IDE are required. Users must be 18 or the age of majority and comply with local law and provider terms.",
+          "url": "https://firebender.com/tos",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Create an account, choose and pay for a plan, install the plugin and sign in; BYOK additionally requires configuring an external provider key or endpoint.",
+          "url": "https://docs.firebender.com/get-started/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Flex costs $9 with no included API usage; Developer, Developer+ and Ultra cost $30, $75 and $150 with matching included usage and optional bonus capacity.",
+          "url": "https://docs.firebender.com/get-started/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply an IDE, codebase and billing. BYOK uses OpenAI, Anthropic, Gemini, Bedrock or LiteLLM credentials with separate provider prices and policies.",
+          "url": "https://docs.firebender.com/configurations/byok",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Business is $60 per user monthly; on-demand overage is enabled by default, billed in arrears after included and bonus usage, and can be limited by admins.",
+          "url": "https://docs.firebender.com/account/business/usage-based-pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Subscriptions are standing with monthly billing. Included usage resets each cycle and bonus-pool availability is explicitly not guaranteed.",
+          "url": "https://docs.firebender.com/get-started/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "No exhaustive supported-country list is published; payment, provider, sanctions and local-law availability apply separately.",
+          "url": "https://firebender.com/tos",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "ide-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "gemini-code-assist",
+      "name": "Gemini Code Assist",
+      "homepage": "https://codeassist.google/products/business",
+      "summary": "Paid organizational coding service for IDEs, Gemini CLI and Google Cloud; Google stopped selling new Standard and Enterprise subscriptions on October 9, 2026.",
+      "cost": "paid",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://cloud.google.com/products/gemini/pricing",
+        "checked": "2026-10-22"
+      },
+      "lifecycle": "closing",
+      "lifecycleDate": "2027-12-31",
+      "lifecycleNote": "Google stopped selling new Standard and Enterprise subscriptions on October 9, 2026. Existing customers can add licenses and auto-renew annual plans until January 31, 2027 and monthly plans until December 31, 2027, the last renewal date; contracts stay supported to their end, and Google has published no shutdown date. Google points agentic coding to Antigravity in Gemini Enterprise.",
+      "lifecycleEvidence": {
+        "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
+        "checked": "2026-10-22"
+      },
+      "openness": "proprietary",
+      "modelOpenness": "proprietary",
+      "links": {
+        "documentation": "https://docs.cloud.google.com/gemini/docs/codeassist/overview",
+        "pricing": "https://cloud.google.com/products/gemini/pricing",
+        "privacy": "https://docs.cloud.google.com/gemini/docs/discover/data-governance",
+        "changelog": "https://docs.cloud.google.com/gemini/docs/codeassist/release-notes"
+      },
+      "linksChecked": "2026-10-22",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "debugging-with-ai",
+        "testing-with-ai",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Only existing Standard or Enterprise subscribers, and the users they assign licenses to, can use it; since October 9, 2026, new subscriptions cannot be purchased. The Code Assist for individuals, Google AI Pro and Google AI Ultra tiers stopped serving requests on June 18, 2026.",
+          "url": "https://docs.cloud.google.com/gemini/docs/codeassist/release-notes",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "application",
+          "value": "For an existing subscription, an administrator assigns licenses, enables the Gemini for Google Cloud API in a project and grants IAM roles; users then install the IDE plugin or set a Cloud project for Gemini CLI. Google's setup page says new subscriptions are no longer for sale.",
+          "url": "https://docs.cloud.google.com/gemini/docs/codeassist/set-up-gemini",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "benefit",
+          "value": "Standard includes code completion, generation and chat in the IDE, local-codebase awareness, agent mode and Gemini CLI. Enterprise adds code customization from private repositories, Gemini in Apigee and Application Integration, and additional Gemini Cloud Assist features.",
+          "url": "https://cloud.google.com/products/gemini/pricing",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Use needs an active subscription, an assigned license, a Cloud project with the Gemini for Google Cloud API enabled and the required IAM roles on it, plus a supported IDE or Gemini CLI. Google's setup page says Gemini CLI is not optimized for the latest Gemini models.",
+          "url": "https://docs.cloud.google.com/gemini/docs/codeassist/set-up-gemini",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "commitment",
+          "value": "The plugin license gives no technical-support obligation and no warranties, SLAs included, and makes the licensee responsible for protecting its data and others from risks the software causes.",
+          "url": "https://developers.google.com/gemini-code-assist/resources/plugin-license",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "deadline",
+          "value": "New subscriptions ended October 9, 2026. Licenses can be added and annual subscriptions auto-renewed until January 31, 2027; monthly subscriptions can auto-renew until December 31, 2027. After those dates they cannot be renewed, and contracts stay supported to their end.",
+          "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "region",
+          "value": "Globally load-balanced across listed Google Cloud serving regions. Users cannot select a processing region, and prompts may be processed at any Google Cloud data center; some preview connections have fixed locations.",
+          "url": "https://docs.cloud.google.com/gemini/docs/locations",
+          "checked": "2026-10-22"
+        }
+      ],
+      "track": "platform-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "gitlab-duo",
+      "name": "GitLab Duo",
+      "homepage": "https://about.gitlab.com/gitlab-duo-agent-platform/",
+      "summary": "GitLab's hosted or self-managed AI assistant and agent platform for code, review, security, planning and CI/CD, billed by seats or usage credits.",
+      "cost": "paid",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://docs.gitlab.com/subscriptions/gitlab_credits/",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "The umbrella and Agent Platform are active, but features span generally available, beta and experimental states; eligibility, credit multipliers, model availability and prices change independently, and promotional model rates carry their own end dates.",
+      "lifecycleEvidence": {
+        "url": "https://docs.gitlab.com/subscriptions/gitlab_credits/",
+        "checked": "2026-11-11"
+      },
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.gitlab.com/user/gitlab_duo/",
+        "pricing": "https://docs.gitlab.com/subscriptions/gitlab_credits/",
+        "privacy": "https://docs.gitlab.com/user/gitlab_duo/data_usage/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Access depends on the feature, GitLab offering and version, Free, Premium or Ultimate tier, Duo Core, Pro, Enterprise or Self-Hosted add-on, namespace or instance enablement, user role and sufficient GitLab Credits or an assigned seat.",
+          "url": "https://docs.gitlab.com/user/duo_agent_platform/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "An owner or administrator enables Duo and Agent Platform for the namespace or instance; users authenticate in GitLab or a supported editor and work in an eligible project. Self-Managed deployments also configure the AI Gateway and selected model route.",
+          "url": "https://docs.gitlab.com/user/duo_agent_platform/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Duo provides code suggestions, agentic and non-agentic chat, foundational and custom agents, multi-step flows, code review, security analysis, planning and CI/CD help across the GitLab UI and supported editor extensions; exact access varies by tier.",
+          "url": "https://docs.gitlab.com/user/gitlab_duo/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users need a compatible GitLab version, account, project and permissions plus the feature's editor, extension, supported language, model and network requirements. Self-hosters supply the AI Gateway, serving platform, storage, memory, accelerators and model licences.",
+          "url": "https://docs.gitlab.com/administration/gitlab_duo_self_hosted/supported_models_and_hardware_requirements/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "GitLab and its contracted model providers do not train on Duo inputs or outputs, but chat history, anti-abuse data, optional logs and prompt caches have route-specific retention. Users review outputs and remain responsible for code, commands and third-party licences.",
+          "url": "https://docs.gitlab.com/user/gitlab_duo/data_usage/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "The product has no enrollment deadline. Temporary evaluation credits are valid for 30 days; unused included credits reset monthly and do not roll over. Feature states and live credit tables can change, and promotional model rates end on their own listed dates.",
+          "url": "https://docs.gitlab.com/subscriptions/gitlab_credits/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "No Duo-specific worldwide country list is published. GitLab.com uses hosted subprocessors and cross-border processing; Self-Managed and Dedicated routes offer different residency controls. GitLab says ordinary accounts require age 13 except Educational Licenses.",
+          "url": "https://about.gitlab.com/privacy/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:gitlab-for-education-program",
+        "map-only:gitlab-for-open-source-program"
+      ],
+      "track": "platform-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "gptel",
+      "name": "gptel",
+      "homepage": "https://github.com/karthink/gptel",
+      "summary": "GPL-3.0 Emacs LLM client usable from any buffer, with elisp tool calling and local Ollama, llama.cpp or GPT4All backends that need no key.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/karthink/gptel/blob/master/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "GPL-3.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://github.com/karthink/gptel/blob/master/README.org",
+        "repository": "https://github.com/karthink/gptel"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The GPL-3.0 package ships on MELPA and NonGNU ELPA, so anyone running Emacs with Transient 0.7.8 or higher can install it. The README's backend table marks Ollama, Llama.cpp and GPT4All as needing no API key.",
+          "url": "https://github.com/karthink/gptel/blob/master/README.org",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install from NonGNU ELPA or MELPA, then register a backend, for example Ollama at localhost:11434, a llama.cpp OpenAI-compatible server on localhost:8000, or GPT4All on localhost:4891, and call gptel from any buffer.",
+          "url": "https://github.com/karthink/gptel/blob/master/README.org",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Multi-turn conversation from any Emacs buffer with editable earlier prompts and responses, media and extra context attachment, and client-side elisp tools that give the model agentic capabilities.",
+          "url": "https://github.com/karthink/gptel/blob/master/README.org",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply Emacs and the Transient dependency, optionally curl, and either a key for a hosted backend such as OpenAI, Anthropic or Gemini or local inference hardware for Ollama, llama.cpp or GPT4All.",
+          "url": "https://github.com/karthink/gptel/blob/master/README.org",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Registered tools are elisp functions the model can call inside your running Emacs session, so review what is registered before enabling them. Hosted backends receive whatever buffer content is sent and keep their own terms.",
+          "url": "https://github.com/karthink/gptel/blob/master/README.org",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "text-editor-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "kilo",
+      "name": "Kilo Code",
+      "homepage": "https://kilo.ai/",
+      "summary": "MIT-licensed coding agent for VS Code, JetBrains and CLI, with optional gateway, cloud-agent, mobile and team services. Anaconda acquired Kilo in 2026.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://kilo.ai/pricing",
+        "checked": "2026-10-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://kilo.ai/docs",
+        "pricing": "https://kilo.ai/pricing",
+        "repository": "https://github.com/Kilo-Org/kilocode",
+        "privacy": "https://kilo.ai/privacy",
+        "security": "https://kilo.ai/security-and-compliance",
+        "status": "https://status.kilo.ai/"
+      },
+      "linksChecked": "2026-10-16",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "collaborating-with-ai-and-humans",
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Kilo's terms (last updated 30 September 2026), a contract with Anaconda, Inc. and its affiliate Kilo Code Inc., cover its extensions, apps and hosted services and require users to be at least 18, or the age of majority where they live if that is higher.",
+          "url": "https://kilo.ai/terms",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install the open-source VS Code, JetBrains or CLI extension, then pick a $0 route (Auto Free, which uses free models through Kilo Gateway where available; your own provider keys; or a local model through Ollama or LM Studio) or pay for Gateway usage or a Kilo Pass.",
+          "url": "https://kilo.ai/pricing",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The agent proposes file edits and runs commands step by step, with inline autocomplete and specialized coding, architecture and debugging agents. By default most tools are auto-approved; only shell commands, outside-directory access and sensitive-file reads ask first.",
+          "url": "https://kilo.ai/docs/getting-started/quickstart",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "To stay at $0, pick models labeled \"(free)\", set the background small model to a free one, and keep autocomplete within a provider's free allowance or turn it off, since by default each of these uses credits. Free models change over time and may be rate limited upstream.",
+          "url": "https://kilo.ai/docs/getting-started/using-kilo-for-free",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Kilo warns that Auto Free may route requests to providers that log prompts and outputs and use them to improve their services, so do not send personal or confidential data; NVIDIA's free endpoints are for trial use and log what you send.",
+          "url": "https://kilo.ai/docs/getting-started/using-kilo-for-free",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "region",
+          "value": "The terms bar users located or resident in U.S.-embargoed places, including Cuba, Iran, North Korea, Syria and the Crimea, so-called Donetsk and Luhansk People's Republic regions of Ukraine, and make no promise the services are available outside the United States.",
+          "url": "https://kilo.ai/terms",
+          "checked": "2026-10-16"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 27629,
+        "evidence": {
+          "url": "https://github.com/Kilo-Org/kilocode",
+          "checked": "2026-10-16"
+        }
+      },
+      "track": "editor-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "llama-vscode",
+      "name": "llama.vscode",
+      "homepage": "https://marketplace.visualstudio.com/items?itemName=ggml-org.llama-vscode",
+      "summary": "VS Code extension from ggml.ai for llama.cpp-backed completion and chat, with documented settings for low-VRAM and CPU-only machines.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://marketplace.visualstudio.com/items?itemName=ggml-org.llama-vscode",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/ggml-org/llama.vscode",
+        "documentation": "https://github.com/ggml-org/llama.vscode/wiki"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-assisted-coding",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Auto-suggests completions from a local llama.cpp server, accepted with Tab, and the README claims support for 'very large contexts even on low-end hardware via smart context reuse'. Chat and an agent view are included.",
+          "url": "https://github.com/ggml-org/llama.vscode",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You must run a llama.cpp server yourself. The README lists recommended models per VRAM tier down to 'Less than 8GB VRAM', plus CPU-only configs with the caveat 'Note that the quality will be significantly lower'.",
+          "url": "https://github.com/ggml-org/llama.vscode",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Install the extension from the VS Code Marketplace, start a llama.cpp server with a FIM-capable model, and the extension connects to it locally.",
+          "url": "https://marketplace.visualstudio.com/items?itemName=ggml-org.llama-vscode",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Marketplace listing by publisher ggml.ai is labelled Free, and the repository is MIT-licensed. No account or subscription is required, though optional external model providers would have their own terms.",
+          "url": "https://github.com/ggml-org/llama.vscode/blob/master/LICENSE",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "text-editor-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "refact-ai",
+      "name": "Refact.ai",
+      "homepage": "https://github.com/JegernOUTT/refact",
+      "summary": "BSD-licensed local-first coding agent continued by a community fork as the original hosted Refact Cloud shuts down.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/JegernOUTT/refact/blob/main/LICENSE",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://github.com/JegernOUTT/refact/tree/main/docs",
+        "repository": "https://github.com/JegernOUTT/refact",
+        "community": "https://refact.ai/community"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "lifecycle": "closing",
+      "lifecycleNote": "Refact announced on 30 April 2026 that Refact Cloud is shutting down, final date to be published separately; the vendor repository is archived and the project continues as community-maintained open source.",
+      "lifecycleEvidence": {
+        "url": "https://refact.ai/blog/2026/refact-cloud-is-shutting-down/",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "BSD-3-Clause",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The local engine supports IDE clients, agents, tools and configured hosted or local model providers.",
+          "url": "https://github.com/JegernOUTT/refact",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply provider credentials or local model runtimes plus host resources and tool permissions.",
+          "url": "https://refact.ai/blog/2026/refact-cloud-is-shutting-down/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "The original repository is archived; active development moved to a community fork with preview surfaces.",
+          "url": "https://github.com/smallcloudai/refact",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "self-hosted-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "sweep-ai",
+      "name": "Sweep AI",
+      "homepage": "https://sweep.dev/",
+      "summary": "Proprietary coding assistant with full agent, inline-edit and review features for JetBrains IDEs and next-edit autocomplete extensions for VS Code and Zed.",
+      "cost": "free-tier",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://sweep.dev/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.sweep.dev/",
+        "pricing": "https://sweep.dev/pricing",
+        "privacy": "https://sweep.dev/privacy",
+        "changelog": "https://sweep.dev/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "lifecycle": "check",
+      "lifecycleNote": "The product remains available, but the public changelog and Marketplace version list trail the audit date and editor support differs by feature.",
+      "lifecycleEvidence": {
+        "url": "https://plugins.jetbrains.com/plugin/26860-sweep-ai-autocomplete--coding-agent",
+        "checked": "2026-08-12"
+      },
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "skills": [
+        "ai-assisted-code-review",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Install the supported editor extension and create a Sweep account; the trial currently includes 1,000 autocomplete suggestions and US$5 of API credit.",
+          "url": "https://sweep.dev/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Use JetBrains for the full Agent, inline editing, commit-message and review workflow; VS Code and Zed are currently documented for next-edit autocomplete.",
+          "url": "https://docs.sweep.dev/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Sweep provides repository-aware autocomplete, chat and agent workflows, with plan-specific monthly credits and automatic top-ups available.",
+          "url": "https://sweep.dev/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "The audited pages do not establish general BYOK. Privacy Mode must be configured, credit use varies by feature, and generated commands or edits require review and sandboxing.",
+          "url": "https://sweep.dev/privacy",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "editor-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "tabby",
+      "name": "Tabby",
+      "homepage": "https://www.tabbyml.com/",
+      "summary": "Apache-licensed self-hosted coding assistant with IDE extensions, local or remote model routes, team access controls and paid editions.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.tabbyml.com/pricing",
+        "checked": "2026-08-12"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://tabby.tabbyml.com/docs/",
+        "pricing": "https://www.tabbyml.com/pricing",
+        "repository": "https://github.com/TabbyML/tabby"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "devops-deployment"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Community edition is free for a small self-hosted team; paid Team and Enterprise routes add capacity and controls.",
+          "url": "https://tabby.tabbyml.com/docs/administration/license/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Deploy a Tabby server, select a local or remote model and connect supported IDE extensions to the authenticated endpoint.",
+          "url": "https://tabby.tabbyml.com/docs/administration/model/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Tabby provides code completion and chat with central model, repository and user-group administration.",
+          "url": "https://www.tabbyml.com/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting requires compatible CPU or GPU capacity, model licences, storage, authentication and network isolation.",
+          "url": "https://github.com/TabbyML/tabby",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Anonymous aggregate extension telemetry can be disabled; remote providers and hosted token routes keep separate billing and retention terms.",
+          "url": "https://tabby.tabbyml.com/docs/extensions/configurations/",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 33831,
+        "evidence": {
+          "url": "https://github.com/TabbyML/tabby",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "self-hosted-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "tabnine",
+      "name": "Tabnine",
+      "homepage": "https://docs.tabnine.com/main",
+      "summary": "Enterprise-only coding assistant with IDE agents, hosted models, connected providers and private VPC, on-premises or air-gapped deployment options.",
+      "cost": "paid",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans",
+        "checked": "2026-10-22"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.tabnine.com/",
+        "pricing": "https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans",
+        "privacy": "https://be.tricentis.com/media-assets/pdf/legal-tabnine-privacy-policy.pdf"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Tabnine says it does not onboard new users to its legacy IDE plugin and points them to its enterprise solution instead.",
+          "url": "https://marketplace.visualstudio.com/items?itemName=TabNine.tabnine-vscode",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "application",
+          "value": "Enterprise SaaS accounts can only be set up together with the Tabnine team; an admin then invites members, who install and activate the IDE plugin. Enterprise can also run on-premises or in a VPC.",
+          "url": "https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans/enterprise-saas",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "benefit",
+          "value": "Code completion, chat and agent workflows in the IDE or a CLI, with deployment and administrative controls for the organization.",
+          "url": "https://docs.tabnine.com/main",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Private installation needs organization-managed infrastructure: a Kubernetes cluster in your own VPC (GCP, AWS or Azure) or on your own servers, optionally fully air-gapped.",
+          "url": "https://docs.tabnine.com/main/welcome/readme/architecture/deployment-options",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "commitment",
+          "value": "Tabnine states that its service path does not retain code for training, while third-party models and non-air-gapped operational telemetry have separate boundaries.",
+          "url": "https://docs.tabnine.com/main/welcome/readme/privacy",
+          "checked": "2026-10-22"
+        }
+      ],
+      "track": "ide-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "qoder-cn",
+      "name": "Qoder CN (formerly Tongyi Lingma, 通义灵码)",
+      "homepage": "https://qoder.com.cn/",
+      "links": {
+        "documentation": "https://docs.qoder.cn/en/product-overview/introduction-of-qodercn"
+      },
+      "linksChecked": "2026-11-01",
+      "summary": "Alibaba Cloud's China edition of Qoder: an IDE, a JetBrains plug-in and a CLI that run on Chinese models hosted in China.",
+      "cost": "free-tier",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://lingma.aliyun.com/",
+        "checked": "2026-08-29"
+      },
+      "openness": "proprietary",
+      "inferenceLocation": "vendor-cloud",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Inline code generation, development question answering, problem diagnosis and repair, a unit-test agent, and a programming agent that plans autonomously and executes terminal commands.",
+          "url": "https://lingma.aliyun.com/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "New users get a two-week free trial of the Pro edition. When it ends, the account drops to the free edition unless you buy a paid plan; usage is metered in Credits.",
+          "url": "https://qoder.com.cn/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The coding tools are Qoder CN IDE, the Qoder CN JetBrains plug-in and Qoder CN CLI. The home page is in Simplified Chinese; the documentation also has English pages.",
+          "url": "https://docs.qoder.cn/en/product-overview/introduction-of-qodercn",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "region",
+          "value": "Runs on Chinese models such as GLM, DeepSeek, Kimi and MiniMax, and the whole service is deployed on cloud infrastructure inside China.",
+          "url": "https://docs.qoder.cn/en/product-overview/introduction-of-qodercn",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "ide-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "zencoder",
+      "name": "Zencoder",
+      "homepage": "https://zencoder.ai/",
+      "summary": "Proprietary IDE and desktop coding agents with Zenflow integrations, hosted credits, BYOK, team controls and enterprise private deployment.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://docs.zencoder.ai/faq/pricing",
+        "checked": "2026-08-12"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "pricing": "https://zencoder.ai/pricing",
+        "documentation": "https://docs.zencoder.ai/",
+        "security": "https://trust.zencoder.ai/",
+        "privacy": "https://zencoder.ai/legal/privacy-policy",
+        "status": "https://status.zencoder.ai/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "collaborating-with-ai-and-humans",
+        "designing-ai-boundaries",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Free accounts provide BYOK-focused limited access. Hosted trial and paid models require an account, supported region and compliance with Zencoder and provider terms.",
+          "url": "https://zencoder.ai/legal/terms-of-service",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Install a supported IDE integration or use Zenflow, create an account and choose Free BYOK, the seven-day trial, a paid credit plan or enterprise deployment.",
+          "url": "https://docs.zencoder.ai/faq/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Agents analyze repositories, edit code and coordinate integrations. Free uses limited models or supported provider keys; current paid tiers bundle 30,000 to 180,000 expiring monthly credits, with non-refundable top-ups and variable request consumption.",
+          "url": "https://docs.zencoder.ai/faq/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply a supported IDE or integration, repository access and either a valid provider key or sufficient Zencoder entitlement. BYOK billing and retention belong to the provider.",
+          "url": "https://docs.zencoder.ai/features/models",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Free-account terms permit content use for performance enhancement and model training, while Trial and Paid training use requires further consent. Generated changes still require human review and carry no accuracy, non-infringement, uptime or ordinary-refund guarantee.",
+          "url": "https://zencoder.ai/legal/terms-of-service",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "region",
+          "value": "Free accounts, trials, models and providers can be restricted by country, account type and legal requirements; no exhaustive public country matrix is published.",
+          "url": "https://zencoder.ai/legal/terms-of-service",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "editor-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "zoo-code",
+      "name": "Zoo Code",
+      "homepage": "https://github.com/Zoo-Code-Org/Zoo-Code",
+      "summary": "Apache-2.0 VS Code editor agent with Code, Architect, Ask and Debug modes against a model provider you supply; the community continuation of Roo Code.",
+      "cost": "free",
+      "added": "2026-09-07",
+      "costEvidence": {
+        "url": "https://github.com/Zoo-Code-Org/Zoo-Code",
+        "checked": "2026-09-07"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.zoocode.dev",
+        "privacy": "https://github.com/Zoo-Code-Org/Zoo-Code/blob/main/PRIVACY.md",
+        "repository": "https://github.com/Zoo-Code-Org/Zoo-Code"
+      },
+      "linksChecked": "2026-09-07",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "skills": [
+        "prompting-and-context",
+        "debugging-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Install from the VS Code marketplace as ZooCodeOrganization.zoo-code and bring your own model provider key; the extension itself asks for no payment. A time-limited free route to MiniMax-M3 through Zoo Gateway is offered in the release notes and is not guaranteed to persist.",
+          "url": "https://marketplace.visualstudio.com/items?itemName=ZooCodeOrganization.zoo-code",
+          "checked": "2026-09-07"
+        },
+        {
+          "kind": "benefit",
+          "value": "Runs the agent inside VS Code in four modes — Code, Architect, Ask and Debug — against a provider you choose, so the editor keeps working when one vendor changes its terms.",
+          "url": "https://docs.zoocode.dev",
+          "checked": "2026-09-07"
+        },
+        {
+          "kind": "commitment",
+          "value": "The continuation of a project that closed: the Roo Code repository was archived on 15 May 2026 with \"The Roo Code Extension was shut down on May 15th\", pointing users at ZooCode and Cline.",
+          "url": "https://github.com/RooCodeInc/Roo-Code",
+          "checked": "2026-09-07"
+        }
+      ],
+      "track": "editor-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "avante-nvim",
+      "name": "avante.nvim",
+      "homepage": "https://github.com/avante-corp/avante.nvim",
+      "summary": "Apache-2.0 Neovim plugin for Cursor-style AI edits you apply in place, with project instruction files, ACP agents, MCP and hosted or local models.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/avante-corp/avante.nvim",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/avante-corp/avante.nvim",
+        "changelog": "https://github.com/avante-corp/avante.nvim/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Ask about the current file and apply suggested changes with one command; an avante.md file sets project instructions, and Zen Mode plus Agent Client Protocol support lets Codex or Gemini CLI drive it.",
+          "url": "https://github.com/avante-corp/avante.nvim",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs Neovim 0.11 or later and a provider: OpenAI, Anthropic, Mistral, DeepSeek, or local Ollama and llama.cpp; the optional RAG service needs extra setup.",
+          "url": "https://github.com/avante-corp/avante.nvim",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "region",
+          "value": "README in English with a Chinese README_zh.",
+          "url": "https://github.com/avante-corp/avante.nvim",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "Released v0.3.1 on 2026-09-21 under the avante-corp organisation.",
+          "url": "https://github.com/avante-corp/avante.nvim/releases",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0. The optional Fast Apply feature needs an account and API key from Morph, a separate service.",
+          "url": "https://github.com/avante-corp/avante.nvim",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "text-editor-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "baidu-comate",
+      "name": "文心快码 Baidu Comate",
+      "homepage": "https://comate.baidu.com/",
+      "summary": "Baidu's coding assistant plugin for VS Code, JetBrains IDEs, Android Studio, Visual Studio, Eclipse and Xcode, with completion, chat and the Zulu agent.",
+      "cost": "freemium",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://cloud.baidu.com/product/comate-public.html",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "modelOpenness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://cloud.baidu.com/product/comate-public.html"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Completion, next-edit prediction, code Q&A, unit-test generation and commit messages, plus the Zulu agent that edits several files, runs terminal commands and previews results.",
+          "url": "https://cloud.baidu.com/product/comate-public.html",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Baidu's edition table lists a 个人标准版 offered as a free download beside a paid 个人专业版 and enterprise editions; the per-edition agent quota could not be pinned to an edition from the page text.",
+          "url": "https://cloud.baidu.com/product/comate-public.html",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Sign in inside the plugin after installing; the documentation and interface are Simplified Chinese, and Baidu states code in the active file is sent to its inference models.",
+          "url": "https://marketplace.visualstudio.com/items?itemName=BaiduComate.comate",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "deadline",
+          "value": "The VS Code extension is actively maintained: version 4.14.1 was published on 2026-09-10.",
+          "url": "https://marketplace.visualstudio.com/items?itemName=BaiduComate.comate",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "ide-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "sourcecraft-code-assistant",
+      "name": "SourceCraft Code Assistant (Yandex)",
+      "homepage": "https://sourcecraft.dev/portal/code-assistant/",
+      "links": {
+        "documentation": "https://sourcecraft.dev/portal/docs/en/code-assistant/concepts/",
+        "pricing": "https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing"
+      },
+      "linksChecked": "2026-09-23",
+      "summary": "Yandex's coding assistant, formerly Yandex Code Assistant, for VS Code and JetBrains IDEs with completion, chat and an agent mode; free plan has quotas.",
+      "cost": "free-tier",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing",
+        "checked": "2026-09-23"
+      },
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "From 1 October 2026 SourceCraft and Code Assistant share one set of subscriptions: Free at 0 ₽ with 500 neurocredits a month, then Start at 1,190 ₽ and Go at 2,490 ₽ per active member a month. A new personal organisation also gets 4,000 gift neurocredits for three months.",
+          "url": "https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Free is on by default and uses Yandex's own models only: external models and pay-as-you-go overage need a paid subscription, and unused neurocredits do not roll over. The older Code Assistant Pro plan (700 ₽) can no longer be bought from 1 October 2026.",
+          "url": "https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Plugins exist for VS Code, VSCodium and JetBrains IDEs 2024.1–2026.2. Agent mode with MCP servers runs in VS Code and is a preview in JetBrains through SourceCraft CLI. The docs are in Russian and English and warn that some of your data is sent to Yandex.",
+          "url": "https://sourcecraft.dev/portal/docs/en/code-assistant/concepts/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "region",
+          "value": "Signing in from the product page goes through Yandex Cloud's login, and the page advertises use free and without a VPN. None of the pages read states a country restriction or names the underlying models beyond saying they are tuned on public code.",
+          "url": "https://sourcecraft.dev/portal/code-assistant/",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "ide-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "gigacode",
+      "name": "GigaCode (Sber)",
+      "homepage": "https://gitverse.ru/features/gigacode/",
+      "links": {
+        "documentation": "https://gitverse.ru/docs/ai/ai-assistant-gigacode"
+      },
+      "linksChecked": "2026-09-23",
+      "summary": "Sber's coding assistant for VS Code, JetBrains IDEs, Android Studio, Jupyter and its own GigaIDE, with completion, chat and an agent; free for personal use.",
+      "cost": "free-tier",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://gitverse.ru/features/gigacode/",
+        "checked": "2026-09-23"
+      },
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Personal plan is free and for personal use only; Business starts at 1,699 ₽ per user a month and adds installation on the customer's own servers. The same page describes GigaCode CLI and a desktop app as aimed at in-company teams.",
+          "url": "https://gitverse.ru/features/gigacode/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "benefit",
+          "value": "Completion, in-IDE chat with commands such as /explain, /test and /review, and an agent that finds and opens files, changes code, runs tests, builds projects and formats Git commits. The FAQ lists 35+ programming languages and says your code is not used to train its models.",
+          "url": "https://gitverse.ru/features/gigacode/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Plugins install from a downloaded VSIX or zip file rather than a marketplace, then link to your GitVerse account in the browser. The product, install and documentation pages are in Russian.",
+          "url": "https://gitverse.ru/features/gigacode/install",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "ide-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "gemini-in-android-studio",
+      "name": "Gemini in Android Studio",
+      "homepage": "https://developer.android.com/studio/gemini/overview",
+      "summary": "Google's assistant built into Android Studio, with a no-cost edition for individuals, Agent Mode with MCP servers and AGENTS.md, and local-model support.",
+      "cost": "free-tier",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://developer.android.com/studio/gemini/overview",
+        "checked": "2026-09-25"
+      },
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://developer.android.com/studio/gemini/overview",
+        "privacy": "https://developer.android.com/studio/gemini/data-and-privacy"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "ide-plugins",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Google recommends the no-cost edition for freelance developers, students and hobbyists: a lightweight Gemini with a small context window. A paid Gemini API key adds Gemini Pro's 1M-token context. Only the latest stable Android Studio and majors from the last 10 months work.",
+          "url": "https://developer.android.com/studio/gemini/overview",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "benefit",
+          "value": "Agent Mode can use MCP servers reached over streamable HTTP or SSE, set under Settings > Tools > AI > MCP Servers; stdio servers are not supported.",
+          "url": "https://developer.android.com/studio/gemini/add-mcp-server",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A local model runs through LM Studio or Ollama. Google suggests Gemma 4, whose E4B size needs 12 GB of RAM and 4 GB of storage, and warns that some features do not work with a local model.",
+          "url": "https://developer.android.com/studio/gemini/use-a-local-model",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "By default Gemini sees only your chat, not the editor; codebase sharing is opt-in and .aiexclude blocks files. In the free edition, code you type into chat may be used to train Gemini; paid editions say it is not.",
+          "url": "https://developer.android.com/studio/gemini/data-and-privacy",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "region",
+          "value": "Available in many countries and territories with English-language support; Google lists them and says availability in some locations depends on your Android Studio version.",
+          "url": "https://developer.android.com/studio/gemini/availability",
+          "checked": "2026-09-25"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:android-basics-compose-firebase",
+        "map-only:android-basics-with-compose",
+        "map-only:android-teach-development"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "xcode-coding-intelligence",
+      "name": "Xcode coding intelligence",
+      "homepage": "https://developer.apple.com/documentation/xcode/writing-code-with-intelligence-in-xcode",
+      "summary": "Apple's coding assistant inside Xcode: ChatGPT with or without an account, Claude, Claude Agent, Codex or a local model, with Xcode tools exposed over MCP.",
+      "cost": "free-tier",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://developer.apple.com/documentation/xcode/setting-up-coding-intelligence",
+        "checked": "2026-09-25"
+      },
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://developer.apple.com/documentation/xcode/setting-up-coding-intelligence"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "track": "ide-plugins",
+      "sharesDomainWith": [
+        "map-only:apple-developer-free-account-xcode",
+        "map-only:apple-coding-concepts-asl",
+        "map-only:apple-swift-student-challenge"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "In Xcode > Settings > Intelligence, turn on ChatGPT (with or without an account) or sign in to Claude; under Agents, click Get to install Claude Agent or Codex, or add any agent that supports the Agent Client Protocol.",
+          "url": "https://developer.apple.com/documentation/xcode/setting-up-coding-intelligence",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "benefit",
+          "value": "Agents can build and test the app with Xcode's own tools, and since Xcode 26.3 (2026-02-03) Xcode exposes those capabilities over MCP to agents running outside it.",
+          "url": "https://www.apple.com/newsroom/2026/02/xcode-26-point-3-unlocks-the-power-of-agentic-coding/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Other providers must speak the Chat Completions API (/v1/models and /v1/chat/completions), internet-hosted or locally hosted on a port on your Mac, so a local model server can be used.",
+          "url": "https://developer.apple.com/documentation/xcode/setting-up-coding-intelligence",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Xcode 27, the current release, needs macOS Tahoe 26.6 or later; Xcode 26.3, the first release with coding agents, ran on macOS Sequoia 15.6 or later.",
+          "url": "https://developer.apple.com/xcode/system-requirements/",
+          "checked": "2026-09-25"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "codegeex",
+      "name": "CodeGeeX (Zhipu AI)",
+      "homepage": "https://codegeex.cn/",
+      "summary": "Zhipu AI's coding assistant plugin with completion, chat, code comments, translation between languages, unit tests and code review.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://marketplace.visualstudio.com/items?itemName=aminer.codegeex",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Generates and completes code, adds comments, translates code between languages, answers code questions, explains code, writes unit tests, reviews code and fixes bugs.",
+          "url": "https://marketplace.visualstudio.com/items?itemName=aminer.codegeex",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The listing says CodeGeeX is free for all developers as a plugin for their IDEs. It does not publish a usage limit.",
+          "url": "https://marketplace.visualstudio.com/items?itemName=aminer.codegeex",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The listing still describes the original 13-billion-parameter model and does not say which model answers requests today; the user guide is in Chinese and English.",
+          "url": "https://marketplace.visualstudio.com/items?itemName=aminer.codegeex",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "ide-plugins",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "fitten-code",
+      "name": "Fitten Code (Fitten Tech)",
+      "homepage": "https://code.fittentech.com/",
+      "summary": "Fitten Tech's coding assistant for VS Code, JetBrains IDEs, Visual Studio and Vim, with completion, agent chat and reusable skills.",
+      "cost": "unknown",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://marketplace.visualstudio.com/items?itemName=FittenTech.Fitten-Code",
+        "checked": "2026-11-01"
+      },
+      "costNote": "The marketplace shows the extension as free to install; no page I could read states the service's limits or any paid plan.",
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Code completion, an agent chat that breaks down multi-step tasks, packaged Skills, and context from files, Git changes, images and web pages, in 80+ languages.",
+          "url": "https://marketplace.visualstudio.com/items?itemName=FittenTech.Fitten-Code",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Supports Visual Studio Code, JetBrains IDEs, Visual Studio and Vim. It runs on Fitten Tech's own code model; the description is in English and Chinese.",
+          "url": "https://marketplace.visualstudio.com/items?itemName=FittenTech.Fitten-Code",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "ide-plugins",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "proxyai",
+      "name": "ProxyAI",
+      "homepage": "https://tryproxy.io/",
+      "summary": "Apache-licensed JetBrains plugin, formerly CodeGPT, with chat, autocomplete, next-edit suggestions and an agent, on your own key or local model.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://docs.tryproxy.io/",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.tryproxy.io/",
+        "repository": "https://github.com/carlrobertoh/ProxyAI"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Next-edit suggestions, autocompletion, in-editor chat and fast apply inside IntelliJ-platform IDEs.",
+          "url": "https://docs.tryproxy.io/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Bring your own API key, run a local model such as Ollama or llama.cpp, or use ProxyAI Cloud, which has a free tier.",
+          "url": "https://docs.tryproxy.io/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Formerly known as CodeGPT. It is a different product from CodeGPT at codegpt.co.",
+          "url": "https://docs.tryproxy.io/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "ide-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "devoxxgenie",
+      "name": "DevoxxGenie (Devoxx)",
+      "homepage": "https://genie.devoxx.com/",
+      "summary": "MIT-licensed plugin for IntelliJ IDEA and other JetBrains IDEs that connects to local or cloud models you choose, with agent mode and MCP.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://genie.devoxx.com/docs/getting-started/faq",
+        "checked": "2026-11-01"
+      },
+      "costNote": "Cloud models need your own API key; local models through Ollama or LM Studio have no API cost.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://genie.devoxx.com/docs/getting-started/faq",
+        "repository": "https://github.com/devoxx/DevoxxGenieIDEAPlugin"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "There is no DevoxxGenie subscription fee; you supply API keys for cloud models or run local models.",
+          "url": "https://genie.devoxx.com/docs/getting-started/faq",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs IntelliJ IDEA 2023.3.4 or later, Community or Ultimate, or another IntelliJ-platform IDE such as PyCharm, GoLand or WebStorm.",
+          "url": "https://genie.devoxx.com/docs/getting-started/faq",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Code goes only to the model provider you configure; with a local provider such as Ollama nothing leaves your machine, and it can work offline.",
+          "url": "https://genie.devoxx.com/docs/getting-started/faq",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "ide-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "twinny",
+      "name": "twinny",
+      "homepage": "https://twinny.dev/",
+      "summary": "MIT-licensed VS Code assistant for completion, chat and inline edits against a model server you run, with an optional gateway for teams.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://twinny.dev/",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.twinny.dev/",
+        "repository": "https://github.com/twinnydotdev/twinny"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Free for individuals and for teams of up to five seats on one gateway; team seats beyond that start at $15 a month.",
+          "url": "https://twinny.dev/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs a model server: Ollama, LM Studio, llama.cpp, any OpenAI-compatible server, or a hosted API.",
+          "url": "https://docs.twinny.dev/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "No telemetry and no sign-in; requests go only to the server you configure.",
+          "url": "https://docs.twinny.dev/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "self-hosted-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "junie",
+      "name": "Junie",
+      "homepage": "https://junie.jetbrains.com/",
+      "summary": "JetBrains’ proprietary coding agent for its IDEs, CLI and headless CI, using a free Junie Lite model, JetBrains AI credits, BYOK providers or local endpoints.",
+      "cost": "free-tier",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://junie.jetbrains.com/",
+        "checked": "2026-10-16"
+      },
+      "sharesDomainWith": [
+        "/docs/opportunities/students/jetbrains-student-pack",
+        "/docs/tools/editors/jetbrains-ai",
+        "map-only:jetbrains-course-creators-program",
+        "map-only:jetbrains-internships",
+        "map-only:jetbrains-non-commercial-ide-licences",
+        "map-only:jetbrains-open-source-development-licence",
+        "map-only:jetbrains-teacher-pack"
+      ],
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "Generally available since June 2026. JetBrains says Junie Lite’s terms and models may change; its October 2, 2026 announcement says the offer is valid until December 31, 2026, while the Lite docs call it a standing tier that does not expire.",
+      "lifecycleEvidence": {
+        "url": "https://junie.jetbrains.com/blog/junie-lite/",
+        "checked": "2026-10-16"
+      },
+      "links": {
+        "documentation": "https://junie.jetbrains.com/docs/get-started-with-junie.html",
+        "pricing": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+        "privacy": "https://www.jetbrains.com/legal/docs/terms/jetbrains-ai-service/",
+        "changelog": "https://junie.jetbrains.com/whats-new",
+        "community": "https://discord.com/invite/MSesduuKf7"
+      },
+      "linksChecked": "2026-10-16",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Junie Lite is included automatically with every JetBrains account, free ones included, from the first request after sign-in, with no opt-in, separate signup or card. It runs in JetBrains Air and Junie CLI, not inside JetBrains AI Assistant.",
+          "url": "https://junie.jetbrains.com/docs/junie-lite.html",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "application",
+          "value": "In Junie CLI, sign in with a JetBrains account or Junie API key, or run /account to add your own OpenAI, Anthropic, Google, xAI or OpenRouter key or a GitHub Copilot sign-in. BYOK use is billed by that provider, and /model switches between available models.",
+          "url": "https://junie.jetbrains.com/docs/byok.html",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Junie Lite currently runs Qwen 3.6 27B on JetBrains infrastructure; prompts, code and outputs are not shared with the model provider or used for training. No quota is published: “virtually unlimited” means normal use, and requests stop at the model’s capacity.",
+          "url": "https://junie.jetbrains.com/docs/junie-lite.html",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Junie Local, the packaged on-device route for Junie CLI, needs macOS 26 or later on an Apple M5 or newer with at least 64 GB of RAM, or Windows 11 with an Ampere-or-newer NVIDIA RTX GPU with at least 24 GB of VRAM, plus about 21 GB of free disk.",
+          "url": "https://junie.jetbrains.com/docs/junie-local.html",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Review its edits and commands. In the IDE chat, Safe mode asks before every command and Auto before all but safe ones; Brave mode and “Always allow” let Junie run commands without asking, which JetBrains warns can lead to data loss or security issues.",
+          "url": "https://www.jetbrains.com/help/ai-assistant/junie-agent.html",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "deadline",
+          "value": "No enrollment deadline. The October 2, 2026 announcement says Junie Lite “isn't a trial” and has no countdown, but its footnote says the offer is valid until December 31, 2026 and that terms and available models may change.",
+          "url": "https://junie.jetbrains.com/blog/junie-lite/",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "region",
+          "value": "JetBrains AI service use is limited to allowed territories, and since July 13, 2026 it is not available in China, where AI Assistant still works with your own API keys or third-party and local models.",
+          "url": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+          "checked": "2026-10-16"
+        }
+      ],
+      "track": "editor-agents"
+    }
+  ],
+  "overview": [
+    "jetbrains-ai",
+    "junie",
+    "kilo",
+    "tabnine",
+    "gemini-in-android-studio",
+    "xcode-coding-intelligence",
+    "codegeex",
+    "qoder-cn",
+    "baidu-comate",
+    "codebuddy",
+    "tabby",
+    "zoo-code",
+    "gitlab-duo",
+    "zencoder",
+    "codegpt",
+    "proxyai",
+    "llama-vscode",
+    "avante-nvim",
+    "codecompanion-nvim",
+    "gptel"
+  ]
+}

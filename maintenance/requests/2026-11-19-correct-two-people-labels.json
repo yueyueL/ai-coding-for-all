@@ -1,0 +1,38 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-19-correct-two-people-labels",
+  "title": "People: Addy Osmani is a working engineer; one Featured line names its reader",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Two visitors comparing vendors' tools noticed that Addy Osmani was listed as 'Journalist or analyst' while his own row says he works on Claude Code at Anthropic. His bio page, re-read on 2026-11-19, says the same, so by this site's own definitions he is a working engineer who publishes on the side. Separately, Lilian Weng's Featured line began 'For Long, cited surveys…': the words after 'For' described the writing, not a reader. The line now names the reader and keeps its meaning.",
+  "operations": [
+    {
+      "op": "update",
+      "person": "addy-osmani",
+      "set": {
+        "personType": "builder"
+      },
+      "expect": {
+        "personType": "writer"
+      },
+      "evidence": {
+        "url": "https://addyosmani.com/bio/",
+        "checked": "2026-11-19",
+        "quote": "a Member of Technical Staff at Anthropic, working on Claude Code"
+      }
+    },
+    {
+      "op": "update",
+      "person": "lilian-weng",
+      "set": {
+        "recommendedFor": "Readers who want a long, cited survey of one ML method before they read its papers"
+      },
+      "expect": {
+        "recommendedFor": "Long, cited surveys of one ML method before you read its papers"
+      }
+    }
+  ]
+}

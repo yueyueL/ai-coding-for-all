@@ -1,0 +1,195 @@
+/* "Pick the job" (JobChooser.tsx): one row per guide — its name, the work
+   surface and how many tools its page lists — and its jobs as the links.
+   A list with hairlines, as a repository's file list; no cards. Tokens only. */
+
+.chooser {
+  margin: var(--hub-space-4) 0 var(--hub-space-5);
+}
+
+.guides {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hub-border);
+}
+
+.guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hub-space-2);
+  margin: 0;
+  padding: var(--hub-space-3) 0;
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.about {
+  min-width: 0;
+}
+
+/* The site's row-title link (refinement, critique fix 8; /new's rows, the
+   section maps, the Handbook's contents, the Updates list): the link colour,
+   semibold, no underline at rest; underlined on hover and keyboard focus.
+   The guide's name is the row's label — smaller than its jobs, but plainly a
+   link, as it was not when it was set in body ink. */
+.name {
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+}
+
+.chooser a.name,
+.chooser a.jobLink {
+  color: var(--ifm-link-color);
+  text-decoration: none;
+}
+
+.chooser a.name:hover,
+.chooser a.name:focus-visible,
+.chooser a.jobLink:hover,
+.chooser a.jobLink:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.meta {
+  margin: 0.1rem 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.45;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+.count + .where::before {
+  content: ' · ';
+}
+
+.jobs {
+  display: grid;
+  gap: var(--hub-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.job {
+  margin: 0;
+}
+
+/* The reader's job: the row's link, the first thing the eye meets. */
+.jobLink {
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+}
+
+.start {
+  margin: 0.1rem 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.startLabel {
+  color: var(--hub-muted-text);
+}
+
+/* The row's guided tools: logo and name links on one wrapping line. */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hub-space-1) var(--hub-space-2);
+  margin: var(--hub-space-1) 0 0;
+}
+
+.tools > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hub-space-1) var(--hub-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tools > ul > li {
+  margin: 0;
+}
+
+.toolsLabel {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+}
+
+.chooser a.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hub-space-2);
+  min-height: 2rem;
+  color: var(--ifm-link-color);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+  text-decoration: none;
+}
+
+.chooser a.tool:hover span,
+.chooser a.tool:focus-visible span {
+  text-decoration: underline;
+}
+
+.tool > :first-child {
+  flex: none;
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+}
+
+/* A laptop: the guide on the left as the row's label, its jobs on the right —
+   the jobs start at one edge down the whole list, so they scan as a list. */
+@media (min-width: 700px) {
+  .guide {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    column-gap: var(--hub-space-5);
+    padding: var(--hub-space-4) 0;
+  }
+
+  .jobs {
+    order: -1;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .about {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 0.15rem;
+  }
+}
+
+/* A finger's target (the site's 44px): the job and the guide's name grow
+   their tap area, not their type. */
+@media (pointer: coarse) {
+  .chooser a.tool {
+    min-height: 44px;
+  }
+
+  .jobLink {
+    display: inline-block;
+    padding: 0.6rem 0;
+  }
+
+  .chooser a.name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .jobs {
+    gap: 0;
+  }
+
+  .start {
+    margin-top: -0.35rem;
+    padding-bottom: var(--hub-space-2);
+  }
+}

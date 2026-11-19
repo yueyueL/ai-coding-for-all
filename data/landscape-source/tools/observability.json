@@ -1,0 +1,1101 @@
+{
+  "key": "observability",
+  "label": "Tracing & monitoring",
+  "group": "ai-application-stack",
+  "intents": {
+    "restLabel": "Other observability tools",
+    "groups": [
+      {
+        "key": "trace",
+        "question": "See what an LLM application did on each request",
+        "hint": "Tracing platforms that record prompts, tool calls, cost and latency per request, with evaluation layered over the traces.",
+        "match": {
+          "track": [
+            "tracing-and-evaluation-platforms"
+          ]
+        },
+        "starts": [
+          "langfuse",
+          "phoenix",
+          "langsmith"
+        ]
+      },
+      {
+        "key": "otel",
+        "question": "Instrument with the OpenTelemetry you already run",
+        "hint": "Libraries that emit LLM spans into an existing OpenTelemetry pipeline.",
+        "match": {
+          "track": [
+            "opentelemetry-instrumentation"
+          ]
+        },
+        "starts": [
+          "openllmetry",
+          "openinference"
+        ]
+      },
+      {
+        "key": "app",
+        "question": "Catch errors and slow requests across the whole app",
+        "hint": "Error tracking and application monitoring, beyond the model calls alone.",
+        "match": {
+          "track": [
+            "application-monitoring"
+          ]
+        },
+        "starts": [
+          "sentry"
+        ]
+      },
+      {
+        "key": "coding-agent",
+        "question": "See what your own coding agent did and what it cost",
+        "hint": "Local tools that read a coding agent’s logs or activity; they watch the agent you use, not an app you ship.",
+        "match": {
+          "track": [
+            "coding-agent-monitoring"
+          ]
+        },
+        "starts": [
+          "ccusage"
+        ]
+      }
+    ],
+    "note": "Grouped by what you want to see: each model request, the spans you already collect, the whole app, or your own coding agent."
+  },
+  "items": [
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/evals-observability/langfuse",
+      "landmark": "Traces LLM and agent runs step by step and turns them into datasets and evals; self-host the core or start on the free Hobby plan.",
+      "links": {
+        "pricing": "https://langfuse.com/pricing",
+        "documentation": "https://langfuse.com/docs/compatibility",
+        "security": "https://langfuse.com/security/data-regions",
+        "privacy": "https://langfuse.com/privacy"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-evaluation",
+        "ai-agents"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "track": "tracing-and-evaluation-platforms",
+      "recommendedFor": "Finding which step of a multi-step LLM app caused a bad answer",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/evals-observability/phoenix",
+      "links": {
+        "security": "https://arize.com/docs/phoenix/self-hosting/security/network-security",
+        "documentation": "https://arize.com/docs/phoenix/self-hosting/license"
+      },
+      "linksChecked": "2026-07-27",
+      "topics": [
+        "ai-evaluation",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "track": "tracing-and-evaluation-platforms",
+      "landmark": "Starts locally with one pip install, so traces stay on your machine; self-hosting under the Elastic License has no feature gates.",
+      "recommendedFor": "Seeing a first agent trace on your own machine before running a platform",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "freeplay",
+      "name": "Freeplay",
+      "homepage": "https://docs.freeplay.ai/getting-started/freeplay-introduction",
+      "summary": "Platform for LLM and agent observability, prompt management, datasets, testing, evaluations and human review workflows.",
+      "cost": "freemium",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://docs.freeplay.ai/getting-started/start-in-ui",
+        "checked": "2026-08-11"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.freeplay.ai/getting-started/freeplay-introduction"
+      },
+      "linksChecked": "2026-08-11",
+      "topics": [
+        "ai-evaluation",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The self-service route requires a Freeplay account and project. The current signup guide publishes no institution, employment, citizenship, residence or selection rule for creating an account.",
+          "url": "https://docs.freeplay.ai/getting-started/start-in-ui",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "application",
+          "value": "Create a project, generate a Freeplay API key and connect an application or supply test data. The documented ADK integration installs a separate Python plugin and sends observability data to Freeplay.",
+          "url": "https://docs.freeplay.ai/getting-started/integrate",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Freeplay traces LLM completions, tool calls and agent steps and supports log search, prompt and dataset management, tests, offline and online evaluations and human review.",
+          "url": "https://docs.freeplay.ai/getting-started/freeplay-introduction",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Teams provide lawful application data, instrumentation and any model-provider keys. Freeplay does not include unrestricted model inference, production hosting, a GPU, VM or research-compute allocation.",
+          "url": "https://docs.freeplay.ai/getting-started/integrate",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The current guide supports free self-service signup and separately names enterprise and self-hosted options. It does not publish durable self-service quotas or paid-plan prices, so teams should verify current limits in the service.",
+          "url": "https://docs.freeplay.ai/getting-started/start-in-ui",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "The self-service signup route is standing and publishes no cohort or application deadline. Availability and plan limits can change because the current documentation exposes no dated public pricing table.",
+          "url": "https://docs.freeplay.ai/getting-started/start-in-ui",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "region",
+          "value": "The public documentation does not publish a universal country, residence, language or data-residency entitlement. The reviewed pages are English; hosted and self-hosted deployment remain separate options.",
+          "url": "https://docs.freeplay.ai/getting-started/freeplay-introduction",
+          "checked": "2026-08-11"
+        }
+      ],
+      "track": "tracing-and-evaluation-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "helicone",
+      "name": "Helicone",
+      "homepage": "https://docs.helicone.ai/getting-started/platform-overview",
+      "summary": "Apache-2.0 LLM gateway and observability stack for hosted or self-hosted tracing, routing, prompts and evaluations; support plans are not yet announced.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://www.helicone.ai/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.helicone.ai/getting-started/platform-overview",
+        "pricing": "https://www.helicone.ai/pricing",
+        "repository": "https://github.com/Helicone/helicone",
+        "changelog": "https://www.helicone.ai/changelog",
+        "privacy": "https://www.helicone.ai/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-evaluation",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "lifecycleNote": "Helicone's site says it is no longer part of Mintlify, with details to come. The hosted service, docs and repository remain online; re-check support plans before adopting it.",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Hosted Hobby includes 10,000 monthly requests, 1 GB storage, one seat and seven-day retention.",
+          "url": "https://www.helicone.ai/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Observability mode needs provider keys; gateway mode uses pass-through provider billing.",
+          "url": "https://docs.helicone.ai/getting-started/platform-overview",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Self-hosting requires the operator to deploy, secure, update and retain the stack and its data.",
+          "url": "https://docs.helicone.ai/references/open-source",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "deadline",
+          "value": "No fixed end date is published. Helicone's site now says it is no longer part of Mintlify, with details to come; the earlier maintenance-mode announcement has been taken down.",
+          "url": "https://www.helicone.ai/",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "tracing-and-evaluation-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "langsmith",
+      "name": "LangSmith",
+      "homepage": "https://www.langchain.com/langsmith/observability",
+      "summary": "Proprietary tracing, evaluation, dataset and observability platform for language-model applications and agents.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.langchain.com/pricing",
+        "checked": "2026-11-11"
+      },
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "lifecycleNote": "Cloud service and documentation are active; self-host entitlement wording and billable retention or automation features must be checked against the current plan.",
+      "links": {
+        "documentation": "https://docs.langchain.com/langsmith/administration-overview",
+        "pricing": "https://www.langchain.com/pricing",
+        "status": "https://status.smith.langchain.com/",
+        "privacy": "https://www.langchain.com/privacy-policy"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-evaluation",
+        "ai-agents"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "A LangSmith organization account is required; Developer includes one seat and 5,000 base traces monthly without a payment method.",
+          "url": "https://www.langchain.com/pricing",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Create an organization and API key, instrument an application, choose a workspace and configure datasets, evaluators, feedback or automation as needed.",
+          "url": "https://docs.langchain.com/langsmith/administration-overview",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Hosted tracing, evaluation, datasets, feedback and observability are provided; model inference, provider tokens and general compute are separate.",
+          "url": "https://www.langchain.com/langsmith/observability",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply application hosting, model credentials and security controls; self-hosting is an add-on to the Enterprise plan and runs on operator-run infrastructure.",
+          "url": "https://docs.langchain.com/langsmith/self-hosted",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Base traces retain 14 days and extended traces 180 days by default (Enterprise can customize); datasets persist, and automation rules or other features that upgrade a trace to extended retention can increase charges.",
+          "url": "https://docs.langchain.com/langsmith/billing",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "Developer is a standing plan with no application cutoff; quotas, retention classes, self-host terms and prices can change.",
+          "url": "https://docs.langchain.com/langsmith/billing",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "Hosted regions and data handling follow current service and privacy terms; self-host location and transfers remain operator-controlled.",
+          "url": "https://www.langchain.com/privacy-policy",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "tracing-and-evaluation-platforms",
+      "landmark": "LangChain's hosted tracing and evals; the Developer plan is one seat and 5,000 traces a month with no card, kept for 14 days.",
+      "recommendedFor": "LangChain or LangGraph users who want hosted traces without running a server",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "opik",
+      "name": "Opik",
+      "homepage": "https://www.comet.com/site/products/opik/",
+      "summary": "Apache-2.0 LLM observability and evaluation platform with local or Kubernetes self-hosting plus metered Comet-managed cloud plans.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.comet.com/site/pricing/",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://www.comet.com/docs/opik/",
+        "pricing": "https://www.comet.com/site/pricing/",
+        "repository": "https://github.com/comet-ml/opik",
+        "privacy": "https://www.comet.com/site/privacy-policy/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-evaluation",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "sharesDomainWith": [
+        "map-only:opik-university",
+        "map-only:comet-academic-pro-plan"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Use the public repository for self-hosting or create a Comet account for hosted Cloud; Free Cloud currently allows up to 10 members.",
+          "url": "https://www.comet.com/site/pricing/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Connect an application through an SDK or integration, then log traces, build datasets and run evaluation or monitoring workflows.",
+          "url": "https://www.comet.com/docs/opik/quickstart/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Open source includes tracing, evaluation and playground features; Free Cloud currently includes 25,000 spans per month and 60-day retention.",
+          "url": "https://www.comet.com/site/pricing/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Local Docker is not the documented production route. Self-hosters supply infrastructure and user controls; model calls, evaluators and providers keep separate costs and data terms.",
+          "url": "https://www.comet.com/docs/opik/self-host/overview",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 21495,
+        "evidence": {
+          "url": "https://github.com/comet-ml/opik",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "tracing-and-evaluation-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "wandb-weave",
+      "name": "Weights & Biases Weave",
+      "homepage": "https://wandb.ai/site/weave/",
+      "summary": "Hosted or self-managed tracing and evaluation for model-backed applications, with an Apache-2.0 client and plan-bounded ingestion.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://site.wandb.ai/pricing/",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.wandb.ai/weave",
+        "pricing": "https://site.wandb.ai/pricing/",
+        "repository": "https://github.com/wandb/weave",
+        "privacy": "https://site.wandb.ai/terms/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-evaluation"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "sharesDomainWith": "map-only:wandb-ai-academy",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Free includes tracing, evaluations and scorers with 1 GB of monthly Weave ingestion.",
+          "url": "https://site.wandb.ai/pricing/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Logged trace inputs, outputs and metadata count as stored ingestion; paid plans add capacity and controls.",
+          "url": "https://site.wandb.ai/pricing/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Applications provide their own models and credentials; self-managed Weave requires Kubernetes and ClickHouse resources.",
+          "url": "https://docs.wandb.ai/weave/guides/platform/weave-self-managed",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "tracing-and-evaluation-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "openllmetry",
+      "name": "OpenLLMetry",
+      "homepage": "https://www.traceloop.com/openllmetry",
+      "summary": "Apache-2.0 OpenTelemetry SDKs that instrument LLM calls, vector stores and agent frameworks and export the traces to a backend you pick.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/traceloop/openllmetry/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://www.traceloop.com/docs/openllmetry/introduction",
+        "repository": "https://github.com/traceloop/openllmetry"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-agents",
+        "ai-evaluation",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "debugging-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The SDKs are Apache-2.0 with packages for Python, TypeScript/Node.js, Go and Ruby; the licence sets no user, seat or volume limit.",
+          "url": "https://github.com/traceloop/openllmetry/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Instruments LLM providers, vector databases and frameworks such as LangChain, LlamaIndex, LangGraph and CrewAI, emitting OpenTelemetry spans for prompts, tool calls and cost.",
+          "url": "https://www.traceloop.com/docs/openllmetry/introduction",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply the destination: the docs list Datadog, Grafana, New Relic, Splunk, Honeycomb, Azure Application Insights, Langfuse and others, or Traceloop's own service. The SDK stores nothing itself.",
+          "url": "https://www.traceloop.com/docs/openllmetry/introduction",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The hosted Traceloop platform is a separate product; its Free Forever plan is listed at $0 per month with up to 50K spans a month, 5 seats and 24-hour data retention.",
+          "url": "https://www.traceloop.com/pricing",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "opentelemetry-instrumentation"
+    },
+    {
+      "kind": "map-only",
+      "id": "laminar",
+      "name": "Laminar",
+      "homepage": "https://laminar.sh/",
+      "summary": "Apache-2.0 OpenTelemetry-native platform for tracing, evaluating and replaying AI agent runs, self-hosted or on a metered cloud plan.",
+      "cost": "freemium",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://laminar.sh/pricing",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://laminar.sh/docs",
+        "repository": "https://github.com/lmnr-ai/lmnr",
+        "pricing": "https://laminar.sh/pricing"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-agents",
+        "ai-evaluation",
+        "devops-deployment"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "debugging-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The cloud Free plan is listed at $0 per month with 1 GB of data, $5 in Signals, 7-day retention, one project and one seat; Starter is $30 and Pro $150 per month.",
+          "url": "https://laminar.sh/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Traces LLM calls, tool use and sub-agent steps, runs evaluations against datasets locally or in CI, and builds evaluation datasets from production traces.",
+          "url": "https://laminar.sh/docs",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Run `npx lmnr-cli@latest setup` at the project root to authenticate, write a project API key and link the directory, or install and initialise the SDK by hand.",
+          "url": "https://laminar.sh/docs/getting-started",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-hosting runs Docker Compose (frontend, app server, PostgreSQL, ClickHouse, Quickwit) or a Kubernetes Helm chart; Signals and Slack alerts need an enterprise licence key.",
+          "url": "https://laminar.sh/docs/self-hosting/overview",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "tracing-and-evaluation-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "agentops",
+      "name": "AgentOps",
+      "homepage": "https://www.agentops.ai",
+      "summary": "Agent observability with tracing, session replay and LLM cost tracking; free to 5,000 events a month, paid above.",
+      "cost": "free-tier",
+      "added": "2026-08-18",
+      "costEvidence": {
+        "url": "https://www.agentops.ai",
+        "checked": "2026-11-01"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://www.agentops.ai",
+        "repository": "https://github.com/AgentOps-AI/agentops"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "ai-evaluation",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Basic plan is free up to 5,000 events a month with the agent-agnostic SDK and LLM cost tracking. Pro starts at USD 40 a month with pay-as-you-go usage above it.",
+          "url": "https://www.agentops.ai",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Tracing, visual event tracking, time-travel debugging and audit trails for agents, advertised across 400+ LLMs and frameworks.",
+          "url": "https://www.agentops.ai",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install the SDK with pip install agentops and instrument your agent; no application or approval is required for the free plan.",
+          "url": "https://www.agentops.ai",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The SDK and the dashboard app are MIT-licensed; the repository has a guide to run the full app, dashboard and API backend, on your own machine instead of the hosted service.",
+          "url": "https://github.com/AgentOps-AI/agentops",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "tracing-and-evaluation-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "openinference",
+      "name": "OpenInference",
+      "homepage": "https://github.com/Arize-ai/openinference",
+      "summary": "Tracing conventions and auto-instrumentation packages that add LLM and agent spans to OpenTelemetry.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/Arize-ai/openinference/blob/main/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "ai-evaluation",
+        "software-engineering-practice"
+      ],
+      "track": "opentelemetry-instrumentation",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "\"OpenInference is a set of conventions and plugins that is complimentary to OpenTelemetry to enable tracing of AI applications.\"",
+          "url": "https://github.com/Arize-ai/openinference",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install the instrumentation package for the SDK/framework and language your application uses, then export spans to an OpenTelemetry-compatible backend. The repository lists packages and runnable examples.",
+          "url": "https://github.com/Arize-ai/openinference",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "\"OpenInference is natively supported by Arize Phoenix and Arize AX, but can be used with any OpenTelemetry-compatible backend as well.\"",
+          "url": "https://github.com/Arize-ai/openinference",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The repository carries the Apache License, Version 2.0, so the instrumentation can be used and redistributed without a separate agreement.",
+          "url": "https://github.com/Arize-ai/openinference/blob/main/LICENSE",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/Arize-ai/openinference",
+        "documentation": "https://arize-ai.github.io/openinference/"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "signoz",
+      "name": "SigNoz",
+      "homepage": "https://signoz.io/",
+      "summary": "Open-source, self-hostable OpenTelemetry backend that stores gen_ai spans beside the rest of an application's traces.",
+      "cost": "freemium",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/SigNoz/signoz/blob/main/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "software-engineering-practice",
+        "devops-deployment",
+        "ai-evaluation"
+      ],
+      "track": "application-monitoring",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "\"Your application emits gen_ai.* spans and metrics through standard OpenTelemetry libraries, exports them over OTLP, and SigNoz stores and queries them next to the rest of your application telemetry.\"",
+          "url": "https://signoz.io/docs/llm-observability/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "\"SigNoz ingests OTLP. It does not ship an LLM-specific agent, and there is no SigNoz SDK to install in your application.\" You supply the instrumentation yourself — the docs name OpenLLMetry, OpenLIT, OpenInference and the OpenTelemetry contrib instrumentation as the options.",
+          "url": "https://signoz.io/docs/llm-observability/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The root LICENSE file places everything outside the ee/ and cmd/enterprise/ directories under the MIT Expat licence, so the self-hosted platform can be run and modified without a separate agreement.",
+          "url": "https://github.com/SigNoz/signoz/blob/main/LICENSE",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "source-available",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/SigNoz/signoz",
+        "documentation": "https://signoz.io/docs/llm-observability/",
+        "pricing": "https://signoz.io/pricing/"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "agentsight",
+      "name": "AgentSight",
+      "homepage": "https://github.com/eunomia-bpf/agentsight",
+      "summary": "Observes a coding agent from outside its own process, hooking TLS calls and kernel events with eBPF, so it works on closed-source CLIs with no SDK or proxy.",
+      "cost": "freemium",
+      "added": "2026-09-14",
+      "costEvidence": {
+        "url": "https://agentsight.us/pricing/",
+        "checked": "2026-09-14"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "check",
+      "lifecycleNote": "Releases land every few days and the provider states that billing gates are not enforced in the current version; re-read the pricing page before depending on a plan boundary.",
+      "lifecycleEvidence": {
+        "url": "https://agentsight.us/pricing/",
+        "checked": "2026-09-14"
+      },
+      "links": {
+        "repository": "https://github.com/eunomia-bpf/agentsight",
+        "documentation": "https://arxiv.org/abs/2508.02736",
+        "pricing": "https://agentsight.us/pricing/",
+        "changelog": "https://github.com/eunomia-bpf/agentsight/releases"
+      },
+      "linksChecked": "2026-09-14",
+      "topics": [
+        "ai-agents",
+        "ai-safety-security",
+        "devops-deployment"
+      ],
+      "skills": [
+        "debugging-with-ai",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Because it watches the kernel rather than the application, what it records is what the agent actually did — the shell commands and file writes — rather than what the agent reported doing.",
+          "url": "https://github.com/eunomia-bpf/agentsight",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "application",
+          "value": "Run the command-line tool locally alongside the agent; the README states there is no SDK, no proxy and no vendor integration.",
+          "url": "https://github.com/eunomia-bpf/agentsight",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs a Linux kernel with eBPF and the privileges to attach probes, which is a real constraint on a locked-down machine.",
+          "url": "https://github.com/eunomia-bpf/agentsight",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "commitment",
+          "value": "Watching TLS traffic means the tool sees prompt and response content on the machine. Read what it stores before pointing it at work code.",
+          "url": "https://github.com/eunomia-bpf/agentsight",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT-licensed with a free tier stated as $0 forever, and paid Pro and Team plans.",
+          "url": "https://agentsight.us/pricing/",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Release v1.0.31 is dated 2026-09-05, preceded by three releases in late August.",
+          "url": "https://github.com/eunomia-bpf/agentsight/releases",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "region",
+          "value": "Public repository; the hosted plans state no country gate.",
+          "url": "https://agentsight.us/pricing/",
+          "checked": "2026-09-14"
+        }
+      ],
+      "track": "coding-agent-monitoring"
+    },
+    {
+      "kind": "map-only",
+      "id": "sentry",
+      "name": "Sentry",
+      "homepage": "https://sentry.io/",
+      "summary": "Error monitoring and tracing service with a free one-user plan, an MCP server, and Seer, a paid AI agent for root-cause analysis.",
+      "cost": "freemium",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://sentry.io/pricing/",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "license": "FSL-1.1-Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "pricing": "https://sentry.io/pricing/",
+        "documentation": "https://docs.sentry.io/product/ai-in-sentry/seer/",
+        "repository": "https://github.com/getsentry/sentry"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "debugging-with-ai"
+      ],
+      "track": "application-monitoring",
+      "sharesDomainWith": [
+        "map-only:sentry-for-education",
+        "map-only:sentry-open-source-sponsorship"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The free Developer plan covers one user and 5k errors a month, with error monitoring and tracing, email alerts, 10 custom dashboards and MCP access.",
+          "url": "https://sentry.io/pricing/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Seer, the AI debugging agent, is a separate subscription billed per active contributor (anyone opening 2 or more PRs a month in a Seer-enabled repo) and needs GitHub.com or GitLab.com.",
+          "url": "https://docs.sentry.io/product/ai-in-sentry/seer/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Seer finds root causes, can open fix PRs or hand off to Claude Code, Cursor or Copilot, and reviews PRs; Sentry states it does not train generative models on your data by default.",
+          "url": "https://docs.sentry.io/product/ai-in-sentry/seer/",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "opentelemetry",
+      "name": "OpenTelemetry",
+      "homepage": "https://opentelemetry.io/",
+      "summary": "Vendor-neutral CNCF framework of APIs, SDKs and a collector for generating and exporting traces, metrics and logs to any backend.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://opentelemetry.io/docs/what-is-opentelemetry/",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://opentelemetry.io/docs/what-is-opentelemetry/",
+        "repository": "https://github.com/open-telemetry/opentelemetry-collector"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "debugging-with-ai"
+      ],
+      "track": "opentelemetry-instrumentation",
+      "sharesDomainWith": "map-only:opentelemetry-genai-semantic-conventions",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Describes itself as an observability framework and toolkit for generating, exporting and collecting telemetry, open source and vendor- and tool-agnostic; a CNCF project formed from OpenTracing and OpenCensus.",
+          "url": "https://opentelemetry.io/docs/what-is-opentelemetry/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "It is not a backend: storage and visualisation come from a tool such as Jaeger, Prometheus or a hosted service you send the data to.",
+          "url": "https://opentelemetry.io/docs/what-is-opentelemetry/",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "ccusage",
+      "name": "ccusage",
+      "homepage": "https://ccusage.com/",
+      "summary": "MIT command-line tool that reads coding agents' local usage logs and reports token use and estimated cost for Claude Code, Codex and others.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://ccusage.com/",
+        "checked": "2026-09-23"
+      },
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Reads usage from 18 agent CLIs, among them Claude Code, Codex, OpenCode, Amp, Goose, Kimi, Qwen, GitHub Copilot CLI, Gemini CLI and Antigravity, and estimates USD spend, counting cache tokens separately.",
+          "url": "https://ccusage.com/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Runs on your machine against the logs the agents already keep and does not upload them; --offline uses pre-cached pricing data with no network.",
+          "url": "https://ccusage.com/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Costs are estimates computed from logged tokens and LiteLLM model-price data, not the provider’s bill; --no-cost hides them when only token counts matter.",
+          "url": "https://github.com/ccusage/ccusage",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Run npx ccusage@latest (or bunx, pnpm dlx or nix run) with no install; reports group usage by day, week, month, session and Claude's 5-hour billing blocks, with JSON export.",
+          "url": "https://github.com/ccusage/ccusage",
+          "checked": "2026-09-23"
+        }
+      ],
+      "links": {
+        "repository": "https://github.com/ccusage/ccusage"
+      },
+      "linksChecked": "2026-09-23",
+      "track": "coding-agent-monitoring"
+    },
+    {
+      "kind": "map-only",
+      "id": "pydantic-logfire",
+      "name": "Pydantic Logfire",
+      "homepage": "https://pydantic.dev/logfire",
+      "summary": "Hosted OpenTelemetry backend for LLM and agent code, with a no-card personal tier capped at 10 million records a month.",
+      "cost": "freemium",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://pydantic.dev/pricing",
+        "checked": "2026-08-16"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "sharesDomainWith": [
+        "map-only:pydantic-ai",
+        "map-only:pydantic-ai-gateway"
+      ],
+      "links": {
+        "documentation": "https://pydantic.dev/docs/logfire/get-started/",
+        "repository": "https://github.com/pydantic/logfire",
+        "pricing": "https://pydantic.dev/pricing"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-agents",
+        "ai-evaluation",
+        "devops-deployment"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "debugging-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Personal is listed as Free, forever with no credit card required: $20/mo of record credits covering 10 million logs, spans and metrics every month, 1 admin seat, 2 read-only guests, 3 projects and 30-day retention.",
+          "url": "https://pydantic.dev/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Personal is hard-capped: on hitting the limit ingestion pauses, so the page states you cannot owe anything on that tier. Team is $49/mo and extra records are $2 per million.",
+          "url": "https://pydantic.dev/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Built on OpenTelemetry: traces agent runs from prompt through tool calls for Pydantic AI, LangChain, the OpenAI SDK or anything OTel-instrumented, with token cost and latency on one timeline. First-party SDKs cover Python, JavaScript/TypeScript and Rust.",
+          "url": "https://pydantic.dev/logfire",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Instrumentation is a client SDK against a Pydantic-run backend: the repository is public under the MIT licence and the README installs it with `pip install logfire` followed by `logfire auth`.",
+          "url": "https://github.com/pydantic/logfire",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "application-monitoring"
+    },
+    {
+      "kind": "map-only",
+      "id": "openlit",
+      "name": "OpenLIT",
+      "homepage": "https://openlit.io/",
+      "summary": "Apache-2.0 self-hosted platform that collects OpenTelemetry traces from LLM and agent code and reports tokens, cost and latency per request.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://openlit.io/pricing",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.openlit.io/latest/overview",
+        "repository": "https://github.com/openlit/openlit",
+        "pricing": "https://openlit.io/pricing"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-evaluation",
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "debugging-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The pricing page states OpenLIT OSS is free to self-host under Apache 2.0 with no license key and no per-trace fee, and lists unlimited users, projects and environments; a hosted Cloud plan is marked coming soon.",
+          "url": "https://openlit.io/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "OpenTelemetry-native instrumentation for 90+ LLMs, agent frameworks and vector databases records token consumption and spend per model, provider and request alongside call latency and GPU utilisation.",
+          "url": "https://docs.openlit.io/latest/overview",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Clone the repository and run `docker compose up -d`, or `helm repo add openlit https://openlit.github.io/helm/` then `helm install openlit openlit/openlit`.",
+          "url": "https://docs.openlit.io/latest/openlit/installation",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Cost figures come from a price table you maintain: each span's input and output token counts are multiplied by that model's price per 1M tokens set in the Manage models tab.",
+          "url": "https://docs.openlit.io/latest/openlit/costs/overview",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "tracing-and-evaluation-platforms"
+    }
+  ],
+  "overview": [
+    "opentelemetry",
+    "sentry",
+    "wandb-weave",
+    "opik",
+    "openinference",
+    "openllmetry",
+    "pydantic-logfire",
+    "signoz",
+    "laminar",
+    "agentops",
+    "openlit",
+    "ccusage",
+    "freeplay",
+    "helicone"
+  ]
+}

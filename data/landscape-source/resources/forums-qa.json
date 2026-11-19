@@ -1,0 +1,2440 @@
+{
+  "key": "forums-qa",
+  "label": "Forums, Q&A & chat communities",
+  "glyph": "chat",
+  "group": "practice-support",
+  "intents": {
+    "note": "Grouped by what you are doing there: searching for an answer, asking about one tool, asking in a chat, or following what changed. Forums in other languages sit in the same groups; the language view lists them by language.",
+    "restLabel": "Other places people gather",
+    "groups": [
+      {
+        "key": "search-first",
+        "question": "Search an answer that already exists",
+        "hint": "Searchable question-and-answer archives, in English and in other languages. Search before you post.",
+        "match": {
+          "track": [
+            "general-qa-sites"
+          ]
+        },
+        "starts": [
+          "stack-overflow",
+          "r-learnprogramming",
+          "okky"
+        ]
+      },
+      {
+        "key": "ask-about-a-tool",
+        "question": "Ask about one specific tool, library or language",
+        "hint": "Vendor support forums and the community forums of one language, framework or project.",
+        "match": {
+          "track": [
+            "product-support-forums",
+            "project-community-forums"
+          ]
+        },
+        "starts": [
+          "hugging-face-forums",
+          "discussions-on-python-org",
+          "pytorch-forums"
+        ]
+      },
+      {
+        "key": "chat",
+        "question": "Ask in a chat server or on a mailing list",
+        "hint": "Discord and Slack servers and an email list. Good for momentum and small questions; most keep no searchable archive, so search the forums first.",
+        "match": {
+          "track": [
+            "chat-communities"
+          ]
+        },
+        "starts": [
+          "python-discord"
+        ]
+      },
+      {
+        "key": "follow-whats-changing",
+        "question": "Follow what is changing week to week",
+        "hint": "Feeds, not archives. Good for news, poor for getting unstuck.",
+        "match": {
+          "track": [
+            "social-feeds"
+          ]
+        },
+        "starts": [
+          "hacker-news"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "github-community-discussions",
+      "name": "GitHub Community Discussions",
+      "homepage": "https://github.com/orgs/community/discussions",
+      "summary": "Public GitHub product and programming forum for questions, peer answers, feedback, announcements, and community-authored guidance.",
+      "cost": "free",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://github.com/orgs/community/discussions",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "links": {
+        "community": "https://github.com/orgs/community/discussions"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "software-engineering-practice",
+        "career-and-community"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "skills": [
+        "asking-good-technical-questions",
+        "collaborating-with-ai-and-humans"
+      ],
+      "sharesDomainWith": [
+        "map-only:github-accessibility-discussions"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read public discussions. A GitHub account is required to create, reply, react, follow, or vote; participants are subject to GitHub's minimum-age, account, and conduct rules.",
+          "url": "https://github.com/orgs/community/discussions",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Browse or search categories, then sign in to ask a question or share feedback in the relevant category. Questions and feedback should be posted without exposing private or security-sensitive information.",
+          "url": "https://github.com/orgs/community/discussions",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The active forum spans GitHub features, APIs, Actions, Education, accessibility, programming help, product feedback, announcements, profiles, repositories, and community-created answers.",
+          "url": "https://github.com/orgs/community/discussions",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Choose an appropriate category and provide enough public context for others to help. Do not expose private repository, credential, account, personal, or security-sensitive information in a discussion.",
+          "url": "https://github.com/orgs/community/discussions",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Posts and answers are public community content, can be unanswered, and are not a support SLA or authoritative product guarantee. User content remains subject to GitHub's service licence and moderation.",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing asynchronous forum with no enrollment, cohort, completion, or universal response deadline. Individual announcements, events, and program questions can carry separate dates.",
+          "url": "https://github.com/orgs/community/discussions",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The checked public forum publishes no separate nationality, residence, affiliation, or language eligibility gate. Account participation remains subject to GitHub's trade-control rules.",
+          "url": "https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "product-support-forums",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/forums-qa/dev-community",
+      "links": {
+        "community": "https://dev.to"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "programming-foundations",
+        "web-development"
+      ],
+      "scope": "catalog",
+      "skills": [
+        "asking-good-technical-questions"
+      ],
+      "track": "social-feeds"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/forums-qa/freecodecamp-forum",
+      "links": {
+        "community": "https://forum.freecodecamp.org/"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "programming-foundations",
+        "web-development"
+      ],
+      "scope": "catalog",
+      "skills": [
+        "asking-good-technical-questions",
+        "studying-with-ai"
+      ],
+      "track": "project-community-forums"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/forums-qa/hugging-face-forums",
+      "links": {
+        "community": "https://discuss.huggingface.co"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "machine-learning",
+        "llm-foundations"
+      ],
+      "scope": "catalog",
+      "skills": [
+        "asking-good-technical-questions"
+      ],
+      "track": "product-support-forums"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/forums-qa/r-learnprogramming",
+      "landmark": "Free to read without an account; the FAQ wiki answers common beginner questions, and advice is crowd-sourced, so cross-check it.",
+      "links": {
+        "community": "https://www.reddit.com/r/learnprogramming/"
+      },
+      "linksChecked": "2026-07-20",
+      "topics": [
+        "programming-foundations"
+      ],
+      "scope": "catalog",
+      "skills": [
+        "debugging-with-ai",
+        "asking-good-technical-questions"
+      ],
+      "track": "general-qa-sites",
+      "recommendedFor": "Beginners asking why their code will not run, or whether a course is worth it",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/forums-qa/stack-overflow",
+      "landmark": "A searchable archive of voted answers to programming errors, free to read with no account; asking has strict question standards.",
+      "links": {
+        "community": "https://stackoverflow.com"
+      },
+      "linksChecked": "2026-07-24",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "scope": "catalog",
+      "skills": [
+        "debugging-with-ai",
+        "asking-good-technical-questions"
+      ],
+      "track": "general-qa-sites",
+      "recommendedFor": "Pasting an error message into search before asking anyone",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "hacker-news",
+      "name": "Hacker News",
+      "homepage": "https://news.ycombinator.com/",
+      "summary": "Y Combinator technology-news forum with public reading, account-based discussion, Ask HN, Show HN, and employer-controlled job listings.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://news.ycombinator.com/newsfaq.html",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://news.ycombinator.com/newsfaq.html",
+        "community": "https://news.ycombinator.com/show",
+        "security": "https://news.ycombinator.com/security.html"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "software-engineering-practice",
+        "career-and-community"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Stories, comments, Ask HN, Show HN and jobs are publicly readable worldwide. Posting, voting and commenting require a free HN account and compliance with moderation and submission rules.",
+          "url": "https://news.ycombinator.com/newsfaq.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Create an account to participate, then submit original sources or compliant questions and projects. Job pages link to employers; applying to a role happens under that employer's process, not through HN membership.",
+          "url": "https://news.ycombinator.com/newsguidelines.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Ask HN supports questions, Show HN supports project demonstrations and feedback, and the jobs page plus monthly Who Is Hiring threads expose career leads. Responses and visibility are community-driven.",
+          "url": "https://news.ycombinator.com/show",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Participation requires concise human-authored text and respectful engagement; current guidelines prohibit generated or AI-edited text. HN supplies no coding runtime, model access, API credit or learning assessment.",
+          "url": "https://news.ycombinator.com/newsguidelines.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Karma, moderation, rate limits and thread age affect participation, and comments normally close after two weeks. There is no guaranteed answer, mentor, code review, publication, job interview, placement or response time.",
+          "url": "https://news.ycombinator.com/newsfaq.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The forum is globally readable in English. Job location, compensation, visa sponsorship, work authorization and remote eligibility are set separately by each employer.",
+          "url": "https://news.ycombinator.com/jobs",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "HN is standing and continuous. Who Is Hiring appears on the first weekday of each month; individual jobs and discussions change or close independently and must be checked live.",
+          "url": "https://news.ycombinator.com/newsfaq.html",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "social-feeds",
+      "madeBy": "product-company",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://news.ycombinator.com/",
+        "checked": "2026-09-24"
+      }
+    },
+    {
+      "kind": "map-only",
+      "id": "openai-developer-community",
+      "name": "OpenAI Developer Community",
+      "homepage": "https://community.openai.com",
+      "summary": "Public community-run forum for OpenAI builders to ask questions, compare implementations, share projects and follow product announcements.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://community.openai.com",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "documentation": "https://developers.openai.com/community",
+        "community": "https://community.openai.com/categories",
+        "changelog": "https://community.openai.com/c/announcements/6"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "skills": [
+        "asking-good-technical-questions"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Public categories cover the API, Apps SDK, open models, Codex, Codex CLI, prompting, documentation, GPT builders, bugs, feedback, community projects and official announcements.",
+          "url": "https://community.openai.com/categories",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read public topics without signing in. Posting and other participation require a forum account and agreement to the community guidelines.",
+          "url": "https://community.openai.com/guidelines",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a public, community-run forum: posting does not create a private support case, an OpenAI staff response is not guaranteed, and billing or account appeals must use private support routes. Never post API keys, credentials, payment details or customer data.",
+          "url": "https://community.openai.com/guidelines",
+          "checked": "2026-08-08"
+        }
+      ],
+      "track": "product-support-forums",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "reddit-chatgptcoding",
+      "name": "r/ChatGPTCoding",
+      "homepage": "https://www.reddit.com/r/ChatGPTCoding/",
+      "summary": "Public community for AI-coding workflows, questions, technical discussions and projects across ChatGPT, Codex, Claude Code, Cursor, Gemini and open models.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://www.reddit.com/r/ChatGPTCoding/.rss",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "documentation": "https://old.reddit.com/r/ChatGPTCoding/about/rules"
+      },
+      "linksChecked": "2026-08-08",
+      "sharesDomainWith": [
+        "/docs/learn/forums-qa/r-learnprogramming",
+        "map-only:reddit-localllama"
+      ],
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "skills": [
+        "asking-good-technical-questions"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The community reopened under a new moderation team on 3 August 2026. Current posts cover AI-coding agents, model and tool comparisons, debugging, code review, orchestration, project workflows and builder feedback across providers.",
+          "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1ve6q2d/reopening_of_rchatgptcoding/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Public posts and the RSS feed can be read without joining. Posting, commenting and voting require a Reddit account; Reddit sets a global minimum age of 13 and documents higher or guardian-dependent requirements in some regions.",
+          "url": "https://support.reddithelp.com/hc/en-us/articles/360043066492-How-old-do-I-need-to-be-to-use-Reddit",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "Keep posts relevant to AI-assisted software work, be constructive, use accurate flair and do not post scams, referral abuse or account, key, subscription or model-access sales. Disclose affiliations and put promotional announcements in the weekly thread.",
+          "url": "https://old.reddit.com/r/ChatGPTCoding/about/rules",
+          "checked": "2026-08-08"
+        }
+      ],
+      "track": "social-feeds",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "digitalocean-community-questions",
+      "name": "DigitalOcean Community Questions & Answers",
+      "homepage": "https://www.digitalocean.com/community/questions",
+      "summary": "Public developer Q&A catalog with more than 27,000 questions on cloud infrastructure, deployment, databases, Linux and application operations.",
+      "cost": "free",
+      "added": "2026-08-08",
+      "costEvidence": {
+        "url": "https://www.digitalocean.com/community/questions",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "community": "https://www.digitalocean.com/community/pages/code-of-conduct"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "devops-deployment",
+        "programming-foundations",
+        "career-and-community"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "skills": [
+        "asking-good-technical-questions"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The site supports browsing, asking and answering development questions, topic filtering and accepted answers, with direct links to related tutorials and product documentation.",
+          "url": "https://www.digitalocean.com/community/questions",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone can browse public questions. Asking, answering and other participation require a DigitalOcean Community account and compliance with the community code of conduct.",
+          "url": "https://www.digitalocean.com/community/questions",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "Answers are community content and may be outdated or incorrect; validate operational commands before using them. Product-specific account or billing issues should use DigitalOcean support rather than expose sensitive data publicly.",
+          "url": "https://www.digitalocean.com/community/pages/code-of-conduct",
+          "checked": "2026-08-08"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/opportunities/funding-grants/digitalocean-open-source-credits",
+        "map-only:digitalocean-community-tutorials",
+        "map-only:digitalocean-startups"
+      ],
+      "track": "general-qa-sites",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "github-accessibility-discussions",
+      "name": "GitHub Accessibility Discussions",
+      "homepage": "https://github.com/orgs/community/discussions/categories/accessibility",
+      "summary": "Public GitHub forum for product-accessibility questions, bug reports, feedback, community guides and assistive-technology project demonstrations.",
+      "cost": "free",
+      "added": "2026-08-08",
+      "costEvidence": {
+        "url": "https://github.com/orgs/community/discussions/categories/accessibility",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "documentation": "https://accessibility.github.com/documentation"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "coding-with-a-disability",
+        "career-and-community",
+        "software-engineering-practice"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "skills": [
+        "asking-good-technical-questions",
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read public discussions. A GitHub account is required to create a discussion, reply, react or vote, and posts must concern access to GitHub and its products for people with disabilities; unrelated content can be removed.",
+          "url": "https://github.com/orgs/community/discussions/categories/accessibility",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "benefit",
+          "value": "The active category carries GitHub accessibility questions, product feedback, bug reports, Copilot and assistive-technology demonstrations, community-authored guides and current discussion with disabled developers and other users.",
+          "url": "https://github.com/orgs/community/discussions/categories/accessibility",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "Posts are public community content and may remain unanswered; do not disclose private repository, account or disability information unnecessarily. Use GitHub Support or security-reporting routes for issues that should not be discussed publicly.",
+          "url": "https://github.com/orgs/community/discussions/categories/accessibility",
+          "checked": "2026-08-08"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:open-source-accessibility-community"
+      ],
+      "track": "product-support-forums",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "gitlab-community-forum",
+      "name": "GitLab Forum",
+      "homepage": "https://forum.gitlab.com/",
+      "summary": "Public GitLab product forum for questions and peer discussion across source control, CI/CD, DevSecOps, infrastructure, observability and GitLab Duo.",
+      "cost": "free",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://forum.gitlab.com/",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "links": {
+        "community": "https://forum.gitlab.com/",
+        "privacy": "https://about.gitlab.com/privacy/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "software-engineering-practice",
+        "devops-deployment",
+        "career-and-community"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "skills": [
+        "asking-good-technical-questions",
+        "collaborating-with-ai-and-humans"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read public forum pages without a required login. Posting and other participation use the forum's account or sign-in flow and remain subject to its terms, public-content rules and moderation.",
+          "url": "https://forum.gitlab.com/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Search existing topics, choose the relevant category, then sign in to post or reply. Do not publish credentials, private-repository details, account data or vulnerability information that belongs in private support or security channels.",
+          "url": "https://forum.gitlab.com/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Active public categories cover using GitLab, CI/CD, GitLab Duo, DevSecOps, infrastructure as code and cloud-native work, observability, community and the open-source program, GitLab University and general questions.",
+          "url": "https://forum.gitlab.com/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Useful questions need reproducible, non-sensitive context such as product version, deployment type, logs with secrets removed and attempted fixes. Verify community answers against current official documentation and the user's own environment.",
+          "url": "https://forum.gitlab.com/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Discussion is asynchronous, public and moderated. Topics can be unanswered, incomplete or outdated; posting does not create a private support case, response SLA, personal mentoring relationship or authoritative product commitment.",
+          "url": "https://forum.gitlab.com/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing forum with no enrollment, cohort, completion or universal response deadline. Announcements, events, programs and product deprecations discussed in individual topics can carry separate dates.",
+          "url": "https://forum.gitlab.com/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The checked public English-language forum publishes no separate residence, citizenship, employment or institution gate for reading. Account access and GitLab services remain subject to their own regional and legal terms.",
+          "url": "https://forum.gitlab.com/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "product-support-forums",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "habr-qna",
+      "name": "Habr Q&A (Хабр Q&A)",
+      "homepage": "https://qna.habr.com/",
+      "summary": "Russian-language question-and-answer service for IT specialists covering programming, infrastructure, tooling and career questions.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://qna.habr.com/help/about",
+        "checked": "2026-08-16"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "languageEvidence": {
+        "url": "https://qna.habr.com/",
+        "checked": "2026-08-16"
+      },
+      "links": {
+        "community": "https://qna.habr.com/",
+        "documentation": "https://qna.habr.com/help/about"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "software-engineering-practice",
+        "career-and-community",
+        "programming-foundations"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Any IT topic can be asked. Each community member may leave only one answer per question, good answers are voted up with «Нравится», and the asker can mark one answer as the «решение».",
+          "url": "https://qna.habr.com/help/about",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Reading questions is open and no payment, subscription or tariff step appears on the about, rules or limits pages. Asking, answering or subscribing requires signing in to a Habr account.",
+          "url": "https://qna.habr.com/help/about",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Either post your own question or find an existing one and subscribe to it; new answers then arrive by email or as on-site notifications, and follow-ups go in comments.",
+          "url": "https://qna.habr.com/help/about",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Anti-spam limits scale with contribution score: at contribution 0 you may post 2 questions, 5 answers and 10 comments per 24 hours; from contribution 10 the limits are removed.",
+          "url": "https://qna.habr.com/help/restrictions",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Questions and answers are in Russian. The rules state that posting grants Habr Blockchain Publishing LTD an irrevocable, unpaid licence to reuse your content across its services, and reference Russian Federation law.",
+          "url": "https://qna.habr.com/help/rules",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "general-qa-sites",
+      "madeBy": "commercial-publisher"
+    },
+    {
+      "kind": "map-only",
+      "id": "teratail",
+      "name": "teratail (テラテイル)",
+      "homepage": "https://teratail.com/",
+      "summary": "Japanese-language Q&A community for programmers, with separate categories for concrete coding problems and open discussion.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://teratail.com/help",
+        "checked": "2026-08-16"
+      },
+      "languageCodes": [
+        "ja"
+      ],
+      "languageEvidence": {
+        "url": "https://teratail.com/about",
+        "checked": "2026-08-16"
+      },
+      "links": {
+        "community": "https://teratail.com/",
+        "documentation": "https://teratail.com/help"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice",
+        "career-and-community"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The help centre states that on both desktop and mobile every service is provided at no charge, from creating an account to posting questions and answers: 全てのサービスを無料で提供しております。Posting requires a signed-in account.",
+          "url": "https://teratail.com/help",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Questions written by an AI are listed among posts the site does not accept and may be deleted, alongside 'write this code for me' requests, homework hand-offs, questions with no concrete problem, reposts and advertising.",
+          "url": "https://teratail.com/help/avoid-asking",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Search the site and try what you find before posting. teratail states it is a Q&A community among engineers rather than a support desk, and not a place to have work or assignments done for free.",
+          "url": "https://teratail.com/help/question-tips",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Score moves with activity: +2 for answering a Q&A question, +5 when your answer is picked as the accepted answer (ベストアンサー), +1 for asking and marking a question solved. Score is tallied per tag as well as overall.",
+          "url": "https://teratail.com/help/score",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Questions, answers and the interface are in Japanese. The site is run by Leverages Co., Ltd. and describes itself as a Q&A community site where Japanese engineers gather.",
+          "url": "https://teratail.com/about",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "general-qa-sites",
+      "madeBy": "commercial-publisher"
+    },
+    {
+      "kind": "map-only",
+      "id": "discussions-on-python-org",
+      "name": "Discussions on Python.org",
+      "homepage": "https://discuss.python.org/",
+      "summary": "The Python Software Foundation's discussion forum, where the Python Help category takes questions about Python code from anyone.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://discuss.python.org/guidelines",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice",
+        "career-and-community"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "collaborating-with-ai-and-humans"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Eighteen categories, including Python Help (\"General help/discussion forum for the Python programming language. All welcome.\"), Packaging, Typing, Core Development, Documentation, Python in Education, and PSF operations.",
+          "url": "https://discuss.python.org/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Categories are marked \"Open for all to view,\" so reading needs no account. The guidelines welcome everyone to participate, subject to the Python Software Foundation Code of Conduct.",
+          "url": "https://discuss.python.org/guidelines",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The forum is moderated by PSF employees and volunteers. Posts that do not follow the Code of Conduct are hidden or removed, and repeated infractions escalate to silencing or suspension. There is no promised answer or response time.",
+          "url": "https://discuss.python.org/guidelines",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Search first, choose the category that fits the question, then sign in to post. The about page lists eight admins and nine moderators, among them Brett Cannon and Łukasz Langa.",
+          "url": "https://discuss.python.org/about",
+          "checked": "2026-08-17"
+        }
+      ],
+      "level": "newcomer",
+      "scope": "catalog",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://discuss.python.org/",
+        "checked": "2026-08-17"
+      },
+      "track": "project-community-forums",
+      "madeBy": "nonprofit"
+    },
+    {
+      "kind": "map-only",
+      "id": "rust-users-forum",
+      "name": "The Rust Programming Language Forum",
+      "homepage": "https://users.rust-lang.org/",
+      "summary": "The Rust project's user forum, with a help category for compiler and borrow-checker errors and a separate category for asking others to review your code.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://users.rust-lang.org/",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "debugging-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Categories are help (technical questions), code review, tutorials, announcements, community, and meta. Recent threads covered memory ordering, iterators, FFI, and documentation generation.",
+          "url": "https://users.rust-lang.org/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Topics are readable without signing in. Participation is governed by a code of conduct that asks for respectful and constructive posts; the about page lists six admins and four moderators from the Rust project.",
+          "url": "https://users.rust-lang.org/about",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a volunteer peer forum, not a support desk. No answer, review, or response time is promised, and code-review requests depend on someone choosing to pick them up.",
+          "url": "https://users.rust-lang.org/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://users.rust-lang.org/",
+        "checked": "2026-08-17"
+      },
+      "track": "project-community-forums",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "pytorch-forums",
+      "name": "PyTorch Forums",
+      "homepage": "https://discuss.pytorch.org/",
+      "summary": "The official PyTorch user forum and a large searchable archive of threads on training errors.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://discuss.pytorch.org/about",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "machine-learning",
+        "software-engineering-practice",
+        "llm-foundations"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "debugging-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "More than 40 categories, including vision (12,106 topics), autograd (6,089), NLP (2,771), distributed training, data handling, quantization, and mobile deployment.",
+          "url": "https://discuss.pytorch.org/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Categories and topics are readable without an account. Five admins are listed, among them PyTorch maintainers ptrblck, albanD, and fmassa.",
+          "url": "https://discuss.pytorch.org/about",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Traffic is modest compared with the archive size: 9 topics and 28 posts in the 7 days to 17 August 2026. A question can go unanswered, and there is no response-time promise.",
+          "url": "https://discuss.pytorch.org/about",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Useful questions need a minimal reproducible script, the PyTorch and CUDA versions, and the full error text. The forum assumes you already have PyTorch installed and some Python.",
+          "url": "https://discuss.pytorch.org/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://discuss.pytorch.org/",
+        "checked": "2026-08-17"
+      },
+      "track": "project-community-forums",
+      "madeBy": "nonprofit"
+    },
+    {
+      "kind": "map-only",
+      "id": "google-ai-developers-forum",
+      "name": "Google AI Developers Forum",
+      "homepage": "https://discuss.ai.google.dev/",
+      "summary": "Google's discussion forum for people building with the Gemini API, Google AI Studio, Gemma, and related tools.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://discuss.ai.google.dev/about",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "llm-foundations"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "prompting-and-context",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Categories cover the Gemini API (6,351 topics), Google AI Studio (3,653), Google Antigravity (4,480), Gemma open models, Stitch, the Keras ecosystem, TensorFlow, and Google AI Edge.",
+          "url": "https://discuss.ai.google.dev/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The about page recorded 899 new topics and 5,896 posts in the previous 7 days on 17 August 2026. It is a community forum, not a support contract; quota, billing, and rate-limit threads are answered by whoever picks them up.",
+          "url": "https://discuss.ai.google.dev/about",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Topic listings, reply counts, and activity dates are public without signing in; posting uses the forum's own account flow and is subject to its guidelines and terms of service.",
+          "url": "https://discuss.ai.google.dev/latest",
+          "checked": "2026-08-17"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://discuss.ai.google.dev/",
+        "checked": "2026-08-17"
+      },
+      "track": "product-support-forums",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "cursor-community-forum",
+      "name": "Cursor Community Forum",
+      "homepage": "https://forum.cursor.com/",
+      "summary": "The forum run by the Cursor team where people using the AI code editor report bugs, ask for help with agent behavior, and compare workflows.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://forum.cursor.com/faq",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "debugging-with-ai",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Categories are Announcements, Discussions (2,407 topics on workflows, tips, and model comparisons), Support, Bug Reports, Feature Requests, Guides (269 topics), Showcase, Events, Account & Billing, and Meta.",
+          "url": "https://forum.cursor.com/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Topic titles, reply counts, and dates are visible without signing in; posting requires an account.",
+          "url": "https://forum.cursor.com/latest",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Reading and posting cost nothing, but the Cursor editor itself is sold separately: the forum routes account and billing problems to a dedicated category and to Cursor's own billing email rather than answering them as community questions.",
+          "url": "https://forum.cursor.com/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The guidelines ask for substantive contributions rather than self-promotion, so a useful post needs the version, platform, and the exact agent behavior you saw.",
+          "url": "https://forum.cursor.com/faq",
+          "checked": "2026-08-17"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://forum.cursor.com/",
+        "checked": "2026-08-17"
+      },
+      "track": "product-support-forums",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "microsoft-qna",
+      "name": "Microsoft Q&A",
+      "homepage": "https://learn.microsoft.com/en-us/answers/",
+      "summary": "Microsoft's question-and-answer site for its own products and developer tools, where anyone with a free Microsoft Learn profile can ask or answer.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://learn.microsoft.com/en-us/azure/azure-portal/supportability/priority-community-support",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "software-engineering-practice",
+        "devops-deployment",
+        "data-and-sql"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "\"Anyone signed in user can help others by answering a question on Microsoft Q&A.\" A Microsoft Learn profile is required to post, and every question needs at least one tag.",
+          "url": "https://learn.microsoft.com/en-us/answers/support/qna-faq",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The site supports 24 languages: Arabic, Simplified and Traditional Chinese, Czech, Danish, Dutch, English, Finnish, French, German, Greek, Hebrew, Hungarian, Italian, Japanese, Korean, Norwegian, Polish, Brazilian Portuguese, Russian, Spanish, Swedish, Thai, and Turkish.",
+          "url": "https://learn.microsoft.com/en-us/answers/support/qna-faq",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "AI-generated answers must name the AI service used and be reviewed before posting; \"Unverified or hallucinated responses are not allowed and may be removed or lead to suspension,\" and repeat offenders can be suspended.",
+          "url": "https://learn.microsoft.com/en-us/answers/support/ai-usage-policy",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Tags cover .NET, Azure, developer technologies, Entra, Microsoft 365, Microsoft Security, SQL Server, Visual Studio, Edge, and Windows, and the platform also surfaces answers ingested from Stack Overflow and the old MSDN forums.",
+          "url": "https://learn.microsoft.com/en-us/answers/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Posting requires a Microsoft Learn profile and each question needs at least one tag. Community answers do not promise a support response time.",
+          "url": "https://learn.microsoft.com/en-us/answers/support/qna-faq",
+          "checked": "2026-11-02"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "en",
+        "ar",
+        "zh-Hans",
+        "zh-Hant",
+        "cs",
+        "da",
+        "nl",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "he",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR",
+        "ru",
+        "es",
+        "sv",
+        "th",
+        "tr"
+      ],
+      "languageEvidence": {
+        "url": "https://learn.microsoft.com/en-us/answers/",
+        "checked": "2026-08-17"
+      },
+      "sharesDomainWith": [
+        "/docs/learn/courses/career-and-regional/microsoft-learn-localized-editions",
+        "map-only:accessibility-fundamentals-microsoft-learn",
+        "map-only:azure-ai-content-safety",
+        "map-only:microsoft-agent-framework",
+        "map-only:microsoft-certification-practice-assessments",
+        "map-only:wsl",
+        "map-only:microsoft-learn-mcp-server",
+        "map-only:microsoft-learn-github-copilot-fundamentals",
+        "map-only:microsoft-learn-code-maintenance-copilot-agent",
+        "map-only:microsoft-learn-agentic-programming-tools",
+        "map-only:github-copilot-certification-gh-300",
+        "map-only:microsoft-learn-build-with-playwright",
+        "map-only:microsoft-learn-pull-requests-on-github",
+        "map-only:microsoft-learn-testing-with-pytest",
+        "map-only:microsoft-learn-for-educators-msle",
+        "map-only:microsoft-learn-develop-ai-agents-azure",
+        "map-only:microsoft-learn-introduction-to-mcp-server",
+        "map-only:microsoft-learn-get-started-ai-assisted-development"
+      ],
+      "track": "product-support-forums",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "julia-discourse",
+      "name": "Julia Discourse",
+      "homepage": "https://discourse.julialang.org/",
+      "summary": "The Julia language's community forum, with a \"New to Julia\" category for beginners (11,290 topics) and a General Usage category for everyday problems.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://discourse.julialang.org/",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "programming-foundations",
+        "machine-learning",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "asking-good-technical-questions"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Eleven categories: Announcements, New to Julia (11,290 topics), General Usage (27,810), Specific Domains, JuliaCon, Tooling, Package Announcements, Community, Jobs, Internals & Design, and Offtopic.",
+          "url": "https://discourse.julialang.org/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Topics, reply counts, and timestamps are readable without registration; posting requires an account.",
+          "url": "https://discourse.julialang.org/latest",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Peer forum with no promised answer or response time; release announcements and package news sit alongside help threads.",
+          "url": "https://discourse.julialang.org/latest",
+          "checked": "2026-08-17"
+        }
+      ],
+      "level": "newcomer",
+      "scope": "catalog",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://discourse.julialang.org/",
+        "checked": "2026-08-17"
+      },
+      "track": "project-community-forums",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "elixir-forum",
+      "name": "Elixir Forum",
+      "homepage": "https://elixirforum.com/",
+      "summary": "An independent community forum for the Elixir language and the BEAM ecosystem.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://elixirforum.com/",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "programming-foundations",
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "asking-good-technical-questions"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Categories include Questions, Learning Resources, Chat, Libraries/Projects, Jobs/Profiles, and Events, plus dedicated sub-forums for Phoenix, Ash, Nerves, Oban, and Nx.",
+          "url": "https://elixirforum.com/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Browsing is open without an account; a Sign Up option is offered for participation. No membership fee is listed.",
+          "url": "https://elixirforum.com/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The forum is community-run and carries listed sponsors including Dashbit, the Erlang Ecosystem Foundation, and AppSignal. Answers are volunteer effort with no response-time promise.",
+          "url": "https://elixirforum.com/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://elixirforum.com/",
+        "checked": "2026-08-17"
+      },
+      "track": "project-community-forums",
+      "madeBy": "individual"
+    },
+    {
+      "kind": "map-only",
+      "id": "codechef-discuss",
+      "name": "CodeChef Discuss",
+      "homepage": "https://discuss.codechef.com/",
+      "summary": "CodeChef's Discourse forum, with help (15,035 topics), general (23,771), editorial (10,388), and tutorial categories for questions about contest problems.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://discuss.codechef.com/",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice",
+        "career-and-community"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "plan-before-you-build"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Sections cover announcements, contest editorials, general discussion, and meta, with threads on competitive-programming consistency and algorithm implementation.",
+          "url": "https://discuss.codechef.com/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The forum guidelines set behavior rules (\"Improve the Discussion\", \"Always Be Civil\", \"Post Only Your Own Stuff\") and mention no fee; the only stated requirement is agreeing to the terms of service.",
+          "url": "https://discuss.codechef.com/faq",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is the discussion forum, not the CodeChef practice or course product; answers are peer contributions with no response-time promise.",
+          "url": "https://discuss.codechef.com/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://discuss.codechef.com/",
+        "checked": "2026-08-17"
+      },
+      "track": "product-support-forums",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "das-deutsche-python-forum",
+      "name": "Das deutsche Python-Forum",
+      "homepage": "https://www.python-forum.de/",
+      "summary": "A German-language forum for Python questions, with sections for general problems, installation, web frameworks, databases, networking, and GUI toolkits.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://www.python-forum.de/",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "programming-foundations",
+        "web-development",
+        "data-and-sql"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "debugging-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Sections cover general questions (30,326 topics), installation and configuration, web frameworks, network programming, database programming, GUI toolkits (Tkinter, wxPython, GTK+, Qt), scripts and projects, and tutorials.",
+          "url": "https://www.python-forum.de/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Threads are readable without registration; posting requires an account. The board reports 51,299 topics, 423,602 posts, and 25,191 members, with no fee shown.",
+          "url": "https://www.python-forum.de/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Questions and answers are in German.",
+          "url": "https://www.python-forum.de/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Volunteer peer forum with no response-time promise; some sections are far quieter than the general-questions board.",
+          "url": "https://www.python-forum.de/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "de"
+      ],
+      "languageEvidence": {
+        "url": "https://www.python-forum.de/",
+        "checked": "2026-08-17"
+      },
+      "track": "project-community-forums",
+      "madeBy": "individual"
+    },
+    {
+      "kind": "map-only",
+      "id": "w3c-wai-interest-group",
+      "name": "W3C WAI Interest Group",
+      "homepage": "https://www.w3.org/WAI/about/groups/waiig/",
+      "summary": "A public W3C interest group with two open mailing lists — an announcements list (public-wai-announce) and a discussion list (w3c-wai-ig).",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://www.w3.org/WAI/about/groups/waiig/",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "building-accessible-software",
+        "coding-with-a-disability",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "accessibility",
+        "asking-good-technical-questions"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The group's mission is \"to promote awareness of W3C accessibility work and publications, encourage engagement in W3C accessibility work, and provide an open public forum for sharing information related to web accessibility.\"",
+          "url": "https://www.w3.org/WAI/about/groups/waiig/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Subscribe by sending an email with the subject \"Subscribe\" to w3c-wai-ig-request@w3.org. A separate announcements-only list uses public-wai-announce-request@w3.org.",
+          "url": "https://www.w3.org/WAI/about/groups/waiig/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Open to the public with no participation requirements and no W3C membership or fee; both lists have public archives that can be read without subscribing.",
+          "url": "https://www.w3.org/WAI/about/groups/waiig/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "It is an email discussion list, not a help desk: messages are public and permanently archived, and no answer is guaranteed. The current quarterly archive held 30 messages on 17 August 2026, so it is a slow, low-volume list.",
+          "url": "https://lists.w3.org/Archives/Public/w3c-wai-ig/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://www.w3.org/WAI/about/groups/waiig/",
+        "checked": "2026-08-17"
+      },
+      "sharesDomainWith": [
+        "/docs/learn/courses/coding-foundations/w3c-digital-accessibility-foundations",
+        "/docs/learn/documentation/w3c-wai-accessibility",
+        "map-only:aria-authoring-practices-guide-apg",
+        "map-only:w3c-wai-curricula-on-web-accessibility"
+      ],
+      "track": "project-community-forums",
+      "madeBy": "nonprofit"
+    },
+    {
+      "kind": "map-only",
+      "id": "pardus-forumlari",
+      "name": "Pardus Forumları",
+      "homepage": "https://forum.pardus.org.tr/",
+      "summary": "The Turkish-language community forum for Pardus, the Linux distribution developed by TÜBİTAK BİLGEM.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://forum.pardus.org.tr/",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "devops-deployment",
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "debugging-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Top-level categories are Genel, Yazılım, Donanım, Masaüstü Ortamları, Projeler, Yazılım Geliştirme (458 topics), Açık Standartlar ve Teknolojiler, and an English Forum for non-Turkish speakers.",
+          "url": "https://forum.pardus.org.tr/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Topic listings, participant counts, and view counts are public without registration; posting requires an account. No payment step appears.",
+          "url": "https://forum.pardus.org.tr/latest",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Discussion is in Turkish outside the English Forum category, and questions are framed around Pardus and Linux rather than general application programming.",
+          "url": "https://forum.pardus.org.tr/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The forum is operated by TÜBİTAK BİLGEM, Turkey's state research institute, and moderated under published forum rules. Answers are community contributions with no service commitment.",
+          "url": "https://forum.pardus.org.tr/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "tr",
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://forum.pardus.org.tr/",
+        "checked": "2026-08-17"
+      },
+      "track": "project-community-forums",
+      "madeBy": "government"
+    },
+    {
+      "kind": "map-only",
+      "id": "segmentfault",
+      "name": "SegmentFault 思否",
+      "homepage": "https://segmentfault.com/",
+      "summary": "Simplified Chinese developer Q&A community running since 2012, with an unanswered tab and 人工智能 among its tags.",
+      "cost": "free",
+      "added": "2026-09-12",
+      "costEvidence": {
+        "url": "https://segmentfault.com/tos",
+        "checked": "2026-09-12"
+      },
+      "languageCodes": [
+        "zh-Hans"
+      ],
+      "languageEvidence": {
+        "url": "https://segmentfault.com/questions",
+        "checked": "2026-09-12"
+      },
+      "links": {
+        "community": "https://segmentfault.com/questions",
+        "documentation": "https://segmentfault.com/about"
+      },
+      "linksChecked": "2026-09-12",
+      "topics": [
+        "software-engineering-practice",
+        "programming-foundations",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "debugging-with-ai"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The question list reads without an account; posting needs one. No payment, subscription or membership step appears anywhere in the service agreement, and none on the homepage, so asking and answering carry no charge.",
+          "url": "https://segmentfault.com/tos",
+          "checked": "2026-09-12"
+        },
+        {
+          "kind": "application",
+          "value": "提问题 sits at the top of the 问答 list, which offers 最新, 待回答, 周榜 and 月榜 tabs. The 待回答 tab is the one to open if you came to answer rather than to ask. Questions are filed under tags such as 人工智能, vibe-coding and prompt.",
+          "url": "https://segmentfault.com/questions",
+          "checked": "2026-09-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "AI-coding questions are live here, not archived: on 12 September 2026 「有什么推荐的 Vscode Ai 代码补全插件吗?」 had three answers with the newest dated 9月10日, beside a 9月10日 question on wrapping a large-model API into a product.",
+          "url": "https://segmentfault.com/questions",
+          "checked": "2026-09-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Questions and answers are in Simplified Chinese. Copyright in what you post stays with you, but posts carry CC BY-NC-SA 4.0 (code MIT) and you also grant SegmentFault a perpetual, irrevocable, non-exclusive licence outside those terms.",
+          "url": "https://segmentfault.com/tos",
+          "checked": "2026-09-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "The agreement forbids scraping or mirroring the site's content and bulk or automated account registration, and reserves the right to edit or delete posts that breach the community rules, up to suspending the account.",
+          "url": "https://segmentfault.com/tos",
+          "checked": "2026-09-12"
+        }
+      ],
+      "track": "general-qa-sites",
+      "madeBy": "commercial-publisher"
+    },
+    {
+      "kind": "map-only",
+      "id": "okky",
+      "landmark": "Open to read, with hands-on threads on current tools as well as career talk; you sign up before posting, and posts are in Korean.",
+      "name": "OKKY",
+      "homepage": "https://okky.kr/",
+      "summary": "Korean-language developer community with question, discussion, event and job boards, running under the okky.kr name since 2015.",
+      "cost": "free-tier",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://okky.kr/legal/terms",
+        "checked": "2026-08-16"
+      },
+      "languageCodes": [
+        "ko"
+      ],
+      "languageEvidence": {
+        "url": "https://okky.kr/questions",
+        "checked": "2026-08-16"
+      },
+      "links": {
+        "community": "https://okky.kr/",
+        "documentation": "https://okky.kr/policies/operation-policy"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "career-and-community",
+        "software-engineering-practice",
+        "programming-foundations"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The terms state that OKKY is provided at no charge as a basic principle but that some features inside individual services may be charged on a beneficiary-pays basis, and that advertising is what lets the service stay free.",
+          "url": "https://okky.kr/legal/terms",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The open question list mixes career and workplace threads with hands-on ones; the page today carries Flutter with Supabase Kakao sign-in, OAuth on a closed WebTob-JEUS network, and a thread asking for tips when Claude Code burns too many tokens.",
+          "url": "https://okky.kr/questions",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Sections are Q&A, 커뮤니티, 이벤트, Jobs and a 부트캠프. The site dates itself to 2000 as OKJSP and was relaunched as okky.kr in 2015; its stated missions are developer rights, developer communication and software development culture.",
+          "url": "https://okky.kr/corp/about",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Prohibited posts include spam and repeats, profanity, doxxing, deception and defamation, unauthorised commercial promotion, and content about politicians, parties or elections. Breaches can mean deletion, hidden posts or account termination without notice.",
+          "url": "https://okky.kr/policies/operation-policy",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The interface and the posts are in Korean. Reading is open; the header offers 로그인 and 회원가입, which are needed before posting.",
+          "url": "https://okky.kr/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "general-qa-sites",
+      "recommendedFor": "Asking a development question in Korean",
+      "landmarkReviewed": "2026-09-24",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "day-nhau-hoc",
+      "name": "Dạy Nhau Học",
+      "homepage": "https://daynhauhoc.com/",
+      "summary": "A Vietnamese-language programming community forum where learners post questions and get answers from other members.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://daynhauhoc.com/about",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "programming-foundations",
+        "career-and-community",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "studying-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Categories include programming, dev chat, general questions (randomq), share, writes, and fun, over an archive of 49,378 topics and 419,658 posts from 38,859 users.",
+          "url": "https://daynhauhoc.com/about",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Topics are readable without an account; posting requires registration and adherence to the naming and behavior rules. Two admins and five moderators are listed.",
+          "url": "https://daynhauhoc.com/about",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The community explicitly discourages homework hand-offs, carrying the banner \"83% thành viên diễn đàn không hỏi bài tập, còn bạn thì sao?\" Post the problem you are stuck on, not the assignment.",
+          "url": "https://daynhauhoc.com/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Questions and answers are in Vietnamese. Traffic is modest (155 posts in the 30 days to 17 August 2026), so an answer is likely but not fast.",
+          "url": "https://daynhauhoc.com/about",
+          "checked": "2026-08-17"
+        }
+      ],
+      "level": "newcomer",
+      "scope": "catalog",
+      "languageCodes": [
+        "vi"
+      ],
+      "languageEvidence": {
+        "url": "https://daynhauhoc.com/",
+        "checked": "2026-08-17"
+      },
+      "track": "general-qa-sites",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "portugal-a-programar",
+      "name": "Portugal-a-Programar",
+      "homepage": "https://www.portugal-a-programar.pt/",
+      "summary": "A Portuguese-language programming community with help forums, a wiki, and the Revista PROGRAMAR magazine.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://www.portugal-a-programar.pt/",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "programming-foundations",
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "asking-good-technical-questions"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The community runs forums, blogs, downloads, a wiki, and IRC, plus the Revista PROGRAMAR publication.",
+          "url": "https://www.portugal-a-programar.pt/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Reading is open to the public; posting requires registering via \"Registe-se\". The site shows no payment step.",
+          "url": "https://www.portugal-a-programar.pt/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The default interface language is Portuguese, with English also selectable. Threads are predominantly in Portuguese.",
+          "url": "https://www.portugal-a-programar.pt/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Volunteer peer forum with no promised answer. Traffic is moderate, so expect days rather than minutes for a reply.",
+          "url": "https://www.portugal-a-programar.pt/",
+          "checked": "2026-11-11"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "pt"
+      ],
+      "languageEvidence": {
+        "url": "https://www.portugal-a-programar.pt/",
+        "checked": "2026-11-11"
+      },
+      "track": "general-qa-sites",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "foro-elhacker-net",
+      "name": "Foro elhacker.NET",
+      "homepage": "https://foro.elhacker.net/",
+      "summary": "A long-running Spanish-language technical forum whose programming boards take questions on general programming.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://foro.elhacker.net/",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "debugging-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Programming boards include Programación General, Python, Scripting, Desarrollo Web, Programación C/C++, and Ingeniería Inversa, each showing its own last-post date.",
+          "url": "https://foro.elhacker.net/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Threads are readable without an account; posting requires registration. No payment step appears on the board index.",
+          "url": "https://foro.elhacker.net/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Activity is uneven across boards: on 17 August 2026 the Python board's newest post was 15 August 2026 while the C/C++ board's was 14 February 2026. Pick a live board or expect a long wait.",
+          "url": "https://foro.elhacker.net/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The forum and its threads are in Spanish. The site's wider focus is computer security, so programming questions sit alongside security boards.",
+          "url": "https://foro.elhacker.net/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "es"
+      ],
+      "languageEvidence": {
+        "url": "https://foro.elhacker.net/",
+        "checked": "2026-08-17"
+      },
+      "track": "general-qa-sites",
+      "madeBy": "individual"
+    },
+    {
+      "kind": "map-only",
+      "id": "ithelp-ithome",
+      "name": "iT 邦幫忙 (iThome)",
+      "homepage": "https://ithelp.ithome.com.tw/",
+      "summary": "Traditional Chinese question board run by iThome in Taiwan, where IT workers post problems and answer one another.",
+      "cost": "free",
+      "added": "2026-09-12",
+      "costEvidence": {
+        "url": "https://www.ithome.com.tw/terms",
+        "checked": "2026-09-12"
+      },
+      "languageCodes": [
+        "zh-Hant"
+      ],
+      "languageEvidence": {
+        "url": "https://ithelp.ithome.com.tw/questions",
+        "checked": "2026-09-12"
+      },
+      "links": {
+        "community": "https://ithelp.ithome.com.tw/questions",
+        "documentation": "https://ithelp.ithome.com.tw/guide"
+      },
+      "linksChecked": "2026-09-12",
+      "topics": [
+        "software-engineering-practice",
+        "programming-foundations",
+        "career-and-community"
+      ],
+      "skills": [
+        "asking-good-technical-questions"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The iThome terms describe iT 邦幫忙 as a platform for exchanging information and opinions and state that every registered iThome Online user may use it at no charge: 所有申請註冊成為「iThome Online」的使用者，都可免費使用這個服務。Reading needs no account; posting does.",
+          "url": "https://www.ithome.com.tw/terms",
+          "checked": "2026-09-12"
+        },
+        {
+          "kind": "application",
+          "value": "Join as an iThome member, then use 發問. The guide asks for a title that states the problem — it names 「請教一個問題」 as the bad example — and for the operating system, error messages, constraints and screenshots or code in the body.",
+          "url": "https://ithelp.ithome.com.tw/guide",
+          "checked": "2026-09-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Once submitted, a question cannot be deleted or edited by its author; the guide gives the reason, that deleting it destroys the answers people wrote. Anonymous questions are not accepted, and each member may answer a given question only once.",
+          "url": "https://ithelp.ithome.com.tw/guide",
+          "checked": "2026-09-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Questions never close — 「iT 邦幫忙沒有限制回答的期限」 — so an old thread can still collect an answer, and anyone may use 邀請回答 to pull in a named member. Asking costs no points and adds 2.",
+          "url": "https://ithelp.ithome.com.tw/guide",
+          "checked": "2026-09-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Questions, answers and the interface are in Traditional Chinese. The threads are Taiwanese workplace IT: on 12 September 2026 the list ran from multi-carrier eSIM provisioning to 請教codex桌面版無法讀取我NAS中的文件怎麼辦?, asked on 2026-09-09.",
+          "url": "https://ithelp.ithome.com.tw/questions",
+          "checked": "2026-09-12"
+        }
+      ],
+      "track": "general-qa-sites",
+      "madeBy": "commercial-publisher"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-16",
+      "linksChecked": "2026-09-16",
+      "lifecycle": "open",
+      "id": "testerhome",
+      "name": "TesterHome 测试之家",
+      "homepage": "https://testerhome.com/",
+      "summary": "Chinese software-testing community with public discussions on automation, quality engineering, LLM evaluation and AI-assisted testing practice.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://testerhome.com/",
+        "checked": "2026-09-16"
+      },
+      "topics": [
+        "software-engineering-practice",
+        "ai-evaluation",
+        "ai-assisted-coding"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "track": "project-community-forums",
+      "languageCodes": [
+        "zh-Hans"
+      ],
+      "languageEvidence": {
+        "url": "https://testerhome.com/",
+        "checked": "2026-09-16"
+      },
+      "links": {
+        "community": "https://testerhome.com/"
+      },
+      "madeBy": "commercial-publisher"
+    },
+    {
+      "kind": "map-only",
+      "id": "reddit-localllama",
+      "landmark": "Readable without an account, with a newcomer wiki; commenting needs karma, and posts can be wrong or promotional, so cross-check.",
+      "name": "r/LocalLLaMA",
+      "homepage": "https://www.reddit.com/r/LocalLLaMA/",
+      "summary": "Public community forum and newcomer wiki for running LLMs on your own computer, covering hardware, inference, quantization and troubleshooting.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://www.reddit.com/r/LocalLLaMA/about.json",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "documentation": "https://www.reddit.com/r/LocalLLaMA/wiki/index"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "sharesDomainWith": [
+        "/docs/learn/forums-qa/r-learnprogramming",
+        "map-only:reddit-chatgptcoding"
+      ],
+      "level": "newcomer",
+      "scope": "catalog",
+      "skills": [
+        "asking-good-technical-questions"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Public posts and flair filters cover discussions, new models, news, resources, tutorials, guides and troubleshooting. The community wiki provides a newcomer path through local inference tools, quantization, model files and prompt formats.",
+          "url": "https://www.reddit.com/r/LocalLLaMA/wiki/index",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Public pages can generally be viewed without an account. Posting, commenting and voting require a Reddit account; this community requires at least 10 Reddit karma to comment and 5 community karma to post.",
+          "url": "https://www.reddit.com/r/LocalLLaMA/wiki/index",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "Search before asking, keep content related to local AI, limit self-promotion and disclose affiliations. Community posts can be incorrect or promotional, and the wiki warns that third-party project documentation is more complete and authoritative.",
+          "url": "https://www.reddit.com/r/LocalLLaMA/wiki/index",
+          "checked": "2026-08-08"
+        }
+      ],
+      "track": "project-community-forums",
+      "recommendedFor": "Working out which open model will run on the hardware you have",
+      "landmarkReviewed": "2026-09-24",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "ministry-of-testing-the-club",
+      "name": "The Club (Ministry of Testing)",
+      "homepage": "https://club.ministryoftesting.com/",
+      "summary": "Ministry of Testing's free forum for software testers, with frequent threads on test strategy and on checking AI-generated tests.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://www.ministryoftesting.com/membership",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "links": {
+        "community": "https://club.ministryoftesting.com/",
+        "pricing": "https://www.ministryoftesting.com/membership"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice",
+        "career-and-community"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "asking-good-technical-questions"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "track": "project-community-forums",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://club.ministryoftesting.com/",
+        "checked": "2026-09-23"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Active on the day checked, with threads such as Should testers write unit tests?, Is agentic AI testing real? and older ones on how to validate AI-generated test cases.",
+          "url": "https://club.ministryoftesting.com/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Club and local chapter events are in the free Basic membership; on-demand courses, the talk catalogue and certifications are in paid Professional and Unlimited tiers.",
+          "url": "https://www.ministryoftesting.com/membership",
+          "checked": "2026-09-23"
+        }
+      ],
+      "madeBy": "commercial-publisher"
+    },
+    {
+      "kind": "map-only",
+      "id": "pytorch-korea-forum",
+      "name": "PyTorchKR 커뮤니티 포럼 (discuss.pytorch.kr)",
+      "homepage": "https://discuss.pytorch.kr/",
+      "summary": "Korean-language PyTorch and AI forum with a Q&A board and near-daily Korean write-ups of new models, papers and agent tools.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://discuss.pytorch.kr/latest",
+        "checked": "2026-09-23"
+      },
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "topics": [
+        "machine-learning",
+        "llm-foundations",
+        "career-and-community"
+      ],
+      "skills": [
+        "asking-good-technical-questions"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Boards include 읽을거리&정보공유 (3,444 topics) and 묻고 답하기 (669 PyTorch and AI questions); on 2026-09-23 the latest posts covered agent-evaluation metrics, Claude Opus 5.5 and GPT-6.",
+          "url": "https://discuss.pytorch.kr/latest",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Read without an account; the forum runs on Discourse.",
+          "url": "https://discuss.pytorch.kr/latest",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Operators listed on the about page include 9bow (박정환); the announcements board carries news of the PyTorch Korea User Group (파이토치 한국 사용자 모임).",
+          "url": "https://discuss.pytorch.kr/about",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Posts and questions are in Korean.",
+          "url": "https://discuss.pytorch.kr/",
+          "checked": "2026-09-23"
+        }
+      ],
+      "scope": "catalog",
+      "level": "intermediate",
+      "languageCodes": [
+        "ko"
+      ],
+      "languageEvidence": {
+        "url": "https://discuss.pytorch.kr/",
+        "checked": "2026-09-23"
+      },
+      "track": "project-community-forums",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "tabnews",
+      "name": "TabNews",
+      "homepage": "https://www.tabnews.com.br/",
+      "summary": "Brazilian Portuguese community site where developers publish and rate posts on programming, including field reports on AI coding agents.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://www.tabnews.com.br/termos-de-uso",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "career-and-community"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "collaborating-with-ai-and-humans"
+      ],
+      "links": {
+        "repository": "https://github.com/filipedeschamps/tabnews.com.br",
+        "documentation": "https://www.tabnews.com.br/termos-de-uso"
+      },
+      "linksChecked": "2026-09-23",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Members publish first-hand AI coding reports; one post walks through building a personal blog with Claude Code and the points where the agent broke.",
+          "url": "https://www.tabnews.com.br/rafaelmaia/o-que-aprendi-construindo-meu-blog-com-claude-code-e-quando-o-agente-quebrou",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Posts read without an account; publishing and rating need one. The terms bar purely commercial promotion but accept technical pitches from the people who built the project.",
+          "url": "https://www.tabnews.com.br/termos-de-uso",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Posts and comments are in Brazilian Portuguese. They are community-written and ranked by member ratings (TabCoins), not editorially reviewed.",
+          "url": "https://www.tabnews.com.br/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Filipe Deschamps Tech Inc. owns the brand; the terms say the site runs on open-source code under GPL-3.0, published in the tabnews.com.br GitHub repository.",
+          "url": "https://www.tabnews.com.br/termos-de-uso",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Publish news, articles, tutorials or tool suggestions. Rating others spends TabCoins earned from your own well-rated posts, and TabCash, earned by rating, pays for sponsored posts.",
+          "url": "https://www.tabnews.com.br/faq",
+          "checked": "2026-09-23"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "pt-BR"
+      ],
+      "languageEvidence": {
+        "url": "https://www.tabnews.com.br/",
+        "checked": "2026-09-23"
+      },
+      "track": "social-feeds",
+      "madeBy": "commercial-publisher"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "linksChecked": "2026-09-23",
+      "lifecycle": "open",
+      "id": "lobsters",
+      "name": "Lobsters",
+      "homepage": "https://lobste.rs/",
+      "summary": "Invitation-only computing link forum that anyone can read, with a vibecoding tag and feed for stories about AI and LLM coding tools.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://lobste.rs/about",
+        "checked": "2026-09-23"
+      },
+      "links": {
+        "documentation": "https://lobste.rs/about",
+        "community": "https://lobste.rs/t/vibecoding"
+      },
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://lobste.rs/about",
+        "checked": "2026-09-23"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Stories and comments read without an account. Joining is by invitation only; the about page says invitations are for spam control and pacing, \"not to make the Lobsters userbase an elite club\".",
+          "url": "https://lobste.rs/about",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "To get an invitation, \"talk to someone you recognize from the site\", or reach out in chat if you wrote a posted link. New users are marked new for 70 days and cannot use the vibecoding tag in that time.",
+          "url": "https://lobste.rs/about",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "benefit",
+          "value": "The vibecoding tag (\"Using AI/LLM, coding tools\") has its own page and RSS feed; on 22-23 September 2026 it carried a post on asking agents to make Rust code faster and one on a GNOME LLM policy.",
+          "url": "https://lobste.rs/t/vibecoding",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Topicality is narrow computing (\"Will this improve the reader's next program?\"). Self-promotion should stay under a quarter of your stories and comments, and moderator actions are public.",
+          "url": "https://lobste.rs/about",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "social-feeds",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "langchain-forum",
+      "name": "LangChain Forum",
+      "homepage": "https://forum.langchain.com/",
+      "summary": "LangChain's Discourse forum for help with its open-source frameworks and LangSmith, with a category for LangChain Academy course questions.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://forum.langchain.com/",
+        "checked": "2026-11-01"
+      },
+      "scope": "catalog",
+      "level": "intermediate",
+      "topics": [
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "asking-good-technical-questions"
+      ],
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://forum.langchain.com/",
+        "checked": "2026-11-01"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Categories for announcements, OSS product help, LangSmith product help, LangChain Academy courses and general agent-building discussion; topic lists are readable without signing in.",
+          "url": "https://forum.langchain.com/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "product-support-forums",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/opportunities/communities/python-discord",
+      "links": {
+        "community": "https://www.pythondiscord.com/"
+      },
+      "linksChecked": "2026-07-25",
+      "scope": "catalog",
+      "topics": [
+        "programming-foundations",
+        "career-and-community"
+      ],
+      "skills": [
+        "asking-good-technical-questions"
+      ],
+      "track": "chat-communities"
+    },
+    {
+      "kind": "map-only",
+      "id": "the-odin-project-discord",
+      "name": "The Odin Project Discord",
+      "homepage": "https://discord.gg/fbFCkYabZB",
+      "summary": "Volunteer-moderated Discord for learners using The Odin Project curriculum, governed by published community rules and Discord platform terms.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://www.theodinproject.com/about",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://www.theodinproject.com/guides/community/rules"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "programming-foundations"
+      ],
+      "lifecycle": "open",
+      "scope": "catalog",
+      "level": "newcomer",
+      "track": "chat-communities",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "write-the-docs-slack",
+      "name": "Write the Docs Slack",
+      "homepage": "https://www.writethedocs.org/slack/",
+      "summary": "Slack network for people who work on documentation, with channels for job posts, career advice and learning.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.writethedocs.org/slack/",
+        "checked": "2026-07-31"
+      },
+      "links": {
+        "community": "https://www.writethedocs.org/about/stay-connected/"
+      },
+      "linksChecked": "2026-07-31",
+      "scope": "catalog",
+      "level": "intermediate",
+      "topics": [
+        "career-and-community"
+      ],
+      "track": "chat-communities",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "vibe-coding-community",
+      "name": "Vibe Coding Community",
+      "homepage": "https://itrevolution.com/articles/join-vibe-coding-community/",
+      "summary": "IT Revolution's dedicated Slack community for people learning to build production-grade software with GenAI, chat and agents.",
+      "cost": "unknown",
+      "costNote": "The join article states no fee or checkout step. Its Slack invite remains published, but bot protection prevented inspection of current invite validity and workspace access terms.",
+      "added": "2026-08-07",
+      "costEvidence": {
+        "url": "https://itrevolution.com/articles/join-vibe-coding-community/",
+        "checked": "2026-08-07"
+      },
+      "links": {
+        "community": "https://join.slack.com/t/devopsenterprise/shared_invite/zt-2ss6fcrt3-wjcyyY5SVl7jGQuhZw5M5g",
+        "documentation": "https://itrevolution.com/product/vibe-coding-book/"
+      },
+      "linksChecked": "2026-08-07",
+      "scope": "catalog",
+      "level": "intermediate",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "career-and-community"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The publisher invites people who want to learn production-grade development with GenAI, chat and agents. It publishes no age, experience, employer, country or cohort restriction.",
+          "url": "https://itrevolution.com/articles/join-vibe-coding-community/",
+          "checked": "2026-08-07"
+        },
+        {
+          "kind": "application",
+          "value": "Follow the official article's shared Slack invitation. It resolves to the DevOps Enterprise workspace, but the bot-protected destination could not be inspected, so applicants should verify that the invite completes.",
+          "url": "https://itrevolution.com/articles/join-vibe-coding-community/",
+          "checked": "2026-08-07"
+        },
+        {
+          "kind": "benefit",
+          "value": "A dedicated peer space for learning and discussing how to build production-grade software with AI-assisted coding tools and practices.",
+          "url": "https://itrevolution.com/articles/join-vibe-coding-community/",
+          "checked": "2026-08-07"
+        },
+        {
+          "kind": "region",
+          "value": "Online Slack workspace; the publisher states no country restriction or supported-language list.",
+          "url": "https://itrevolution.com/articles/join-vibe-coding-community/",
+          "checked": "2026-08-07"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:vibe-coding-book",
+        "map-only:it-revolution-monthly-ai-forum",
+        "map-only:it-revolution-enterprise-ai-summits-2026"
+      ],
+      "track": "chat-communities",
+      "madeBy": "commercial-publisher"
+    },
+    {
+      "kind": "map-only",
+      "id": "nfb-computer-science-mailing-list",
+      "name": "NFB in Computer Science (NFBCS) mailing list",
+      "homepage": "https://nfbnet.org/mailman/listinfo/nfbcs_nfbnet.org",
+      "summary": "Email list of the National Federation of the Blind's computer science division, where blind programmers share technology questions and answers.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://nfbnet.org/mailman/listinfo/nfbcs_nfbnet.org",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "scope": "catalog",
+      "level": "intermediate",
+      "topics": [
+        "coding-with-a-disability",
+        "career-and-community"
+      ],
+      "skills": [
+        "accessibility",
+        "asking-good-technical-questions"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Subscribe with the form on the list page and confirm by email; post by writing to nfbcs@nfbnet.org. The member roster is private.",
+          "url": "https://nfbnet.org/mailman/listinfo/nfbcs_nfbnet.org",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "benefit",
+          "value": "2026 threads included 'Accessible AI agents', 'Local AI', a JAWS problem with GitHub Codespaces and Packet Tracer accessibility; September 2026 had 25 messages by the 23rd.",
+          "url": "https://nfbnet.org/pipermail/nfbcs_nfbnet.org/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "The list also carries the division's own business and US federation announcements, and many threads concern Windows and JAWS; the public archive can be read without subscribing.",
+          "url": "https://nfbnet.org/pipermail/nfbcs_nfbnet.org/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "An email list; the subscription form asks only for an email address and has no country restriction. A free account on the list, with a password you pick, is all it takes; the member roster is private.",
+          "url": "https://nfbnet.org/mailman/listinfo/nfbcs_nfbnet.org",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "chat-communities",
+      "madeBy": "nonprofit"
+    }
+  ],
+  "overview": [
+    "github-community-discussions",
+    "openai-developer-community",
+    "google-ai-developers-forum",
+    "cursor-community-forum",
+    "hugging-face-forums",
+    "discussions-on-python-org",
+    "pytorch-forums",
+    "freecodecamp-forum",
+    "microsoft-qna",
+    "langchain-forum",
+    "dev-community",
+    "hacker-news",
+    "digitalocean-community-questions",
+    "github-accessibility-discussions",
+    "ministry-of-testing-the-club",
+    "rust-users-forum",
+    "gitlab-community-forum",
+    "teratail",
+    "habr-qna",
+    "day-nhau-hoc"
+  ]
+}

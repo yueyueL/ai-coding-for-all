@@ -1,0 +1,21 @@
+/* Copied from @docusaurus/theme-classic's Heading (v3.10.2) so the ejected
+   component keeps the upstream look: the "#" fades in when the heading is
+   hovered. Only the link's attributes change, in index.tsx. These rules are
+   global because /landscape's hand-rolled shelf headings use the same
+   .hash-link class. */
+
+:global(.hash-link) {
+  opacity: 0;
+  padding-left: 0.5rem;
+  transition: opacity var(--ifm-transition-fast);
+  user-select: none;
+}
+
+:global(.hash-link::before) {
+  content: '#';
+}
+
+:global(.hash-link:focus),
+:global(*:hover > .hash-link) {
+  opacity: 1;
+}

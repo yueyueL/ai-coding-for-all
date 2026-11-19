@@ -1,0 +1,2078 @@
+/**
+ * Global styles. GitHub-inspired (Primer-like) look: cool-neutral surfaces,
+ * hairline borders, GitHub's blue accent, 6px radii, system font stack.
+ * Light-mode neutrals are Primer blue-grays (#f6f8fa / #d0d7de / #59636e),
+ * not warm stone; the accent stays #0969da.
+ *
+ * Accessibility notes (WCAG 2.1 AA target) — computed contrast:
+ * - Light: primary #0969da on #ffffff ≈ 5.2:1, on surface #f6f8fa ≈ 4.9:1;
+ *   body #1f2328 on #ffffff ≈ 15:1, on surface ≈ 14.1:1;
+ *   muted #59636e on #ffffff ≈ 6.1:1, on surface ≈ 5.7:1.
+ * - Dark: primary #4493f8 on #0d1117 ≈ 6.1:1; body #e6edf3 on #0d1117 ≈ 14:1.
+ * - Visible focus indicators enforced for keyboard navigation.
+ * - System fonts only — no webfont downloads (light on slow connections).
+ */
+
+:root {
+  /* Warning surface for the language-fallback notice; on-primary text color. */
+  --hub-warning-surface: #fff8c5;
+  /* "Not open in Kenya", "Other places only": a row a reader's country
+     rules out (Opportunities rows and Closing soon). Primer's danger ink,
+     6.2:1 on white; #ff7b72 is 7.0:1 on the dark canvas. */
+  --hub-danger-ink: #b62324;
+  --hub-on-primary: #ffffff;
+  --ifm-color-primary: #0969da;
+  --ifm-color-primary-dark: #085ec4;
+  --ifm-color-primary-darker: #0757b9;
+  --ifm-color-primary-darkest: #04479c;
+  --ifm-color-primary-light: #1a75e0;
+  --ifm-color-primary-lighter: #2079e2;
+  --ifm-color-primary-lightest: #3b8ae5;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+  --hub-border: #d0d7de;
+  /* Stock Docusaurus tags draw their border from --ifm-color-emphasis-300,
+     which is #dadde1 — a fourth neutral grey on a site that already has
+     exactly the three Primer needs (border / muted / control). It rendered on
+     173 elements, and materials.module.css already documents #dadde1 as a
+     1.36:1 boundary on a white control. Point it at the real token. */
+  --docusaurus-tag-list-border: var(--hub-border);
+
+  --hub-border-muted: #e7ebef;
+  --hub-surface: #f6f8fa;
+  /* One step between page white and --hub-surface — landscape entry strips,
+     muted chrome bands. Undefined previously; .entryBar fell back silently. */
+  --hub-surface-muted: #eef1f4;
+  --hub-muted-text: #59636e;
+
+  /* The small-text scale.
+     There were 15 distinct sub-1rem font sizes across 123 declarations — 11.8px
+     to 15.2px in roughly 0.3px steps — and the same semantic role landed on
+     several of them. The clearest case: "Links checked <date>", generated from
+     one field in the same markup, rendered at 0.87rem on a shelf card and
+     0.78rem on a landscape card, two views of one catalogue.
+     These three are the values ALREADY most used (18, 18 and 13 declarations),
+     so adopting them changed nothing on screen. They are not a grid to convert
+     everything onto: several off-token sizes are deliberate, and the phone
+     step-downs inside media queries are responsive design working correctly.
+     --hub-text-xs is the floor. See src/pages/landscape.module.css's
+     .coverageTag for the 2026-08-28 measurement behind 12px, and
+     scripts/test-type-scale.mjs, which fails on anything smaller. */
+  --hub-text-md: 0.9rem;
+  --hub-text-sm: 0.85rem;
+  --hub-text-xs: 0.75rem;
+  /* The page background as an OPAQUE value. Infima leaves
+     --ifm-background-color at `transparent` in light mode, which is correct for
+     a page but useless for anything that must hide something behind it: the
+     sticky phone table columns below, and the Mermaid edge-label chips that sit
+     on top of an arrow. Mermaid's own light label text is #333333 → 12.6:1 on
+     #ffffff; its dark label text is #cccccc → 11.8:1 on #0d1117. */
+  --hub-page-bg: #ffffff;
+  /* Control boundaries must clear 3:1 against BOTH sides (SC 1.4.11). Primer
+     #8c959f is 2.85:1 on #f6f8fa, so the cooler GitHub fg.subtle #6e7781 is
+     used instead: 4.55:1 on #ffffff and 4.27:1 on #f6f8fa. */
+  --hub-control-border: #6e7781;
+  --hub-accent-muted: #ddf4ff;
+  --hub-focus-muted: rgb(9 105 218 / 22%);
+  /* Primer-like resting / floating elevation (cool gray, not multi-layer glow). */
+  --hub-shadow-rest: 0 1px 3px rgb(31 35 40 / 12%);
+  --hub-shadow-floating: 0 8px 24px rgb(140 149 159 / 20%);
+  --hub-shadow-focus: 0 0 0 3px var(--hub-focus-muted);
+  --ifm-font-color-base: #1f2328;
+  /* Aliases used by the landscape start-here cards, subject pills, and
+     filter chips. Leaving them undefined made hover/active border-color
+     invalid, so those controls had no pointer hover state. */
+  --hub-body-text: var(--ifm-font-color-base);
+  --hub-accent: var(--ifm-color-primary);
+  --ifm-font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji';
+  --ifm-heading-font-family: var(--ifm-font-family-base);
+  --ifm-heading-font-weight: 600;
+  --ifm-line-height-base: 1.6;
+  --ifm-global-radius: 6px;
+  --ifm-card-border-radius: var(--ifm-global-radius);
+  /* Full pill for filter chips / counter-style labels (Primer Label). */
+  --hub-radius-pill: 999px;
+  --land-tools-accent: #2a78d6;
+  --land-tools-ink: #1f5eae;
+  --land-resources-accent: #12855c;
+  --land-resources-ink: #0e6f4d;
+  --land-opps-accent: #a87200;
+  --land-opps-ink: #8f6100;
+  --ifm-navbar-background-color: #ffffff;
+  --ifm-footer-background-color: #f6f8fa;
+  --ifm-footer-color: #59636e;
+  --ifm-footer-link-color: #1f2328;
+  --ifm-footer-title-color: #1f2328;
+
+  /* Shared layout rhythm. Infima's XL shell was 1320px while custom pages
+     nested further to 900 / 940 / 1120 — three left edges and ~270px empty
+     each side of the homepage at a 1440 viewport. One page measure keeps
+     header and content aligned; the wider XL shell lets interactive pages
+     use that measure without the Infima container clipping first. Doc
+     paragraph measure stays ~76ch below — do not widen prose for this. */
+  --hub-page-measure: 1280px;
+  --hub-map-measure: 1720px;
+  /* The one side gutter of the site's own pages (PageFrame, 2026-10-27): the
+     whole-site review found nine left edges for a page title. */
+  --hub-gutter: 1rem;
+  --ifm-container-width: 1200px;
+  --ifm-container-width-xl: 1520px;
+  /* The navbar's real height at the default text size: the 44px theme
+     toggle, 8px above and below it and the 1px rule under the bar (the
+     theme's 3.75rem is 60px). src/theme/Layout writes the measured height
+     only when it differs (larger text, a wrapped bar), since a custom
+     property on <html> restyles every element on the page. */
+  --ifm-navbar-height: 61px;
+}
+
+/* The gutter widens with the page (PageFrame; see --hub-gutter above). */
+@media (min-width: 997px) {
+  :root {
+    --hub-gutter: 1.5rem;
+  }
+}
+
+/* One control height (2026-10-27, SITE-REVIEW item 18): primary buttons were
+   35, 36, 44 and 45px tall from page to page. 36px where a mouse or trackpad
+   points, and the site's 44px touch target where a finger does. `.button`
+   reads it below; a page's own button reads it too.
+
+   A search field is the one control taller than that on a fine pointer: the
+   navbar field is 44px at every width (the touch-target contract below), so
+   every site search field, and the button beside it, is that one height
+   (critique fix 5: the homepage's and the 404's identical forms were 47px,
+   with the button grey on one and blue on the other). Which button is blue
+   is the page's call: the filled blue is each page's one primary action, so
+   it is on the 404 (search is that page's main way back) and not on the
+   homepage (Step 1 is). */
+:root {
+  --hub-control-height: 2.25rem;
+  --hub-search-height: 2.75rem;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --hub-control-height: 2.75rem;
+  }
+}
+
+/* A text-first practice diagram: readable at enlarged text, on phones and
+   without scripts. Native list order carries the sequence independently of
+   its grid layout; the figure makes no claim about guaranteed outcomes. */
+.learning-cycle {
+  margin: 1rem 0 1.5rem;
+}
+
+.learning-cycle > ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.65rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: learning-step;
+}
+
+.learning-cycle > ol > li {
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+  counter-increment: learning-step;
+}
+
+.learning-cycle strong,
+.learning-cycle li > span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.learning-cycle strong::before {
+  content: counter(learning-step) ". ";
+  color: var(--ifm-color-primary);
+}
+
+.learning-cycle li > span {
+  margin-top: 0.35rem;
+  font-size: var(--hub-text-sm);
+}
+
+.learning-cycle > figcaption {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* The five-stage route keeps every contract in server HTML while presenting
+   one stage overview instead of eighty simultaneous bullets. Native details
+   remains operable without JavaScript; Stage 1 starts open in the source. */
+.guided-stage-details {
+  margin: 0.75rem 0 1rem;
+  padding: 0 0.85rem 0.65rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+}
+
+/* Left room for the fold-out triangle the theme draws at the summary's left
+   edge, and the triangle lowered by the summary's own top padding: with no
+   left padding it sat on the first letter of all five summaries
+   (2026-11-19). */
+.guided-stage-details > summary {
+  min-height: 44px;
+  padding: 0.65rem 0 0.65rem 1.25rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.guided-stage-details > summary::before {
+  top: calc(0.65rem + 0.45rem);
+}
+
+[data-theme='dark'] {
+  --hub-warning-surface: rgb(187 128 9 / 15%);
+  --hub-danger-ink: #ff7b72;
+  --hub-on-primary: #0d1117;
+  --ifm-color-primary: #4493f8;
+  --ifm-color-primary-dark: #2f86f7;
+  --ifm-color-primary-darker: #2381f6;
+  --ifm-color-primary-darkest: #0d6ff3;
+  --ifm-color-primary-light: #59a0f9;
+  --ifm-color-primary-lighter: #66a7f9;
+  --ifm-color-primary-lightest: #8dbdfb;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+
+  --hub-border: #30363d;
+  --hub-border-muted: #21262d;
+  --hub-surface: #161b22;
+  --hub-surface-muted: #1c2128;
+  --hub-muted-text: #9198a1;
+  --hub-page-bg: #0d1117;
+  --hub-control-border: #6e7681;
+  --hub-accent-muted: rgb(56 139 253 / 15%);
+  --hub-focus-muted: rgb(68 147 248 / 28%);
+  --hub-shadow-rest: 0 1px 3px rgb(1 4 9 / 40%);
+  --hub-shadow-floating: 0 8px 24px rgb(1 4 9 / 50%);
+  --ifm-background-color: #0d1117;
+  --ifm-background-surface-color: #161b22;
+  --ifm-font-color-base: #e6edf3;
+  --land-tools-accent: #3987e5;
+  --land-tools-ink: #8dbdfb;
+  --land-resources-accent: #199e70;
+  --land-resources-ink: #6fd3ab;
+  --land-opps-accent: #c98500;
+  --land-opps-ink: #e0b45c;
+  --ifm-navbar-background-color: #0d1117;
+  --ifm-footer-background-color: #161b22;
+  --ifm-footer-color: #9198a1;
+  --ifm-footer-link-color: #e6edf3;
+  --ifm-footer-title-color: #e6edf3;
+}
+
+/* ---- One small visual vocabulary (2026-10-17) ------------------------------
+   Measured on main 8fd26961 at 1440: 7 h1 sizes from 6 clamp() expressions
+   and 2 fixed values, 9 radii, 4 left edges, and no depth at all — cards were
+   1px #d0d7de outlines (1.45:1 on white), so on a touch screen, where nothing
+   hovers, a door did not look like something you can press. Every page felt
+   like a different tool because nothing underneath was shared.
+
+   These are the shared values for new work and for pages as they migrate. The
+   home page uses them first. They change nothing until a rule reads them.
+
+   TITLES, three tiers. The hero tier keeps today's phone size on purpose:
+   a 36px floor (proposed in the 2026-10-16 audit) wraps the home title to a
+   fourth line at 360px and pushes the first door down by about 40px, and the
+   first door on the first phone screen is a tested promise
+   (tests/e2e/atlas-navigator.spec.ts). The page tier is the docs h1 below,
+   moved here unchanged, so docs do not move by a pixel.
+
+   COLOR ROLES. Contrast measured 2026-10-17 (WCAG 2.1):
+     card text, light #ffffff: body 15.80 · muted 6.11 · link 5.19
+     card text, dark #1c2128:  body 13.70 · muted 5.56 · link 5.22
+     warm band #faf7f2: body 14.78 · muted 5.72 · link 4.86 · focus ring 4.86
+       · control border #6e7781 4.25 (3:1 needed)
+     icon ink on icon tile: 6.68 light · 6.77 dark (over the dark card)
+     selected ink on selected bg: 6.68 light · 8.12 dark
+     highlight ink on highlight bg: 6.47 light · 8.12 dark
+   --hub-card-bg is opaque on purpose: --ifm-background-color is transparent
+   in light mode (see --hub-page-bg above), which is why the home doors were
+   bare outlines on a gray band. In dark the card is one step ABOVE the band
+   (#1c2128 on #161b22), so it reads as raised rather than sunk.
+
+   "Selected" is not "act": a pressed filter and a Search button were the same
+   filled blue. --hub-selected-* is the tint for "this is chosen"; filled
+   primary stays the call to action. */
+:root {
+  /* The two title tokens older stylesheets read are the ledger's roles
+     (DESIGN §5; --hub-type-* below): the homepage and Explore titles are
+     display (40px at most), every other h1 is title (32px at most). They
+     were page-own clamps up to 48 and 36px, so one role rendered at two
+     sizes (final review, 2026-11-12). */
+  --hub-title-hero: var(--hub-type-display);
+  --hub-title-page: var(--hub-type-title);
+  --hub-title-map: 2rem;
+  --hub-title-tracking: -0.015em;
+  --hub-title-leading: 1.15;
+  --hub-text-lede: 1.125rem;
+  --hub-text-h2: 1.5rem;
+  --hub-text-h3: 1.2rem;
+
+  /* Space: a 4px grid for new work. */
+  --hub-space-1: 0.25rem;
+  --hub-space-2: 0.5rem;
+  --hub-space-3: 0.75rem;
+  --hub-space-4: 1rem;
+  --hub-space-5: 1.5rem;
+  --hub-space-6: 2rem;
+  --hub-space-7: 3rem;
+  --hub-space-8: 4rem;
+
+  /* Radii: controls, tiles and square chips / cards, panels and doors / hero
+     art. --hub-radius-pill (above) is the fourth. A stylesheet that uses
+     -sm, -md or -lg has adopted the scale, and scripts/test-radius-scale.mjs
+     then refuses any literal radius in it. */
+  --hub-radius-sm: var(--ifm-global-radius);
+  --hub-radius-md: 10px;
+  --hub-radius-lg: 14px;
+
+  /* Elevation: a hint of depth, so a card reads as something to press. */
+  --hub-shadow-card: 0 1px 2px rgb(31 35 40 / 6%);
+  --hub-shadow-raise: 0 6px 16px rgb(31 35 40 / 10%);
+
+  --hub-card-bg: #ffffff;
+  --hub-welcome-surface: #faf7f2;
+  --hub-icon-bg: #ddf4ff;
+  --hub-icon-ink: #0550ae;
+  /* The logo's yellow dot as a fill; #ffd166 itself is 1.44:1 as text. */
+  --hub-highlight-bg: #fff4d6;
+  --hub-highlight-ink: #7d4e00;
+  --hub-selected-bg: #ddf4ff;
+  --hub-selected-ink: #0550ae;
+  --hub-selected-border: #0969da;
+  /* The ground under a maker's logo: light in both themes, since most marks
+     are drawn for white (MapTile plates, the Landscape's field map). */
+  --hub-logo-plate: #ffffff;
+}
+
+/* The ledger (2026-11-11). The whole-site review counted 44 rendered font
+   sizes, 13 sizes for one heading level and seven font weights: the tokens
+   above existed, but pages picked raw values beside them. These are ROLES.
+   A rule says what the text is (a section heading, a meta line) and takes
+   its size from here; it does not choose a number.
+
+     display     the homepage's and Explore's title
+     title       every other h1, docs included
+     section     h2            subsection  h3
+     lead        the one sentence under a title, in body ink
+     body        16            small       14 (controls, dense lists)
+     meta        13 (dates, counts, sources)
+     micro       12 (counters and labels only; the floor)
+
+   Two weights, 400 and 600: system fonts on Windows and older Android have
+   no 550, 650 or 750, so those resolve to 700 or 900 there.
+
+   Motion is 120ms for hover and focus, 180ms for things that open, on one
+   easing; nothing lifts. People take purple as the fourth wayfinding colour,
+   used like the three pillars': a thin rule or a small glyph, never a fill
+   and never text. */
+:root {
+  --hub-type-display: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem);
+  --hub-type-title: clamp(1.75rem, 1.45rem + 1.2vw, 2rem);
+  --hub-type-section: 1.5rem;
+  --hub-type-subsection: 1.25rem;
+  --hub-type-lead: 1.125rem;
+  --hub-type-body: 1rem;
+  --hub-type-small: 0.875rem;
+  --hub-type-meta: 0.8125rem;
+  --hub-type-micro: 0.75rem;
+  --hub-weight-regular: 400;
+  --hub-weight-strong: 600;
+  --hub-leading-tight: 1.2;
+  --hub-leading-snug: 1.4;
+
+  --hub-section-gap: var(--hub-space-7);
+
+  --hub-motion-fast: 120ms;
+  --hub-motion-base: 180ms;
+  --hub-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --land-people-accent: #8250df;
+  --land-people-ink: #6639ba;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --hub-section-gap: var(--hub-space-6);
+  }
+}
+
+[data-theme='dark'] {
+  --land-people-accent: #a371f7;
+  --land-people-ink: #c297ff;
+}
+
+[data-theme='dark'] {
+  /* A shadow on a near-black page is invisible; the card's own lighter fill
+     and border carry the depth instead. */
+  --hub-shadow-card: none;
+  --hub-shadow-raise: 0 6px 16px rgb(1 4 9 / 50%);
+  --hub-card-bg: #1c2128;
+  --hub-welcome-surface: #161b22;
+  --hub-icon-bg: rgb(56 139 253 / 15%);
+  --hub-icon-ink: #79c0ff;
+  --hub-highlight-bg: #2b2111;
+  --hub-highlight-ink: #e3b341;
+  --hub-selected-bg: rgb(56 139 253 / 15%);
+  --hub-selected-ink: #79c0ff;
+  --hub-selected-border: #4493f8;
+  --hub-logo-plate: #e6edf3;
+}
+
+/* /explore pages (src/components/Explore and the views built on it). Their
+   own tokens, not the --land-* map hues, so an explore page never depends on
+   another page's palette. Text tokens are at least 4.5:1 and graphic tokens
+   (edges, borders) at least 3:1 against the page background in both themes,
+   measured 2026-09-29. The server HTML carries no data-theme until the inline
+   script runs, so readers without JavaScript get the light values. */
+:root {
+  --hub-explore-text: #1f2328;
+  --hub-explore-muted: #59636e;
+  --hub-explore-link: #0969da;
+  --hub-explore-border: #d0d7de;
+  --hub-explore-surface: #f6f8fa;
+  --hub-explore-chip-bg: #ddf4ff;
+  --hub-explore-chip-border: #0969da;
+  --hub-explore-chip-text: #0550ae;
+  --hub-explore-thin-bg: #fff8c5;
+  --hub-explore-thin-border: #9a6700;
+  --hub-explore-edge-strong: #57606a;
+  --hub-explore-edge-moderate: #6e7781;
+  --hub-explore-edge-guide: #8250df;
+  /* The field guide (2026-10-17): tiles and cards raised a little off the
+     page, the ring and wash that mark an area's neighbors while it is
+     pointed at, and six zone tints for the area drawings — each ink is
+     6.57–7.71:1 on its tint and 7.28–8.99:1 on the page (text-strength, so a
+     tint never carries meaning a label does not also say). Measured
+     2026-10-17 with WCAG 2.1 relative luminance. */
+  --hub-explore-card: #ffffff;
+  --hub-explore-card-shadow: 0 1px 2px rgb(31 35 40 / 6%), 0 1px 3px rgb(31 35 40 / 6%);
+  --hub-explore-card-raise: 0 4px 14px rgb(31 35 40 / 10%);
+  --hub-explore-near-ring: #0969da;
+  --hub-explore-near-bg: #f1f8ff;
+  --hub-explore-hue-0-bg: #ddf4ff;
+  --hub-explore-hue-0-ink: #0550ae;
+  --hub-explore-hue-1-bg: #dafbe1;
+  --hub-explore-hue-1-ink: #116329;
+  --hub-explore-hue-2-bg: #fbefff;
+  --hub-explore-hue-2-ink: #6639ba;
+  --hub-explore-hue-3-bg: #ffeff7;
+  --hub-explore-hue-3-ink: #99286e;
+  --hub-explore-hue-4-bg: #fff1e5;
+  --hub-explore-hue-4-ink: #953800;
+  --hub-explore-hue-5-bg: #eaeef2;
+  --hub-explore-hue-5-ink: #424a53;
+  /* A free cost label's wash, and the hero's warm paper. */
+  --hub-explore-free-bg: #dafbe1;
+  --hub-explore-free-ink: #116329;
+  --hub-explore-hero: #f6f8fa;
+}
+
+[data-theme='dark'] {
+  --hub-explore-text: #e6edf3;
+  --hub-explore-muted: #9198a1;
+  --hub-explore-link: #4493f8;
+  --hub-explore-border: #30363d;
+  --hub-explore-surface: #161b22;
+  --hub-explore-chip-bg: rgb(56 139 253 / 15%);
+  --hub-explore-chip-border: #1f6feb;
+  --hub-explore-chip-text: #79c0ff;
+  --hub-explore-thin-bg: rgb(187 128 9 / 15%);
+  --hub-explore-thin-border: #d29922;
+  --hub-explore-edge-strong: #8b949e;
+  --hub-explore-edge-moderate: #6e7681;
+  --hub-explore-edge-guide: #a371f7;
+  /* Dark: inks 7.26–9.51:1 on their tints over the #161b22 card. */
+  --hub-explore-card: #161b22;
+  --hub-explore-card-shadow: none;
+  --hub-explore-card-raise: 0 4px 14px rgb(1 4 9 / 45%);
+  --hub-explore-near-ring: #4493f8;
+  --hub-explore-near-bg: #13233b;
+  --hub-explore-hue-0-bg: rgb(56 139 253 / 15%);
+  --hub-explore-hue-0-ink: #79c0ff;
+  --hub-explore-hue-1-bg: rgb(46 160 67 / 15%);
+  --hub-explore-hue-1-ink: #7ee787;
+  --hub-explore-hue-2-bg: rgb(163 113 247 / 15%);
+  --hub-explore-hue-2-ink: #d2a8ff;
+  --hub-explore-hue-3-bg: rgb(219 97 162 / 15%);
+  --hub-explore-hue-3-ink: #ff9bce;
+  --hub-explore-hue-4-bg: rgb(219 109 40 / 15%);
+  --hub-explore-hue-4-ink: #ffa657;
+  --hub-explore-hue-5-bg: rgb(110 118 129 / 15%);
+  --hub-explore-hue-5-ink: #c9d1d9;
+  --hub-explore-free-bg: rgb(46 160 67 / 15%);
+  --hub-explore-free-ink: #7ee787;
+  --hub-explore-hero: #161b22;
+}
+
+/* GitHub-style chrome: flat surfaces separated by hairline borders. */
+html {
+  scroll-padding-top: calc(var(--ifm-navbar-height) + 1rem);
+  /* Infima leaves --ifm-background-color transparent in light mode. Opaque
+     page paint keeps body text readable when the embedding surface is dark
+     (Electron/webview chrome, forced dark UA canvas) instead of browser-default
+     white — same reason sticky bars already use --hub-page-bg. */
+  background-color: var(--hub-page-bg);
+}
+
+body {
+  overflow-wrap: break-word;
+  background-color: var(--hub-page-bg);
+}
+
+.navbar {
+  /* The bar's side padding is the pages' gutter (2026-10-27): the logo sat at
+     x=16 while a full-bleed map's title sat at 24 from 997px. Capped at 24px:
+     the gutter is in rem, and at 200% text its 48px pushed the bar onto a
+     third row at 997px; enlarged words need the room more than the edge. */
+  --ifm-navbar-padding-horizontal: min(var(--hub-gutter), 24px);
+  box-shadow: none;
+  border-bottom: 1px solid var(--hub-border);
+  /* Keep the original minimum independent of the measured sticky offset.
+     Otherwise a taller wrapped bar could never shrink back after text zoom. */
+  height: auto;
+  min-height: 3.75rem;
+}
+
+@media (min-width: 997px) {
+  .navbar > .navbar__inner {
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.25rem min(0.5rem, 8px);
+  }
+
+  /* This div has no semantic role: let its configured links wrap alongside
+     the brand instead of shrinking the brand and painting over Search. The
+     right group keeps its theme toggle and Search together. */
+  .navbar > .navbar__inner > .navbar__items:not(.navbar__items--right) {
+    display: contents;
+  }
+
+  .navbar > .navbar__inner > .navbar__items:not(.navbar__items--right) > .navbar__brand,
+  .navbar > .navbar__inner > .navbar__items:not(.navbar__items--right) > .navbar__item {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .navbar > .navbar__inner > .navbar__items:not(.navbar__items--right) > .navbar__brand {
+    margin-inline-end: min(0.5rem, 8px);
+  }
+
+  /* Keep horizontal whitespace at its ordinary size when text grows. Wider
+     system fonts otherwise strand Search on a third row at 997px. The text
+     and vertical padding still grow, with at least 44px targets. */
+  .navbar > .navbar__inner .navbar__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.25rem min(0.5rem, 8px);
+  }
+
+  .navbar > .navbar__inner > .navbar__items--right {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+  }
+}
+
+.navbar__brand {
+  margin-inline-end: 1.25rem;
+}
+
+.navbar__logo {
+  height: 2rem;
+}
+
+/* The mark had rendered at 0x0 on every page since the scaffold (37a7a8c2,
+   2026-07-18), though the file loaded. The global `img { max-width: 100% }`
+   below resolves against .navbar__logo, a flex item whose width comes from
+   this very image — a cycle the browser settled at 0. A fixed box breaks it;
+   static/img/logo.svg also states its own size now (it had only a viewBox),
+   so a context without this rule still gets a square instead of nothing. */
+.navbar__logo img {
+  width: 2rem;
+  height: 2rem;
+  max-width: none;
+}
+
+.navbar__title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.navbar__link {
+  border-radius: var(--ifm-global-radius);
+  font-weight: 500;
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible,
+.navbar__link--active {
+  background: var(--hub-surface);
+  text-decoration: none;
+}
+
+/* ---- Focus visibility -------------------------------------------------
+   The halo alone was never enough. `box-shadow: 0 0 0 3px rgb(9 105 218 /
+   22%)` composites to 1.38:1 on white, 1.36:1 on --hub-surface and 1.22:1 on
+   the dark page. WCAG SC 1.4.11 asks for 3:1, so a keyboard user tabbing the
+   navbar or the whole left sidebar saw almost nothing move — measured
+   2026-08-28 across every navbar link, twelve menu__link items, the Copy page
+   summary, the search input and the select filters.
+
+   The halo stays, because it reads nicely on a light surface, but it is now
+   decoration on top of a real outline rather than the only indicator. Do not
+   reintroduce `outline: none` here without a replacement that measures 3:1
+   against both the light and dark page.
+   --------------------------------------------------------------------- */
+.navbar__link:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+  border-radius: var(--ifm-global-radius);
+}
+
+.footer {
+  border-top: 1px solid var(--hub-border);
+  /* The footer's columns started at x=48 at 1440 while the content of every
+     custom page above it starts at x=96: Infima pads the footer 2rem a side
+     around its 1520px XL container. With no side padding and the page
+     measure, the footer shares the pages' left edge at every width (x=96 at
+     1440, x=16 at 1024 and on a phone, where Infima already sets 0). */
+  --ifm-footer-padding-horizontal: 0;
+}
+
+.footer > .container {
+  max-width: var(--hub-page-measure);
+  /* The page frame's gutter (PageFrame), so the footer's first column starts
+     where every site page's title does (2026-10-27). */
+  padding-inline: var(--hub-gutter);
+}
+
+/* What the site is and its one policy, then the licence line (the footer's
+   copyright, docusaurus.config.ts). Left-aligned with the columns above. */
+.footer__bottom {
+  margin-top: var(--hub-space-5);
+  padding-top: var(--hub-space-4);
+  border-top: 1px solid var(--hub-border);
+  text-align: start;
+}
+
+.footer__copyright p {
+  max-width: 76ch;
+  margin: 0;
+}
+
+.footer__copyright .hub-footer-purpose {
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-text-md);
+  line-height: 1.5;
+}
+
+.footer__copyright .hub-footer-legal {
+  margin-top: var(--hub-space-1);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.5;
+}
+
+/* "Source on GitHub" sits inside the legal sentence, so it is a link in a
+   text block and is underlined like one (WCAG 1.4.1), not told apart by
+   color alone. */
+.footer__copyright .hub-footer-legal a {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.footer__link-item:hover,
+.footer__link-item:focus-visible {
+  color: var(--ifm-color-primary);
+}
+
+.footer__link-item:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+  border-radius: var(--ifm-global-radius);
+}
+
+/* From 997px the six groups (the header's subjects in its order, the last
+   closing with the project's own pages) sit in one row, each column as wide
+   as its longest label and the spare width shared between them, the first on
+   the frame's left edge and the last on its right. Six equal columns cut
+   "Companies & organizations" in two at 1440 (2026-10-27 critique, fix 8);
+   at 997–1100px the columns still give way, and a long label wraps, before
+   the row overflows. The columns' floor is in rem, so at doubled text they
+   form rows instead of pushing the page sideways at 997px (one auto-flow
+   row could not wrap; desktop-outline-spacing, 2026-10-27). */
+@media (min-width: 997px) {
+  .footer__links.row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), max-content));
+    justify-content: space-between;
+    gap: var(--hub-space-5);
+    margin-inline: 0;
+  }
+
+  .footer__links > .footer__col {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  /* A row keeps Infima's ~32px, but as a tight label and its padding, not
+     a line-height of 2: a label that wraps at 997–1089px ("Opportunity /
+     Navigator") read as two links, its second line as far below as the
+     next link (round 4). */
+  .footer__link-item {
+    display: inline-block;
+    line-height: 1.35;
+    padding-block: 0.3rem;
+  }
+}
+
+/* Where there is room the last group, the longest (nine links: the field's
+   views, then the project's pages), sets its list in two columns, so the
+   footer is as tall as its second-longest group, not its longest. */
+@media (min-width: 1280px) {
+  .footer__links > .footer__col:last-child .footer__items {
+    columns: 2;
+    column-gap: var(--hub-space-5);
+  }
+
+  .footer__links > .footer__col:last-child .footer__item {
+    break-inside: avoid;
+  }
+}
+
+/* Infima gives footer links `width: max-content`, which cannot wrap. At 200%
+   text zoom on a 320px viewport the longest label ("Limited device or
+   connection") measured 394px and pushed the whole document into horizontal
+   scrolling on every page (SC 1.4.4 Resize Text). */
+.footer__link-item {
+  width: auto;
+  max-width: 100%;
+}
+
+/* Under 997px the six groups sit three across in the header's order, in
+   rows, so the titles of a row share a baseline: Start here · Tools · Learn,
+   then People · Opportunities, then Explore & project across the width, its
+   nine links three across too. Every link is one 44px row; a label that
+   needs two lines takes them inside its row ("Companies & / organizations").
+   Three across is what keeps the 29 links within one 844px phone screen:
+   two across needs 15 rows of 44px before any title or the purpose line,
+   and the footer was 956px at 390 (2026-11-11 review). A column is at least
+   6.25rem, so at doubled text the groups stack in one column; under 360px,
+   where a third of the width cannot hold "Opportunities", they run down two
+   columns in reading order (below). */
+@media (max-width: 996px) {
+  .footer {
+    padding-block: 1.5rem 1.25rem;
+  }
+
+  .footer__links.row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(max(6.25rem, 30%), 1fr));
+    column-gap: var(--hub-space-3);
+    margin: 0 0 var(--hub-space-1);
+  }
+
+  .footer__links > .footer__col {
+    max-width: none;
+    margin-bottom: 0;
+    padding: 0 0 var(--hub-space-3);
+  }
+
+  .footer__links > .footer__col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer__links > .footer__col:last-child .footer__items {
+    columns: 6.25rem 3;
+    column-gap: var(--hub-space-3);
+  }
+
+  .footer__title {
+    margin-bottom: var(--hub-space-1);
+    font-size: var(--hub-text-md);
+  }
+
+  .footer__item {
+    margin: 0;
+    min-width: 0;
+    break-inside: avoid;
+  }
+
+  /* Every row is one 44px target whether its label takes one line or two
+     (14.4px at 1.25 is 36px for two lines); a label is centred in its row. */
+  .footer__link-item {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--hub-text-md);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .footer__bottom {
+    margin-top: 0;
+    text-align: start;
+  }
+
+  .footer__copyright {
+    font-size: var(--hub-text-sm);
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 359px) {
+  .footer__links.row {
+    display: block;
+    columns: 8rem 2;
+    column-gap: var(--hub-space-4);
+  }
+
+  .footer__links > .footer__col {
+    break-inside: avoid;
+  }
+
+  .footer__links > .footer__col:last-child .footer__items {
+    columns: auto;
+  }
+}
+
+/* Neutral hero (GitHub-style): page-colored, bordered, dark text. */
+.hero--primary {
+  --ifm-hero-background-color: var(--ifm-background-color);
+  --ifm-hero-text-color: var(--ifm-font-color-base);
+  border-bottom: 1px solid var(--hub-border);
+}
+
+/* Primer-like controls: compact, flat, and large enough to tap. One height
+   (--hub-control-height), reached through Infima's own padding variable
+   rather than a new display, so a label made of several pieces keeps its
+   spaces: the 14px label's 21px line, two 1px borders and the rest as
+   padding — 36px where a mouse points, 44px on a touch screen. A label that
+   wraps at enlarged text grows the button instead of overflowing it. */
+.button {
+  --ifm-button-padding-vertical: calc((var(--hub-control-height) - 1.3125rem - 2px) / 2);
+  border-radius: var(--ifm-global-radius);
+  font-weight: 600;
+  /* Infima buttons are `white-space: nowrap`. At 200% text zoom on a 320px
+     viewport "Start the guided path" measures 492px and pushed the homepage
+     document 236px into horizontal scrolling (SC 1.4.4, measured 2026-07-28) —
+     the same failure already fixed for footer links above. Labels wrap. */
+  white-space: normal;
+}
+
+
+.button--secondary {
+  border-color: var(--hub-control-border);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+}
+
+.button--secondary:hover,
+.button--secondary:focus-visible {
+  border-color: var(--hub-control-border);
+  background: var(--hub-border-muted);
+  color: var(--ifm-font-color-base);
+}
+
+.button--secondary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+}
+
+/* Documentation chrome: a quiet sidebar and clear current location. */
+@media (min-width: 997px) {
+  .theme-doc-sidebar-container {
+    border-inline-end: 1px solid var(--hub-border-muted) !important;
+  }
+
+  /* Under a subject's tab row (src/components/PillarNav: 3rem, drawn by
+     src/theme/Layout under the header, not sticky) a docs page's sidebar box
+     starts that much lower while its sticky viewport stays a whole window
+     tall, so its last 48px sat below the window until the row scrolled away
+     (nav review 2, 2026-11-12). The viewport gives the row's height back. */
+  body:has([data-pillar-nav]) .theme-doc-sidebar-container [class*='sidebarViewport'] {
+    max-height: calc(100vh - 3rem);
+  }
+}
+
+.menu__link {
+  min-height: 40px;
+  align-items: center;
+  border-radius: var(--ifm-global-radius);
+  color: var(--ifm-font-color-base);
+  line-height: 1.35;
+}
+
+.menu__link:hover,
+.menu__link:focus-visible {
+  background: var(--hub-surface);
+}
+
+.menu__link:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  border-inline-start: 3px solid var(--ifm-color-primary);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  background: var(--hub-accent-muted);
+  color: var(--ifm-color-primary-darkest);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .menu__link--active:not(.menu__link--sublist) {
+  color: var(--ifm-color-primary-lightest);
+}
+
+/* "Guides by situation": the label src/theme/DocSidebarItems puts over the
+   guides that follow a pillar's shelves. A quiet caption with a hairline
+   above, not a link and not a collapsible category — it names a change of
+   kind in the list, and adds no tab stop. */
+.hub-sidebar-group {
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.hub-sidebar-group__label {
+  margin: 0 0 0.25rem;
+  padding: 0 var(--ifm-menu-link-padding-horizontal);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hub-sidebar-group > .menu__list {
+  padding-left: 0;
+}
+
+.breadcrumbs {
+  font-size: var(--hub-text-sm);
+}
+
+.breadcrumbs__link {
+  border-radius: var(--ifm-global-radius);
+  background: transparent;
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  background: transparent;
+  color: var(--hub-muted-text);
+}
+
+.table-of-contents__link--active {
+  color: var(--ifm-color-primary-darkest);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .table-of-contents__link--active {
+  color: var(--ifm-color-primary-lightest);
+}
+
+/* Keep narrow desktop outlines readable when text grows: Infima applies this
+   horizontal spacing at each nested list and list item. A column-relative cap
+   preserves the hierarchy without consuming the full text width. */
+@media (min-width: 997px) and (max-width: 1200px) {
+  .theme-doc-toc-desktop {
+    --ifm-toc-padding-horizontal: min(0.5rem, 5%);
+  }
+}
+
+/* GitHub README-style content rhythm and separators.
+   `.markdown > header > h1` as well as `.markdown > h1`: DocItem/Content wraps
+   the synthetic title in a <header>, so the plain child selector matched 0 of
+   424 doc pages (measured 2026-07-28) and every doc h1 rendered at Infima's
+   default 48px/1440 instead of the calmer 40px cap intended here. Pages that
+   write their own h1 in markdown keep the second selector.
+
+   THE SCALE, retuned 2026-08-31 against docs.github.com. Measured there:
+   article h1 32px, h2 24px/30, h3 20px/25 — each step a clear 1.33. Measured
+   here before this change: 40 / 32 / 24, so h2 sat only 8px under the title.
+   That is barely a step, and these pages carry six to eight h2 sections each
+   (Short answer, the chooser, Choose this if, the complete shelf, caveats), so
+   every one of them shouted as loudly as the page title and the page read as a
+   stack of equal parts rather than a title with sections beneath it.
+   Now the title role (32) / 24 / 19.2, with the section rule kept — that rule is ours and it is
+   what makes a long overview scannable. */
+.markdown > header > h1,
+.markdown > h1 {
+  font-size: var(--hub-title-page);
+}
+
+.markdown > h2 {
+  --ifm-h2-font-size: var(--hub-text-h2);
+
+  margin-top: 2rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.markdown > h3 {
+  --ifm-h3-font-size: var(--hub-text-h3);
+
+  margin-top: 1.6rem;
+}
+
+.markdown hr {
+  border-color: var(--hub-border-muted);
+}
+
+/* Every shelf overview opens with "## Short answer" followed by exactly one
+   paragraph — the recommendation, the single most valuable element on the
+   page for a beginner. It used to render as plain prose, identical to the
+   supporting explanation below it. Surface fill, hairline border, and the 4px
+   primary inline-start border, so the recommendation, the explanation and the
+   catalog read as three distinct altitudes.
+
+   That stripe is now reserved. It used to be shared with the evidence panel,
+   the related-learning box, the guided-path progress box, the homepage trust
+   note and the navigator recommendation: 537 striped panels site-wide of which
+   24 were an answer (4.5%), and on 255 pages carrying exactly two of them
+   neither was the answer (measured 2026-07-28). Everything except this panel
+   and the navigator's "start here" has given it up, so the token now means one
+   thing: this is the recommendation. */
+.markdown h2[id='short-answer'] + p {
+  max-width: 76ch;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--hub-border);
+  border-inline-start: 4px solid var(--ifm-color-primary);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+}
+
+/* A visibly deeper breath before local entry lists: the reader should feel
+   the page switch from advice to reference. The legacy selector keeps spacing
+   stable on pages not yet migrated to the landscape-first wording. */
+.markdown h2[id='local-entry-pages'],
+.markdown h2[id^='complete-catalog'] {
+  margin-top: 3rem;
+}
+
+/* Tables were the one content block that did not read as part of this site:
+   no outer border and 0px radius, on a page where every other block is a 6px
+   card with a --hub-border edge; centred bold headers over left-aligned cells,
+   which makes a column look misaligned; and no header band at all, so the
+   header row was distinguished only by weight. Measured 2026-08-28 on
+   /docs/learn, /docs/tools and /docs/opportunities — the only routes with
+   tables, and all three render identically, so one rule fixes all of them.
+
+   This is Primer's table: one border, one radius, left-aligned headers at
+   weight 600, and a surface band behind the header row. */
+.markdown table {
+  border-spacing: 0;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  overflow: hidden;
+}
+
+.markdown table th {
+  text-align: start;
+  font-weight: 600;
+  background: var(--hub-surface);
+}
+
+/* Wide tables used to be the scroll container themselves (`display: block;
+   overflow-x: auto`), which gave keyboard-only readers no way to reach the
+   clipped columns. src/theme/MDXComponents/Table measures this wrapper and
+   makes it a contextual, focusable region only while content overflows; the
+   table keeps `display: table` so its row and cell semantics remain intact. */
+.hub-table-scroll {
+  max-width: 100%;
+  margin-bottom: var(--ifm-spacing-vertical);
+  overflow-x: auto;
+}
+
+/* Keyboard and screen-reader users already learn that the region scrolls, from
+   the role/name the wrapper takes on. A sighted phone reader saw nothing: no
+   scrollbar (mobile overlay scrollbars appear only during a scroll) and a last
+   column that simply stops at the screen edge. One muted line, rendered by
+   Table.tsx only while the measured overflow is real. */
+.hub-table-scroll-hint {
+  margin: 0 0 0.35rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.hub-table-scroll > table {
+  display: table;
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 0;
+  overflow: visible;
+}
+
+/* On phones, `max-width: 100%` used to defeat the scroll wrapper for every
+   table: a 3-column comparison table at 375px was crushed into 9–12ch
+   columns of one-word lines. Tables with three or more columns now keep a
+   readable natural width and scroll sideways inside the focusable, labelled
+   region above. Two-column tables still fit the screen and are exempt.
+   Browsers without :has() simply keep the old squeezed layout.
+
+   That fix traded a readability problem for a reachability one. At 375px the
+   old `72vw` cap made every prose cell 270px, so a 4-column table needed
+   1,081px in a 343px window: 89 of 94 tables had a header entirely offscreen
+   and, worse, 21 tables exposed NO link at all, because the row's name sits in
+   column 1 and its destination in the last column (measured 2026-07-28). Two
+   changes, both inside this phone-only block, so 768px and 1440px — where the
+   same tables are already usable and the link is already visible — are
+   untouched:
+     1. the per-cell cap drops to min(24ch, 46vw): 173px at 375px, so the same
+        4-column table needs ~600px instead of 1,081px;
+     2. the row-identity column stays pinned while the remaining columns
+        scroll. Pinning both outside columns hid most of the middle column on
+        360px phones, so the destination column now travels with the content.
+   Sticky cells need their own opaque background and their own hairline:
+   a transparent cell would let the middle columns slide visibly underneath,
+   and `border-collapse: collapse` gives the border to the table rather than to
+   the cell, so it does not travel with a pinned column. Hence the two row
+   colours restated here — the same values the rows already render, restated
+   only inside this block so no table anywhere else gains an opaque fill — plus
+   a 1px inset rule. */
+@media (max-width: 767px) {
+  .hub-table-scroll > table:has(tr > :nth-child(3)) {
+    max-width: none;
+  }
+
+  .hub-table-scroll > table:has(tr > :nth-child(3)) tr {
+    background: var(--hub-page-bg);
+  }
+
+  .hub-table-scroll > table:has(tr > :nth-child(3)) tr:nth-child(2n),
+  .hub-table-scroll > table:has(tr > :nth-child(3)) thead tr {
+    background: var(--hub-surface);
+  }
+
+  .hub-table-scroll > table:has(tr > :nth-child(3)) th,
+  .hub-table-scroll > table:has(tr > :nth-child(3)) td {
+    max-width: min(24ch, 46vw);
+  }
+
+  .hub-table-scroll > table:has(tr > :nth-child(3)) th:first-child,
+  .hub-table-scroll > table:has(tr > :nth-child(3)) td:first-child {
+    position: sticky;
+    z-index: 1;
+    max-width: min(18ch, 34vw);
+    background: inherit;
+  }
+
+  .hub-table-scroll > table:has(tr > :nth-child(3)) th:first-child,
+  .hub-table-scroll > table:has(tr > :nth-child(3)) td:first-child {
+    inset-inline-start: 0;
+    box-shadow: inset -1px 0 0 var(--hub-border);
+  }
+}
+
+.markdown table th,
+.markdown table td {
+  border-color: var(--hub-border);
+}
+
+.markdown table tr:nth-child(2n) {
+  background: var(--hub-surface);
+}
+
+/* ---- Tables that stack on a narrow column (2026-09-24) ------------------
+   Every overview page answers "which one is for me?" with a table of three
+   columns: the need, where to go, and why. On a phone the third column — the
+   one that carries the decision — sat behind a sideways scroll: at 390px each
+   table was 492px wide in a 358px column, and at 360px 454px in 328px
+   (measured on all 20 chooser tables). The scroll region above made the
+   hidden columns reachable; it did not make them seen.
+
+   So a table of three or more columns (Table.tsx marks it .hub-table-stack)
+   becomes one bordered block per row when ITS column is narrower than 40rem:
+   the row's subject in bold, then each remaining cell under its column's
+   name. A container query, not a viewport query, because the same article
+   column is 358px on a phone and ~500px on a 1024px laptop with the sidebar
+   and contents open, and both are too narrow for three columns of prose.
+
+   The first body cell is a row header and every cell keeps an explicit table
+   role (Table.tsx), so a screen reader still meets a table with column and
+   row headers; the visible labels are CSS alt-text "" for the same reason.
+   Two-column tables fit and never stack. A table that must keep its grid —
+   one read down its columns — opts out by sitting in
+   <div className="hub-table-keep">. */
+.markdown table.hub-table-stack > tbody > tr > th {
+  background: inherit;
+  font-weight: 600;
+}
+
+:not(.hub-table-keep) > .hub-table-scroll:has(> table.hub-table-stack) {
+  container: hub-table / inline-size;
+}
+
+@container hub-table (max-width: 39.99rem) {
+  .hub-table-scroll > table.hub-table-stack[data-columns] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  /* The header row stays in the accessibility tree — it is what names each
+     column for a screen reader — and leaves the screen, where the labels
+     drawn on each cell replace it. */
+  .hub-table-scroll > table.hub-table-stack[data-columns] > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .hub-table-scroll > table.hub-table-stack[data-columns] > tbody {
+    display: block;
+  }
+
+  .hub-table-scroll > table.hub-table-stack[data-columns] > tbody > tr:nth-child(n) {
+    display: block;
+    margin: 0 0 0.4rem;
+    padding: 0.6rem 0.85rem 0.65rem;
+    border: 1px solid var(--hub-border);
+    border-radius: var(--ifm-global-radius);
+    background: var(--hub-page-bg);
+  }
+
+  .hub-table-scroll > table.hub-table-stack[data-columns] > tbody > tr:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Specificity (0,3,4) on purpose: it has to outrank the phone rules above
+     that pin the first column sticky and cap every cell at 24ch — both are
+     right for a scrolling grid and wrong for a stacked block. */
+  .hub-table-scroll > table.hub-table-stack[data-columns] > tbody > tr > :is(th, td) {
+    display: block;
+    position: static;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    text-align: start;
+  }
+
+  .hub-table-scroll > table.hub-table-stack[data-columns] > tbody > tr > th {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .hub-table-scroll > table.hub-table-stack[data-columns] > tbody > tr > td {
+    margin-top: 0.4rem;
+  }
+
+  .hub-table-scroll > table.hub-table-stack[data-columns] > tbody > tr > td[data-label]::before {
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    display: block;
+    color: var(--hub-muted-text);
+    font-size: var(--hub-text-sm);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  /* A column of short values (Table.tsx marks it data-inline: none over 32
+     characters) sits beside its labels — "Cost  Free", "Checked  2026-08-10" —
+     so a row of four facts is four lines, not eight. A column holding any
+     sentence keeps its label above and the full width. */
+  .hub-table-scroll > table.hub-table-stack[data-columns] > tbody > tr > td[data-inline] {
+    margin-top: 0.35rem;
+  }
+
+  /* inline-block on the text baseline, not a grid or a float: a cell can hold
+     a link AND text ("Colab for notebooks"), which a grid would split into
+     tracks, and a float would sit a smaller label above the value's line. */
+  .hub-table-scroll > table.hub-table-stack[data-columns] > tbody > tr > td[data-inline]::before {
+    display: inline-block;
+    width: max(6.5rem, 38%);
+    margin-inline-end: 0.75rem;
+    vertical-align: baseline;
+  }
+}
+
+.markdown code {
+  border: 1px solid var(--hub-border-muted);
+  border-radius: var(--ifm-global-radius);
+}
+
+.markdown pre {
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  box-shadow: none;
+}
+
+.markdown pre code {
+  border: 0;
+}
+
+/* Code blocks on touch screens (DOCS-3, 2026-10-25). theme-classic draws
+   Copy (and the wrap toggle) at opacity 0 until the pointer hovers: measured
+   0 on a 390px phone, so nothing said a block could be copied. Where there
+   is no hover they are always drawn, at a 44px target, on the block's own
+   background so they read as buttons over the code. */
+@media (hover: none), (max-width: 996px) {
+  .theme-code-block [class*='buttonGroup'] button {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    opacity: 1;
+  }
+
+  /* Drawn buttons cover what is under them, so commands and config keep room
+     at the end of their lines: scrolled fully right, the last characters of
+     `… 2>>receipts.log` and `MODEL_BASE_URL=…/v1` sat under the wrap and Copy
+     buttons, and a one-line `node --test model-client.test.mjs` read ".mj"
+     beside Copy (review of round 2). Copy alone needs 52px from the block's
+     edge; theme-classic adds the wrap toggle only when a block scrolls, and
+     the pair needs 100px. The reserve is part of the scroller's width, so
+     it is reached by scrolling and costs nothing on lines that fit. Wrapped
+     prose (below) keeps its float instead. */
+  .markdown .theme-code-block:not(.language-text, .language-markdown) pre > code {
+    padding-inline-end: calc(var(--ifm-pre-padding) + 3rem);
+  }
+
+  .markdown .theme-code-block:not(.language-text, .language-markdown):has([class*='buttonGroup'] button + button) pre > code {
+    padding-inline-end: calc(var(--ifm-pre-padding) + 6rem);
+  }
+}
+
+/* On a phone, prompts and expected output (```text, ```markdown) wrap: they
+   are sentences, and clipped mid-line they read as "Decide what f" (10 of 18
+   blocks on "Call one model safely" ran off the edge at 390px). Commands and
+   config keep one line per line and scroll, as a terminal shows them. The
+   float keeps the first lines clear of the always-drawn Copy button, which
+   sits 8px in from the block's top-right corner (pre padding 16px). */
+@media (max-width: 996px) {
+  .markdown .theme-code-block:is(.language-text, .language-markdown) code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .markdown .theme-code-block:is(.language-text, .language-markdown) code::before {
+    content: '';
+    float: right;
+    width: 2.6rem;
+    height: 2.4rem;
+  }
+}
+
+.alert {
+  border: 1px solid var(--hub-border);
+  border-inline-start-width: 4px;
+  border-radius: var(--ifm-global-radius);
+  box-shadow: none;
+}
+
+/* Generated category cards and previous/next links should resemble GitHub's
+   bordered list surfaces instead of floating cards. Spot-checked at Infima's
+   996px tablet breakpoint (2026-08-27): hub border/radius win; DocCard's
+   module still ships a resting + hover box-shadow — kill both, and drop the
+   shadow from the transition so hover is border-only. */
+.theme-doc-card-container {
+  border-color: var(--hub-border) !important;
+  border-radius: var(--ifm-global-radius) !important;
+  background: var(--ifm-background-surface-color);
+  box-shadow: none !important;
+  transition-property: border-color;
+}
+
+.theme-doc-card-container:hover,
+.theme-doc-card-container:focus-visible {
+  border-color: var(--ifm-color-primary) !important;
+  box-shadow: none !important;
+}
+
+.theme-doc-card-container:focus-within {
+  border-color: var(--ifm-color-primary) !important;
+  box-shadow: var(--hub-shadow-focus) !important;
+}
+
+.pagination-nav__link {
+  /* Grid items default to `min-width: auto`, so the prev/next cards could not
+     shrink below their longest word. At 200% text zoom on a 320px viewport that
+     pushed 397 routes 41px into horizontal document scrolling (SC 1.4.4,
+     measured 2026-07-28). Same failure, same fix, as the footer links above. */
+  min-width: 0;
+  min-height: 72px;
+  border-color: var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-surface-color);
+  box-shadow: none;
+}
+
+.pagination-nav__label,
+.pagination-nav__sublabel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Below ~500px two cards side by side leave each label a few characters wide.
+   One column keeps the titles readable and keeps the document from scrolling
+   sideways at 200% zoom. */
+@media (max-width: 500px) {
+  .pagination-nav {
+    grid-template-columns: 1fr;
+  }
+
+  /* Infima pins the next card to `grid-column: 2/3`, which would recreate a
+     second column implicitly. */
+  .pagination-nav__link--next {
+    grid-column: 1 / -1;
+  }
+}
+
+.pagination-nav__link:hover,
+.pagination-nav__link:focus-visible {
+  border-color: var(--ifm-color-primary);
+}
+
+.pagination-nav__link:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--hub-shadow-focus);
+}
+
+/* Strong, always-visible focus indicator for keyboard users.
+   Primary blue clears 3:1 against every surface above in both modes. */
+:focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Docusaurus fades heading permalinks in over 200ms. During that transition
+   the focused anchor has an outline in computed styles but opacity: 0, so a
+   fast keyboard user receives no visible focus signal. Keyboard focus is an
+   immediate state change; hover may keep the decorative fade. */
+.hash-link:focus-visible {
+  opacity: 1;
+  transition: none;
+}
+
+/* The one exception measured across 358 tab stops: the local-search plugin
+   styles its own input with a 2px outline, which outranks the rule above.
+   Restated here at the site's width. */
+.navbar .navbar__search-input:focus,
+.navbar .navbar__search-input:focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* The local-search shortcut hint ships as #bec3c9 on #ebedf0 in light mode
+   (1.51:1). Use the page text colour on the same opaque key background:
+   13.47:1 light and 7.68:1 dark in the production browser. */
+.navbar__search kbd {
+  color: var(--ifm-font-color-base);
+}
+
+/* One shared target size for tertiary navigation links. Measured 2026-07-28
+   these render 17–18px tall — "Explore" on 426 routes, "Edit this page" on 413,
+   the update author on 12, "Read more" on 6 —
+   against the 44px contract the site states for itself.
+
+   Padding on the inline box, not min-height on a flex box. Vertical padding on
+   an inline element enlarges its border box — which is what a pointer hits and
+   what getBoundingClientRect reports — without entering the line-height
+   calculation, so five link styles gain a 44px target and not one page gets
+   taller. The type size does not change either. */
+/* The primary CTA and the site-search button sat side by side in dark mode
+   with two different text colours: the search button honours --hub-on-primary
+   (#0d1117, 6.11:1 on #4493f8), while .button--primary never reads the token
+   and fell through to Infima's automatic contrast fallback, #000000 (6.77:1).
+   Both clear 4.5:1, so this is a consistency defect rather than an
+   accessibility one — but "Find my starting point" on the homepage and "Open
+   the landscape map" on /materials are the two loudest controls on the site,
+   and they should not disagree with the button beside them. Measured
+   2026-08-28.
+
+   Not addressed here, and worth a decision: light mode is white-on-#0969da
+   while dark is near-black-on-#4493f8, so the most important call to action
+   flips its text from white to black between themes. Fixing that means moving
+   the dark primary itself, which touches links, focus rings and every accent
+   on the site — too broad to change without seeing it. */
+.button--primary {
+  color: var(--hub-on-primary);
+}
+
+/* Updates list: stop an entry title shouting over the page's own name.
+
+   NOT fixed here, and worth recording: the page h1 sits at x=16 while the
+   entry column sits at x=336, because the header renders outside the row that
+   holds the sidebar. Moving the header into that column aligns them — and
+   pushes the h1 after the sidebar's h3 headings, so the page then opens with
+   an h2 and heading-order fails. Tried 2026-08-28 and reverted. The h1 at
+   x=16 also matches every other top-level page, so the misalignment is the
+   lesser defect of the two. A real fix reorders the DOM (content column
+   first, sidebar placed left with CSS order) rather than moving the header.
+   Stock Docusaurus gives every blog post title `font-size: 3rem`
+   (theme-classic BlogPostItem/Header/Title/styles.module.css). On /updates
+   that made each entry h2 render at 48px in link blue while the page h1 sat
+   at 32px black — the subordinate heading 1.5x the size of the one above it,
+   and the loudest thing on the page was a post title. Measured 2026-08-28.
+
+   An h2 must not outrank its h1. 24px keeps the list scannable and leaves the
+   page title as the largest thing on the page; the link colour moves to
+   :hover so the heading reads as a heading first. */
+.blog-list-page article header h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.blog-list-page article header h2 a {
+  color: var(--ifm-heading-color);
+  text-decoration: none;
+}
+
+.blog-list-page article header h2 a:hover,
+.blog-list-page article header h2 a:focus-visible {
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+}
+
+.hub-tap-target,
+.navbar__link,
+.theme-edit-this-page,
+.avatar__name a,
+.blog-list-page article footer > div > a {
+  padding-block: 0.85rem;
+}
+
+/* Vertical padding on an inline box overflows its line without reserving room,
+   so the enlarged "Edit this page" target ran 6–9px into the pagination card
+   below it. The card paints later, so that sliver activated "Previous" instead
+   — a tap target that does the wrong thing is worse than one that is too small.
+   Reserve the overflow on the block that follows. Measured 2026-07-28. */
+.pagination-nav {
+  margin-block-start: 1.2rem;
+}
+
+/* Links inside content must not rely on color alone (WCAG 1.4.1 / G183):
+   underline links in markdown content. Nav/footer landmarks are exempt. */
+.markdown a {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+/* The rule above covers docs prose, but the custom React pages in src/pages/
+   are not inside .markdown, so a link written in a paragraph there lost the
+   underline and became color-only. Measured 2026-07-29 on /language-navigator
+   in dark mode: link #4493f8 against surrounding text #e6edf3 is 2.62:1, under
+   the 3:1 that SC 1.4.1 requires when color is the only difference. axe found
+   one instance; five custom pages have paragraph links, so this is a class of
+   defect and not one link.
+
+   Scoped to `p > a` inside main: that is exactly a link sitting in a text
+   block. Nav, footer, cards and buttons are untouched, and .hash-link is
+   excluded because its text is a zero-width character with nothing to
+   underline. */
+main p > a:not(.hash-link) {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+/* Syntax colors for the LIGHT code theme (prismThemes.github, set in
+   docusaurus.config.ts). Measured against the theme's own #f6f8fa code
+   background, six of its token colors fail SC 1.4.3 (4.5:1) — worst is the
+   comment at 2.71:1, i.e. the explanatory lines inside teaching examples are
+   the least readable text on the page. The hues are kept; each is darkened to
+   the smallest value that clears AA:
+     comment  #999988 -> #6a6a5e  (2.71 -> 5.14)
+     string   #e3116c -> #d10f63  (4.32 -> 4.98)
+     entity   #36acaa -> #157c7a  (2.58 -> 4.70)
+     atrule   #00a4db -> #0072a3  (2.69 -> 5.01)
+     function #d73a49 -> #ce2233  (4.30 -> 5.06)
+   prism-react-renderer writes token colors as inline styles, so !important is
+   the only way to override them from a stylesheet. The dark theme (vsDark)
+   measured clean and is left untouched. */
+html:not([data-theme='dark']) .token.comment,
+html:not([data-theme='dark']) .token.prolog,
+html:not([data-theme='dark']) .token.doctype,
+html:not([data-theme='dark']) .token.cdata {
+  color: #6a6a5e !important;
+}
+
+html:not([data-theme='dark']) .token.string,
+html:not([data-theme='dark']) .token.attr-value {
+  color: #d10f63 !important;
+}
+
+html:not([data-theme='dark']) .token.entity,
+html:not([data-theme='dark']) .token.url,
+html:not([data-theme='dark']) .token.symbol,
+html:not([data-theme='dark']) .token.number,
+html:not([data-theme='dark']) .token.boolean,
+html:not([data-theme='dark']) .token.variable,
+html:not([data-theme='dark']) .token.constant,
+html:not([data-theme='dark']) .token.property,
+html:not([data-theme='dark']) .token.regex,
+html:not([data-theme='dark']) .token.inserted {
+  color: #157c7a !important;
+}
+
+html:not([data-theme='dark']) .token.atrule,
+html:not([data-theme='dark']) .token.attr-name {
+  color: #0072a3 !important;
+}
+
+html:not([data-theme='dark']) .token.function,
+html:not([data-theme='dark']) .token.deleted {
+  color: #ce2233 !important;
+}
+
+/* Last, so a token carrying several types (for example
+   `token doctype punctuation`) keeps the plain color it renders today —
+   prism-react-renderer lets the last type win, and this mirrors that. */
+html:not([data-theme='dark']) .token.punctuation,
+html:not([data-theme='dark']) .token.operator {
+  color: #393a34 !important;
+}
+
+/* Stock Docusaurus renders the mobile sidebar dismiss button at 21x21 CSS px.
+   Every other control on this site is at least 44px, and this one is on the
+   device class the hub optimizes for. */
+.navbar__toggle,
+.navbar-sidebar__close,
+.navbar-sidebar button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.navbar-sidebar .menu__link,
+.navbar-sidebar__back {
+  min-height: 44px;
+}
+
+.navbar-sidebar__backdrop {
+  cursor: pointer;
+}
+
+/* Respect users who prefer reduced motion. Infima already disables its
+   theme transitions through --ifm-transition-fast/slow. A positive universal
+   duration would create transitions on otherwise static inherited text;
+   leave Docusaurus's explicit collapsible-height lifecycle intact. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Never let images overflow small screens. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Lesson figures are editorial pauses, not edge-to-edge banners. A height cap
+   keeps portrait comics readable without letting them dominate wide screens. */
+.theme-doc-markdown > p > img {
+  display: block;
+  width: auto;
+  max-height: 46rem;
+  margin: 1.5rem auto;
+}
+
+/* The comics are white paper, about 590x740px in a doc column: in dark mode
+   the brightest object on the page by far, a glare panel on #0d1117. Dimmed
+   to about #dbdbdb, the black line art still measures 15.17:1 on it and the
+   page stops flaring. The radius softens the paper's edge, which on a dark
+   page is the one hard line left. `.hub-comic` is the same drawing outside a
+   doc page (src/components/Comic).
+
+   Selected as the lesson figures above are, not by folder: the build emits a
+   markdown image as /assets/images/<name>-<hash>.webp, so a src selector on
+   /img/figures/ matches nothing in production. Today the thirteen comics are
+   the only images in docs/ (2026-10-17). */
+.theme-doc-markdown > p > img,
+.hub-comic {
+  border-radius: var(--hub-radius-md);
+}
+
+[data-theme='dark'] .theme-doc-markdown > p > img,
+[data-theme='dark'] .hub-comic {
+  filter: brightness(0.86);
+}
+
+/* A comic outside a doc page — the home hero, the empty search page, the
+   404 — framed as one kind of card: the drawing, then its caption as text.
+   Each drawing ends in a hand-lettered caption box, and at the 200–300px
+   these frames allow that lettering is 8–9px tall, under the 12px floor
+   this site sets for any text (scripts/test-type-scale.mjs). So each page
+   crops the lettered box off and the caption is set here instead, where it
+   can be read, zoomed and translated. The frame rounds the corners, so the
+   drawing inside it does not. */
+.hub-comic-frame {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-lg);
+  background: var(--hub-card-bg);
+  box-shadow: var(--hub-shadow-card);
+}
+
+.hub-comic-frame picture {
+  display: block;
+}
+
+.hub-comic-frame .hub-comic {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+/* In dark mode a framed comic is drawn in light line on the dark card
+   (2026-10-27, SITE-REVIEW item 24): dimmed white paper was still the
+   brightest object on the homepage. The same drawing, inverted and turned
+   back to its own hues (the blue light behind the door stays blue), so it
+   reads as the cards around it do. Only these three frames (the home hero,
+   the empty search page, the 404), whose drawings carry no meaning in black:
+   the lesson comics above stay dimmed, because inverting them would turn
+   their dark figures (the attacker in the security comic) light. */
+[data-theme='dark'] .hub-comic-frame .hub-comic {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+
+.hub-comic-frame > figcaption {
+  padding: 0.4rem var(--hub-space-3);
+  border-top: 1px solid var(--hub-border);
+  background: var(--hub-welcome-surface);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Prose measure. The article column is 823px at 1440, which is 84ch of body
+   text (measured 2026-07-28) — above the 45–75ch comfort band, on the longest
+   pages the site has. The system already knows the right number: the Short
+   answer panel above caps at 76ch. Paragraphs and lists only. Narrowing the
+   column itself would narrow the tables with it and make the phone clipping
+   above worse at 768px; the figure paragraphs keep the full column. */
+.theme-doc-markdown > p,
+.theme-doc-markdown > ul,
+.theme-doc-markdown > ol {
+  max-width: 76ch;
+}
+
+.theme-doc-markdown > p:has(img) {
+  max-width: none;
+}
+
+/* The stock local-search input, the collapsible page outline and the colour
+   mode toggle render 32–33px tall. They are primary controls at every width,
+   not only on phones, so the site's 44px touch-target contract applies at
+   every width too. Match MaterialSearch / SearchPage control chrome so the
+   navbar field is not a leftover Infima gray wash. */
+/* Conservative geometry before SearchBar measures its focused anchor. Reserve
+   the strip's maximum share until its actual wrapping height is available. */
+.navbar__search {
+  --hub-search-available-height: max(0px, calc(100dvh - var(--ifm-navbar-height)));
+  --hub-search-actions-height: max(0px, calc((var(--hub-search-available-height) - 1.5rem) / 2));
+}
+
+.navbar__search-input {
+  min-height: var(--hub-search-height);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+}
+
+.navbar__search-input::placeholder {
+  color: var(--hub-muted-text);
+}
+
+/* On a narrow laptop the seven subjects need the bar (2026-11-11). From
+   997px to 1199px the field rests as the icon button a phone shows, so the
+   bar is one row at ordinary text even in a wide system face; with focus it
+   opens leftwards over the bar's end, in place: the negative margin gives
+   back exactly the width it gains, so nothing beside it moves. The two
+   change in the same frame (no width transition, which let the bar wrap for
+   its 200ms); the opening is drawn by unclipping the field instead. */
+@media (min-width: 997px) and (max-width: 1199px) {
+  /* Seven links in Verdana are 55px wider than in the system face and broke
+     the bar at 997px even with the field at rest: the links stand a little
+     closer here (4px between, 6px inside, for 8 and 8). */
+  .navbar > .navbar__inner {
+    column-gap: 4px;
+  }
+
+  .navbar > .navbar__inner .navbar__link {
+    padding-inline: 6px;
+  }
+
+  /* `.navbar .navbar__search`: the search package gives its box a 16px left
+     margin with one class, and which of two one-class rules wins is the
+     bundle's order. As a button it stands 12px from the theme toggle (its
+     wrapper's padding), not 28. */
+  .navbar .navbar__search {
+    --hub-search-rest: max(2rem, 46px);
+    /* 15rem, less what the viewport lacks of 1050px: at 997px a 15rem field
+       covered the end of "Landscape" (17px; review 2, 2026-11-12), so the
+       open field narrows with the bar and stays clear of the last link
+       (23px at 997px). Never under 12.5rem, which still shows a two-word
+       query and its ✕. */
+    --hub-search-open: max(12.5rem, calc(15rem - max(0px, 1050px - 100vw)));
+    position: relative;
+    z-index: 1;
+    margin-inline-start: 0;
+  }
+
+  .navbar .navbar__search .navbar__search-input {
+    width: var(--hub-search-rest);
+    transition: none;
+  }
+
+  .navbar .navbar__search:not(:focus-within) .navbar__search-input {
+    padding-inline-end: 0.5rem;
+    cursor: pointer;
+  }
+
+  /* An icon button at rest: no sliver of placeholder or query beside the
+     magnifier at enlarged text (search review 2, 2026-11-12). */
+  .navbar .navbar__search:not(:focus-within) .navbar__search-input,
+  .navbar .navbar__search:not(:focus-within) .navbar__search-input::placeholder {
+    color: transparent;
+  }
+
+  /* The shortcut keys and the ✕ belong to the open field. */
+  .navbar .navbar__search:not(:focus-within) :is(kbd, button) {
+    display: none;
+  }
+
+  .navbar .navbar__search:focus-within {
+    margin-inline-start: calc(var(--hub-search-rest) - var(--hub-search-open));
+  }
+
+  .navbar .navbar__search:focus-within .navbar__search-input {
+    width: var(--hub-search-open);
+    animation: hub-search-open 160ms ease-out;
+  }
+}
+
+@keyframes hub-search-open {
+  from {
+    clip-path: inset(0 0 0 calc(100% - var(--hub-search-rest)));
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .navbar__search .navbar__search-input {
+    animation: none;
+  }
+}
+
+.theme-doc-toc-mobile button,
+.navbar .clean-btn {
+  min-height: 44px;
+}
+
+.navbar .clean-btn {
+  min-width: 44px;
+}
+
+/* ...but the colour-mode toggle ships inside a wrapper div pinned to a fixed
+   2rem box, and its button is width:100%; height:100% of that. The minimums
+   above therefore grew the button out of its wrapper rightward and downward
+   only. Measured on the live site at 1440px: the wrapper's centre sat at
+   y=34.4, level with every navbar link (34.3) and the search field (34.4),
+   while the button's centre sat at (+6, +6) from it — so the icon rendered
+   six pixels right of and below the line everything else in the bar sits on.
+   Grow the wrapper to the size its button already is, and the box centres
+   itself again. 44px matches the search field beside it exactly. */
+.navbar [class*='colorModeToggle'] {
+  width: 44px;
+  height: 44px;
+}
+
+/* While the phone search box is open the site's name steps aside, the logo
+   staying: the restored logo pushed "AI Coding for All" right, and the open
+   field (9rem, src/theme/SearchBar) ran over it — "AI Coding fo" at 360px,
+   touching at 390 (icons judge D10, visual judge D8). It comes back when the
+   box closes. */
+@media (max-width: 576px) {
+  .navbar:has(.navbar__search :focus) .navbar__title {
+    display: none;
+  }
+}
+
+@media (max-width: 996px) {
+  /* The theme absolutely positions Search over the brand's flex space.
+     Give it real space so enlarged text is ellipsized before the control,
+     rather than painted underneath it. The empty-wrapper rule still applies. */
+  .navbar__items--right > div:has(> .navbar__search) {
+    position: static;
+  }
+
+  .navbar__search-input {
+    /* Keep the focused field clear of the 44px menu, 2rem logo, their two
+       half-rem gaps and Search's existing 16px margin, even at 200% text. */
+    max-width: calc(100vw - var(--ifm-navbar-padding-horizontal) * 2 - 44px - 3rem - 16px);
+  }
+
+  .navbar__brand {
+    margin-inline-end: auto;
+  }
+
+  .menu__link {
+    min-height: 44px;
+  }
+}
+
+/* Mermaid edge labels. `themeVariables` in docusaurus.config.ts is one global
+   object with no light/dark split, so the previous `edgeLabelBackground`
+   (measured on the dark theme, correct there) also painted a near-black chip
+   behind Mermaid's own #333333 label text in light mode: 1.04:1 on all 31
+   labels, and 62 of the site's 68 axe violations across 852 page-variants
+   (measured 2026-07-28). The config override is gone; the chip is now the page
+   colour in each mode, which is the one value that is always behind a diagram.
+   `!important` because Mermaid compiles its theme into a <style> inside each
+   SVG, namespaced by that SVG's id — an id selector no stylesheet rule can
+   outrank. The labels on the arrows are content, not decoration. */
+.docusaurus-mermaid-container .edgeLabel,
+.docusaurus-mermaid-container .edgeLabel p,
+.docusaurus-mermaid-container .labelBkg {
+  background-color: var(--hub-page-bg) !important;
+}
+
+/* Wide Mermaid diagrams: scroll, do not shrink below legibility.
+   theme-mermaid's own `.container > svg {max-width: 100%}` scales the whole
+   drawing down to the column, so a 1748px diagram in a 513px column rendered
+   its labels at roughly 4px (measured in a browser, 2026-08-13). Overriding
+   the width lets each diagram take its natural size; narrow ones are
+   unaffected and never scroll, wide ones overflow into this container.
+   `!important` is needed because the upstream rule targets the same element
+   and mermaid also writes an inline max-width onto the svg it generates. */
+/* ---- Mermaid: bring diagrams into the site's palette --------------------
+   Diagrams rendered in Mermaid's own `neutral`/`dark` schemes, so the flagship
+   guided-path page carried five colours that appear in no other component:
+   #eeeeee fills, #999999 strokes and #000000 labels in light; #1f2020,
+   #cccccc and two different label colours in dark. Square corners, too, on a
+   site where every other box is 6px. Measured 2026-08-28.
+
+   The config block above explains why themeVariables is NOT the fix:
+   Docusaurus hands one options object to both themes, so a hand-tuned light
+   palette leaks into dark and the edge labels vanish on a near-black page.
+   That constraint does not apply here. CSS custom properties are already
+   per-theme, so the same rules resolve to the right colour in each scheme and
+   the dark-mode failure cannot recur.
+
+   Only fills, strokes and radius are set. Text colour is left to Mermaid,
+   whose own label colours were measured at 12.6:1 on white and 11.8:1 on the
+   dark page — both comfortably above 4.5:1, and neither is worth risking for
+   tidiness. */
+.mermaid-scroll svg .node rect,
+.mermaid-scroll svg .node polygon,
+.mermaid-scroll svg .cluster rect {
+  fill: var(--hub-surface);
+  stroke: var(--hub-border);
+  rx: 6px;
+  ry: 6px;
+}
+
+.mermaid-scroll svg .edgePath .path,
+.mermaid-scroll svg .flowchart-link {
+  stroke: var(--hub-muted-text);
+}
+
+.mermaid-scroll svg .edgeLabel {
+  background-color: var(--hub-page-bg);
+  fill: var(--hub-page-bg);
+}
+
+.mermaid-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* Keep the horizontal scrollbar inside this box rather than the page. */
+  max-width: 100%;
+}
+
+.mermaid-scroll .docusaurus-mermaid-container > svg,
+.mermaid-scroll > div > svg {
+  max-width: none !important;
+  width: auto;
+  height: auto;
+}
+
+/* The scroll region is a focus stop, so it needs a visible ring like every
+   other one on the site. */
+.mermaid-scroll:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* The skip link needs <main> to stay focusable (src/theme/SkipToContent keeps
+   the tabindex Docusaurus removes), and a side effect is that clicking
+   anywhere in the page body can focus it. Keyboard focus must stay visible;
+   a mouse click must not paint a ring around the whole page. */
+main:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Mermaid overflow affordances — the same shape as .hub-table-scroll-hint,
+   because it is the same problem: a wide thing clipped at the screen edge with
+   no scrollbar to say so. Rendered only when the measured overflow is real. */
+.mermaid-scroll-hint {
+  margin: 0 0 0.35rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.mermaid-scroll-text {
+  margin: 0 0 var(--ifm-spacing-vertical);
+  font-size: var(--hub-text-sm);
+}
+
+.mermaid-scroll-text summary {
+  cursor: pointer;
+  color: var(--hub-muted-text);
+}
+
+.mermaid-scroll-text p {
+  margin: 0.5rem 0 0;
+}
+
+/* The words a search brought the reader for, marked on the page it opened
+   (SearchBar marks them from ?_highlight=): the results page's quiet tint,
+   where the browser's own yellow shouted over a page of two dozen marks. */
+article mark[data-markjs] {
+  padding: 0 0.08em;
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-highlight-bg);
+  color: var(--hub-highlight-ink, inherit);
+}

@@ -1,0 +1,768 @@
+{
+  "key": "code-review",
+  "label": "Code review",
+  "group": "engineering-jobs",
+  "items": [
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/quality/coderabbit",
+      "landmark": "Reviews changes with bounded free use; public open-source repositories have a separate rate-limited Team-feature route.",
+      "links": {
+        "documentation": "https://docs.coderabbit.ai/",
+        "pricing": "https://docs.coderabbit.ai/management/plans",
+        "privacy": "https://www.coderabbit.ai/privacy-policy",
+        "security": "https://trust.coderabbit.ai/"
+      },
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "linksChecked": "2026-08-12",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "track": "hosted-review-agents",
+      "recommendedFor": "Solo developers who want a second reader on every pull request",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/quality/qodo",
+      "links": {
+        "documentation": "https://docs.qodo.ai/",
+        "pricing": "https://www.qodo.ai/pricing/",
+        "security": "https://trust.qodo.ai/",
+        "privacy": "https://www.qodo.ai/privacy-policy/"
+      },
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "linksChecked": "2026-08-12",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "track": "hosted-review-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "baz",
+      "name": "Baz",
+      "homepage": "https://baz.ai/",
+      "summary": "Proprietary engineering-review platform for plans, code, security and merge readiness, billed by active-developer seats plus metered agent work.",
+      "cost": "paid",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://baz.ai/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://baz.ai/",
+        "pricing": "https://baz.ai/pricing",
+        "privacy": "https://baz.ai/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Pro includes standard AI code review and custom reviewers for each active developer seat.",
+          "url": "https://baz.ai/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Fixer, Advanced Security, Spec Reviewer and AI SRE consume metered Engineering Work Credits with configurable limits.",
+          "url": "https://baz.ai/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Cloud use connects repositories; private or self-hosted enterprise deployment requires customer infrastructure and sales terms.",
+          "url": "https://baz.ai/enterprise",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "hosted-review-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "bito",
+      "name": "Bito",
+      "homepage": "https://bito.ai/",
+      "summary": "Hosted AI code-review and code-understanding service for pull requests, repositories and architecture analysis across common source-control platforms.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://docs.bito.ai/help/billing-and-plans/overview",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "pricing": "https://bito.ai/pricing/",
+        "documentation": "https://docs.bito.ai/",
+        "security": "https://bito.ai/enterprise/security/",
+        "privacy": "https://bito.ai/privacy-policy/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "skills": [
+        "ai-assisted-code-review",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Create an account and connect a supported GitHub, GitLab or Bitbucket repository; organizational installation rights may be required.",
+          "url": "https://docs.bito.ai/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Install the code-review agent, choose repositories and review settings, then treat generated comments as proposed changes.",
+          "url": "https://docs.bito.ai/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Free supports individual and hobbyist use including AI pull-request summaries; paid Team, Professional and Enterprise add capabilities.",
+          "url": "https://docs.bito.ai/help/billing-and-plans/overview",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Hosted analysis does not include repository hosting, CI capacity, general model credits or a security guarantee.",
+          "url": "https://bito.ai/pricing/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users must authorize source-control access and preserve branch protection, tests and human approval.",
+          "url": "https://docs.bito.ai/",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "hosted-review-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "codeant-ai",
+      "name": "CodeAnt AI",
+      "homepage": "https://www.codeant.ai",
+      "summary": "Hosted and enterprise-deployable agents for pull-request review, code quality, SAST, secrets, dependency, infrastructure and cloud-security analysis.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://codeant.ai/pricing",
+        "checked": "2026-08-12"
+      },
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.codeant.ai/",
+        "pricing": "https://codeant.ai/pricing",
+        "privacy": "https://www.codeant.ai/privacy-policy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "testing-with-ai",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The trial is available to new accounts; open-source and startup discounts are advertised, but public pages do not define durable eligibility or approval terms.",
+          "url": "https://codeant.ai/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Create an account and connect a supported SCM, IDE, CLI or CI workflow; enterprise on-premise or VPC deployment requires sales contact and a custom agreement.",
+          "url": "https://docs.codeant.ai/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "The 14-day trial includes 100 PR reviews and premium features; paid plans add unlimited reviews or separately scoped security, quality and pentest capabilities.",
+          "url": "https://codeant.ai/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Agentic CLI review reads diffs, full files and repository context, can search related files, and needs credentials and permissions appropriate to the selected integration.",
+          "url": "https://docs.codeant.ai/cli/review",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Premium AI code review is advertised at US$24 per user monthly; enterprise terms, on-premise controls, pentest unlocks and other product pricing are separate.",
+          "url": "https://codeant.ai/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "region",
+          "value": "No exhaustive public country matrix is published; hosted service, SCM, model-provider, payment and export availability can still constrain use.",
+          "url": "https://www.codeant.ai/terms-and-conditions",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "hosted-review-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "cubic",
+      "name": "Cubic",
+      "homepage": "https://www.cubic.dev",
+      "summary": "Hosted GitHub code-review agent with repository context, customizable agents, bounded Starter use and automatic free public-repository access.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.cubic.dev/pricing-plans",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.cubic.dev/ai-review/introduction",
+        "pricing": "https://www.cubic.dev/pricing-plans",
+        "privacy": "https://www.cubic.dev/privacy"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "skills": [
+        "ai-assisted-code-review",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Starter provides 20 AI reviews monthly across a GitHub organization; public repositories are automatically free without a separate application.",
+          "url": "https://www.cubic.dev/pricing-plans",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Sign in with GitHub, install the Cubic application and choose repositories. The attached academic sign-in shell publishes no separate program terms and is not catalogued as a benefit.",
+          "url": "https://docs.cubic.dev/ai-review/introduction",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Cubic reviews pull requests, supplies custom agents, repository context, wikis and analytics; paid plans increase reviewed-line and scan capacity.",
+          "url": "https://www.cubic.dev/pricing-plans",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Cubic says code is processed in isolated short-lived sandboxes, deleted after review and not used for model training; generated findings remain advisory.",
+          "url": "https://docs.cubic.dev/account/privacy-security",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "hosted-review-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "greptile",
+      "name": "Greptile",
+      "homepage": "https://www.greptile.com/",
+      "summary": "AI code-review service with a free single-developer monthly credit pool, paid overage, repository integrations and enterprise self-hosting.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.greptile.com/pricing",
+        "checked": "2026-08-10"
+      },
+      "openness": "proprietary",
+      "modelOpenness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "lifecycleNote": "Starter launched June 29, 2026 and TREX entered beta June 15, 2026; credit costs, model behavior and plan limits can change.",
+      "links": {
+        "documentation": "https://www.greptile.com/docs/introduction",
+        "pricing": "https://www.greptile.com/pricing",
+        "security": "https://www.greptile.com/security",
+        "privacy": "https://www.greptile.com/security/privacy",
+        "changelog": "https://www.greptile.com/changelog",
+        "community": "https://discord.gg/dWaGnuFyJA"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "collaborating-with-ai-and-humans"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Starter is for one active developer. Separate free access for qualified noncommercial MIT or Apache open-source projects and a startup discount require review.",
+          "url": "https://www.greptile.com/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Create an account and authorize the GitHub or GitLab integration for selected repositories; enterprise self-hosting is sales-gated.",
+          "url": "https://www.greptile.com/docs/introduction",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Starter lists unlimited repositories and 50 credits monthly; a standard review costs one credit and a TREX review costs three.",
+          "url": "https://www.greptile.com/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Hosted review needs repository access and internet connectivity. Self-hosting requires customer Postgres, Redis, LLM access and operating infrastructure.",
+          "url": "https://www.greptile.com/docs/security/selfhost",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Cloud source and embeddings are stored encrypted until access is revoked; deidentified data may improve models unless opted out, while hard deletion and backup deletion have different windows.",
+          "url": "https://www.greptile.com/security",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Starter is standing. TREX remains beta; separate open-source and startup discounts can be changed or withdrawn and publish no guaranteed renewal.",
+          "url": "https://www.greptile.com/changelog",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Greptile cloud data is US-hosted with cross-border processing described in its privacy notice; self-host location and provider terms are customer-controlled.",
+          "url": "https://www.greptile.com/security/privacy",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "hosted-review-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "sourcery",
+      "name": "Sourcery",
+      "homepage": "https://sourcery.ai/",
+      "summary": "Hosted AI code-review and security-scanning service for pull requests and IDE workflows across GitHub and GitLab.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.sourcery.ai/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.sourcery.ai/",
+        "pricing": "https://www.sourcery.ai/pricing",
+        "privacy": "https://www.sourcery.ai/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Public open-source repositories receive free Pro review features with limited scheduled security scans.",
+          "url": "https://www.sourcery.ai/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users create an account and connect GitHub, GitLab or an IDE integration.",
+          "url": "https://docs.sourcery.ai/Getting-Started/Setting-Up-Your-Account/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Private-repository review becomes paid after the trial and routes code through Sourcery and third-party LLM providers.",
+          "url": "https://www.sourcery.ai/pricing",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "hosted-review-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "kodus",
+      "name": "Kodus",
+      "homepage": "https://kodus.io/",
+      "summary": "AGPL-3.0 pull-request review agent for GitHub, GitLab and Bitbucket, self-hosted with your own model keys, plus a paid cloud plan.",
+      "cost": "freemium",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://kodus.io/pricing",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "AGPL-3.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://docs.kodus.io/",
+        "pricing": "https://kodus.io/pricing",
+        "repository": "https://github.com/kodustech/kodus-ai"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Community plan is listed as free, self-hosted or hosted by Kodus, with unlimited pull requests using your own API key, up to 10 Kody Rules, 3 active plugins and Discord support.",
+          "url": "https://kodus.io/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Self-host with Docker Compose or Helm following the docs, or sign up for the hosted plan, then connect a GitHub, GitLab, Bitbucket or Azure Repos repository and supply a model key.",
+          "url": "https://docs.kodus.io/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The Kody agent reviews pull requests, flags security risks and posts concrete fixes inline, and works with Claude, GPT, Gemini, Llama or any OpenAI-compatible endpoint at the provider's own list price.",
+          "url": "https://kodus.io/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply repository admin rights to install the integration, an LLM provider key and its token spend, and their own infrastructure if self-hosting with Docker Compose or Helm.",
+          "url": "https://kodus.io/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Files marked enterprise edition, meaning .ee. in the filename or ee/ in the path, sit under a separate commercial licence rather than AGPL-3.0. The Teams plan is $10 per developer per month plus token costs after a 14-day trial.",
+          "url": "https://github.com/kodustech/kodus-ai/blob/main/license.md",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "hosted-review-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "pr-agent-community",
+      "name": "PR-Agent",
+      "homepage": "https://github.com/The-PR-Agent/pr-agent",
+      "summary": "Community-owned MIT pull-request review agent for self-hosting across GitHub, GitLab, Bitbucket, Azure DevOps and Gitea.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/The-PR-Agent/pr-agent",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "ai-agents"
+      ],
+      "track": "hosted-review-agents",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/The-PR-Agent/pr-agent",
+        "documentation": "https://docs.pr-agent.ai/"
+      },
+      "linksChecked": "2026-09-20",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "MIT-licensed and self-hosted; users supply their own model API key (export OPENAI_KEY=your_key_here), and the README says that if you host PR-Agent with your OpenAI API key, it is between you and OpenAI.",
+          "url": "https://github.com/The-PR-Agent/pr-agent",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "The project is separate from Qodo's commercial offering, community-owned in the PR-Agent organisation and in the process of donation to an open-source foundation.",
+          "url": "https://github.com/The-PR-Agent/pr-agent",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "application",
+          "value": "Runs as a CLI, GitHub Action, container or webhook across five git hosts and supports OpenAI, Anthropic, Google, DeepSeek, Mistral and LiteLLM-compatible model routes.",
+          "url": "https://github.com/The-PR-Agent/pr-agent",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "difftastic",
+      "name": "Difftastic",
+      "homepage": "https://difftastic.wilfred.me.uk/",
+      "summary": "MIT structural diff tool that parses 30-plus languages with tree-sitter, so reformatted code shows what actually changed rather than which lines moved.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://difftastic.wilfred.me.uk/",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://difftastic.wilfred.me.uk/",
+        "repository": "https://github.com/Wilfred/difftastic"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "git-and-version-control"
+      ],
+      "track": "review-workflow-tools",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 25924,
+        "evidence": {
+          "url": "https://github.com/Wilfred/difftastic",
+          "checked": "2026-09-23"
+        }
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Compares files by syntax, not line by line, so reformatting or re-indenting around an unchanged expression is not shown as a change. The manual is in English and Chinese.",
+          "url": "https://difftastic.wilfred.me.uk/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Works as a git difftool or external diff. Output is for people only, not patches you can apply, and the README warns it scales poorly and can use a lot of memory on files with very many changes.",
+          "url": "https://github.com/Wilfred/difftastic",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "graphite",
+      "name": "Graphite",
+      "homepage": "https://graphite.com/",
+      "summary": "GitHub-based code review service built around stacked pull requests, with a gt CLI and limited AI reviews on the free Hobby plan; Cursor agreed to acquire it.",
+      "cost": "freemium",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://graphite.com/pricing",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "pricing": "https://graphite.com/pricing",
+        "documentation": "https://graphite.com/docs/get-started"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "git-and-version-control"
+      ],
+      "track": "review-workflow-tools",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The gt CLI splits large work into small, dependent pull requests (a stack) that reviewers can read one at a time, which suits the size of change an agent tends to produce.",
+          "url": "https://graphite.com/docs/get-started",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Hobby is free for personal-account repos, with the stacking CLI and limited AI reviews and chat; GitHub organisation repos need Starter at $20 per user a month billed annually. Team is $40; Enterprise is custom.",
+          "url": "https://graphite.com/pricing",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Built on GitHub's APIs and signs in with GitHub; no GitLab support is described.",
+          "url": "https://graphite.com/docs/get-started",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "The homepage offers a free first 30 days with no credit card required.",
+          "url": "https://graphite.com/",
+          "checked": "2026-11-11"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "reviewdog",
+      "name": "reviewdog",
+      "homepage": "https://github.com/reviewdog/reviewdog",
+      "summary": "MIT tool that posts any linter's findings as review comments on the changed lines of a pull request, or filters them by diff locally.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/reviewdog/reviewdog",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/reviewdog/reviewdog",
+        "changelog": "https://github.com/reviewdog/reviewdog/blob/master/CHANGELOG.md"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README says it posts review comments to code hosts 'by integrating with any linter tools', commenting only when findings are in the diff under review.",
+          "url": "https://github.com/reviewdog/reviewdog",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Reporters cover GitHub pull-request reviews and checks, GitLab, Bitbucket Code Insights, Gerrit and Gitea; it can also run locally to filter lint output to your diff.",
+          "url": "https://github.com/reviewdog/reviewdog",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licence. Release v0.21.2 was published on 2026-09-18.",
+          "url": "https://github.com/reviewdog/reviewdog/releases",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "review-workflow-tools",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "ai-codereview-gitlab",
+      "name": "AI-Codereview-Gitlab",
+      "homepage": "https://github.com/sunmh207/AI-Codereview-Gitlab",
+      "summary": "Self-hosted bot that reviews GitLab merges with DeepSeek, Qwen, OpenAI or a local Ollama model and reports to DingTalk, WeCom or Feishu.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/sunmh207/AI-Codereview-Gitlab",
+        "checked": "2026-11-01"
+      },
+      "costNote": "The open-source edition needs your own model key or a local Ollama model; a separate Pro edition exists.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/sunmh207/AI-Codereview-Gitlab"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Reviews code when it is merged or committed, posts results and daily reports to DingTalk, WeCom or Feishu, and shows a dashboard.",
+          "url": "https://github.com/sunmh207/AI-Codereview-Gitlab",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Works with DeepSeek, Zhipu AI, OpenAI, Anthropic, Qwen (Tongyi Qianwen) or Ollama; deploy with Docker. The README is in Chinese.",
+          "url": "https://github.com/sunmh207/AI-Codereview-Gitlab",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "hosted-review-agents"
+    }
+  ],
+  "overview": [
+    "qodo",
+    "greptile",
+    "graphite",
+    "sourcery",
+    "bito",
+    "pr-agent-community",
+    "kodus",
+    "cubic",
+    "reviewdog",
+    "difftastic",
+    "codeant-ai",
+    "baz",
+    "ai-codereview-gitlab"
+  ]
+}

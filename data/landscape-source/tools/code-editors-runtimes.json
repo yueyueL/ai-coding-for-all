@@ -1,0 +1,1801 @@
+{
+  "key": "code-editors-runtimes",
+  "label": "Code editors & basic developer tools",
+  "group": "ship-run",
+  "intents": {
+    "note": "Grouped by the device and development workflow. Supporting asset tools remain where they provide code, scripting or application-asset workflows.",
+    "restLabel": "Other editors and tools",
+    "groups": [
+      {
+        "key": "phone",
+        "question": "Write and run code on a phone or tablet",
+        "hint": "Terminals, editors and Python environments for Android, iPhone and iPad.",
+        "match": {
+          "track": [
+            "phone-dev-environments"
+          ]
+        },
+        "starts": [
+          "termux",
+          "a-shell"
+        ]
+      },
+      {
+        "key": "browser",
+        "question": "Code in a browser with nothing to install",
+        "hint": "Editors that run in a web page; some need an account to save work.",
+        "match": {
+          "track": [
+            "browser-editors"
+          ]
+        },
+        "starts": [
+          "vscode-dev"
+        ]
+      },
+      {
+        "key": "teaching",
+        "question": "Learn with an editor made for beginners",
+        "hint": "Teaching IDEs with simple debuggers and visual views of a program.",
+        "match": {
+          "track": [
+            "teaching-ides"
+          ]
+        },
+        "starts": [
+          "thonny"
+        ]
+      },
+      {
+        "key": "desktop",
+        "question": "Edit, run and track code on a desktop computer",
+        "hint": "Editors and IDEs for Windows, macOS and Linux, plus the command-line groundwork agents assume: Git and the GitHub CLI, Docker, WSL and a Python project manager.",
+        "match": {
+          "track": [
+            "desktop-editors-and-tooling"
+          ]
+        },
+        "starts": [
+          "vscodium",
+          "git"
+        ]
+      },
+      {
+        "key": "creative",
+        "question": "Build programmatic visuals, games and application assets",
+        "hint": "Programming environments, vector assets, 3D automation and scripted image processing used alongside application code.",
+        "match": {
+          "track": [
+            "creative-and-media-apps"
+          ]
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "termux",
+      "landmark": "A Linux terminal and package manager for Android 7 or later, with no root, so git, Python and Node.js run on a phone.",
+      "name": "Termux",
+      "homepage": "https://termux.dev/",
+      "summary": "Free GPL-3.0-only Linux programming environment for Android phones; old Android 5/6 builds no longer receive package updates.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/termux/termux-app/blob/master/LICENSE.md",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "GPL-3.0-only",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "check",
+      "lifecycleNote": "v0.118.3 was latest stable and v0.119.0-beta.3 was prerelease. F-Droid, GitHub and the experimental Android 11+ Play branch differ in signing and features; follow one channel and its matching plugins.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/termux/termux-app/blob/master/README.md",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://github.com/termux/termux-app/wiki",
+        "repository": "https://github.com/termux/termux-app",
+        "community": "https://wiki.termux.com/wiki/Community",
+        "security": "https://github.com/termux/termux-app/blob/master/README.md",
+        "changelog": "https://github.com/termux/termux-app/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Full current app and package support targets Android 7+. Android 5/6 GitHub builds have no package updates; the experimental Google Play branch targets Android 11+.",
+          "url": "https://github.com/termux/termux-app/blob/master/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install from F-Droid or an official GitHub release and obtain every plugin from the same source. Do not mix F-Droid, GitHub and Play APKs because signature keys differ.",
+          "url": "https://github.com/termux/termux-app/blob/master/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Termux supplies an Android terminal, Linux userspace and apt/pkg package management without root, using the device’s processor, filesystem, network and Android sandbox.",
+          "url": "https://termux.dev/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply a compatible Android device, roughly 180 MB initial space plus packages, battery, storage and network. Android restrictions differ from a full Linux host.",
+          "url": "https://github.com/termux/termux-app/blob/master/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "GitHub APKs use a publicly shared test key; install them only from the official repository. Operators must review downloaded packages and scripts and back up data before source changes.",
+          "url": "https://github.com/termux/termux-app/blob/master/README.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v0.118.3 was latest stable and 0.119.0-beta.3 latest prerelease checked; installation channels and plugin versions move independently.",
+          "url": "https://github.com/termux/termux-app/releases/tag/v0.118.3",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The project states no residence or institution gate, but Android version, app-store availability, package mirrors, network access, export rules and local law can limit installation.",
+          "url": "https://github.com/termux/termux-app/blob/master/README.md",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 64600,
+        "evidence": {
+          "url": "https://github.com/termux/termux-app",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "phone-dev-environments",
+      "recommendedFor": "Coding on an Android phone when you have no computer",
+      "landmarkReviewed": "2026-09-23"
+    },
+    {
+      "kind": "map-only",
+      "id": "spck-editor",
+      "name": "Spck Editor",
+      "homepage": "https://spck.io/",
+      "summary": "Android and iOS code editor with portable Git; free tier plus paid Lite/IAP, and ACP AI agents need a separate Spck CLI host.",
+      "cost": "freemium",
+      "added": "2026-08-27",
+      "costEvidence": {
+        "url": "https://docs.spck.io/en/editor",
+        "checked": "2026-08-27"
+      },
+      "openness": "proprietary",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.spck.io/en/editor",
+        "pricing": "https://apps.apple.com/us/app/spck-editor/id1507309511"
+      },
+      "linksChecked": "2026-08-27",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The free Spck Editor tier documents basic mobile editing with portable Git via isomorphic-git; Android and iOS store listings also describe local web-project editing and Git workflows.",
+          "url": "https://docs.spck.io/en/editor",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "Running Claude Code, Codex or Gemini CLI from the phone uses Spck CLI over ACP on a separate host; without that bridge the app falls back to server-routed AI Chat.",
+          "url": "https://docs.spck.io/en/cli-acp",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "iOS builds need iOS 15.6+ (App Store). In-app isomorphic-git is memory-limited on phones; editor docs recommend Spck CLI with native Git for large repositories.",
+          "url": "https://docs.spck.io/en/editor",
+          "checked": "2026-08-27"
+        }
+      ],
+      "track": "phone-dev-environments"
+    },
+    {
+      "kind": "map-only",
+      "id": "acode",
+      "name": "Acode",
+      "homepage": "https://acode.app/",
+      "summary": "MIT-licensed Android text and code editor you install on the phone, with a public GitHub repository and optional plugins.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://github.com/Acode-Foundation/Acode",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://acode.app/docs",
+        "repository": "https://github.com/Acode-Foundation/Acode"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The GitHub repository describes Acode as a text/code editor for Android. The MIT license file is published in the same repository.",
+          "url": "https://github.com/Acode-Foundation/Acode",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "An Android device that can install the app. The project homepage and docs are the published install and usage surfaces; plugins are optional.",
+          "url": "https://acode.app/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a local install. The GitHub repository and homepage checked do not publish a fee, cohort or application window for using the editor.",
+          "url": "https://github.com/Acode-Foundation/Acode",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "phone-dev-environments"
+    },
+    {
+      "kind": "map-only",
+      "id": "a-shell",
+      "name": "a-Shell",
+      "homepage": "https://holzschu.github.io/a-Shell_iOS/",
+      "summary": "BSD-licensed iPhone and iPad terminal with Vim, Python, Lua, JavaScript and clang, for editing and running files on the device.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://holzschu.github.io/a-Shell_iOS/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "BSD-3-Clause",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://holzschu.github.io/a-Shell_iOS/",
+        "repository": "https://github.com/holzschu/a-shell"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The project page describes a-Shell as a text-based terminal for iPhone and iPad, with Vim, Ed, Python, Lua, JavaScript, clang/clang++ to WebAssembly, pip for pure-Python packages, and Apple Shortcuts support.",
+          "url": "https://holzschu.github.io/a-Shell_iOS/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "Install from the App Store listing for a-Shell, or follow TestFlight from the project page. The page states the project is open source under the FreeBSD license.",
+          "url": "https://apps.apple.com/us/app/a-shell/id1473805438",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "An iPhone or iPad. The project page is about on-device files and commands, not a hosted workspace.",
+          "url": "https://holzschu.github.io/a-Shell_iOS/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The GitHub LICENSE is BSD-3-Clause. The project page and App Store listing checked do not publish a paid plan for the app itself.",
+          "url": "https://github.com/holzschu/a-shell",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "phone-dev-environments"
+    },
+    {
+      "kind": "map-only",
+      "id": "pydroid-3",
+      "name": "Pydroid 3",
+      "homepage": "https://play.google.com/store/apps/details?id=ru.iiec.pydroid3",
+      "summary": "Offline Python 3 IDE for Android with an interpreter, pip and prebuilt wheels for scientific libraries.",
+      "cost": "freemium",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://play.google.com/store/apps/details?id=ru.iiec.pydroid3",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "programming-foundations",
+        "machine-learning"
+      ],
+      "track": "phone-dev-environments",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "\"Offline Python 3 interpreter: no Internet is required to run Python programs\" — the app is described as an educational Python 3 IDE for Android.",
+          "url": "https://play.google.com/store/apps/details?id=ru.iiec.pydroid3",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "\"Pip package manager and a custom repository for prebuilt wheel packages for enhanced scientific libraries, such as numpy, scipy, matplotlib, scikit-learn and jupyter\", plus Tkinter GUI support, a terminal emulator and a PDB debugger.",
+          "url": "https://play.google.com/store/apps/details?id=ru.iiec.pydroid3",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The Play listing marks the app \"Contains ads\" and \"In-app purchases\", so the free tier is ad-supported rather than unrestricted.",
+          "url": "https://play.google.com/store/apps/details?id=ru.iiec.pydroid3",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "proprietary",
+      "deployment": "local",
+      "inferenceLocation": "n/a"
+    },
+    {
+      "kind": "map-only",
+      "id": "f-droid",
+      "name": "F-Droid",
+      "homepage": "https://f-droid.org/",
+      "summary": "Android catalogue that lists and distributes free and open-source applications as installable APK packages.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://f-droid.org/",
+        "checked": "2026-08-29"
+      },
+      "openness": "open-source",
+      "license": "GPL-3.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://f-droid.org/docs/",
+        "repository": "https://gitlab.com/fdroid/fdroidclient"
+      },
+      "topics": [
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage titles F-Droid as a free and open-source Android app repository. Docs cover installing the client and adding extra repositories.",
+          "url": "https://f-droid.org/docs/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "An Android device that can install APKs from outside a vendor store, or a build of the client you compile yourself.",
+          "url": "https://f-droid.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is an on-device catalogue. Individual apps in the repository carry their own licenses and permissions; F-Droid itself is not an IDE.",
+          "url": "https://f-droid.org/",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "phone-dev-environments",
+      "added": "2026-08-29",
+      "linksChecked": "2026-08-29"
+    },
+    {
+      "kind": "map-only",
+      "id": "vscode-dev",
+      "name": "vscode.dev",
+      "homepage": "https://vscode.dev/",
+      "summary": "Free zero-install Visual Studio Code that runs in the browser at vscode.dev, for browsing repositories and small edits without a desktop install.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://code.visualstudio.com/docs/setup/vscode-web",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://code.visualstudio.com/docs/setup/vscode-web"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The VS Code for the Web docs state it is a free, zero-install Microsoft Visual Studio Code experience running entirely in the browser at vscode.dev, for browsing repositories and making lightweight code changes.",
+          "url": "https://code.visualstudio.com/docs/setup/vscode-web",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "Open vscode.dev in a supported browser. The docs describe creating a local file, opening a local folder where the File System API is available, or opening a GitHub or Azure Repos URL.",
+          "url": "https://code.visualstudio.com/docs/setup/vscode-web",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A current Chrome, Edge, Firefox or Safari build. The docs state the terminal and debugger are not available in the browser sandbox, and only a subset of extensions can run.",
+          "url": "https://code.visualstudio.com/docs/setup/vscode-web",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The docs describe the product as free and zero-install. There is no paid plan or application window on the page checked.",
+          "url": "https://code.visualstudio.com/docs/setup/vscode-web",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "browser-editors",
+      "landmark": "VS Code in a current browser, opening a GitHub repo or local folder with nothing to install; there is no terminal or debugger.",
+      "recommendedFor": "Reading or editing a repository on a computer where you cannot install software",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "stackblitz",
+      "name": "StackBlitz",
+      "homepage": "https://stackblitz.com/",
+      "summary": "Browser fullstack web IDE for the JavaScript ecosystem, powered by WebContainers, with a free plan of unlimited public projects.",
+      "cost": "freemium",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://stackblitz.com/pricing",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://developer.stackblitz.com/guides/user-guide/what-is-stackblitz",
+        "pricing": "https://stackblitz.com/pricing"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "web-development",
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The docs describe StackBlitz as an instant fullstack web IDE for the JavaScript ecosystem, powered by WebContainers that boot a Node.js environment inside the browser tab.",
+          "url": "https://developer.stackblitz.com/guides/user-guide/what-is-stackblitz",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "Open stackblitz.com. The pricing FAQ says you can view and edit projects without a GitHub account, and that saving work or collaborating needs a GitHub account.",
+          "url": "https://stackblitz.com/pricing",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A browser. Saving or collaborating requires a GitHub account, which the pricing FAQ says you can create for free on GitHub’s site.",
+          "url": "https://stackblitz.com/pricing",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The free Personal plan includes unlimited public StackBlitz projects, collections and GitHub repositories. Free projects are public; organisation-owned private work is on paid Teams.",
+          "url": "https://stackblitz.com/pricing",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "browser-editors"
+    },
+    {
+      "kind": "map-only",
+      "id": "playcode",
+      "name": "Playcode",
+      "homepage": "https://playcode.io/",
+      "summary": "Browser environment for writing and running HTML, CSS and JavaScript in a tab, with a free plan of three public projects and paid AI and hosting upgrades.",
+      "cost": "freemium",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://playcode.io/pricing",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://playcode.io/html",
+        "pricing": "https://playcode.io/pricing"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "web-development",
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The HTML Editor page is titled a free online HTML editor and playground, and describes writing HTML, CSS and JavaScript with a live preview. The terms describe Playcode as an online coding environment for writing, running, saving, sharing and hosting projects in the browser.",
+          "url": "https://playcode.io/html",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The terms, effective 17 June 2026, state you must be at least 13 to use the service, and that anyone under 18 must have permission from a parent or legal guardian.",
+          "url": "https://playcode.io/terms",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "Open playcode.io/html in a browser. The page offers Sign In and Sign Up in the nav. Pricing lists a Free plan alongside paid Pro and Max plans.",
+          "url": "https://playcode.io/html",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A browser. The terms say some features require creating an account. Pricing’s Free column lists trial AI credits, three projects and published sites, and one collaborator; private projects and ZIP export are on paid plans.",
+          "url": "https://playcode.io/pricing",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The terms state projects are public by default unless set private, and that private projects are available only to Pro accounts. Pro is listed from $25/month on the pricing page checked.",
+          "url": "https://playcode.io/pricing",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "browser-editors"
+    },
+    {
+      "kind": "map-only",
+      "id": "thonny",
+      "name": "Thonny",
+      "homepage": "https://thonny.org/",
+      "summary": "Python IDE that the project titles for beginners, with a debugger, variable view and installer builds for Windows, macOS and Linux.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://thonny.org/",
+        "checked": "2026-08-29"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://thonny.org/",
+        "repository": "https://github.com/thonny/thonny"
+      },
+      "topics": [
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage titles the product “Thonny, Python IDE for beginners” and describes a desktop IDE with a debugger and a variables view.",
+          "url": "https://thonny.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A supported desktop OS (Windows, macOS or Linux) or an existing Python install; the site publishes downloadable installers.",
+          "url": "https://thonny.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a local install. There is no hosted workspace, cohort, certificate or application window on the homepage checked.",
+          "url": "https://thonny.org/",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "teaching-ides",
+      "added": "2026-08-29",
+      "linksChecked": "2026-08-29",
+      "landmark": "A desktop Python editor built for beginners, with a debugger and a variables view to watch code run; free for Windows, macOS, Linux.",
+      "recommendedFor": "New programmers writing their first Python on a computer they can install on",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "bluej",
+      "name": "BlueJ",
+      "homepage": "https://bluej.org/",
+      "summary": "Java teaching IDE with a class-diagram view, object bench and debugger, plus installer builds for Windows, macOS and Linux.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://bluej.org/",
+        "checked": "2026-08-29"
+      },
+      "openness": "open-source",
+      "license": "GPL-2.0-only WITH Classpath-exception-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://bluej.org/",
+        "repository": "https://github.com/k-pet-group/BlueJ-Greenfoot"
+      },
+      "topics": [
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "BlueJ is a Java IDE aimed at teaching introductory object-oriented programming, with a class-diagram view and an object bench.",
+          "url": "https://bluej.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A supported desktop OS. The download page ships installers; a JDK is bundled or required depending on the build you pick.",
+          "url": "https://bluej.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a local install. The site does not publish a cohort, fee or application deadline for using the IDE.",
+          "url": "https://bluej.org/",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "teaching-ides",
+      "added": "2026-08-29",
+      "linksChecked": "2026-08-29"
+    },
+    {
+      "kind": "map-only",
+      "id": "greenfoot",
+      "name": "Greenfoot",
+      "homepage": "https://www.greenfoot.org/overview",
+      "summary": "Java teaching IDE that programs actors inside worlds, with a beginner-facing interface and installer builds for desktop systems.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://www.greenfoot.org/download",
+        "checked": "2026-08-29"
+      },
+      "openness": "open-source",
+      "license": "GPL-2.0-only WITH Classpath-exception-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://www.greenfoot.org/overview",
+        "repository": "https://github.com/k-pet-group/BlueJ-Greenfoot"
+      },
+      "topics": [
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The about page describes Greenfoot as teaching object orientation with Java by programming actors that live in worlds, combining a visual interactive environment with standard textual Java.",
+          "url": "https://www.greenfoot.org/overview",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A supported desktop OS. The download page publishes installer builds; the project shares its source repository with BlueJ.",
+          "url": "https://www.greenfoot.org/download",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a local install. The about page does not publish a fee, cohort or application window for using the IDE.",
+          "url": "https://www.greenfoot.org/overview",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "teaching-ides",
+      "added": "2026-08-29",
+      "linksChecked": "2026-08-29"
+    },
+    {
+      "kind": "map-only",
+      "id": "vscodium",
+      "name": "VSCodium",
+      "homepage": "https://vscodium.com/",
+      "summary": "MIT-licensed community builds of the VS Code editor with Microsoft telemetry endpoints left unconfigured.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://vscodium.com/",
+        "checked": "2026-08-29"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://vscodium.com/",
+        "repository": "https://github.com/VSCodium/vscodium"
+      },
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage states VSCodium is a community-driven binary distribution of Microsoft's vscode repository with telemetry disabled, licensed under MIT, for Windows, macOS and Linux.",
+          "url": "https://vscodium.com/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A supported desktop OS. The homepage documents package-manager installs (Homebrew, WinGet, apt, dnf, Flatpak and others) and GitHub releases.",
+          "url": "https://vscodium.com/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a local install. The homepage does not publish a fee, cohort or application window.",
+          "url": "https://vscodium.com/",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "desktop-editors-and-tooling",
+      "added": "2026-08-29",
+      "linksChecked": "2026-08-29"
+    },
+    {
+      "kind": "map-only",
+      "id": "notepad-plus-plus",
+      "name": "Notepad++",
+      "homepage": "https://notepad-plus-plus.org/",
+      "summary": "GPL-3.0 Windows source-code editor based on Scintilla, with installer builds and no account required on the project site.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://notepad-plus-plus.org/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "GPL-3.0-only",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://notepad-plus-plus.org/",
+        "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage identifies Notepad++ as a source code editor and Notepad replacement for Windows that supports several programming languages, based on Scintilla.",
+          "url": "https://notepad-plus-plus.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A Windows PC. The downloads page publishes installer builds.",
+          "url": "https://notepad-plus-plus.org/downloads/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The homepage states use is governed by the GNU General Public License. The repository LICENSE names GNU GPL Version 3. There is no account or application window on the pages checked.",
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/blob/master/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "desktop-editors-and-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "arduino-ide",
+      "name": "Arduino IDE",
+      "homepage": "https://www.arduino.cc/en/software",
+      "summary": "AGPL-3.0 desktop IDE for writing and uploading programs to Arduino boards, with installer builds for Windows, macOS and Linux.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://www.arduino.cc/en/software",
+        "checked": "2026-08-29"
+      },
+      "openness": "open-source",
+      "license": "AGPL-3.0-only",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing/",
+        "repository": "https://github.com/arduino/arduino-ide"
+      },
+      "topics": [
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The GitHub repository is titled Arduino IDE 2.x and is published under GNU AGPL v3. The software page is the download surface for desktop builds.",
+          "url": "https://github.com/arduino/arduino-ide",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A supported desktop OS and, for uploading, a compatible Arduino board and USB connection. The downloading-and-installing tutorial is the official install path for IDE 2.x.",
+          "url": "https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a local install. The software and GitHub pages checked do not publish a fee or application window for using the IDE.",
+          "url": "https://www.arduino.cc/en/software",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "desktop-editors-and-tooling",
+      "added": "2026-08-29",
+      "linksChecked": "2026-08-29"
+    },
+    {
+      "kind": "map-only",
+      "id": "uv",
+      "name": "uv",
+      "homepage": "https://docs.astral.sh/uv/",
+      "summary": "MIT OR Apache-2.0 Python package and project manager with a pip-compatible interface and a lockfile.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://docs.astral.sh/uv/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT OR Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "sharesDomainWith": "map-only:ruff",
+      "links": {
+        "documentation": "https://docs.astral.sh/uv/getting-started/installation/",
+        "repository": "https://github.com/astral-sh/uv"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The docs describe uv as a Python package and project manager, with project management, a lockfile, script running and a pip interface.",
+          "url": "https://docs.astral.sh/uv/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "The installation page lists a standalone installer plus PyPI, Homebrew, MacPorts, WinGet, Scoop, Docker, GitHub Releases and Cargo.",
+          "url": "https://docs.astral.sh/uv/getting-started/installation/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A machine that can run one of the listed installers. The docs also cover installing Python through uv.",
+          "url": "https://docs.astral.sh/uv/getting-started/installation/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The repository LICENSE-MIT is MIT, copyright 2025 Astral Software Inc. A LICENSE-APACHE file is also present. The docs checked do not publish a fee to run uv locally.",
+          "url": "https://github.com/astral-sh/uv/blob/main/LICENSE-MIT",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "desktop-editors-and-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "gimp",
+      "name": "GIMP",
+      "homepage": "https://www.gimp.org/",
+      "summary": "Local image editor with Python and Scheme scripting for automated image processing, icons and application assets.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://www.gimp.org/",
+        "checked": "2026-08-29"
+      },
+      "openness": "open-source",
+      "license": "GPL-3.0-or-later",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://www.gimp.org/docs/",
+        "repository": "https://github.com/GNOME/gimp"
+      },
+      "topics": [
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage identifies GIMP as the GNU Image Manipulation Program for photo retouching, free-form drawing and converting between image formats.",
+          "url": "https://www.gimp.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A supported desktop OS. The site publishes downloads; some features need optional plugins or extra fonts you install yourself.",
+          "url": "https://www.gimp.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a local install. Documentation is on the project site; there is no application window or certificate.",
+          "url": "https://www.gimp.org/docs/",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "creative-and-media-apps",
+      "added": "2026-08-29",
+      "linksChecked": "2026-08-29"
+    },
+    {
+      "kind": "map-only",
+      "id": "inkscape",
+      "name": "Inkscape",
+      "homepage": "https://inkscape.org/",
+      "summary": "Free vector-graphics editor for SVG illustration, diagrams and layout, with downloads for Windows, macOS and Linux.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://inkscape.org/",
+        "checked": "2026-08-29"
+      },
+      "openness": "open-source",
+      "license": "GPL-3.0-or-later",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://inkscape.org/learn/",
+        "repository": "https://gitlab.com/inkscape/inkscape"
+      },
+      "topics": [
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The project site presents Inkscape as a vector editor you can download and run locally. The Learn page publishes manuals, tutorials and classroom material.",
+          "url": "https://inkscape.org/learn/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A supported desktop OS. The site publishes installers; you install once and work in files on your machine.",
+          "url": "https://inkscape.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a local install. There is no application window or fee to use the editor after download.",
+          "url": "https://inkscape.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "GitLab COPYING states most source is GNU GPL version 2 or later, and that complete Inkscape binaries are covered by GNU GPL version 3 or later.",
+          "url": "https://gitlab.com/inkscape/inkscape/-/raw/master/COPYING",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "creative-and-media-apps",
+      "added": "2026-08-29",
+      "linksChecked": "2026-08-29"
+    },
+    {
+      "kind": "map-only",
+      "id": "blender",
+      "name": "Blender",
+      "homepage": "https://www.blender.org/",
+      "summary": "GPL 3D creation suite for modelling, animation and rendering, with official desktop builds that the project says need no internet to run.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://www.blender.org/download/",
+        "checked": "2026-08-29"
+      },
+      "openness": "open-source",
+      "license": "GPL-3.0-or-later",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.blender.org/manual/en/latest/",
+        "repository": "https://github.com/blender/blender"
+      },
+      "topics": [
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The license page states official blender.org builds need no registration and make no internet connection if you install and use Blender; what you create is yours to use.",
+          "url": "https://www.blender.org/about/license/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A supported desktop OS. The download page publishes official builds; some bundled add-ons that use the internet stay disabled until you enable them.",
+          "url": "https://www.blender.org/download/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "Distributed binaries are GNU GPL Version 3 or later. There is no application window or paid plan on the download and license pages checked.",
+          "url": "https://www.blender.org/about/license/",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "creative-and-media-apps",
+      "added": "2026-08-29",
+      "linksChecked": "2026-08-29"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "positron",
+      "name": "Positron",
+      "homepage": "https://positron.posit.co/",
+      "summary": "Free Posit IDE for Python and R data science, with consoles, a data explorer and an assistant that uses a model provider you choose.",
+      "cost": "free",
+      "costNote": "The IDE is free; Posit Assistant runs on a provider key you bring, billed by that provider.",
+      "costEvidence": {
+        "url": "https://positron.posit.co/",
+        "checked": "2026-09-23"
+      },
+      "openness": "source-available",
+      "license": "Elastic-2.0",
+      "deployment": "local",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://positron.posit.co/assistant.html",
+        "repository": "https://github.com/posit-dev/positron"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "data-and-sql",
+        "machine-learning",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "commitment",
+          "value": "Licensed under the Elastic License 2.0, which the site calls a source-available licence.",
+          "url": "https://positron.posit.co/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "benefit",
+          "value": "From Positron 2026.07 the Posit Assistant is the default AI experience; it connects to live Python or R sessions through Anthropic, Amazon Bedrock, GitHub Copilot, OpenAI or Posit AI Pass.",
+          "url": "https://positron.posit.co/assistant.html",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Download installers for macOS 11+, Windows 10+ (x64) or Windows 11 (ARM64), and x64 or ARM64 Linux; you accept the licence and privacy policy, and sign-up is optional.",
+          "url": "https://positron.posit.co/download.html",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "R support needs R 4.2 or newer and Python an actively supported version; assistant use is billed by the provider you connect.",
+          "url": "https://positron.posit.co/download.html",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "desktop-editors-and-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "godot",
+      "name": "Godot",
+      "homepage": "https://godotengine.org/",
+      "summary": "2D and 3D game engine with a visual editor, GDScript, and export to desktop, mobile and web.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://godotengine.org/",
+        "checked": "2026-08-29"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.godotengine.org/en/stable/",
+        "repository": "https://github.com/godotengine/godot"
+      },
+      "topics": [
+        "programming-foundations",
+        "web-development"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage describes Godot as a 2D and 3D game engine. Stable docs cover the editor, GDScript and export presets.",
+          "url": "https://docs.godotengine.org/en/stable/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A supported desktop OS to run the editor. Exporting a game can require extra platform SDKs you install yourself.",
+          "url": "https://godotengine.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a local install. There is no application window or certificate on the homepage checked.",
+          "url": "https://godotengine.org/",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "creative-and-media-apps",
+      "added": "2026-08-29",
+      "linksChecked": "2026-08-29"
+    },
+    {
+      "kind": "map-only",
+      "id": "p5js",
+      "name": "p5.js",
+      "homepage": "https://p5js.org/",
+      "summary": "LGPL-2.1 JavaScript library for drawing and animation in the browser, with a reference, examples, and downloadable builds.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://p5js.org/download/",
+        "checked": "2026-08-29"
+      },
+      "openness": "open-source",
+      "license": "LGPL-2.1-only",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://p5js.org/reference/",
+        "repository": "https://github.com/processing/p5.js"
+      },
+      "topics": [
+        "programming-foundations",
+        "web-development"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage presents p5.js as a library with a reference, examples, and a community gallery of sketches. The download page publishes the library builds.",
+          "url": "https://p5js.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A browser that runs JavaScript, or a local copy of the library from the download page. You write ordinary JavaScript around the p5.js API.",
+          "url": "https://p5js.org/download/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "There is no application window or paid plan on the homepage and download pages checked. The GitHub repository publishes the library under GNU LGPL 2.1.",
+          "url": "https://github.com/processing/p5.js",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "creative-and-media-apps",
+      "added": "2026-08-29",
+      "linksChecked": "2026-08-29"
+    },
+    {
+      "kind": "map-only",
+      "id": "git",
+      "name": "Git",
+      "homepage": "https://git-scm.com/",
+      "summary": "Free GPL-2.0 version control system that records snapshots of a project, so you can diff, undo or branch an agent's edits.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://git-scm.com/",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "GPL-2.0-only",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://git-scm.com/doc",
+        "repository": "https://github.com/git/git",
+        "changelog": "https://github.com/git/git/tree/master/Documentation/RelNotes"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "software-engineering-practice",
+        "programming-foundations"
+      ],
+      "skills": [
+        "git-and-version-control"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage calls Git 'a free and open source distributed version control system' and lists 2.55.0 (release notes dated 2026-06-29) as the latest source release.",
+          "url": "https://git-scm.com/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "On native Windows, Claude Code's setup page recommends Git for Windows so the agent can use its Bash tool; without it Claude Code falls back to PowerShell. WSL setups do not need it.",
+          "url": "https://code.claude.com/docs/en/setup",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Binary releases exist for all major platforms; the Windows build (Git for Windows) adds Git Bash, a Git GUI and a credential manager.",
+          "url": "https://gitforwindows.org/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Licensed under GPL version 2 only; Git is a member project of Software Freedom Conservancy.",
+          "url": "https://raw.githubusercontent.com/git/git/master/COPYING",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "desktop-editors-and-tooling",
+      "added": "2026-09-25",
+      "sharesDomainWith": [
+        "/docs/learn/documentation/pro-git"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "wsl",
+      "name": "Windows Subsystem for Linux (WSL)",
+      "homepage": "https://learn.microsoft.com/en-us/windows/wsl/about",
+      "summary": "Windows feature from Microsoft for running a Linux distribution and its shell tools without a separate virtual machine or dual boot.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://learn.microsoft.com/en-us/windows/wsl/about",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://learn.microsoft.com/en-us/windows/wsl/install",
+        "repository": "https://github.com/microsoft/WSL",
+        "changelog": "https://github.com/microsoft/WSL/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "programming-foundations",
+        "devops-deployment"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Microsoft says WSL lets you 'run a Linux environment on your Windows machine, without the need for a separate virtual machine or dual booting', with Bash tools, languages and services such as PostgreSQL.",
+          "url": "https://learn.microsoft.com/en-us/windows/wsl/about",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Windows 10 version 2004 (build 19041) or later, or Windows 11. Run wsl --install once in an administrator PowerShell, then restart; it installs Ubuntu by default.",
+          "url": "https://learn.microsoft.com/en-us/windows/wsl/install",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Claude Code's Windows setup table marks sandboxing as supported under WSL 2 and not supported on native Windows.",
+          "url": "https://code.claude.com/docs/en/setup",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Microsoft says WSL is open source, with code at github.com/microsoft/WSL; Lxcore.sys (WSL 1) and the \\\\wsl.localhost filesystem components are not open sourced.",
+          "url": "https://learn.microsoft.com/en-us/windows/wsl/opensource",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 33772,
+        "evidence": {
+          "url": "https://github.com/microsoft/WSL",
+          "checked": "2026-09-25"
+        }
+      },
+      "track": "desktop-editors-and-tooling",
+      "added": "2026-09-25",
+      "sharesDomainWith": [
+        "map-only:microsoft-agent-framework",
+        "map-only:azure-ai-content-safety",
+        "map-only:accessibility-fundamentals-microsoft-learn",
+        "map-only:microsoft-learn-github-copilot-fundamentals",
+        "map-only:microsoft-learn-code-maintenance-copilot-agent",
+        "map-only:microsoft-learn-build-with-playwright",
+        "map-only:microsoft-learn-pull-requests-on-github",
+        "map-only:microsoft-learn-testing-with-pytest",
+        "map-only:microsoft-certification-practice-assessments",
+        "map-only:microsoft-qna",
+        "map-only:microsoft-learn-for-educators-msle",
+        "/docs/learn/courses/career-and-regional/microsoft-learn-localized-editions",
+        "map-only:microsoft-learn-mcp-server"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "docker",
+      "name": "Docker (Desktop and Engine)",
+      "homepage": "https://docs.docker.com/desktop/",
+      "summary": "Container tools for building and running apps in isolated containers: an Apache-2.0 engine plus a desktop app for Mac, Windows and Linux.",
+      "cost": "freemium",
+      "costEvidence": {
+        "url": "https://docs.docker.com/subscription-billing/desktop-license/",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.docker.com/get-started/",
+        "pricing": "https://docs.docker.com/subscription-billing/desktop-license/",
+        "repository": "https://github.com/moby/moby"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Docker Desktop is 'a one-click-install application for your Mac, Linux, or Windows environment that lets you build, share, and run containerized applications'.",
+          "url": "https://docs.docker.com/desktop/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Docker Desktop is free for personal use, education, non-commercial open source and businesses under 250 employees and $10 million revenue; larger organisations and government bodies need a paid subscription.",
+          "url": "https://docs.docker.com/subscription-billing/desktop-license/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Docker Engine, the open-source part, is licensed under the Apache License 2.0; commercial use of the engine obtained through Docker Desktop in larger enterprises needs a paid subscription.",
+          "url": "https://docs.docker.com/engine/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "On Linux, Docker Engine installs directly from the distribution guides; on Windows and macOS it comes through Docker Desktop.",
+          "url": "https://docs.docker.com/engine/install/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "On Windows the WSL 2 backend needs WSL 2.1.5 or later, 8 GB of RAM and hardware virtualisation enabled in BIOS/UEFI; Windows on Arm is early access and cannot run Windows containers.",
+          "url": "https://docs.docker.com/desktop/setup/install/windows-install/",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "desktop-editors-and-tooling",
+      "added": "2026-09-25",
+      "sharesDomainWith": [
+        "map-only:docker-sandboxes-sbx",
+        "map-only:docker-docs"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "github-cli",
+      "name": "GitHub CLI (gh)",
+      "homepage": "https://cli.github.com/",
+      "summary": "MIT command-line tool for GitHub: open and check pull requests, read CI results, and manage issues and releases from a terminal.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://cli.github.com/",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://cli.github.com/manual/",
+        "repository": "https://github.com/cli/cli",
+        "changelog": "https://github.com/cli/cli/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "skills": [
+        "git-and-version-control",
+        "collaborating-with-ai-and-humans"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The site says 'GitHub CLI brings GitHub to your terminal. Free and open source', with commands such as gh pr create, gh pr checks and gh issue list.",
+          "url": "https://cli.github.com/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Claude Code links a session to a pull request when it creates the PR with gh pr create.",
+          "url": "https://code.claude.com/docs/en/common-workflows",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licence. Release v2.101.0 was published on 2026-09-15.",
+          "url": "https://github.com/cli/cli/releases",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Installs through Homebrew, WinGet, apt, dnf, zypper or a direct download; Linux packages switched to a new signing key on 5 Sep 2026, so older repository setups may need the new key.",
+          "url": "https://cli.github.com/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Needs a GitHub account: the manual starts with gh auth login, or a GITHUB_TOKEN environment variable for scripts; GitHub Enterprise Server hosts are also supported.",
+          "url": "https://cli.github.com/manual/",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 46395,
+        "evidence": {
+          "url": "https://github.com/cli/cli",
+          "checked": "2026-09-25"
+        }
+      },
+      "track": "desktop-editors-and-tooling",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "devcontainers-cli",
+      "name": "Dev Container CLI",
+      "homepage": "https://github.com/devcontainers/cli",
+      "summary": "Reference command-line tool for the Development Containers spec: builds and starts a dev container from a repository's devcontainer.json.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/devcontainers/cli",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "links": {
+        "repository": "https://github.com/devcontainers/cli"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Install with npm install -g @devcontainers/cli; building one dependency needs Python and a C/C++ compiler. A container runtime such as Docker runs the containers.",
+          "url": "https://github.com/devcontainers/cli",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "It is the reference implementation of the Development Containers specification and is released under the MIT licence.",
+          "url": "https://github.com/devcontainers/cli",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "desktop-editors-and-tooling"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/editors/vs-code",
+      "links": {
+        "documentation": "https://code.visualstudio.com/docs/supporting/faq",
+        "privacy": "https://www.microsoft.com/en-us/privacy/privacystatement"
+      },
+      "linksChecked": "2026-11-18",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "track": "desktop-editors-and-tooling"
+    },
+    {
+      "kind": "map-only",
+      "id": "krita",
+      "name": "Krita",
+      "homepage": "https://krita.org/",
+      "summary": "Local painting and animation editor with Python plugins for sprite sheets, batch image processing and export automation.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://krita.org/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "GPL-3.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.krita.org/en/user_manual/python_scripting/introduction_to_python_scripting.html",
+        "repository": "https://github.com/KDE/krita"
+      },
+      "linksChecked": "2026-11-02",
+      "topics": [
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Python API can automate work across files, create sprite sheets and write exporters for graphics and game-asset pipelines.",
+          "url": "https://docs.krita.org/en/user_manual/python_scripting/introduction_to_python_scripting.html",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Install Krita locally and use Python for custom automation. Enable the Scripter or a Python plugin through the Python Plugin Manager; plugin development assumes basic Python.",
+          "url": "https://docs.krita.org/en/user_manual/python_scripting/krita_python_plugin_howto.html",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "Write and test the image-processing/export script or plugin. The official guide documents extension actions, custom dock widgets and a mock Krita module for unit tests.",
+          "url": "https://docs.krita.org/en/user_manual/python_scripting/krita_python_plugin_howto.html",
+          "checked": "2026-11-02"
+        }
+      ],
+      "track": "creative-and-media-apps"
+    },
+    {
+      "kind": "map-only",
+      "id": "audacity",
+      "name": "Audacity",
+      "homepage": "https://www.audacityteam.org/",
+      "summary": "Audio editor with a documented 3.x Python/macros workflow; check 4.x compatibility before relying on scripting.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://www.audacityteam.org/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "The scripting manual documents the 3.x workflow. Audacity 4.0 launched without Macro Manager or the scripting pipe; 3.7.9 remains downloadable. Check current 4.x support before choosing a version for automation.",
+      "lifecycleEvidence": {
+        "url": "https://www.audacityteam.org/changelog/4.0.0/",
+        "checked": "2026-11-02"
+      },
+      "openness": "open-source",
+      "license": "GPL-3.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://manual.audacityteam.org/man/scripting.html",
+        "repository": "https://github.com/audacity/audacity"
+      },
+      "linksChecked": "2026-11-02",
+      "topics": [
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The 3.x scripting manual documents Python/Perl selection, effects, clip rearrangement and audio export through a named pipe; macros provide fixed repeatable steps.",
+          "url": "https://manual.audacityteam.org/man/scripting.html",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Use a version compatible with the scripting manual. The 3.x route requires enabling mod-script-pipe and restarting; the 4.0 launch omitted this interface. Check current compatibility before installing.",
+          "url": "https://manual.audacityteam.org/man/scripting.html",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "Scripting is intended for developers. Named-pipe instructions can read/write files and execute code; the manual says this interface is unsuitable for a web-server service and has limited validation.",
+          "url": "https://manual.audacityteam.org/man/scripting.html",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "deadline",
+          "value": "Audacity 4.0 launched without Macro Manager and the scripting pipe. The provider still lists 3.7.9 downloads; a 3.x automation recipe is not confirmation of current 4.x feature support.",
+          "url": "https://www.audacityteam.org/changelog/4.0.0/",
+          "checked": "2026-11-02"
+        }
+      ],
+      "track": "creative-and-media-apps"
+    },
+    {
+      "kind": "map-only",
+      "id": "python-tutor",
+      "name": "Python Tutor",
+      "homepage": "https://pythontutor.com/",
+      "summary": "Free browser tool that runs Python, Java, C, C++ or JavaScript and shows step-by-step memory, variables and stack frames; optional AI tutor chat.",
+      "cost": "free",
+      "added": "2026-08-27",
+      "costEvidence": {
+        "url": "https://pythontutor.com/",
+        "checked": "2026-08-27"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage states Python Tutor lets you write code in a browser and see what happens step-by-step as it runs, visualizing variables, objects, pointers, data structures and stack frames, with an optional free AI Tutor chat.",
+          "url": "https://pythontutor.com/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may open the visualizer. The site presents free use for Python, Java, C, C++ and JavaScript without a required paid plan on the landing page checked.",
+          "url": "https://pythontutor.com/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Open pythontutor.com, choose a language, paste or write code, and step through execution. Teachers can use live coding in class; an optional AI Tutor explains the current visualization.",
+          "url": "https://pythontutor.com/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A connected browser with JavaScript. No local language install is required for the hosted visualizer.",
+          "url": "https://pythontutor.com/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "Self-paced. The landing page states over 25 million users since 2010 and free AI Tutor help for understanding visualizations; it is a teaching and debugging aid, not a full IDE or credential course.",
+          "url": "https://pythontutor.com/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "region",
+          "value": "Globally reachable. The site reports use in 180-plus countries and does not publish a country paywall on the homepage checked.",
+          "url": "https://pythontutor.com/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "track": "teaching-ides",
+      "madeBy": "individual"
+    },
+    {
+      "kind": "map-only",
+      "id": "visual-studio",
+      "name": "Visual Studio (Microsoft)",
+      "homepage": "https://visualstudio.microsoft.com/vs/",
+      "summary": "Microsoft's Windows IDE for C#, C++, .NET and web apps, with GitHub Copilot chat and agent mode. Community edition is free for individuals and classrooms.",
+      "cost": "freemium",
+      "added": "2026-11-11",
+      "costEvidence": {
+        "url": "https://visualstudio.microsoft.com/vs/community/",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "local",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://learn.microsoft.com/en-us/visualstudio/ide/copilot-agent-mode",
+        "changelog": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-notes"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "ai-assisted-coding",
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Any individual developer can use Community. Organizations: unlimited users for classroom learning, academic research or open-source work; otherwise up to five users, and none in enterprises (over 250 PCs or $1 million annual revenue).",
+          "url": "https://visualstudio.microsoft.com/vs/community/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Runs on 64-bit Windows 11 and Windows Server 2019, 2022 or 2025. It is a different product from Visual Studio Code and has no macOS or Linux version on the requirements page.",
+          "url": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/vs-system-requirements",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Download Community from Microsoft. For AI features, open Copilot Chat and choose Continue with GitHub or Continue with Google; Copilot Free needs a GitHub account and Visual Studio 2022 version 17.8 or later.",
+          "url": "https://learn.microsoft.com/en-us/visualstudio/ide/copilot-free-plan",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Agent mode takes a task in natural language, edits code, runs terminal commands and iterates on build or test failures. Copilot asks for confirmation before running a terminal command or a tool that is not built in.",
+          "url": "https://learn.microsoft.com/en-us/visualstudio/ide/copilot-agent-mode",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Professional and Enterprise are separate editions with a free trial. Copilot Free has a limited number of inline suggestions and a monthly chat limit; at the limit, wait for the monthly reset or upgrade to a paid Copilot plan.",
+          "url": "https://learn.microsoft.com/en-us/visualstudio/ide/copilot-free-plan",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "desktop-editors-and-tooling",
+      "madeBy": "product-company"
+    }
+  ],
+  "overview": [
+    "vs-code",
+    "git",
+    "github-cli",
+    "uv",
+    "docker",
+    "wsl",
+    "stackblitz",
+    "vscodium",
+    "devcontainers-cli",
+    "acode",
+    "a-shell",
+    "pydroid-3",
+    "spck-editor",
+    "notepad-plus-plus",
+    "positron",
+    "arduino-ide",
+    "godot",
+    "blender",
+    "p5js",
+    "playcode"
+  ]
+}

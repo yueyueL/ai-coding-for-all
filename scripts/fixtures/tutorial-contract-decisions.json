@@ -1,0 +1,703 @@
+{
+  "version": 1,
+  "policy": "Reviewed evidence resolves semantic tutorial-contract facets that cannot be established safely from normalized Markdown structure. Each exact learner-facing snippet must remain unique; stale, ambiguous, obsolete, or side-effect-contradicted decisions return to review.",
+  "reviews": [
+    {
+      "path": "tutorials/basics/run-and-change-a-small-program.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "**Device:** computer · **Cost:** free · **Account:** none",
+        "You will create one small program without AI"
+      ],
+      "reason": "This foundational activity declares its computer-only lane and needs no account or prior lesson."
+    },
+    {
+      "path": "tutorials/basics/your-first-git-commit.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "### What you need",
+        "You can open a terminal in the folder containing that file."
+      ],
+      "reason": "The prerequisites are explicit under a lane-local level-three heading rather than the normalized opening marker."
+    },
+    {
+      "path": "tutorials/data-and-apis/build-a-tiny-json-api.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "**Device:** computer with [Node.js](help/common-setup-problems.md#node-and-npm)",
+        "Open a **second terminal** for the requests."
+      ],
+      "reason": "The opening declares Node and the run section explicitly introduces the second terminal and curl request lane."
+    },
+    {
+      "path": "tutorials/data-and-apis/save-data-in-the-browser.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "Your [study-session tracker](tutorials/projects/build-a-study-session-tracker.md)",
+        "[save and run your first page](tutorials/first-steps/save-and-run-your-first-page.md)."
+      ],
+      "reason": "The prose names both the input artifact and the route needed to execute it."
+    },
+    {
+      "path": "tutorials/data-and-apis/use-a-public-data-api-safely.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "**Device:** computer with Node 18 or newer",
+        "**Network:** needed once for the live fetch; the checked example and all tests"
+      ],
+      "reason": "The opening states the runtime and the only network requirement, while the complete checked path needs no account."
+    },
+    {
+      "path": "tutorials/first-steps/catch-the-ai-being-wrong.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "**Device:** any phone or computer ·",
+        "[an offline version of all four moves](#if-you-cannot-register-for-anything-today)"
+      ],
+      "reason": "The live and offline lanes state their device and account boundaries and require no prior skill."
+    },
+    {
+      "path": "tutorials/first-steps/save-and-run-your-first-page.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "You asked an AI to build a small web page, and it answered with a block of",
+        "**Account:** none for the computer-file"
+      ],
+      "reason": "The page identifies the already-generated HTML input and declares the route-specific account boundary."
+    },
+    {
+      "path": "tutorials/first-steps/your-first-conversation-with-an-ai.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "computer with a browser · **Cost:** no payment required · **Account:**",
+        "Two things before you start:"
+      ],
+      "reason": "This entry activity states the browser and account constraints before a self-contained first conversation."
+    },
+    {
+      "path": "tutorials/model-backed-apps/ground-one-answer-in-evidence.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "with Node 22 or newer · **Cost:** free; the live generation step is optional ·",
+        "**Account:** none for the complete offline route"
+      ],
+      "reason": "The complete offline route needs only Node; provider setup belongs to a clearly optional live branch."
+    },
+    {
+      "path": "tutorials/projects/build-a-tiny-agent.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "**Device:** computer comfortable; phone works via an online",
+        "**Account:** none — the \"model\" is fake and"
+      ],
+      "reason": "The opening declares the runner lanes and states that the deterministic fake model needs no key or account."
+    },
+    {
+      "path": "tutorials/projects/build-a-tiny-eval.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "You can run everything here with Node (`node eval.js`) on a computer,",
+        "code only ever prints to the console."
+      ],
+      "reason": "The prose supplies both runnable environments and establishes that no model provider or credential is needed."
+    },
+    {
+      "path": "tutorials/projects/connect-a-tool-with-mcp.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "with Node.js installed — nothing on the hub installs it for you, so if",
+        "`node --version` fails, start at"
+      ],
+      "reason": "The opening states the Node prerequisite and routes a failed version check to setup help."
+    },
+    {
+      "path": "tutorials/share/prepare-an-honest-opportunity-application.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "one program · **Device:** any device that can edit a text file · **Cost:** free ·",
+        "[application workbook](/examples/opportunity-application-workbook/application-workbook.txt)"
+      ],
+      "reason": "The device, target-program choice, and supplied workbook input are all explicit in the learner path."
+    },
+    {
+      "path": "tutorials/share/the-three-project-portfolio.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "**Time:** 2–4 hours if the projects exist",
+        "**Account:** free GitHub"
+      ],
+      "reason": "The opening makes three existing projects the prerequisite condition and names the hosting account."
+    },
+    {
+      "path": "tutorials/share/your-first-open-source-contribution.md",
+      "facet": "prerequisites",
+      "decision": "present",
+      "evidence": [
+        "**Device:** anything with a browser ·",
+        "**Account:** a free GitHub account"
+      ],
+      "reason": "The self-contained browser route requires only the explicitly named GitHub account."
+    },
+    {
+      "path": "tutorials/basics/change-code-you-didnt-write.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "happened (the message now appears every 3rd click), AND nothing else",
+        "broke (the counter still counts, the button still works)."
+      ],
+      "reason": "The learner must run the change and verify both the intended behavior and an unchanged neighboring behavior."
+    },
+    {
+      "path": "tutorials/basics/read-your-first-error-message.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "the button working and the red line gone from the console.",
+        "the missing name. Fix it and confirm the button works."
+      ],
+      "reason": "Two deliberate failures each end with observable repaired behavior and removed console errors."
+    },
+    {
+      "path": "tutorials/data-and-apis/use-a-public-data-api-safely.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "Open the resulting JSON and check:",
+        "Restore `GHA` and run the tests again. A validator that has never rejected"
+      ],
+      "reason": "The tutorial records a passing suite, forces a validator failure, restores the fixture, and reruns the checks."
+    },
+    {
+      "path": "tutorials/first-steps/catch-the-ai-being-wrong.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "**The record is the artifact.** Write four lines: prediction, answer, ground",
+        "truth, and how you established it. Capturing an AI mistake is optional."
+      ],
+      "reason": "The four-field independent record makes the result observable whether the model passes or fails."
+    },
+    {
+      "path": "tutorials/first-steps/save-and-run-your-first-page.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "should see the heading and any button or color change you requested.",
+        "If the preview appears, you are done — skip the rest of this guide."
+      ],
+      "reason": "The branching tutorial accepts any one complete route and requires a visibly running page."
+    },
+    {
+      "path": "tutorials/first-steps/your-first-conversation-with-an-ai.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "The running page is the ground truth for this behavior. Do not write",
+        "Write four lines, starting with the prediction"
+      ],
+      "reason": "The learner exercises the page and records an independent ground-truth observation rather than trusting chat output. Re-read 2026-11-19: the prediction is now written before the page is run (step 5) and step 6 records the four lines; both still hold."
+    },
+    {
+      "path": "tutorials/share/prepare-an-honest-opportunity-application.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "Every material claim has evidence you can open and explain.",
+        "You save the confirmation or application-status page without publishing it."
+      ],
+      "reason": "The final gate requires inspectable evidence for every claim and a private submission confirmation."
+    },
+    {
+      "path": "tutorials/share/the-three-project-portfolio.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "Make a single `index.html` — by hand or [in chat](tutorials/first-steps/build-a-tiny-site-in-chat.md),",
+        "**Links:** open every link from the published page"
+      ],
+      "reason": "The learner creates the declared page and walks an observable pre-publication checklist on the published artifact."
+    },
+    {
+      "path": "tutorials/share/your-first-open-source-contribution.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "**Review your own diff before proposing**",
+        "should be able to explain every changed line and name the check you ran."
+      ],
+      "reason": "The opened pull request is backed by a reviewed diff and an independently run check the learner can explain."
+    },
+    {
+      "path": "tutorials/basics/your-first-git-commit.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "The tracked file goes back to the last commit. Read `git diff` first:",
+        "Git protects the file history;"
+      ],
+      "reason": "The learner retains a known-good version, makes a change, inspects it, and exercises the restore boundary."
+    },
+    {
+      "path": "tutorials/model-backed-apps/call-one-model-safely.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "The final counts should be 10 tests, 10 passes, and no failures.",
+        "The invented-count test is the important one."
+      ],
+      "reason": "The offline main path runs ten boundary tests and explains the semantic rejection that distinguishes shape from meaning."
+    },
+    {
+      "path": "tutorials/model-backed-apps/ground-one-answer-in-evidence.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "That visible 4/5 is more",
+        "This is a concrete abstention rule, not a prompt asking the model to be"
+      ],
+      "reason": "The offline pipeline exposes a measured retrieval miss and a separate successful abstention instead of hiding either result."
+    },
+    {
+      "path": "tutorials/share/get-first-user-feedback.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "a note that another person could read and distinguish what",
+        "If you change the project, re-run every check that it could affect."
+      ],
+      "reason": "The outcome is an evidence-versus-interpretation note followed by a bounded change decision and recheck when applicable."
+    },
+    {
+      "path": "tutorials/share/write-a-project-readme.md",
+      "facet": "successEvidence",
+      "decision": "present",
+      "evidence": [
+        "Make a stranger test",
+        "one concrete fix made in response."
+      ],
+      "reason": "The learner tests the README with an unfamiliar reader or named fallback and records one concrete correction."
+    },
+    {
+      "path": "tutorials/operate/roll-back-a-bad-change.md",
+      "facet": "artifact",
+      "decision": "present",
+      "evidence": [
+        "you can undo an unwanted change at four different stages",
+        "you know which of those undos destroys work"
+      ],
+      "reason": "The inspectable artifact is the exercised four-rung Git recovery history and its recorded destructive boundary."
+    },
+    {
+      "path": "tutorials/setup/ollama-first-local-model.md",
+      "facet": "artifact",
+      "decision": "present",
+      "evidence": [
+        "a 398 MB coding model answering from your own computer",
+        "evidence showing the installed model and the local-only safety boundary"
+      ],
+      "reason": "The runnable local model and its recorded identity and offline evidence are inspectable outcomes, not a conceptual lesson alone."
+    },
+    {
+      "path": "tutorials/basics/build-a-tiny-text-predictor.md",
+      "facet": "cleanupRisk",
+      "decision": "not-applicable",
+      "evidence": [
+        "A way to run one HTML file — any route from",
+        "Paste your finished file into a chat and try:"
+      ],
+      "reason": "The program creates only its retained HTML artifact; entered training text stays in memory and the uploaded source contains no credential or stored learner data."
+    },
+    {
+      "path": "tutorials/basics/change-code-you-didnt-write.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "paste the relevant error only after checking it contains no secrets\nor personal data."
+      ],
+      "reason": "The only external handoff is preceded by an explicit redaction boundary. Re-read 2026-09-07: the boundary is unchanged and the paragraph had only been re-wrapped, which is what made the previous snippet stale."
+    },
+    {
+      "path": "tutorials/basics/protect-an-api-key.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "Git says `.env` is already tracked:** stop. Do not push.",
+        "A real key reached a commit, chat, screenshot, or public page:"
+      ],
+      "reason": "The tutorial gives both a stop-and-untrack path and revocation guidance for an exposed credential."
+    },
+    {
+      "path": "tutorials/basics/read-your-first-error-message.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "API keys, tokens, passwords, personal data, private file paths, and",
+        "confidential code. Paste it into your AI assistant"
+      ],
+      "reason": "The optional AI handoff is bounded by a concrete sensitive-data removal list."
+    },
+    {
+      "path": "tutorials/basics/run-and-change-a-small-program.md",
+      "facet": "cleanupRisk",
+      "decision": "not-applicable",
+      "evidence": [
+        "`ai-coding-practice`; a failed `cd` did not move or delete anything."
+      ],
+      "reason": "The activity retains only its declared local practice artifact, and its deliberate navigation failure is explicitly non-mutating."
+    },
+    {
+      "path": "tutorials/basics/your-first-git-commit.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "restore discards the uncommitted edits to that file. It does not remove",
+        "new untracked files, and it cannot reverse effects outside the repository."
+      ],
+      "reason": "The page states exactly what restore destroys and what Git cannot recover."
+    },
+    {
+      "path": "tutorials/data-and-apis/add-a-small-sqlite-database.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "works on a **throwaway copy**, so your `study.db` is never at risk:"
+      ],
+      "reason": "The destructive SQL demonstration is isolated to a named throwaway database copy."
+    },
+    {
+      "path": "tutorials/data-and-apis/build-a-tiny-json-api.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "Something already owns port 3000 —",
+        "This server binds explicitly to `127.0.0.1` — your machine only"
+      ],
+      "reason": "The page explains how to stop a stale listener and explicitly binds the unauthenticated server to loopback."
+    },
+    {
+      "path": "tutorials/data-and-apis/connect-a-page-to-an-api.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "**Ctrl+C**. The server is now dead.",
+        "`localhost` means *this machine*. Serving other people is"
+      ],
+      "reason": "The learner exercises server shutdown and the page bounds the unauthenticated service to the local machine."
+    },
+    {
+      "path": "tutorials/data-and-apis/save-data-in-the-browser.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "localStorage is readable by anyone at that browser, and by any script",
+        "Never store passwords or keys here."
+      ],
+      "reason": "The persistent browser state has explicit shared-device, script-access, and secret-storage boundaries."
+    },
+    {
+      "path": "tutorials/data-and-apis/use-a-public-data-api-safely.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "Do not upload a restricted, confidential, or person-level dataset to an AI",
+        "The safest transformation is often local code that sends no records"
+      ],
+      "reason": "The optional AI transformation is limited by permission, provider handling, and a local-only fallback."
+    },
+    {
+      "path": "tutorials/first-steps/build-a-tiny-site-in-chat.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "only material you own and are comfortable sharing; omit names, contact",
+        "details, private stories, and school/work material."
+      ],
+      "reason": "The chat route explicitly bounds ownership and private-data transfer before content is sent."
+    },
+    {
+      "path": "tutorials/first-steps/catch-the-ai-being-wrong.md",
+      "facet": "cleanupRisk",
+      "decision": "not-applicable",
+      "evidence": [
+        "Never install what you haven't looked up.",
+        "**The record is the artifact.** Write four lines: prediction, answer, ground"
+      ],
+      "reason": "The activity observes generic answers and retains a note; it explicitly does not install suggested packages or mutate a system."
+    },
+    {
+      "path": "tutorials/first-steps/save-and-run-your-first-page.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "Do not install the first unknown \"HTML editor\" an AI suggests.",
+        "Remove API keys, tokens, passwords, personal data,"
+      ],
+      "reason": "The optional editor and upload paths include publisher, permission, and redaction guidance."
+    },
+    {
+      "path": "tutorials/first-steps/your-first-conversation-with-an-ai.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "You never need to enter payment details for this lesson:",
+        "Do not paste passwords, private school work,\npersonal records, or someone else's code into a chat."
+      ],
+      "reason": "The external service route has explicit stop conditions for payment and for sensitive prompt data. Re-read 2026-09-07: both still hold; the sensitive-data sentence had been re-wrapped."
+    },
+    {
+      "path": "tutorials/model-backed-apps/call-one-model-safely.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "fix the ignore rule before adding a hosted key.",
+        "Revoke the key at the provider, create a replacement"
+      ],
+      "reason": "The page verifies secret exclusion before use and requires revocation after any committed exposure."
+    },
+    {
+      "path": "tutorials/model-backed-apps/ground-one-answer-in-evidence.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "If you do not have a provider or do not want the text to leave your computer,",
+        "The archived or private text appears:** stop before generation."
+      ],
+      "reason": "The optional provider path has a local-only exit and the access filter fails closed before generation."
+    },
+    {
+      "path": "tutorials/operate/back-up-and-restore-sqlite.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "Delete `restored-study.db` — the staging copy",
+        "Keep `study.db.lost` until you are satisfied the application"
+      ],
+      "reason": "The recovery drill names which staging copies to remove and which last-known copy to retain until verification."
+    },
+    {
+      "path": "tutorials/operate/roll-back-a-bad-change.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "Every rung above restores *tracked files*. Nothing here reaches outside",
+        "Uncommitted edits you discarded."
+      ],
+      "reason": "The page explicitly separates recoverable tracked history from destructive or external effects Git cannot undo."
+    },
+    {
+      "path": "tutorials/operate/write-a-small-incident-note.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "Then reread the whole note for API keys, tokens, passwords,",
+        "Remove them now, while the note is still just a file"
+      ],
+      "reason": "The retained incident artifact has a concrete redaction pass before it can be shared or committed."
+    },
+    {
+      "path": "tutorials/projects/agent-practice-on-existing-code.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "`git diff HEAD` shows the accepted change. Now practice the exit:",
+        "fix (`git stash pop`), confirm 6 PASS again, and commit."
+      ],
+      "reason": "The learner executes both rollback and restoration rather than assuming the exit works."
+    },
+    {
+      "path": "tutorials/projects/automate-a-boring-file-task.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "copy **three to five non-private files** into a new",
+        "Do not point this learning script at a real Downloads, work, school, cloud-sync,"
+      ],
+      "reason": "The batch rename is confined to copied non-private files and explicitly barred from real or synchronized folders."
+    },
+    {
+      "path": "tutorials/projects/build-a-study-session-tracker.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "In a **disposable copy** of the file — never the real one",
+        "Delete the sabotaged copy and re-run the affected rows on the real file."
+      ],
+      "reason": "The deliberate mutation is isolated to a disposable copy that is removed after the failure proof."
+    },
+    {
+      "path": "tutorials/projects/build-a-tiny-agent.md",
+      "facet": "cleanupRisk",
+      "decision": "not-applicable",
+      "evidence": [
+        "project\" is a tiny virtual file",
+        "needs no API key"
+      ],
+      "reason": "All apparent project reads and writes occur in an in-memory object that resets each run; no credential or external action is used."
+    },
+    {
+      "path": "tutorials/projects/build-a-tiny-eval.md",
+      "facet": "cleanupRisk",
+      "decision": "not-applicable",
+      "evidence": [
+        "code only ever prints to the console.",
+        "the \"model\" is fake and needs no API key"
+      ],
+      "reason": "The evaluator mutates only in-memory fixtures and prints locally; its sole retained artifact is the declared script."
+    },
+    {
+      "path": "tutorials/projects/connect-a-tool-with-mcp.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "A server is a program that runs on your machine.",
+        "Give a server the narrowest"
+      ],
+      "reason": "The dedicated safety section identifies code-execution and data-exposure effects and prescribes least capability."
+    },
+    {
+      "path": "tutorials/projects/steer-a-coding-agent-through-a-small-change.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "A disposable copy, branch, or folder, with a baseline Git commit made",
+        "Do not grant an agent permission to delete files, install packages, access"
+      ],
+      "reason": "The real edit is bounded to a disposable copy with a baseline commit, and destructive, network, and account permissions are denied."
+    },
+    {
+      "path": "tutorials/projects/write-a-project-brief.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "Share only a redacted safe",
+        "brief: no secrets, personal data, private file paths, or confidential code."
+      ],
+      "reason": "The optional chat critique is limited to an explicitly redacted brief."
+    },
+    {
+      "path": "tutorials/setup/ollama-first-local-model.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "To reclaim the model's disk",
+        "Removing the model is optional. It does not uninstall Ollama."
+      ],
+      "reason": "The download is paired with an exact optional model-removal path and a clear uninstall boundary."
+    },
+    {
+      "path": "tutorials/setup/vscode-copilot-free-first-session.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "No private code, personal data, password, or API key. Use only the scratch",
+        "If a screen asks you to choose a\npaid plan, stop and return to the Free-plan setup route; payment is not part of\nthis tutorial."
+      ],
+      "reason": "The account-backed tool is limited to scratch data and unexpected billing is a stop condition. Re-read 2026-09-07: both still hold; the billing stop condition had been re-wrapped."
+    },
+    {
+      "path": "tutorials/share/add-a-basic-ci-check.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "this restricts it to reading the repository. GitHub's own guidance is",
+        "on your repository\". A workflow is a place your project runs someone"
+      ],
+      "reason": "The public workflow uses least privilege and names its third-party action supply-chain boundary."
+    },
+    {
+      "path": "tutorials/share/get-first-user-feedback.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "Do not record someone without asking first.",
+        "Do not ask people to enter passwords,"
+      ],
+      "reason": "Human participation is bounded by consent, no covert recording, and exclusion of sensitive test data."
+    },
+    {
+      "path": "tutorials/share/open-a-pull-request.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "Is there anything in here that should not be public forever?",
+        "Merge, then clean up locally"
+      ],
+      "reason": "The public diff gets a secret/privacy review and the merged local and remote branches have an explicit cleanup path."
+    },
+    {
+      "path": "tutorials/share/prepare-an-honest-opportunity-application.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "Do not paste identity documents, private employment contracts, student records,",
+        "You saved a private copy before pasting into the form."
+      ],
+      "reason": "The submission route limits AI data exposure and preserves a private recovery copy before the external action."
+    },
+    {
+      "path": "tutorials/share/publish-with-github-pages.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "**Public means public.** On the free plan, GitHub Pages requires a",
+        "A page that contains an API"
+      ],
+      "reason": "The tutorial explains repository-history permanence and blocks secret-bearing pages before publication."
+    },
+    {
+      "path": "tutorials/share/the-three-project-portfolio.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "**Privacy:** no personal email in page text, no phone number",
+        "no secrets in any"
+      ],
+      "reason": "The public portfolio has an explicit personal-data, rights, and repository-secret review gate."
+    },
+    {
+      "path": "tutorials/share/write-a-project-readme.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "Use the AI fallback only with an intended-public README; remove private or",
+        "secret material first."
+      ],
+      "reason": "The optional AI review is restricted to intended-public, redacted content."
+    },
+    {
+      "path": "tutorials/share/your-first-open-source-contribution.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "Two things are public forever once you contribute: your GitHub",
+        "In GitHub's email settings, turn on **keep my email address"
+      ],
+      "reason": "The contribution path requires an explicit identity and commit-email privacy decision before public action."
+    },
+    {
+      "path": "tutorials/share/keep-your-project-alive.md",
+      "facet": "cleanupRisk",
+      "decision": "present",
+      "evidence": [
+        "## What this leaves running, and how to stop it",
+        "Actions tab, select \"uptime check\", then the `···`\n  menu and **Disable workflow**."
+      ],
+      "reason": "The tutorial starts a daily scheduled workflow, so the side-effect signals are real rather than incidental. A section now names the three things that outlive the tutorial — the schedule drawing Actions minutes, the workflow file in the repository, and the run history with its failure emails — gives three levels of stopping it, and states the one case that can cost money: making the repository private moves the same schedule onto the account's included minutes."
+    }
+  ]
+}

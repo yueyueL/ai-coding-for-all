@@ -1,0 +1,36 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-19-lifecycle-tubitak-2209a-undergraduate-research",
+  "title": "TÜBİTAK 2209-A: the 2026 call is extended again, to 23 November 2026",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The worklist says the window we list closed on 18 November 2026. TÜBİTAK's Turkish programme page, read today, says the 2026 call is now extended to Monday 23 November 2026 at 17:30, and that the TYBS application and the academic advisor's approval must both be completed by then. Its call calendar (\"Başvuru Tarihleri\") agrees: application and advisor approval 07/10/2026 to 23/11/2026, then the institution's e-signature step 26/11/2026 to 03/12/2026. The English page still says \"until 17:30 on 11 November 2026\". The row's date, its note and its deadline fact move from 18 to 23 November. Nothing else changes.",
+  "tasks": ["deadline-passed:tubitak-2209a-undergraduate-research"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "tubitak-2209a-undergraduate-research",
+      "to": "deadline",
+      "date": "2026-11-23",
+      "note": "The 2026 call is extended to 23 November 2026 at 17:30, and both the TYBS application and the academic advisor's approval must be completed by then. The Turkish page states the extension; the English page still shows 11 November. No time zone is printed.",
+      "expect": {"lifecycle": "deadline"},
+      "evidence": {
+        "url": "https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi",
+        "checked": "2026-11-19",
+        "quote": "2026 yılı çağrısına ilişkin başvuru süresi, 23 Kasım 2026 Pazartesi günü saat 17.30’a kadar uzatılmıştır."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "tubitak-2209a-undergraduate-research",
+      "kind": "deadline",
+      "expect": "The 2026 call is extended: TYBS applications and the academic advisor's approval must be completed by 17:30 on 18 November 2026. The Turkish notice states the extension and no time zone; the English page still shows 11 November.",
+      "value": "The 2026 call is extended: TYBS applications and the academic advisor's approval must be completed by 17:30 on 23 November 2026. The Turkish notice states the extension and no time zone; the English page still shows 11 November.",
+      "evidence": {
+        "url": "https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi",
+        "checked": "2026-11-19",
+        "quote": "2026 yılı çağrısına ilişkin başvuru süresi, 23 Kasım 2026 Pazartesi günü saat 17.30’a kadar uzatılmıştır. Başvurular, TÜBİTAK Yönetim Bilgi Sistemi (TYBS) üzerinden gerçekleştirilecek olup başvuru ve akademik danışman onay işlemlerinin belirtilen tarihe kadar tamamlanması gerekmektedir."
+      }
+    }
+  ]
+}

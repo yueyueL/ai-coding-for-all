@@ -1,0 +1,35 @@
+# Grouped monthly version updates, OFF until the maintainer turns them on.
+#
+# A limit of 0 is GitHub's documented way to pause version updates for an
+# ecosystem; it does not affect Dependabot security updates, which are switched
+# on in Settings > Code security and have their own limit. To turn version
+# updates on, set the limits back to 5 (npm) and 3 (github-actions).
+#
+# Why off at first: the repository went public on a fixed dependency set, and
+# the pending npm group upgrade needs source changes before it can pass CI. A
+# pull request that is known to fail teaches people to ignore red checks.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      docusaurus:
+        patterns:
+          - '@docusaurus/*'
+      npm-maintenance:
+        patterns:
+          - '*'
+        exclude-patterns:
+          - '@docusaurus/*'
+    open-pull-requests-limit: 0
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      workflow-actions:
+        patterns:
+          - '*'
+    open-pull-requests-limit: 0

@@ -1,0 +1,3648 @@
+{
+  "key": "testing-debugging-performance",
+  "label": "Testing, linting & performance",
+  "group": "engineering-jobs",
+  "intents": {
+    "restLabel": "Other testing tools",
+    "groups": [
+      {
+        "key": "run",
+        "question": "Run the tests you write",
+        "hint": "Test runners and testing libraries — unit, end-to-end, snapshot, contract and integration tests that run on your machine or in CI.",
+        "match": {
+          "track": [
+            "test-runners"
+          ]
+        },
+        "starts": [
+          "pytest",
+          "playwright",
+          "vitest"
+        ]
+      },
+      {
+        "key": "generate",
+        "question": "Find the cases your tests miss",
+        "hint": "Mutation testing, property-based testing, fuzzing and AI-generated tests that show where a suite passes without checking anything.",
+        "match": {
+          "track": [
+            "test-generation"
+          ]
+        },
+        "starts": [
+          "hypothesis-property-based-testing",
+          "stryker-mutator"
+        ]
+      },
+      {
+        "key": "scan",
+        "question": "Keep code consistent before anyone reviews it",
+        "hint": "Linters and formatters, and the git-hook and local-CI runners that make them run on every commit an agent makes.",
+        "match": {
+          "track": [
+            "linters-and-formatters",
+            "hooks-and-local-ci"
+          ]
+        },
+        "starts": [
+          "ruff",
+          "eslint",
+          "prettier"
+        ]
+      },
+      {
+        "key": "a11y",
+        "question": "Check a page for accessibility and speed",
+        "hint": "Automated page audits in the browser or in CI; they find a share of problems and never replace a keyboard and screen-reader pass.",
+        "match": {
+          "track": [
+            "accessibility-and-page-audits"
+          ]
+        },
+        "starts": [
+          "accessibility-insights",
+          "lighthouse",
+          "wave"
+        ]
+      },
+      {
+        "key": "browser",
+        "question": "Let an agent drive a real browser",
+        "hint": "Browser automation servers and SDKs a coding agent can call; for end-to-end tests you keep, use a test runner above.",
+        "match": {
+          "track": [
+            "browser-automation-servers"
+          ]
+        },
+        "starts": [
+          "playwright-mcp",
+          "agent-browser"
+        ]
+      },
+      {
+        "key": "perf",
+        "question": "Find out what is slow",
+        "hint": "Profilers and load-testing tools that measure before you optimize.",
+        "match": {
+          "track": [
+            "performance-profiling"
+          ]
+        },
+        "starts": [
+          "py-spy",
+          "grafana-k6"
+        ]
+      },
+      {
+        "key": "hosted",
+        "question": "Run tests on a hosted service rather than your machine",
+        "hint": "Hosted platforms for visual and end-to-end testing, each with its own free tier and limits.",
+        "match": {
+          "track": [
+            "hosted-testing-platforms"
+          ]
+        },
+        "starts": [
+          "applitools",
+          "testrigor"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/quality/accessibility-insights",
+      "topics": [
+        "building-accessible-software",
+        "web-development"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "track": "accessibility-and-page-audits"
+    },
+    {
+      "kind": "map-only",
+      "id": "applitools",
+      "name": "Applitools",
+      "homepage": "https://applitools.com/",
+      "summary": "Hosted visual, functional, accessibility and API testing platform with plan-bounded test units and a separate open-source-project programme.",
+      "cost": "paid",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://applitools.com/platform-pricing/",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://applitools.com/docs/",
+        "pricing": "https://applitools.com/platform-pricing/",
+        "status": "https://status.applitools.com/",
+        "security": "https://trust.applitools.com/",
+        "privacy": "https://applitools.com/legal/privacy-policy/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "software-engineering-practice",
+        "web-development"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "sharesDomainWith": "map-only:applitools-open-source-program",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "General platform access is a trial followed by custom-priced Starter or larger plans.",
+          "url": "https://applitools.com/platform-pricing/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Hosted use is metered with test units and plan-specific execution and retention terms.",
+          "url": "https://applitools.com/platform-pricing/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Testing sends screenshots and related test content to the selected Applitools deployment.",
+          "url": "https://applitools.com/legal/terms-of-service/",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "hosted-testing-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "arm-sme2-executorch-profiling",
+      "name": "Arm SME2 ExecuTorch Profiling Kit",
+      "homepage": "https://github.com/ArmDeveloperEcosystem/sme-executorch-profiling",
+      "summary": "Apache-2.0 toolkit and eight agent skills for exporting ExecuTorch models, comparing SME2 latency, analysing traces and producing reports on Arm devices.",
+      "cost": "free",
+      "added": "2026-08-09",
+      "costEvidence": {
+        "url": "https://github.com/ArmDeveloperEcosystem/sme-executorch-profiling/blob/main/LICENSE",
+        "checked": "2026-08-09"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "sharesDomainWith": "map-only:arm-learning-paths",
+      "links": {
+        "documentation": "https://learn.arm.com/learning-paths/cross-platform/sme-executorch-profiling/",
+        "repository": "https://github.com/ArmDeveloperEcosystem/sme-executorch-profiling",
+        "changelog": "https://github.com/ArmDeveloperEcosystem/sme-executorch-profiling/commits/main",
+        "community": "https://github.com/ArmDeveloperEcosystem/sme-executorch-profiling/issues"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "machine-learning",
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "debugging-with-ai",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Exports models, compares SME2-on/off timing, analyses ETDump traces and operator bottlenecks, generates reports, and supplies eight composable agent skills with verification and failure-handling steps.",
+          "url": "https://github.com/ArmDeveloperEcosystem/sme-executorch-profiling",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read or clone the public repository without an Arm account, GitHub sign-in, application, API key or card. Accounts are needed only for optional external services or GitHub contribution actions.",
+          "url": "https://github.com/ArmDeveloperEcosystem/sme-executorch-profiling",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Fresh setup needs Python 3.9+, Git, CMake, Ninja, network and local disk. The macOS workflow needs an Arm Mac; SME2 proof needs Apple M4-class hardware. Android adds an NDK, ADB and an Armv9 SME2 device.",
+          "url": "https://github.com/ArmDeveloperEcosystem/sme-executorch-profiling#requirements",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing public main-branch toolkit, last pushed 12 June 2026 and not archived. It has no tags or releases, so treat the current source as evolving rather than a stable versioned product.",
+          "url": "https://github.com/ArmDeveloperEcosystem/sme-executorch-profiling/commits/main",
+          "checked": "2026-08-09"
+        }
+      ],
+      "track": "performance-profiling"
+    },
+    {
+      "kind": "map-only",
+      "id": "codeflash",
+      "name": "Codeflash",
+      "homepage": "https://www.codeflash.ai/",
+      "summary": "Source-available Python performance optimizer that benchmarks changes locally and uses credit-metered hosted analysis for verified pull requests.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.codeflash.ai/pricing",
+        "checked": "2026-08-10"
+      },
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "openness": "source-available",
+      "license": "BUSL-1.1",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "lifecycleNote": "The client is active at version 0.20.6. Its BUSL-1.1 work is versioned 0.20.x and changes to MIT no later than January 26, 2030.",
+      "links": {
+        "documentation": "https://docs.codeflash.ai/",
+        "repository": "https://github.com/codeflash-ai/codeflash",
+        "pricing": "https://www.codeflash.ai/pricing",
+        "privacy": "https://www.codeflash.ai/privacy-policy"
+      },
+      "linksChecked": "2026-08-10",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Free use is for public GitHub Python projects; private repositories and paid privacy controls require Pro or Enterprise.",
+          "url": "https://www.codeflash.ai/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Create an account and API key, install the Python client and authenticate it, then run it against a repository with tests and benchmarkable functions.",
+          "url": "https://docs.codeflash.ai/getting-started/local-installation",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Free provides 25 function-optimization credits per month, local tracing and community support; Pro is $20 per user monthly with 500 credits.",
+          "url": "https://www.codeflash.ai/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply a supported Python project, machine, tests, GitHub workflow and network access. The plan includes no GPU or general cloud-compute quota.",
+          "url": "https://docs.codeflash.ai/getting-started/local-installation",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Free permits AI training and lacks paid zero-retention mode. The client is BUSL-1.1; production use requires a separate subscription agreement.",
+          "url": "https://github.com/codeflash-ai/codeflash/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "The Free plan has no published closing date and refreshes monthly. The source licence changes to MIT no later than January 26, 2030.",
+          "url": "https://github.com/codeflash-ai/codeflash/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The service is operated in the United States and can transfer data there and to other jurisdictions; no exhaustive country eligibility list is published.",
+          "url": "https://www.codeflash.ai/privacy-policy",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "performance-profiling"
+    },
+    {
+      "kind": "map-only",
+      "id": "diffblue-cover",
+      "name": "Diffblue Cover and Testing Agent",
+      "homepage": "https://www.diffblue.com/",
+      "summary": "Proprietary local test-generation products: a verified free IntelliJ Community Edition plus paid CLI, CI and autonomous agent workflows.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.diffblue.com/pricing/",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://cover-docs.diffblue.com/get-started/what-is-diffblue-cover",
+        "pricing": "https://www.diffblue.com/pricing/",
+        "privacy": "https://www.diffblue.com/privacy/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Community Edition provides free IntelliJ-based Java and Kotlin unit-test generation after product verification.",
+          "url": "https://cover-docs.diffblue.com/get-started/get-started/get-started-cover-plugin",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Supported Java or Kotlin projects must compile and pass existing tests; online licence verification is required.",
+          "url": "https://cover-docs.diffblue.com/get-started/get-started/get-started-cover-plugin",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "CLI, CI and autonomous agent workflows use separate trial or paid licences, and generated tests still require review.",
+          "url": "https://www.diffblue.com/pricing/",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "test-generation"
+    },
+    {
+      "kind": "map-only",
+      "id": "mabl",
+      "name": "mabl",
+      "homepage": "https://www.mabl.com/",
+      "summary": "Quote-priced hosted platform for browser, mobile, API, accessibility and performance test automation, with a 14-day trial.",
+      "cost": "paid",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.mabl.com/pricing",
+        "checked": "2026-08-11"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "pricing": "https://www.mabl.com/pricing",
+        "documentation": "https://help.mabl.com/hc/en-us",
+        "status": "https://status.mabl.com/",
+        "privacy": "https://www.mabl.com/privacy"
+      },
+      "linksChecked": "2026-08-11",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The product targets organizations and requires an account; authorized users must be able to enter the service terms on their own behalf or for their entity.",
+          "url": "https://www.mabl.com/tos",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "application",
+          "value": "Start the current 14-day trial or request a quote. Continued production use is paid and plan terms can be negotiated.",
+          "url": "https://www.mabl.com/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "The platform covers browser, mobile, API, accessibility and performance tests, with AI-assisted creation, maintenance and failure analysis.",
+          "url": "https://www.mabl.com/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Teams supply authorized applications, lawful test data, network access, integrations and local or CI environments. The contract permits customer data use to provide and improve the service, so regulated data and third-party LLM integrations need separate review.",
+          "url": "https://www.mabl.com/tos",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Published plan mechanics start with 500 monthly cloud-test credits and unlimited local and CI runs; the public page does not publish a durable self-service price.",
+          "url": "https://www.mabl.com/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "region",
+          "value": "The service supports English and Japanese help, but the reviewed sources publish no exhaustive signup-country, hosting-region or identical-feature matrix.",
+          "url": "https://www.mabl.com/privacy",
+          "checked": "2026-08-11"
+        }
+      ],
+      "track": "hosted-testing-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "momentic",
+      "name": "Momentic",
+      "homepage": "https://momentic.ai/",
+      "summary": "Hosted agentic testing platform for authoring, running and repairing web, iOS and Android end-to-end tests.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://momentic.ai/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://momentic.ai/docs",
+        "pricing": "https://momentic.ai/pricing",
+        "privacy": "https://momentic.ai/legal/privacy",
+        "security": "https://trust.momentic.ai/"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "software-engineering-practice",
+        "ai-agents"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Free includes 2,000 monthly credits, a hard usage stop and 30-day test-result retention.",
+          "url": "https://momentic.ai/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users connect an application and run tests locally, in CI or on Momentic-hosted infrastructure.",
+          "url": "https://momentic.ai/docs",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Paid usage meters test steps and mobile sessions; full artifacts and aggregate analytics have separate retention periods.",
+          "url": "https://momentic.ai/pricing",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "hosted-testing-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "testrigor",
+      "name": "testRigor",
+      "homepage": "https://testrigor.com/",
+      "summary": "Hosted plain-English test automation for web, mobile and APIs, with public-free projects and paid private plans.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://testrigor.com/sign-up/",
+        "checked": "2026-08-11"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "sharesDomainWith": [
+        "map-only:testrigor-generative-ai-testing-certification"
+      ],
+      "links": {
+        "documentation": "https://testrigor.com/docs/",
+        "pricing": "https://testrigor.com/sign-up/",
+        "changelog": "https://testrigor.com/releases/",
+        "security": "https://trust.testrigor.com/",
+        "privacy": "https://testrigor.com/privacy-policy/"
+      },
+      "linksChecked": "2026-08-11",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The public-free workspace exposes its tests and results. Private projects and organizational controls use trial or paid plans.",
+          "url": "https://testrigor.com/sign-up/",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "application",
+          "value": "Create an account, choose the public-free workspace or a private trial, and configure an authorized web, mobile or API target.",
+          "url": "https://testrigor.com/sign-up/",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "The product creates and executes plain-English web, mobile and API tests and supports reusable rules, integrations and maintenance workflows.",
+          "url": "https://testrigor.com/docs/",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply authorized test targets, lawful credentials and suitable test data; the privacy policy recommends masking, anonymizing or using fictitious sensitive data.",
+          "url": "https://testrigor.com/privacy-policy/",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The hosted service is proprietary. Free visibility, private-trial limits and paid support differ, and the product does not guarantee defect-free software.",
+          "url": "https://testrigor.com/terms-of-use",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "region",
+          "value": "The reviewed public pages do not publish one exhaustive country, execution-region, language or identical-plan matrix.",
+          "url": "https://testrigor.com/privacy-policy/",
+          "checked": "2026-08-11"
+        }
+      ],
+      "track": "hosted-testing-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "testsprite",
+      "name": "TestSprite",
+      "homepage": "https://www.testsprite.com/",
+      "summary": "AI testing platform with web, CLI, MCP and CI workflows, a metered free tier and vendor-cloud execution.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.testsprite.com/pricing",
+        "checked": "2026-08-11"
+      },
+      "openness": "unknown",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.testsprite.com/",
+        "pricing": "https://www.testsprite.com/pricing",
+        "repository": "https://github.com/TestSprite/testsprite-cli",
+        "community": "https://discord.com/invite/GXWFjCe4an",
+        "privacy": "https://www.testsprite.com/privacy"
+      },
+      "linksChecked": "2026-08-11",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Free requires a TestSprite account and currently includes 150 monthly credits, one Test List and basic web, CLI, MCP and CI features.",
+          "url": "https://www.testsprite.com/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "application",
+          "value": "Use the web portal with project requirements and an authorized target, or install the MCP or CLI path and authenticate with a TestSprite API key.",
+          "url": "https://docs.testsprite.com/web-portal/getting-started/overview",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "The service explores applications, creates test plans and cases, runs tests and returns reports; credit use depends on the workflow and project.",
+          "url": "https://www.testsprite.com/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply an authorized application, dedicated test accounts and carefully scoped secrets. Source analysis can be local while execution occurs in vendor cloud sandboxes.",
+          "url": "https://docs.testsprite.com/mcp/maintenance/security-compliance",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Hosted-service terms and package licences are separate. Users remain responsible for reviewing generated tests, artifacts, permissions and external integrations.",
+          "url": "https://www.testsprite.com/terms",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "region",
+          "value": "The reviewed public sources do not publish one exhaustive signup, sandbox-region, data-residency or feature-parity matrix for all plans.",
+          "url": "https://www.testsprite.com/privacy",
+          "checked": "2026-08-11"
+        }
+      ],
+      "track": "hosted-testing-platforms"
+    },
+    {
+      "kind": "map-only",
+      "id": "playwright-mcp",
+      "name": "Playwright MCP",
+      "homepage": "https://github.com/microsoft/playwright-mcp",
+      "summary": "Microsoft MCP server that drives a browser for MCP clients using Playwright's accessibility tree rather than screenshots.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/microsoft/playwright-mcp/blob/main/LICENSE",
+        "checked": "2026-10-18"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://github.com/microsoft/playwright-mcp/blob/main/README.md",
+        "repository": "https://github.com/microsoft/playwright-mcp",
+        "changelog": "https://github.com/microsoft/playwright-mcp/releases"
+      },
+      "linksChecked": "2026-10-18",
+      "topics": [
+        "mcp-and-tools",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The README requires Node.js 18 or newer and is configured as the command npx @playwright/mcp@latest; listed clients include VS Code, Cursor, Windsurf (now Devin Desktop), Claude Desktop, Goose and Junie.",
+          "url": "https://github.com/microsoft/playwright-mcp/blob/main/README.md",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The repository LICENSE file is the Apache License, Version 2.0, copyright Microsoft Corporation, so anyone may run, modify and redistribute it under those terms.",
+          "url": "https://github.com/microsoft/playwright-mcp/blob/main/LICENSE",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "commitment",
+          "value": "Since v0.0.82, tools a page registers through the experimental WebMCP browser API join the agent's tool list as webmcp_<tool> by default when the browser has WebMCP on. The notes say to treat them as untrusted input; --no-webmcp or PLAYWRIGHT_MCP_WEBMCP=false turns this off.",
+          "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.82",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. The release list showed v0.0.81 on 2026-09-14, v0.0.82 on 2026-09-18 and v0.0.83 on 2026-09-28.",
+          "url": "https://github.com/microsoft/playwright-mcp/releases",
+          "checked": "2026-10-18"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:pyrit",
+        "/docs/learn/courses/ai-assisted-development/microsoft-ai-agents-for-beginners",
+        "/docs/learn/courses/ai-assisted-development/microsoft-generative-ai-for-beginners",
+        "/docs/learn/courses/ai-assisted-development/microsoft-mcp-for-beginners",
+        "/docs/learn/courses/coding-foundations/microsoft-web-dev-for-beginners",
+        "map-only:microsoft-phi-cookbook",
+        "map-only:microsoft-security-101",
+        "map-only:microsoft-generative-ai-for-beginners-dotnet"
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 38280,
+        "evidence": {
+          "url": "https://github.com/microsoft/playwright-mcp",
+          "checked": "2026-10-18"
+        }
+      },
+      "track": "browser-automation-servers"
+    },
+    {
+      "kind": "map-only",
+      "id": "chrome-devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "summary": "MCP server from the Chrome DevTools team letting a coding agent control and inspect a live Chrome browser and record performance traces.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md",
+        "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "changelog": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "mcp-and-tools",
+        "ai-agents",
+        "web-development"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "It runs as npx -y chrome-devtools-mcp@latest and needs an LTS Node.js and a current stable Chrome; the README notes the server exposes browser content to the MCP client, so sensitive pages should be avoided.",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The tool reference documents categories including Input automation, Navigation automation, Emulation, Performance, Network, Debugging, Memory and Extensions.",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The repository LICENSE file is the Apache License, Version 2.0, so anyone may run, modify and redistribute the server under those terms.",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The release list showed v1.5.0 on 3 July 2026, v1.6.0 on 14 July 2026 and v1.7.0 on 10 August 2026.",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases",
+          "checked": "2026-08-16"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 49469,
+        "evidence": {
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "browser-automation-servers"
+    },
+    {
+      "kind": "map-only",
+      "id": "oss-fuzz-gen",
+      "name": "OSS-Fuzz-Gen",
+      "homepage": "https://github.com/google/oss-fuzz-gen",
+      "summary": "Archived Apache-2.0 framework from Google that wrote fuzz targets for C, C++, Java and Python projects with a language model; no longer maintained.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/google/oss-fuzz-gen/blob/main/LICENSE",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "retired",
+      "lifecycleNote": "Google archived the repository on 2026-11-10; it is read-only and the README says it is no longer being maintained. The code and usage docs stay online as a reference.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/google/oss-fuzz-gen",
+        "checked": "2026-11-11"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/google/oss-fuzz-gen",
+        "documentation": "https://github.com/google/oss-fuzz-gen/blob/main/USAGE.md"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "ai-safety-security",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The repository is published under the Apache License 2.0, so anyone may clone, run and modify the framework.",
+          "url": "https://github.com/google/oss-fuzz-gen/blob/main/LICENSE",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The README says the framework generates fuzz targets for real-world C, C++, Java and Python projects with various large language models and benchmarks them via the OSS-Fuzz platform, and reports 30 new bugs or vulnerabilities found by automatically generated targets so far.",
+          "url": "https://github.com/google/oss-fuzz-gen",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Usage docs require Python 3.11 with pip and venv, Git, Docker, the Google Cloud SDK and c++filt on PATH, plus either a Google Cloud project with Vertex AI enabled, an OPENAI_API_KEY, or Azure OpenAI credentials.",
+          "url": "https://github.com/google/oss-fuzz-gen/blob/main/USAGE.md",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "test-generation",
+      "sharesDomainWith": "map-only:langextract"
+    },
+    {
+      "kind": "map-only",
+      "id": "keploy",
+      "name": "Keploy",
+      "homepage": "https://keploy.io/",
+      "summary": "Apache-2.0 testing agent that records live API traffic with eBPF and replays it as test cases with generated dependency mocks.",
+      "cost": "freemium",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://keploy.io/pricing",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "links": {
+        "repository": "https://github.com/keploy/keploy",
+        "documentation": "https://keploy.io/docs/keploy-explained/introduction/",
+        "pricing": "https://keploy.io/pricing"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The hosted Playground tier is listed as free forever with 30 test suites, 100 test runs and 5 AI credits a month, and the FAQ says no credit card is required; Pro is $24 per user per month, or $19 billed yearly, with overage at $0.16 per test generation.",
+          "url": "https://keploy.io/pricing",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The docs describe an open-source testing agent that uses eBPF to record API calls and dependency responses at the Linux kernel socket layer, then replays them as test cases while intercepting calls to databases, routers and vendor services with recorded mocks.",
+          "url": "https://keploy.io/docs/keploy-explained/introduction/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Native Linux use needs kernel 5.10 or higher; the install docs say Keploy does not natively support macOS and must be run there with Lima or Docker, and that native Windows support is AMD-only, with ARM machines using WSL or Docker.",
+          "url": "https://keploy.io/docs/server/installation/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "application",
+          "value": "Self-hosting starts from the Apache-2.0 repository, which describes the recorder as code-less and language agnostic, needing no SDK, and lists Go, Java, Node.js, Python, Rust, PHP, Ruby and others among supported stacks.",
+          "url": "https://github.com/keploy/keploy",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "test-generation"
+    },
+    {
+      "kind": "map-only",
+      "id": "stryker-mutator",
+      "name": "Stryker Mutator",
+      "homepage": "https://stryker-mutator.io/",
+      "summary": "Apache-2.0 mutation-testing framework for JavaScript, TypeScript, C# and Scala that changes your code to check whether tests fail.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://stryker-mutator.io/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://stryker-mutator.io/docs/stryker-js/introduction",
+        "repository": "https://github.com/stryker-mutator/stryker-js"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage describes mutation testing that changes your code to see whether tests catch the change, with support for JavaScript and TypeScript, C# and Scala, and states the project is open source under the Apache-2.0 repository license.",
+          "url": "https://stryker-mutator.io/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A local JavaScript/TypeScript, C# or Scala project and its test runner. The StrykerJS introduction is the documented start for JavaScript and TypeScript projects; the homepage lists those languages plus C# and Scala.",
+          "url": "https://stryker-mutator.io/docs/stryker-js/introduction",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The homepage calls the project “Free as in Speech” and names GitHub as the maintenance surface. The stryker-js LICENSE is Apache License 2.0. There is no paid plan on the pages checked.",
+          "url": "https://github.com/stryker-mutator/stryker-js/blob/master/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "test-generation"
+    },
+    {
+      "kind": "map-only",
+      "id": "lighthouse",
+      "name": "Lighthouse",
+      "homepage": "https://developer.chrome.com/docs/lighthouse/overview",
+      "summary": "Apache-2.0 automated auditor for web page performance, accessibility and SEO, run in Chrome DevTools, the CLI or Node.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://developer.chrome.com/docs/lighthouse/overview",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://developer.chrome.com/docs/lighthouse/overview",
+        "repository": "https://github.com/GoogleChrome/lighthouse"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "web-development",
+        "building-accessible-software"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The overview describes Lighthouse as an open-source automated tool to improve web page quality, with audits for performance, accessibility, SEO and more, run in Chrome DevTools, from the command line, or as a Node module.",
+          "url": "https://developer.chrome.com/docs/lighthouse/overview",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "Open Chrome DevTools, choose the Lighthouse tab, and click Run audit. The overview also documents the CLI via npm install -g lighthouse, and Lighthouse CI to catch regressions.",
+          "url": "https://developer.chrome.com/docs/lighthouse/overview",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Chrome, or Node for the CLI. The overview says you can run it on any web page, public or requiring authentication. No account is described for DevTools or CLI use.",
+          "url": "https://developer.chrome.com/docs/lighthouse/overview",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The GitHub repository LICENSE is Apache License 2.0. The overview and repository checked do not publish a fee or application window for running the auditor.",
+          "url": "https://github.com/GoogleChrome/lighthouse/blob/main/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "accessibility-and-page-audits",
+      "sharesDomainWith": [
+        "map-only:chrome-devtools-debug-javascript"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "axe-devtools",
+      "name": "Axe DevTools",
+      "homepage": "https://www.deque.com/axe/devtools/",
+      "summary": "Deque accessibility scanner with a free Chrome browser extension for page testing and a paid Pro upgrade.",
+      "cost": "freemium",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "sharesDomainWith": "map-only:axe-con",
+      "links": {
+        "documentation": "https://docs.deque.com/devtools-html/"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "building-accessible-software",
+        "web-development"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The product page describes Axe DevTools as automated accessibility testing for web and mobile, including the Axe DevTools Extension for testing in the browser.",
+          "url": "https://www.deque.com/axe/devtools/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Chrome Web Store listing states a free version of the Axe DevTools Extension for page-by-page accessibility testing, and a separate pro version you can upgrade to.",
+          "url": "https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "Install the Chrome extension from the Chrome Web Store listing. Deque's site lists Axe DevTools Extension (for Chrome) under Free tools, with Sign In for platform features.",
+          "url": "https://www.deque.com/axe/devtools/extension/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A desktop browser that can install the Chrome extension, or a web or mobile project for the rest of the Axe DevTools line. Signed-in Deque features use Sign In on deque.com.",
+          "url": "https://www.deque.com/axe/devtools/extension/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The Chrome Web Store listing describes a free version and a pro upgrade. The Axe platform page also offers a free trial of the broader Deque platform.",
+          "url": "https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "accessibility-and-page-audits"
+    },
+    {
+      "kind": "map-only",
+      "id": "eslint",
+      "name": "ESLint",
+      "homepage": "https://eslint.org/",
+      "summary": "MIT JavaScript linter that statically analyzes code in the editor and in CI to find problems.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://eslint.org/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://eslint.org/docs/latest/use/getting-started",
+        "repository": "https://github.com/eslint/eslint"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage describes ESLint as a pluggable JavaScript linter that statically analyzes code to find problems, and says it is built into text editors and can run as part of a continuous integration pipeline.",
+          "url": "https://eslint.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "The getting-started docs show installing ESLint in a JavaScript project and running it locally. The homepage offers a quick-install snippet and a Docs link.",
+          "url": "https://eslint.org/docs/latest/use/getting-started",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A JavaScript or TypeScript project and Node.js to run the CLI. The homepage banner states ESLint v9.x reached end-of-life on 6 August 2026 and is no longer maintained.",
+          "url": "https://eslint.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The repository LICENSE is the MIT license from the OpenJS Foundation and other contributors. The homepage checked does not publish a fee to run the linter.",
+          "url": "https://github.com/eslint/eslint/blob/main/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "linters-and-formatters"
+    },
+    {
+      "kind": "map-only",
+      "id": "prettier",
+      "name": "Prettier",
+      "homepage": "https://prettier.io/",
+      "summary": "MIT opinionated code formatter that formats files on save, with editor plugins and a CLI.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://prettier.io/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://prettier.io/docs/install",
+        "repository": "https://github.com/prettier/prettier"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage describes Prettier as an opinionated code formatter that formats on save, integrates with editors, and lists JavaScript, TypeScript, JSON, CSS, HTML and other languages.",
+          "url": "https://prettier.io/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "The install docs describe adding Prettier to a project and running it from the editor or CLI. The homepage also links Try It Online and Install.",
+          "url": "https://prettier.io/docs/install",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A local project and, for the CLI, Node.js. Editor plugins are optional. The homepage checked does not require an account to format files locally.",
+          "url": "https://prettier.io/docs/install",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The repository LICENSE is MIT. The homepage checked does not publish a fee to run the formatter; a separate store sells optional merchandise.",
+          "url": "https://github.com/prettier/prettier/blob/main/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "linters-and-formatters"
+    },
+    {
+      "kind": "map-only",
+      "id": "playwright",
+      "landmark": "One script checks a page in Chromium, Firefox and WebKit, so you see whether AI-built pages work beyond one browser; Apache-2.0.",
+      "name": "Playwright",
+      "homepage": "https://playwright.dev/",
+      "summary": "Apache-2.0 test runner that automates Chromium, Firefox and WebKit from TypeScript, Python, Java or .NET.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://playwright.dev/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://playwright.dev/docs/intro",
+        "repository": "https://github.com/microsoft/playwright"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage says Playwright enables web automation for testing, scripting and AI agents, with one API to drive Chromium, Firefox and WebKit, available for TypeScript, Python, .NET and Java.",
+          "url": "https://playwright.dev/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "The installation docs start with npm init playwright@latest for Node.js. The homepage also lists Python, Java and .NET getting-started paths.",
+          "url": "https://playwright.dev/docs/intro",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Node.js for the default npm path, or a Python, Java or .NET toolchain for those languages. The installation page is the documented start.",
+          "url": "https://playwright.dev/docs/intro",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The GitHub repository LICENSE is Apache License 2.0. The homepage and docs checked do not publish a fee to run the test runner locally.",
+          "url": "https://github.com/microsoft/playwright/blob/main/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "test-runners",
+      "recommendedFor": "Checking that a web app an agent built actually works in three browsers",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "pa11y",
+      "name": "Pa11y",
+      "homepage": "https://pa11y.org/",
+      "summary": "LGPL-3.0 command-line tool that loads a web page and reports accessibility issues, with no account required.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://pa11y.org/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "LGPL-3.0-only",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://pa11y.org/",
+        "repository": "https://github.com/pa11y/pa11y"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "building-accessible-software",
+        "web-development"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage describes Pa11y as a command-line interface that loads web pages and highlights accessibility issues, and lists it among the project's free and open source tools.",
+          "url": "https://pa11y.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "The homepage describes a one-off CLI test against a web page and links further Pa11y tools such as the Dashboard. The GitHub repository is the published source.",
+          "url": "https://pa11y.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A local machine that can run the CLI against a URL or HTML file. No account is described for one-off page tests.",
+          "url": "https://pa11y.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The GitHub LICENSE is GNU LGPL version 3. The homepage calls the tools free and open source and does not publish a fee for the CLI.",
+          "url": "https://github.com/pa11y/pa11y/blob/master/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "accessibility-and-page-audits"
+    },
+    {
+      "kind": "map-only",
+      "id": "vitest",
+      "name": "Vitest",
+      "homepage": "https://vitest.dev/",
+      "summary": "MIT Vite-native test runner for JavaScript and TypeScript that reuses the project's Vite config.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://vitest.dev/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://vitest.dev/guide/",
+        "repository": "https://github.com/vitest-dev/vitest"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage describes Vitest as a Vite-native testing framework created so testing works for Vite apps by reusing the same resolve and transform pipelines as the Vite config.",
+          "url": "https://vitest.dev/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "The guide starts from the Get Started path on vitest.dev. The homepage also links View on GitHub.",
+          "url": "https://vitest.dev/guide/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A JavaScript or TypeScript project, typically one that already uses Vite. Node.js is required to run the test runner locally.",
+          "url": "https://vitest.dev/guide/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The GitHub repository LICENSE is MIT, copyright VoidZero Inc. and Vitest contributors. The homepage checked does not publish a fee to run Vitest locally.",
+          "url": "https://github.com/vitest-dev/vitest/blob/main/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "test-runners"
+    },
+    {
+      "kind": "map-only",
+      "id": "wave",
+      "name": "WAVE",
+      "homepage": "https://wave.webaim.org/",
+      "summary": "WebAIM's free URL and browser-extension checker that flags WCAG issues and supports human review of a page.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://wave.webaim.org/about",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://wave.webaim.org/about"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "building-accessible-software",
+        "web-development"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage describes WAVE as a suite of evaluation tools that helps authors make web content more accessible, identifying many WCAG errors and facilitating human evaluation.",
+          "url": "https://wave.webaim.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The about page states WAVE is developed and made available as a free community service by WebAIM at Utah State University.",
+          "url": "https://wave.webaim.org/about",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "Enter a page URL in the WAVE field, or install the Chrome, Firefox or Edge extension described on the homepage for pages that need a login.",
+          "url": "https://wave.webaim.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A browser. The homepage notes the extensions are handy for password-protected, locally stored or unreleased pages. A separate subscription API is listed in the nav.",
+          "url": "https://wave.webaim.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The about page calls WAVE a free community service. The nav also lists a Subscription API as a separate product.",
+          "url": "https://wave.webaim.org/about",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "accessibility-and-page-audits"
+    },
+    {
+      "kind": "map-only",
+      "id": "editorconfig",
+      "name": "EditorConfig",
+      "homepage": "https://editorconfig.org/",
+      "summary": "MIT dotfile format and editor plugins that keep indent, charset and line endings consistent across editors.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://editorconfig.org/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://editorconfig.org/",
+        "repository": "https://github.com/editorconfig/editorconfig-core-js"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "software-engineering-practice",
+        "programming-foundations"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage states EditorConfig helps maintain consistent coding styles across editors and IDEs via a file format and a collection of text editor plugins.",
+          "url": "https://editorconfig.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "Add an .editorconfig file to a project as shown on the homepage. Some editors read it with no plugin; others need a plugin download from the same page.",
+          "url": "https://editorconfig.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A text editor or IDE. The homepage documents both built-in support and downloadable plugins.",
+          "url": "https://editorconfig.org/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The editorconfig-core-js repository LICENSE is MIT. The homepage checked does not publish a fee to use the file format or the listed plugins.",
+          "url": "https://github.com/editorconfig/editorconfig-core-js/blob/master/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "linters-and-formatters"
+    },
+    {
+      "kind": "map-only",
+      "id": "jest",
+      "name": "Jest",
+      "homepage": "https://jestjs.io/",
+      "summary": "MIT JavaScript test runner with a CLI and matchers for Node, TypeScript, React, Vue and Angular projects.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://jestjs.io/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://jestjs.io/docs/getting-started",
+        "repository": "https://github.com/jestjs/jest"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage describes Jest as a JavaScript Testing Framework that works with projects using Babel, TypeScript, Node, React, Angular, Vue and more.",
+          "url": "https://jestjs.io/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "The getting-started page shows installing Jest with npm, Yarn, pnpm or Bun, then adding a test file and running the CLI.",
+          "url": "https://jestjs.io/docs/getting-started",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A JavaScript or TypeScript project and Node.js or another listed package manager to install the CLI.",
+          "url": "https://jestjs.io/docs/getting-started",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The GitHub LICENSE is MIT, copyright Meta Platforms, Inc. and affiliates and contributors to the Jest project. The homepage checked does not publish a fee to run Jest locally.",
+          "url": "https://github.com/jestjs/jest/blob/main/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "test-runners"
+    },
+    {
+      "kind": "map-only",
+      "id": "pytest",
+      "landmark": "Small, readable Python tests you can check line by line, so AI-written code is verified by something you understand; MIT, via pip.",
+      "name": "pytest",
+      "homepage": "https://docs.pytest.org/en/stable/",
+      "summary": "MIT Python test runner that discovers test functions and reports failures in the terminal.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://docs.pytest.org/en/stable/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.pytest.org/en/stable/getting-started.html",
+        "repository": "https://github.com/pytest-dev/pytest"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The documentation says the pytest framework makes it easy to write small, readable tests, and can scale to support complex functional testing for applications and libraries.",
+          "url": "https://docs.pytest.org/en/stable/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "The Get Started page shows pip install -U pytest, checking the version with pytest --version, then writing a test_sample.py file and running pytest.",
+          "url": "https://docs.pytest.org/en/stable/getting-started.html",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python and pip. The Get Started page installs pytest from PyPI as the package name pytest.",
+          "url": "https://docs.pytest.org/en/stable/getting-started.html",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The GitHub LICENSE is the MIT License, copyright 2004 Holger Krekel and others. The documentation checked does not publish a fee to run pytest locally.",
+          "url": "https://github.com/pytest-dev/pytest/blob/main/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "test-runners",
+      "recommendedFor": "Python learners checking AI-written functions with tests they can read",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "ruff",
+      "name": "Ruff",
+      "homepage": "https://docs.astral.sh/ruff/",
+      "summary": "MIT Python linter and formatter you run locally from a project, editor or CI.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://docs.astral.sh/ruff/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.astral.sh/ruff/tutorial/",
+        "repository": "https://github.com/astral-sh/ruff"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The docs describe Ruff as a Python linter and code formatter, installable via pip, with pyproject.toml support and editor integration.",
+          "url": "https://docs.astral.sh/ruff/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "The tutorial walks through adding Ruff's linter and formatter to a project, starting from installing Ruff.",
+          "url": "https://docs.astral.sh/ruff/tutorial/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A Python project. The overview lists install via pip and editor integration. The tutorial also shows initializing a project with uv.",
+          "url": "https://docs.astral.sh/ruff/tutorial/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The GitHub LICENSE opens with the MIT License, copyright 2022 Charles Marsh. The docs checked do not publish a fee to run Ruff locally.",
+          "url": "https://github.com/astral-sh/ruff/blob/main/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "linters-and-formatters"
+    },
+    {
+      "kind": "map-only",
+      "id": "black",
+      "name": "Black",
+      "homepage": "https://black.readthedocs.io/en/stable/",
+      "summary": "MIT-licensed Python code formatter that rewrites files to one consistent style, with editor, GitHub Actions and version-control integrations.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://black.readthedocs.io/en/stable/",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://black.readthedocs.io/en/stable/getting_started.html",
+        "repository": "https://github.com/psf/black"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The documentation titles Black as a code formatter and documents Getting Started, usage, configuration and editor integration.",
+          "url": "https://black.readthedocs.io/en/stable/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "The Getting Started page is linked from the documentation index for installing and running Black locally.",
+          "url": "https://black.readthedocs.io/en/stable/getting_started.html",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A Python project. The documentation lists editor, GitHub Actions and version-control integrations.",
+          "url": "https://black.readthedocs.io/en/stable/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The GitHub LICENSE is the MIT License, copyright 2018 Łukasz Langa. The documentation checked does not publish a fee to run Black locally.",
+          "url": "https://github.com/psf/black/blob/main/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "linters-and-formatters"
+    },
+    {
+      "kind": "map-only",
+      "id": "markdownlint",
+      "name": "markdownlint",
+      "homepage": "https://github.com/DavidAnson/markdownlint",
+      "summary": "MIT Node.js checker that reports Markdown style issues in files and editor integrations.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://github.com/DavidAnson/markdownlint",
+        "checked": "2026-08-29"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/DavidAnson/markdownlint"
+      },
+      "linksChecked": "2026-08-29",
+      "topics": [
+        "software-engineering-practice",
+        "programming-foundations"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The GitHub repository describes markdownlint as a Node.js style checker and lint tool for Markdown and CommonMark files.",
+          "url": "https://github.com/DavidAnson/markdownlint",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "The repository is the starting point; the README on that page documents installation and usage from Node.js.",
+          "url": "https://github.com/DavidAnson/markdownlint",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Node.js to run the checker, and Markdown or CommonMark files to lint.",
+          "url": "https://github.com/DavidAnson/markdownlint",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "commitment",
+          "value": "The GitHub LICENSE is the MIT License, copyright David Anson. The repository checked does not publish a fee to run the checker locally.",
+          "url": "https://github.com/DavidAnson/markdownlint/blob/main/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "linters-and-formatters"
+    },
+    {
+      "kind": "map-only",
+      "id": "browser-use",
+      "name": "Browser Use",
+      "homepage": "https://github.com/browser-use/browser-use",
+      "summary": "Python framework that drives a real browser from natural-language goals, with an MCP server for wiring it into coding agents.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/browser-use/browser-use/blob/main/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "web-development"
+      ],
+      "track": "browser-automation-servers",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/browser-use/browser-use",
+        "documentation": "https://docs.browser-use.com/open-source/introduction",
+        "changelog": "https://github.com/browser-use/browser-use/releases"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Runs as a local Model Context Protocol (MCP) server; the free, open-source option requires your own LLM API keys and an installed Chrome or Chromium.",
+          "url": "https://docs.browser-use.com/open-source/customize/integrations/mcp-server",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "Browser Use Cloud is separate: its $0 plan includes 10 agent tasks a month, then bills usage such as browser sessions at $0.02 per hour; paid plans add larger allowances.",
+          "url": "https://browser-use.com/pricing",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "The README presents a goal-level browser agent: users describe a task and it opens pages, clicks, types and fills forms to complete that task.",
+          "url": "https://github.com/browser-use/browser-use",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "hypothesis-property-based-testing",
+      "name": "Hypothesis",
+      "homepage": "https://hypothesis.readthedocs.io/en/latest/",
+      "summary": "Property-based testing for Python: you state what should always hold and it generates the inputs that break it.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/HypothesisWorks/hypothesis/blob/master/LICENSE.txt",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "software-engineering-practice",
+        "programming-foundations"
+      ],
+      "track": "test-generation",
+      "openness": "open-source",
+      "license": "MPL-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/HypothesisWorks/hypothesis",
+        "documentation": "https://hypothesis.readthedocs.io/en/latest/"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "MPL-2.0 licensed; installs with pip install hypothesis.",
+          "url": "https://pypi.org/project/hypothesis/",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "benefit",
+          "value": "You write tests that should pass for all inputs in whatever range you describe, and Hypothesis randomly chooses which inputs to check, including edge cases you might not have thought about; a failing case is shrunk to a minimal failing test case.",
+          "url": "https://hypothesis.readthedocs.io/en/latest/",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "application",
+          "value": "A Hypothesis test is an ordinary Python function that pytest or unittest discovers and runs normally; @given decorates the existing test rather than replacing the runner.",
+          "url": "https://hypothesis.readthedocs.io/en/latest/quickstart.html",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "py-spy",
+      "name": "py-spy",
+      "homepage": "https://github.com/benfred/py-spy",
+      "summary": "Sampling profiler that attaches to a running Python process and shows where the time goes, without changing or restarting the code.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/benfred/py-spy/blob/master/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "software-engineering-practice",
+        "programming-foundations"
+      ],
+      "track": "performance-profiling",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/benfred/py-spy"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Released under the MIT License.",
+          "url": "https://github.com/benfred/py-spy/blob/master/LICENSE",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "benefit",
+          "value": "It attaches to an already-running Python process, including one in production, so you can find the hot path without adding instrumentation, changing the code or restarting the service.",
+          "url": "https://github.com/benfred/py-spy",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "grafana-k6",
+      "name": "k6",
+      "homepage": "https://k6.io/",
+      "summary": "Scriptable load and performance testing tool: write the scenario in JavaScript, run it from the CLI or from CI.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/grafana/k6/blob/master/LICENSE.md",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "track": "performance-profiling",
+      "openness": "open-source",
+      "license": "AGPL-3.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/grafana/k6",
+        "documentation": "https://grafana.com/docs/k6/latest/"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The README distributes k6 under AGPL-3.0 and supports CLI, CI and Kubernetes execution. Grafana Cloud is a separate hosted service.",
+          "url": "https://github.com/grafana/k6",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "application",
+          "value": "Test scenarios are written as JavaScript and run from the command line, so a load test lives in the repo and runs in the same pipeline as the unit tests.",
+          "url": "https://github.com/grafana/k6",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "agent-browser",
+      "name": "agent-browser",
+      "homepage": "https://agent-browser.dev",
+      "summary": "Browser-automation CLI for coding agents, with accessibility snapshots, element references, screenshots and scripted page interactions.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://agent-browser.dev",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "track": "browser-automation-servers",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A browser automation CLI designed for AI agents; compact text output minimises context, with snapshots of roughly 200–400 tokens versus 3,000–5,000 for a full DOM.",
+          "url": "https://agent-browser.dev",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Works with Claude Code, Cursor, GitHub Copilot, OpenAI Codex, Google Gemini, opencode and any agent that can run shell commands.",
+          "url": "https://agent-browser.dev",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "application",
+          "value": "npm install -g agent-browser, or brew install agent-browser on macOS, then let the agent call the CLI from its shell tool.",
+          "url": "https://agent-browser.dev",
+          "checked": "2026-09-01"
+        }
+      ],
+      "links": {
+        "repository": "https://github.com/vercel-labs/agent-browser"
+      },
+      "linksChecked": "2026-09-02"
+    },
+    {
+      "kind": "map-only",
+      "id": "midscene-js",
+      "name": "Midscene.js",
+      "homepage": "https://github.com/web-infra-dev/midscene",
+      "summary": "GUI-agent test framework for web, mobile and desktop automation with natural-language actions, visual assertions and Playwright integration.",
+      "cost": "free",
+      "added": "2026-09-16",
+      "costEvidence": {
+        "url": "https://github.com/web-infra-dev/midscene",
+        "checked": "2026-09-16"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/web-infra-dev/midscene"
+      },
+      "linksChecked": "2026-09-16",
+      "topics": [
+        "software-engineering-practice",
+        "web-development",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Running AI-driven actions requires a supported model provider or local model configuration; model access and usage costs remain separate.",
+          "url": "https://github.com/web-infra-dev/midscene",
+          "checked": "2026-09-16"
+        }
+      ],
+      "track": "browser-automation-servers"
+    },
+    {
+      "kind": "map-only",
+      "id": "accessibility-agents",
+      "name": "Accessibility Agents",
+      "homepage": "https://github.com/Community-Access/accessibility-agents",
+      "summary": "Installable pack of accessibility review agents that check what an AI coding tool generates against WCAG 2.2 AA before it reaches users.",
+      "cost": "free",
+      "added": "2026-08-20",
+      "costEvidence": {
+        "url": "https://github.com/Community-Access/accessibility-agents",
+        "checked": "2026-08-20"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/Community-Access/accessibility-agents"
+      },
+      "linksChecked": "2026-08-20",
+      "topics": [
+        "building-accessible-software",
+        "coding-with-a-disability",
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "The pack itself is free and MIT-licensed, but it drives an assistant you already pay for or already have: the Claude Code path expects a Claude subscription, the Copilot path expects Copilot, and the Gemini path expects a Google AI Studio key.",
+          "url": "https://github.com/Community-Access/accessibility-agents",
+          "checked": "2026-08-20"
+        },
+        {
+          "kind": "benefit",
+          "value": "Eleven specialist review agents enforce WCAG 2.2 AA on generated code, with a stated purpose of stopping AI coding tools from emitting inaccessible interfaces.",
+          "url": "https://github.com/Community-Access/accessibility-agents",
+          "checked": "2026-08-20"
+        },
+        {
+          "kind": "commitment",
+          "value": "The project states plainly that automated review does not replace testing with NVDA, JAWS or VoiceOver, or with keyboard-only navigation.",
+          "url": "https://github.com/Community-Access/accessibility-agents",
+          "checked": "2026-08-20"
+        }
+      ],
+      "track": "accessibility-and-page-audits"
+    },
+    {
+      "kind": "map-only",
+      "id": "pitest",
+      "name": "PIT (pitest)",
+      "homepage": "https://pitest.org/",
+      "summary": "Apache-2.0 mutation-testing system for Java and the JVM that plants faults in your code and reports which ones no test caught.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/hcoles/pitest",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/hcoles/pitest",
+        "documentation": "https://pitest.org/"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "track": "test-generation",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Automatically seeds faults into compiled code and runs your tests against each one, so a surviving mutant shows a line your suite executes but never actually checks.",
+          "url": "https://pitest.org/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Out of the box it runs from the command line, Ant or Maven (mvn test-compile org.pitest:pitest-maven:mutationCoverage writes an HTML report); third-party plugins cover Gradle, Eclipse and IntelliJ.",
+          "url": "https://pitest.org/quickstart/maven/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "The open-source tool covers Java and the JVM. ArcMutate, a separate commercial add-on with a trial and free licences for open-source projects, adds Kotlin, Android and pull-request (Git) integration.",
+          "url": "https://www.arcmutate.com/",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "mutmut",
+      "name": "mutmut",
+      "homepage": "https://mutmut.readthedocs.io/en/latest/",
+      "summary": "BSD-3-Clause mutation tester for Python that changes your code one small edit at a time and shows which edits pytest failed to catch.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/boxed/mutmut",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "BSD-3-Clause",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/boxed/mutmut",
+        "documentation": "https://mutmut.readthedocs.io/en/latest/"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "track": "test-generation",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Remembers finished work so runs can stop and resume, picks which tests to run per mutant, and has a terminal browser (mutmut browse) to inspect and re-test survivors.",
+          "url": "https://mutmut.readthedocs.io/en/latest/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Install with pip install mutmut; it runs pytest on the tests or test folder by default. It needs fork support, so on Windows it must run inside WSL.",
+          "url": "https://mutmut.readthedocs.io/en/latest/",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "cargo-mutants",
+      "name": "cargo-mutants",
+      "homepage": "https://mutants.rs/",
+      "summary": "MIT mutation-testing tool for Rust that injects bugs into a crate and reports the ones your tests let through.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/sourcefrog/cargo-mutants",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/sourcefrog/cargo-mutants",
+        "documentation": "https://mutants.rs/"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "track": "test-generation",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Finds places where a bug can be inserted without any test failing, and is meant to be easy to run on any Rust source tree.",
+          "url": "https://mutants.rs/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Install with cargo install --locked cargo-mutants (or cargo binstall, or a release binary), then run cargo mutants in the source tree.",
+          "url": "https://mutants.rs/installation.html",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "fast-check",
+      "name": "fast-check",
+      "homepage": "https://fast-check.dev/",
+      "summary": "MIT property-based testing library for JavaScript and TypeScript that generates inputs and shrinks any failure to a minimal case.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/dubzzz/fast-check",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/dubzzz/fast-check",
+        "documentation": "https://fast-check.dev/"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice",
+        "web-development"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "track": "test-generation",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "You state a property that should hold for all inputs; fast-check generates cases, from edge values to complex combinations, shrinks a failure to the smallest breaking input, and runs in Jest, Mocha, Vitest or any runner.",
+          "url": "https://fast-check.dev/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Install with npm install fast-check --save-dev (or pnpm or yarn); the README links worked examples for Mocha, Jest, Jasmine, AVA and tape.",
+          "url": "https://github.com/dubzzz/fast-check",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "approvaltests",
+      "name": "ApprovalTests",
+      "homepage": "https://approvaltests.com/",
+      "summary": "Open-source approval-testing libraries in 15 languages that compare output against a saved, human-approved file, often used to pin legacy code.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/approvals/ApprovalTests.Java",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/approvals/ApprovalTests.Java",
+        "documentation": "https://approvaltests.com/"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "track": "test-runners",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Instead of hand-written assertions, a test records the whole output and fails when it differs from the approved copy. The Java README lists getting legacy code under test among its uses.",
+          "url": "https://github.com/approvals/ApprovalTests.Java",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Libraries exist for Java, C#, C++, PHP, Python, Swift, JavaScript, Perl, Go, Lua, Objective-C, Ruby, LabVIEW, Dart and Elixir. The linked Java library is Apache-2.0; licences differ by port.",
+          "url": "https://approvaltests.com/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Java starter projects for Maven and Gradle, plus Kotlin, Groovy and Scala starters and a set of koans, are linked from the README.",
+          "url": "https://github.com/approvals/ApprovalTests.Java",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "insta-snapshot-testing",
+      "name": "insta",
+      "homepage": "https://insta.rs/",
+      "summary": "Apache-2.0 snapshot-testing library for Rust with cargo-insta, a tool for reviewing every changed snapshot before accepting it.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/mitsuhiko/insta",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/mitsuhiko/insta",
+        "documentation": "https://insta.rs/"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "track": "test-runners",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Asserts a value against a stored reference snapshot in JSON, YAML, TOML, CSV, RON or other formats; cargo-insta shows each changed snapshot for review before it is accepted. Created by Armin Ronacher.",
+          "url": "https://insta.rs/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A Rust project: cargo add --dev insta. The optional cargo-insta tool (install script for Unix or Windows) adds the review step, run as cargo insta test --review.",
+          "url": "https://insta.rs/docs/quickstart/",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "pact-contract-testing",
+      "name": "Pact",
+      "homepage": "https://docs.pact.io/",
+      "summary": "Open-source contract testing for HTTP and message integrations: consumer tests record a contract the provider must verify.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/pact-foundation/pact-js",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/pact-foundation/pact-js",
+        "documentation": "https://docs.pact.io/"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice",
+        "web-development"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "track": "test-runners",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The contract is generated while consumer tests run, and only the parts of an interaction a consumer actually uses are verified against the provider, so services can be checked together without deploying them all.",
+          "url": "https://docs.pact.io/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "The Pact Broker, which shares contracts and verification results between consumer and provider builds and shows which versions can be deployed together, is MIT-licensed and can be self-hosted, including via Docker.",
+          "url": "https://github.com/pact-foundation/pact_broker",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "PactFlow, SmartBear's separate commercial broker, has a free Starter plan with unlimited users and 2 integrations but no AI test generation; the Team plan is US$115.42 a month billed yearly.",
+          "url": "https://pactflow.io/pricing/",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "testcontainers",
+      "name": "Testcontainers",
+      "homepage": "https://testcontainers.com/",
+      "summary": "Open-source library that starts throwaway databases, brokers or browsers in Docker so integration tests run against real dependencies.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/testcontainers/testcontainers-java",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/testcontainers/testcontainers-java",
+        "documentation": "https://testcontainers.com/"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "track": "test-runners",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Test dependencies are declared as code; containers are created for the run and thrown away afterwards, instead of mocks or a hand-built shared environment.",
+          "url": "https://testcontainers.com/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Libraries for Java, Go, .NET, Node.js, Python, Rust, Ruby, PHP, Haskell, Clojure, Elixir and Scala; all but Scala have a getting-started guide on the site.",
+          "url": "https://testcontainers.com/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs Docker on the machine or CI runner. Testcontainers Cloud, which runs the containers remotely instead, is a separate service with its own sign-up and free trial.",
+          "url": "https://testcontainers.com/cloud/",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "nektos-act",
+      "name": "act (run GitHub Actions locally)",
+      "homepage": "https://nektosact.com/",
+      "summary": "MIT command-line tool that runs your GitHub Actions workflows locally in Docker, so a workflow change can be tested before you push.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/nektos/act",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/nektos/act",
+        "documentation": "https://nektosact.com/"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai",
+        "git-and-version-control"
+      ],
+      "track": "hooks-and-local-ci",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 72085,
+        "evidence": {
+          "url": "https://github.com/nektos/act",
+          "checked": "2026-09-23"
+        }
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Reads .github/workflows, pulls or builds the images and runs each job in containers with GitHub-like environment variables and filesystem, giving fast feedback on workflow edits without a push.",
+          "url": "https://nektosact.com/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs Docker. Jobs run in a runner image you pick, from small Node-based micro images up to full GitHub runner dumps the docs warn exceed 18 GB, so a first run can be a large download.",
+          "url": "https://nektosact.com/usage/runners.html",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Not every GitHub Actions feature works locally: the documentation keeps a support matrix of unsupported functionality and a known-issues list.",
+          "url": "https://nektosact.com/",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "pre-commit",
+      "name": "pre-commit",
+      "homepage": "https://pre-commit.com/",
+      "summary": "MIT framework that installs and runs multi-language git hooks from one config file, so linters and checks run before every commit.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/pre-commit/pre-commit",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/pre-commit/pre-commit",
+        "documentation": "https://pre-commit.com/"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "git-and-version-control"
+      ],
+      "track": "hooks-and-local-ci",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A .pre-commit-config.yaml lists hook repositories and hook ids; pre-commit installs each hook's own environment in 20-plus languages and runs them on staged files.",
+          "url": "https://pre-commit.com/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "pip install pre-commit or a zero-dependency .pyz zipapp; the same hooks also run in GitHub Actions, GitLab CI and other CI systems.",
+          "url": "https://pre-commit.com/",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "shellcheck",
+      "name": "ShellCheck",
+      "homepage": "https://www.shellcheck.net/",
+      "summary": "GPLv3 static analyser that flags syntax errors, quoting mistakes and portability problems in bash and sh scripts, in a browser or locally.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/koalaman/shellcheck",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "GPL-3.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/koalaman/shellcheck",
+        "changelog": "https://github.com/koalaman/shellcheck/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README says ShellCheck 'gives warnings and suggestions for bash/sh shell scripts', from beginner syntax errors to semantic problems and edge cases that fail later.",
+          "url": "https://github.com/koalaman/shellcheck",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Paste a script into the box at shellcheck.net for instant feedback; the page asks for no sign-in, but it loads about 800 KB of editor JavaScript.",
+          "url": "https://www.shellcheck.net/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Run shellcheck yourscript in a terminal or through Vim, Emacs, Sublime and VS Code plugins; the README lists it preinstalled on GitHub's Linux runners and on CircleCI via an orb.",
+          "url": "https://github.com/koalaman/shellcheck",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Local use needs a package-manager install (apt, brew, dnf and others) or a prebuilt binary for Linux, macOS or Windows.",
+          "url": "https://github.com/koalaman/shellcheck",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "GPLv3. Release v0.11.0 was published on 2025-08-04, and the repository was still receiving commits in September 2026.",
+          "url": "https://github.com/koalaman/shellcheck/releases",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 40075,
+        "evidence": {
+          "url": "https://github.com/koalaman/shellcheck",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "linters-and-formatters"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "cypress",
+      "name": "Cypress",
+      "homepage": "https://www.cypress.io/",
+      "summary": "MIT-licensed app for end-to-end and component tests that run in a real browser, with an optional hosted Cypress Cloud for CI results.",
+      "cost": "free",
+      "costNote": "The app is free; Cypress Cloud has a capped free Starter plan and paid plans from $67 a month billed annually.",
+      "costEvidence": {
+        "url": "https://www.cypress.io/pricing",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.cypress.io/app/get-started/why-cypress",
+        "pricing": "https://www.cypress.io/pricing",
+        "repository": "https://github.com/cypress-io/cypress"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The docs call the Cypress App 'a free, open source, locally installed app for writing and running tests', covering end-to-end tests and component tests for React, Angular, Vue and Svelte.",
+          "url": "https://docs.cypress.io/app/get-started/why-cypress",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "npm install cypress --save-dev, then npx cypress open. Yarn, pnpm and Bun commands are documented too.",
+          "url": "https://docs.cypress.io/app/get-started/install-cypress",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Node.js 22.x, 24.x or 26+ on macOS 13.5+, Windows 10 or 11 (x64), or Linux x64/arm64 such as Ubuntu 22.04+; tests run in Chrome, Edge or Firefox, with WebKit experimental.",
+          "url": "https://docs.cypress.io/app/get-started/install-cypress",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Cypress Cloud's free Starter plan lists 10 users, 500 test results and 100 cy.prompt executions a month; the pricing FAQ says Cloud is free for non-commercial public open-source projects.",
+          "url": "https://www.cypress.io/pricing",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 51026,
+        "evidence": {
+          "url": "https://github.com/cypress-io/cypress",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "test-runners"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "selenium",
+      "name": "Selenium",
+      "homepage": "https://www.selenium.dev/",
+      "summary": "Apache-2.0 browser automation project: W3C WebDriver bindings for Java, Python, C#, Ruby and JavaScript, plus Grid and IDE.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://www.selenium.dev/documentation/",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://www.selenium.dev/documentation/",
+        "repository": "https://github.com/SeleniumHQ/selenium",
+        "changelog": "https://github.com/SeleniumHQ/selenium/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "WebDriver drives browsers natively and implements the W3C WebDriver specification, so one test can target all major browsers; Grid runs tests in parallel across machines, and IDE records and plays back.",
+          "url": "https://www.selenium.dev/documentation/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The core bindings maintained by the project are Java, Python, C#, Ruby and JavaScript; bindings for other languages come from the wider ecosystem.",
+          "url": "https://www.selenium.dev/downloads/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0 and maintained by volunteers with sponsor support; selenium-4.49.0 was released on 2026-09-09.",
+          "url": "https://github.com/SeleniumHQ/selenium/releases",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 34513,
+        "evidence": {
+          "url": "https://github.com/SeleniumHQ/selenium",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "test-runners"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "biome",
+      "name": "Biome",
+      "homepage": "https://biomejs.dev/",
+      "summary": "MIT or Apache-2.0 toolchain in Rust that formats JavaScript, TypeScript, JSON, CSS, HTML and GraphQL and lints most of them from one CLI.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/biomejs/biome",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "MIT OR Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://biomejs.dev/",
+        "repository": "https://github.com/biomejs/biome"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The site reports 97% compatibility with Prettier's formatting and a linter with 554 rules drawn from ESLint, TypeScript ESLint and other sources.",
+          "url": "https://biomejs.dev/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "npm i -D -E @biomejs/biome (pnpm, bun, deno and yarn are documented too), with first-party editor extensions and an LSP.",
+          "url": "https://biomejs.dev/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "The README says Biome is MIT or Apache-2.0 licensed; enterprise support is offered separately to organisations that need it.",
+          "url": "https://github.com/biomejs/biome",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 25847,
+        "evidence": {
+          "url": "https://github.com/biomejs/biome",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "linters-and-formatters"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "stagehand",
+      "name": "Stagehand",
+      "homepage": "https://github.com/browserbase/stagehand",
+      "summary": "MIT browser-automation SDK from Browserbase with act, extract and observe calls in plain language, on local Chrome or Browserbase.",
+      "cost": "free",
+      "costNote": "Local runs need your own model API key; Browserbase cloud sessions are a separate hosted service.",
+      "costEvidence": {
+        "url": "https://github.com/browserbase/stagehand",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/browserbase/stagehand"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "web-development",
+        "ai-agents"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "act() performs a described action, observe() returns real page selectors and extract() returns schema-validated data, beside Playwright-style goto, click and locator calls.",
+          "url": "https://github.com/browserbase/stagehand",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Local runs need Chrome installed and a configured model provider key, such as OpenAI.",
+          "url": "https://github.com/browserbase/stagehand",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "SDKs are published for TypeScript, Python and Go.",
+          "url": "https://github.com/browserbase/stagehand",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 25279,
+        "evidence": {
+          "url": "https://github.com/browserbase/stagehand",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "browser-automation-servers"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "ibm-equal-access-accessibility-checker",
+      "name": "IBM Equal Access Accessibility Checker",
+      "homepage": "https://github.com/IBMa/equal-access",
+      "summary": "Apache-2.0 IBM accessibility checker: DevTools extensions for Chrome, Firefox and Edge, and an npm package for automated tests in CI.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/IBMa/equal-access",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/IBMa/equal-access",
+        "changelog": "https://github.com/IBMa/equal-access/releases"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "building-accessible-software",
+        "web-development"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Browser extensions add automated accessibility checks and visualisations to the Chrome, Firefox and Edge developer tools, to locate the source of an issue and try fixes.",
+          "url": "https://github.com/IBMa/equal-access",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "The accessibility-checker npm package runs in Selenium, Puppeteer or Playwright tests, validates against baseline files and scans local files; a Cypress wrapper is also published.",
+          "url": "https://github.com/IBMa/equal-access",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0; release 4.0.34 was published on 2026-09-08.",
+          "url": "https://github.com/IBMa/equal-access/releases",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "accessibility-and-page-audits"
+    },
+    {
+      "kind": "map-only",
+      "id": "mypy",
+      "name": "mypy",
+      "homepage": "https://mypy-lang.org/",
+      "summary": "MIT static type checker for Python that reads type hints and reports type errors before the code runs.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://pypi.org/pypi/mypy/json",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://mypy.readthedocs.io/en/stable/index.html",
+        "repository": "https://github.com/python/mypy",
+        "changelog": "https://github.com/python/mypy/blob/master/CHANGELOG.md"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage calls mypy 'an optional static type checker for Python' and says you can migrate existing code to static typing 'a function at a time', mixing typed and untyped code.",
+          "url": "https://mypy-lang.org/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Mypy needs Python 3.10 or later: install it with python3 -m pip install mypy and run mypy program.py; it checks 'without ever running your code, just like a linter'.",
+          "url": "https://mypy.readthedocs.io/en/stable/getting_started.html",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licence per PyPI. Mypy 2.3 was released on 13 Jul 2026, and PyPI lists 2.3.1, uploaded 2026-08-15.",
+          "url": "https://pypi.org/pypi/mypy/json",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 20648,
+        "evidence": {
+          "url": "https://github.com/python/mypy",
+          "checked": "2026-09-25"
+        }
+      },
+      "track": "linters-and-formatters",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "golangci-lint",
+      "name": "golangci-lint",
+      "homepage": "https://golangci-lint.run/",
+      "summary": "GPL-3.0 runner that applies over a hundred Go linters in parallel from one YAML config, in editors or CI.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/golangci/golangci-lint",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "GPL-3.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://golangci-lint.run/",
+        "repository": "https://github.com/golangci/golangci-lint",
+        "changelog": "https://github.com/golangci/golangci-lint/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage says golangci-lint 'runs linters in parallel, uses caching, supports YAML configuration, integrates with all major IDEs, and includes over a hundred linters'.",
+          "url": "https://golangci-lint.run/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Integrations are listed for VS Code, GoLand, Emacs, Vim and GitHub Actions, with text, JSON, SARIF and JUnit-XML output.",
+          "url": "https://golangci-lint.run/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "GPL-3.0. Release v2.14.0 was published on 2026-09-24.",
+          "url": "https://github.com/golangci/golangci-lint/releases",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "linters-and-formatters",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "junit",
+      "name": "JUnit",
+      "homepage": "https://junit.org/",
+      "summary": "EPL-2.0 testing framework for Java and other JVM languages; the current generation, JUnit 6, requires Java 17.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/junit-team/junit-framework",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "EPL-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.junit.org/",
+        "repository": "https://github.com/junit-team/junit-framework",
+        "changelog": "https://github.com/junit-team/junit-framework/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage calls JUnit 'the programmer-friendly testing framework for Java and the JVM' and says JUnit 6 is its current generation.",
+          "url": "https://junit.org/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "JUnit 6 'requires Java 17 and Kotlin 2.1 or above', per the homepage.",
+          "url": "https://junit.org/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "EPL-2.0 licence. Release r6.1.3 was published on 2026-08-07.",
+          "url": "https://github.com/junit-team/junit-framework/releases",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "test-runners",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "phpstan",
+      "name": "PHPStan",
+      "homepage": "https://phpstan.org/",
+      "summary": "MIT static analyser that finds bugs in PHP code without running it, with rule levels and a baseline for older projects.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://phpstan.org/",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "costNote": "The analyser is free; PHPStan Pro is an optional paid add-on.",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://phpstan.org/user-guide/getting-started",
+        "repository": "https://github.com/phpstan/phpstan",
+        "changelog": "https://github.com/phpstan/phpstan/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice",
+        "web-development"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage says PHPStan 'finds bugs in your code without writing tests' and offers extensions for Symfony, Laravel and Doctrine.",
+          "url": "https://phpstan.org/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Rule levels let you start lenient and tighten later, and a baseline file records existing errors so only new ones fail; there is also a Try It Online page.",
+          "url": "https://phpstan.org/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licence. Release 2.2.15 was published on 2026-09-23.",
+          "url": "https://github.com/phpstan/phpstan/releases",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "linters-and-formatters",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "maestro-mobile-testing",
+      "name": "Maestro",
+      "homepage": "https://maestro.dev/",
+      "summary": "Apache-2.0 framework for Android, iOS and web UI tests written as YAML flows, with an MCP server so coding agents can run them.",
+      "cost": "freemium",
+      "costEvidence": {
+        "url": "https://maestro.dev/pricing",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.maestro.dev/",
+        "repository": "https://github.com/mobile-dev-inc/Maestro",
+        "pricing": "https://maestro.dev/pricing"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README describes UI and end-to-end testing for Android, iOS and web apps, written as flat YAML commands such as launchApp, tapOn and assertVisible.",
+          "url": "https://github.com/mobile-dev-inc/Maestro",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Maestro MCP ships inside the CLI (maestro mcp) for Claude Code, Cursor, Codex and other MCP clients; Maestro Studio, a visual flow builder, is free but not open source.",
+          "url": "https://github.com/mobile-dev-inc/Maestro",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs Java 17 or later on macOS, Linux or Windows. Flows run on emulators, simulators, browsers and physical Android devices; physical iOS devices are not yet supported.",
+          "url": "https://github.com/mobile-dev-inc/Maestro",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "The Local plan (CLI, MCP and Studio) costs nothing; Maestro Cloud's hosted devices cost $250 per device a month, with a free trial.",
+          "url": "https://maestro.dev/pricing",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "test-runners",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "bruno-api-client",
+      "name": "Bruno",
+      "homepage": "https://www.usebruno.com/",
+      "summary": "MIT offline API client whose request collections are plain-text files kept in your Git repository, with a CLI runner.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://www.usebruno.com/pricing",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.usebruno.com/",
+        "repository": "https://github.com/usebruno/bruno",
+        "changelog": "https://github.com/usebruno/bruno/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage says collections are 'plain-text files in your repo' that work with Git, your IDE and your agents, with 'no cloud sync, no account, no login'.",
+          "url": "https://www.usebruno.com/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "The CLI (@usebruno/cli on npm) runs collections from a terminal or CI.",
+          "url": "https://registry.npmjs.org/@usebruno%2fcli",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licence. Release v4.2.0 was published on 2026-09-23.",
+          "url": "https://github.com/usebruno/bruno/releases",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 47174,
+        "evidence": {
+          "url": "https://github.com/usebruno/bruno",
+          "checked": "2026-09-25"
+        }
+      },
+      "track": "test-runners",
+      "added": "2026-09-25",
+      "costNote": "Open-source app and CLI are free; Pro ($6 a user a month, billed yearly) and Ultimate ($11) add private Git hosts and unlimited workspaces."
+    },
+    {
+      "kind": "map-only",
+      "id": "hoppscotch",
+      "name": "Hoppscotch",
+      "homepage": "https://hoppscotch.io/",
+      "summary": "MIT API client that runs in the browser, as a desktop app or from a CLI, for REST, GraphQL and real-time APIs; self-hostable.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://hoppscotch.com/pricing",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.hoppscotch.io/",
+        "repository": "https://github.com/hoppscotch/hoppscotch",
+        "changelog": "https://github.com/hoppscotch/hoppscotch/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The docs describe an open-source API development ecosystem 'available offline, on-prem, and on the cloud with Web, Desktop, and CLI apps'.",
+          "url": "https://docs.hoppscotch.io/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The web client opens in a browser with no installation required, and desktop apps exist for macOS, Windows and Linux.",
+          "url": "https://docs.hoppscotch.io/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licence for the community edition; some self-host features are enterprise-only. Release 2026.8.2 was published on 2026-09-23.",
+          "url": "https://github.com/hoppscotch/hoppscotch",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 80502,
+        "evidence": {
+          "url": "https://github.com/hoppscotch/hoppscotch",
+          "checked": "2026-09-25"
+        }
+      },
+      "track": "test-runners",
+      "added": "2026-09-25",
+      "costNote": "Web, desktop and CLI apps and the self-hosted Community Edition are free; Organization ($6 a user a month, billed yearly) adds admin tools."
+    },
+    {
+      "kind": "map-only",
+      "id": "schemathesis",
+      "name": "Schemathesis",
+      "homepage": "https://schemathesis.readthedocs.io/",
+      "summary": "MIT tool that generates property-based tests from an OpenAPI or GraphQL schema and runs them against your API to find crashes and spec mismatches.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://pypi.org/pypi/schemathesis/json",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://schemathesis.readthedocs.io/",
+        "repository": "https://github.com/schemathesis/schemathesis",
+        "changelog": "https://github.com/schemathesis/schemathesis/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The docs say it 'automatically generates property-based tests from your OpenAPI or GraphQL schema' and chains operations into realistic workflows.",
+          "url": "https://schemathesis.readthedocs.io/en/stable/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Run uvx schemathesis run followed by your schema URL; there is also a pytest integration and a CI guide.",
+          "url": "https://schemathesis.readthedocs.io/en/stable/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licence. Version 4.28.0 was uploaded to PyPI on 2026-09-22.",
+          "url": "https://pypi.org/pypi/schemathesis/json",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "test-generation",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "evomaster",
+      "name": "EvoMaster",
+      "homepage": "https://github.com/WebFuzzing/EvoMaster",
+      "summary": "Open-source generator of system-level tests for REST, GraphQL and RPC web APIs, using an evolutionary algorithm in black-box or white-box mode.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/WebFuzzing/EvoMaster",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "LGPL-3.0",
+      "deployment": "local",
+      "links": {
+        "repository": "https://github.com/WebFuzzing/EvoMaster"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "software-engineering-practice",
+        "web-development"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Generates test cases with an evolutionary algorithm and dynamic program analysis, and finds more than 30 kinds of faults, from HTTP semantics to security bugs such as BOLA and SQL injection.",
+          "url": "https://github.com/WebFuzzing/EvoMaster",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install evomaster, or use the Docker image or the release jar, and point it at an API schema.",
+          "url": "https://github.com/WebFuzzing/EvoMaster",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "test-generation"
+    },
+    {
+      "kind": "map-only",
+      "id": "pynguin",
+      "name": "Pynguin",
+      "homepage": "https://www.pynguin.eu/",
+      "summary": "Research tool that generates Python unit tests automatically with search-based techniques; MIT-licensed and installed with pip.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/se2p/pynguin",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "links": {
+        "repository": "https://github.com/se2p/pynguin"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "software-engineering-practice",
+        "programming-foundations"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Needs Python 3.10 (newer versions are experimental) on Linux, macOS or Windows; install with pip install pynguin.",
+          "url": "https://github.com/se2p/pynguin",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The authors call it a research prototype, not meant for production use. It runs the code under test, so they recommend an isolated environment such as a Docker container.",
+          "url": "https://github.com/se2p/pynguin",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "test-generation"
+    },
+    {
+      "kind": "map-only",
+      "id": "metersphere",
+      "name": "MeterSphere (FIT2CLOUD)",
+      "homepage": "https://metersphere.io/",
+      "summary": "Chinese open-source continuous-testing platform with a built-in AI assistant, test management and API testing, run on your own servers.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/metersphere/metersphere",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "license": "LicenseRef-FIT2CLOUD-Open-Source-License",
+      "deployment": "self-hosted",
+      "links": {
+        "repository": "https://github.com/metersphere/metersphere"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Version 3 comes as a Community edition and a paid Enterprise edition; versions 1 and 2 are no longer maintained.",
+          "url": "https://github.com/metersphere/metersphere",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The licence is essentially GPLv3 with added restrictions, for example the MeterSphere logo and copyright notices may not be replaced. The README is in Chinese.",
+          "url": "https://github.com/metersphere/metersphere",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "test-runners",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "magicpod",
+      "name": "MagicPod",
+      "homepage": "https://magicpod.com/en/",
+      "summary": "Japanese cloud testing service for web and mobile apps whose Autopilot writes and maintains test cases from plain-language instructions.",
+      "cost": "paid",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://magicpod.com/en/pricing/",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "links": {
+        "pricing": "https://magicpod.com/en/pricing/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Standard browser or mobile plan costs $320 a month on an annual contract or $400 a month monthly, before tax, from 3 projects and 100 test cases.",
+          "url": "https://magicpod.com/en/pricing/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "The two-week free trial needs a business email address but no credit card.",
+          "url": "https://magicpod.com/en/features/magicpod-autopilot/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "hosted-testing-platforms",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "autify-nexus",
+      "name": "Autify Nexus",
+      "homepage": "https://autify.com/products/autify-nexus",
+      "summary": "Autify's test-automation platform built on Playwright: describe a user flow in plain English, record it as steps, and run or edit the tests.",
+      "cost": "paid",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://autify.com/products/autify-nexus",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "links": {
+        "documentation": "https://helpcenter.autify.com/docs/nexus-ai-agent"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "software-engineering-practice",
+        "web-development"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "A free 14-day trial covers the core features: local test creation and execution, low-code and full-code authoring and Playwright-based flows. No price is published.",
+          "url": "https://autify.com/products/autify-nexus",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "eligibility",
+          "value": "All Nexus AI Agent features are experimental and available only to customers whose contract includes the Nexus AI Agent option.",
+          "url": "https://helpcenter.autify.com/docs/nexus-ai-agent",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "hosted-testing-platforms",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "replay-io",
+      "name": "Replay",
+      "homepage": "https://replay.io/",
+      "summary": "Records web-app runs for time-travel debugging; Replay MCP lets coding agents inspect them and Replay QA tests apps from plain-language goals.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://replay.io/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "links": {
+        "pricing": "https://replay.io/pricing",
+        "documentation": "https://docs.replay.io/basics/replay-mcp/overview"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "web-development",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "debugging-with-ai",
+        "testing-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Free plan gives 25 credits a month with no time limit and no credit card; Starter is $17 a month billed annually ($204 a year) for 50 credits.",
+          "url": "https://replay.io/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Through MCP, agents can read console output and source, inspect variables, analyse React renders, profile performance and see where a Playwright test failed in a recording.",
+          "url": "https://docs.replay.io/basics/replay-mcp/overview",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "hosted-testing-platforms",
+      "madeBy": "product-company"
+    }
+  ],
+  "overview": [
+    "eslint",
+    "ruff",
+    "prettier",
+    "vitest",
+    "jest",
+    "cypress",
+    "selenium",
+    "junit",
+    "hypothesis-property-based-testing",
+    "playwright-mcp",
+    "chrome-devtools-mcp",
+    "lighthouse",
+    "axe-devtools",
+    "grafana-k6",
+    "testcontainers",
+    "mypy",
+    "bruno-api-client",
+    "maestro-mobile-testing",
+    "py-spy",
+    "applitools"
+  ]
+}

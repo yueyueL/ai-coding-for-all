@@ -1,0 +1,100 @@
+/* The one header for the site's own pages (src/components/PageHeader). */
+
+.frame {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--hub-page-measure);
+  margin-inline: auto;
+  padding-inline: var(--hub-gutter);
+}
+
+.wide {
+  max-width: var(--hub-map-measure);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--hub-space-4) var(--hub-space-6);
+  margin: 0 0 var(--hub-space-6);
+  padding: var(--hub-space-6) 0 var(--hub-space-5);
+  border-bottom: 1px solid var(--hub-border-muted);
+}
+
+.main {
+  flex: 1 1 32rem;
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0 0 var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--hub-title-page);
+  letter-spacing: var(--hub-title-tracking);
+  line-height: var(--hub-title-leading);
+}
+
+.landing .title {
+  font-size: var(--hub-title-hero);
+}
+
+/* An entry page's one line may run longer beside the larger title: on
+   Explore it is one sentence of about a hundred characters, which broke
+   onto a second line at 46rem and pushed the words below it down. */
+.landing .lead {
+  max-width: 58rem;
+}
+
+.lead {
+  max-width: 46rem;
+  margin: var(--hub-space-3) 0 0;
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-lead);
+  line-height: 1.5;
+}
+
+.meta {
+  margin-top: var(--hub-space-3);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+
+.meta p {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hub-space-2);
+}
+
+@media (max-width: 996px) {
+  .header {
+    padding-top: var(--hub-space-5);
+  }
+
+  /* Under a subject's tab row (src/components/PillarNav, drawn before the
+     page's <main>) the row's hairline already opens the page: the title sits
+     a step closer, 16px under it as on every page with the row, and the row
+     costs a phone's first screen 40px, not 48. */
+  :global([data-pillar-nav] ~ main) .header {
+    padding-top: var(--hub-space-4);
+  }
+
+  /* The sentence under a title is the lead role where there is room for it,
+     body size below that, as the homepage's is: a phone's first screen keeps
+     its first row (Closing soon's soonest window ends under 700px at 360). */
+  .lead {
+    font-size: var(--hub-type-body);
+  }
+}

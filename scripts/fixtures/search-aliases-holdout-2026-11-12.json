@@ -1,0 +1,115 @@
+{
+  "provenance": {
+    "authored": "2026-11-12",
+    "author": "A fresh Claude Code session (claude -p, the CLI's default model, no tools, run from an empty folder outside the repository), so it could not open data/search-aliases.json, the site, this file or the conversation that wrote the aliases. It was given only the readers and the destinations, verbatim in `prompt`, and its answer is `cases` unedited (the `expect` titles were added after, from its destination letters).",
+    "independence": "Independent of the alias text: the author never saw the aliases or the search code. Not independent of the destinations, which the prompt names (as Blind3's authors were given theirs). It is a model of the same family as the one that wrote the aliases, which this provenance states rather than hides.",
+    "why": "The 2026-11-11 holdout missed its predeclared target on its one honest run (5/14 against 9/14) and was not independently written (review, 2026-11-12). This holdout replaces it as the evidence for the 2026-11-11 alias group, and is the evidence for the 2026-11-12 rows group (通义千问 and 千问 on qwen-model, 通义灵码 on qoder-cn).",
+    "execution": "one-shot, without tuning, on a served build of the commit that adds this file. If a case misses, the miss is recorded; no alias is added, changed or removed to make it pass. If the target is missed, the 2026-11-11 and 2026-11-12 groups come out of data/search-aliases.json and the hash goes back to its value before them."
+  },
+  "prompt": "You are helping build an evaluation set for the search box of an English-language website that lists AI coding tools, courses, learning resources and opportunities. You will NOT see the site or its search configuration; that is deliberate. Write the queries real readers would type, in their own language, to find each destination below. Do not tune them to any system.\n\nReaders:\n- R1: a secondary-school or university teacher in Mexico or Spain who reads Spanish best.\n- R2: a student in Latin America who reads Spanish best and needs money for study.\n- R3: a software developer in mainland China who reads Simplified Chinese best.\n\nDestinations (the page title is given in English; readers do not know it):\n- A (for R1): \"Teach with this site\" — a handbook chapter for teachers who want to use the site's material to teach programming with AI in class.\n- B (for R2): \"Scholarships, grants & funding\" — an overview of scholarships, grants and other funding for students and projects.\n- C (for R3): \"Qwen Code\" — a guide to Qwen Code, an open-source command-line coding agent from Alibaba's Qwen team.\n- D (for R3): \"Qwen (Alibaba)\" — a catalogue entry for Alibaba's Qwen family of large language models.\n- E (for R3): \"Qoder CN (formerly Tongyi Lingma)\" — a catalogue entry for Alibaba Cloud's AI coding assistant for China (an IDE and IDE plug-in), which was previously sold under another name.\n- F (for R1 or R2): \"Find learning in your language\" — a finder for learning resources in languages other than English, including Spanish.\n\nWrite exactly 3 queries per destination (18 in total). Each query: what that reader would actually type into a site search box, in their language (product names may stay as the reader would write them), 1 to 6 words, no quotation marks, varied (do not repeat the same query with one word changed). Do not use the English page title.\n\nAnswer with JSON only, no prose and no code fence: [{\"q\": \"...\", \"d\": \"A\"}, ...]\n",
+  "target": {
+    "declaredBefore": "the first run (this file is committed before any of its queries is searched)",
+    "topTen": 12,
+    "of": 18,
+    "reasoning": "Two thirds, the same bar as the 2026-11-11 holdout's 9/14. Some cases have no planned route (enseñar, usar el sitio en clase, ayudas económicas, financiamiento, aprender en mi idioma, otros idiomas), so a corpus that only rewards the aliases cannot score full marks."
+  },
+  "oneShotResult": {
+    "result": "10/18 top ten, against the predeclared 12/18: missed.",
+    "run": "2026-11-12, once, on a served build of 6f6fdc55 (both alias groups in, the 2026-11-11 docs group and the 2026-11-12 rows group). Output: audits/evidence/2026-11-11-whole-site/build/search/round-1/holdout-2026-11-12-oneshot.txt.",
+    "hits": "recursos para docentes inteligencia artificial (5), becas para estudiantes (5), Qwen Code 命令行工具 (1), Qwen Code 使用教程 (1), 通义千问 代码智能体 (5), 通义千问 大模型 (9), 通义灵码 (1), cursos en español (1), aprender en mi idioma (1), recursos de aprendizaje en otros idiomas (1).",
+    "misses": "enseñar a programar con IA; usar el sitio en clase; ayudas económicas para estudiar; financiamiento de proyectos; 阿里 Qwen 模型; Qwen 系列语言模型; Qoder 编程助手; 阿里云 AI 编码插件 (each not in the top ten).",
+    "consequence": "As declared before the run: both groups came out of data/search-aliases.json, and FIXED_SEMANTIC_MAP_SHA256 went back to its 59951c58 value. Accepting them anyway is a decision for the owner."
+  },
+  "cases": [
+    {
+      "q": "enseñar a programar con IA",
+      "expect": "Teach with this site",
+      "destination": "A"
+    },
+    {
+      "q": "recursos para docentes inteligencia artificial",
+      "expect": "Teach with this site",
+      "destination": "A"
+    },
+    {
+      "q": "usar el sitio en clase",
+      "expect": "Teach with this site",
+      "destination": "A"
+    },
+    {
+      "q": "becas para estudiantes",
+      "expect": "Scholarships, grants & funding",
+      "destination": "B"
+    },
+    {
+      "q": "ayudas económicas para estudiar",
+      "expect": "Scholarships, grants & funding",
+      "destination": "B"
+    },
+    {
+      "q": "financiamiento de proyectos",
+      "expect": "Scholarships, grants & funding",
+      "destination": "B"
+    },
+    {
+      "q": "Qwen Code 命令行工具",
+      "expect": "Qwen Code",
+      "destination": "C"
+    },
+    {
+      "q": "Qwen Code 使用教程",
+      "expect": "Qwen Code",
+      "destination": "C"
+    },
+    {
+      "q": "通义千问 代码智能体",
+      "expect": "Qwen Code",
+      "destination": "C"
+    },
+    {
+      "q": "通义千问 大模型",
+      "expect": "Qwen (Alibaba)",
+      "destination": "D"
+    },
+    {
+      "q": "阿里 Qwen 模型",
+      "expect": "Qwen (Alibaba)",
+      "destination": "D"
+    },
+    {
+      "q": "Qwen 系列语言模型",
+      "expect": "Qwen (Alibaba)",
+      "destination": "D"
+    },
+    {
+      "q": "通义灵码",
+      "expect": "Qoder CN",
+      "destination": "E"
+    },
+    {
+      "q": "Qoder 编程助手",
+      "expect": "Qoder CN",
+      "destination": "E"
+    },
+    {
+      "q": "阿里云 AI 编码插件",
+      "expect": "Qoder CN",
+      "destination": "E"
+    },
+    {
+      "q": "cursos en español",
+      "expect": "Find learning in your language",
+      "destination": "F"
+    },
+    {
+      "q": "aprender en mi idioma",
+      "expect": "Find learning in your language",
+      "destination": "F"
+    },
+    {
+      "q": "recursos de aprendizaje en otros idiomas",
+      "expect": "Find learning in your language",
+      "destination": "F"
+    }
+  ]
+}

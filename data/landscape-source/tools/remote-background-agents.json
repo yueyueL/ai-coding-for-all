@@ -1,0 +1,1220 @@
+{
+  "key": "remote-background-agents",
+  "label": "Cloud agents that hand back a pull request",
+  "group": "work-surfaces",
+  "intents": {
+    "restLabel": "Other cloud agents",
+    "groups": [
+      {
+        "key": "issue",
+        "question": "Assign an issue in the code host or tracker you already use",
+        "hint": "Agents that pick up an issue or task from GitHub, Jira, ClickUp or a similar tool, work in an isolated runner and open a pull request for you to review.",
+        "match": {
+          "track": [
+            "issue-to-pr-agents"
+          ]
+        },
+        "starts": [
+          "copilot-cloud-agent",
+          "github-agentic-workflows-gh-aw"
+        ]
+      },
+      {
+        "key": "workspace",
+        "question": "Give a task to an agent that works in its own cloud workspace",
+        "hint": "Describe a task in a hosted service that operates a separate repository workspace; review plan access, source permissions and usage limits.",
+        "match": {
+          "track": [
+            "cloud-agent-workspaces"
+          ]
+        },
+        "starts": [
+          "jules"
+        ]
+      },
+      {
+        "key": "operate",
+        "question": "Operate your own background-agent infrastructure",
+        "match": {
+          "track": [
+            "self-operated-agent-infrastructure"
+          ]
+        },
+        "starts": [
+          "openhands",
+          "coder"
+        ],
+        "hint": "Deploy the control plane and workspaces yourself. Model access, cloud/sandbox capacity, credentials and maintenance are operator responsibilities."
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/terminal-agents/jules",
+      "links": {
+        "documentation": "https://jules.google/docs",
+        "pricing": "https://jules.google/docs/usage-limits",
+        "security": "https://jules.google/docs/faq/",
+        "privacy": "https://policies.google.com/privacy",
+        "changelog": "https://jules.google/docs/changelog"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "devops-deployment"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs",
+        "dependency-and-supply-chain-safety"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "track": "cloud-agent-workspaces",
+      "landmark": "Google's cloud coding agent: the no-cost plan runs 15 tasks a day, 3 at once, on a GitHub repo or none; 18+ and English only.",
+      "recommendedFor": "Trying a background agent on small GitHub tasks before paying for one",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "augment-code",
+      "name": "Augment Code",
+      "homepage": "https://www.augmentcode.com/",
+      "summary": "Paid organizational coding-agent platform with a codebase context engine, CLI, pull-request review and Cosmos cloud-agent orchestration.",
+      "cost": "paid",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.augmentcode.com/pricing",
+        "checked": "2026-09-07"
+      },
+      "links": {
+        "pricing": "https://www.augmentcode.com/pricing",
+        "documentation": "https://docs.augmentcode.com/",
+        "status": "https://status.augmentcode.com/",
+        "security": "https://www.augmentcode.com/security",
+        "privacy": "https://www.augmentcode.com/legal/privacy-policy"
+      },
+      "linksChecked": "2026-09-07",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "skills": [
+        "prompting-and-context",
+        "ai-assisted-code-review",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Self-serve access starts at the $20-a-month Standard workspace, with Business at $100 a month; both include up to 50 seats, and Enterprise is quoted for unlimited users.",
+          "url": "https://www.augmentcode.com/pricing",
+          "checked": "2026-09-07"
+        },
+        {
+          "kind": "application",
+          "value": "Create a Cosmos workspace or contact sales, connect approved repositories and tools, then configure agents, CLI or pull-request review.",
+          "url": "https://www.augmentcode.com/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Business includes $100 monthly usage pooled across the workspace plus standard compute and up to 50 concurrent sessions.",
+          "url": "https://www.augmentcode.com/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Model inference is billed at the provider's public API list price plus a flat 40% fee on LLM usage, with no fee on compute; compute and top-ups are metered and top-ups expire after 12 months.",
+          "url": "https://www.augmentcode.com/pricing",
+          "checked": "2026-09-07"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Repository, issue-tracker and collaboration integrations require separate authorization and remain separate security boundaries.",
+          "url": "https://docs.augmentcode.com/",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "cloud-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "blackbox-ai",
+      "name": "BLACKBOX AI",
+      "homepage": "https://www.blackbox.ai/",
+      "summary": "Proprietary coding-agent platform spanning web, IDE, terminal and API surfaces, with paid plans and product-specific model allowances.",
+      "cost": "paid",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.blackbox.ai/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.blackbox.ai/",
+        "pricing": "https://www.blackbox.ai/pricing",
+        "privacy": "https://www.blackbox.ai/privacy-policy"
+      },
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Current public access begins with paid Pro plans; displayed introductory discounts are promotional.",
+          "url": "https://www.blackbox.ai/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Plans combine coding agents, chat models and IDE or terminal access with plan-specific usage allowances.",
+          "url": "https://www.blackbox.ai/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Hosted prompts and code follow BLACKBOX service terms; enterprise controls and on-premise arrangements are plan-specific.",
+          "url": "https://www.blackbox.ai/privacy-policy",
+          "checked": "2026-08-12"
+        }
+      ],
+      "linksChecked": "2026-08-12",
+      "track": "cloud-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "devin",
+      "name": "Devin",
+      "homepage": "https://devin.ai/",
+      "summary": "Cognition’s proprietary coding-agent service across hosted sessions, CLI, code review, documentation and desktop surfaces.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://devin.ai/pricing",
+        "checked": "2026-10-22"
+      },
+      "sharesDomainWith": [
+        "/docs/tools/editors/devin-desktop",
+        "map-only:devin-for-startups"
+      ],
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "check",
+      "lifecycleNote": "Free and paid quotas, model access and product surfaces change frequently; current age sources also conflict.",
+      "lifecycleEvidence": {
+        "url": "https://devin.ai/pricing",
+        "checked": "2026-10-22"
+      },
+      "links": {
+        "documentation": "https://docs.devin.ai/",
+        "pricing": "https://devin.ai/pricing",
+        "security": "https://docs.devin.ai/admin/security",
+        "privacy": "https://cognition.com/legal/privacy-policy",
+        "changelog": "https://docs.devin.ai/release-notes/overview",
+        "community": "https://devin.ai/community"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Free needs a Devin account and gives one member a light agent quota with limited models; paid plan and service availability follow current terms.",
+          "url": "https://devin.ai/pricing",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "application",
+          "value": "Create an account for Free, or select Pro, Max, Teams or an enterprise route. Paid and usage-based access requires complete billing information.",
+          "url": "https://cognition.com/legal/platform-terms-of-service",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "benefit",
+          "value": "The service spans hosted coding sessions, CLI, Desktop, code review and documentation tools; current Free includes unlimited inline edits and Tab completions.",
+          "url": "https://devin.ai/pricing",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users need repository authorization, compatible integrations, review and backup workflows, and safe handling for credentials and generated changes.",
+          "url": "https://docs.devin.ai/product-guides/secrets",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "commitment",
+          "value": "Customer Data can train Cognition models by default. Paid tiers can opt out; Teams requires an admin, and ZDR retains safety, abuse and legal exceptions.",
+          "url": "https://cognition.com/legal/platform-terms-of-service",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no Free enrollment cutoff. Daily and weekly paid allowances refresh, while purchased on-demand credits follow current billing rules.",
+          "url": "https://docs.devin.ai/admin/billing/self-serve",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "region",
+          "value": "No blanket country matrix is published; service, model-provider, payment, sanctions and legal availability control access.",
+          "url": "https://cognition.com/legal/platform-terms-of-service",
+          "checked": "2026-10-22"
+        }
+      ],
+      "track": "cloud-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "factory",
+      "name": "Factory Droid",
+      "homepage": "https://factory.ai/",
+      "summary": "Hosted and hybrid software-development agent available through desktop, CLI and SDK on paid individual and organization plans.",
+      "cost": "paid",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://docs.factory.ai/pricing",
+        "checked": "2026-08-11"
+      },
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "sharesDomainWith": [
+        "map-only:factory-for-science"
+      ],
+      "links": {
+        "documentation": "https://docs.factory.ai/",
+        "pricing": "https://docs.factory.ai/pricing",
+        "security": "https://factory.ai/security",
+        "privacy": "https://factory.ai/privacy-policy",
+        "status": "https://status.factory.ai/"
+      },
+      "linksChecked": "2026-08-11",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Individuals can buy Pro, Plus or Max; team and enterprise access, governance and support are separately contracted.",
+          "url": "https://docs.factory.ai/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install Droid for desktop or CLI, sign in, connect a repository and review its requested file, command and integration access.",
+          "url": "https://docs.factory.ai/cli/getting-started/quickstart",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Paid plans provide rolling model usage; Plus adds managed Droid Computers, while Droid Core is a no-additional-cost fallback inside paid plans rather than an independent free plan.",
+          "url": "https://docs.factory.ai/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply repositories and remain responsible for changes, secrets, commands and integrations; model and telemetry flows depend on selected endpoints and settings.",
+          "url": "https://docs.factory.ai/enterprise/privacy-and-data-flows",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Extra Usage is prepaid with a ten-dollar minimum; Missions require it, while exact rolling token limits are not public.",
+          "url": "https://docs.factory.ai/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "region",
+          "value": "Individual personal data is primarily processed in United States infrastructure; enterprise deployment and residency can be separately configured.",
+          "url": "https://factory.ai/privacy-policy",
+          "checked": "2026-08-11"
+        }
+      ],
+      "track": "cloud-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "ona",
+      "name": "Ona",
+      "homepage": "https://ona.com",
+      "summary": "Hosted and private-VPC coding agents from Ona, part of OpenAI, that run in reproducible cloud dev environments.",
+      "cost": "paid",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://ona.com/pricing/",
+        "checked": "2026-09-07"
+      },
+      "links": {
+        "documentation": "https://ona.com/docs/ona/getting-started",
+        "pricing": "https://ona.com/pricing/",
+        "privacy": "https://ona.com/legal/privacy-policy",
+        "security": "https://ona.com/security"
+      },
+      "linksChecked": "2026-09-07",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "lifecycleNote": "Ona is part of OpenAI. Its pricing page now opens a contact-sales form, so no self-serve price is published there; ask sales before planning around a price.",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "skills": [
+        "designing-ai-boundaries",
+        "debugging-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Self-serve organizations start on Core, which the pricing page lists from $20 a month with a monthly credit allocation that does not roll over; Enterprise is quoted separately. There is no free plan.",
+          "url": "https://ona.com/docs/ona/billing/overview",
+          "checked": "2026-09-07"
+        },
+        {
+          "kind": "application",
+          "value": "Create an organization, connect a repository, define a dev container or automation and start an interactive or background agent session.",
+          "url": "https://ona.com/docs/ona/getting-started",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Core supports up to 100 members, parallel environments, shared policies and agent work; Enterprise adds private VPC, audit controls, SSO, SLAs and dedicated support.",
+          "url": "https://ona.com/pricing/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Hosted environments process and store code, conversations and outputs. Customers manage repository rights, secrets and restricted data; inactive Core environments are auto-deleted after seven days.",
+          "url": "https://ona.com/legal/terms-of-service",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "cloud-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "tembo",
+      "name": "Tembo",
+      "homepage": "https://www.tembo.io",
+      "summary": "Hosted coding-agent platform that runs reviewable tasks across repositories and issue tools in isolated cloud environments.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.tembo.io/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.tembo.io/",
+        "pricing": "https://www.tembo.io/pricing",
+        "privacy": "https://www.tembo.io/privacy",
+        "security": "https://www.tembo.io/privacy/security"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "devops-deployment"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Free plan includes 10 credits, up to three users, one repository and selected agents/models.",
+          "url": "https://www.tembo.io/pricing",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "issue-to-pr-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "github-agentic-workflows-gh-aw",
+      "name": "GitHub Agentic Workflows (gh-aw)",
+      "homepage": "https://github.github.com/gh-aw/",
+      "summary": "GitHub's Markdown format for running coding agents as repository automation inside GitHub Actions, with scoped writes.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/github/gh-aw",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "devops-deployment"
+      ],
+      "track": "issue-to-pr-agents",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Simple markdown workflows configured in frontmatter; the gh aw compile command turns the source into a hardened .lock.yml GitHub Actions workflow. Runs use a Copilot engine authenticated with organisation billing or a personal access token, with per-run AI credit budgets.",
+          "url": "https://github.github.com/gh-aw/",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "It runs on GitHub Actions and needs one of five built-in engines — GitHub Copilot (default), Claude Code, OpenAI Codex, Google Gemini or Pi — or a custom engine.",
+          "url": "https://github.github.com/gh-aw/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Agent jobs are read-only and sandboxed by default; validated writes are applied through separate \"safe-outputs\" jobs with scoped permissions, and example workflows declare only \"contents: read issues: read pull-requests: read\".",
+          "url": "https://github.github.com/gh-aw/",
+          "checked": "2026-09-01"
+        }
+      ],
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/github/gh-aw",
+        "documentation": "https://github.github.com/gh-aw/"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "copilot-cloud-agent",
+      "name": "GitHub Copilot cloud agent",
+      "homepage": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent",
+      "summary": "GitHub's background agent that picks up an assigned issue and opens a pull request from an ephemeral Actions environment.",
+      "cost": "paid",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://docs.github.com/en/copilot/get-started/plans",
+        "checked": "2026-10-22"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "track": "issue-to-pr-agents",
+      "openness": "proprietary",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The agent \"can work independently in the background to complete tasks, just like a human developer\" — researching repositories, creating implementation plans, fixing bugs and making code changes.",
+          "url": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Work happens in \"its own ephemeral development environment, powered by GitHub Actions, where it can explore your code, make changes, execute automated tests and linters and more\" — so the repository must be on GitHub with Actions available.",
+          "url": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Copilot Free does not include it. GitHub's plans table lists it for Copilot Student, free for verified students, and for Pro ($10 a month; verified teachers and popular open-source maintainers may get Pro free) and higher plans.",
+          "url": "https://docs.github.com/en/copilot/get-started/plans",
+          "checked": "2026-10-22"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/learn/documentation/github-actions-docs",
+        "/docs/learn/documentation/github-docs",
+        "/docs/learn/external-guides/copilot-best-practices",
+        "/docs/opportunities/cloud-compute/github-codespaces",
+        "/docs/tools/quality/dependabot",
+        "/docs/tools/terminal-agents/github-copilot-cli"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent"
+      },
+      "linksChecked": "2026-09-02"
+    },
+    {
+      "kind": "map-only",
+      "id": "codegen",
+      "name": "Codegen",
+      "homepage": "https://clickup.com/brain/agents/codegen",
+      "summary": "ClickUp-hosted coding agent that reads task and repository context, changes code and proposes pull requests for human review.",
+      "cost": "unknown",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://clickup.com/brain/pricing",
+        "checked": "2026-08-10"
+      },
+      "costNote": "The integration page says free forever, but current ClickUp Brain pricing does not publish a Codegen-specific quota or entitlement.",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "lifecycleNote": "The ClickUp Codegen agent and integration pages are live; exact inclusion, quotas and the relationship between the free integration claim and Brain plans remain unclear.",
+      "links": {
+        "pricing": "https://clickup.com/brain/pricing",
+        "documentation": "https://clickup.com/brain/agents/codegen",
+        "security": "https://clickup.com/security",
+        "privacy": "https://clickup.com/privacy"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "testing-with-ai",
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "A ClickUp workspace and connected source-control context are required; repository-host permissions and organization policy apply separately.",
+          "url": "https://clickup.com/brain/agents/codegen",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Connect the Codegen integration, authorize only intended workspace and repository access, then assign a scoped task and review the proposed pull request.",
+          "url": "https://clickup.com/integrations/codegen",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The agent uses task and code context to make changes and open pull requests; it does not supply a transferable compute or model quota.",
+          "url": "https://clickup.com/brain/agents/codegen",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users need authorized ClickUp and source-control accounts, repository permissions, a test environment and reviewers able to validate generated changes.",
+          "url": "https://clickup.com/brain/agents/codegen",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Users remain responsible for access scope, secrets, licences, code review, tests and security; AI output can be inaccurate or unsafe.",
+          "url": "https://clickup.com/terms/ai",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "The agent is a standing service with no application cutoff, but inclusion and quotas can change with ClickUp Brain and integration terms.",
+          "url": "https://clickup.com/brain/pricing",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "No exhaustive supported-country matrix is published; ClickUp service, sanctions, export and provider availability rules apply.",
+          "url": "https://clickup.com/terms/ai",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "issue-to-pr-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "ellipsis",
+      "name": "Ellipsis",
+      "homepage": "https://www.ellipsis.dev",
+      "summary": "Hosted platform for repository-defined coding agents, pull-request review and isolated task execution with explicit budgets and audit trails.",
+      "cost": "free-tier",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.ellipsis.dev/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://www.ellipsis.dev/docs",
+        "pricing": "https://www.ellipsis.dev/pricing"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Repository-defined agents can inspect, modify and test code in isolated task environments with configurable budgets.",
+          "url": "https://www.ellipsis.dev/docs",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Teams connect repositories and configure agent instructions, integrations and model access.",
+          "url": "https://www.ellipsis.dev/docs",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Usage beyond introductory credit is metered across model tokens and execution resources.",
+          "url": "https://www.ellipsis.dev/pricing",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "issue-to-pr-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "cosine",
+      "name": "Cosine",
+      "homepage": "https://cosine.sh/docs/",
+      "summary": "Proprietary software-engineering agent delivered through CLI and cloud surfaces, with paid usage credits and separately scoped private deployments.",
+      "cost": "paid",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://cosine.sh/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.cosine.sh/",
+        "pricing": "https://cosine.sh/pricing",
+        "privacy": "https://cosine.sh/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Starter begins with four million monthly credits; higher plans increase included agent, model and cloud usage.",
+          "url": "https://cosine.sh/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Credits cover agent work, model calls and cloud execution, and exhausted plans require paid top-ups.",
+          "url": "https://cosine.sh/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Use requires a paid account; private or air-gapped deployment is scoped separately with sales.",
+          "url": "https://cosine.sh/pricing",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "cloud-agent-workspaces"
+    },
+    {
+      "kind": "map-only",
+      "id": "rovo-dev",
+      "name": "Rovo Dev",
+      "homepage": "https://www.atlassian.com/software/rovo-dev",
+      "summary": "Atlassian coding and review tools transitioning from standalone Rovo Dev into eligible Jira subscriptions; final standalone end-of-life dates are unconfirmed.",
+      "cost": "paid",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.atlassian.com/software/rovo-dev/pricing",
+        "checked": "2026-08-10"
+      },
+      "sharesDomainWith": "map-only:atlassian-for-startups",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "check",
+      "lifecycleNote": "Standalone Rovo Dev is transitioning into eligible Jira/TWC subscriptions. Current tools remain active; Code Reviewer changes billing on 2026-12-03, which is not the final product end-of-life date.",
+      "lifecycleEvidence": {
+        "url": "https://www.atlassian.com/licensing/rovo-dev",
+        "checked": "2026-11-02"
+      },
+      "links": {
+        "documentation": "https://support.atlassian.com/rovo/docs/work-with-rovo-dev-agents/",
+        "pricing": "https://www.atlassian.com/software/rovo-dev/pricing",
+        "privacy": "https://wac-cdn.atlassian.com/software/rovo/guides/admin-guide/rovo-data-usage-privacy",
+        "community": "https://community.atlassian.com/learning"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The announced transition makes capabilities available with eligible Jira and Teamwork Collection subscriptions. Existing tools remain active while capability-specific migration dates are prepared.",
+          "url": "https://www.atlassian.com/licensing/rovo-dev",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "application",
+          "value": "Enable Rovo Dev for the site and connect supported Bitbucket Cloud or GitHub repositories with appropriate admin and repository permissions.",
+          "url": "https://www.atlassian.com/software/rovo-dev",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Code Reviewer moves to Jira/TWC usage-based Rovo Credits on 2026-12-03. CLI migration and standalone IDE retirement schedules remain to be announced.",
+          "url": "https://www.atlassian.com/licensing/rovo-dev",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply repository access, local CLI/editor host, Atlassian configuration and review. Hosted inference uses Atlassian-selected third-party models.",
+          "url": "https://wac-cdn.atlassian.com/software/rovo/guides/admin-guide/rovo-data-usage-privacy",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Review agent changes, permissions and connected data. OpenAI, Anthropic and other hosted providers are used; Atlassian says providers do not train on customer inputs/outputs.",
+          "url": "https://wac-cdn.atlassian.com/software/rovo/guides/admin-guide/rovo-data-usage-privacy",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Atlassian has not confirmed the final standalone product end-of-life date and says it will provide at least 60 days notice. Keep following the capability-specific transition FAQ.",
+          "url": "https://www.atlassian.com/licensing/rovo-dev",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "region",
+          "value": "Cloud, repository-host and AI-model availability depend on Atlassian service, admin and legal terms; no universal country promise is encoded.",
+          "url": "https://www.atlassian.com/legal/cloud-terms-of-service",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "issue-to-pr-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "claude-code-github-actions",
+      "name": "Claude Code GitHub Actions",
+      "homepage": "https://code.claude.com/docs/en/github-actions",
+      "summary": "MIT-licensed GitHub Action that runs Claude Code in your repository's workflows, answering @claude in issues and PRs or running a scheduled prompt.",
+      "cost": "paid",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://code.claude.com/docs/en/github-actions",
+        "checked": "2026-10-22"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://code.claude.com/docs/en/github-actions",
+        "repository": "https://github.com/anthropics/claude-code-action",
+        "security": "https://github.com/anthropics/claude-code-action/blob/main/docs/security.md",
+        "changelog": "https://github.com/anthropics/claude-code-action/releases"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "devops-deployment"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "designing-ai-boundaries"
+      ],
+      "track": "issue-to-pr-agents",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Needs admin access to the repository and either a Claude API key or a Pro, Max, Ultra, Team or Enterprise plan. There is no general free tier, but the six free months of Claude Ultra from Claude for Open Source qualify. Each run also uses GitHub Actions minutes.",
+          "url": "https://code.claude.com/docs/en/github-actions",
+          "checked": "2026-11-19"
+        },
+        {
+          "kind": "application",
+          "value": "Run /install-github-app inside Claude Code (github.com repositories only), or install the Claude GitHub App, add an ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN secret and copy examples/claude.yml into .github/workflows.",
+          "url": "https://code.claude.com/docs/en/github-actions",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The subscription token comes from 'claude setup-token' and is tied to that person's plan; Amazon Bedrock, Google Cloud's Agent Platform and Microsoft Foundry work through OIDC instead of a Claude key.",
+          "url": "https://code.claude.com/docs/en/github-actions",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "commitment",
+          "value": "By default only users with write access can trigger runs, and bots are rejected unless allow-listed. On public repositories GitHub withholds secrets from fork pull requests, so reviews run only on same-repository branches.",
+          "url": "https://code.claude.com/docs/en/github-actions",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "benefit",
+          "value": "Interactive mode answers @claude in issue and PR comments and pushes commits; automation mode runs a prompt or skill on any event, including a cron schedule. A GitLab CI/CD guide covers the same agent in GitLab pipelines.",
+          "url": "https://code.claude.com/docs/en/github-actions",
+          "checked": "2026-10-22"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:claude-agent-sdk",
+        "map-only:anthropic-claude-code-screen-reader",
+        "map-only:anthropic-claude-code-security",
+        "map-only:claude-code-hooks-reference",
+        "/docs/learn/external-guides/claude-code-best-practices"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "run-gemini-cli",
+      "name": "run-gemini-cli",
+      "homepage": "https://github.com/google-github-actions/run-gemini-cli",
+      "summary": "Apache-2.0 GitHub Action from Google that runs Gemini CLI to review pull requests, triage issues and answer @gemini-cli mentions in your repository.",
+      "cost": "unknown",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+        "checked": "2026-10-22"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/google-github-actions/run-gemini-cli",
+        "security": "https://github.com/google-github-actions/run-gemini-cli/security/advisories/GHSA-wpqr-6v78-jr5g",
+        "changelog": "https://github.com/google-github-actions/run-gemini-cli/releases"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "devops-deployment"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "designing-ai-boundaries"
+      ],
+      "track": "issue-to-pr-agents",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Get a Gemini API key from Google AI Studio, store it as the GEMINI_API_KEY repository secret, add .gemini/ and gha-creds-*.json to .gitignore, then run /setup-github in Gemini CLI or copy the example workflows, including gemini-dispatch.yml.",
+          "url": "https://github.com/google-github-actions/run-gemini-cli",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Gemini API requires users aged 18 or over; on unpaid quota Google uses submitted content to improve its products and human reviewers may read it, so avoid a free key on private code.",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Google's critical advisory of 2026-04-24 changed the trust model: use v0.1.22 or later, set GEMINI_TRUST_WORKSPACE explicitly, and harden workflows that read untrusted issues or pull requests. The action is still pre-1.0.",
+          "url": "https://github.com/google-github-actions/run-gemini-cli/security/advisories/GHSA-wpqr-6v78-jr5g",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "benefit",
+          "value": "Runs on events or schedules, responds to mentions such as '@gemini-cli /review', can call other CLIs like gh, and reads project instructions from a GEMINI.md file.",
+          "url": "https://github.com/google-github-actions/run-gemini-cli",
+          "checked": "2026-09-25"
+        }
+      ],
+      "costNote": "Free Action; the README cites AI Studio's free quota, but Google names only paid API keys for Gemini CLI, so unpaid use is unconfirmed."
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/terminal-agents/openhands",
+      "landmark": "MIT coding agent you run yourself, locally or in Docker, with no account; its Agent Canvas is beta, and a hosted free tier exists.",
+      "links": {
+        "documentation": "https://docs.openhands.dev/overview/quickstart",
+        "repository": "https://github.com/OpenHands/OpenHands",
+        "pricing": "https://www.openhands.dev/pricing",
+        "community": "https://docs.openhands.dev/overview/community",
+        "security": "https://github.com/OpenHands/OpenHands/blob/main/docs/SELF_HOSTING.md",
+        "privacy": "https://www.openhands.dev/privacy",
+        "changelog": "https://github.com/OpenHands/OpenHands/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs",
+        "dependency-and-supply-chain-safety"
+      ],
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "adoption": {
+        "signal": "github-stars",
+        "value": 84555,
+        "evidence": {
+          "url": "https://github.com/OpenHands/OpenHands",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "self-operated-agent-infrastructure",
+      "recommendedFor": "Running a coding agent in Docker on your own machine, with no hosted account",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "coder",
+      "name": "Coder",
+      "homepage": "https://coder.com/",
+      "summary": "Self-hosted development workspaces on your own infrastructure, with a built-in background coding agent and templates for Claude Code or Codex.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://coder.com/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "AGPL-3.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://coder.com/docs/ai-coder",
+        "pricing": "https://coder.com/pricing",
+        "repository": "https://github.com/coder/coder"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Community edition is free for hobbyists and small teams; the Community licence allows up to five agents active at once across a deployment, with more queued. Premium is paid.",
+          "url": "https://coder.com/docs/ai-coder/agents/licensing-usage",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Coder Agents' loop runs in the Coder control plane on your infrastructure, so workspaces can be fully network-isolated; admins can also add Claude Code or Codex to workspace templates.",
+          "url": "https://coder.com/docs/ai-coder",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "self-operated-agent-infrastructure",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "open-swe",
+      "name": "Open SWE",
+      "homepage": "https://github.com/langchain-ai/open-swe",
+      "summary": "LangChain's MIT-licensed system for internal coding agents that take issues from GitHub, Linear or Slack, work in a sandbox and deliver a pull request.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/langchain-ai/open-swe",
+        "checked": "2026-11-01"
+      },
+      "costNote": "Run unchanged, it needs LangChain's Managed Deep Agents; models and sandboxes are billed by their providers.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/langchain-ai/open-swe"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Investigates a codebase, implements a change in an isolated sandbox, validates it and opens or updates a pull request; it also reviews pull requests and follows CI results.",
+          "url": "https://github.com/langchain-ai/open-swe",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Deploying it as shipped requires Managed Deep Agents; otherwise the maintainers recommend forking it and adapting the code to your own runtime.",
+          "url": "https://github.com/langchain-ai/open-swe",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Under active development with breaking changes expected; the maintainers do not accept issues or outside contributions. The MIT licence covers Open SWE's own code, not the vendor/ folder.",
+          "url": "https://github.com/langchain-ai/open-swe",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": "map-only:openwiki",
+      "track": "self-operated-agent-infrastructure",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "open-inspect",
+      "name": "Open-Inspect",
+      "homepage": "https://github.com/open-inspect/background-agents",
+      "summary": "Self-hosted background coding-agent system for trusted teams, with cloud sandboxes and web, Slack, GitHub and Linear clients.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/open-inspect/background-agents",
+        "checked": "2026-11-01"
+      },
+      "costNote": "You deploy it on Cloudflare plus a sandbox provider such as Modal, Daytona or E2B, and supply model access.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/open-inspect/background-agents"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Agents work in full development environments in the background, can be started from the web UI, Slack, GitHub pull requests, Linear issues or webhooks, and open pull requests credited to the person who asked.",
+          "url": "https://github.com/open-inspect/background-agents",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Designed for single-tenant use only, where every user is a trusted member of the same organization; it adds access controls, not isolation between tenants.",
+          "url": "https://github.com/open-inspect/background-agents",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "self-operated-agent-infrastructure"
+    },
+    {
+      "kind": "map-only",
+      "id": "openai-symphony",
+      "name": "Symphony",
+      "homepage": "https://github.com/openai/symphony",
+      "summary": "OpenAI's open specification and experimental Elixir service that turns tracker tasks into isolated Codex runs which return a pull request.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/openai/symphony",
+        "checked": "2026-11-01"
+      },
+      "costNote": "Agents, models and the host that runs the service are billed by their providers.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "links": {
+        "repository": "https://github.com/openai/symphony"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Watches a Linear board, starts an agent for each task and collects proof of work such as CI status and review feedback before the pull request lands.",
+          "url": "https://github.com/openai/symphony",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Either ask a coding agent to build Symphony from the published spec in a language you choose, or run the experimental Elixir reference implementation.",
+          "url": "https://github.com/openai/symphony",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "OpenAI calls it a low-key engineering preview for testing in trusted environments, not a supported product.",
+          "url": "https://github.com/openai/symphony",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/learn/external-guides/openai-cookbook",
+        "/docs/tools/terminal-agents/openai-codex",
+        "map-only:gpt-oss-openai-open-weight-models",
+        "map-only:gpt-oss-safeguard-openai-safety-models",
+        "map-only:mle-bench",
+        "map-only:openai-privacy-filter",
+        "map-only:openai-simple-evals",
+        "map-only:openai-whisper",
+        "map-only:swe-lancer"
+      ],
+      "track": "self-operated-agent-infrastructure",
+      "madeBy": "product-company"
+    }
+  ],
+  "overview": [
+    "copilot-cloud-agent",
+    "claude-code-github-actions",
+    "devin",
+    "factory",
+    "augment-code",
+    "open-swe",
+    "github-agentic-workflows-gh-aw",
+    "run-gemini-cli",
+    "coder",
+    "ona",
+    "codegen",
+    "tembo",
+    "cosine",
+    "ellipsis",
+    "blackbox-ai",
+    "rovo-dev",
+    "open-inspect",
+    "openai-symphony"
+  ]
+}

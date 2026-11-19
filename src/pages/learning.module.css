@@ -1,0 +1,1635 @@
+/* /learning — the learning map.
+   The same visual grammar as /landscape and /people: a wide board of grouped
+   boxes, each with a filled header carrying a count, filled with dense tiles.
+   Every colour and size is a --hub-* or --ifm-* token; scripts/test-type-scale
+   rejects text below 12px. */
+
+.main {
+  /* width:100% is load-bearing here for the same reason it is on /people: this
+     <main> sits in a column flex container and would otherwise size to its
+     widest row, so moving a filter behind a disclosure would silently narrow
+     the whole board. */
+  width: 100%;
+  /* ROUND 2 (2026-10-27): the map measure and the one gutter of PageFrame
+     wide (--hub-map-measure, --hub-gutter), so this map's title and board
+     start where the Landscape's and People's do (16px on a phone, 24px from
+     997px; it was 16px at every width). The header brings its own top
+     space. */
+  max-width: var(--hub-map-measure);
+  margin: 0 auto;
+  padding: 0 var(--hub-gutter) 4rem;
+}
+
+/* The backstop /landscape's <main> has had since 2026-09-27: nothing on the
+   board — a card opened from a right-hand column before it is placed, a name
+   tag — may scroll the page sideways, which on a phone also zooms the whole
+   page out. Only while <main> is as wide as the window (92rem and below):
+   wider, it is centered, and clipping it would cut a card the placement keeps
+   inside the WINDOW, not inside <main>. `clip`, not `hidden`, makes no scroll
+   container, so the sticky filter bar still sticks. */
+@media (max-width: 1720px) {
+  .main {
+    overflow-x: clip;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------- header */
+
+/* COMPACT, since 2026-10-16: the title, one line of lead with the two sibling
+   maps and "About this map" beside it — /landscape's header
+   (landscape.module.css, .pageHeader) on this page's own edge. Everything a
+   newcomer reads once (the longer lede, the counts, the pick policy and how
+   the Show switch works) is in the disclosure at every width, so a returning
+   reader reaches the board about 250px sooner at 1440. One copy of each
+   sentence, so a screen reader meets it once. */
+/* ROUND 2: the header is the site's PageHeader (title, lead in body ink, a
+   muted facts line, the hairline). What stays here is the facts line's own
+   row — the jump to the catalogue, the arrival note and "About this map" —
+   and the maps' tighter spacing, the same three declarations in
+   landscape.module.css and people.module.css: a map's job is the board, so
+   its header gives back about 40px of the page header's air. */
+/* The title starts where every page's does under the subject's tab row
+   (src/components/PillarNav): 32px under it from 997px, 16px below. */
+.mapHeader[data-page-header] {
+  margin-bottom: var(--hub-space-4);
+  padding-top: var(--hub-space-6);
+  padding-bottom: var(--hub-space-4);
+}
+
+@media (max-width: 996px) {
+  .mapHeader[data-page-header] {
+    padding-top: var(--hub-space-4);
+  }
+}
+
+@media (max-width: 700px) {
+  .mapHeader[data-page-header] {
+    margin-bottom: var(--hub-space-3);
+    padding-bottom: var(--hub-space-3);
+  }
+}
+
+.leadRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25rem;
+}
+
+.jumpBrowse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 32px;
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Folded journeys: the list is already next, so the jump has nothing to do. */
+:global(html[data-learning-arrival]) .jumpBrowse,
+.main[data-journeys-folded] .jumpBrowse {
+  display: none;
+}
+
+/* "About this map": a link-colored summary on the lead's line; opened, its
+   body takes the full row under it. Muted ink on the page ground. */
+.about {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.about > summary {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.about > summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.about[open] {
+  flex-basis: 100%;
+}
+
+.aboutBody {
+  max-width: 80ch;
+  margin: 0.15rem 0 0.35rem;
+  padding: 0.1rem 0 0.1rem 0.8rem;
+  border-left: 3px solid var(--hub-border);
+}
+
+.aboutBody p {
+  margin: 0 0 0.45rem;
+}
+
+.aboutBody p:last-child {
+  margin-bottom: 0;
+}
+
+/* The counts — and what validate-build.mjs reads the homepage's number
+   against, by this class. */
+.summary {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The pick policy, which the browser tests find by this class. */
+.orderNote {
+  max-width: 70ch;
+}
+
+/* The promise in it ("never paid for, nothing here is ranked") is the key
+   line's, beside "Browse by"; it is said here only where that line is hidden
+   (max-width: 700px, below), so each width says it once. */
+@media (min-width: 701px) {
+  .phoneOnly {
+    display: none;
+  }
+}
+
+
+@media (max-width: 700px) and (pointer: coarse) {
+  .about > summary,
+  .jumpBrowse {
+    min-height: 44px;
+  }
+}
+
+/* ------------------------------------------------------------- the routes */
+
+/* The learner's own sentence, before any control. Six selects still make
+   someone work out which one answers their question, and the answer is often
+   a combination of two. */
+.routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.routesLabel {
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+  margin-right: 0.2rem;
+}
+
+.routeChip,
+.routeChipOn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.7rem;
+  font-size: var(--hub-text-md);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+}
+
+.routeChip:hover,
+.routeChipOn:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.routeChip:focus-visible,
+.routeChipOn:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+/* The chosen sentence wears the site's "selected" tint (round 2), as
+   Closing soon's kinds and People's subjects do, not the solid blue of the
+   one primary button, which made a filter read as a call to action
+   (SITE-REVIEW item 18). --hub-selected-ink on --hub-selected-bg: #0550ae
+   on #ddf4ff light, #79c0ff on the 15% blue wash dark, both above 6:1. */
+.routeChipOn {
+  background: var(--hub-selected-bg);
+  border-color: var(--hub-selected-border);
+  box-shadow: inset 0 0 0 1px var(--hub-selected-border);
+  color: var(--hub-selected-ink);
+  font-weight: 600;
+}
+
+.routeCount {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+  font-size: var(--hub-text-sm);
+}
+
+/* At rest the dimmed count is 5.69:1 light and 7.72:1 dark on the chip. On a
+   pressed chip it composited to 3.34:1 in light and 2.27:1 in dark, so there
+   it takes the label's full strength. */
+.routeChipOn .routeCount {
+  opacity: 1;
+}
+
+/* The phone's "I want to…" select (learning.tsx, round 3): a native select in
+   the place of the sentences, on a phone WITH JavaScript only. `html[data-
+   theme]` is set by Docusaurus's colour-mode script before paint and never
+   without JavaScript, so the swap happens in the first paint and a no-JS phone
+   keeps the chips. Hidden, not removed, until hydration: a choice made before
+   React is listening would be lost (/people's Subject select does the same).
+   Up to 700px, where the chips became a sideways row: no width now shows that
+   2,406px row with JavaScript on. */
+.routeSelect {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  :global(html[data-theme]) .routes {
+    display: none;
+  }
+
+  :global(html[data-theme]) .routeSelect {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0.6rem;
+  }
+
+  :global(html[data-theme]:not([data-has-hydrated='true'])) .routeSelect select {
+    visibility: hidden;
+  }
+
+  .routeSelect label {
+    color: var(--ifm-font-color-base);
+    font-size: var(--hub-text-md);
+    font-weight: 600;
+  }
+
+  /* The site's phone select: 1rem (no zoom on focus), 44px, full width. */
+  .routeSelect select {
+    width: 100%;
+    min-width: 0;
+    height: max(44px, 2.75rem);
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--hub-control-border, var(--hub-border));
+    border-radius: var(--ifm-global-radius);
+    background: var(--ifm-background-color);
+    color: var(--ifm-font-color-base);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  .routeSelect select:focus-visible {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Marks the status while a filter is on (the phone rule above reads it). */
+.statusFiltered {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------------- controls */
+
+.controls {
+  position: sticky;
+  top: var(--ifm-navbar-height, 3.75rem);
+  z-index: 5;
+  padding: 0.75rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  /* --hub-page-bg, not --ifm-background-color: the latter is transparent in
+     light mode, so tiles would scroll through this bar. validate-build.mjs
+     rejects the transparent token on any sticky or fixed rule. */
+  background: var(--hub-page-bg);
+}
+
+/* In flow on phones and short screens, as /people already is: pinned, it
+   covered 139 of 196px under the navbar at 400% zoom. */
+@media (max-width: 576px), (max-height: 500px) {
+  .controls {
+    position: static;
+  }
+
+  /* Nothing is pinned there but the navbar. */
+  .group h2,
+  .group h3,
+  .tile,
+  .tile:target {
+    scroll-margin-top: calc(var(--ifm-navbar-height) + 0.5rem);
+  }
+}
+
+/* The phone drawer is `position: fixed` INSIDE this bar. The bar is sticky
+   with a z-index, which makes it a stacking context, and a fixed child cannot
+   escape one: at z-index 5 the whole drawer painted under the navbar
+   (z-index 200), Close button included. Lift the bar while its drawer is
+   open; the drawer's own z-index then counts from here. */
+.controls:has([data-filter-drawer-open]) {
+  z-index: calc(var(--ifm-z-index-fixed, 200) + 20);
+}
+
+/* A phone gets a strip, not a box: Search and Filters on one row, the count
+   under them, and the Search label read by a screen reader but not drawn —
+   the box's placeholder and the button beside it say what it is. */
+@media (max-width: 700px) {
+  .controls {
+    margin-bottom: 0.5rem;
+    padding: 0.35rem 0 0.5rem;
+    border-width: 0 0 1px;
+    border-color: var(--hub-border-muted);
+    border-radius: 0;
+  }
+
+  .searchField > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The count joins Search and Filters on their row, as on /people (polish
+     round 4): with a 14rem basis the search box pushed "All 1,961" onto a
+     line of its own, 46px more before the first tile. The box still takes
+     every pixel the button and the count leave (192px at 390). */
+  .field.searchField {
+    flex: 1 1 9rem;
+  }
+
+  /* `.controls .status`: the plain `.status` rule (margin 0 0 0.2rem) comes
+     later in this file and won at equal weight, so the count never sat on
+     the row's middle as this says (refinement, 2026-10-27). */
+  .controls .status {
+    align-self: center;
+    margin: 0;
+  }
+
+  /* Below 380px the 9rem box cut its own placeholder: 136px of room at 360
+     for "Try “Python” or “agents”" (about 152px), so it read "Try “Python”
+     or “ag" (round 4 review, fix 1). On a phone the placeholder is the
+     field's only drawn instruction, so there the box keeps the room and the
+     count drops to a line of its own, as before round 4. 12.5rem, not 11:
+     the row is the box, "Filters" (69px), the count (54px) and three 8px
+     gaps, so at 11rem the count still fitted at 360 and the box stayed
+     180px; at 12.5rem the box is at least 200px (156px of room). */
+  @media (max-width: 379px) {
+    .field.searchField {
+      flex-basis: 12.5rem;
+    }
+  }
+
+  /* The same up to 430px once a filter is on, as /people's (round 3): "126 of
+     1,961" is twice "All 1,961", and beside it the box read "Try “Python” or
+     “" at 390 (?language=es). */
+  @media (max-width: 430px) {
+    .controls:has(.statusFiltered) .field.searchField {
+      flex-basis: 12.5rem;
+    }
+  }
+
+  /* .field.searchField: the shared `.field input` rule comes later in this
+     file and won at equal weight, so the box was 36px tall on a phone,
+     under the 44px target this rule meant to give it. */
+  .field.searchField input {
+    min-height: 44px;
+    padding-inline-start: 2.1rem;
+  }
+
+  /* The Search label is not drawn on a phone, so the box shows the Primer
+     search glyph (octicon search-16), in the muted ink of both themes: on
+     its own the placeholder did not say it was a search box (inspect3
+     review, fix 6). Decorative; the label still names the field. */
+  .searchField {
+    position: relative;
+  }
+
+  .searchField::before {
+    position: absolute;
+    top: 50%;
+    left: 0.65rem;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    background-color: var(--hub-muted-text);
+    content: '';
+    pointer-events: none;
+    -webkit-mask: var(--search-glyph) no-repeat center / contain;
+    mask: var(--search-glyph) no-repeat center / contain;
+    --search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z'/%3E%3C/svg%3E");
+  }
+}
+
+/* A wide screen (polish round 4): the bar is ONE line, as /landscape's is —
+   the search box, with the Primer search glyph, then the selects, "More
+   filters" and the count. The labels drawn over Search, Kind of material and
+   Level cost the bar a line (87px tall at 1440, now about 56) and said what
+   the box and the selects already say: "Try “Python” or “agents”", "Any kind
+   of material", "Any level". They stay for screen readers. The selects
+   inside "More filters" keep theirs. Below 768px the selects are in the Filters
+   drawer, labelled. */
+@media (min-width: 768px) {
+  .controls {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .controls .field:not(.more .field) > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The selects on the search box's line share its height (44px), as the
+     Landscape's bar does: one line, one height. Round 3 raised the box to
+     the search height and left these at 36px, bottom-aligned, so the box
+     stood 8px above them (refinement, 2026-10-27; map-tiles "one line of
+     search and filters"). Inside "More filters" they keep the control
+     height. */
+  .controls .field:not(.more .field) > select {
+    min-height: var(--hub-search-height);
+  }
+
+  /* With no label over the boxes, "More filters" (closed) sits on the
+     line's middle, as the count does: bottom-aligned, its 36px line put the
+     words 4px under the 44px boxes' middle. `.controls .more`, because the
+     plain `.more` rule comes later in this file. */
+  .controls .more:not([open]) {
+    align-self: center;
+  }
+
+  /* With no label above the boxes, the count sits on their middle. */
+  .controls .status {
+    align-self: center;
+    margin: 0;
+  }
+}
+
+/* The search box draws the Primer search glyph instead of a "Search" label
+   above it at every width from 701px (the phone strip, below 700, already
+   did): from 701 to 767px it stands alone beside "Filters", and its label
+   over it was the one label left on that line. The label still names it. */
+@media (min-width: 701px) {
+  .searchField > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .field.searchField input {
+    padding-inline-start: 2.1rem;
+  }
+
+  .searchField {
+    position: relative;
+  }
+
+  .searchField::before {
+    position: absolute;
+    top: 50%;
+    left: 0.65rem;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    background-color: var(--hub-muted-text);
+    content: '';
+    pointer-events: none;
+    -webkit-mask: var(--search-glyph) no-repeat center / contain;
+    mask: var(--search-glyph) no-repeat center / contain;
+    --search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z'/%3E%3C/svg%3E");
+  }
+}
+
+.controlRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1 1 9rem;
+  min-width: 8.5rem;
+}
+
+.searchField {
+  flex: 2 1 14rem;
+}
+
+.field label {
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  color: var(--hub-muted-text);
+}
+
+.field input,
+.field select {
+  padding: 0.35rem 0.5rem;
+  font-size: var(--hub-text-md);
+  border: 1px solid var(--hub-control-border, var(--hub-border));
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  min-height: 2.25rem;
+  max-width: 100%;
+}
+
+/* The search box is the site's search height (--hub-search-height, 44px), as
+   the Landscape's and the navbar's are (round 3, convention 3: it was 36px
+   here); the selects on its line match it from 768px (below). */
+.field.searchField input {
+  min-height: var(--hub-search-height);
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--hub-shadow-focus);
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+.clear {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.75rem;
+  font-size: var(--hub-text-md);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+}
+
+.clear:hover {
+  background: var(--hub-accent-muted);
+}
+
+.clear:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+.status {
+  margin: 0 0 0.2rem;
+  font-size: var(--hub-text-md);
+  color: var(--hub-muted-text);
+  white-space: nowrap;
+}
+
+/* `.more` is a flex item of the FilterDrawer row (the drawer is
+   `display: contents` on a wide screen). CLOSED, its summary ends the row of
+   selects, on the inputs' line — as /landscape's "More filters" does; on a
+   line of its own under them it cost the board 30px at 1440 (2026-10-16),
+   and where the row is too narrow it still wraps to one. OPEN, it takes a
+   full row after the count, where its six selects have room. Inside the
+   OPEN phone drawer the component zeroes the margin and stacks it. */
+.more {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  font-size: var(--hub-text-md);
+}
+
+.more[open] {
+  flex: 1 1 100%;
+  order: 1;
+}
+
+/* The inputs' height, so the closed summary reads on their line. */
+.more summary {
+  cursor: pointer;
+  color: var(--ifm-color-primary);
+  line-height: 2.25rem;
+}
+
+.more summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Where the closed summary and the count cannot both join the selects' line,
+   the count wrapped under them and left the selects it counts (measured
+   2026-10-17: from 1,130px down on this page; filter-drawer.spec.ts pins the
+   count to the selects' line at 1024). There "More filters" goes back to a
+   line of its own after the count, as before 2026-10-16. 40px of margin for
+   system fonts wider than the one measured. */
+@media (max-width: 1170px) {
+  .more {
+    flex: 1 1 100%;
+    order: 1;
+    align-self: auto;
+  }
+
+  .more summary {
+    padding: 0.15rem 0;
+    line-height: inherit;
+  }
+}
+
+.more > .controlRow {
+  margin-top: 0.4rem;
+}
+
+.moreNote {
+  margin: 0.45rem 0 0;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+  max-width: 52rem;
+}
+
+/* -------------------------------------------------------------------- trail */
+
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.5rem;
+}
+
+.trailLead {
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+  color: var(--hub-muted-text);
+}
+
+.trailChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: var(--hub-text-xs);
+  cursor: pointer;
+}
+
+.trailChip:hover,
+.trailChip:focus-visible {
+  border-color: var(--ifm-color-primary);
+}
+
+.trailClear {
+  padding: 0.15rem 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--ifm-color-primary);
+  font: inherit;
+  font-size: var(--hub-text-xs);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------- axis */
+
+/* The route for a topic asked for by name, and its neighbours on the other
+   two maps — under the filter trail, above the axis switch, so a reader who
+   arrived on ?topic= sees where the ordered answer lives before the list.
+   Two plain sentences: the links sit in <p>s, so custom.css underlines them
+   (main p > a) and none is told apart by colour alone. */
+.topicRoute {
+  margin: 0 0 0.6rem;
+  font-size: var(--hub-text-sm);
+}
+
+.topicRouteHint {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* The area's guide, one line under the route, in the route's style. A class
+   of its own so a test that asks for "the route" (topicRouteHint) still finds
+   exactly one link. */
+.topicRouteGuide {
+  margin: 0;
+  font-weight: 600;
+}
+
+.topicRouteNeighbours {
+  margin: 0.15rem 0 0;
+  color: var(--hub-muted-text);
+}
+
+/* The key row: "Browse by", "Show" and the key line, wrapping as they need;
+   the Show switch's own line (how to read icons) takes the row's last line. */
+.keyRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.axisRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* What a larger tile means, at the row's end: the swatch is a small picture
+   of a pick — the accent edge the board draws. Muted ink on the page ground,
+   6.1:1 light and 6.4:1 dark. */
+.keyNote {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0 auto;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.keySwatch {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 1px solid var(--hub-border);
+  border-left: 3px solid var(--land-resources-accent);
+  border-radius: 3px;
+  background: var(--land-resources-wash);
+}
+
+.axisLabel {
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+}
+
+.axisGroup {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  overflow: hidden;
+}
+
+.axis,
+.axisOn {
+  padding: 0.3rem 0.8rem;
+  font-size: var(--hub-text-md);
+  border: 0;
+  border-right: 1px solid var(--hub-border);
+  background: var(--hub-page-bg);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+}
+
+.axis:last-child,
+.axisOn:last-child {
+  border-right: 0;
+}
+
+/* Four axis buttons on one line under "Browse by" on a phone: 358px at 390,
+   328px at 360. Height stays 44px on touch. Since polish round 4 the label
+   and the buttons share that line where they fit (13.6px words, 8px a side:
+   350px at 390); at 360 the buttons still wrap, whole, under the label. */
+@media (max-width: 576px) {
+  .axis,
+  .axisOn {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .axis,
+  .axisOn {
+    padding-inline: 0.35rem;
+  }
+
+  .axisRow {
+    gap: 0.4rem;
+  }
+}
+
+.axis:hover {
+  background: var(--hub-accent-muted);
+}
+
+/* The pressed button stays dark while hovered. Sharing the muted hover put
+   white text on a pale ground (about 1.1:1); the darkest primary keeps it
+   above 4.5:1 in both themes. */
+.axisOn:hover {
+  background: var(--ifm-color-primary-darkest);
+}
+
+/* The pressed button AT REST in dark mode: white on --ifm-color-primary (#4493f8)
+   measures 3.1:1, under the 4.5:1 floor. The darkest primary (#0d6ff3) measures
+   4.58:1 and matches the hover rule above, so hover no longer changes its colour. */
+:global([data-theme='dark']) .axisOn {
+  background: var(--ifm-color-primary-darkest);
+}
+
+.axis:focus-visible,
+.axisOn:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.axisOn {
+  background: var(--ifm-color-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* THE KEY ROW, quieter (polish round 4). Under the bar it is the secondary
+   set — how the board is grouped, how its tiles are drawn, where to jump,
+   what a bigger tile means — so it reads one step down from the search: the
+   labels in muted 13.6px, the segmented buttons at that size and a little
+   tighter, the key line at 12px. Every control is still here, still a
+   pressed-state button, 44px tall on touch (pointer: coarse, below). At 1440
+   it is one line where it was two. */
+/* The two labels and the two button groups read alike at every width. */
+.axisLabel,
+.mapShow > [aria-hidden='true'] {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.axis,
+.axisOn,
+.mapShow button {
+  font-size: var(--hub-text-sm);
+}
+
+@media (min-width: 701px) {
+  .keyRow {
+    gap: 0.4rem 1rem;
+  }
+
+  /* 25px tall on a fine pointer: over the 24px floor of WCAG 2.5.8. */
+  .axis,
+  .axisOn,
+  .mapShow button {
+    padding: 0.25rem 0.55rem;
+  }
+
+  .mapShow > [data-map-show-cost],
+  .keyNote {
+    font-size: var(--hub-text-xs);
+  }
+
+  /* The key is a legend, not a control (round 4 review, fix 5): on the
+     buttons' line its swatch, 26 by 18px with a bright edge, read as a
+     switch in dark mode. The swatch is now a tile's shape at the text's
+     height, 18 by 14px, and (below) a hairline sets the key apart. */
+  .keySwatch {
+    width: 18px;
+    height: 14px;
+  }
+}
+
+/* The hairline before the key, from 1440px, where the key shares the buttons' line (below it the key wraps to a right-aligned line of its own, where a rule before it would separate nothing). The rule and the smaller swatch
+   together are about the old swatch's width, so the wrap point does not
+   move. */
+@media (min-width: 1440px) {
+  .keyNote {
+    padding-inline-start: 0.65rem;
+    border-left: 1px solid var(--hub-border);
+  }
+}
+
+/* On a phone the chips are ONE row that scrolls sideways (2026-09-24). They
+   used to stack eleven deep (342px at 360) and then fold behind "N more ways
+   in" after mount, which shifted the layout. The row bleeds to the screen
+   edge so the cut-off chip says there is more. "Browse by" wraps instead, as
+   /people's does: its four buttons fit the line under the label, where the
+   scrolling row cut the last of them, Language, at the screen's edge
+   (visual judge D3). The Show switch takes the line under it, and the key
+   line is in "About this map". */
+@media (max-width: 700px) {
+  .routes {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--hub-gutter));
+    padding: 0 var(--hub-gutter) 4px;
+    overflow-x: auto;
+    /* A chip brought into view on focus stops clear of the fade below, its
+       focus ring whole (inspect3 review, fix 4). */
+    scroll-padding-inline: 3rem;
+    scrollbar-width: none;
+    /* ROUND 2 (SITE-REVIEW item 13, convention 8): the row SAYS it goes on.
+       It was cut mid-word at the screen's edge ("code wit…") with nothing to
+       show there was more. A fade over its last 3rem, with the next chip
+       half under it; once scrolled, a fade at the start too; at the end,
+       none (data-scrolled, set by the row's own scroll handler). The fade is
+       a mask, so it takes whatever the ground is, in both themes. */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+  }
+
+  .routes[data-scrolled='middle'] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 3rem), transparent);
+  }
+
+  .routes[data-scrolled='end'] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 2rem);
+    mask-image: linear-gradient(to right, transparent, #000 2rem);
+  }
+
+  .routes > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .axisRow > * {
+    white-space: nowrap;
+  }
+
+  .keyRow {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .keyNote {
+    display: none;
+  }
+
+  .mapShow {
+    margin-top: 0.35rem;
+  }
+}
+
+
+.empty {
+  max-width: 52rem;
+  padding: 1rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+}
+
+/* --------------------------------------------------------------- the board */
+
+/* The tiles, bands and sub-headings are the maps' shared family
+   (src/components/MapTile/styles.module.css); this file sets only what is
+   particular to /learning: where the board sits, the language tail, and the
+   card's chrome. */
+.board {
+  display: grid;
+  /* minmax(0, 1fr), not 1fr: a bare 1fr takes the widest group's min-content
+     width as its minimum, and on the Language axis a nowrap tail row once
+     grew the board past a 360px screen (17px of sideways scroll). */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+  /* The Resources pillar's own accent and monogram pair, measured in
+     landscape.module.css — every row here is a Resources row. */
+  --map-accent: var(--land-resources-accent);
+  --map-wash: var(--land-resources-wash);
+  --map-ink: var(--land-resources-ink);
+}
+
+.group {
+  min-width: 0;
+}
+
+/* While a search or filter is on, the browser may skip layout and paint for
+   closed rows off screen, as /landscape does for all of its tiles. Only then:
+   the first character typed opens every phone fold and draws a summary line
+   under up to 1,575 names at once, which measured 1.0 s of layout at 4x CPU
+   on a 390px phone (2026-09-24) and 0.05 s with this rule. Not on the
+   unfiltered board, where the fold already keeps a phone's rows few, and
+   where every role query over 1,575 skipped rows made the browser tests forty
+   times slower. Never for an open row: its card overflows the cell, and paint
+   containment would clip it and the :target outline a deep link draws. */
+@supports selector(li:has(> details[open])) {
+  .board[data-filtering] [data-map-fold-scope] > ul > li:not(:has(> details[open])) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 64px;
+  }
+}
+
+/* The 'Jump to:' links land on these headings, and #lroute- anchors on the
+   route headings. With no margin of their own they took the theme's 92px and
+   sat under a sticky bar that reaches 184px at 1440 (measured 2026-09-23). */
+.group h2,
+.group h3 {
+  scroll-margin-top: var(--learning-bar-clearance, 12.5rem);
+}
+
+.route {
+  min-width: 0;
+}
+
+/* The row's own <details>. A #learn-<id> arrival lands the tile at the top of
+   the scrollport under the sticky filter bar unless it clears the bar; the
+   theme pads for the navbar only. Same fix /people carries, with the bar's
+   measured height as the fallback. */
+.tile {
+  min-width: 0;
+  scroll-margin-top: var(--learning-bar-clearance, 12.5rem);
+}
+
+/* ...and the same value again for :target, which is not redundant: Docusaurus
+   ships `:target { scroll-margin-top: ... + 2rem }` at the same specificity,
+   and which one wins would be decided by bundle order. (0,2,0) settles it. */
+.tile:target {
+  scroll-margin-top: var(--learning-bar-clearance, 12.5rem);
+}
+
+.tile:target > summary {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------- the language tail */
+
+/* Browsing by Language, the languages with one or two rows each share one
+   group at the end of the board (foldLanguageTail). Inside it a language is a
+   ROW — its label in a fixed cell on the left, its tiles beside it — not a
+   group of its own, because a group with one tile in it is a heading, a tile
+   and a strip of empty grid. */
+.tailRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+.tailRow > :last-child {
+  flex: 1 1 17rem;
+  min-width: 0;
+}
+
+.tailLabel {
+  flex: 0 0 11rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ifm-font-color-base);
+}
+
+.tailLink {
+  color: inherit;
+  /* An ellipsis, never a clipped or reflowed word: labels stay on one line so
+     a right-to-left name inside a left-to-right row keeps its shape. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.tailLink:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+}
+
+.tailCount {
+  flex: 0 0 auto;
+  font-size: var(--hub-text-xs);
+  font-variant-numeric: tabular-nums;
+  padding: 0 0.4rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  color: var(--hub-muted-text);
+  background: var(--hub-page-bg);
+}
+
+@media (max-width: 600px) {
+  /* Label above its tiles on a phone: 11rem beside a tile does not fit. */
+  .tailLabel {
+    flex: 1 1 100%;
+  }
+}
+
+
+/* ---------------------------------------------------------------- the card */
+
+/* The SAME quick card the Landscape and /people open, with the same values, so
+   the three maps behave and read alike. Until 2026-09-15 this page's card was
+   the odd one out: `border-top` and nothing else — no border, no radius, no
+   background, no shadow, no measure — expanding in flow across the full grid
+   width. Measured at 1440px: 1406px wide here against 368px on /people for the
+   identical action.
+
+   The chrome lives on .card rather than on .cardFloat, which is what makes the
+   no-JS card look like a card too. */
+.card {
+  position: static;
+  z-index: 40;
+  margin-top: 0.25rem;
+  box-sizing: border-box;
+  max-width: 42rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-page-bg);
+  box-shadow: var(--hub-shadow-rest);
+  font-size: var(--hub-text-sm);
+  line-height: 1.45;
+  /* Long unbroken tokens (URLs in names) must wrap, not widen the row. */
+  overflow-wrap: anywhere;
+}
+
+/* The scripted overlay. Placement is measured when the card opens and again on
+   resize — never on scroll: a scroll-driven measure loop restyles the card
+   from inside a compositor-driven event and kills the renderer. */
+.cardFloat {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: auto;
+  left: 0;
+  margin-top: 0;
+  width: 23rem;
+  max-width: calc(100vw - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+/* Flipped when the card would otherwise run off the bottom of the viewport. */
+.cardAbove {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+/* When the card still cannot fit — a very short window — it scrolls. Say so,
+   rather than letting the last line end mid-sentence against a hard edge. */
+.cardFloat::after {
+  content: '';
+  position: sticky;
+  bottom: -0.7rem;
+  display: block;
+  height: 1.4rem;
+  margin: -1.4rem -0.9rem -0.7rem;
+  background: linear-gradient(to top, var(--hub-page-bg), transparent);
+  pointer-events: none;
+}
+
+.card:focus {
+  outline: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* "Jump to a kind": a link-colored summary in the key row; opened, its
+   links take the row's next line. Two lines of thirteen links above the board
+   cost the first entry 58px at 1440 (2026-10-16). */
+.jump {
+  font-size: var(--hub-text-sm);
+}
+
+.jump > summary {
+  min-height: 32px;
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.jump > summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.jump[open] {
+  flex-basis: 100%;
+}
+
+.jumpLine {
+  margin: 0;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+  line-height: 1.7;
+}
+
+/* Not on a phone: twelve links wrapped to 208px at 360 and put the first tile
+   at 1,159px, past the ceiling in tests/e2e/mobile.spec.ts (measured
+   2026-09-23). The Kind of material filter does the same job there. */
+@media (max-width: 576px) {
+  .jump {
+    display: none;
+  }
+}
+
+/* Touch devices get 44px targets, as /landscape already does. */
+@media (pointer: coarse) {
+  .routeChip,
+  .routeChipOn,
+  .axis,
+  .axisOn {
+    min-height: 44px;
+  }
+
+  .jump > summary {
+    min-height: 44px;
+    line-height: 44px;
+  }
+}
+
+/* The maintenance date, last and quiet, in the same words and the same place
+   /people uses at the foot of its evidence. */
+.checked {
+  margin: 0.4rem 0 0;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+}
+
+/* A dated row's date, on the warning surface the Landscape card gives the
+   same line, and in body ink: it is the fact a reader planning around the
+   window needs before the Open button. */
+.cardLifecycle {
+  margin: 0.4rem 0;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-warning-surface);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-text-sm);
+}
+
+/* "By <person>" and "About: <tool>" — the derived relationship lines. Quiet
+   like the kind line above them; the links inside are prose links and so are
+   underlined by the card rule below, never colour-only. */
+.cardRelation {
+  margin: 0.3rem 0 0;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+}
+
+.cardSummary {
+  margin: 0.4rem 0;
+  max-width: 62rem;
+  font-size: var(--hub-text-md);
+}
+
+.chipLink {
+  display: inline-block;
+  padding: 0.08rem 0.4rem;
+  font-size: var(--hub-text-xs);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-pill);
+  color: var(--hub-muted-text);
+  text-decoration: none;
+}
+
+.chipLink:hover,
+.chipLink:focus-visible {
+  color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+/* A row of chips, not a sentence of them: the interpuncts that separated these
+   were there because they were bare text links, and a pill does its own
+   separating. Same shape as /people's topic row. */
+.cardTopics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--hub-text-xs);
+  color: var(--hub-muted-text);
+}
+
+/* Prose links inside a card are underlined; the chips and the action buttons
+   that only look like links are not, so the two cannot be confused. :where()
+   keeps this at (0,1,1), so the shared card's button rule (0,2,0) wins. */
+.card a:where(:not(.chipLink)) {
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- the feet */
+
+.footerNav {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hub-border);
+  max-width: 52rem;
+}
+
+.footerHead {
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+
+.noscriptNote {
+  margin: 0.5rem 0 0;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+}
+
+/* One line about a ?kind= link that named no shelf, live or retired
+   (src/lib/shelfAliases.ts). Quiet, like the order note: it explains the
+   board, it is not an error the reader made. */
+.kindNotice {
+  max-width: 52rem;
+  margin: 0 0 0.5rem;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+}
+
+
+/* ------------------------------------------------------------ journeys */
+/* The guided layer above the catalogue (2026-10-26): the full path as a
+   timeline that forks into the five directions, then each topic's levels.
+   The drawing itself is src/components/LearningJourneys; this is the page's
+   frame around it. */
+
+.journeys {
+  margin: var(--hub-space-5) 0 0;
+}
+
+/* A link that asked for the catalogue folds the journeys (learning.tsx,
+   journeysFolded). The inline script marks <html> before the first paint;
+   React clears the mark once it has the same answer. */
+:global(html[data-learning-arrival]) .journeys {
+  display: none;
+}
+
+.journeysFolded {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-height: 32px;
+  margin: 0;
+  font-size: var(--hub-text-sm);
+  color: var(--hub-muted-text);
+}
+
+.journeysFolded[hidden] {
+  display: none;
+}
+
+:global(html[data-learning-arrival]) .journeysFolded[hidden] {
+  display: flex;
+}
+
+.journeysShow {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-color-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.journeysShow:hover {
+  text-decoration: underline;
+}
+
+.journeysShow:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.journey {
+  padding: 1.5rem 0 2.25rem;
+  border-top: 1px solid var(--hub-border);
+}
+
+/* The first journey follows the header's own hairline (round 2): a second
+   rule a few pixels under it drew two lines where one ends the header. */
+.journeys > .journey:first-child {
+  padding-top: var(--hub-space-2);
+  border-top: 0;
+}
+
+.journeyHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.journeyIntro {
+  flex: 1 1 32rem;
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0 0 0.2rem;
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  color: var(--land-resources-ink);
+}
+
+.journeyTitle {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.journeyTitle:focus {
+  outline: none;
+}
+
+.journeyTitle:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.journeyLead {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--hub-muted-text);
+}
+
+/* The full path: the timeline and its "About this path" sidebar, as a
+   repository page lays out its files and its About (refinement 2026-10-26:
+   the timeline used about 1,150px of 1,408 and left a 260px band under a lone
+   button). On a phone the sidebar comes first, so the action is on screen. */
+.pathLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.pathMain {
+  min-width: 0;
+}
+
+@media (min-width: 997px) {
+  .pathLayout {
+    grid-template-columns: minmax(0, 1fr) 18.5rem;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .pathLayout > aside {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: calc(var(--ifm-navbar-height) + 1.25rem);
+  }
+
+  .pathMain {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+/* The catalogue's own heading: where the journeys hand over to the list. */
+.browseHead {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hub-border);
+  margin-bottom: 0.9rem;
+}
+
+:global(html[data-learning-arrival]) .browseHead,
+.main[data-journeys-folded] .browseHead {
+  border-top: 0;
+  padding-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+/* Folded, the header hands straight over to the catalogue's heading. */
+:global(html[data-learning-arrival]) .header,
+.main[data-journeys-folded] .header {
+  margin-bottom: 0.25rem;
+}
+
+/* And on a phone, folded, the header is the title and its one line of
+   actions: the reader came for the catalogue their link named, so the lead
+   that introduces the map waits (it is back the moment they choose "New
+   here? Show where to start"). With the site's page title (30px) and the
+   lead it measured 729px to the first tile on a 390x844 phone; this keeps it
+   on the first screen, under 640 (round 2). */
+@media (max-width: 700px) {
+  :global(html[data-learning-arrival]) .header h1 + p,
+  .main[data-journeys-folded] .header h1 + p {
+    display: none;
+  }
+
+  :global(html[data-learning-arrival]) .header,
+  .main[data-journeys-folded] .header {
+    padding-bottom: var(--hub-space-2);
+  }
+}
+
+.browseTitle {
+  margin: 0 0 0.2rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.browseTitle:focus {
+  outline: none;
+}
+
+.browseTitle:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.browseLead {
+  margin: 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+}
+
+/* Folded, the catalogue is what the reader asked for: its lead line adds
+   nothing the status and the "Showing" trail do not already say. */
+:global(html[data-learning-arrival]) .browseLead,
+.main[data-journeys-folded] .browseLead {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .journeys {
+    margin-top: 1.25rem;
+  }
+
+  .journeysFoldedNote {
+    display: none;
+  }
+
+  .journeyTitle,
+  .browseTitle {
+    font-size: 1.3rem;
+  }
+}
+
+/* The overview's one line of a kind's questions (2026-11-04): links that open
+   the kind by task, each with its count, in the band's quiet register. */
+.taskLine {
+  margin: var(--hub-space-2) 0 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  line-height: 1.7;
+}
+
+.taskLineLabel {
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+}
+
+.taskCount {
+  color: var(--hub-muted-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Where a task link lands without scripting: the top of its kind's list. */
+.routeAnchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 4rem);
+}
+
+@media (max-width: 700px) {
+  .taskLine a {
+    display: inline-block;
+    min-height: 32px;
+    padding-block: 4px;
+  }
+
+  /* One question per line on a phone: no dangling separators. */
+  .taskSep {
+    display: none;
+  }
+
+  .taskLineLabel,
+  .taskCount {
+    display: inline;
+  }
+
+  .taskCount::after {
+    content: '';
+    display: block;
+  }
+}

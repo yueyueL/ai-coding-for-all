@@ -1,0 +1,3575 @@
+{
+  "key": "official-docs",
+  "label": "Official docs & quick references",
+  "group": "reference-evidence",
+  "intents": {
+    "note": "The maintainer’s own documentation, grouped by what you are doing when you open it.",
+    "restLabel": "Other official documentation",
+    "groups": [
+      {
+        "key": "ai-tool-docs",
+        "question": "How does the AI tool or model API I use behave?",
+        "hint": "The maker’s own docs for coding assistants, model APIs and agent frameworks. Every tool card on the Landscape also links its documentation.",
+        "match": {
+          "track": [
+            "official-product-docs"
+          ]
+        },
+        "starts": [
+          "github-copilot-docs",
+          "claude-platform-docs",
+          "gemini-api-docs"
+        ]
+      },
+      {
+        "key": "agent-permissions",
+        "question": "What can this agent do on my machine, and how do I limit it?",
+        "hint": "Permission, sandbox and security pages for coding agents. Read one before you let an agent run commands.",
+        "match": {
+          "track": [
+            "tool-permissions-and-security-docs"
+          ]
+        },
+        "starts": [
+          "anthropic-claude-code-security",
+          "openai-codex-sandboxing-docs",
+          "github-copilot-cloud-agent-risks"
+        ]
+      },
+      {
+        "key": "language-platform-docs",
+        "question": "The docs for the language, database or platform I am coding in",
+        "hint": "The upstream manual, with its version selector. Prefer it to a summary when behavior depends on the version.",
+        "match": {
+          "track": [
+            "language-and-platform-docs"
+          ]
+        },
+        "starts": [
+          "python-docs",
+          "nodejs-docs",
+          "github-docs"
+        ]
+      },
+      {
+        "key": "look-it-up",
+        "question": "Look one fact up mid-task",
+        "hint": "Lookup references, glossaries and cheat sheets: find the answer, close the tab.",
+        "match": {
+          "track": [
+            "lookup-references"
+          ]
+        },
+        "starts": [
+          "mdn",
+          "devdocs",
+          "pro-git"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "claude-platform-docs",
+      "name": "Claude Platform Docs",
+      "homepage": "https://platform.claude.com/docs/en/home",
+      "summary": "Anthropic's Claude developer docs: Messages, Managed Agents, models, SDKs, prompting, tools, evaluation, administration, API references, and release notes.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://platform.claude.com/docs/en/home",
+        "checked": "2026-08-07"
+      },
+      "links": {
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "changelog": "https://platform.claude.com/docs/en/release-notes/overview",
+        "privacy": "https://platform.claude.com/docs/en/manage-claude/data-residency"
+      },
+      "linksChecked": "2026-08-07",
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "about": [
+        "claude-model"
+      ],
+      "sharesDomainWith": [
+        "/docs/opportunities/model-apis/anthropic-api",
+        "map-only:claude-model",
+        "map-only:claude-prompting-best-practices"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read the public documentation without an account; examples and Claude Platform features can require an account, API key, packages, local compute, or third-party services.",
+          "url": "https://platform.claude.com/docs/en/home",
+          "checked": "2026-08-07"
+        },
+        {
+          "kind": "benefit",
+          "value": "A lifecycle-oriented catalog spanning first calls, Messages and Managed Agents, models, prompting, tools, evaluation, administration, operations, API references, SDKs, courses, cookbooks, quickstarts, and release notes.",
+          "url": "https://platform.claude.com/docs/en/home",
+          "checked": "2026-08-07"
+        },
+        {
+          "kind": "commitment",
+          "value": "Model availability, beta headers, prices, deprecations, geographic controls, and cloud-partner behavior change; verify the current pricing and release-note pages before implementation.",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview",
+          "checked": "2026-08-07"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "languageCodes": [
+        "en",
+        "ja",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "es",
+        "pt-BR",
+        "fr",
+        "de",
+        "it",
+        "id",
+        "ru"
+      ],
+      "languageEvidence": {
+        "url": "https://platform.claude.com/docs/ja/home",
+        "checked": "2026-11-11"
+      },
+      "track": "official-product-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "cursor-docs",
+      "name": "Cursor Docs",
+      "homepage": "https://cursor.com/docs",
+      "summary": "Official documentation for the Cursor editor, covering Agent mode, Rules, Skills, MCP servers, the CLI, models, and Teams and Enterprise setup.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://cursor.com/docs",
+        "checked": "2026-07-29"
+      },
+      "links": {
+        "pricing": "https://cursor.com/pricing",
+        "community": "https://forum.cursor.com",
+        "changelog": "https://cursor.com/changelog",
+        "security": "https://cursor.com/docs/agent/security/run-modes"
+      },
+      "linksChecked": "2026-07-29",
+      "sharesDomainWith": [
+        "/docs/tools/editors/cursor",
+        "map-only:cursor-cli",
+        "map-only:cursor-learn",
+        "map-only:cursor-ambassadors",
+        "map-only:cursor-campus-leads",
+        "map-only:cursor-hackathon-workshop-support",
+        "map-only:cursor-agent-best-practices"
+      ],
+      "topics": [
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "skills": [
+        "collaborating-with-ai-and-humans"
+      ],
+      "about": [
+        "cursor"
+      ],
+      "track": "official-product-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "gemini-api-docs",
+      "name": "Gemini API docs",
+      "homepage": "https://ai.google.dev/gemini-api/docs",
+      "summary": "Google's public Gemini developer reference for models, agents, tools, pricing and lifecycle, with a Docs MCP server and coding-agent skills.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://ai.google.dev/gemini-api/docs",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "pricing": "https://ai.google.dev/gemini-api/docs/pricing",
+        "changelog": "https://ai.google.dev/gemini-api/docs/changelog",
+        "community": "https://discuss.ai.google.dev/c/gemini-api/"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "about": [
+        "gemini-model"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "sharesDomainWith": "map-only:gemini-academic-program",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read the public documentation. Running examples requires a Google account and API key; Google AI Studio and Gemini API require users to be 18 or older and located in a supported country or territory.",
+          "url": "https://ai.google.dev/gemini-api/docs/available-regions",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "benefit",
+          "value": "Official guides and references cover current Gemini, image, video and robotics models, Interactions API, agents, tools, Live API, files, safety, billing and migration. A public Docs MCP server and three installable skills keep coding agents current.",
+          "url": "https://ai.google.dev/gemini-api/docs/coding-agents",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "application",
+          "value": "Read pages directly, connect a compatible coding assistant to the public Gemini Docs MCP server, or install the documented Gemini API, Live API or Interactions API skill. Create an AI Studio key only to call models.",
+          "url": "https://ai.google.dev/gemini-api/docs/coding-agents",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Examples assume basic Python, JavaScript or REST development. API calls need an appropriate SDK or HTTP client and protected key; model, tool, quota, region and billing support must be checked for each use case.",
+          "url": "https://ai.google.dev/gemini-api/docs",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "region",
+          "value": "Documentation is public worldwide, but AI Studio and Gemini API are limited to Google's current supported-country list and 18-plus accounts. Enterprise Agent Platform is the documented alternative outside that list.",
+          "url": "https://ai.google.dev/gemini-api/docs/available-regions",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "deadline",
+          "value": "The reference is standing and versioned. Preview models and agents can change or retire; LearnLM is no longer a separate AI Studio listing because its capabilities were integrated into Gemini 2.5 and later.",
+          "url": "https://ai.google.dev/gemini-api/docs/learnlm",
+          "checked": "2026-08-08"
+        }
+      ],
+      "track": "official-product-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "github-copilot-docs",
+      "name": "GitHub Copilot documentation",
+      "homepage": "https://docs.github.com/en/copilot",
+      "summary": "GitHub's official Copilot documentation covering setup, usage, customization, administration, billing, and plan reference.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://docs.github.com/en/copilot",
+        "checked": "2026-10-16"
+      },
+      "links": {
+        "pricing": "https://docs.github.com/en/copilot/get-started/plans"
+      },
+      "linksChecked": "2026-10-16",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read the documentation; using Copilot features requires a GitHub account and an eligible individual plan or organization-assigned license.",
+          "url": "https://docs.github.com/en/copilot",
+          "checked": "2026-08-05"
+        },
+        {
+          "kind": "benefit",
+          "value": "Public documentation covers setup, plans, agents, customization, administration, billing, tutorials, CLI and SDK use. Article counts and product navigation change as the service evolves.",
+          "url": "https://docs.github.com/en/copilot",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "region",
+          "value": "English plus Spanish, Japanese, Brazilian Portuguese, Simplified Chinese, Russian, French, Korean and German editions. Each translated edition says parts may be machine- or AI-translated, and some headings, links and example prompts stay in English.",
+          "url": "https://docs.github.com/pt/copilot",
+          "checked": "2026-10-16"
+        }
+      ],
+      "scope": "single",
+      "level": "intermediate",
+      "languageCodes": [
+        "en",
+        "es",
+        "ja",
+        "pt-BR",
+        "zh-Hans",
+        "ru",
+        "fr",
+        "ko",
+        "de"
+      ],
+      "languageEvidence": {
+        "url": "https://docs.github.com/pt/copilot",
+        "checked": "2026-10-16"
+      },
+      "sharesDomainWith": [
+        "/docs/learn/documentation/github-actions-docs",
+        "/docs/learn/documentation/github-docs",
+        "/docs/learn/external-guides/copilot-best-practices",
+        "/docs/opportunities/cloud-compute/github-codespaces",
+        "/docs/tools/quality/dependabot",
+        "/docs/tools/terminal-agents/github-copilot-cli",
+        "map-only:copilot-cloud-agent"
+      ],
+      "track": "official-product-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "hugging-face-docs",
+      "name": "Hugging Face Documentation",
+      "homepage": "https://huggingface.co/docs",
+      "summary": "Public guides and API references for the Hub, inference, deployment, core ML libraries, training, agents and collaboration tools.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://huggingface.co/docs",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "pricing": "https://huggingface.co/pricing",
+        "community": "https://discuss.huggingface.co/"
+      },
+      "linksChecked": "2026-08-08",
+      "sharesDomainWith": [
+        "/docs/opportunities/funding-grants/hugging-face-community-gpu-grants",
+        "/docs/tools/hosting-deployment/hugging-face-spaces",
+        "map-only:hugging-face-hub",
+        "map-only:hugging-face-inference-providers",
+        "map-only:hugging-face-zerogpu",
+        "map-only:smolagents",
+        "map-only:transformers-js",
+        "map-only:hugging-face-hub-ollama-gguf"
+      ],
+      "topics": [
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "track": "official-product-docs",
+      "about": [
+        "transformers"
+      ],
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "langchain-docs",
+      "name": "LangChain Docs",
+      "homepage": "https://docs.langchain.com",
+      "summary": "Public, MIT-licensed documentation for LangChain's open-source frameworks and LangSmith platform across building, testing, deployment, and monitoring.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://docs.langchain.com",
+        "checked": "2026-08-07"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://docs.langchain.com/llms.txt",
+        "repository": "https://github.com/langchain-ai/docs",
+        "pricing": "https://www.langchain.com/pricing",
+        "community": "https://forum.langchain.com/",
+        "changelog": "https://changelog.langchain.com/"
+      },
+      "linksChecked": "2026-08-07",
+      "topics": [
+        "ai-agents",
+        "ai-evaluation",
+        "devops-deployment"
+      ],
+      "scope": "catalog",
+      "level": "intermediate",
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "about": [
+        "langchain",
+        "langsmith",
+        "langgraph"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The hub covers LangChain, LangGraph, Deep Agents and LangSmith across agent construction, datasets and evaluation, deployment, monitoring, self-hosting, Fleet, Engine, sandboxes and the LLM Gateway.",
+          "url": "https://docs.langchain.com/",
+          "checked": "2026-08-07"
+        },
+        {
+          "kind": "commitment",
+          "value": "Pages are publicly readable, expose Markdown representations and link an llms.txt inventory; the documentation source repository is active and MIT-licensed, with edit and issue routes on individual pages.",
+          "url": "https://github.com/langchain-ai/docs",
+          "checked": "2026-08-07"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Reading needs no account. Running examples can require Python or JavaScript packages, infrastructure, model-provider keys or a LangSmith account; self-hosting and managed services have separate prerequisites.",
+          "url": "https://docs.langchain.com/oss/python/langchain/overview",
+          "checked": "2026-08-07"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:langchain",
+        "map-only:langgraph",
+        "map-only:langsmith"
+      ],
+      "track": "official-product-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "meta-developer-docs-resources",
+      "name": "Llama Docs (Meta)",
+      "homepage": "https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats",
+      "summary": "Meta's Llama guide on its developer site: model cards and prompt formats, licenses, getting the weights, fine-tuning, quantization and deployment.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://dev.meta.ai/llama/",
+        "checked": "2026-10-22"
+      },
+      "links": {
+        "documentation": "https://github.com/meta-llama/llama-models/blob/main/README.md",
+        "repository": "https://github.com/meta-llama/llama-cookbook"
+      },
+      "linksChecked": "2026-08-08",
+      "sharesDomainWith": [
+        "map-only:muse-code",
+        "map-only:llama-model"
+      ],
+      "topics": [
+        "llm-foundations",
+        "prompt-engineering"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Covers Llama 4, Llama 3 and Llama 2 model cards and prompt formats (plus Code Llama, Llama Guard 1–4 and Prompt Guard), license and use-policy pages, and how-to guides on fine-tuning, prompting, quantization, distillation and validation.",
+          "url": "https://dev.meta.ai/llama/",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Its Getting the Models pages point to downloads through Hugging Face, Kaggle and partners; each Llama version has its own license and use policy. Running a model needs hardware sized to it.",
+          "url": "https://dev.meta.ai/llama/",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is self-directed reference material, not a course: no enrollment, instructor support, credential or fixed schedule is promised. Cookbook code is MIT-licensed, while model weights use version-specific Llama licenses.",
+          "url": "https://github.com/meta-llama/llama-cookbook",
+          "checked": "2026-08-08"
+        }
+      ],
+      "track": "official-product-docs",
+      "about": [
+        "llama-model"
+      ],
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "mistral-ai-documentation",
+      "name": "Mistral AI documentation",
+      "homepage": "https://docs.mistral.ai",
+      "summary": "Public English and French documentation for Mistral's models, API, agents, RAG, workflows, Vibe coding tools, administration, SDKs, and security advisories.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://docs.mistral.ai",
+        "checked": "2026-08-06"
+      },
+      "languageCodes": [
+        "en",
+        "fr"
+      ],
+      "languageEvidence": {
+        "url": "https://docs.mistral.ai/fr",
+        "checked": "2026-08-15"
+      },
+      "links": {
+        "community": "https://discord.gg/mistralai",
+        "changelog": "https://docs.mistral.ai/resources/changelogs",
+        "security": "https://docs.mistral.ai/resources/security-advisories"
+      },
+      "linksChecked": "2026-08-06",
+      "topics": [
+        "ai-agents",
+        "rag-and-data",
+        "ai-assisted-coding"
+      ],
+      "sharesDomainWith": [
+        "/docs/opportunities/model-apis/mistral",
+        "map-only:mistral-ai-ambassador-program"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The site combines product and model references, generated API endpoints, SDK links, security advisories, migration and limitation notes, cookbooks, and role-based quickstarts for Vibe Work, Vibe Code, Studio, API and Admin tasks.",
+          "url": "https://docs.mistral.ai/",
+          "checked": "2026-08-06"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read the English or French documentation without signing in. Running examples can require a Mistral account, API key, product installation, local compute or third-party services under their separate terms.",
+          "url": "https://docs.mistral.ai/fr",
+          "checked": "2026-08-06"
+        },
+        {
+          "kind": "commitment",
+          "value": "The homepage's task-oriented quickstarts are estimated at 5–15 minutes each. They are individual walkthroughs rather than a sequential course, credential or promise that a production integration takes that long.",
+          "url": "https://docs.mistral.ai/",
+          "checked": "2026-08-06"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The API-key quickstart requires a Mistral account and teaches key creation, expiry, access scope, one-time copying and secure storage. Other guides state product-specific setup and billing prerequisites.",
+          "url": "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key",
+          "checked": "2026-08-06"
+        }
+      ],
+      "track": "official-product-docs",
+      "about": [
+        "mistral-model",
+        "mistral-vibe",
+        "mistral-vibe-cli"
+      ],
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "ollama-docs",
+      "name": "Ollama docs",
+      "homepage": "https://docs.ollama.com/",
+      "summary": "Official documentation for Ollama’s MIT local model runtime, APIs and libraries, plus its separate account-based cloud-model service.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://docs.ollama.com/",
+        "checked": "2026-11-11"
+      },
+      "sharesDomainWith": [
+        "/docs/tools/local-models/ollama",
+        "/docs/tools/local-models/choosing-an-open-coding-model",
+        "map-only:ollama-cloud-free-plan"
+      ],
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "The runtime releases frequently, while cloud plans, quotas and models can change or be retired independently.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/ollama/ollama/releases",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "repository": "https://github.com/ollama/ollama",
+        "pricing": "https://ollama.com/pricing",
+        "privacy": "https://ollama.com/privacy",
+        "changelog": "https://github.com/ollama/ollama/releases"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment"
+      ],
+      "about": [
+        "ollama"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The MIT runtime and docs are public. Local use needs a supported macOS, Windows or Linux system; Cloud models need an ollama.com account or API key.",
+          "url": "https://docs.ollama.com/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install Ollama and pull a model for local use, or sign in and create an API key for cloud access. Every model retains its own licence and availability.",
+          "url": "https://docs.ollama.com/cloud",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "The docs cover local and cloud inference, APIs, Python and JavaScript clients, model configuration, tools, embeddings, platforms and troubleshooting.",
+          "url": "https://docs.ollama.com/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Local users supply compatible CPU/GPU, memory, disk and electricity and must secure any exposed API; Cloud users accept account, quota and billing terms.",
+          "url": "https://docs.ollama.com/faq",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Local prompts remain local; Cloud processes prompts and responses without storing or training on them, while account and usage metadata is collected.",
+          "url": "https://docs.ollama.com/faq",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Local releases are active. Cloud models can be deprecated with advance notice, and cloud retirement does not remove locally installed models.",
+          "url": "https://docs.ollama.com/cloud",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "Cloud hosting is mostly in the United States and may route through Europe or Singapore; the provider publishes no blanket worldwide-availability guarantee.",
+          "url": "https://ollama.com/pricing",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "official-product-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "openai-api-docs",
+      "name": "OpenAI API docs",
+      "homepage": "https://developers.openai.com/api/docs",
+      "summary": "OpenAI's official API documentation: guides and reference for models, Responses and Realtime APIs, tools, agents, and deployment.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://developers.openai.com/api/docs",
+        "checked": "2026-08-05"
+      },
+      "links": {
+        "pricing": "https://developers.openai.com/api/docs/pricing"
+      },
+      "linksChecked": "2026-08-05",
+      "topics": [
+        "ai-agents",
+        "llm-foundations"
+      ],
+      "scope": "single",
+      "level": "intermediate",
+      "sharesDomainWith": [
+        "map-only:gpt-model",
+        "map-only:openai-codex-meetups",
+        "/docs/opportunities/students/openai-codex-for-students",
+        "/docs/opportunities/funding-grants/openai-codex-for-open-source",
+        "/docs/opportunities/fellowships-mentorships/openai-codex-ambassadors",
+        "/docs/opportunities/competitions-hackathons/openai-hackathon-support",
+        "map-only:openai-agents-sdk",
+        "map-only:openai-cookbook-run-gpt-oss-locally-with-ollama",
+        "map-only:openai-building-agents-track"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Public guides and API reference cover models, the Responses and Realtime APIs, agents, tools, prompting, safety, production and administration. Pages have Markdown twins by appending .md, and the site publishes an llms.txt index.",
+          "url": "https://developers.openai.com/api/docs",
+          "checked": "2026-08-05"
+        }
+      ],
+      "track": "official-product-docs",
+      "about": [
+        "openai-agents-sdk"
+      ],
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "cohere-documentation",
+      "name": "Cohere Documentation",
+      "homepage": "https://docs.cohere.com",
+      "summary": "Official documentation for Cohere's platform and Command models, with guides, an API reference, release notes, LLMU, and cookbooks.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://docs.cohere.com",
+        "checked": "2026-08-05"
+      },
+      "links": {
+        "pricing": "https://cohere.com/pricing",
+        "changelog": "https://docs.cohere.com/changelog",
+        "community": "https://discord.com/invite/co-mmunity"
+      },
+      "linksChecked": "2026-08-05",
+      "sharesDomainWith": "map-only:command-model",
+      "topics": [
+        "llm-foundations",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read the public documentation; dashboard and API features require a Cohere account and service-specific terms.",
+          "url": "https://docs.cohere.com/",
+          "checked": "2026-08-05"
+        },
+        {
+          "kind": "benefit",
+          "value": "Guides, API references, release notes, model documentation, LLMU links and cookbooks for Cohere's platform.",
+          "url": "https://docs.cohere.com/",
+          "checked": "2026-08-05"
+        }
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "track": "official-product-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "vs-code-agents-docs",
+      "name": "VS Code agents docs",
+      "homepage": "https://code.visualstudio.com/docs/agents/overview",
+      "summary": "Official public docs and tutorials for VS Code agents, including permissions, review, custom instructions, skills, hooks, MCP, models, and the Copilot CLI.",
+      "cost": "free",
+      "added": "2026-07-30",
+      "costEvidence": {
+        "url": "https://code.visualstudio.com/docs/agents/overview",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "repository": "https://github.com/microsoft/vscode",
+        "community": "https://github.com/microsoft/vscode/issues",
+        "security": "https://code.visualstudio.com/docs/agents/run/security"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "ai-assisted-coding",
+        "mcp-and-tools",
+        "ai-agents"
+      ],
+      "about": [
+        "github-copilot",
+        "vs-code"
+      ],
+      "sharesDomainWith": [
+        "/docs/tools/editors/vs-code",
+        "map-only:vs-code-accessibility-docs",
+        "map-only:vscode-debugging-docs"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The documentation spans agent quickstarts and tutorials, local and cloud harnesses, tools, approvals, review and revert, sessions, security, custom instructions, skills, custom agents, MCP, hooks, plugins, prompt files and troubleshooting.",
+          "url": "https://code.visualstudio.com/docs/agents/overview",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Documentation is public. Enabling the built-in hosted AI features requires a GitHub account; an organization administrator can disable agents. The overview also documents bring-your-own-key and local offline model options.",
+          "url": "https://code.visualstudio.com/docs/agents/overview",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "application",
+          "value": "There is no course application or selection. GitHub sign-in enables hosted agents and eligible individuals can use Copilot Free with monthly limits. Microsoft accepts source contributions to the MIT-licensed Copilot Chat extension, while its hosted backend remains closed.",
+          "url": "https://code.visualstudio.com/docs/supporting/faq",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The five attached agent-customization lessons require VS Code Insiders plus the GitHub Copilot and Copilot Chat extensions configured and signed in. Product and account policies can differ for organization-managed users.",
+          "url": "https://code.visualstudio.com/learn/customizations/3-skills",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "The material combines a large reference catalog with example-led customization lessons. Microsoft publishes no common completion time, assessment, instructor feedback, certificate or academic credit.",
+          "url": "https://code.visualstudio.com/learn/customizations/1-why-customization-matter",
+          "checked": "2026-08-08"
+        }
+      ],
+      "track": "official-product-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "pytorch-tutorials",
+      "name": "PyTorch Tutorials",
+      "homepage": "https://docs.pytorch.org/tutorials/",
+      "summary": "Versioned catalog of full-length PyTorch tutorials and bite-size recipes, with downloadable notebooks, source files and optional external Colab launch links.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://docs.pytorch.org/tutorials/",
+        "checked": "2026-08-09"
+      },
+      "sharesDomainWith": "map-only:pytorch-learn-the-basics",
+      "openness": "open-source",
+      "license": "BSD-3-Clause",
+      "links": {
+        "documentation": "https://docs.pytorch.org/tutorials/recipes_index.html",
+        "repository": "https://github.com/pytorch/tutorials",
+        "community": "https://dev-discuss.pytorch.org/"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "machine-learning"
+      ],
+      "about": [
+        "pytorch"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may read and download without enrollment or a PyTorch account; no learner age or residence restriction is published. GitHub, forum, Colab and linked-service accounts and regional rules apply only when those routes are used.",
+          "url": "https://docs.pytorch.org/tutorials/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "application",
+          "value": "No application or selection process exists for the catalog. Start from any tutorial or recipe; GitHub pull requests require an account, CLA, testing and review, and are contributions rather than learner enrollment.",
+          "url": "https://github.com/pytorch/tutorials/blob/main/CONTRIBUTING.md",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "benefit",
+          "value": "Current 2.13.0+cu130 pages span beginner through advanced full-length tutorials and bite-size recipes, with downloadable notebooks, Python source, version metadata, author credits and optional Colab launch links.",
+          "url": "https://docs.pytorch.org/tutorials/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requirements are tutorial-specific and can include Python packages, downloaded data, storage, CPU, CUDA or other accelerators. Some pages cover beta APIs; Colab may lag the PyTorch release required by a tutorial.",
+          "url": "https://docs.pytorch.org/tutorials/beginner/colab.html",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "commitment",
+          "value": "Self-paced duration varies with each page. Tutorial source is BSD-3-Clause; external datasets, models, dependencies, trademarks, media and services retain separate terms. Broken, low-use or unsafe tutorials may be deprecated.",
+          "url": "https://github.com/pytorch/tutorials/blob/main/LICENSE",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing rolling catalog with no enrollment deadline. The rendered release is 2.13.0+cu130; individual pages carry separate created, updated and verified dates, and older pages may direct readers to newer material.",
+          "url": "https://docs.pytorch.org/tutorials/beginner/pytorch_with_examples.html",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "region",
+          "value": "Public English-language web and source access with no catalog country list. Package, dataset, hardware, GitHub, forum and Colab availability and terms remain service- and activity-specific.",
+          "url": "https://docs.pytorch.org/tutorials/",
+          "checked": "2026-08-09"
+        }
+      ],
+      "track": "official-product-docs",
+      "madeBy": "nonprofit"
+    },
+    {
+      "kind": "map-only",
+      "id": "anthropic-claude-code-screen-reader",
+      "name": "Anthropic: Use Claude Code with a screen reader",
+      "homepage": "https://code.claude.com/docs/en/accessibility",
+      "summary": "Anthropic's setup guide for Claude Code's opt-in screen reader mode, with the magnifier, reduced-motion, and colorblind theme settings.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://code.claude.com/docs/en/accessibility",
+        "checked": "2026-08-05"
+      },
+      "links": {
+        "documentation": "https://code.claude.com/docs/en/overview",
+        "community": "https://github.com/anthropics/claude-code/issues",
+        "pricing": "https://claude.com/pricing"
+      },
+      "linksChecked": "2026-08-05",
+      "topics": [
+        "coding-with-a-disability",
+        "ai-assisted-coding"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "sharesDomainWith": "/docs/learn/external-guides/claude-code-best-practices",
+      "skills": [
+        "accessibility"
+      ],
+      "about": [
+        "claude-code"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Screen-reader mode requires Claude Code 2.1.181 or later; later subfeatures on the page state their own higher minimum versions.",
+          "url": "https://code.claude.com/docs/en/accessibility",
+          "checked": "2026-08-05"
+        },
+        {
+          "kind": "application",
+          "value": "Enable it for one session with --ax-screen-reader, for a shell with CLAUDE_AX_SCREEN_READER=1, or persist axScreenReader in user settings.",
+          "url": "https://code.claude.com/docs/en/accessibility",
+          "checked": "2026-08-05"
+        },
+        {
+          "kind": "benefit",
+          "value": "The opt-in mode replaces visual terminal chrome and redraws with labeled linear text for VoiceOver and NVDA; separate settings cover magnifiers, reduced motion and daltonized themes.",
+          "url": "https://code.claude.com/docs/en/accessibility",
+          "checked": "2026-08-05"
+        },
+        {
+          "kind": "commitment",
+          "value": "Known limitations include no automatic screen-reader detection, incomplete announcement of some permission-mode changes, alternate-screen behavior for attached sessions and exit-only cost announcements.",
+          "url": "https://code.claude.com/docs/en/accessibility",
+          "checked": "2026-08-05"
+        }
+      ],
+      "track": "official-product-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "vs-code-accessibility-docs",
+      "name": "VS Code accessibility documentation",
+      "homepage": "https://code.visualstudio.com/docs/configure/accessibility/accessibility",
+      "summary": "Free official guides to VS Code screen readers, keyboard-only use, Accessible View, local dictation, terminals, debugging, and accessibility signals.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://code.visualstudio.com/docs/supporting/faq",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "documentation": "https://code.visualstudio.com/docs/configure/accessibility/voice",
+        "repository": "https://github.com/microsoft/vscode-docs",
+        "community": "https://github.com/microsoft/vscode/issues?q=is%3Aissue%20label%3Aaccessibility"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "coding-with-a-disability",
+        "ai-assisted-coding"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "sharesDomainWith": [
+        "/docs/tools/editors/vs-code",
+        "map-only:vs-code-agents-docs",
+        "map-only:vscode-debugging-docs"
+      ],
+      "skills": [
+        "accessibility"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The reference covers zoom and high-contrast themes, color-vision settings, keyboard and tab navigation, tested screen readers, screen-reader mode, Accessible View, terminal and debugger access, accessibility signals and hover behavior.",
+          "url": "https://code.visualstudio.com/docs/configure/accessibility/accessibility",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The documentation is public and requires no enrollment or sign-in. VS Code desktop supports current macOS, Windows and Linux versions; individual accessibility behavior and known issues vary by operating system and assistive technology.",
+          "url": "https://code.visualstudio.com/docs/configure/accessibility/accessibility",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Microsoft lists NVDA and JAWS on Windows, VoiceOver on macOS and Orca on Linux as tested screen readers. The page documents platform-specific commands and an explicit accessibilitySupport setting for screen-reader optimization.",
+          "url": "https://code.visualstudio.com/docs/configure/accessibility/accessibility",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a task-oriented reference rather than a sequenced course. It publishes no duration, assessment, instructor support, completion credential or academic credit.",
+          "url": "https://code.visualstudio.com/docs/configure/accessibility/accessibility",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "application",
+          "value": "No application is required. Users configure the documented settings and commands directly; Microsoft links a public accessibility-issue list for current limitations and reports.",
+          "url": "https://code.visualstudio.com/docs/configure/accessibility/accessibility",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "region",
+          "value": "Experimental on-device dictation runs on Windows x64 and Arm64, Apple-silicon macOS, and Linux x64 and Arm64 with glibc 2.34 or later; elsewhere, use the VS Code Speech extension. Hosted Voice Mode needs an individual Copilot plan, not Business or Enterprise.",
+          "url": "https://code.visualstudio.com/docs/configure/accessibility/voice",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "official-product-docs",
+      "about": [
+        "vs-code"
+      ],
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "openai-model-spec",
+      "name": "OpenAI Model Spec",
+      "homepage": "https://model-spec.openai.com/",
+      "summary": "OpenAI's specification of how its GPT and API models are meant to behave, including the platform, developer and user chain of command.",
+      "cost": "free",
+      "added": "2026-09-07",
+      "costEvidence": {
+        "url": "https://model-spec.openai.com/",
+        "checked": "2026-09-07"
+      },
+      "links": {
+        "documentation": "https://model-spec.openai.com/2026-08-18.html"
+      },
+      "linksChecked": "2026-09-07",
+      "topics": [
+        "ai-safety-security",
+        "prompt-engineering",
+        "llm-foundations"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "track": "official-product-docs",
+      "skills": [
+        "prompting-and-context",
+        "designing-ai-boundaries"
+      ],
+      "about": [
+        "gpt-model"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Readable in a browser with no account or payment, and released under Creative Commons CC0 1.0.",
+          "url": "https://model-spec.openai.com/2026-08-18.html",
+          "checked": "2026-09-07"
+        },
+        {
+          "kind": "benefit",
+          "value": "States the instruction hierarchy a developer's system prompt sits inside — platform, then developer, then user — which is the document to read when a model appears to ignore an instruction.",
+          "url": "https://model-spec.openai.com/2026-08-18.html",
+          "checked": "2026-09-07"
+        },
+        {
+          "kind": "commitment",
+          "value": "Versioned by date, not by number: the root URL redirects to a dated file, 2026-08-18.html at the time of checking, so a citation should name the date it read.",
+          "url": "https://model-spec.openai.com/",
+          "checked": "2026-09-07"
+        }
+      ],
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "anthropic-claude-code-security",
+      "name": "Claude Code security documentation",
+      "homepage": "https://code.claude.com/docs/en/security",
+      "summary": "Anthropic's security page for Claude Code, covering its permission model, bash sandboxing, prompt-injection safeguards and MCP trust rules.",
+      "cost": "free",
+      "added": "2026-09-08",
+      "costEvidence": {
+        "url": "https://code.claude.com/docs/en/security",
+        "checked": "2026-09-08"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://code.claude.com/docs/en/sandboxing",
+        "security": "https://code.claude.com/docs/en/security",
+        "repository": "https://github.com/anthropics/claude-code"
+      },
+      "linksChecked": "2026-09-08",
+      "sharesDomainWith": [
+        "map-only:anthropic-claude-code-screen-reader",
+        "map-only:claude-agent-sdk",
+        "/docs/learn/external-guides/claude-code-best-practices"
+      ],
+      "topics": [
+        "ai-safety-security",
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "skills": [
+        "designing-ai-boundaries",
+        "ai-assisted-code-review"
+      ],
+      "about": [
+        "claude-code"
+      ],
+      "track": "tool-permissions-and-security-docs",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Explains mode-dependent permissions: Auto mode uses a classifier to review actions; Manual mode prompts for sensitive operations. Sandbox filesystem/network rules provide a separate enforced boundary.",
+          "url": "https://code.claude.com/docs/en/security",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Interactive sessions ask for workspace trust and project MCP approval, while -p sessions show neither prompt. WebFetch usually returns a separate model’s answer rather than the raw page.",
+          "url": "https://code.claude.com/docs/en/security",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "application",
+          "value": "The bash sandbox is built into Claude Code and runs on macOS, Linux and WSL2; native Windows is not supported. Run /sandbox to define the filesystem and network boundary the operating system then enforces.",
+          "url": "https://code.claude.com/docs/en/sandboxing",
+          "checked": "2026-09-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "The page's own warning states that \"no system is completely immune to all attacks\", and lists working practices: review commands before approval, avoid piping untrusted content to Claude, and run tool calls in a VM when touching external web services.",
+          "url": "https://code.claude.com/docs/en/security",
+          "checked": "2026-09-08"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Readable without an account. Anthropic reviews connectors against listing criteria before adding them to its directory but states it \"does not security-audit or manage any MCP server\".",
+          "url": "https://code.claude.com/docs/en/security",
+          "checked": "2026-09-08"
+        }
+      ],
+      "madeBy": "product-company",
+      "landmark": "Covers permissions, the /sandbox boundary on macOS, Linux and WSL2, and practices for attacks it says no system fully stops.",
+      "recommendedFor": "Deciding what a coding agent may run on your machine before you let it",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "claude-code-hooks-reference",
+      "name": "Claude Code hooks reference",
+      "homepage": "https://code.claude.com/docs/en/hooks",
+      "summary": "Anthropic's reference for the hook events Claude Code fires, including the PreToolUse decision that returns allow, deny, ask or defer before a tool call runs.",
+      "cost": "free",
+      "added": "2026-09-15",
+      "costEvidence": {
+        "url": "https://code.claude.com/docs/en/hooks",
+        "checked": "2026-09-15"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "Vendor documentation for a fast-moving product; the hook event list has grown repeatedly. Re-read it rather than relying on a remembered event name.",
+      "lifecycleEvidence": {
+        "url": "https://code.claude.com/docs/en/hooks",
+        "checked": "2026-09-15"
+      },
+      "links": {
+        "documentation": "https://code.claude.com/docs/en/hooks"
+      },
+      "linksChecked": "2026-09-15",
+      "topics": [
+        "ai-safety-security",
+        "ai-agents",
+        "ai-assisted-coding"
+      ],
+      "about": [
+        "claude-code"
+      ],
+      "sharesDomainWith": [
+        "map-only:anthropic-claude-code-security",
+        "/docs/learn/external-guides/claude-code-best-practices",
+        "map-only:claude-agent-sdk",
+        "map-only:anthropic-claude-code-screen-reader"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "It documents the one decision that survives a reader turning the prompts off: a hook returning a deny decision overrides all permission modes, including bypassPermissions and the skip-permissions flag.",
+          "url": "https://code.claude.com/docs/en/hooks",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "The same page states the failure direction, which is the thing most policy writing omits: a command hook exiting with a non-zero code other than 2, or timing out, produces a non-blocking error and the tool runs anyway. Write hooks that exit 2 to block, and test that they do.",
+          "url": "https://code.claude.com/docs/en/hooks",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "application",
+          "value": "Read it alongside the security and sandboxing pages; those describe the permission model and the operating-system boundary, this describes the programmable point between them.",
+          "url": "https://code.claude.com/docs/en/security",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Specific to Claude Code. Other agents have their own approval and permission mechanisms with different defaults and different failure directions.",
+          "url": "https://code.claude.com/docs/en/hooks",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Free vendor documentation, readable without an account.",
+          "url": "https://code.claude.com/docs/en/hooks",
+          "checked": "2026-09-15"
+        },
+        {
+          "kind": "region",
+          "value": "Public documentation with no stated gate.",
+          "url": "https://code.claude.com/docs/en/hooks",
+          "checked": "2026-09-15"
+        }
+      ],
+      "level": "advanced",
+      "scope": "single",
+      "track": "tool-permissions-and-security-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "openai-codex-sandboxing-docs",
+      "name": "Codex sandboxing and approvals documentation",
+      "homepage": "https://learn.chatgpt.com/docs/sandboxing",
+      "summary": "OpenAI's reference for the Codex sandbox and approval controls, naming the read-only, workspace-write and danger-full-access modes and their enforcement.",
+      "cost": "free",
+      "added": "2026-09-10",
+      "costEvidence": {
+        "url": "https://learn.chatgpt.com/docs/sandboxing",
+        "checked": "2026-09-10"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://learn.chatgpt.com/docs/agent-approvals-security"
+      },
+      "linksChecked": "2026-09-10",
+      "topics": [
+        "ai-safety-security",
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "track": "tool-permissions-and-security-docs",
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "about": [
+        "openai-codex"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Names three sandbox modes — read-only, workspace-write (the local default) and danger-full-access — the approval policies on-request and never, a granular per-command table, and the approvals_reviewer key; untrusted is no longer selectable.",
+          "url": "https://learn.chatgpt.com/docs/sandboxing",
+          "checked": "2026-09-20"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Readable without an account. Its permissions menu offers Ask for approval — under which Codex \"asks before using the internet or going beyond the workspace boundary\" — plus Approve for me and Full access.",
+          "url": "https://learn.chatgpt.com/docs/sandboxing",
+          "checked": "2026-09-10"
+        }
+      ],
+      "madeBy": "product-company",
+      "sharesDomainWith": [
+        "map-only:openai-chatgpt-training",
+        "map-only:openai-codex-best-practices"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "github-copilot-cloud-agent-risks",
+      "name": "GitHub: risks and mitigations for Copilot cloud agent",
+      "homepage": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations",
+      "summary": "GitHub's page listing the prompt-injection and data-leak risks of its cloud coding agent, and the mitigations the platform applies by default.",
+      "cost": "free",
+      "added": "2026-09-08",
+      "costEvidence": {
+        "url": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations",
+        "checked": "2026-09-08"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent",
+        "security": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations"
+      },
+      "linksChecked": "2026-09-08",
+      "sharesDomainWith": [
+        "map-only:copilot-cloud-agent",
+        "map-only:github-copilot-pro-open-source-maintainers",
+        "map-only:github-copilot-docs",
+        "/docs/learn/documentation/github-docs",
+        "/docs/learn/documentation/github-actions-docs",
+        "/docs/learn/external-guides/copilot-best-practices",
+        "/docs/tools/terminal-agents/github-copilot-cli",
+        "/docs/tools/quality/dependabot",
+        "/docs/opportunities/cloud-compute/github-codespaces"
+      ],
+      "topics": [
+        "ai-safety-security",
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "skills": [
+        "designing-ai-boundaries",
+        "ai-assisted-code-review"
+      ],
+      "about": [
+        "copilot-cloud-agent"
+      ],
+      "track": "tool-permissions-and-security-docs",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Names the injection route directly: users can hide messages in issues assigned to the agent or in comments left for it. GitHub filters hidden characters, so text entered as an HTML comment is not passed to the agent.",
+          "url": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations",
+          "checked": "2026-09-08"
+        },
+        {
+          "kind": "benefit",
+          "value": "Lists branch/write-access restrictions and limits on approving or merging the agent’s own changes. Review gates are defaults: administrators can optionally allow workflows to run automatically.",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "Against exfiltration GitHub states it restricts the agent's access to the internet, and that you choose exactly which tools an automation can use so it can only take the actions the task requires.",
+          "url": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations",
+          "checked": "2026-09-08"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Readable on docs.github.com without a GitHub account; using the agent itself requires a Copilot plan and write access to the repository.",
+          "url": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations",
+          "checked": "2026-09-08"
+        }
+      ],
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/documentation/python-docs",
+      "landmark": "Python's official tutorial, library and language reference, free online or as downloadable bundles for offline reading.",
+      "links": {
+        "documentation": "https://docs.python.org"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "programming-foundations"
+      ],
+      "scope": "single",
+      "track": "language-and-platform-docs",
+      "recommendedFor": "Confirming how a Python function really behaves before trusting AI output",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/documentation/nodejs-docs",
+      "links": {
+        "documentation": "https://nodejs.org/api/"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "web-development"
+      ],
+      "scope": "single",
+      "track": "language-and-platform-docs"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/documentation/postgresql-docs",
+      "links": {
+        "documentation": "https://www.postgresql.org/docs/"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "data-and-sql"
+      ],
+      "scope": "single",
+      "track": "language-and-platform-docs"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/documentation/sqlite-docs",
+      "links": {
+        "documentation": "https://www.sqlite.org/docs.html"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "data-and-sql"
+      ],
+      "scope": "single",
+      "track": "language-and-platform-docs"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/documentation/github-docs",
+      "links": {
+        "documentation": "https://docs.github.com/en/pages/quickstart"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "scope": "single",
+      "skills": [
+        "git-and-version-control",
+        "collaborating-with-ai-and-humans"
+      ],
+      "track": "language-and-platform-docs"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/documentation/github-actions-docs",
+      "links": {
+        "documentation": "https://docs.github.com/en/actions/get-started/quickstart",
+        "pricing": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "scope": "single",
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "track": "language-and-platform-docs"
+    },
+    {
+      "kind": "map-only",
+      "id": "kubernetes-documentation",
+      "name": "Kubernetes Documentation",
+      "homepage": "https://kubernetes.io/docs/home/",
+      "summary": "Official Kubernetes concepts, task and API reference documentation, published in sixteen languages besides English.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://kubernetes.io/docs/home/",
+        "checked": "2026-08-16"
+      },
+      "languageCodes": [
+        "en",
+        "bn",
+        "de",
+        "es",
+        "fa",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR",
+        "ru",
+        "uk",
+        "vi",
+        "zh-Hans"
+      ],
+      "languageEvidence": {
+        "url": "https://kubernetes.io/docs/contribute/localization/",
+        "checked": "2026-08-16"
+      },
+      "links": {
+        "repository": "https://github.com/kubernetes/website",
+        "community": "https://kubernetes.io/community/"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The language switcher on the docs home offers Bengali, Chinese, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Persian, Polish, Portuguese, Russian, Spanish, Ukrainian and Vietnamese alongside English.",
+          "url": "https://kubernetes.io/docs/home/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read without an account. Improving an existing translation takes a GitHub account, the CLA and a pull request to that language's folder; team and repository setup is needed only to start a new localization.",
+          "url": "https://kubernetes.io/docs/contribute/localization/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Localized pages are maintained by volunteer teams that each set their own coverage and review process, so a translated page can lag the English page it mirrors.",
+          "url": "https://kubernetes.io/docs/contribute/localization/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "region",
+          "value": "Readable from anywhere with no country restriction published. On the checked date the version switcher offered v1.32 through v1.36, and each localized path (/bn/, /hi/, /id/, /vi/, /pt-br/, /uk/, /fa/) returned HTTP 200.",
+          "url": "https://kubernetes.io/docs/home/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "language-and-platform-docs",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "react-documentation",
+      "name": "React documentation",
+      "homepage": "https://react.dev/",
+      "summary": "Official versioned React learning material and API reference, covering components, Hooks, built-in APIs and day-to-day application patterns.",
+      "cost": "free",
+      "added": "2026-08-30",
+      "costEvidence": {
+        "url": "https://react.dev/learn",
+        "checked": "2026-08-30"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://react.dev/reference/react"
+      },
+      "linksChecked": "2026-08-30",
+      "topics": [
+        "web-development",
+        "programming-foundations"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may read the official learning and reference pages without enrollment, an account or payment.",
+          "url": "https://react.dev/learn",
+          "checked": "2026-08-30"
+        },
+        {
+          "kind": "benefit",
+          "value": "The Quick Start introduces the core concepts used in ordinary React work, while the reference indexes Hooks, components, APIs and directives for lookup during a project.",
+          "url": "https://react.dev/reference/react",
+          "checked": "2026-08-30"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The learning pages assume familiarity with ordinary JavaScript syntax. Check the version shown in the site header before applying version-specific API guidance to an older project.",
+          "url": "https://react.dev/learn",
+          "checked": "2026-08-30"
+        }
+      ],
+      "track": "language-and-platform-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "arm-learn-the-architecture-guides",
+      "name": "Arm Learn the Architecture Guides",
+      "homepage": "https://www.arm.com/architecture/learn-the-architecture",
+      "summary": "Free official tutorials, how-to guides, examples and knowledge checks for Arm A-, R- and M-profile architectures, system architecture and SystemReady.",
+      "cost": "free",
+      "added": "2026-08-08",
+      "costEvidence": {
+        "url": "https://www.arm.com/architecture/learn-the-architecture",
+        "checked": "2026-08-08"
+      },
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "level": "advanced",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The catalog covers A-, R- and M-profile architectures, system architecture, SystemReady and Morello, with concepts, examples, exercises and knowledge checks on instruction sets, exceptions, memory, virtualization, security and interfaces.",
+          "url": "https://www.arm.com/architecture/learn-the-architecture",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Public tutorials are intended for hardware and software developers and can be read without enrollment. Individual guides range from introductory architecture orientation to advanced material and state their own assumed background.",
+          "url": "https://www.arm.com/architecture/learn-the-architecture",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "These are self-directed reference guides rather than one sequenced course or Arm-issued credential. Some downloadable books or related resources require registration, and applying the examples requires the reader's own development environment or hardware where specified.",
+          "url": "https://www.arm.com/architecture/learn-the-architecture/m-profile",
+          "checked": "2026-08-08"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:arm-university-program-education-kits",
+        "map-only:arm-systemready-compliance-program"
+      ],
+      "track": "language-and-platform-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "typescript-handbook",
+      "name": "TypeScript Handbook",
+      "homepage": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "summary": "The official TypeScript documentation, written to be read top to bottom, covering the type system.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "programming-foundations",
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "skills": [
+        "studying-with-ai",
+        "evaluating-ai-outputs"
+      ],
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Handbook is \"a comprehensive document that explains TypeScript to everyday programmers\" and is designed to be readable in a few hours.",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "language-and-platform-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "rust-documentation-bookshelf",
+      "name": "Rust Documentation Bookshelf",
+      "homepage": "https://doc.rust-lang.org/stable/",
+      "summary": "The Rust project's own documentation hub - the book, the Reference, the standard library and the Cargo and rustc books - online or offline.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://doc.rust-lang.org/stable/",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "scope": "catalog",
+      "level": "intermediate",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "links": {
+        "documentation": "https://doc.rust-lang.org/stable/reference/"
+      },
+      "linksChecked": "2026-08-16",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Free to read with no account. \"All of these books are managed by the Rust Organization, but other unofficial documentation resources are included here as well\", so check the source before treating a linked item as normative.",
+          "url": "https://doc.rust-lang.org/stable/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "The Bookshelf collects The Rust Programming Language, Rust By Example, Rustlings, the Standard Library API docs, the Reference, the Style Guide, the Rustonomicon, the Edition Guide and the Cargo, rustdoc, Clippy and rustc books.",
+          "url": "https://doc.rust-lang.org/stable/",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Most of the Bookshelf is available offline via `rustup doc`, and `cargo doc --open` generates documentation for your own crate and all its dependencies at their correct versions.",
+          "url": "https://doc.rust-lang.org/stable/",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "language-and-platform-docs",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "php-manual",
+      "name": "PHP Manual",
+      "homepage": "https://www.php.net/manual/en/index.php",
+      "summary": "The official PHP language and function reference, published in eleven languages and downloadable for offline reading.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://www.php.net/manual/en/index.php",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "scope": "catalog",
+      "level": "intermediate",
+      "languageCodes": [
+        "en",
+        "de",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "pt-BR",
+        "ru",
+        "tr",
+        "uk",
+        "zh-Hans"
+      ],
+      "languageEvidence": {
+        "url": "https://www.php.net/manual/en/index.php",
+        "checked": "2026-08-16"
+      },
+      "topics": [
+        "programming-foundations",
+        "web-development"
+      ],
+      "links": {
+        "documentation": "https://www.php.net/download-docs.php"
+      },
+      "linksChecked": "2026-08-16",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Free to read online with no account, and licensed under Creative Commons Attribution 3.0. Copyright is held by The PHP Documentation Group.",
+          "url": "https://www.php.net/manual/en/index.php",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Covers installation and configuration, the full language reference, security guidance, features such as sessions and file uploads, and the categorised function reference. The English build was dated 15 Aug 2026 when checked.",
+          "url": "https://www.php.net/manual/en/index.php",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Offline copies download as a single HTML file or many HTML files (html.gz and tar.gz) in every translated language; the English tar.gz was about 12.8 MB, dated 15 Aug 2026.",
+          "url": "https://www.php.net/download-docs.php",
+          "checked": "2026-08-16"
+        }
+      ],
+      "track": "language-and-platform-docs",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "python-packaging-user-guide",
+      "name": "Python Packaging User Guide",
+      "homepage": "https://packaging.python.org/en/latest/",
+      "summary": "The Python Packaging Authority's tutorials, how-to guides and specifications for building, publishing and installing Python packages with current tools.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/pypa/packaging.python.org",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice",
+        "devops-deployment"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "skills": [
+        "dependency-and-supply-chain-safety",
+        "git-and-version-control"
+      ],
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://packaging.python.org/en/latest/",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Described on the site as \"a collection of tutorials and references to help you distribute and install Python packages with modern tools\".",
+          "url": "https://packaging.python.org/en/latest/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Maintained on GitHub by the Python Packaging Authority and open to community contributions.",
+          "url": "https://packaging.python.org/en/latest/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "language-and-platform-docs",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/documentation/mdn",
+      "landmark": "How each HTML, CSS and JavaScript feature behaves, with browser-support data, in 10 languages; the Learn path starts from zero.",
+      "links": {
+        "documentation": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "web-development",
+        "programming-foundations"
+      ],
+      "scope": "single",
+      "track": "lookup-references",
+      "recommendedFor": "Checking what an AI told you about HTML, CSS or JavaScript",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/documentation/devdocs",
+      "links": {
+        "documentation": "https://devdocs.io"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "programming-foundations",
+        "web-development"
+      ],
+      "scope": "single",
+      "track": "lookup-references"
+    },
+    {
+      "kind": "map-only",
+      "id": "caniuse",
+      "name": "Can I use",
+      "homepage": "https://caniuse.com/",
+      "summary": "Free browser support tables for HTML, CSS, JavaScript and related web features, so you can check what works before you ship.",
+      "cost": "free",
+      "added": "2026-08-27",
+      "costEvidence": {
+        "url": "https://caniuse.com/",
+        "checked": "2026-08-27"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://caniuse.com/ciu/about",
+        "repository": "https://github.com/Fyrd/caniuse"
+      },
+      "linksChecked": "2026-08-27",
+      "topics": [
+        "web-development",
+        "programming-foundations"
+      ],
+      "level": "newcomer",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Can I use shows support tables for web platform features across desktop and mobile browsers, including usage-relative views that help prioritize what to polyfill or avoid.",
+          "url": "https://caniuse.com/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may search and read tables at caniuse.com without payment. Optional Google Analytics import for usage-relative support is described on the site and is not required for basic lookups.",
+          "url": "https://caniuse.com/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Open caniuse.com, type a feature name (for example flexbox or fetch), and read the colored support grid. Follow feature links for notes and known issues.",
+          "url": "https://caniuse.com/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A modern browser. No account is required for core support lookups.",
+          "url": "https://caniuse.com/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "The public site is free. Dataset licensing is published in the caniuse GitHub repository (Creative Commons Attribution 4.0); there is no paywall to look up features.",
+          "url": "https://github.com/Fyrd/caniuse/blob/main/LICENSE",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "region",
+          "value": "Globally reachable. The site publishes no country paywall for support tables.",
+          "url": "https://caniuse.com/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "track": "lookup-references",
+      "madeBy": "individual"
+    },
+    {
+      "kind": "map-only",
+      "id": "aria-authoring-practices-guide-apg",
+      "name": "ARIA Authoring Practices Guide (APG)",
+      "homepage": "https://www.w3.org/WAI/ARIA/apg/",
+      "summary": "W3C guide with patterns and working examples for ARIA roles, keyboard support and accessible names in UI widgets.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "documentation": "https://www.w3.org/WAI/ARIA/apg/about/introduction/",
+        "repository": "https://github.com/w3c/aria-practices",
+        "community": "https://www.w3.org/WAI/about/groups/task-forces/practices/"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "building-accessible-software",
+        "software-engineering-practice"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Public guide for web developers and reviewers. Effective use assumes HTML, CSS, JavaScript, DOM behavior, accessibility semantics, and an understanding of ARIA's purpose and limitations.",
+          "url": "https://www.w3.org/WAI/ARIA/apg/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "application",
+          "value": "Choose a pattern, study its purpose, keyboard interaction and ARIA semantics, inspect the illustrative example, then test the adapted implementation with target browsers and assistive technologies before production use.",
+          "url": "https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "benefit",
+          "value": "More than 30 common interface patterns, functional examples, keyboard and focus guidance, accessible-name practices, indexes, and current role, state, property and code-quality coverage reports.",
+          "url": "https://www.w3.org/WAI/ARIA/apg/about/introduction/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "APG is non-normative, not a comprehensive UI design system and not production-ready code. Examples are illustrative and intentionally do not work around every browser or assistive-technology support gap.",
+          "url": "https://www.w3.org/WAI/ARIA/apg/about/introduction/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "Self-directed reference with no prescribed duration. Public contributors should coordinate in an issue, follow repository and conduct rules, run the documented HTML, CSS and JavaScript checks, and submit a reviewed pull request.",
+          "url": "https://github.com/w3c/aria-practices",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing guide and contribution route with no enrollment or application deadline. Coverage and examples evolve with ARIA work, so developers should check the current guide and support results rather than rely on copied snapshots.",
+          "url": "https://www.w3.org/WAI/ARIA/apg/about/coverage-and-quality/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "region",
+          "value": "Globally accessible online. Public issues and the archived mailing list welcome worldwide input; formal APG Task Force participation first requires joining the ARIA Working Group and active contribution.",
+          "url": "https://www.w3.org/WAI/about/groups/task-forces/practices/",
+          "checked": "2026-08-08"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/learn/courses/coding-foundations/w3c-digital-accessibility-foundations",
+        "/docs/learn/documentation/w3c-wai-accessibility",
+        "map-only:w3c-wai-curricula-on-web-accessibility"
+      ],
+      "track": "lookup-references",
+      "madeBy": "nonprofit"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/learn/documentation/pro-git",
+      "landmark": "Chapters 1 and 2 cover what a first project needs; the whole book downloads as PDF or EPUB, with 18 complete translations.",
+      "links": {
+        "documentation": "https://git-scm.com/book/en/v2"
+      },
+      "linksChecked": "2026-07-25",
+      "topics": [
+        "software-engineering-practice"
+      ],
+      "scope": "single",
+      "skills": [
+        "git-and-version-control",
+        "collaborating-with-ai-and-humans"
+      ],
+      "track": "lookup-references",
+      "recommendedFor": "Beginners who want to understand what their Git commands actually do",
+      "landmarkReviewed": "2026-09-24",
+      "about": [
+        "git"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "ztm-free-cheat-sheets",
+      "name": "Zero To Mastery Free Cheat Sheets",
+      "homepage": "https://zerotomastery.io/cheatsheets/",
+      "summary": "Public quick-reference library for AI and LLMs, Python, JavaScript, React, SQL, algorithms, PyTorch, TensorFlow, cloud, security and more.",
+      "cost": "free",
+      "added": "2026-08-08",
+      "costEvidence": {
+        "url": "https://zerotomastery.io/cheatsheets/",
+        "checked": "2026-08-27"
+      },
+      "topics": [
+        "llm-foundations",
+        "programming-foundations",
+        "machine-learning"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Public instructor-written references cover AI and LLM concepts, Python, JavaScript, TypeScript, React, SQL, data structures, PyTorch, TensorFlow, Linux, Terraform, security and other technical topics; many include downloadable PDFs.",
+          "url": "https://zerotomastery.io/cheatsheets/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Publicly readable by learners at varied levels without Academy membership or an account. Optional email signup provides notices about new resources.",
+          "url": "https://zerotomastery.io/cheatsheets/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "Quick references rather than complete courses or credentials. The site terms grant personal, non-commercial viewing and do not publish an open-content licence for copying, modification or redistribution.",
+          "url": "https://zerotomastery.io/terms/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:zero-to-mastery",
+        "map-only:ztm-lifetime-learning-challenge",
+        "map-only:ztm-newsletter-library"
+      ],
+      "track": "lookup-references",
+      "madeBy": "commercial-publisher"
+    },
+    {
+      "kind": "map-only",
+      "id": "google-machine-learning-glossary",
+      "name": "Google Machine Learning Glossary",
+      "homepage": "https://developers.google.com/machine-learning/glossary",
+      "summary": "Free maintained Google reference for machine-learning, LLM, agent, evaluation and responsible-AI terminology, with examples, equations and topic filters.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://developers.google.com/machine-learning/glossary",
+        "checked": "2026-08-09"
+      },
+      "links": {
+        "documentation": "https://developers.google.com/machine-learning/glossary/faq"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "machine-learning",
+        "llm-foundations",
+        "ai-agents"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The A-to-Z reference covers ML fundamentals, training, models, metrics, fairness, TensorFlow, LLMs, agents and evaluation. Definitions can include comparisons, examples, diagrams, equations and links into Google's courses and guides.",
+          "url": "https://developers.google.com/machine-learning/glossary",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read and search the full glossary without an account. Fundamentals entries target newcomers, while other entries target experienced ML practitioners; terminology is not claimed to be standardized across organizations.",
+          "url": "https://developers.google.com/machine-learning/glossary/faq",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "application",
+          "value": "No enrollment is required: open the page, filter by topic or jump to a term. Readers can use Send Feedback to propose a missing term or flag a confusing definition; Google reviews submissions but does not promise a reply.",
+          "url": "https://developers.google.com/machine-learning/glossary/faq",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "There is no formal prerequisite or required sequence. Mathematical and advanced entries can assume ML experience, while check-marked Fundamentals terms are written for newcomers and link to fuller course explanations.",
+          "url": "https://developers.google.com/machine-learning/glossary/faq",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a lookup reference rather than a finite course. Google says it releases batches of new terms three to four times per year and frequently makes smaller definition changes.",
+          "url": "https://developers.google.com/machine-learning/glossary/faq",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "region",
+          "value": "The page is globally reachable and currently displays 22 language or locale choices, including Arabic, Bengali, Chinese, English, French, German, Hindi, Japanese, Korean, Portuguese, Spanish and Vietnamese.",
+          "url": "https://developers.google.com/machine-learning/glossary",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application or completion deadline. The glossary is maintained as an ongoing reference; the page reports a last update of 10 April 2026 and the FAQ describes recurring additions and revisions.",
+          "url": "https://developers.google.com/machine-learning/glossary",
+          "checked": "2026-08-09"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/opportunities/communities/google-developer-groups",
+        "/docs/learn/courses/ai-and-ml/google-machine-learning-crash-course",
+        "/docs/learn/external-guides/google-rules-of-machine-learning",
+        "map-only:gemini-developer-solutions",
+        "map-only:google-accelerator-programs",
+        "map-only:google-cloud-nvidia-community",
+        "map-only:google-developer-groups-on-campus",
+        "map-only:google-developer-program",
+        "map-only:google-for-education-developer-resources",
+        "map-only:google-s-python-class",
+        "map-only:google-technical-writing-courses"
+      ],
+      "track": "lookup-references",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "stanford-hai-ai-glossary",
+      "name": "Stanford HAI Artificial Intelligence Glossary",
+      "homepage": "https://hai.stanford.edu/ai-definitions",
+      "summary": "Public alphabetized reference with 90 short definitions spanning AI concepts, model development, evaluation, safety, data, agents and production practice.",
+      "cost": "free",
+      "added": "2026-08-05",
+      "costEvidence": {
+        "url": "https://hai.stanford.edu/ai-definitions",
+        "checked": "2026-08-27"
+      },
+      "topics": [
+        "llm-foundations",
+        "ai-agents",
+        "ai-evaluation"
+      ],
+      "level": "newcomer",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read the public glossary and its individual definition pages.",
+          "url": "https://hai.stanford.edu/ai-definitions",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "benefit",
+          "value": "The checked index links 90 definitions, from AGI and agentic AI through prompt injection, RAG, training data and zero-shot learning.",
+          "url": "https://hai.stanford.edu/ai-definitions",
+          "checked": "2026-08-27"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:stanford-ai-index-report",
+        "map-only:stanford-global-ai-vibrancy-tool"
+      ],
+      "track": "lookup-references",
+      "madeBy": "university"
+    },
+    {
+      "kind": "map-only",
+      "id": "vector-ai-pocket-reference",
+      "name": "Vector Institute AI Pocket Reference",
+      "homepage": "https://vectorinstitute.github.io/ai-pocket-reference/",
+      "summary": "Short reference notes on LLM concepts, prompting, fine-tuning and evaluation, released into the public domain.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://vectorinstitute.github.io/ai-pocket-reference/",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "llm-foundations",
+        "prompt-engineering",
+        "ai-evaluation"
+      ],
+      "scope": "catalog",
+      "level": "intermediate",
+      "track": "lookup-references",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Concise references covering foundational LLM concepts, architectures, prompting techniques, fine-tuning approaches and evaluation metrics, with a companion repository of runnable notebooks.",
+          "url": "https://vectorinstitute.github.io/ai-pocket-reference/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The project repository marks the reference CC0 1.0; check any separately linked code or third-party material under its own licence.",
+          "url": "https://github.com/VectorInstitute/ai-pocket-reference",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "region",
+          "value": "Published by the Vector Institute, one of Canada's three national AI institutes.",
+          "url": "https://vectorinstitute.github.io/ai-pocket-reference/",
+          "checked": "2026-08-29"
+        }
+      ],
+      "madeBy": "nonprofit"
+    },
+    {
+      "kind": "map-only",
+      "id": "codecademy-docs",
+      "name": "Codecademy Docs",
+      "homepage": "https://www.codecademy.com/resources/docs",
+      "summary": "Free programming reference with 2,000+ community-built entries and an AI topic. External contributions closed; its source repository is now archived.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://www.codecademy.com/resources/docs",
+        "checked": "2026-08-06"
+      },
+      "links": {
+        "documentation": "https://www.codecademy.com/resources/docs/ai",
+        "repository": "https://github.com/Codecademy/docs",
+        "community": "https://community.codecademy.com/c/start-here/"
+      },
+      "linksChecked": "2026-08-06",
+      "topics": [
+        "programming-foundations",
+        "career-and-community"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Open to anyone for reading without an account. Community contributions are now closed, and GitHub archived the source repository on 27 February 2026.",
+          "url": "https://github.com/Codecademy/docs",
+          "checked": "2026-08-06"
+        },
+        {
+          "kind": "region",
+          "value": "Global, English.",
+          "url": "https://www.codecademy.com/pricing",
+          "checked": "2026-08-06"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:codecademy-ai-catalog",
+        "map-only:codecademy-build-and-deploy-an-app-with-cursor"
+      ],
+      "track": "lookup-references",
+      "madeBy": "commercial-publisher"
+    },
+    {
+      "kind": "map-only",
+      "id": "google-for-education-developer-resources",
+      "name": "Google for Education Developer Resources",
+      "homepage": "https://developers.google.com/edu",
+      "summary": "Free integration guides and support links for developers building education apps with Classroom, Workspace, ChromeOS, Cloud and Firebase.",
+      "cost": "free",
+      "added": "2026-08-08",
+      "costEvidence": {
+        "url": "https://developers.google.com/edu",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "documentation": "https://developers.google.com/classroom",
+        "community": "https://developers.google.com/edu"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "web-development",
+        "software-engineering-practice"
+      ],
+      "level": "intermediate",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Public guidance for developers building content, technology or tools for education users. Individual APIs, distribution programs and the Education Build partner track set their own technical, account and business requirements.",
+          "url": "https://developers.google.com/edu",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "benefit",
+          "value": "The catalog routes developers to Classroom, Workspace, ChromeOS, Cloud and Firebase integration guidance, examples, issue trackers and support communities. The partner track separately advertises support, a badge and co-marketing.",
+          "url": "https://developers.google.com/edu",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "region",
+          "value": "Global public documentation with a multilingual Google Developers interface; product availability, school adoption, partner eligibility and commercial terms vary by country and service.",
+          "url": "https://developers.google.com/edu",
+          "checked": "2026-08-08"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/opportunities/communities/google-developer-groups",
+        "/docs/learn/courses/ai-and-ml/google-machine-learning-crash-course",
+        "/docs/learn/external-guides/google-rules-of-machine-learning",
+        "map-only:gemini-developer-solutions",
+        "map-only:google-accelerator-programs",
+        "map-only:google-cloud-nvidia-community",
+        "map-only:google-developer-groups-on-campus",
+        "map-only:google-developer-program",
+        "map-only:google-machine-learning-glossary",
+        "map-only:google-s-python-class",
+        "map-only:google-technical-writing-courses"
+      ],
+      "track": "language-and-platform-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "vercel-ai-sdk-docs",
+      "status": "retired",
+      "track": "official-product-docs"
+    },
+    {
+      "kind": "map-only",
+      "id": "cheat-sh",
+      "name": "cheat.sh",
+      "homepage": "https://cheat.sh/",
+      "summary": "Free MIT community cheatsheets for commands and languages, reachable with curl or a browser — type `curl cheat.sh/tar` for instant examples.",
+      "cost": "free",
+      "added": "2026-08-27",
+      "costEvidence": {
+        "url": "https://cheat.sh/",
+        "checked": "2026-08-27"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://github.com/chubin/cheat.sh/blob/master/README.md",
+        "repository": "https://github.com/chubin/cheat.sh"
+      },
+      "linksChecked": "2026-08-27",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "level": "newcomer",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "cheat.sh serves concise community cheatsheets for Unix commands and programming languages. The first page shows curl examples such as `curl cheat.sh/ls` and learning paths like `cht.sh lua/:learn`.",
+          "url": "https://cheat.sh/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may query cheat.sh over HTTPS without creating an account. An optional cht.sh client is documented in the project README.",
+          "url": "https://github.com/chubin/cheat.sh/blob/master/README.md",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "In a terminal, run `curl cheat.sh/tar` or open https://cheat.sh/tar in a browser. Use `curl cheat.sh/:help` for query syntax.",
+          "url": "https://cheat.sh/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A browser or curl in a terminal, plus network access. No local install is required for basic HTTPS queries.",
+          "url": "https://cheat.sh/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "The service and repository are free under the MIT license. There is no paid plan to fetch cheatsheets.",
+          "url": "https://github.com/chubin/cheat.sh",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "region",
+          "value": "Globally reachable. The project publishes no country paywall for cheatsheet queries.",
+          "url": "https://cheat.sh/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "madeBy": "open-project",
+      "track": "lookup-references"
+    },
+    {
+      "kind": "map-only",
+      "id": "explainshell",
+      "name": "explainshell",
+      "homepage": "https://explainshell.com/",
+      "summary": "Free GPL browser tool that matches each part of a shell command to its man-page help text so beginners can decode command lines.",
+      "cost": "free",
+      "added": "2026-08-27",
+      "costEvidence": {
+        "url": "https://explainshell.com/",
+        "checked": "2026-08-27"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "GPL-3.0",
+      "links": {
+        "repository": "https://github.com/idank/explainshell"
+      },
+      "linksChecked": "2026-08-27",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice"
+      ],
+      "level": "newcomer",
+      "scope": "catalog",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "explainshell.com parses a command line and highlights each flag or argument against the matching help text from man pages, with examples on the landing page.",
+          "url": "https://explainshell.com/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may use the site without creating an account or paying. The project is open source under GPL-3.0 on GitHub.",
+          "url": "https://github.com/idank/explainshell",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Open explainshell.com, paste or type a shell command, optionally pick a distro man-page set, and read the matched help panels for each token.",
+          "url": "https://explainshell.com/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A modern browser. Basic familiarity with wanting to run terminal commands helps; no local install is required for the hosted site.",
+          "url": "https://explainshell.com/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "The public site is free. Self-hosting is possible from the GPL-3.0 repository; there is no paid plan on the public explainshell.com page.",
+          "url": "https://github.com/idank/explainshell",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "region",
+          "value": "Globally reachable. The site publishes no country paywall.",
+          "url": "https://explainshell.com/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "madeBy": "individual",
+      "track": "lookup-references"
+    },
+    {
+      "kind": "map-only",
+      "id": "refactoring-guru",
+      "name": "Refactoring.Guru",
+      "homepage": "https://refactoring.guru/refactoring",
+      "summary": "An illustrated reference on code smells and refactorings, with a companion design-patterns section.",
+      "cost": "free-tier",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://refactoring.guru/refactoring",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "software-engineering-practice",
+        "programming-foundations"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "skills": [
+        "ai-assisted-code-review",
+        "plan-before-you-build"
+      ],
+      "languageCodes": [
+        "en",
+        "es",
+        "pt-BR",
+        "fr",
+        "ja",
+        "ko",
+        "pl",
+        "ru",
+        "uk",
+        "zh-Hans"
+      ],
+      "languageEvidence": {
+        "url": "https://refactoring.guru/refactoring",
+        "checked": "2026-08-17"
+      },
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The free catalogs name and explain the smells and the refactorings that fix them, each with the motivation, the mechanics and worked code — useful as a vocabulary for judging what an assistant just generated.",
+          "url": "https://refactoring.guru/refactoring",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The site is part free, part shop: the online catalogs are readable without payment, while the \"Design Patterns eBook\" and the paid \"Refactoring Course\" (\"21 code smells, 66 refactorings Interactive examples in Java/C#/PHP\") are sold. Check the price on any page that asks you.",
+          "url": "https://refactoring.guru/refactoring",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Open a catalog entry and read it. No account, enrollment or trial signup is required for the free material.",
+          "url": "https://refactoring.guru/refactoring",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "The site is published in 10 languages — English, Spanish, French, Japanese, Korean, Polish, Brazilian Portuguese, Russian, Ukrainian and Chinese — and is operated from Ukraine and Spain.",
+          "url": "https://refactoring.guru/refactoring",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "lookup-references",
+      "madeBy": "individual"
+    },
+    {
+      "kind": "map-only",
+      "id": "jaws-standards-support",
+      "name": "JAWS standards support (Vispero)",
+      "homepage": "https://github.com/FreedomScientific/standards-support",
+      "summary": "Vispero's public record of how the JAWS screen reader handles HTML and ARIA, with the issue tracker developers use to report gaps.",
+      "cost": "free",
+      "added": "2026-09-08",
+      "costEvidence": {
+        "url": "https://github.com/FreedomScientific/standards-support",
+        "checked": "2026-09-08"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "GPL-3.0",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://freedomscientific.github.io/standards-support/",
+        "repository": "https://github.com/FreedomScientific/standards-support",
+        "community": "https://github.com/FreedomScientific/standards-support/issues"
+      },
+      "linksChecked": "2026-09-08",
+      "topics": [
+        "building-accessible-software",
+        "coding-with-a-disability",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "accessibility",
+        "testing-with-ai"
+      ],
+      "track": "official-product-docs",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The repository \"Contains documentation for Vispero software support of Web standards (HTML, and ARIA [in future CSS, SVG])\" — the vendor's own answer to whether JAWS announces a given role, state or property.",
+          "url": "https://freedomscientific.github.io/standards-support/",
+          "checked": "2026-09-08"
+        },
+        {
+          "kind": "application",
+          "value": "Developers file JAWS rendering gaps as GitHub issues and Vispero triages them there; 427 issues were open on 8 September 2026, with entries updated through August 2026 such as \"JAWS 2024 and JAWS 2025 do not announce aria-valuetext on progressbar elements\".",
+          "url": "https://github.com/FreedomScientific/standards-support/issues",
+          "checked": "2026-09-08"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Public GPL-3.0 repository, readable without an account; a GitHub account is needed only to file an issue.",
+          "url": "https://github.com/FreedomScientific/standards-support",
+          "checked": "2026-09-08"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "This is documentation about JAWS, not JAWS itself: JAWS is commercial Windows software from Vispero and is bought separately. The repository's last code commit was 10 July 2024, so read the issue tracker rather than the committed docs for current behaviour.",
+          "url": "https://api.github.com/repos/FreedomScientific/standards-support",
+          "checked": "2026-09-08"
+        }
+      ],
+      "scope": "single",
+      "level": "intermediate",
+      "madeBy": "product-company",
+      "about": [
+        "jaws-screen-reader"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "fastapi-tutorial",
+      "name": "FastAPI Tutorial - User Guide",
+      "homepage": "https://fastapi.tiangolo.com/tutorial/",
+      "summary": "Official step-by-step tutorial for FastAPI, the Python framework for building HTTP APIs, with tested examples and translations in twelve languages.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://fastapi.tiangolo.com/tutorial/",
+        "checked": "2026-09-25"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "lifecycle": "open",
+      "links": {
+        "repository": "https://github.com/fastapi/fastapi"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "web-development",
+        "programming-foundations",
+        "devops-deployment"
+      ],
+      "level": "intermediate",
+      "scope": "course",
+      "madeBy": "individual",
+      "track": "language-and-platform-docs",
+      "languageCodes": [
+        "en",
+        "de",
+        "es",
+        "fr",
+        "hi",
+        "ja",
+        "ko",
+        "pt",
+        "ru",
+        "tr",
+        "uk",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "languageEvidence": {
+        "url": "https://fastapi.tiangolo.com/tutorial/",
+        "checked": "2026-09-25"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Walks through FastAPI feature by feature, each section building on the last; every code block is a tested Python file you can copy and run with 'fastapi dev'.",
+          "url": "https://fastapi.tiangolo.com/tutorial/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Translations in German, Spanish, French, Hindi, Japanese, Korean, Portuguese, Russian, Turkish, Ukrainian and Simplified and Traditional Chinese; each page says it was translated by AI guided by humans and links the English original.",
+          "url": "https://fastapi.tiangolo.com/ja/tutorial/first-steps/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A terminal and uv, which uses or downloads a compatible Python; the tutorial creates the project with uv, and you copy or write each example and run it locally with 'fastapi dev'.",
+          "url": "https://fastapi.tiangolo.com/tutorial/",
+          "checked": "2026-09-25"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "django-documentation",
+      "name": "Django documentation",
+      "homepage": "https://docs.djangoproject.com/en/stable/",
+      "summary": "The official, versioned Django tutorial, topic guides and reference, with the tutorial translated into eleven languages.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://docs.djangoproject.com/en/stable/",
+        "checked": "2026-09-25"
+      },
+      "added": "2026-09-25",
+      "lifecycle": "open",
+      "level": "intermediate",
+      "scope": "catalog",
+      "track": "language-and-platform-docs",
+      "topics": [
+        "web-development",
+        "programming-foundations"
+      ],
+      "languageCodes": [
+        "en",
+        "el",
+        "es",
+        "fr",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR",
+        "sv",
+        "zh-Hans"
+      ],
+      "languageEvidence": {
+        "url": "https://docs.djangoproject.com/ja/stable/intro/tutorial01/",
+        "checked": "2026-09-25"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Docs are versioned per release (6.1 was current when checked), so you can check whether a setting or API an agent used still exists in the version your project pins.",
+          "url": "https://docs.djangoproject.com/en/stable/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "region",
+          "value": "The first-app tutorial is in 11 languages, but coverage varies: part 1 was almost fully translated in French, Japanese, Korean, Swedish and Simplified Chinese when checked; Greek, Spanish, Brazilian Portuguese, Indonesian, Italian and Polish left some paragraphs in English.",
+          "url": "https://docs.djangoproject.com/el/6.1/intro/tutorial01/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Free to read with no account.",
+          "url": "https://docs.djangoproject.com/en/stable/",
+          "checked": "2026-09-25"
+        }
+      ],
+      "madeBy": "nonprofit"
+    },
+    {
+      "kind": "map-only",
+      "id": "vue-documentation",
+      "name": "Vue.js documentation",
+      "homepage": "https://vuejs.org/guide/introduction.html",
+      "summary": "The official Vue 3 guide, tutorial and API reference, with community translations into fourteen languages.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://vuejs.org/guide/introduction.html",
+        "checked": "2026-09-25"
+      },
+      "added": "2026-09-25",
+      "lifecycle": "open",
+      "level": "intermediate",
+      "scope": "catalog",
+      "track": "language-and-platform-docs",
+      "topics": [
+        "web-development",
+        "programming-foundations"
+      ],
+      "languageCodes": [
+        "en",
+        "zh-Hans",
+        "ja",
+        "uk",
+        "fr",
+        "de",
+        "ko",
+        "pt",
+        "bn",
+        "it",
+        "fa",
+        "ru",
+        "cs",
+        "zh-Hant",
+        "pl"
+      ],
+      "languageEvidence": {
+        "url": "https://vuejs.org/translations/",
+        "checked": "2026-09-25"
+      },
+      "links": {
+        "repository": "https://github.com/vuejs/docs",
+        "community": "https://github.com/vuejs-translations"
+      },
+      "linksChecked": "2026-09-25",
+      "facts": [
+        {
+          "kind": "region",
+          "value": "Translations are published for Simplified and Traditional Chinese, Japanese, Ukrainian, French, German, Korean, Portuguese, Bengali, Italian, Persian, Russian, Czech and Polish, with Arabic and Spanish in progress.",
+          "url": "https://vuejs.org/translations/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Translations are community-run and can lag the English docs: when checked, the Italian repository's last commit was February 2025 and the Portuguese one July 2025, while Chinese, Japanese, French, German, Bengali and Czech had September 2026 commits.",
+          "url": "https://github.com/vuejs-translations",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Free to read with no account; each translation has a public GitHub repository open to contributions.",
+          "url": "https://vuejs.org/translations/",
+          "checked": "2026-09-25"
+        }
+      ],
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "docker-docs",
+      "name": "Docker Docs",
+      "homepage": "https://docs.docker.com/",
+      "summary": "Docker's official guides, manuals and references for containers, Dockerfiles, Compose files and the CLI, including sandboxing an AI agent.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://docs.docker.com/",
+        "checked": "2026-09-25"
+      },
+      "added": "2026-09-25",
+      "lifecycle": "open",
+      "level": "intermediate",
+      "scope": "catalog",
+      "track": "language-and-platform-docs",
+      "topics": [
+        "devops-deployment",
+        "software-engineering-practice"
+      ],
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://docs.docker.com/",
+        "checked": "2026-09-25"
+      },
+      "links": {
+        "documentation": "https://docs.docker.com/reference/dockerfile/",
+        "repository": "https://github.com/docker/docs"
+      },
+      "linksChecked": "2026-09-25",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Dockerfile reference and 'Building best practices' guide are the checks for a generated Dockerfile: base image choice and pinning, multi-stage builds, build cache, .dockerignore and a non-root USER.",
+          "url": "https://docs.docker.com/build/building/best-practices/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The docs are free with no account. Docker Desktop is free for personal use, education, non-commercial open source and businesses under 250 employees and $10 million revenue; larger firms and government entities need a paid plan.",
+          "url": "https://docs.docker.com/subscription-billing/desktop-license/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Includes guides for running coding agents inside Docker Sandboxes, next to the ordinary container tutorials.",
+          "url": "https://docs.docker.com/ai/sandboxes/",
+          "checked": "2026-09-25"
+        }
+      ],
+      "madeBy": "product-company",
+      "about": [
+        "docker"
+      ],
+      "sharesDomainWith": [
+        "map-only:docker-sandboxes-sbx",
+        "map-only:docker"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "flutter-ai-get-started",
+      "name": "Flutter docs: Get started developing with AI",
+      "homepage": "https://docs.flutter.dev/ai/get-started",
+      "summary": "Official Flutter guide to setting up coding agents for Dart and Flutter: the Dart MCP server, rules files, official agent skills and per-agent setup.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://docs.flutter.dev/ai/get-started",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.flutter.dev/ai/tools",
+        "repository": "https://github.com/flutter/agent-plugins"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Covers the Dart and Flutter MCP server (analyzer diagnostics, symbol resolution, test runs and runtime inspection), AI rules files and official agent skills, with setup for Antigravity, Claude Code, Cursor, Codex and Copilot.",
+          "url": "https://docs.flutter.dev/ai/get-started",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Skills install with npx skills add flutter/agent-plugins and dart-lang/skills; Claude Code users can install the dart-flutter plugin from the flutter/agent-plugins marketplace.",
+          "url": "https://docs.flutter.dev/ai/get-started",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline; the page was last updated on 14 September 2026 for Flutter 3.47.",
+          "url": "https://docs.flutter.dev/ai/get-started",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "language-and-platform-docs",
+      "madeBy": "product-company",
+      "costNote": "Free to read. The Dart MCP server and skills are free and open source; the coding agent you connect has its own plan."
+    },
+    {
+      "kind": "map-only",
+      "id": "expo-ai-agents-docs",
+      "name": "Expo docs: AI agents and Expo",
+      "homepage": "https://docs.expo.dev/agents/",
+      "summary": "Official Expo guide to using Claude Code, OpenAI Codex and Cursor on React Native apps, with the Expo MCP server, Expo Skills and setup pages.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://docs.expo.dev/agents/",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.expo.dev/mcp/",
+        "repository": "https://github.com/expo/skills"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "about": [
+        "claude-code",
+        "openai-codex",
+        "cursor"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Expo MCP server gives an agent live Expo documentation, EAS Build history and TestFlight metadata, and Expo Skills teach it current Expo patterns.",
+          "url": "https://docs.expo.dev/agents/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "In Claude Code, claude plugin install expo@claude-plugins-official installs Expo Skills and registers the MCP server; separate pages cover Codex and Cursor.",
+          "url": "https://docs.expo.dev/agents/claude/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "An Expo account is required for the Expo MCP server, and its search_documentation tool needs an EAS paid plan. Local tools such as simulator screenshots need SDK 54 or later and a running dev server with the expo-mcp package.",
+          "url": "https://docs.expo.dev/mcp/",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "language-and-platform-docs",
+      "madeBy": "product-company",
+      "costNote": "Free to read. The Expo MCP server needs an Expo account, is fair-use limited on the free plan, and its doc search needs a paid EAS plan."
+    },
+    {
+      "kind": "map-only",
+      "id": "svelte-ai-docs",
+      "name": "Svelte AI Docs",
+      "homepage": "https://svelte.dev/docs/ai/overview",
+      "summary": "Official setup guides for Svelte-aware coding agents: instructions, an MCP server, skills, subagents and agent plugins.",
+      "cost": "free",
+      "added": "2026-10-18",
+      "costEvidence": {
+        "url": "https://svelte.dev/docs/ai/overview",
+        "checked": "2026-10-18"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding",
+        "mcp-and-tools",
+        "web-development"
+      ],
+      "skills": [
+        "prompting-and-context"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "track": "official-product-docs",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://svelte.dev/docs/ai/overview",
+        "checked": "2026-10-18"
+      },
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Start with AGENTS.md instructions, then choose the local or remote MCP setup for your coding assistant. Each integration can be used independently.",
+          "url": "https://svelte.dev/docs/ai/overview",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "benefit",
+          "value": "The MCP server supplies official documentation and static analysis intended to catch common generated-code mistakes; the guides also explain lazy-loaded skills and focused subagents.",
+          "url": "https://svelte.dev/docs/ai/overview",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Read the guides without registration. Using an integration requires a compatible coding assistant; its account, model and usage terms remain separate.",
+          "url": "https://svelte.dev/docs/ai/remote-setup",
+          "checked": "2026-10-18"
+        }
+      ],
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "angular-ai-development-docs",
+      "name": "Angular AI development guides",
+      "homepage": "https://angular.dev/ai/develop-with-ai",
+      "summary": "Official guidance for giving coding assistants current Angular context through rules files, llms.txt, agent skills and the Angular CLI MCP server.",
+      "cost": "free",
+      "added": "2026-10-18",
+      "costEvidence": {
+        "url": "https://angular.dev/ai/develop-with-ai",
+        "checked": "2026-10-18"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding",
+        "mcp-and-tools",
+        "web-development"
+      ],
+      "skills": [
+        "prompting-and-context"
+      ],
+      "level": "intermediate",
+      "scope": "single",
+      "track": "official-product-docs",
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://angular.dev/ai/develop-with-ai",
+        "checked": "2026-10-18"
+      },
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Copy the maintained Angular best-practices instructions into the rules format your assistant uses, or follow the linked Angular CLI MCP setup.",
+          "url": "https://angular.dev/ai/develop-with-ai",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The guide assumes TypeScript and Angular development. The Angular CLI MCP server is labeled experimental; verify the setup instructions for your CLI version.",
+          "url": "https://angular.dev/ai/develop-with-ai",
+          "checked": "2026-10-18"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The documentation is public and free to read. Coding-assistant accounts and model use have their own terms; the guide does not provide them.",
+          "url": "https://angular.dev/ai/develop-with-ai",
+          "checked": "2026-10-18"
+        }
+      ],
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "claude-help-center-get-started",
+      "name": "Get started with Claude (Claude Help Center)",
+      "homepage": "https://support.claude.com/en/articles/8114491-get-started-with-claude",
+      "summary": "Anthropic's getting-started article for the Claude app in 12 languages: access on web, desktop and mobile, prompting tips and free-plan limits.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://support.claude.com/en/articles/8114491-get-started-with-claude",
+        "checked": "2026-10-22"
+      },
+      "added": "2026-10-22",
+      "topics": [
+        "prompt-engineering",
+        "llm-foundations"
+      ],
+      "track": "official-product-docs",
+      "level": "newcomer",
+      "scope": "single",
+      "skills": [
+        "prompting-and-context"
+      ],
+      "about": [
+        "claude"
+      ],
+      "madeBy": "product-company",
+      "languageCodes": [
+        "en",
+        "de",
+        "es",
+        "fr",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pt",
+        "ru",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "languageEvidence": {
+        "url": "https://support.claude.com/en/articles/8114491-get-started-with-claude",
+        "checked": "2026-10-22"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Sections: what Claude is; access on the web, desktop (Mac, Windows) and mobile; supported locations; the age requirement; how to talk to Claude with prompts; model choice and usage limits; tips (start simple, be specific, iterate, explore).",
+          "url": "https://support.claude.com/en/articles/8114491-get-started-with-claude",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The article states \"You must be at least 18 years old to use our services\" and has a section on supported locations.",
+          "url": "https://support.claude.com/en/articles/8114491-get-started-with-claude",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "application",
+          "value": "Start at claude.ai in a browser, or install the desktop app for Mac or Windows or the iOS or Android app. On the free plan \"there is a session-based usage limit that will reset every five hours\".",
+          "url": "https://support.claude.com/en/articles/8114491-get-started-with-claude",
+          "checked": "2026-10-22"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "replit-docs",
+      "name": "Replit Docs",
+      "homepage": "https://docs.replit.com/welcome",
+      "summary": "Replit's official documentation in five languages: a guided first-site journey, web and mobile build quickstarts, a Learn track and plan limits.",
+      "cost": "free",
+      "costNote": "Reading is free; building uses the Starter plan (capped daily Agent credits, Lite build only) or a paid Core or Pro plan.",
+      "costEvidence": {
+        "url": "https://docs.replit.com/welcome",
+        "checked": "2026-10-22"
+      },
+      "added": "2026-10-22",
+      "topics": [
+        "ai-assisted-coding",
+        "web-development",
+        "ai-agents"
+      ],
+      "level": "newcomer",
+      "scope": "single",
+      "track": "official-product-docs",
+      "madeBy": "product-company",
+      "skills": [
+        "prompting-and-context",
+        "plan-before-you-build"
+      ],
+      "about": [
+        "replit"
+      ],
+      "languageCodes": [
+        "en",
+        "ja",
+        "ko",
+        "pt",
+        "fr"
+      ],
+      "languageEvidence": {
+        "url": "https://docs.replit.com/ja/welcome",
+        "checked": "2026-10-22"
+      },
+      "links": {
+        "pricing": "https://replit.com/pricing",
+        "security": "https://docs.replit.com/features/security/overview",
+        "privacy": "https://replit.com/privacy-policy"
+      },
+      "linksChecked": "2026-10-22",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The Learn track has five groups: Foundations (what an app is, intro to AI, context management, vibe coding 101), Projects & Artifacts, Work with Agent (Plan vs. Build Mode, prompting, skills, MCP), Power builder and Build safely.",
+          "url": "https://docs.replit.com/learn/foundations/what-is-an-app",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "application",
+          "value": "Read in the browser with no account. The home page offers \"Start the journey\" (first chat to a published coffee-shop site) and a Build quickstart that makes a small app with Agent in Free Mode and tests it in Preview.",
+          "url": "https://docs.replit.com/welcome",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Following along needs a Replit account. The free Starter plan gives daily Agent credits \"up to a monthly cap\" and Lite build only, and states \"Using Plan Mode requires Core\".",
+          "url": "https://docs.replit.com/billing/plans/starter-plan",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "region",
+          "value": "Published in English, Japanese, Korean, Portuguese and French editions with the same sections, e.g. 「Replitへようこそ」 and 「バイブコーディング101」 in Japanese.",
+          "url": "https://docs.replit.com/ja/welcome",
+          "checked": "2026-10-22"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:replit-docs-security-checklist"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "pydantic-ai-unit-testing-guide",
+      "name": "Unit testing (Pydantic AI docs)",
+      "homepage": "https://pydantic.dev/docs/ai/guides/testing/",
+      "summary": "Pydantic's guide to unit-testing agent code with TestModel, FunctionModel and Agent.override, so tests make no real model calls.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://pydantic.dev/docs/ai/guides/testing/",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "Vendor documentation for a library that changes often (it already has a V1 to V2 migration guide); re-read it before relying on an API name.",
+      "lifecycleEvidence": {
+        "url": "https://pydantic.dev/docs/ai/guides/testing/",
+        "checked": "2026-11-01"
+      },
+      "scope": "single",
+      "level": "intermediate",
+      "topics": [
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "testing-with-ai"
+      ],
+      "about": [
+        "pydantic-ai"
+      ],
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://pydantic.dev/docs/ai/guides/testing/",
+        "checked": "2026-11-01"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Shows pytest tests for a sample weather agent: TestModel calls every tool and returns schema-valid data, FunctionModel lets you script the model's replies, Agent.override swaps the model and dependencies, and ALLOW_MODEL_REQUESTS=False blocks accidental real requests.",
+          "url": "https://pydantic.dev/docs/ai/guides/testing/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python with pytest and an existing Pydantic AI agent; the tests themselves need no model API key.",
+          "url": "https://pydantic.dev/docs/ai/guides/testing/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:pydantic-ai",
+        "map-only:pydantic-ai-gateway",
+        "map-only:pydantic-evals",
+        "map-only:pydantic-logfire"
+      ],
+      "track": "official-product-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "zed-ai-docs",
+      "name": "AI in Zed (Zed Docs)",
+      "homepage": "https://zed.dev/docs/ai/overview",
+      "summary": "Official documentation for AI in the Zed editor: Zed Agent, ACP external agents, Terminal Threads, model providers, MCP servers and privacy settings.",
+      "cost": "free",
+      "added": "2026-11-18",
+      "costEvidence": {
+        "url": "https://zed.dev/docs/ai/overview",
+        "checked": "2026-11-18"
+      },
+      "costNote": "Public documentation; Zed is open-source, while Zed-hosted models use Zed plans and API/local paths use your own keys or local runtime.",
+      "lifecycle": "open",
+      "scope": "single",
+      "level": "intermediate",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "collaborating-with-ai-and-humans"
+      ],
+      "about": [
+        "zed"
+      ],
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://zed.dev/docs/ai/overview",
+        "checked": "2026-11-18"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Covers Zed Agent, External Agents over ACP, Parallel Agents across git worktrees, Inline Assistant, Edit Prediction, MCP servers, BYOK/local models and AI privacy controls.",
+          "url": "https://zed.dev/docs/ai/overview",
+          "checked": "2026-11-18"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/tools/editors/zed",
+        "map-only:zed-student-plan"
+      ],
+      "track": "official-product-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "llama-cpp-server-manual",
+      "name": "LLaMA.cpp HTTP Server Manual (llama.cpp)",
+      "homepage": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+      "summary": "Official manual for llama-server in llama.cpp: OpenAI and Anthropic API routes, quantized CPU/GPU inference, tool use, JSON schemas and Llama Chat.",
+      "cost": "free",
+      "added": "2026-11-18",
+      "costEvidence": {
+        "url": "https://github.com/ggml-org/llama.cpp",
+        "checked": "2026-11-18"
+      },
+      "costNote": "MIT-licensed documentation and C/C++ server; local inference runs on user-supplied CPU or GPU hardware.",
+      "lifecycle": "open",
+      "scope": "single",
+      "level": "intermediate",
+      "topics": [
+        "llm-foundations",
+        "devops-deployment",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "about": [
+        "llama-cpp"
+      ],
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://github.com/ggml-org/llama.cpp",
+        "checked": "2026-11-18"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Documents llama-server in llama.cpp: OpenAI- and Anthropic-compatible chat/messages routes, embeddings, schema-constrained JSON output, tool calling, speculative decoding and Llama Chat.",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+          "checked": "2026-11-18"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:llama-cpp",
+        "map-only:llama-for-macos",
+        "map-only:whisper-cpp"
+      ],
+      "track": "official-product-docs",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "garak-docs",
+      "name": "garak User Guide (NVIDIA)",
+      "homepage": "https://docs.garak.ai/garak",
+      "summary": "Apache-2.0 documentation for the garak LLM vulnerability scanner: setup, running your first scan, reading reports, prompt-injection probes and harnesses.",
+      "cost": "free",
+      "added": "2026-11-18",
+      "costEvidence": {
+        "url": "https://docs.garak.ai/garak",
+        "checked": "2026-11-18"
+      },
+      "costNote": "Apache-2.0 documentation and CLI scanner; scanning hosted model endpoints incurs any token charges from that provider.",
+      "lifecycle": "open",
+      "scope": "single",
+      "level": "intermediate",
+      "topics": [
+        "ai-safety-security",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "evaluating-ai-outputs",
+        "designing-ai-boundaries"
+      ],
+      "about": [
+        "garak"
+      ],
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://docs.garak.ai/garak",
+        "checked": "2026-11-18"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Apache-2.0 user guide for the garak LLM vulnerability scanner covering installation, running a first scan, reading reports, prompt injection, toxicity, jailbreaks and data-leakage probes.",
+          "url": "https://docs.garak.ai/garak",
+          "checked": "2026-11-18"
+        }
+      ],
+      "track": "official-product-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "mcp-inspector-docs",
+      "name": "MCP Inspector (Model Context Protocol Docs)",
+      "homepage": "https://modelcontextprotocol.io/docs/tools/inspector",
+      "summary": "Reference guide to @modelcontextprotocol/inspector across its browser Web UI, scriptable CLI and interactive TUI clients, flags, OAuth and security.",
+      "cost": "free",
+      "added": "2026-11-18",
+      "costEvidence": {
+        "url": "https://modelcontextprotocol.io/docs/tools/inspector",
+        "checked": "2026-11-18"
+      },
+      "costNote": "Public specification and tooling docs; the Inspector runs locally via npx on Node.js 22.23.4+, 24.22.1+ or 26.12.1+ at no charge.",
+      "lifecycle": "open",
+      "scope": "single",
+      "level": "intermediate",
+      "topics": [
+        "mcp-and-tools",
+        "ai-evaluation",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "debugging-with-ai",
+        "designing-ai-boundaries"
+      ],
+      "about": [
+        "mcp-inspector"
+      ],
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://modelcontextprotocol.io/docs/tools/inspector",
+        "checked": "2026-11-18"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Covers all three clients shipped in @modelcontextprotocol/inspector: the browser Web UI, scriptable --cli mode for CI and coding agents, and interactive --tui mode.",
+          "url": "https://modelcontextprotocol.io/docs/tools/inspector",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Runs directly via npx on Node.js 22.23.4+, 24.22.1+ or 26.12.1+ with no global installation required.",
+          "url": "https://modelcontextprotocol.io/docs/tools/inspector",
+          "checked": "2026-11-18"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:mcp-authorization-spec",
+        "map-only:mcp-build-server-tutorial",
+        "map-only:mcp-enterprise-managed-authorization",
+        "map-only:mcp-official-sdks",
+        "map-only:mcp-security-best-practices",
+        "map-only:model-context-protocol"
+      ],
+      "track": "official-product-docs",
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "qwen-documentation",
+      "name": "Qwen Documentation (Qwen Team, Alibaba)",
+      "homepage": "https://qwen.readthedocs.io/en/latest/",
+      "summary": "English and Simplified Chinese documentation for Alibaba’s Qwen models: local runs with llama.cpp and Ollama, vLLM/SGLang serving, LoRA and Qwen-Agent.",
+      "cost": "free",
+      "added": "2026-11-18",
+      "costEvidence": {
+        "url": "https://qwen.readthedocs.io/en/latest/",
+        "checked": "2026-11-18"
+      },
+      "costNote": "Public docs in English and Simplified Chinese; local runs need compatible hardware and cloud APIs bill separately.",
+      "lifecycle": "open",
+      "scope": "catalog",
+      "level": "intermediate",
+      "topics": [
+        "llm-foundations",
+        "model-customization",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "about": [
+        "qwen-model"
+      ],
+      "languageCodes": [
+        "en",
+        "zh-Hans"
+      ],
+      "languageEvidence": {
+        "url": "https://qwen.readthedocs.io/zh-cn/latest/",
+        "checked": "2026-11-18"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Bilingual (English and Simplified Chinese) Qwen documentation covering local inference (llama.cpp, Ollama, MLX), vLLM/SGLang serving, LoRA fine-tuning (LLaMA-Factory, Unsloth) and Qwen-Agent.",
+          "url": "https://qwen.readthedocs.io/en/latest/",
+          "checked": "2026-11-18"
+        }
+      ],
+      "track": "official-product-docs",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "sunbird-ai-api-docs",
+      "name": "Sunbird AI Developer Documentation (Sunbird AI)",
+      "homepage": "https://docs.sunbird.ai/introduction",
+      "summary": "Developer documentation and Python tutorials for Sunbird AI’s Sunflower 14B/32B multilingual LLMs, translation, speech-to-text and TTS across 30+ languages.",
+      "cost": "free",
+      "added": "2026-11-18",
+      "costEvidence": {
+        "url": "https://docs.sunbird.ai/introduction",
+        "checked": "2026-11-18"
+      },
+      "costNote": "Docs and code examples are free to read in the browser; hosted Sunbird AI API calls require an account token with a free starter tier.",
+      "lifecycle": "open",
+      "scope": "single",
+      "level": "intermediate",
+      "topics": [
+        "llm-foundations",
+        "web-development"
+      ],
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "about": [
+        "sunflower-sunbird-ai"
+      ],
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://docs.sunbird.ai/introduction",
+        "checked": "2026-11-18"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Developer documentation and runnable Python tutorials for Sunbird AI’s Sunflower 14B and 32B multilingual LLMs, translation and speech endpoints across 30+ Ugandan and East African languages.",
+          "url": "https://docs.sunbird.ai/introduction",
+          "checked": "2026-11-18"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Public documentation; API access starts by signing up for a free Sunbird AI account to generate an access token.",
+          "url": "https://docs.sunbird.ai/introduction",
+          "checked": "2026-11-18"
+        }
+      ],
+      "track": "official-product-docs",
+      "madeBy": "nonprofit"
+    }
+  ],
+  "overview": [
+    "github-copilot-docs",
+    "cursor-docs",
+    "vs-code-agents-docs",
+    "openai-api-docs",
+    "claude-platform-docs",
+    "gemini-api-docs",
+    "hugging-face-docs",
+    "pytorch-tutorials",
+    "github-docs",
+    "nodejs-docs",
+    "react-documentation",
+    "typescript-handbook",
+    "docker-docs",
+    "postgresql-docs",
+    "langchain-docs",
+    "devdocs",
+    "openai-codex-sandboxing-docs",
+    "vs-code-accessibility-docs",
+    "fastapi-tutorial",
+    "rust-documentation-bookshelf"
+  ]
+}

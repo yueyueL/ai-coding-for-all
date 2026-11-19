@@ -1,0 +1,632 @@
+/* /explore's stage (2026-11-11): one frame, two panes that never change
+   size. The words pane (white) holds the filter that is also the key, the
+   cloud or a chosen word's lanes, and a two-line peek; the field pane (the
+   subtle canvas) holds the eighteen areas, or the chosen word's card with
+   the map drawn small. Under the stage, a chosen word's longer sections.
+
+   Layouts (the page frame is the container, so 200% text stacks the panes
+   as a narrow screen does):
+     frame 72rem and up   two panes side by side, one fixed height
+     narrower             words, then the areas, each its own fixed height
+     phone (< 760px)      words, then a two-column grid of areas; a chosen
+                          word answers under the navbar: a sticky summary,
+                          its lanes, its facts, then "More about …"
+
+   The cloud's own six type steps are the only sizes here that are not the
+   site's roles: coloured words belong to the cloud alone (DESIGN.md §5). */
+
+.screenReaderStatus {position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;}
+
+.discovery {
+  margin: 0;
+}
+
+.stage {
+  --cloud-1: 0.9375rem;
+  --cloud-2: 1.0625rem;
+  --cloud-3: 1.25rem;
+  --cloud-4: 1.5625rem;
+  --cloud-5: 2rem;
+  --cloud-6: 2.75rem;
+  --word-quiet: 0.38;
+  --stage-h: clamp(27rem, calc(100vh - 16.5rem), 40rem);
+  --stage-h: clamp(27rem, calc(100svh - 16.5rem), 40rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 0 var(--hub-space-7);
+  border: 1px solid var(--hub-explore-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-card);
+  color: var(--hub-explore-text);
+  overflow: clip;
+}
+
+/* ---- The page's head: title, one line, Find a word ------------------------ */
+
+.head {
+  align-items: center;
+  margin-bottom: var(--hub-space-4);
+  /* The pages under Explore's tab row share one title edge (pillar-nav.spec):
+     the page header's own 32px. With the display title at 40px (it was a
+     48px clamp) the stage below stays where the compact 24px left it. */
+  padding-top: var(--hub-space-6);
+  padding-bottom: var(--hub-space-4);
+  border-bottom: 0;
+}
+
+.find {
+  position: relative;
+  flex: 0 1 25rem;
+  min-width: min(100%, 17rem);
+}
+
+/* The site's one search height, the input filling it top to bottom. */
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--hub-space-2);
+  box-sizing: border-box;
+  min-height: var(--hub-search-height);
+  padding: 0 var(--hub-space-2) 0 var(--hub-space-3);
+  border: 1px solid var(--hub-control-border, var(--hub-explore-border));
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-card);
+  color: var(--hub-explore-muted);
+}
+
+.search:focus-within {outline: 2px solid var(--hub-explore-link); outline-offset: 2px;}
+.search svg {flex: none;}
+/* The magnifier grows with the reader's text. */
+.search .searchIcon {width: 1.125em; height: 1.125em;}
+.backArrow {display: inline-flex; transform: rotate(180deg);}
+.search input {align-self: stretch; flex: 1; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; outline: none; background: transparent; color: var(--hub-explore-text); font: inherit; font-size: var(--hub-type-body);}
+.search input::-webkit-search-cancel-button {-webkit-appearance: none; appearance: none;}
+.search input::placeholder {color: var(--hub-explore-muted);}
+.searchKey {flex: none; min-width: 1.4rem; padding: 0 var(--hub-space-1); border: 1px solid var(--hub-explore-border); border-radius: var(--hub-radius-sm); background: var(--hub-explore-surface); color: var(--hub-explore-muted); font: inherit; font-size: var(--hub-type-micro); line-height: 1.5; text-align: center;}
+.clearSearch {display: inline-grid; flex: none; place-items: center; min-width: 2rem; min-height: 2rem; border: 0; border-radius: var(--hub-radius-sm); background: transparent; color: inherit; cursor: pointer;}
+/* No "/" on a touch screen: it has no keyboard to press it on. */
+@media (pointer: coarse) {.searchKey {display: none;}}
+.clearSearch:hover {background: var(--hub-explore-surface); color: var(--hub-explore-text);}
+
+/* Find a word's list: floats under the box, kinds as groups. */
+.results {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--hub-space-1));
+  right: 0;
+  width: max(100%, 26rem);
+  max-width: calc(100vw - 2 * var(--hub-gutter, 1rem));
+  max-height: min(32rem, 70vh);
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: var(--hub-space-1) 0;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-explore-card);
+  box-shadow: var(--hub-shadow-floating);
+}
+
+.resultGroup + .resultGroup,
+.resultGroup + .resultAll,
+.resultNone + .resultAll {border-top: 1px solid var(--hub-explore-border);}
+.resultHead {padding: var(--hub-space-2) var(--hub-space-3) var(--hub-space-1); color: var(--hub-explore-muted); font-size: var(--hub-type-micro); font-weight: var(--hub-weight-strong);}
+.result {display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; align-items: center; gap: var(--hub-space-2) var(--hub-space-3); min-height: 2.5rem; padding: var(--hub-space-1) var(--hub-space-3); color: var(--hub-explore-text); font-size: var(--hub-type-small); cursor: pointer;}
+.result[aria-selected='true'] {background: var(--hub-selected-bg);}
+.result[aria-selected='true'] .resultName {color: var(--hub-selected-ink);}
+.resultLogo {display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem;}
+.resultLogo > * {width: 1.25rem; height: 1.25rem; padding: 1px; font-size: var(--hub-type-micro);}
+.resultMark {display: inline-flex; justify-content: center;}
+.resultName {min-width: 0; overflow: hidden; font-weight: var(--hub-weight-strong); text-overflow: ellipsis; white-space: nowrap;}
+.resultFact {color: var(--hub-explore-muted); font-size: var(--hub-type-meta); white-space: nowrap;}
+/* The way on to the Landscape stays in view at the list's foot, however
+   far the list scrolls (review 2026-11-12). */
+.resultAll {position: sticky; bottom: calc(-1 * var(--hub-space-1)); grid-template-columns: minmax(0, 1fr) auto; border-top: 1px solid var(--hub-explore-border); background: var(--hub-explore-card); color: var(--hub-explore-link);}
+.resultAll[aria-selected='true'] {background: var(--hub-selected-bg);}
+.resultAll .resultName {color: var(--hub-explore-link); text-decoration: none;}
+.resultNone {margin: 0; padding: var(--hub-space-3); color: var(--hub-explore-muted); font-size: var(--hub-type-small);}
+/* The marks the filter row does not name, named once under what draws them. */
+.markKey {display: flex; flex-wrap: wrap; gap: var(--hub-space-1) var(--hub-space-4); margin: 0; color: var(--hub-explore-muted); font-size: var(--hub-type-meta); line-height: 1.5;}
+.markKeyItem {display: inline-flex; align-items: center;}
+.results .markKey {padding: var(--hub-space-2) var(--hub-space-3); border-top: 1px solid var(--hub-explore-border);}
+.lanes .markKey {padding-top: var(--hub-space-3); border-top: 1px solid var(--hub-explore-border);}
+
+/* ---- The words pane --------------------------------------------------------- */
+
+.wordsPane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'top more' 'cloud cloud' 'peek peek';
+  min-width: 0;
+  min-height: 0;
+  height: var(--stage-h);
+}
+.wordsPane > :not(.paneTop, .moreSlot, .cloud, .paneFoot) {grid-column: 1 / -1;}
+
+/* The filter (rest) or the trail (a word chosen): one row, one height, so
+   swapping them never moves the words. */
+.paneTop {
+  display: flex;
+  grid-area: top;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hub-space-2) var(--hub-space-4);
+  min-width: 0;
+  min-height: 3.25rem;
+  box-sizing: border-box;
+  padding: var(--hub-space-2) var(--hub-space-4);
+}
+.stage[data-open] .paneTop {grid-column: 1 / -1;}
+.moreSlot {display: flex; grid-area: more; align-items: center; padding: var(--hub-space-2) var(--hub-space-4) var(--hub-space-2) 0;}
+.moreSlot[data-phone-only] {display: none;}
+
+.filters {display: flex; flex-wrap: wrap; gap: var(--hub-space-1);}
+.filters button {display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 var(--hub-space-3); border: 1px solid transparent; border-radius: var(--hub-radius-pill); background: transparent; color: var(--hub-explore-text); font: inherit; font-size: var(--hub-type-small); font-weight: var(--hub-weight-regular); cursor: pointer;}
+.filters button:hover {background: var(--hub-explore-surface);}
+.filters button[aria-selected='true'] {border-color: var(--hub-selected-border); background: var(--hub-selected-bg); color: var(--hub-selected-ink); font-weight: var(--hub-weight-strong);}
+.filters button:disabled {cursor: default;}
+.tabMark {display: inline-flex; align-items: center; margin-right: var(--hub-space-2);}
+
+.more {display: inline-flex; flex: none; align-items: center; gap: var(--hub-space-2); min-height: 2.25rem; padding: 0 var(--hub-space-3); border: 1px solid var(--hub-explore-border); border-radius: var(--hub-radius-pill); background: var(--hub-explore-card); color: var(--hub-explore-link); font: inherit; font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong); cursor: pointer;}
+.more:hover {border-color: var(--hub-control-border, var(--hub-explore-muted));}
+
+.trail {display: flex; flex: 1 1 12rem; flex-wrap: wrap; align-items: center; gap: var(--hub-space-1); min-width: 0; font-size: var(--hub-type-small);}
+.trail button {min-width: 24px; min-height: 2rem; padding: var(--hub-space-1); border: 0; border-radius: var(--hub-radius-sm); background: none; color: var(--hub-explore-link); font-family: inherit; font-size: inherit; line-height: 1.4; text-align: left; cursor: pointer;}
+.trail button:hover {text-decoration: underline;}
+.trail button[aria-current] {color: var(--hub-explore-text); font-weight: var(--hub-weight-strong); text-decoration: none; cursor: default;}
+.trailStep {display: inline-flex; align-items: center; gap: var(--hub-space-1); min-width: 0; max-width: 100%;}
+.trailStep > span {color: var(--hub-explore-muted);}
+.trailStep button {overflow-wrap: anywhere;}
+.back {display: inline-flex; flex: none; align-items: center; gap: var(--hub-space-1); min-height: 2.25rem; padding: 0 var(--hub-space-3); border: 1px solid var(--hub-explore-border); border-radius: var(--hub-radius-sm); background: var(--hub-explore-card); color: var(--hub-explore-text); font: inherit; font-size: var(--hub-type-small); cursor: pointer;}
+.back:hover {border-color: var(--hub-control-border, var(--hub-explore-muted));}
+
+/* The words: a scroll of its own when "More words" or a long lane needs it,
+   centred in the pane while they fit. */
+.cloud {display: flex; grid-area: cloud; flex-direction: column; min-height: 0; overflow-y: auto; padding: var(--hub-space-4) var(--hub-space-5); border-top: 1px solid var(--hub-explore-border); scrollbar-gutter: stable both-edges;}
+/* A shade at an edge that has more beyond it (the covers scroll with the
+   content, the shades stay with the pane). */
+.cloud, .cardView {
+  background:
+    linear-gradient(var(--scroll-bg) 40%, transparent) top / 100% 2rem no-repeat local,
+    linear-gradient(transparent, var(--scroll-bg) 60%) bottom / 100% 2rem no-repeat local,
+    radial-gradient(farthest-side at 50% 0, var(--scroll-shade), transparent) top / 100% 0.75rem no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, var(--scroll-shade), transparent) bottom / 100% 0.75rem no-repeat scroll,
+    var(--scroll-bg);
+}
+.stage {--scroll-bg: var(--hub-explore-card); --scroll-shade: rgb(31 35 40 / 0.16);}
+@media (prefers-color-scheme: dark) {:root:not([data-theme='light']) .stage {--scroll-shade: rgb(0 0 0 / 0.55);}}
+:root[data-theme='dark'] .stage {--scroll-shade: rgb(0 0 0 / 0.55);}
+.cloudInner {margin-block: auto;}
+/* The lens is set for the desktop pane's width: wider frames (a stacked
+   stage at 760–1100px) keep that measure, so the largest words stay in the
+   middle of their rows. */
+.words, .extraWords {display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: var(--hub-space-1) var(--hub-space-4); max-inline-size: 46rem; margin-inline: auto;}
+.extraWords {margin-top: var(--hub-space-4); padding-top: var(--hub-space-2); border-top: 1px solid var(--hub-explore-border);}
+.extraHead {flex: 1 0 100%; margin: 0 0 var(--hub-space-1); color: var(--hub-explore-muted); font-size: var(--hub-type-meta); text-align: center;}
+/* What does not fit, and how much: at the pane's foot, beside the peek. */
+.below {display: inline-flex; align-self: center; align-items: center; gap: var(--hub-space-1); flex: none; min-height: 2rem; margin-right: var(--hub-space-4); padding: 0 var(--hub-space-3); border: 1px solid var(--hub-explore-border); border-radius: var(--hub-radius-pill); background: var(--hub-explore-card); color: var(--hub-explore-link); font: inherit; font-size: var(--hub-type-meta); font-weight: var(--hub-weight-strong); cursor: pointer;}
+.below:hover {border-color: var(--hub-control-border, var(--hub-explore-muted));}
+
+/* A kind's colour and its shape: a tool is a square, an idea a dot, a thing
+   to do a triangle, an organization a diamond, a person a ring and a list
+   three bars (2026-10-22: Tools and Ideas looked alike to red-green colour
+   blindness). The filter, the peek and Find a word draw the same shapes. */
+[data-word-kind='tool'] {color: var(--hub-explore-hue-0-ink);}
+[data-word-kind='idea'] {color: var(--hub-explore-hue-2-ink);}
+[data-word-kind='goal'] {color: var(--hub-explore-hue-1-ink);}
+[data-word-kind='organization'] {color: var(--hub-explore-hue-3-ink);}
+[data-word-kind='person'] {color: var(--hub-explore-hue-4-ink);}
+[data-word-kind='list'] {color: var(--hub-explore-hue-5-ink);}
+.filters button[data-word-kind] {color: var(--hub-explore-text);}
+.filters button[aria-selected='true'][data-word-kind] {color: var(--hub-selected-ink);}
+
+/* Marks grow with their text (a floor, no ceiling), so a 44px word or 200%
+   text keeps a shape, not a dot. */
+.word::before, .peekName::before, .tabMark::before, .resultMark::before, .titleMark::before {--mark: max(6px, 0.36em); content: ''; flex: none; box-sizing: border-box; width: var(--mark); height: var(--mark); background: currentColor;}
+.word::before {margin-right: 0.3em;}
+.peekName::before {--mark: max(8px, 0.57em); margin-right: var(--hub-space-2);}
+.tabMark::before, .resultMark::before {--mark: max(8px, 0.57em);}
+.titleMark::before {--mark: max(12px, 0.5em);}
+:is(.word, .peekName, .tabMark, .resultMark, .titleMark)[data-word-kind='tool']::before {border-radius: 0;}
+:is(.word, .peekName, .tabMark, .resultMark, .titleMark)[data-word-kind='idea']::before {border-radius: 50%;}
+:is(.word, .peekName, .tabMark, .resultMark, .titleMark)[data-word-kind='goal']::before {width: calc(var(--mark) * 1.25); height: calc(var(--mark) * 1.1); clip-path: polygon(50% 0, 100% 100%, 0 100%);}
+:is(.word, .peekName, .tabMark, .resultMark, .titleMark)[data-word-kind='organization']::before {width: calc(var(--mark) * 1.3); height: calc(var(--mark) * 1.3); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);}
+:is(.word, .peekName, .tabMark, .resultMark, .titleMark)[data-word-kind='person']::before {border: max(1.5px, 0.12em) solid currentColor; border-radius: 50%; background: transparent;}
+:is(.word, .peekName, .tabMark, .resultMark, .titleMark)[data-word-kind='list']::before {height: calc(var(--mark) * 1.15); background: linear-gradient(currentColor, currentColor) top / 100% 24% no-repeat, linear-gradient(currentColor, currentColor) center / 100% 24% no-repeat, linear-gradient(currentColor, currentColor) bottom / 100% 24% no-repeat;}
+
+/* A word: six steps (data-step), the weight falling with the size: 600
+   from about 24px up, 400 under it (a phone's fourth step is 21px). */
+.word {display: inline-flex; position: relative; align-items: center; max-width: 100%; min-width: 24px; min-height: 2rem; padding: 0 var(--hub-space-1); border-radius: var(--hub-radius-sm); font-size: var(--cloud-3); font-weight: var(--hub-weight-regular); line-height: 1.2; text-decoration: none; overflow-wrap: anywhere;}
+.word[data-step='1'] {font-size: var(--cloud-1);}
+.word[data-step='2'] {font-size: var(--cloud-2);}
+.word[data-step='4'] {font-size: var(--cloud-4); font-weight: var(--step-4-weight, var(--hub-weight-strong)); letter-spacing: -0.01em;}
+.word[data-step='5'] {font-size: var(--cloud-5); font-weight: var(--hub-weight-strong); letter-spacing: -0.02em;}
+.word[data-step='6'] {font-size: var(--cloud-6); font-weight: var(--hub-weight-strong); letter-spacing: -0.025em;}
+.wordTag {margin-left: 0.25em; color: var(--hub-explore-muted); font-size: max(0.75em, var(--hub-type-micro)); font-weight: var(--hub-weight-regular); letter-spacing: normal; white-space: nowrap;}
+.word:hover {text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;}
+.word:focus-visible, .stage button:focus-visible, .stage a:focus-visible, .find button:focus-visible {outline: 2px solid var(--hub-explore-link); outline-offset: 2px;}
+
+/* Pointing at a word keeps its neighbours bright and quiets the rest. */
+.cloud[data-peeking] .word:not([data-near]) {opacity: var(--word-quiet);}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word {transition: opacity var(--hub-motion-fast) var(--hub-ease);}
+  .stage[data-ready='true'] .cloudInner {animation: appear var(--hub-motion-base) var(--hub-ease) both;}
+}
+@keyframes appear {from {opacity: 0;} to {opacity: 1;}}
+
+/* The chosen word travels to the middle (a View Transition from the word
+   pressed); the rest of the stage crossfades. */
+.centre .word {view-transition-name: discovery-chosen;}
+::view-transition-group(discovery-chosen) {animation-duration: 320ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1);}
+::view-transition-old(root),
+::view-transition-new(root) {animation-duration: 160ms;}
+
+/* ---- A chosen word: in the middle, its connections in lanes ----------------- */
+
+.centre {display: flex; justify-content: center; margin: 0 0 var(--hub-space-5);}
+.centre .word {padding: var(--hub-space-1) var(--hub-space-4); border: 1px solid var(--hub-selected-border); border-radius: var(--hub-radius-pill); background: var(--hub-selected-bg); font-size: var(--cloud-6); font-weight: var(--hub-weight-strong); letter-spacing: -0.025em; text-align: center;}
+.centre .word:hover {text-decoration: none;}
+.lanes {display: grid; gap: var(--hub-space-4);}
+.lane {display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; gap: var(--hub-space-1) var(--hub-space-4);}
+.laneHead {display: flex; flex-direction: column; margin: 0;}
+.laneName {color: var(--hub-explore-text); font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong); line-height: 1.4;}
+.laneCaption {color: var(--hub-explore-muted); font-size: var(--hub-type-meta); line-height: 1.4; text-wrap: balance;}
+.laneWords {display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--hub-space-1) var(--hub-space-3);}
+.lane .word {font-size: var(--cloud-2); font-weight: var(--hub-weight-regular); letter-spacing: normal;}
+:is([data-lane='learning'], [data-lane='opportunity'], [data-lane='site']) .word {font-size: var(--cloud-1);}
+.laneMore {min-height: 2rem; padding: 0 var(--hub-space-2); border: 1px solid var(--hub-explore-border); border-radius: var(--hub-radius-pill); background: var(--hub-explore-card); color: var(--hub-explore-link); font: inherit; font-size: var(--hub-type-meta); font-weight: var(--hub-weight-strong); cursor: pointer;}
+.laneMore:hover {border-color: var(--hub-control-border, var(--hub-explore-muted));}
+.laneNone {margin: 0; color: var(--hub-explore-muted); font-size: var(--hub-type-small); text-align: center;}
+/* While a word's details are on the way the lanes' room is held. */
+.wordsPane[data-pending] .cloudInner {min-height: 12rem;}
+
+/* ---- The peek: what the pointed word is, two lines, its room kept ----------- */
+
+.paneFoot {display: flex; grid-area: peek; align-items: center; min-width: 0; border-top: 1px solid var(--hub-explore-border);}
+.peek {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  box-sizing: content-box;
+  height: calc(2 * 1.5em);
+  margin: 0;
+  padding: var(--hub-space-2) var(--hub-space-4);
+  overflow: hidden;
+  color: var(--hub-explore-text);
+  font-size: var(--hub-type-small);
+  line-height: 1.5;
+}
+/* Each line ends with an ellipsis rather than spilling into a third. */
+.peekLine {display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.peekName {display: inline-flex; align-items: center; margin-right: var(--hub-space-2); font-weight: var(--hub-weight-strong); vertical-align: top;}
+.peekKind, .peekAreas {margin-right: var(--hub-space-2); color: var(--hub-explore-muted);}
+.peekText {color: var(--hub-explore-text);}
+.peekHint {color: var(--hub-explore-muted); white-space: normal;}
+[data-noscript-only] {display: none;}
+
+/* ---- The field pane: the areas, or the chosen word's card -------------------- */
+
+.fieldPane {display: flex; flex-direction: column; min-width: 0; min-height: 0; height: var(--stage-h); background: var(--hub-surface, var(--hub-explore-surface));}
+.mapView {display: flex; flex: 1; flex-direction: column; min-height: 0; padding: var(--hub-space-3) var(--hub-space-4) var(--hub-space-4);}
+.mapView > :last-child {flex: 1 1 auto; height: auto; min-height: 0;}
+.paneHead {display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--hub-space-3); min-height: 2.25rem; margin: 0 0 var(--hub-space-2);}
+.paneTitle {margin: 0; font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong); line-height: 1.5;}
+.paneBack {display: inline-flex; align-items: center; gap: var(--hub-space-1); min-height: 2rem; padding: 0 var(--hub-space-2); border: 1px solid var(--hub-explore-border); border-radius: var(--hub-radius-sm); background: var(--hub-explore-card); color: var(--hub-explore-text); font: inherit; font-size: var(--hub-type-meta); cursor: pointer;}
+
+/* The card scrolls inside the stage when it is longer than it, and at its end
+   the wheel goes on to the page. `overscroll-behavior: contain` kept it here:
+   with the pointer over a short card, Chrome moved nothing at all
+   (2026-11-19). */
+.cardView {display: none; flex: 1; min-height: 0; overflow-y: auto; padding: var(--hub-space-4) var(--hub-space-5) var(--hub-space-5);}
+.cardView:focus-visible {outline: 2px solid var(--hub-explore-link); outline-offset: -2px;}
+.fieldPane[data-view='card'] .mapView {display: none;}
+.fieldPane[data-view='card'] .cardView {display: block;}
+/* Without scripting an area's link makes its dossier the :target. */
+.fieldPane:not([data-js]):has([data-dossier]:target) .mapView {display: none;}
+.fieldPane:not([data-js]):has([data-dossier]:target) .cardView {display: block;}
+
+.thumbButton {display: block; width: 100%; margin: 0 0 var(--hub-space-4); padding: var(--hub-space-2); border: 1px solid var(--hub-explore-border); border-radius: var(--hub-radius-sm); background: var(--hub-surface, var(--hub-explore-surface)); color: var(--hub-explore-muted); font: inherit; text-align: left; cursor: pointer;}
+.thumbButton:hover {border-color: var(--hub-control-border, var(--hub-explore-muted));}
+.thumbButton:hover .thumbLabel {text-decoration: underline;}
+.thumbLabel {display: block; margin-top: var(--hub-space-2); font-size: var(--hub-type-meta); line-height: 1.4;}
+
+.statusLine, .recovery, .scriptNote {margin: 0; padding: var(--hub-space-3); border-radius: var(--hub-radius-sm); background: var(--hub-selected-bg); color: var(--hub-selected-ink); font-size: var(--hub-type-small); line-height: 1.6;}
+.recovery {margin: var(--hub-space-3) var(--hub-space-4) 0;}
+.scriptNote {margin: calc(-1 * var(--hub-space-4)) 0 var(--hub-space-7);}
+.scriptNote .markKey {color: inherit;}
+.scriptNote p {margin: 0;}
+.scriptNote p + p {margin-top: var(--hub-space-2);}
+.scriptLink {display: inline-flex; align-items: center; min-height: 2rem;}
+@media (pointer: coarse) {.scriptLink {min-height: 44px;}}
+.retry {min-height: 2.25rem; margin-left: var(--hub-space-2); padding: 0 var(--hub-space-3); border: 1px solid var(--hub-explore-border); border-radius: var(--hub-radius-sm); background: var(--hub-explore-card); color: var(--hub-explore-link); font: inherit; cursor: pointer;}
+
+/* A word's card. */
+.eyebrow {color: var(--hub-explore-muted); font-size: var(--hub-type-meta); font-weight: var(--hub-weight-strong);}
+.detailTitle {display: flex; align-items: center; gap: var(--hub-space-3); margin: var(--hub-space-2) 0 var(--hub-space-3);}
+.detailTitle > span {flex: none;}
+.titleMark {display: inline-flex; align-items: center;}
+.detailTitle h2 {flex: 1; min-width: 0; margin: 0; color: var(--hub-explore-text); font-size: var(--hub-type-section); font-weight: var(--hub-weight-strong); letter-spacing: -0.01em; line-height: 1.2; overflow-wrap: anywhere;}
+.detailTitle h2:focus {outline: none;}
+.summaryBack {display: none;}
+.summaryLine {display: none;}
+/* Marks where a phone's summary rests (index.tsx watches it leave). */
+.summaryTop {display: none;}
+.primaryLink {display: inline-flex; align-items: center; gap: var(--hub-space-2); max-width: 100%; min-height: 2.5rem; box-sizing: border-box; margin: 0 0 var(--hub-space-2); padding: var(--hub-space-2) var(--hub-space-4); border-radius: var(--hub-radius-sm); background: var(--hub-explore-chip-border); color: #ffffff; font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong); line-height: 1.35; text-decoration: none; overflow-wrap: anywhere;}
+.primaryLink svg {flex: none;}
+/* The guide's room, held while the word's details are on their way. */
+.pagePending {display: block; min-height: 2.5rem; margin: 0 0 var(--hub-space-2);}
+.primaryLink:hover {color: #ffffff; text-decoration: underline;}
+.cardSection {margin-top: var(--hub-space-4); padding-top: var(--hub-space-4); border-top: 1px solid var(--hub-explore-border);}
+.cardSection h3 {margin: 0 0 var(--hub-space-2); font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong); line-height: 1.4;}
+.description {margin: 0; font-size: var(--hub-type-small); line-height: 1.6;}
+.facts {display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: var(--hub-space-2) var(--hub-space-3); margin: var(--hub-space-3) 0 0; font-size: var(--hub-type-small); line-height: 1.5;}
+.facts dt {color: var(--hub-explore-muted); font-size: var(--hub-type-meta); font-weight: var(--hub-weight-strong);}
+.facts dd {min-width: 0; margin: 0; overflow-wrap: anywhere;}
+.factLink {display: inline-flex; align-items: center; gap: var(--hub-space-1); min-height: 1.75rem; font-weight: var(--hub-weight-strong);}
+.factLink svg {flex: none; width: 14px; height: 14px;}
+.onMap {display: flex; flex-direction: column; align-items: flex-start;}
+.mapArea {display: inline-flex; align-items: center; margin-right: var(--hub-space-1);}
+.mapArea .factLink {white-space: nowrap;}
+.mapArea .factLink svg {width: 16px; height: 16px; color: var(--hub-explore-muted);}
+/* A narrow card (a phone, large text): "On the map" takes the card's whole
+   width, and at the narrowest each fact's term sits above it, so an area's
+   name or a cost never runs past the edge (review 2026-11-12). The rules
+   above come first: placed after this block, their nowrap won the cascade
+   and an area's name never wrapped (8px past a 320px phone with CI's
+   Arial-width fonts, 2026-11-12). */
+@media (max-width: 479.98px) {
+  .facts > dt:has(+ .onMap), .facts > .onMap {grid-column: 1 / -1;}
+}
+@container explore (max-width: 22rem) {
+  .facts {grid-template-columns: minmax(0, 1fr); row-gap: 0;}
+  .facts dd {margin-bottom: var(--hub-space-2);}
+  .mapArea {max-width: 100%;}
+  .mapArea .factLink {white-space: normal;}
+}
+.mapWay {display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: var(--hub-space-1);}
+.mapWayWord {color: var(--hub-explore-muted);}
+.who > span {display: block;}
+.whoRecord {margin-top: var(--hub-space-1); line-height: 1.55;}
+.costNote {margin: var(--hub-space-3) 0 0; color: var(--hub-explore-muted); font-size: var(--hub-type-small); line-height: 1.6;}
+.cardLink {display: inline-flex; align-items: center; gap: var(--hub-space-2); min-height: 2rem; font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong); line-height: 1.45;}
+.cardLink svg {flex: none;}
+.activityFacts {display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--hub-space-1) var(--hub-space-3); margin: var(--hub-space-1) 0 0; color: var(--hub-explore-muted); font-size: var(--hub-type-small); line-height: 1.5;}
+.activityFacts dt {font-weight: var(--hub-weight-strong);}
+.activityFacts dd {margin: 0; overflow-wrap: anywhere;}
+.pick {margin: var(--hub-space-3) 0 0; padding: var(--hub-space-2) var(--hub-space-3); border-left: 3px solid var(--hub-explore-chip-border); background: var(--hub-surface, var(--hub-explore-surface)); font-size: var(--hub-type-small); line-height: 1.5;}
+.pick p {margin: 0;}
+.pickKicker {display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--hub-space-3); font-weight: var(--hub-weight-strong);}
+.pickMethod {display: inline-block; margin-block: calc(-1 * var(--hub-space-1)); padding-block: var(--hub-space-1); font-size: var(--hub-type-meta); font-weight: var(--hub-weight-regular);}
+.pickReason, .pickLine {margin-top: var(--hub-space-1) !important;}
+.itemStatus {display: inline-block; padding: 0 var(--hub-space-2); border: 1px solid var(--hub-explore-border); border-radius: var(--hub-radius-pill); color: var(--hub-explore-muted); font-size: var(--hub-type-micro); font-weight: var(--hub-weight-strong); line-height: 1.5; white-space: nowrap;}
+
+/* ---- More about a word: its sections, under the stage -------------------------- */
+
+.moreAbout {min-width: 0; margin: 0 0 var(--hub-space-7); scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));}
+.moreHeading {margin: 0 0 var(--hub-space-3); font-size: var(--hub-type-section); font-weight: var(--hub-weight-strong); line-height: 1.3; overflow-wrap: anywhere;}
+.moreSections > .cardSection {break-inside: avoid; margin: 0 0 var(--hub-space-5); padding-top: var(--hub-space-3); scroll-margin-top: calc(var(--ifm-navbar-height) + var(--hub-space-4));}
+.moreSections h3 {font-size: var(--hub-type-body);}
+.sectionNote, .materials p {margin: var(--hub-space-1) 0 0; color: var(--hub-explore-muted); font-size: var(--hub-type-small); line-height: 1.55;}
+.cardWords {display: flex; flex-wrap: wrap; gap: var(--hub-space-2); margin: 0; padding: 0; list-style: none;}
+.cardWords li {display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--hub-space-1); max-width: 100%;}
+.cardWords a {display: inline-flex; align-items: center; gap: var(--hub-space-2); min-height: 2rem; max-width: 100%; padding: var(--hub-space-1) var(--hub-space-2); border: 1px solid var(--hub-explore-border); border-radius: var(--hub-radius-sm); background: var(--hub-explore-card); color: var(--hub-explore-link); font-size: var(--hub-type-small); line-height: 1.4; overflow-wrap: anywhere;}
+.cardWords a svg {flex: none; width: 14px; height: 14px;}
+.cardWords a:hover {border-color: var(--hub-control-border, var(--hub-explore-muted));}
+.materials {margin: 0; padding: 0; list-style: none;}
+.materials li {padding: var(--hub-space-2) 0; border-bottom: 1px solid var(--hub-explore-border);}
+.materials li:last-child {border-bottom: 0;}
+.materials li > a {display: inline-flex; align-items: center; gap: var(--hub-space-2); min-height: 2.25rem; font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong);}
+.materials li > a svg {flex: none; width: 15px;}
+.materialFacts {display: flex; flex-wrap: wrap; gap: var(--hub-space-1) var(--hub-space-3); color: var(--hub-explore-muted); font-size: var(--hub-type-micro);}
+.materialMore {margin-top: var(--hub-space-2);}
+.materialMore > summary {min-height: 2.25rem; padding: var(--hub-space-2) 0; color: var(--hub-explore-link); font-size: var(--hub-type-small); cursor: pointer;}
+.groupTotal {margin: var(--hub-space-2) 0 0; color: var(--hub-explore-muted); font-size: var(--hub-type-small);}
+.groupTotal a {display: inline-flex; align-items: center; gap: var(--hub-space-2); min-height: 2.25rem; font-weight: var(--hub-weight-strong);}
+.groupTotal a svg {width: 14px; height: 14px;}
+.cardMore {display: none;}
+
+/* A short laptop screen (1280×720): the steps close up a little, so the
+   thirty opening words fit the pane without a scroll. */
+@media (min-width: 760px) and (max-height: 820px) {
+  .stage {--cloud-3: 1.1875rem; --cloud-4: 1.5rem; --cloud-5: 1.875rem; --cloud-6: 2.5rem;}
+  /* The map keeps 16px more of the pane, so a two-line area name keeps
+     6px above and below it (review 2026-11-12). */
+  .mapView {padding-block: var(--hub-space-2);}
+  /* The rows close up too, so the thirty opening words still fit. */
+  .cloud {padding-block: var(--hub-space-2);}
+  .words {row-gap: 0;}
+  .word {min-height: 1.75rem;}
+}
+
+/* ---- Two panes side by side (the frame is 72rem or wider) -------------------- */
+
+/* Below 72rem the words pane would be too narrow for the thirty opening
+   words in one fixed height (measured 2026-11-12 at 1100px: a scroll at
+   rest), so the panes stack. */
+@container explore (min-width: 72rem) {
+  .stage {grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);}
+  .fieldPane {border-left: 1px solid var(--hub-explore-border);}
+  .moreSections {columns: 2; column-gap: var(--hub-space-6);}
+}
+
+/* Stacked (a narrower frame, or 200% text): words, then the areas. */
+@container explore (max-width: 71.99rem) {
+  /* Room for every opening word at the cloud's own steps. */
+  .wordsPane {height: 35rem;}
+  .fieldPane {height: auto; border-top: 1px solid var(--hub-explore-border);}
+  .mapView {height: 30rem; flex: none;}
+  .cardView {max-height: 36rem;}
+  /* Stacked, an open word's lanes and card take the room they need: the
+     page scrolls, not a pane inside it (review 2026-11-12). */
+  .stage[data-open] .wordsPane {height: auto;}
+  .stage[data-open] .cloud {overflow: visible;}
+  .stage[data-open] .cardView {max-height: none; overflow: visible;}
+}
+/* Stacked (a phone, a narrow frame, 200% text), all five kinds stay in
+   sight (review 2026-11-12: a sideways scroll hid Organizations): one row
+   while it fits, then two even rows (All, Tools, Ideas over Things to do,
+   Organizations), then, at the largest text, one kind a line. */
+@container explore (max-width: 71.99rem) {
+  .filters {flex: 1 1 auto; min-width: 0;}
+}
+@container explore (max-width: 40rem) {
+  .filters {display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--hub-space-1); width: 100%;}
+  .filters button {grid-column: span 2; justify-content: center; min-width: 0; padding: 0 var(--hub-space-2);}
+  .filters button:nth-child(n + 4) {grid-column: span 3;}
+}
+@container explore (max-width: 17rem) {
+  .filters {grid-template-columns: minmax(0, 1fr);}
+  .filters button, .filters button:nth-child(n + 4) {grid-column: auto; justify-content: flex-start;}
+}
+
+/* Stacked beside no phone (760px to a 72rem frame: a tablet, a small
+   laptop), a chosen word's head comes first, as on a phone: the trail, then
+   its name, sentence and guide, then its lanes, then its facts (review
+   2026-11-12: at 997–1199px the guide sat about 1,250px down, under the
+   lanes). The map drawn small would be a strip of bars here: the "On the
+   map" fact names its areas instead. */
+@container explore (max-width: 71.99rem) {
+  @media (min-width: 760px) {
+    .stage[data-open] {display: flex; flex-direction: column;}
+    .stage[data-open] :is(.wordsPane, .fieldPane, .cardView, .detail, .dossiers) {display: contents; --dossier-display: contents;}
+    .stage[data-open] :is(.mapView, .thumbButton) {display: none;}
+    .stage[data-open] .paneTop {order: 1;}
+    .stage[data-open] :is(.summaryHead, [data-dossier-head], .statusLine) {order: 2; padding: var(--hub-space-4) var(--hub-space-5) var(--hub-space-3); border-top: 1px solid var(--hub-explore-border);}
+    .stage[data-open] .statusLine {margin: var(--hub-space-3) var(--hub-space-5);}
+    .stage[data-open] .summaryLine {display: block; max-width: 46rem; margin: 0 0 var(--hub-space-3); font-size: var(--hub-type-body); line-height: 1.5;}
+    .stage[data-open] .cloud {order: 3;}
+    .stage[data-open] .paneFoot {order: 4;}
+    .stage[data-open] :is(.summaryBody, [data-dossier-body]) {order: 5; padding: 0 var(--hub-space-5) var(--hub-space-5); border-top: 1px solid var(--hub-explore-border);}
+    .stage[data-open] .summaryBody > .cardSection:first-child {margin-top: 0; border-top: 0;}
+    /* The head already says the sentence; the facts follow it. */
+    .stage[data-open] [data-discovery-section='what'] > .description {display: none;}
+    .stage[data-open] [data-dossier-meaning] {max-width: 46rem;}
+  }
+}
+
+/* A short screen's smaller steps need less room. */
+@container explore (max-width: 71.99rem) {
+  @media (min-width: 760px) and (max-height: 820px) {
+    .wordsPane {height: 29rem;}
+    .stage[data-open] .wordsPane {height: auto;}
+  }
+}
+
+/* ---- Phones --------------------------------------------------------------------- */
+
+@media (hover: none) {
+  .peek {display: none;}
+}
+
+@media (max-width: 759.98px) {
+  .stage {
+    --cloud-1: 0.9375rem;
+    --cloud-2: 1rem;
+    --cloud-3: 1.125rem;
+    --cloud-4: 1.3125rem;
+    --cloud-5: 1.5625rem;
+    --cloud-6: 1.875rem;
+    --step-4-weight: var(--hub-weight-regular);
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .head {padding-top: var(--hub-space-4); margin-bottom: var(--hub-space-3);}
+  /* Find a word and its list take the column's whole width; a name may
+     take two lines, its fact a line of its own under it. */
+  .head > :has(> .find), .find {flex: 1 1 100%;}
+  .search input {font-size: max(1rem, 16px);}
+  .results {left: 0; right: auto; width: 100%;}
+  .result {grid-template-columns: 1.25rem minmax(0, 1fr); row-gap: 0; padding-block: var(--hub-space-2);}
+  .resultName {display: -webkit-box; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2;}
+  .resultFact {grid-column: 2; white-space: normal;}
+  .resultAll {grid-template-columns: minmax(0, 1fr) auto;}
+  .resultAll .resultName {grid-column: auto;}
+  /* The words take the height they need (the lens is read whole); the
+     filter's room is held so switching kinds rarely moves what follows. */
+  .wordsPane {grid-template-columns: minmax(0, 1fr); grid-template-areas: 'top' 'cloud' 'more' 'peek'; height: auto; border: 1px solid var(--hub-explore-border); border-radius: var(--hub-radius-md);}
+  .paneTop {padding: var(--hub-space-2) var(--hub-space-3);}
+  .cloud {min-height: 18rem; overflow: visible; padding: var(--hub-space-3);}
+  .moreSlot, .moreSlot[data-phone-only] {display: flex; justify-content: center; padding: 0 var(--hub-space-3) var(--hub-space-3);}
+  /* The first sixteen words, the lens's middle; the rest wait for "More words". */
+  .cloud:not([data-expanded]) .word[data-tail] {display: none;}
+  .paneFoot {display: none;}
+  .words, .extraWords {gap: 0 var(--hub-space-3);}
+  .fieldPane {height: auto; margin-top: var(--hub-space-5); border: 0; background: none;}
+  .mapView {height: auto; padding: 0;}
+
+  /* A chosen word answers under the navbar: its summary (sticky), its
+     lanes, its facts, then "More about …". The stage and the card dissolve
+     into the section, so the summary sticks across "More about …" too. */
+  .discovery[data-open] {display: flex; flex-direction: column;}
+  .stage[data-open] {display: contents;}
+  .discovery[data-open] > .moreAbout {order: 4;}
+  .stage[data-open] .fieldPane,
+  .stage[data-open] .cardView,
+  .stage[data-open] .detail,
+  .stage[data-open] .dossiers {display: contents; --dossier-display: contents;}
+  .stage[data-open] .mapView,
+  .stage[data-open] .thumbButton,
+  .stage[data-open] .eyebrow {display: none;}
+  .stage[data-open] .wordsPane {order: 2; height: auto; margin-top: var(--hub-space-3);}
+  /* While its details arrive the lanes hold a screen, so nothing below
+     them is pushed while the reader is looking. */
+  .stage[data-open] .wordsPane[data-pending] {min-height: 100vh; min-height: 100svh;}
+  .stage[data-open] .summaryHead,
+  .stage[data-open] [data-dossier-head] {order: 1; position: sticky; z-index: 3; top: var(--ifm-navbar-height); padding: var(--hub-space-3) 0; border-bottom: 1px solid var(--hub-explore-border); background: var(--hub-page-bg);}
+  .stage[data-summary-flat] .summaryHead,
+  .stage[data-summary-flat] [data-dossier-head] {position: static;}
+  .summaryBack svg {width: 1rem; height: 1rem;}
+  /* What is happening to the word just picked ("Opening Claude…", or that it
+     could not load, with Try again) holds at the foot of the screen, wherever
+     the reader is. It used to sit above the summary: for a reader a little
+     way down the lanes that is above the screen, behind the navbar, and it
+     pushed the summary 46px down as it came and went (2026-11-19: showing the
+     sentence whole moved the lanes 20px and the line out of the last 8px in
+     which a test still counted it "in view"). */
+  .stage[data-open] .statusLine {order: 5; position: sticky; z-index: 4; bottom: var(--hub-space-3); margin: var(--hub-space-3) 0 0; box-shadow: 0 1px 6px rgb(0 0 0 / 0.2);}
+  .stage[data-open] .summaryBody,
+  .stage[data-open] [data-dossier-body] {order: 3; margin-top: var(--hub-space-5);}
+  .stage[data-open] .paneTop {display: none;}
+  .stage[data-open] .cloud {min-height: 0; border-top: 0;}
+  .stage[data-open] [data-dossier-zone] {display: none;}
+  .stage[data-open] [data-dossier-head] h2 {margin-bottom: var(--hub-space-1);}
+  /* Where the summary rests, its sentence shows whole: it answers the word
+     just tapped (review 2026-11-19: an area's sentence showed one line of
+     four, cut mid-word). Once the summary follows the reader the sentence
+     folds to two lines; the room the rest took stays under the summary, so
+     the page below does not move. A summary that never follows
+     (`data-summary-flat`) never folds. */
+  .stage[data-open] .summaryTop {display: block; order: 1; height: 0;}
+  .stage[data-open] [data-dossier-meaning] {margin-bottom: var(--hub-space-2);}
+  .stage[data-summary-folded]:not([data-summary-flat]) :is(.summaryLine, [data-dossier-meaning]) {display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2;}
+  .stage[data-summary-folded]:not([data-summary-flat]) :is(.summaryHead, [data-dossier-head]) {margin-bottom: var(--summary-spare, 0px);}
+  .detailTitle {margin: 0 0 var(--hub-space-1);}
+  .detailTitle h2 {font-size: var(--hub-type-subsection);}
+  .summaryBack {display: inline-flex; flex: none; align-items: center; justify-content: center; width: max(44px, 2rem); height: max(44px, 2rem); border: 1px solid var(--hub-explore-border); border-radius: var(--hub-radius-sm); background: var(--hub-explore-card); color: var(--hub-explore-text); cursor: pointer;}
+  .summaryLine {display: block; margin: 0 0 var(--hub-space-2); color: var(--hub-explore-text); font-size: var(--hub-type-small); line-height: 1.45;}
+  .primaryLink, .pagePending {min-height: 44px; margin: 0;}
+  .centre {margin-bottom: var(--hub-space-4);}
+  .centre .word {font-size: var(--cloud-5);}
+  .lane {grid-template-columns: minmax(0, 1fr);}
+  .laneHead {flex-direction: row; flex-wrap: wrap; gap: 0 var(--hub-space-2);}
+  .moreSections > .cardSection:first-child {scroll-margin-top: calc(var(--ifm-navbar-height) + 9rem);}
+  .moreAbout:not([data-full]) .cardSection[data-later] {display: none;}
+  .cardMore {display: flex; flex-direction: column; align-items: flex-start; gap: var(--hub-space-1); width: 100%; min-height: 44px; margin: 0 0 var(--hub-space-5); padding: var(--hub-space-3); border: 1px solid var(--hub-explore-border); border-radius: var(--hub-radius-sm); background: var(--hub-explore-card); color: var(--hub-explore-link); font: inherit; text-align: left; cursor: pointer;}
+  .cardMoreName {font-size: var(--hub-type-small); font-weight: var(--hub-weight-strong);}
+  .cardMoreList {display: -webkit-box; overflow: hidden; color: var(--hub-explore-muted); font-size: var(--hub-type-meta); line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2;}
+  /* Whatever takes focus in the word's view scrolls clear of the summary. */
+  .stage[data-open] a, .stage[data-open] button, .moreAbout a, .moreAbout summary, .moreAbout button {scroll-margin-top: calc(var(--ifm-navbar-height) + 9rem);}
+}
+
+@media (max-width: 759.98px) and (pointer: coarse) {
+  .filters button, .more, .trail button, .word, .cardWords a, .cardLink, .factLink, .retry, .clearSearch, .laneMore, .result, .materials li > a, .groupTotal a, .materialMore > summary {min-height: 44px;}
+  .clearSearch {min-width: 44px;}
+  .pickMethod {margin-block: -13px; padding-block: 13px;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after {animation: none !important; transition: none !important; scroll-behavior: auto !important;}
+  .centre .word {view-transition-name: none;}
+}

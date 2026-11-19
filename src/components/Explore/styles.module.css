@@ -1,0 +1,244 @@
+/* Shared /explore primitives. Only --hub-explore-* tokens and the site's
+   --hub-text-* scale: every value is defined in src/css/custom.css with a
+   [data-theme='dark'] override, and nothing here is smaller than 0.75rem. */
+
+.section {
+  margin: 0 0 2rem;
+}
+
+.sectionHeading {
+  margin-bottom: 0.75rem;
+}
+
+.countLink {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.25em;
+  min-height: 44px;
+  align-content: center;
+  color: var(--hub-explore-link);
+  font-weight: 600;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+.deadline {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.deadline strong {
+  color: var(--hub-explore-text);
+}
+
+/* A shelf group: one link (its question and its heading's count), then a few
+   names in running text. The link is at least 24px tall when it stands alone
+   in a list, and wraps on a phone. */
+.groupRow {
+  overflow-wrap: anywhere;
+}
+
+/* Inline, so a long question wraps with its count and names as one run of
+   text; the list that holds group rows gives each a line height of at least
+   24px (a target a finger can hit). */
+.groupLink {
+  color: var(--hub-explore-link);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* Stronger than a view's own rule for counted links (a guide pads each one
+   into a 44px box), so a group row stays one run of text. */
+.groupRow > .groupLink.groupLink {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+}
+
+.groupCount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+.examples {
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-text-sm);
+}
+
+.meaning {
+  margin: 0 0 1rem;
+  color: var(--hub-explore-text);
+}
+
+/* One box, so "More:" never ends a line apart from its term; it wraps
+   inside itself on a narrow screen rather than overflow. */
+.more {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--hub-explore-link);
+  font-size: var(--hub-text-sm);
+}
+
+.method {
+  margin: 2rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: 6px;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-text-sm);
+}
+
+.methodSummary {
+  min-height: 24px;
+  color: var(--hub-explore-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.methodBody {
+  margin-top: 0.5rem;
+}
+
+.methodBody p:last-child {
+  margin-bottom: 0;
+}
+
+.scriptNote {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--hub-explore-thin-border);
+  background: var(--hub-explore-thin-bg);
+  color: var(--hub-explore-text);
+  font-size: var(--hub-text-sm);
+}
+
+/* The arrow stays at the end of the words it belongs to. */
+.linkWords {
+  overflow-wrap: anywhere;
+}
+
+/* ---- The field guide's primitives (2026-10-17) ------------------------- */
+
+/* "Show all N": the tail of a list that shows its first few. A native
+   disclosure, so it opens without JavaScript; the summary is a 44px target
+   with its own words, never a heading. */
+.showAll {
+  margin: 0.4rem 0 0.75rem;
+}
+
+.showAllSummary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--hub-explore-link);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.showAllSummary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.showAllBody {
+  margin-top: 0.4rem;
+}
+
+/* What an activity asks of you: time, device, cost, account, each beside its
+   mark. One per line on a card; side by side when compact. */
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--hub-text-sm);
+  line-height: 1.4;
+}
+
+.factsCompact {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  margin-top: 0.25rem;
+  color: var(--hub-explore-muted);
+}
+
+.fact {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.factIcon {
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--hub-explore-muted);
+}
+
+.factNote {
+  color: var(--hub-explore-muted);
+  font-style: italic;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A row's cost: the site's one cost label (CostLabel: the word in body ink
+   after a dot for its class; round 3, convention 5), never larger than the
+   small text beside a name, and as small as the facts it sits among. */
+.costTag {
+  font-size: min(1em, var(--hub-text-sm));
+  line-height: 1.5;
+}
+
+/* A row's language when it is not English: a small label beside its name. */
+.langTag {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: 999px;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-text-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* A person's face beside their name: round, like the People map's plates. */
+.face {
+  display: inline-grid;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: 50%;
+  background: #ffffff;
+  object-fit: cover;
+}
+
+.faceInitials {
+  background: var(--face-tint, var(--hub-explore-surface));
+  color: var(--hub-explore-text);
+  font-size: var(--hub-text-xs);
+  font-weight: 700;
+}

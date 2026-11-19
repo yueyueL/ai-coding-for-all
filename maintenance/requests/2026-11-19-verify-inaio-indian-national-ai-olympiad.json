@@ -1,0 +1,23 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-19-verify-inaio-indian-national-ai-olympiad",
+  "title": "INAIO 2027: Stage 1 registration still closes on 22 November 2026",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The exam agency portal, which backs the row's date and its deadline fact, was re-read today. It still gives school and centre registration as 9 October to 22 November 2026 and student online registration as 28 October to 22 November 2026, with the Stage 1 OMR-based examination on Sunday 13 December 2026. The INAIO registration page, opened as well, still says \"Register your school for INAIO 2027 Stage 1 by 21 October 2026.\", as the deadline fact says. Only the portal is listed: the registration page also backs the cost, application and prerequisite facts, which cite the FAQ, and this task did not re-read those, so their dates stay.",
+  "tasks": ["closing-soon:inaio-indian-national-ai-olympiad"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "inaio-indian-national-ai-olympiad",
+      "checked": "2026-11-19",
+      "urls": ["https://manageexam.com/INAIO/"],
+      "quotes": [
+        {
+          "url": "https://manageexam.com/INAIO/",
+          "quote": "School & Centre registration is open from 9th October 2026 to 22nd November 2026. Students online registration starts 28th October 2026 to 22nd November 2026."
+        }
+      ]
+    }
+  ]
+}

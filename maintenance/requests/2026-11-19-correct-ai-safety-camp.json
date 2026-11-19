@@ -1,0 +1,84 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-19-correct-ai-safety-camp",
+  "title": "AI Safety Camp: applications still close 29 November 2026; the timeline and stipend wording are updated",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The homepage and the About & FAQ page were re-read today. Team-member applications still close on Sunday 29 November 2026 (no time zone given), but the homepage timeline now has them opening on 15 November (the row said 7 November) and projects running 12 January to 23 April 2027 with final presentations at an online conference on 24-26 April (the row said to 18 April). The homepage no longer mentions stipends, matched donations or the October lead-proposal dates, so the cost note and the benefit fact are rewritten from what the pages say now: the FAQ says there are no funds for stipends. The FAQ still supports the eligibility, commitment, region, application and access facts, which are re-dated.",
+  "tasks": [
+    "closing-soon:ai-safety-camp"
+  ],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "ai-safety-camp",
+      "to": "deadline",
+      "date": "2026-11-29",
+      "expect": {
+        "lifecycle": "deadline"
+      },
+      "note": "For the 2027 online edition, team-member applications opened on 15 November, when accepted projects were posted, and close on 29 November 2026; the page gives no time zone. Project leads choose their teams by 20 December.",
+      "evidence": {
+        "url": "https://www.aisafety.camp/",
+        "checked": "2026-11-19",
+        "quote": "November 29 (Sunday): Application to join teams closes."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "ai-safety-camp",
+      "kind": "deadline",
+      "expect": "Team-member applications open 7 November, when accepted projects are posted, and close 29 November 2026 (no time zone given); leads pick teams by 20 December. Lead proposals are due 18 October, refined by 1 November. The camp opens 9–10 January 2027; projects run to 18 April.",
+      "value": "Team-member applications opened on 15 November and close on 29 November 2026 (no time zone given); leads choose their teams by 20 December. The camp opens on 9–10 January 2027, projects run from 12 January to 23 April, and final presentations are on 24–26 April.",
+      "evidence": {
+        "url": "https://www.aisafety.camp/",
+        "checked": "2026-11-19",
+        "quote": "November 15 (Sunday): Accepted proposals are posted on the AISC website. Application to join teams open."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "ai-safety-camp",
+      "kind": "benefit",
+      "expect": "Stipends: as of now the site says there are no funds for them, except on a few projects that received matched donations. Teams work on a project for three months and present their results at the end, likely at an online conference.",
+      "value": "Teams work on their project from 12 January to 23 April 2027, meeting weekly, and present their results at an online conference on 24–26 April; some teams keep working together afterwards.",
+      "evidence": {
+        "url": "https://www.aisafety.camp/",
+        "checked": "2026-11-19",
+        "quote": "April 24 - 26: Final presentations: we’ll host an online conference for this!"
+      }
+    },
+    {
+      "op": "update",
+      "id": "ai-safety-camp",
+      "set": {
+        "costNote": "Neither the homepage nor the About & FAQ page names a fee or says taking part is free. The FAQ says there are no funds for stipends as of now."
+      },
+      "expect": {
+        "costNote": "Neither the homepage nor the About & FAQ page names a fee or says taking part is free. Both say there are no funds for stipends; the homepage excepts a few projects that received matched donations."
+      },
+      "evidence": {
+        "url": "https://www.aisafety.camp/about-faq",
+        "checked": "2026-11-19",
+        "quote": "As of now, we do not have any funds available for stipends."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "ai-safety-camp",
+      "checked": "2026-11-19",
+      "urls": [
+        "https://www.aisafety.camp/about-faq"
+      ],
+      "quotes": [
+        {
+          "url": "https://www.aisafety.camp/about-faq",
+          "quote": "AI Safety Camp is entirely online, and open to participants in all time-zones."
+        }
+      ]
+    }
+  ]
+}

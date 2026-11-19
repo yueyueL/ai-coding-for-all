@@ -1,0 +1,42 @@
+/* No accent stripe: 251 of these rendered site-wide, one on every entry page
+   that has a source, all of them wearing the same 4px primary border as the
+   "Short answer" recommendation. The token is the answer or it is nothing. The
+   hairline that the other panels already use does the separating work here. */
+.relatedLearning {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+}
+
+.relatedLearning h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.relatedLearning p {
+  margin-bottom: 0.5rem;
+}
+
+.relatedLearning ul {
+  margin-bottom: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.relatedLearning a {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.relatedLearning a:hover,
+.relatedLearning a:focus-visible {
+  color: var(--ifm-color-primary);
+}
+
+.relatedLearning a:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--hub-shadow-focus);
+  border-radius: var(--ifm-global-radius);
+}

@@ -1,0 +1,1887 @@
+{
+  "key": "code-knowledge-maintenance",
+  "label": "Understand & maintain a codebase",
+  "group": "engineering-jobs",
+  "intents": {
+    "restLabel": "Other codebase tools",
+    "groups": [
+      {
+        "key": "repo",
+        "question": "Hand a whole repository to a chat assistant",
+        "hint": "Packagers that turn a repository into one file or prompt you can paste or upload, so a chat assistant sees the whole project.",
+        "match": {
+          "track": [
+            "repository-packagers"
+          ]
+        },
+        "starts": []
+      },
+      {
+        "key": "context",
+        "question": "Give an agent current docs or a map of the code",
+        "hint": "MCP servers and indexes that feed a coding agent version-specific library docs or a symbol-level view of your repository.",
+        "match": {
+          "track": [
+            "codebase-understanding"
+          ]
+        },
+        "starts": [
+          "context7",
+          "gitmcp"
+        ]
+      },
+      {
+        "key": "explain",
+        "question": "Read a generated explanation of a codebase",
+        "hint": "Services that write a wiki or answer questions about a repository, for a person reading an unfamiliar project.",
+        "match": {
+          "track": [
+            "documentation-generators"
+          ]
+        },
+        "starts": [
+          "deepwiki"
+        ]
+      },
+      {
+        "key": "change",
+        "question": "Clean up or change code across a whole codebase",
+        "hint": "Structural search-and-rewrite, scripted migrations, and checks that find dead code or code that is hard to change.",
+        "match": {
+          "track": [
+            "large-scale-code-changes",
+            "code-health-analysis"
+          ]
+        },
+        "starts": [
+          "ast-grep"
+        ]
+      },
+      {
+        "key": "memory",
+        "question": "Keep memory across sessions, for you or your agent",
+        "hint": "Tools that remember what you or a coding agent worked on, so the next session starts with that context.",
+        "match": {
+          "track": [
+            "developer-memory"
+          ]
+        },
+        "starts": [
+          "pieces"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "aws-transform",
+      "name": "AWS Transform",
+      "homepage": "https://aws.amazon.com/transform/",
+      "summary": "AWS workbench for agent-assisted infrastructure migration, application modernization, custom code transformation, and technical-debt remediation.",
+      "cost": "freemium",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://aws.amazon.com/transform/pricing/",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html",
+        "pricing": "https://aws.amazon.com/transform/pricing/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "software-engineering-practice",
+        "ai-agents",
+        "devops-deployment"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Use requires an AWS account, a workspace in a supported Region, authorized users and workload-specific connectors, repository access and IAM permissions. Connector accounts can be constrained to the same AWS Organization.",
+          "url": "https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Start from the AWS Transform Console, enable a workspace, assign roles, connect the needed accounts or repositories, choose an agent and review the proposed plan and human approval steps before execution or deployment.",
+          "url": "https://aws.amazon.com/transform/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Hosted agents and shared workspaces cover assessment, infrastructure migration, Windows and mainframe modernization, custom code transformations and continuous technical-debt analysis and remediation.",
+          "url": "https://aws.amazon.com/transform/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Each agent supports specific source workloads, targets and connectors. Teams remain responsible for source access, testing, human approvals, security, deployment and verifying transformed code and infrastructure.",
+          "url": "https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Assessment, Windows, mainframe and VMware agents currently have no additional Transform fee. Custom and preview continuous work are paid; custom costs USD 0.035 per active agent minute, and dependent AWS resources bill separately.",
+          "url": "https://aws.amazon.com/transform/pricing/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "AWS Transform is standing with no application deadline. Continuous modernization is currently Preview, agent coverage and prices can change, and paused custom transformations stop automatically after 24 hours.",
+          "url": "https://aws.amazon.com/transform/pricing/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Workspace creation is currently supported in eight general Regions, with São Paulo limited to mainframe agents. Jobs follow workspace Region, VMware targets differ, and some processing can occur in another Region.",
+          "url": "https://docs.aws.amazon.com/transform/latest/userguide/regions.html",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "large-scale-code-changes"
+    },
+    {
+      "kind": "map-only",
+      "id": "context7",
+      "name": "Context7",
+      "homepage": "https://context7.com/docs/overview",
+      "summary": "MCP, CLI and API service that retrieves current version-specific library documentation for coding agents and AI-enabled developer workflows.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://context7.com/plans",
+        "checked": "2026-11-11"
+      },
+      "openness": "source-available",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://context7.com/docs/overview",
+        "pricing": "https://context7.com/plans",
+        "repository": "https://github.com/upstash/context7",
+        "security": "https://context7.com/docs/security/overview",
+        "privacy": "https://context7.com/docs/security/data-privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "mcp-and-tools",
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "prompting-and-context",
+        "debugging-with-ai",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Free plan is for individuals retrieving public-repository documentation; private repositories, collaboration and higher team usage require paid plans.",
+          "url": "https://context7.com/plans",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install the CLI or MCP package, connect the hosted endpoint, or create an API key or OAuth session; an API key is recommended for higher limits and required for account features.",
+          "url": "https://github.com/upstash/context7",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Free includes 1,000 monthly API calls and blocks normal calls at exhaustion while granting 20 daily bonus calls until reset; Pro adds per-seat usage and private repositories.",
+          "url": "https://context7.com/plans",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply an MCP-compatible client, supported runtime or HTTP integration and must select trustworthy library IDs, versions and source documentation.",
+          "url": "https://github.com/upstash/context7",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT covers the public MCP, CLI and related packages, not the private hosted parsing, crawling and API backend; Pro overage and private-repository parsing are separately billed.",
+          "url": "https://github.com/upstash/context7",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "Hosted indexes and metadata use US and EU infrastructure; enterprise customers can request region-specific residency or a negotiated self-hosted deployment.",
+          "url": "https://context7.com/docs/security/data-privacy",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 64600,
+        "evidence": {
+          "url": "https://github.com/upstash/context7",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "codebase-understanding",
+      "landmark": "Pulls version-specific docs from a library's own source into an agent's prompt over MCP or CLI; Free covers public repositories.",
+      "recommendedFor": "Stopping a coding agent from writing against an outdated library API",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "deepwiki",
+      "name": "DeepWiki",
+      "homepage": "https://deepwiki.com/",
+      "summary": "Devin-hosted repository understanding with source-linked wikis, diagrams and Q&A, plus private indexing through Devin plans.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://docs.devin.ai/admin/billing/self-serve",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://docs.devin.ai/work-with-devin/deepwiki",
+        "privacy": "https://devin.ai/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "rag-and-data"
+      ],
+      "skills": [
+        "debugging-with-ai",
+        "evaluating-ai-outputs"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can browse and query indexed public GitHub repositories; the public MCP server is free and requires no authentication.",
+          "url": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Open an indexed owner/repository route or submit a public GitHub URL. Private repository indexing requires a Devin account, connected source host and repository permission.",
+          "url": "https://docs.devin.ai/work-with-devin/deepwiki",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Generated pages include architecture diagrams, source citations and Q&A; the full private Ask Devin experience adds advanced search, planning and session creation.",
+          "url": "https://docs.devin.ai/work-with-devin/deepwiki",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Generated explanations can be incomplete or stale and do not replace source review. Repository content and service output retain separate rights, privacy and visibility controls.",
+          "url": "https://docs.devin.ai/work-with-devin/deepwiki",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "documentation-generators"
+    },
+    {
+      "kind": "map-only",
+      "id": "dosu",
+      "name": "Dosu",
+      "homepage": "https://dosu.dev/",
+      "summary": "Hosted code-knowledge assistant that generates and maintains documentation, answers repository questions and helps triage open-source issues.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://dosu.dev/pricing",
+        "checked": "2026-08-12"
+      },
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "lifecycle": "open",
+      "links": {
+        "pricing": "https://dosu.dev/pricing",
+        "documentation": "https://docs.dosu.dev/",
+        "privacy": "https://dosu.dev/legal/privacy",
+        "community": "https://discord.com/invite/9QkdxuwNzZ"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "collaborating-with-ai-and-humans",
+        "asking-good-technical-questions",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Users must be at least 18 and create an account; Free connects public GitHub or GitLab repositories, while private knowledge and team integrations require Pro or Enterprise.",
+          "url": "https://dosu.dev/legal/terms",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Create an account, install the CLI or connect a repository integration. Public OSS maintainer features are requested through the pricing or partner contact route.",
+          "url": "https://dosu.dev/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Free provides 200 monthly credits, public repositories, generated and synchronized documentation, MCP, web chat, review controls and standard Discord support.",
+          "url": "https://dosu.dev/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Repository and integration permissions expose selected code, issues, discussions or knowledge sources to Dosu; users remain responsible for reviewing generated changes.",
+          "url": "https://dosu.dev/legal/privacy",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Pro is billed annually at the displayed monthly equivalent and supports credit add-ons; enterprise self-hosting, audit logs, SSO, SLA and private controls are negotiated.",
+          "url": "https://dosu.dev/pricing",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "region",
+          "value": "No exhaustive country list is published; hosted, model, integration, payment, export and legal-provider availability can still limit access.",
+          "url": "https://dosu.dev/legal/terms",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "documentation-generators"
+    },
+    {
+      "kind": "map-only",
+      "id": "openwiki",
+      "name": "OpenWiki",
+      "homepage": "https://github.com/langchain-ai/openwiki",
+      "summary": "MIT local command-line tool that generates and updates agent-oriented documentation from code and personal sources.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/langchain-ai/openwiki/blob/main/LICENSE",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "v0.9.0 was released November 5, 2026 and the project is changing quickly. Pin the CLI and re-check provider, connector, ignore-rule and telemetry behavior before processing sensitive sources.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/langchain-ai/openwiki/releases/tag/v0.9.0",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://github.com/langchain-ai/openwiki/blob/main/openwiki/operations/telemetry.md",
+        "repository": "https://github.com/langchain-ai/openwiki",
+        "changelog": "https://github.com/langchain-ai/openwiki/releases"
+      },
+      "linksChecked": "2026-09-01",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding",
+        "rag-and-data"
+      ],
+      "skills": [
+        "collaborating-with-ai-and-humans",
+        "prompting-and-context",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may use covered CLI code under MIT with the documented Node and package-manager prerequisites. Source and connector access must be authorized.",
+          "url": "https://github.com/langchain-ai/openwiki/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install the CLI, select a repository or configured personal source, choose a supported cloud or local model provider, set credentials and generate or update a local wiki.",
+          "url": "https://github.com/langchain-ai/openwiki/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "OpenWiki supplies code and personal-source ingestion, generated agent-oriented wiki files, incremental updates, connector workflows and a local visualizer.",
+          "url": "https://github.com/langchain-ai/openwiki/blob/main/README.md",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Every generation route needs a cloud account and key, cloud IAM or OAuth, or user-operated Ollama or LM Studio hardware. OpenWiki grants no model tokens or compute.",
+          "url": "https://github.com/langchain-ai/openwiki/blob/main/openwiki/operations/telemetry.md",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Secrets and connector caches are stored locally, and one anonymous PostHog event is sent per run unless disabled. Ignore rules block direct reads but do not guarantee topic suppression.",
+          "url": "https://github.com/langchain-ai/openwiki/blob/main/openwiki/operations/telemetry.md",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v0.9.0 was released November 5, 2026; pin the CLI and review changes before relying on provider, connector or privacy behavior.",
+          "url": "https://github.com/langchain-ai/openwiki/releases/tag/v0.9.0",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The CLI states no country, age or institution gate. Model providers, source connectors, package hosts and export controls can impose separate geographic limits.",
+          "url": "https://github.com/langchain-ai/openwiki",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "documentation-generators"
+    },
+    {
+      "kind": "map-only",
+      "id": "pieces",
+      "name": "Pieces",
+      "homepage": "https://pieces.app/",
+      "summary": "Paid desktop memory layer that captures searchable work context on-device and can use local or cloud models.",
+      "cost": "paid",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://pieces.app/pricing",
+        "checked": "2026-08-11"
+      },
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.pieces.app/",
+        "pricing": "https://pieces.app/pricing",
+        "community": "https://discord.gg/getpieces",
+        "changelog": "https://pieces.app/updates",
+        "privacy": "https://pieces.app/legal/privacy-policy"
+      },
+      "linksChecked": "2026-08-11",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "prompting-and-context"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The desktop app requires a supported device; account-free local use is possible for some workflows, while sync and cloud features require a Pieces account.",
+          "url": "https://docs.pieces.app/products/core-dependencies/pieces-os/quick-menu",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install PiecesOS and a supported desktop or editor integration. New users receive a seven-day Pro trial; the current pricing page requires a payment method for the trial.",
+          "url": "https://pieces.app/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Pieces captures and searches work context on-device, supports reusable snippets and can use local models or optional cloud and blended model routes.",
+          "url": "https://docs.pieces.app/products/core-dependencies/on-device-storage",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply a compatible computer, storage and any external model or cloud account selected for optional inference or synchronization.",
+          "url": "https://docs.pieces.app/",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Continued use after the trial is paid. The proprietary licence, telemetry settings, sync choices and third-party model terms remain separate from ownership of user content.",
+          "url": "https://pieces.app/legal/terms",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "region",
+          "value": "The reviewed pages do not publish one exhaustive country, cloud-model or feature matrix; device support and third-party service availability vary.",
+          "url": "https://pieces.app/legal/privacy-policy",
+          "checked": "2026-08-11"
+        }
+      ],
+      "track": "developer-memory"
+    },
+    {
+      "kind": "map-only",
+      "id": "serena",
+      "name": "Serena",
+      "homepage": "https://github.com/oraios/serena",
+      "summary": "MIT MCP server for semantic code retrieval and editing, with an optional paid JetBrains language backend.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://oraios.github.io/serena/02-usage/025_jetbrains_plugin.html",
+        "checked": "2026-08-10"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "v2.1.0 was released October 19, 2026, after the v2.0.0 major release on October 13, and the project changes quickly. Review trusted-project, host, listener, tool, memory and usage-reporting controls whenever upgrading.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/oraios/serena/blob/main/CHANGELOG.md",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://oraios.github.io/serena/02-usage/010_installation.html",
+        "repository": "https://github.com/oraios/serena",
+        "security": "https://oraios.github.io/serena/02-usage/070_security.html",
+        "changelog": "https://github.com/oraios/serena/blob/main/CHANGELOG.md"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "debugging-with-ai",
+        "collaborating-with-ai-and-humans",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install the MIT MCP server and default language-server backend. Some languages need extra runtimes; the JetBrains plugin is a separate paid product with a trial.",
+          "url": "https://github.com/oraios/serena/blob/main/LICENSE",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Install with uv, initialize a project and connect a supported MCP client. Select and configure the language backend, tools and trusted projects before use.",
+          "url": "https://oraios.github.io/serena/02-usage/010_installation.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Serena supplies symbol-aware retrieval and editing tools, project memories, multiple language backends, MCP client integrations and local dashboard workflows.",
+          "url": "https://github.com/oraios/serena",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply an MCP-capable AI client, model account or local model, repository, language tooling, IDE where applicable and machine resources. Serena includes no model credit.",
+          "url": "https://github.com/oraios/serena",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Enabled tools can read and edit project files, run shell commands and retain memories and logs. Keep listeners on loopback, trust projects deliberately and disable optional usage reporting if required.",
+          "url": "https://oraios.github.io/serena/02-usage/070_security.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "There is no application deadline. v2.1.0 was released October 19, 2026; fast-moving host, project, backend and security controls should be rechecked after upgrades.",
+          "url": "https://github.com/oraios/serena/blob/main/CHANGELOG.md",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The MIT core states no country, age or institution gate. MCP clients, model providers, language servers, JetBrains and marketplaces can impose separate limits.",
+          "url": "https://github.com/oraios/serena",
+          "checked": "2026-08-10"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 28265,
+        "evidence": {
+          "url": "https://github.com/oraios/serena",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "codebase-understanding"
+    },
+    {
+      "kind": "map-only",
+      "id": "swimm",
+      "name": "Swimm",
+      "homepage": "https://swimm.io/",
+      "summary": "Paid product-enabled service combining proprietary code analysis, AI agents and specialists for legacy-system understanding and modernization.",
+      "cost": "paid",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://swimm.io/pricing",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://swimm.io/about"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "track": "documentation-generators"
+    },
+    {
+      "kind": "map-only",
+      "id": "gh-standup",
+      "name": "gh-standup",
+      "homepage": "https://github.com/sgoedecke/gh-standup",
+      "summary": "MIT-licensed GitHub CLI extension that turns GitHub activity into AI-assisted standup reports through the GitHub Copilot CLI.",
+      "cost": "free-tier",
+      "added": "2026-08-09",
+      "costEvidence": {
+        "url": "https://github.com/features/copilot/plans",
+        "checked": "2026-08-09"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "Checked 2026-11-12: the README still uses GitHub Models by default, but GitHub retired that service on 30 July 2026. Run it with --provider copilot, which needs GitHub Copilot CLI and is subject to Copilot account, policy and usage limits.",
+      "lifecycleEvidence": {
+        "url": "https://docs.github.com/en/github-models",
+        "checked": "2026-11-12"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "repository": "https://github.com/sgoedecke/gh-standup",
+        "pricing": "https://github.com/features/copilot/plans",
+        "changelog": "https://github.com/sgoedecke/gh-standup/releases",
+        "community": "https://github.com/sgoedecke/gh-standup/issues"
+      },
+      "linksChecked": "2026-08-09",
+      "deployment": "local",
+      "inferenceLocation": "vendor-cloud",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "collaborating-with-ai-and-humans",
+        "prompting-and-context",
+        "git-and-version-control"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Collects commits, pull requests, issues and reviews for a chosen user, repository and date range, then formats that GitHub activity into a configurable-language standup report.",
+          "url": "https://github.com/sgoedecke/gh-standup",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Requires a GitHub account and authenticated GitHub CLI. Organization activity can require read:org authorization, and organization administrators may govern Copilot availability.",
+          "url": "https://github.com/sgoedecke/gh-standup",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install with gh extension install sgoedecke/gh-standup and run gh standup --provider copilot. The plain default command still targets the retired GitHub Models service.",
+          "url": "https://github.com/sgoedecke/gh-standup",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Install and authenticate both GitHub CLI and GitHub Copilot CLI for the usable backend. Review generated reports before sharing because activity context is sent to vendor-cloud inference.",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "commitment",
+          "value": "Choose lookback days, user, repository, model and language as needed. Copilot CLI calls consume plan-limited AI usage, and private or organization activity remains subject to repository permissions.",
+          "url": "https://github.com/features/copilot/plans",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "region",
+          "value": "The public source has no residence condition; actual use depends on GitHub and Copilot availability, account eligibility and organization policy in the user's location.",
+          "url": "https://github.com/features/copilot/plans",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing source release, but the default provider stopped working when GitHub Models retired on 30 July 2026. Explicit Copilot-provider use is the documented surviving route.",
+          "url": "https://docs.github.com/en/github-models",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "developer-memory"
+    },
+    {
+      "kind": "map-only",
+      "id": "repowise-codebase-intelligence",
+      "name": "Repowise",
+      "homepage": "https://www.repowise.dev/",
+      "summary": "Codebase index for agent context, source-linked documentation, architecture, code-health signals and change-risk analysis.",
+      "cost": "free-tier",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://www.repowise.dev/",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "ai-agents"
+      ],
+      "track": "codebase-understanding",
+      "openness": "open-source",
+      "license": "AGPL-3.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/repowise-dev/repowise",
+        "documentation": "https://docs.repowise.dev/",
+        "pricing": "https://www.repowise.dev/pricing"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A reusable repository index supplies code structure, dependencies, call relationships, git history, health signals, tests, decisions and source-linked documentation to developers and agents.",
+          "url": "https://www.repowise.dev/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "application",
+          "value": "Public repositories can be browsed without an account; signing in provides ten grounded hosted answers each month, and the open-source engine can instead run locally.",
+          "url": "https://www.repowise.dev/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The local AGPL-3.0 engine uses the user's model provider or local model. Hosted private repositories and organizational deployment use separate product paths.",
+          "url": "https://www.repowise.dev/",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "ast-grep",
+      "name": "ast-grep",
+      "homepage": "https://ast-grep.github.io/",
+      "summary": "MIT Rust tool that searches, lints and rewrites code by syntax tree instead of text in 20+ languages, with docs for driving it from an agent.",
+      "cost": "free",
+      "added": "2026-09-14",
+      "costEvidence": {
+        "url": "https://github.com/ast-grep/ast-grep",
+        "checked": "2026-09-14"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://ast-grep.github.io/guide/quick-start.html",
+        "repository": "https://github.com/ast-grep/ast-grep",
+        "changelog": "https://github.com/ast-grep/ast-grep/releases"
+      },
+      "linksChecked": "2026-09-14",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "prompting-and-context",
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A pattern such as `$PROP && $PROP()` is matched against the parsed tree and rewritten to `$PROP?.()`, so one rule expresses a rename or API migration across a whole repository instead of a regular expression that cannot see syntax.",
+          "url": "https://ast-grep.github.io/guide/quick-start.html",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "application",
+          "value": "Install with brew, MacPorts, nix, cargo, npm or pip and run it against a directory; the quick-start asks for no account, key or signup.",
+          "url": "https://ast-grep.github.io/guide/quick-start.html",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You supply the repository and approve each rewrite. The tool ships no model; the AI page documents four ways to hand it to an agent instead — a Claude Code skill, an AGENTS.md prompt, an llms-full.txt context dump and an MCP server.",
+          "url": "https://ast-grep.github.io/advanced/prompting.html",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "commitment",
+          "value": "Rewrites edit files in place unless the interactive mode is used, so run it inside version control and read the diff.",
+          "url": "https://ast-grep.github.io/guide/quick-start.html",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install it; the repository page states the MIT licence.",
+          "url": "https://github.com/ast-grep/ast-grep",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "deadline",
+          "value": "No deadline. Release 0.45.3 is dated 2026-08-31 and the default branch carried commits on 2026-09-13.",
+          "url": "https://github.com/ast-grep/ast-grep/releases",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "region",
+          "value": "Installed from public package registries with no country, age or institution gate stated by the project.",
+          "url": "https://github.com/ast-grep/ast-grep",
+          "checked": "2026-09-14"
+        }
+      ],
+      "track": "large-scale-code-changes"
+    },
+    {
+      "kind": "map-only",
+      "id": "gitmcp",
+      "name": "GitMCP",
+      "homepage": "https://gitmcp.io",
+      "summary": "Turns any public GitHub repository into a remote MCP server by swapping the domain in its URL, so an agent reads that project's docs with no install.",
+      "cost": "free",
+      "added": "2026-09-14",
+      "costEvidence": {
+        "url": "https://github.com/idosal/git-mcp",
+        "checked": "2026-09-14"
+      },
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hosted",
+      "inferenceLocation": "your-choice",
+      "lifecycle": "check",
+      "lifecycleNote": "The hosted service is live, but the newest commit on the repository is dated 2026-05-08. Treat it as stable-but-quiet and re-check before depending on it.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/idosal/git-mcp",
+        "checked": "2026-09-14"
+      },
+      "links": {
+        "repository": "https://github.com/idosal/git-mcp",
+        "documentation": "https://gitmcp.io"
+      },
+      "linksChecked": "2026-09-14",
+      "topics": [
+        "mcp-and-tools",
+        "ai-assisted-coding",
+        "rag-and-data"
+      ],
+      "skills": [
+        "prompting-and-context"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "No index and no library identifier: any public repository works immediately, including one published yesterday, where a curated documentation service can only serve what it has ingested.",
+          "url": "https://gitmcp.io",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "application",
+          "value": "Replace github.com with gitmcp.io in the repository URL and point an MCP client at the result; the landing page states the substitution rules.",
+          "url": "https://gitmcp.io",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "An MCP-capable client. The repository must be public — this reaches nothing private.",
+          "url": "https://github.com/idosal/git-mcp",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "commitment",
+          "value": "It is a third-party hosted service standing between your agent and GitHub. The provider states it does not store repository content; read that statement yourself before pointing work tooling at it.",
+          "url": "https://github.com/idosal/git-mcp",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0, and the provider states it is free to the community with no associated costs.",
+          "url": "https://github.com/idosal/git-mcp/blob/main/LICENSE",
+          "checked": "2026-09-14"
+        },
+        {
+          "kind": "region",
+          "value": "Public hosted service with no stated country gate.",
+          "url": "https://gitmcp.io",
+          "checked": "2026-09-14"
+        }
+      ],
+      "track": "codebase-understanding"
+    },
+    {
+      "kind": "map-only",
+      "id": "knip",
+      "name": "Knip",
+      "homepage": "https://knip.dev/",
+      "summary": "ISC-licensed tool that finds and removes unused files, dependencies and exports in JavaScript and TypeScript projects.",
+      "cost": "free",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://github.com/webpro-nl/knip",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "ISC",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/webpro-nl/knip",
+        "documentation": "https://knip.dev/"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice",
+        "web-development"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "dependency-and-supply-chain-safety"
+      ],
+      "track": "code-health-analysis",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Starts from the real entry points of 150+ frameworks and tools (Next.js, Vite, Vitest, ESLint, GitHub Actions and more) to report dead files, unused npm dependencies and unused exports.",
+          "url": "https://knip.dev/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Run npx knip in the project; the docs say the Knip MCP server can be used to create the configuration file.",
+          "url": "https://knip.dev/",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "openrewrite",
+      "name": "OpenRewrite",
+      "homepage": "https://docs.openrewrite.org/",
+      "summary": "Automated refactoring engine whose recipes make repeatable, format-preserving migrations; Java-family recipes are Apache-2.0, others need a subscription.",
+      "cost": "freemium",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://docs.openrewrite.org/running-recipes/getting-started",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.openrewrite.org/",
+        "repository": "https://github.com/openrewrite/rewrite"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "track": "large-scale-code-changes",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Recipes edit lossless semantic trees and write back source that keeps the original formatting, so the same migration can be re-run and reviewed deterministically; runs through the Maven or Gradle plugin or the Moderne CLI.",
+          "url": "https://docs.openrewrite.org/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Core and the Java, Groovy, Kotlin, XML, YAML and HCL modules are Apache-2.0. JavaScript, TypeScript, C#, Python, Go, Ruby, Scala and Android modules use the Moderne Source Available License; enterprise recipes are proprietary.",
+          "url": "https://docs.openrewrite.org/licensing/openrewrite-licensing",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "New releases now come from the Code Genome Project, which requires sign-in and a download token; Apache-licensed recipes are open to any signed-in user, while source-available and proprietary recipes need a Moderne subscription.",
+          "url": "https://docs.openrewrite.org/running-recipes/getting-started",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "codemod",
+      "name": "Codemod",
+      "homepage": "https://codemod.com/",
+      "summary": "Apache-2.0 CLI and registry for scripted code migrations with ast-grep support, plus an agent skill and MCP server; team features are paid.",
+      "cost": "freemium",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://codemod.com/pricing",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://docs.codemod.com/",
+        "repository": "https://github.com/codemod/codemod",
+        "pricing": "https://codemod.com/pricing"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "dependency-and-supply-chain-safety"
+      ],
+      "track": "large-scale-code-changes",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Scaffold, share and run multi-step code transformations locally for framework upgrades, design-system migrations and dependency changes, with a public registry of codemods.",
+          "url": "https://docs.codemod.com/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "The free Community plan includes the CLI, the open-source engine, the Codemod Skill and MCP, and public and private codemods with unlimited seats; pro codemods and Codemod AI start at the $1,000-a-month Team plan.",
+          "url": "https://codemod.com/pricing",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "codescene",
+      "name": "CodeScene",
+      "homepage": "https://codescene.com/",
+      "summary": "Code-health and technical-debt analysis with a CodeHealth MCP server for coding agents; free Community Edition for open-source projects.",
+      "cost": "freemium",
+      "added": "2026-09-23",
+      "costEvidence": {
+        "url": "https://codescene.com/pricing",
+        "checked": "2026-09-23"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "pricing": "https://codescene.com/pricing"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "track": "code-health-analysis",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The CodeHealth MCP server, included from the Standard plan, gives a coding agent a deterministic code-health target so new code does not add unhealthy hotspots.",
+          "url": "https://codescene.com/pricing",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Standard is EUR 18 and Pro EUR 27 per active author a month billed yearly, cloud or on-prem; an active author is anyone who committed to the analysed code in the last three months. ACE is priced by sales.",
+          "url": "https://codescene.com/pricing",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "A free Community Edition for open-source projects includes automated code reviews, hotspot-based technical-debt views and knowledge-distribution maps; private code needs a paid plan or trial.",
+          "url": "https://codescene.com/pricing",
+          "checked": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "repomix",
+      "name": "Repomix",
+      "homepage": "https://repomix.com",
+      "summary": "MIT-licensed CLI that packages repository content into AI-friendly XML, Markdown, JSON or plain-text context files.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://github.com/yamadashy/repomix/blob/main/LICENSE",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://repomix.com/guide/",
+        "repository": "https://github.com/yamadashy/repomix",
+        "privacy": "https://repomix.com/guide/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "skills": [
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The CLI creates token-counted context files locally without supplying a model or inference service.",
+          "url": "https://repomix.com/guide/",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users choose files, review generated output and provide any downstream model access themselves.",
+          "url": "https://repomix.com/guide/security",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Remote executable configs require explicit trust; hosted uploads and CLI processing have different data paths.",
+          "url": "https://repomix.com/guide/privacy",
+          "checked": "2026-08-12"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 27967,
+        "evidence": {
+          "url": "https://github.com/yamadashy/repomix",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "repository-packagers"
+    },
+    {
+      "kind": "map-only",
+      "id": "code2prompt",
+      "name": "code2prompt",
+      "homepage": "https://github.com/mufeedvh/code2prompt",
+      "summary": "MIT-licensed Rust command-line tool that turns a codebase into a single prompt with a source tree, respecting .gitignore and counting tokens.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/mufeedvh/code2prompt/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Converts a codebase into a single LLM prompt with a source tree, counts tokens so you can stay inside a context window, and supports Handlebars templates for shaping the output.",
+          "url": "https://github.com/mufeedvh/code2prompt",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with cargo install code2prompt, brew install code2prompt, pip install code2prompt-rs for the Python SDK, or download a binary release; a CLI with a terminal UI and an MCP server are also included.",
+          "url": "https://github.com/mufeedvh/code2prompt",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "It respects .gitignore during traversal, so what ends up in the prompt depends on your ignore rules; review the output before sending it anywhere.",
+          "url": "https://github.com/mufeedvh/code2prompt",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT licensed with no account or key. It produces text locally and supplies no model access of its own.",
+          "url": "https://github.com/mufeedvh/code2prompt/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://github.com/mufeedvh/code2prompt/blob/main/README.md",
+        "repository": "https://github.com/mufeedvh/code2prompt"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "repository-packagers"
+    },
+    {
+      "kind": "map-only",
+      "id": "yek",
+      "name": "yek",
+      "homepage": "https://github.com/mohsen1/yek",
+      "summary": "MIT-licensed Rust command-line tool that serializes the text files of a repository or directory into one file for a model to read.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/bodo-run/yek/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "ai-assisted-coding"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Serializes text-based files in a repository or directory for LLM consumption, and uses the Git history to infer which files are more important so they appear later in the output where models attend more closely.",
+          "url": "https://github.com/bodo-run/yek",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install via a shell script on Unix-like systems, a PowerShell script on Windows, or build from source with Cargo. Output can be text or JSON, with optional line numbers and a directory tree header.",
+          "url": "https://github.com/bodo-run/yek",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "It respects .gitignore rules, and output can be capped by byte size (for example 100MB) or by token count (for example 128k), so you set the budget yourself.",
+          "url": "https://github.com/bodo-run/yek",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT licensed with no account or key required.",
+          "url": "https://github.com/bodo-run/yek/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://github.com/mohsen1/yek/blob/main/README.md",
+        "repository": "https://github.com/mohsen1/yek"
+      },
+      "linksChecked": "2026-11-11",
+      "track": "repository-packagers"
+    },
+    {
+      "kind": "map-only",
+      "id": "gitingest",
+      "name": "Gitingest",
+      "homepage": "https://gitingest.com",
+      "summary": "MIT-licensed tool that turns a Git repository into one prompt-ready text digest, from a website, a pip-installed command line or a Python package.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://github.com/coderamp-labs/gitingest/blob/main/LICENSE",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "rag-and-data",
+        "ai-assisted-coding"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://github.com/coderamp-labs/gitingest/blob/main/README.md",
+        "repository": "https://github.com/coderamp-labs/gitingest"
+      },
+      "linksChecked": "2026-08-29",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Converts a Git repository into a single text digest of its codebase that can be pasted into a model prompt.",
+          "url": "https://github.com/coderamp-labs/gitingest",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "application",
+          "value": "Use the hosted site, install the command line tool with pip or pipx, add the browser extension for Chrome, Firefox or Edge, or call the Python package from your own code.",
+          "url": "https://github.com/coderamp-labs/gitingest",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A public repository needs no account. A private repository needs a GitHub personal access token that you create yourself.",
+          "url": "https://github.com/coderamp-labs/gitingest",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT licensed, with no account, key or payment required for the hosted site or the command line tool. It produces text and supplies no model access of its own.",
+          "url": "https://github.com/coderamp-labs/gitingest/blob/main/LICENSE",
+          "checked": "2026-08-29"
+        }
+      ],
+      "track": "repository-packagers"
+    },
+    {
+      "kind": "map-only",
+      "id": "basic-memory",
+      "name": "Basic Memory",
+      "homepage": "https://basicmemory.com/",
+      "links": {
+        "documentation": "https://basicmemory.com/"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Local-first memory for AI assistants that keeps notes as plain Markdown files on your own machine and exposes them to MCP clients such as Claude Code.",
+      "cost": "freemium",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://basicmemory.com/pricing",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "ai-agents",
+        "mcp-and-tools",
+        "software-engineering-practice"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The local option is listed at $0: 'Open source and offline. Your knowledge graph lives on your own machine.'",
+          "url": "https://basicmemory.com/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install locally with `uv tool install basic-memory`; the cloud version is a separate signup.",
+          "url": "https://github.com/basicmachines-co/basic-memory",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Cloud plans are Team at $15/seat/month (dropping to $13 at 10+ seats and $12 at 20+), Business at $30/seat/month, and a custom Agent Infrastructure tier, all after a 7-day trial.",
+          "url": "https://basicmemory.com/pricing",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The self-hosted code is licensed AGPL-3.0.",
+          "url": "https://github.com/basicmachines-co/basic-memory",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "developer-memory",
+      "landmark": "The local version is $0 and works offline under AGPL-3.0, installed with uv; the cloud version is a separate paid signup.",
+      "recommendedFor": "Giving Claude Code or another MCP client notes that persist between sessions",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "mcp-knowledge-graph-memory-server",
+      "name": "MCP Knowledge Graph Memory Server",
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+      "links": {
+        "repository": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory"
+      },
+      "linksChecked": "2026-08-29",
+      "summary": "Reference MCP server that stores entities, relations and observations in a local JSONL file, letting any MCP client save and recall facts between sessions.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "mcp-and-tools",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Run it with `npx -y @modelcontextprotocol/server-memory`, from the `mcp/memory` Docker image, or through one-click install buttons for VS Code and VS Code Insiders.",
+          "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Memory is a local knowledge graph of entities, relations and observations written to memory.jsonl, and the path can be changed with the MEMORY_FILE_PATH environment variable.",
+          "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The servers repository is held by 'Model Context Protocol a Series of LF Projects, LLC' and licensed Apache-2.0 for new code with MIT for earlier contributions.",
+          "url": "https://github.com/modelcontextprotocol/servers/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "You need an MCP-capable client such as Claude Desktop or VS Code; configuration snippets for both are in the server's README.",
+          "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+          "checked": "2026-08-17"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:mcp-inspector"
+      ],
+      "track": "developer-memory"
+    },
+    {
+      "kind": "map-only",
+      "id": "byterover-cli-formerly-cipher",
+      "name": "ByteRover CLI (formerly Cipher)",
+      "homepage": "https://github.com/campfirein/byterover-cli",
+      "summary": "Archived source-available CLI for portable coding-agent memory and project context, with optional cloud sync.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/campfirein/byterover-cli/blob/main/LICENSE",
+        "checked": "2026-09-02"
+      },
+      "lifecycle": "retired",
+      "lifecycleNote": "The public CLI repository was archived on 2026-09-27 and is read-only. Retained as a source reference; this does not establish the status of ByteRover Cloud.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/campfirein/byterover-cli",
+        "checked": "2026-11-02"
+      },
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "mcp-and-tools"
+      ],
+      "track": "developer-memory",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The project describes itself as \"ByteRover CLI (brv) - The portable memory layer for autonomous coding agents (formerly Cipher)\" — memory that travels with you between coding agents rather than living inside one.",
+          "url": "https://github.com/campfirein/byterover-cli",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The public code uses Elastic License 2.0 rather than an open-source licence. Review its hosted-service restrictions before redistribution or operating a service.",
+          "url": "https://github.com/campfirein/byterover-cli",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The archived CLI has bundled macOS/Linux installers or an npm route requiring Node.js 20+. Configure model access separately; cloud collaboration uses a ByteRover login.",
+          "url": "https://github.com/campfirein/byterover-cli",
+          "checked": "2026-11-02"
+        }
+      ],
+      "openness": "source-available",
+      "license": "Elastic-2.0",
+      "links": {
+        "repository": "https://github.com/campfirein/byterover-cli"
+      },
+      "linksChecked": "2026-09-01"
+    },
+    {
+      "kind": "map-only",
+      "id": "beads",
+      "name": "Beads",
+      "homepage": "https://github.com/gastownhall/beads",
+      "summary": "MIT, Dolt-backed, dependency-aware issue tracker that gives coding agents persistent task memory across sessions and context resets.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/gastownhall/beads",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "ai-agents",
+        "software-engineering-practice"
+      ],
+      "track": "developer-memory",
+      "openness": "open-source",
+      "license": "MIT",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Described as a dependency-aware, Dolt-backed issue tracker built for AI coding agents that survive context loss; it replaces markdown task lists with task claiming, dependency tracking and memory compaction.",
+          "url": "https://github.com/gastownhall/beads",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "application",
+          "value": "Install with brew install beads, npm install -g @beads/bd, or the install script, then run bd inside a git repository so agents can create and claim issues.",
+          "url": "https://github.com/gastownhall/beads",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Runs on macOS, Linux, Windows and FreeBSD; Claude Code integration is documented and other agents drive it through the bd CLI.",
+          "url": "https://github.com/gastownhall/beads",
+          "checked": "2026-09-01"
+        }
+      ],
+      "links": {
+        "repository": "https://github.com/gastownhall/beads"
+      },
+      "linksChecked": "2026-09-02",
+      "sharesDomainWith": [
+        "map-only:gas-town"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "microsoft-learn-mcp-server",
+      "name": "Microsoft Learn MCP Server",
+      "homepage": "https://learn.microsoft.com/en-us/training/support/mcp",
+      "summary": "Free remote MCP server that lets an agent search Microsoft Learn documentation, fetch full articles and find code samples, with no sign-in.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://learn.microsoft.com/en-us/training/support/mcp",
+        "checked": "2026-09-25"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://learn.microsoft.com/en-us/training/support/mcp",
+        "repository": "https://github.com/MicrosoftDocs/mcp"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "mcp-and-tools",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "prompting-and-context"
+      ],
+      "track": "codebase-understanding",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "No authentication and no charge: point any MCP client that supports streamable HTTP at https://learn.microsoft.com/api/mcp; use is under the Microsoft Learn Terms of Use.",
+          "url": "https://learn.microsoft.com/en-us/training/support/mcp",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "benefit",
+          "value": "Tools search Microsoft's official documentation, fetch a complete article and search code samples; the index refreshes after content updates and fully once a day.",
+          "url": "https://learn.microsoft.com/en-us/training/support/mcp",
+          "checked": "2026-09-25"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:microsoft-agent-framework",
+        "map-only:azure-ai-content-safety",
+        "map-only:accessibility-fundamentals-microsoft-learn",
+        "map-only:microsoft-learn-github-copilot-fundamentals",
+        "map-only:microsoft-learn-code-maintenance-copilot-agent",
+        "map-only:microsoft-learn-build-with-playwright",
+        "map-only:microsoft-learn-pull-requests-on-github",
+        "map-only:microsoft-learn-testing-with-pytest",
+        "map-only:microsoft-certification-practice-assessments",
+        "map-only:microsoft-qna",
+        "map-only:microsoft-learn-for-educators-msle",
+        "/docs/learn/courses/career-and-regional/microsoft-learn-localized-editions",
+        "map-only:wsl"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "grep-by-vercel",
+      "name": "Grep by Vercel (grep.app)",
+      "homepage": "https://grep.app/",
+      "summary": "Vercel's free regex code search across about a million public GitHub repositories, in a browser or as a remote MCP server with no sign-in.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://grep.app/",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://vercel.com/blog/grep-a-million-github-repositories-via-mcp"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "software-engineering-practice",
+        "mcp-and-tools"
+      ],
+      "skills": [
+        "asking-good-technical-questions",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Vercel says Grep searches a million public GitHub repositories with regular expressions, filtered by language, repository and file path.",
+          "url": "https://vercel.com/blog/grep-a-million-github-repositories-via-mcp",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Vercel's post adds the remote server https://mcp.grep.app to Cursor or Claude Code with the URL alone, no key or token; on 2026-09-25 it answered a search without credentials.",
+          "url": "https://vercel.com/blog/grep-a-million-github-repositories-via-mcp",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Vercel's Grep terms (updated 8 July 2025) allow personal or internal business use from age 13, forbid bypassing its rate limits, and say code found stays under its repository's own licence.",
+          "url": "https://web.archive.org/web/20260512112827/https://grep.app/terms",
+          "checked": "2026-09-25"
+        }
+      ],
+      "track": "codebase-understanding",
+      "added": "2026-09-25",
+      "costNote": "No price is published; the MCP server answered without an account on the check date."
+    },
+    {
+      "kind": "map-only",
+      "id": "sourcebot",
+      "name": "Sourcebot",
+      "homepage": "https://www.sourcebot.dev/",
+      "summary": "Self-hosted code search across all your repositories, with symbol navigation, cited answers and a REST and MCP endpoint for AI agents.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://www.sourcebot.dev/pricing",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "pricing": "https://www.sourcebot.dev/pricing",
+        "repository": "https://github.com/sourcebot-dev/sourcebot"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "mcp-and-tools",
+        "software-engineering-practice"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Basic plan is free on your own infrastructure for up to 5 users, with code search, navigation, Ask Sourcebot and the REST API and MCP; Pro costs $20 per user a month.",
+          "url": "https://www.sourcebot.dev/pricing",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The setup wizard (npx setup-sourcebot) needs Node.js (24 LTS recommended), Docker and Docker Compose.",
+          "url": "https://github.com/sourcebot-dev/sourcebot",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "codebase-understanding"
+    },
+    {
+      "kind": "map-only",
+      "id": "codewiki-fsoft",
+      "name": "CodeWiki (FSoft-AI4Code)",
+      "homepage": "https://fsoft-ai4code.github.io/CodeWiki/",
+      "summary": "Open-source CLI that has AI agents write a wiki for a repository from its dependency graph: one page per module plus an overview, with diagrams.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/FSoft-AI4Code/CodeWiki",
+        "checked": "2026-11-01"
+      },
+      "costNote": "Needs an LLM API key, a Claude or Codex subscription, or an AI IDE that speaks MCP.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/FSoft-AI4Code/CodeWiki"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "software-engineering-practice",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Builds the repository's dependency graph, splits it into modules and has agents write one page per module plus an overview with Mermaid diagrams; the README says it handles 11 languages.",
+          "url": "https://github.com/FSoft-AI4Code/CodeWiki",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Install with pip from the GitHub repository; it needs Python 3.12+, Git, and Node.js with npm at install time.",
+          "url": "https://github.com/FSoft-AI4Code/CodeWiki",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "documentation-generators"
+    },
+    {
+      "kind": "map-only",
+      "id": "opendeepwiki",
+      "name": "OpenDeepWiki (AIDotNet)",
+      "homepage": "https://opendeep.wiki/",
+      "summary": "Self-hosted, MIT-licensed knowledge base that turns Git repositories into generated docs, with chat and MCP access to the same index.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/AIDotNet/OpenDeepWiki",
+        "checked": "2026-11-01"
+      },
+      "costNote": "Needs at least one LLM API key; enterprise support is sold separately.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "self-hosted",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/AIDotNet/OpenDeepWiki"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "software-engineering-practice",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Turns Git repositories, ZIP archives and local folders into searchable knowledge bases with generated docs, and reuses the index for chat, embedding and MCP.",
+          "url": "https://github.com/AIDotNet/OpenDeepWiki",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Runs with Docker Compose (or Makefile or Sealos) and needs at least one LLM API key for your chosen provider.",
+          "url": "https://github.com/AIDotNet/OpenDeepWiki",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "documentation-generators"
+    },
+    {
+      "kind": "map-only",
+      "id": "claude-mem",
+      "name": "Claude-Mem",
+      "homepage": "https://github.com/thedotmack/claude-mem",
+      "summary": "Apache-2.0 plugin that records what a coding agent did in each session, summarizes it and feeds the relevant parts into later sessions.",
+      "cost": "freemium",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/thedotmack/claude-mem",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/thedotmack/claude-mem",
+        "documentation": "https://docs.claude-mem.ai"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Captures tool-use observations, generates summaries and makes them available to future sessions; installers exist for Claude Code, OpenCode, Codex through T3 Code, and other agents.",
+          "url": "https://github.com/thedotmack/claude-mem",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "The installer asks you to sign in for a hosted observer with a 30-day free trial; afterwards memory falls back to your Anthropic plan unless you subscribe. You can instead use your own OpenRouter or Gemini key, or skip sign-in with a --provider flag.",
+          "url": "https://github.com/thedotmack/claude-mem",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install with npx claude-mem install; no card is needed to sign in.",
+          "url": "https://github.com/thedotmack/claude-mem",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "developer-memory"
+    },
+    {
+      "kind": "map-only",
+      "id": "memsearch",
+      "name": "MemSearch (Zilliz)",
+      "homepage": "https://github.com/zilliztech/memsearch",
+      "summary": "MIT memory for AI coding agents that keeps memories as Markdown files indexed in Milvus, shared across Claude Code, Codex and OpenCode.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/zilliztech/memsearch",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/zilliztech/memsearch",
+        "documentation": "https://zilliztech.github.io/memsearch/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Memories are plain .md files you can read, edit and version; a conversation in one agent becomes searchable from Claude Code, Codex, DeepSeek Harness, OpenClaw or OpenCode.",
+          "url": "https://github.com/zilliztech/memsearch",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "In Claude Code, add the zilliztech/memsearch plugin marketplace and install the plugin; the default Milvus Lite index is a single local file with no setup.",
+          "url": "https://github.com/zilliztech/memsearch",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "developer-memory"
+    }
+  ],
+  "overview": [
+    "deepwiki",
+    "repomix",
+    "gitingest",
+    "ast-grep",
+    "codemod",
+    "openrewrite",
+    "knip",
+    "codescene",
+    "microsoft-learn-mcp-server",
+    "grep-by-vercel",
+    "sourcebot",
+    "pieces",
+    "dosu",
+    "aws-transform",
+    "mcp-knowledge-graph-memory-server",
+    "code2prompt",
+    "beads",
+    "opendeepwiki",
+    "memsearch",
+    "repowise-codebase-intelligence"
+  ]
+}

@@ -1,0 +1,57 @@
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+.breadcrumbsContainer {
+  --ifm-breadcrumb-size-multiplier: 0.8;
+  margin-bottom: 0.8rem;
+}
+
+/* Upstream's home icon metrics (Items/Home/styles.module.css). */
+.homeIcon {
+  position: relative;
+  top: 1px;
+  vertical-align: top;
+  height: 1.1rem;
+  width: 1.1rem;
+}
+
+/* A phone: one "‹ Parent" link, 44px tall, in place of the wrapped trail
+   (see index.tsx). The full trail stays in the BreadcrumbList data. */
+@media (max-width: 767px) {
+  .breadcrumbsContainer :global(.breadcrumbs) {
+    display: flex;
+    margin: 0;
+  }
+  .breadcrumbsContainer :global(.breadcrumbs__item) {
+    display: none;
+  }
+  .breadcrumbsContainer .parent {
+    display: flex;
+  }
+  .parent::after {
+    display: none;
+  }
+  .parent :global(.breadcrumbs__link) {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 2.75rem;
+    padding: 0 .6rem 0 .25rem;
+    margin-inline-start: -.25rem;
+    font-weight: 600;
+  }
+  .parent :global(.breadcrumbs__link)::before {
+    content: '';
+    flex: none;
+    width: .45rem;
+    height: .45rem;
+    margin-inline-start: .3rem;
+    border-inline-start: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+}

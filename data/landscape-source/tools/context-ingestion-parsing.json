@@ -1,0 +1,1738 @@
+{
+  "key": "context-ingestion-parsing",
+  "label": "Read documents & web pages into an app",
+  "group": "ai-application-stack",
+  "intents": {
+    "note": "Grouped by what you are turning into text a model can use.",
+    "restLabel": "Other ingestion tools",
+    "groups": [
+      {
+        "key": "parse",
+        "question": "Turn PDFs, scans and office files into text",
+        "hint": "Parsers and OCR toolkits that keep headings, tables and reading order.",
+        "match": {
+          "track": [
+            "document-parsers"
+          ]
+        },
+        "starts": [
+          "docling",
+          "markitdown"
+        ]
+      },
+      {
+        "key": "search",
+        "question": "Search the web from an app or agent",
+        "hint": "Search APIs and a self-hosted metasearch engine that return results a program can read.",
+        "match": {
+          "track": [
+            "web-search-apis"
+          ]
+        },
+        "starts": [
+          "searxng",
+          "tavily"
+        ]
+      },
+      {
+        "key": "crawl",
+        "question": "Crawl web pages or run a document pipeline",
+        "hint": "Crawlers, HTML-to-text extractors and pipelines that process many documents.",
+        "match": {
+          "track": [
+            "web-and-pipeline-ingestion"
+          ]
+        },
+        "starts": [
+          "crawl4ai",
+          "trafilatura"
+        ]
+      },
+      {
+        "key": "chunk",
+        "question": "Split long text into chunks for retrieval",
+        "hint": "Libraries that cut documents into pieces sized for embedding and search.",
+        "match": {
+          "track": [
+            "chunking-libraries"
+          ]
+        },
+        "starts": [
+          "chonkie"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "llamaparse",
+      "name": "LlamaParse Platform",
+      "homepage": "https://developers.llamaindex.ai/llamaparse/",
+      "summary": "Document-processing platform for parsing, extraction, classification, splitting, spreadsheets and hosted indexing through SDKs and APIs.",
+      "cost": "free-tier",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://developers.llamaindex.ai/llamaparse/general/billing/",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "The Free plan is standing with a monthly credit reset and no published closing date. Product modes, rates, quotas, previews, paid plans and service availability can change independently.",
+      "sharesDomainWith": "map-only:llamaindex",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "documentation": "https://developers.llamaindex.ai/llamaparse/",
+        "pricing": "https://developers.llamaindex.ai/llamaparse/general/pricing/",
+        "security": "https://github.com/run-llama/llama_index/security/policy",
+        "privacy": "https://www.llamaindex.ai/legal/privacy-notice"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Create a service account, accept the terms and obtain an API key. The May 2026 Privacy Notice says the services are not directed to people under 18 and that under-18 users should not use them.",
+          "url": "https://www.llamaindex.ai/legal/privacy-notice",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Get an API key from the Llama Cloud dashboard, install a Python, TypeScript, Go or Java SDK or the CLI, then upload a file and call the selected Parse, Extract, Classify, Split, Sheets or Index operation.",
+          "url": "https://developers.llamaindex.ai/llamaparse/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The Free plan includes 10,000 monthly credits, 20 requests per minute, community support and retained-file limits of 10,000 files or 10 GB per project. Billing docs say all plans include Parse, Extract, Classify, Split and Index.",
+          "url": "https://developers.llamaindex.ai/llamaparse/general/billing/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Credits are consumed by page, minute, operation, mode and storage. Users supply documents, schemas and lawful content rights; retained files are billed daily, while ephemeral files avoid retained-storage charges.",
+          "url": "https://developers.llamaindex.ai/llamaparse/general/pricing/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Users retain User Content ownership and LlamaIndex says it does not train models on that content. The 2024 Terms' 48-hour S3 sentence conflicts with current retained-file billing, so no universal deletion time is represented.",
+          "url": "https://www.llamaindex.ai/legal/terms-of-service",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "No program closing date is published. Free credits reset at the start of each billing cycle; when exhausted, credit-consuming requests return HTTP 402 until reset or upgrade, while paid plans enable overage by default.",
+          "url": "https://developers.llamaindex.ai/llamaparse/general/billing/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Pricing lists USD 1.25 per 1,000 credits for North America and Europe. The checked source provides no exhaustive supported-country or component-level data-residency list.",
+          "url": "https://developers.llamaindex.ai/llamaparse/general/pricing/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "document-parsers"
+    },
+    {
+      "kind": "map-only",
+      "id": "nvidia-nemo-retriever",
+      "name": "NVIDIA NeMo Retriever",
+      "homepage": "https://docs.nvidia.com/nemo/retriever/latest/extraction/overview/",
+      "summary": "NVIDIA document-ingestion and retrieval stack combining an open-source library, Nemotron extraction and retrieval models, and NIM microservices.",
+      "cost": "free-tier",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://developer.nvidia.com/nemo-retriever",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "deployment": "hybrid",
+      "inferenceLocation": "your-choice",
+      "sharesDomainWith": [
+        "map-only:nvidia-ai-workbench",
+        "map-only:nemo-guardrails",
+        "map-only:nvidia-learn-openusd"
+      ],
+      "links": {
+        "documentation": "https://docs.nvidia.com/nemo/retriever/latest/extraction/overview/",
+        "repository": "https://github.com/NVIDIA/NeMo-Retriever",
+        "community": "https://forums.developer.nvidia.com/c/ai-data-science/nvidia-nemo/715",
+        "privacy": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "rag-and-data",
+        "ai-agents",
+        "llm-foundations"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs",
+        "dependency-and-supply-chain-safety"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Public source, models and documentation can be inspected freely. Hosted NIM testing requires an eligible adult NVIDIA Developer Program account and API key; every component remains subject to its licence, export, territory and platform rules.",
+          "url": "https://developer.nvidia.com/nemo-retriever",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Follow the quickstart in the NVIDIA/NeMo-Retriever repository (the nv-ingest address redirects there). For small workloads the library works with Hugging Face models on local GPUs or with NIMs hosted on build.nvidia.com, which need an NVIDIA API key.",
+          "url": "https://github.com/NVIDIA/NeMo-Retriever",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "The NeMo Retriever Library extracts text, tables, charts, infographics and transcripts from PDFs, HTML, Office documents, audio, video and images, and can compute embeddings and store vectors for RAG. It runs as a Python library or a Kubernetes deployment.",
+          "url": "https://docs.nvidia.com/nemo/retriever/latest/extraction/overview/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Self-managed pipelines need supported GPUs, drivers, containers, storage, a vector database or equivalent retrieval layer, operations capacity and rights to every source document. Hosted testing needs an account, key and compliance with rate and use limits.",
+          "url": "https://developer.nvidia.com/nim",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Library, extraction service, model, NIM and blueprint terms are component-specific. Hosted trial inputs and outputs can be logged or used to improve NVIDIA products and AI models; trial terms prohibit confidential and sensitive inputs.",
+          "url": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing product and source routes with no application deadline. NVIDIA may change, rate-limit, discontinue or deprecate trial endpoints, while repository, model and container releases follow their own lifecycles.",
+          "url": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "No NeMo Retriever-specific country list is published. NVIDIA account use requires legal age, excludes residents of US-embargoed countries or regions, and remains subject to export law; providers and individual model cards can add rules.",
+          "url": "https://developer.nvidia.com/legal/terms",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "web-and-pipeline-ingestion"
+    },
+    {
+      "kind": "map-only",
+      "id": "docling",
+      "name": "Docling",
+      "homepage": "https://docling.ai/",
+      "summary": "MIT-licensed local document-conversion toolkit for turning PDFs, office files, images, audio and web content into structured outputs.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/docling-project/docling/blob/main/LICENSE",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://docling-project.github.io/docling/",
+        "repository": "https://github.com/docling-project/docling",
+        "changelog": "https://github.com/docling-project/docling/releases"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "rag-and-data",
+        "data-and-sql"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can install the MIT-licensed package without a Docling account; optional services and model artifacts can have separate terms.",
+          "url": "https://github.com/docling-project/docling/blob/main/LICENSE",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Install the package, select a conversion pipeline and export structured JSON, Markdown, HTML or DocTags.",
+          "url": "https://docling-project.github.io/docling/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Docling parses many document and media formats with layout, table, OCR and enrichment options for downstream retrieval workflows.",
+          "url": "https://docling.ai/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply compute, storage, input rights and any optional model downloads or OCR dependencies required by the selected pipeline.",
+          "url": "https://github.com/docling-project/docling",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Remote model services are disabled by default but remote inputs, optional services and explicitly enabled models can cross network boundaries.",
+          "url": "https://docling-project.github.io/docling/usage/advanced_options/",
+          "checked": "2026-11-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 70400,
+        "evidence": {
+          "url": "https://github.com/docling-project/docling",
+          "checked": "2026-11-11"
+        }
+      },
+      "track": "document-parsers",
+      "landmark": "Runs on your own machine with no account and remote models off by default, keeping layout and tables for retrieval; OCR is optional.",
+      "recommendedFor": "Preparing PDFs with tables for retrieval without sending them to a cloud service",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "docetl",
+      "name": "DocETL",
+      "homepage": "https://github.com/ucbepic/docetl",
+      "summary": "Open-source Python framework and local UI for agentic LLM ETL over structured and unstructured data, with declarative pipelines and automatic optimization.",
+      "cost": "free",
+      "added": "2026-08-09",
+      "costEvidence": {
+        "url": "https://github.com/ucbepic/docetl/blob/main/LICENSE",
+        "checked": "2026-08-09"
+      },
+      "openness": "open-source",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://ucbepic.github.io/docetl/",
+        "repository": "https://github.com/ucbepic/docetl",
+        "changelog": "https://github.com/ucbepic/docetl/releases",
+        "community": "https://discord.gg/fHp7B2X3xx"
+      },
+      "linksChecked": "2026-08-09",
+      "topics": [
+        "rag-and-data",
+        "ai-agents",
+        "ai-evaluation"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "evaluating-ai-outputs",
+        "prompting-and-context"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Anyone can read, clone and install the MIT-licensed source without a DocETL account. Running LLM operations requires a compatible model endpoint or local runtime and any credentials that provider requires.",
+          "url": "https://github.com/ucbepic/docetl",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "application",
+          "value": "Install the package with pip, then build a pipeline through the Python API, declarative YAML, CLI or local DocWrangler interface. An optional Claude Code skill can help draft a pipeline but is not bundled model access.",
+          "url": "https://ucbepic.github.io/docetl/quickstart-claude-code/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "benefit",
+          "value": "DocETL provides map, filter, reduce, resolve, split, gather, extract and other operations, parallel execution, tabular output and automatic prompt, model, code and decomposition optimization for cost and accuracy.",
+          "url": "https://ucbepic.github.io/docetl/operators/map/",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "commitment",
+          "value": "Pipeline effort and runtime depend on corpus size, operators, optimization and model choice. Previewing a small sample and tracking reported cost can bound a run; full pipelines can make many separately billed model calls.",
+          "url": "https://github.com/ucbepic/docetl",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Version 0.3.0 requires Python 3.10 or newer. Optional document parsing, server, retrieval and terminal-UI features add dependencies; learners remain responsible for data rights, secrets, storage and provider limits.",
+          "url": "https://github.com/ucbepic/docetl/blob/main/pyproject.toml",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing open-source project with no enrollment deadline. Release 0.3.0 was published 17 June 2026; no future release cadence or compatibility guarantee is promised.",
+          "url": "https://github.com/ucbepic/docetl/releases",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "region",
+          "value": "The repository and documentation state no geographic eligibility restriction. Model, cloud, document-parser and package services used in a pipeline can impose separate regional and legal terms.",
+          "url": "https://github.com/ucbepic/docetl/blob/main/LICENSE",
+          "checked": "2026-08-09"
+        }
+      ],
+      "track": "web-and-pipeline-ingestion"
+    },
+    {
+      "kind": "map-only",
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "homepage": "https://www.firecrawl.dev/",
+      "summary": "Open-source and hosted web-context API for search, scrape, crawl and interaction, with a metered cloud free tier.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://www.firecrawl.dev/pricing",
+        "checked": "2026-08-11"
+      },
+      "openness": "open-source",
+      "license": "AGPL-3.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "sharesDomainWith": [
+        "map-only:firecrawl-student-program",
+        "map-only:firecrawl-ambassadors"
+      ],
+      "links": {
+        "documentation": "https://docs.firecrawl.dev/",
+        "repository": "https://github.com/firecrawl/firecrawl",
+        "pricing": "https://www.firecrawl.dev/pricing",
+        "community": "https://community.firecrawl.dev/",
+        "privacy": "https://www.firecrawl.dev/privacy-policy"
+      },
+      "linksChecked": "2026-08-11",
+      "topics": [
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "skills": [
+        "designing-ai-boundaries",
+        "prompting-and-context"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Hosted Free requires an account for normal API-key use and currently includes 1,000 monthly credits; a low-limit keyless first request is also documented.",
+          "url": "https://docs.firecrawl.dev/",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "application",
+          "value": "Create an account for hosted use or deploy the repository locally. Cloud and self-hosted features, infrastructure and support are not identical.",
+          "url": "https://docs.firecrawl.dev/contributing/self-host",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Hosted credits meter search, scrape, crawl, map, monitor, browser interaction and preview agent operations at endpoint-specific rates.",
+          "url": "https://www.firecrawl.dev/pricing",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Users supply authorized targets and must respect website policies, robots directives, licences, privacy law and applicable terms for collected content.",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Core server code is primarily AGPL-3.0 while SDKs and some UI components are MIT; cloud-only features and hosted-service terms remain separate.",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "checked": "2026-08-11"
+        },
+        {
+          "kind": "region",
+          "value": "Hosted networking, proxies, taxes and service availability vary; self-hosted operators choose and secure their own infrastructure.",
+          "url": "https://www.firecrawl.dev/terms-of-service",
+          "checked": "2026-08-11"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 169837,
+        "evidence": {
+          "url": "https://github.com/firecrawl/firecrawl",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "web-and-pipeline-ingestion"
+    },
+    {
+      "kind": "map-only",
+      "id": "unstructured-open-source",
+      "name": "Unstructured Open Source",
+      "homepage": "https://docs.unstructured.io/open-source/introduction/overview",
+      "summary": "Apache-2.0 local document-ingestion toolkit for prototyping partitioning, cleaning and chunking; users manage dependencies and infrastructure.",
+      "cost": "free",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://github.com/Unstructured-IO/unstructured/blob/main/LICENSE.md",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "repository": "https://github.com/Unstructured-IO/unstructured"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "rag-and-data"
+      ],
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "track": "document-parsers"
+    },
+    {
+      "kind": "map-only",
+      "id": "mineru",
+      "name": "MinerU",
+      "homepage": "https://opendatalab.github.io/MinerU/",
+      "summary": "Document parser with native PDF text extraction, CPU OCR and heavier vision-model tiers; choose a tier before processing a collection.",
+      "cost": "free",
+      "added": "2026-08-16",
+      "costEvidence": {
+        "url": "https://github.com/opendatalab/MinerU/blob/master/LICENSE.md",
+        "checked": "2026-08-16"
+      },
+      "lifecycle": "open",
+      "openness": "source-available",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://opendatalab.github.io/MinerU/",
+        "repository": "https://github.com/opendatalab/MinerU",
+        "changelog": "https://github.com/opendatalab/MinerU/releases"
+      },
+      "linksChecked": "2026-08-16",
+      "topics": [
+        "rag-and-data",
+        "data-and-sql"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The MinerU Open Source License is based on Apache 2.0 with added conditions: a separate commercial licence is required once monthly active users pass 100 million or monthly revenue passes USD 20 million.",
+          "url": "https://github.com/opendatalab/MinerU/blob/master/LICENSE.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "The LICENSE states MinerU is licensed under Apache License 2.0 and is subject to additional terms, so it is recorded as source-available rather than open-source; read those terms before redistributing.",
+          "url": "https://github.com/opendatalab/MinerU/blob/master/LICENSE.md",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Extracts text, formulas as LaTeX and tables as HTML from PDF, DOCX, PPTX, XLSX and images, drops headers, footers and page numbers, and keeps human reading order.",
+          "url": "https://github.com/opendatalab/MinerU",
+          "checked": "2026-08-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "MinerU 4 needs Python >=3.10,<3.15. Native PDF text needs no model; Basic uses CPU-capable OCR models, Standard adds a VLM, and Advanced uses more computation. Legacy AMD/vendor-accelerator support stays on mineru<4.",
+          "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.0.0-released",
+          "checked": "2026-10-20"
+        },
+        {
+          "kind": "application",
+          "value": "mineru-kit parse writes a complete one-off conversion. mineru parse uses a library, defaults to 10 PDF pages and may return a continuation. For 3.x upgrades, follow the migration guide: commands, extras, configuration and APIs change.",
+          "url": "https://opendatalab.github.io/MinerU/reference/migration_4/",
+          "checked": "2026-10-20"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 78062,
+        "evidence": {
+          "url": "https://github.com/opendatalab/MinerU",
+          "checked": "2026-08-20"
+        }
+      },
+      "track": "document-parsers",
+      "costNote": "Free local software; OCR/VLM tiers may download models and use your compute. Hosted services have separate terms."
+    },
+    {
+      "kind": "map-only",
+      "id": "markitdown",
+      "name": "MarkItDown",
+      "homepage": "https://github.com/microsoft/markitdown",
+      "summary": "Python utility and command-line tool from Microsoft that converts PDF, Word, PowerPoint, Excel, images, audio, HTML, CSV and ZIP files into Markdown.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/microsoft/markitdown/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "data-and-sql"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Install with pip install 'markitdown[all]', then run markitdown path-to-file.pdf > document.md, or import the MarkItDown class and call convert() from Python.",
+          "url": "https://github.com/microsoft/markitdown",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Handles PDF, PowerPoint, Word, Excel, images (with EXIF and OCR), audio (with transcription), HTML, CSV, JSON, XML, ZIP archives, YouTube URLs and EPub, converting each to Markdown.",
+          "url": "https://github.com/microsoft/markitdown",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requires Python 3.10 or higher. Optional dependency groups are installed per format, so a minimal install will not read every file type.",
+          "url": "https://github.com/microsoft/markitdown",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT-licensed; no Microsoft account, API key or paid plan is required to run it on your own machine.",
+          "url": "https://github.com/microsoft/markitdown/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/learn/courses/ai-assisted-development/microsoft-ai-agents-for-beginners",
+        "/docs/learn/courses/ai-assisted-development/microsoft-generative-ai-for-beginners",
+        "/docs/learn/courses/ai-assisted-development/microsoft-mcp-for-beginners",
+        "/docs/learn/courses/coding-foundations/microsoft-web-dev-for-beginners",
+        "map-only:playwright-mcp",
+        "map-only:pyrit",
+        "map-only:microsoft-security-101",
+        "map-only:microsoft-generative-ai-for-beginners-dotnet"
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 174809,
+        "evidence": {
+          "url": "https://github.com/microsoft/markitdown",
+          "checked": "2026-08-20"
+        }
+      },
+      "links": {
+        "documentation": "https://github.com/microsoft/markitdown/blob/main/README.md",
+        "repository": "https://github.com/microsoft/markitdown"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "document-parsers"
+    },
+    {
+      "kind": "map-only",
+      "id": "marker-datalab",
+      "name": "Marker",
+      "homepage": "https://github.com/datalab-to/marker",
+      "summary": "Local pipeline that converts PDFs, images, PPTX, DOCX, XLSX, HTML and EPUB into Markdown.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/datalab-to/marker",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "machine-learning",
+        "data-and-sql"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Converts documents to markdown, JSON, chunks and HTML, and formats tables, forms, equations, inline math, links, references and code blocks.",
+          "url": "https://github.com/datalab-to/marker",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Code is Apache 2.0, but model weights use a modified AI Pubs Open Rail-M licence that is free only for research, personal use and startups under $5M funding or revenue; beyond that a paid licence from datalab.to is required.",
+          "url": "https://github.com/datalab-to/marker",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs Python 3.10+ and PyTorch, and runs on GPU, CPU or Apple Silicon MPS; the CPU and Apple Silicon paths use a llama.cpp binary and the GPU path uses Docker with the NVIDIA Container Toolkit.",
+          "url": "https://github.com/datalab-to/marker",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "No geographic restriction is stated. Non-OCR processing works with any language; OCR coverage depends on the Surya model's language support.",
+          "url": "https://github.com/datalab-to/marker",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "The Apache 2.0 code licence grants use, reproduction and distribution without a fee or account.",
+          "url": "https://github.com/datalab-to/marker/blob/master/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 38892,
+        "evidence": {
+          "url": "https://github.com/datalab-to/marker",
+          "checked": "2026-08-20"
+        }
+      },
+      "links": {
+        "documentation": "https://github.com/datalab-to/marker/blob/master/README.md",
+        "repository": "https://github.com/datalab-to/marker"
+      },
+      "linksChecked": "2026-09-01",
+      "track": "document-parsers"
+    },
+    {
+      "kind": "map-only",
+      "id": "paddleocr",
+      "name": "PaddleOCR",
+      "homepage": "https://github.com/PaddlePaddle/PaddleOCR",
+      "summary": "Apache-2.0 OCR and document-parsing toolkit from Baidu's PaddlePaddle project that turns PDFs and images into JSON or Markdown.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "machine-learning",
+        "data-and-sql"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Converts PDF documents and images into structured, LLM-ready data as JSON or Markdown; PP-StructureV3 outputs fine-grained coordinates including table cell coordinates.",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "Supports over 100 languages. PP-OCRv6 covers 50 languages in one unified model (Chinese, English, Japanese and 46 Latin-script languages), and PaddleOCR-VL covers 109 languages including Cyrillic, Arabic and Devanagari scripts.",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Runs on CPU, GPU, XPU or NPU. Model sizes run from roughly 1.5M parameters (ultra-lightweight) to 34.5M, so a laptop without a GPU can still use the small models.",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache 2.0 licensed; anyone can install and run it without an account or key.",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Release 3.7.0 landed on 11 June 2026 introducing PP-OCRv6; the project publishes tagged releases regularly but makes no support promise.",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/releases",
+          "checked": "2026-08-17"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 87979,
+        "evidence": {
+          "url": "https://github.com/PaddlePaddle/PaddleOCR",
+          "checked": "2026-08-20"
+        }
+      },
+      "links": {
+        "documentation": "https://www.paddleocr.ai/",
+        "repository": "https://github.com/PaddlePaddle/PaddleOCR"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "document-parsers",
+      "sharesDomainWith": "map-only:paddlepaddle"
+    },
+    {
+      "kind": "map-only",
+      "id": "olmocr",
+      "name": "olmOCR",
+      "homepage": "https://github.com/allenai/olmocr",
+      "summary": "Apache-2.0 toolkit from Ai2 that converts PDFs and image-based documents into clean Markdown.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/allenai/olmocr/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "machine-learning",
+        "llm-foundations"
+      ],
+      "lifecycle": "check",
+      "lifecycleNote": "The repository has had no push since March 25, 2026; the latest release is v0.4.27 from March 12, 2026.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/allenai/olmocr/commits/main",
+        "checked": "2026-11-11"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Converts documents to Markdown with equations, tables, handwriting and complex formatting, automatically removing headers and footers and preserving reading order across multi-column layouts.",
+          "url": "https://github.com/allenai/olmocr",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Needs a recent NVIDIA GPU with at least 12GB of GPU RAM and 30GB of free disk space; the project reports testing on RTX 4090, L40S, A100 and H100.",
+          "url": "https://github.com/allenai/olmocr",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "The project states the pipeline costs less than $200 USD per million pages converted when you run it yourself, which is compute you pay for, not a fee to Ai2.",
+          "url": "https://github.com/allenai/olmocr",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache 2.0 licensed code and weights, downloadable without an Ai2 account.",
+          "url": "https://github.com/allenai/olmocr/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://github.com/allenai/olmocr/blob/main/README.md",
+        "repository": "https://github.com/allenai/olmocr"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "document-parsers"
+    },
+    {
+      "kind": "map-only",
+      "id": "chonkie",
+      "name": "Chonkie",
+      "homepage": "https://github.com/feyninc/chonkie",
+      "summary": "MIT-licensed Python library that splits documents into chunks for retrieval pipelines, with token, sentence, recursive, and semantic chunkers.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/feyninc/chonkie/blob/main/LICENSE",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "llm-foundations"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Provides more than eleven chunkers including TokenChunker, SentenceChunker, RecursiveChunker, SemanticChunker, LateChunker, CodeChunker, NeuralChunker and TableChunker.",
+          "url": "https://github.com/feyninc/chonkie",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The core library runs locally and needs no API key, but optional integrations with providers such as OpenAI, Cohere and Gemini require those providers' credentials and are billed by them.",
+          "url": "https://github.com/feyninc/chonkie",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "A separate hosted offering exists at labs.chonkie.ai; the MIT-licensed library and the cloud service are not the same thing and are not priced the same way.",
+          "url": "https://github.com/feyninc/chonkie",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT licensed. Default install is roughly 49MB with a 505KB wheel, following a minimum-installs approach with optional extras.",
+          "url": "https://github.com/feyninc/chonkie/blob/main/LICENSE",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://github.com/feyninc/chonkie/blob/main/README.md",
+        "repository": "https://github.com/feyninc/chonkie"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "chunking-libraries"
+    },
+    {
+      "kind": "map-only",
+      "id": "semantic-text-splitter",
+      "name": "text-splitter (semantic-text-splitter)",
+      "homepage": "https://github.com/benbrandt/text-splitter",
+      "summary": "MIT-licensed Rust library with Python bindings that splits text into semantic chunks up to a chosen size.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/benbrandt/text-splitter/blob/main/LICENSE.txt",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "llm-foundations",
+        "programming-foundations"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Splits text into semantic chunks up to a desired chunk size, with a MarkdownSplitter behind the markdown feature flag and a tree-sitter-backed CodeSplitter behind the code feature flag.",
+          "url": "https://github.com/benbrandt/text-splitter",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Available as a Rust crate on crates.io and as the Python package semantic-text-splitter on PyPI; there are no Node bindings.",
+          "url": "https://github.com/benbrandt/text-splitter",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "MIT licensed, no account or key, and it runs entirely locally with no model provider involved.",
+          "url": "https://github.com/benbrandt/text-splitter/blob/main/LICENSE.txt",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Version 0.32.0 shipped in June 2026 and the repository was still receiving commits in August 2026.",
+          "url": "https://github.com/benbrandt/text-splitter/releases",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://docs.rs/text-splitter/",
+        "repository": "https://github.com/benbrandt/text-splitter"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "chunking-libraries"
+    },
+    {
+      "kind": "map-only",
+      "id": "yomitoku",
+      "name": "YomiToku",
+      "homepage": "https://github.com/kotaro-kinoshita/yomitoku",
+      "summary": "Japanese-language document analysis package doing OCR, layout analysis and table structure recognition, including handwriting and vertical text.",
+      "cost": "freemium",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/kotaro-kinoshita/yomitoku/blob/main/README_EN.md",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "machine-learning",
+        "data-and-sql"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "commitment",
+          "value": "The source code and the associated model weights on Hugging Face Hub are under CC BY-NC-SA 4.0. Commercial use requires a separate on-premises or AWS Marketplace licence from the maintainer — read the commercial-use guideline before using it at work.",
+          "url": "https://github.com/kotaro-kinoshita/yomitoku/blob/main/README_EN.md",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "benefit",
+          "value": "Recognizes over 7,000 Japanese characters, handles handwriting and vertical text, preserves layout, and exports json, csv, html, md and searchable PDF along with extracted figures and images.",
+          "url": "https://github.com/kotaro-kinoshita/yomitoku",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A GPU is recommended for the standard models with VRAM under 8GB, PyTorch 2.5+ and CUDA 11.8+; lightweight models run on CPU. Input images should be at least 720px on the short edge.",
+          "url": "https://github.com/kotaro-kinoshita/yomitoku",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "region",
+          "value": "Documentation is published in Japanese and English; the models are tuned for Japanese documents and also handle English.",
+          "url": "https://github.com/kotaro-kinoshita/yomitoku",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://github.com/kotaro-kinoshita/yomitoku/blob/main/README.md",
+        "repository": "https://github.com/kotaro-kinoshita/yomitoku"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "document-parsers"
+    },
+    {
+      "kind": "map-only",
+      "id": "opendataloader-pdf",
+      "name": "OpenDataLoader PDF",
+      "homepage": "https://opendataloader.org/",
+      "summary": "Apache-2.0 PDF parser that runs locally and outputs Markdown, JSON with bounding boxes, HTML and Tagged PDF.",
+      "cost": "free",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://github.com/opendataloader-project/opendataloader-pdf",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "building-accessible-software",
+        "data-and-sql"
+      ],
+      "lifecycle": "open",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Produces JSON with element types, bounding boxes and typography, plus Markdown, HTML, plain text, an annotated PDF for debugging, and Tagged PDF; extraction of text in correct reading order, table extraction, heading hierarchy and list detection are all listed as free features.",
+          "url": "https://github.com/opendataloader-project/opendataloader-pdf",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install -U opendataloader-pdf and convert in a few lines; Node.js and Java SDKs and a LangChain integration are also available.",
+          "url": "https://github.com/opendataloader-project/opendataloader-pdf",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requires Java 11+ and Python 3.10+. Check with java -version first and install a JDK if it is missing.",
+          "url": "https://github.com/opendataloader-project/opendataloader-pdf",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Apache-2.0 licensed and local-first: no API keys, no cloud, and documents are not transmitted anywhere. Versions before 2.0 were under the Mozilla Public License 2.0.",
+          "url": "https://github.com/opendataloader-project/opendataloader-pdf",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "Auto-tagging into Tagged PDF is free under Apache 2.0 and is described as a foundation for PDF/UA workflows, but full PDF/UA-1/2 export and visual editing are an enterprise add-on rather than part of the open-source tool.",
+          "url": "https://opendataloader.org/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "links": {
+        "documentation": "https://opendataloader.org/",
+        "repository": "https://github.com/opendataloader-project/opendataloader-pdf"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "document-parsers"
+    },
+    {
+      "kind": "map-only",
+      "id": "llmwhisperer",
+      "name": "LLMWhisperer",
+      "homepage": "https://unstract.com/llmwhisperer/",
+      "summary": "Hosted API that converts complex PDFs, scans and images into layout-preserving text for LLMs.",
+      "cost": "free-tier",
+      "added": "2026-08-17",
+      "costEvidence": {
+        "url": "https://unstract.com/llmwhisperer/",
+        "checked": "2026-08-17"
+      },
+      "topics": [
+        "rag-and-data",
+        "data-and-sql"
+      ],
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://docs.unstract.com/llmwhisperer/",
+        "pricing": "https://unstract.com/pricing/"
+      },
+      "linksChecked": "2026-08-29",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Preserves document layout for improved LLM accuracy, represents checkboxes and radio buttons in an LLM-friendly form, switches automatically between text and OCR modes, and compacts non-essential tokens. Supports PDFs and common image formats.",
+          "url": "https://unstract.com/llmwhisperer/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "application",
+          "value": "Sign up for a free API key and call the service as an API; no credit card is required for the free allowance.",
+          "url": "https://unstract.com/llmwhisperer/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Paid modes are billed per page: Native Text at $1 per 1,000 pages, Low Cost at $5, High Quality at $10 and High Quality (Forms & Tables) at $15 per 1,000 pages. Going past 100 pages a day means paying.",
+          "url": "https://unstract.com/pricing/",
+          "checked": "2026-08-17"
+        },
+        {
+          "kind": "commitment",
+          "value": "It is a hosted API, so documents leave your machine. The introductory documentation does not state a retention period; check the terms before sending anything sensitive.",
+          "url": "https://docs.unstract.com/llmwhisperer/",
+          "checked": "2026-08-17"
+        }
+      ],
+      "track": "document-parsers"
+    },
+    {
+      "kind": "map-only",
+      "id": "crawl4ai",
+      "name": "Crawl4AI",
+      "homepage": "https://docs.crawl4ai.com/",
+      "summary": "Open-source crawler that renders pages and returns clean Markdown for RAG and LLM pipelines, with no API key.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://docs.crawl4ai.com/",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "track": "web-and-pipeline-ingestion",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/unclecode/crawl4ai",
+        "documentation": "https://docs.crawl4ai.com/"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "\"Fully open source\" with \"No forced API keys, no paywalls\", delivering \"blazing-fast, AI-ready web crawling tailored for large language models, AI agents, and data pipelines\".",
+          "url": "https://docs.crawl4ai.com/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Produces \"Clean Markdown: Perfect for RAG pipelines or direct ingestion into LLMs\" rather than raw HTML.",
+          "url": "https://docs.crawl4ai.com/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Self-hosts in Docker with no mandatory cloud service or per-request price. The documentation states that users own their data and infrastructure.",
+          "url": "https://docs.crawl4ai.com/core/self-hosting/",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "trafilatura",
+      "name": "Trafilatura",
+      "homepage": "https://trafilatura.readthedocs.io/en/latest/",
+      "summary": "Python package and command-line tool that turns raw HTML into structured main text, metadata and comments.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/adbar/trafilatura/blob/master/LICENSE",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "rag-and-data",
+        "machine-learning"
+      ],
+      "track": "web-and-pipeline-ingestion",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/adbar/trafilatura",
+        "documentation": "https://trafilatura.readthedocs.io/en/latest/"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "\"Gather text from the Web and turn raw HTML into structured, meaningful data\" — crawling, scraping and extraction of main texts, metadata and comments, working on live URLs or already-downloaded HTML.",
+          "url": "https://trafilatura.readthedocs.io/en/latest/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Works on raw HTML. JavaScript-rendered pages must first be rendered with a browser-automation library, then passed to extract().",
+          "url": "https://trafilatura.readthedocs.io/en/latest/troubleshooting.html",
+          "checked": "2026-09-02"
+        },
+        {
+          "kind": "benefit",
+          "value": "The documentation reports use by HuggingFace, IBM, Microsoft Research, NVIDIA, the Allen Institute for AI, Stanford and the Internet Archive.",
+          "url": "https://trafilatura.readthedocs.io/en/latest/",
+          "checked": "2026-09-02"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "pymupdf",
+      "name": "PyMuPDF",
+      "homepage": "https://pymupdf.readthedocs.io/en/latest/",
+      "summary": "Python library on the MuPDF engine that extracts and manipulates text in PDF, XPS, EPUB, MOBI and image files.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://pymupdf.readthedocs.io/en/latest/about.html",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "rag-and-data",
+        "data-and-sql"
+      ],
+      "track": "document-parsers",
+      "openness": "open-source",
+      "license": "AGPL-3.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/pymupdf/PyMuPDF",
+        "documentation": "https://pymupdf.readthedocs.io/en/latest/"
+      },
+      "linksChecked": "2026-09-01",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "\"A high-performance Python library for data extraction, analysis, conversion & manipulation of PDF (and other) documents\", handling PDF, XPS, EPUB, MOBI, FB2, CBZ, SVG, TXT, MD and image files.",
+          "url": "https://pymupdf.readthedocs.io/en/latest/about.html",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "The project's benchmark extracts plain text from 7,031 pages in 8.01 seconds, versus 27.42 for XPDF, 101.64 for PyPDF2 and 227.27 for PDFMiner; implementation is Python and C.",
+          "url": "https://pymupdf.readthedocs.io/en/latest/about.html",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Distributed under \"both, open-source AGPL and commercial license agreements\" — free use requires AGPL compliance, which means a closed-source product built on it needs a commercial licence from Artifex.",
+          "url": "https://pymupdf.readthedocs.io/en/latest/about.html",
+          "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "apache-tika",
+      "name": "Apache Tika",
+      "homepage": "https://tika.apache.org/",
+      "summary": "Apache toolkit that detects and extracts text and metadata from over a thousand file formats.",
+      "cost": "free",
+      "added": "2026-09-01",
+      "costEvidence": {
+        "url": "https://github.com/apache/tika/blob/main/LICENSE.txt",
+        "checked": "2026-09-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "rag-and-data",
+        "data-and-sql"
+      ],
+      "track": "document-parsers",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/apache/tika",
+        "documentation": "https://tika.apache.org/"
+      },
+      "linksChecked": "2026-09-01",
+      "sharesDomainWith": [
+        "map-only:apache-apisix-ai-gateway",
+        "map-only:apache-zeppelin"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "\"The Apache Tika toolkit detects and extracts metadata and text from over a thousand different file types (such as PPT, XLS, and PDF)\" through a single interface.",
+          "url": "https://tika.apache.org/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Tika 4.0.0, released 21 August 2026 as the first stable release of the 4.x line, requires Java 17 — so it needs a JVM rather than a Python environment.",
+          "url": "https://tika.apache.org/",
+          "checked": "2026-09-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "A project of the Apache Software Foundation, formerly a subproject of Apache Lucene; its news archive runs from the project start in March 2007 and the 0.1-incubating release in December 2007 to the 4.0.0 release on 21 August 2026.",
+          "url": "https://tika.apache.org/",
+          "checked": "2026-09-02"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "tavily",
+      "name": "Tavily",
+      "homepage": "https://www.tavily.com/",
+      "summary": "Tavily's hosted search, extract, crawl and research API for agents, with 1,000 free credits a month and no card required.",
+      "cost": "free-tier",
+      "costEvidence": {
+        "url": "https://docs.tavily.com/documentation/api-credits",
+        "checked": "2026-09-23"
+      },
+      "lifecycleNote": "Tavily's homepage says the company is joining Nebius; the API, plans and free monthly credits are unchanged on its credits page.",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.tavily.com/documentation/api-credits"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "'You get 1,000 free API Credits every month', with no credit card required; a basic search costs one credit and an advanced search two.",
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "application",
+          "value": "Endpoints cover Search, Extract, Research, Crawl and Map, returning live web content to ground model answers.",
+          "url": "https://www.tavily.com/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Paid plans start at $30 a month for 4,000 credits; one Research request costs from 4 to 250 credits depending on the model.",
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "web-search-apis"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "exa-search-api",
+      "name": "Exa",
+      "homepage": "https://exa.ai/",
+      "summary": "Hosted web search API for AI applications, with $20 of signup credit, $10 of credit each month and no payment method required.",
+      "cost": "free-tier",
+      "costEvidence": {
+        "url": "https://exa.ai/pricing",
+        "checked": "2026-09-23"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "pricing": "https://exa.ai/pricing"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The pricing page offers '$20 credits on sign-up with $10 credits every month. No payment method required'.",
+          "url": "https://exa.ai/pricing",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "Search is $7 per 1,000 requests and Deep Search $12-15 per 1,000; page contents are $1 per 1,000 pages.",
+          "url": "https://exa.ai/pricing",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Startup and education projects can contact Exa for grants of up to $1,000 in free credits.",
+          "url": "https://exa.ai/pricing",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "web-search-apis"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "brave-search-api",
+      "name": "Brave Search API",
+      "homepage": "https://brave.com/search/api/",
+      "summary": "Web search API from Brave with $5 of free credit each month; free plans need a card for an identity check, which Brave says it does not charge.",
+      "cost": "free-tier",
+      "costEvidence": {
+        "url": "https://brave.com/search/api/",
+        "checked": "2026-09-23"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "topics": [
+        "ai-agents",
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Brave says the card requirement is an anti-fraud measure: on free plans it only confirms identity and is not charged.",
+          "url": "https://brave.com/search/api/",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "benefit",
+          "value": "$5 in free credits is applied every month; Search then costs $5 per 1,000 requests, at up to 50 queries per second.",
+          "url": "https://brave.com/search/api/",
+          "checked": "2026-09-23"
+        }
+      ],
+      "track": "web-search-apis"
+    },
+    {
+      "kind": "map-only",
+      "added": "2026-09-23",
+      "lifecycle": "open",
+      "id": "searxng",
+      "name": "SearXNG",
+      "homepage": "https://docs.searxng.org/",
+      "summary": "AGPL-3.0 metasearch engine you host yourself: it aggregates many search services without tracking and can return JSON to programs.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/searxng/searxng",
+        "checked": "2026-09-23"
+      },
+      "openness": "open-source",
+      "license": "AGPL-3.0",
+      "deployment": "self-hosted",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.searxng.org/dev/search_api.html",
+        "repository": "https://github.com/searxng/searxng"
+      },
+      "linksChecked": "2026-09-23",
+      "topics": [
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Request /search?q=...&format=json. The JSON format must be enabled in the instance's settings.yml; an unset format returns 403 Forbidden.",
+          "url": "https://docs.searxng.org/dev/search_api.html",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "commitment",
+          "value": "The docs warn that 'many public instances have these formats disabled', so an agent usually needs an instance you run yourself.",
+          "url": "https://docs.searxng.org/dev/search_api.html",
+          "checked": "2026-09-23"
+        },
+        {
+          "kind": "benefit",
+          "value": "The docs describe aggregating results from up to 261 search services with no user tracking or profiling, and JavaScript and cookies optional.",
+          "url": "https://docs.searxng.org/",
+          "checked": "2026-09-23"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 37528,
+        "evidence": {
+          "url": "https://github.com/searxng/searxng",
+          "checked": "2026-09-23"
+        }
+      },
+      "track": "web-search-apis"
+    },
+    {
+      "kind": "map-only",
+      "id": "tesseract-ocr",
+      "name": "Tesseract OCR",
+      "homepage": "https://tesseract-ocr.github.io/tessdoc/",
+      "summary": "Apache-2.0 OCR engine and command-line program that recognises text in images in more than 100 languages offline, outputting text, hOCR, TSV or PDF.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/tesseract-ocr/tesseract",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://tesseract-ocr.github.io/tessdoc/",
+        "repository": "https://github.com/tesseract-ocr/tesseract",
+        "changelog": "https://github.com/tesseract-ocr/tesseract/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "rag-and-data",
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README says Tesseract 'can recognize more than 100 languages out of the box' and outputs plain text, hOCR, PDF, invisible-text PDF, TSV, ALTO and PAGE.",
+          "url": "https://github.com/tesseract-ocr/tesseract",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A command-line program and C/C++ library with no GUI. It reads images such as PNG, JPEG and TIFF, not PDFs; each language needs its traineddata file, and cleaner images give better results.",
+          "url": "https://github.com/tesseract-ocr/tesseract",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0. Release 5.5.3 was published on 2026-07-24; major version 5 has been the stable line since November 2021.",
+          "url": "https://github.com/tesseract-ocr/tesseract/releases",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 76667,
+        "evidence": {
+          "url": "https://github.com/tesseract-ocr/tesseract",
+          "checked": "2026-09-25"
+        }
+      },
+      "track": "document-parsers",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "ocrmypdf",
+      "name": "OCRmyPDF",
+      "homepage": "https://ocrmypdf.readthedocs.io/",
+      "summary": "MPL-2.0 command-line tool that adds a searchable, copyable OCR text layer to scanned PDFs, using Tesseract.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://pypi.org/pypi/ocrmypdf/json",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MPL-2.0",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "documentation": "https://ocrmypdf.readthedocs.io/",
+        "repository": "https://github.com/ocrmypdf/OCRmyPDF",
+        "changelog": "https://ocrmypdf.readthedocs.io/en/latest/release_notes.html"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "rag-and-data"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README says it 'adds an OCR text layer to scanned PDF files, allowing them to be searched or copy-pasted', producing PDF/A by default.",
+          "url": "https://github.com/ocrmypdf/OCRmyPDF",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Run ocrmypdf input_scanned.pdf output_searchable.pdf; options select languages (for example -l eng+fra), rotate pages and deskew.",
+          "url": "https://github.com/ocrmypdf/OCRmyPDF",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "MPL-2.0. Version 17.12.1 was uploaded to PyPI on 2026-09-16.",
+          "url": "https://pypi.org/pypi/ocrmypdf/json",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Besides Python, it needs Ghostscript and Tesseract installed separately, plus a Tesseract language pack for each language; it runs on Linux, macOS, Windows and FreeBSD, with Docker images for x64 and ARM.",
+          "url": "https://github.com/ocrmypdf/OCRmyPDF",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 34872,
+        "evidence": {
+          "url": "https://github.com/ocrmypdf/OCRmyPDF",
+          "checked": "2026-09-25"
+        }
+      },
+      "track": "document-parsers",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "scrapy",
+      "name": "Scrapy",
+      "homepage": "https://scrapy.org/",
+      "summary": "BSD-3-Clause Python framework for crawling websites and extracting structured data, maintained by Zyte, with an official MCP server.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://pypi.org/pypi/scrapy/json",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "BSD-3-Clause",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://docs.scrapy.org/",
+        "repository": "https://github.com/scrapy/scrapy",
+        "changelog": "https://docs.scrapy.org/en/latest/news.html"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "rag-and-data",
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "scrapy.org describes an 'open source web scraping framework for Python' to 'crawl sites, extract structured data, and ship it anywhere', with extensions for browser rendering and monitoring.",
+          "url": "https://scrapy.org/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "The Scrapy MCP Server (0.1.2, September 2026) lets an agent such as Claude Code list running crawls, check their status and run Python inside the crawl process; it needs Scrapy 2.19.0 or later running on the same machine.",
+          "url": "https://github.com/scrapy/scrapy-mcp-official",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "BSD-3-Clause. Version 2.19.0 was uploaded to PyPI on 2026-09-10; maintained by Zyte with over 500 contributors.",
+          "url": "https://pypi.org/pypi/scrapy/json",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 64468,
+        "evidence": {
+          "url": "https://github.com/scrapy/scrapy",
+          "checked": "2026-09-25"
+        }
+      },
+      "track": "web-and-pipeline-ingestion",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "xberg",
+      "name": "Xberg (formerly Kreuzberg)",
+      "homepage": "https://github.com/xberg-io/xberg",
+      "summary": "MIT document extraction engine, formerly Kreuzberg: text, tables and metadata from PDFs, scans, office files, audio and source code, with OCR.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/xberg-io/xberg",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "on-device",
+      "links": {
+        "repository": "https://github.com/xberg-io/xberg",
+        "documentation": "https://docs.xberg.io"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "One core handles format detection, OCR and extraction; call it from Python, Node.js, Go, Java, Rust and other languages, or run it as a CLI, REST API or MCP server. It is the next version of Kreuzberg under a new v1 line.",
+          "url": "https://github.com/xberg-io/xberg",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip install xberg, npm install @xberg-io/xberg or cargo add xberg.",
+          "url": "https://github.com/xberg-io/xberg",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "document-parsers"
+    },
+    {
+      "kind": "map-only",
+      "id": "jina-reader",
+      "name": "Jina Reader (Jina AI)",
+      "homepage": "https://jina.ai/reader/",
+      "summary": "API that turns a web page into LLM-ready text when you put r.jina.ai before its URL; its Apache-2.0 open-source branch can be self-hosted.",
+      "cost": "free-tier",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://jina.ai/reader/",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/jina-ai/reader",
+        "documentation": "https://jina.ai/reader/"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "rag-and-data",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Reading a URL works without an API key at 20 requests a minute; a free key raises that to 500, web search through s.jina.ai needs a key, and each new key comes with 10M free tokens.",
+          "url": "https://jina.ai/reader/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "The repository is the open-source branch of the code behind r.jina.ai and s.jina.ai; it runs stateless, without the hosted service's storage layer.",
+          "url": "https://github.com/jina-ai/reader",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": "map-only:jina-ai-free-trial-tokens",
+      "track": "web-and-pipeline-ingestion"
+    }
+  ],
+  "overview": [
+    "markitdown",
+    "unstructured-open-source",
+    "llamaparse",
+    "pymupdf",
+    "tesseract-ocr",
+    "paddleocr",
+    "firecrawl",
+    "crawl4ai",
+    "trafilatura",
+    "scrapy",
+    "tavily",
+    "exa-search-api",
+    "brave-search-api",
+    "jina-reader",
+    "apache-tika",
+    "ocrmypdf",
+    "mineru",
+    "chonkie",
+    "searxng",
+    "marker-datalab"
+  ]
+}

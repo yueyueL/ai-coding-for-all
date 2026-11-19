@@ -1,0 +1,124 @@
+/* Positions the Ask-an-AI control over the title so it never grows the
+   article for a no-JS reader. Padding on the h1 keeps the last words of a
+   long title out from under the control; wrapping is horizontal, not a
+   reserved empty block. The control is ~118px wide; 7.25rem (116px) let
+   "boundary," on the "Call one model safely" tutorial touch its border, so
+   the reservation leaves a 14px gap (2026-10-25). */
+.body,
+.titleRow {
+  position: relative;
+}
+
+.titleRow h1,
+.body > :global(h1:first-of-type) {
+  padding-inline-end: 8.25rem;
+}
+
+/* On a phone that reservation costs more than the control is worth. At 390px
+   the article column is 358px, so holding 116px clear for "Copy page" left the
+   title 242px and wrapped "Fellowships & mentorships: overview" onto three
+   lines. Below the sidebar breakpoint the title takes the full width and the
+   control drops into normal flow beneath it — still before the content, still
+   present without JavaScript, and no longer squeezing every title on the
+   site's 451 doc pages. */
+@media (max-width: 996px) {
+  .titleRow h1,
+  .body > :global(h1:first-of-type) {
+    padding-inline-end: 0;
+  }
+
+  .titleRow {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .titleRow .subtitle {
+    margin-bottom: 1rem;
+  }
+
+  /* The entry header is a full-width block. The column's
+     `align-items: flex-start` would shrink it to its content. */
+  .titleRow > [data-entry-header] {
+    align-self: stretch;
+    margin-bottom: 1rem;
+  }
+}
+
+/* The page controls: on a laptop an empty wrapper (the outline is the right
+   rail, and "Ask an AI" is absolute in the title's corner, positioned against
+   .body). Below the sidebar breakpoint, one row: the outline takes the width,
+   "Ask an AI" sits at its end, and at 200% text the two wrap to two rows. */
+@media (max-width: 996px) {
+  .pageControls {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .pageControls > :global(.copy-page-actions) {
+    position: static;
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+
+  /* The same height as the outline beside it (44px summary + its border). */
+  .pageControls > :global(.copy-page-actions) > summary {
+    min-height: 46px;
+  }
+
+  /* After hydration the row stays under the navbar while reading (the
+     outline alone used to), on the page background so text scrolling under
+     it does not show between the two controls. Server HTML keeps it in flow,
+     so the no-script outline cannot cover the section it links to. */
+  :global(html[data-has-hydrated='true']) .pageControls {
+    position: sticky;
+    top: var(--ifm-navbar-height);
+    /* Above an open map tile (MapTile's `.cell:has(> details[open])` is 40),
+       so a card opened on a shelf page cannot paint over the controls that
+       lead out of it — the rule landscape.module.css's filter bar states
+       (round 4: at 390 the JMOOC card covered the whole row). Still under
+       the navbar (200) and its drawer. */
+    z-index: 41;
+    margin-inline: -0.25rem;
+    padding: 0.35rem 0.25rem;
+    background: var(--hub-page-bg);
+    /* The 1px divider GitHub draws under its own sticky headers, so text
+       sliding under the row meets an edge, not a flat band of page colour. */
+    box-shadow: 0 1px 0 var(--hub-border);
+  }
+
+  /* Wrapped onto two rows (large text): in flow, no edge. See index.tsx. */
+  :global(html[data-has-hydrated='true']) .pageControls[data-wrapped] {
+    position: relative;
+    top: auto;
+    box-shadow: none;
+  }
+
+  /* Menus open flush with the controls' edges, not the row's padding. */
+  :global(html[data-has-hydrated='true']) .pageControls > :global(.copy-page-actions) > [role='group'] {
+    right: 0.25rem;
+  }
+}
+
+/* The page description, rendered under the title.
+   Quieter and smaller than the h1 but larger than body text, so it reads as
+   the title's second line rather than as the first paragraph. Its measure is
+   held tighter than the body's because it is one sentence, and a single line
+   running the full column is hard to take in at a glance. */
+.subtitle {
+  margin: -0.5rem 0 1.5rem;
+  max-width: 46rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: var(--ifm-color-emphasis-700);
+}
+
+@media (max-width: 996px) {
+  .subtitle {
+    font-size: 1.1rem;
+  }
+}

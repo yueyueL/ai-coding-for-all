@@ -1,0 +1,92 @@
+/* The phone drawer (index.tsx): the beginner's door, six subject boxes,
+   six shortcuts. Corners on the radius scale; every row a 44px target. */
+
+/* Start here: the one filled row, the site's primary button at full width —
+   its name, and under it the line that says who it is for. */
+.start {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  min-height: 3.5rem;
+  margin-bottom: 8px;
+  padding: var(--hub-space-2) var(--hub-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--hub-radius-sm);
+  background: var(--ifm-color-primary);
+  color: var(--hub-on-primary);
+  line-height: 1.3;
+}
+
+.start:hover,
+.start:focus-visible {
+  background: var(--ifm-color-primary-dark);
+  color: var(--hub-on-primary);
+}
+
+.startName {
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+}
+
+.startLine {
+  font-size: var(--hub-text-sm);
+}
+
+/* Inside Start here the row is a place, not a call: the tint the boxes and
+   the docs sidebar use for "you are here". */
+.start:global(.menu__link--active),
+.start:global(.menu__link--active):hover {
+  border-color: var(--hub-selected-border);
+  background: var(--hub-selected-bg);
+  color: var(--hub-selected-ink);
+}
+
+/* The six other subjects, two across, in the header's order. */
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--hub-space-2);
+  margin-bottom: 12px;
+}
+
+.subjects :global(.menu__list-item) {
+  min-width: 0;
+  margin: 0;
+}
+
+.subjects :global(.menu__link) {
+  min-height: 3rem;
+  padding: var(--hub-space-2) var(--hub-space-3);
+  border: 1px solid var(--hub-border-muted);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-surface);
+  font-size: var(--hub-type-body);
+  font-weight: var(--hub-weight-strong);
+}
+
+/* The subject you are in, marked as the sidebar marks its page. */
+.subjects :global(.menu__link.menu__link--active) {
+  border-color: var(--hub-selected-border);
+  background: var(--hub-selected-bg);
+  color: var(--hub-selected-ink);
+}
+
+/* Shortcuts: their name, small and muted, over a hairline; one per row. */
+.title {
+  margin: 0;
+  padding: var(--hub-space-3) var(--ifm-menu-link-padding-horizontal) var(--hub-space-1);
+  border-top: 1px solid var(--hub-border-muted);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-xs);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+}
+
+.shortcuts :global(.menu__list-item) {
+  margin-top: 0;
+}
+
+.shortcuts :global(.menu__link) {
+  padding-block: 8px;
+}

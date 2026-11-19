@@ -1,0 +1,220 @@
+# Tag taxonomy for all docs entries.
+# Every entry MUST carry exactly one level tag and the tag matching its
+# `cost` field, plus any topic tags. When a resource also has a student
+# route, add `student` as an extra tag so it shows up in student browsing.
+# Tags not declared here fail the build (onInlineTags: throw).
+
+# --- Level (required, exactly one) ---
+newcomer:
+  label: Newcomer
+  permalink: /newcomer
+  description: Start-from-zero resources — no coding or technical background needed.
+intermediate:
+  label: Intermediate
+  permalink: /intermediate
+  description: For people who can code a little or already use AI tools and want to level up.
+advanced:
+  label: Advanced
+  permalink: /advanced
+  description: For working developers who want to go deeper.
+
+# --- Cost (required, exactly one) ---
+free:
+  label: Free
+  permalink: /free
+  description: Completely free to use — no payment, ever.
+free-tier:
+  label: Free tier
+  permalink: /free-tier
+  description: A genuinely usable free tier, with paid plans above it.
+freemium:
+  label: Freemium
+  permalink: /freemium
+  description: Free to start; important features cost money. The entry explains how to get affordable access.
+student:
+  label: Student offer
+  permalink: /student
+  description: Free or heavily discounted for verified students or teachers.
+paid:
+  label: Paid
+  permalink: /paid
+  description: Costs money — the entry explains the cheapest legitimate way in.
+unknown:
+  label: Cost unknown
+  permalink: /unknown
+  description: The official pages checked do not settle the cost; the entry states what remains unknown.
+
+# --- Format: how you consume it (optional, at most one) ---
+# Added 2026-07-25. A reader who wants only video, or only something to read,
+# previously had no route: format was stated in prose on one index page and
+# nowhere else. `media` cannot serve this — it bundles books, video channels,
+# newsletters and a blog under one label.
+video:
+  label: Video
+  permalink: /video
+  description: Lecture series, video courses, and channels — you watch these.
+reading:
+  label: Reading
+  permalink: /reading
+  description: Books, documentation, and written guides — you read these.
+interactive:
+  label: Interactive
+  permalink: /interactive
+  description: Exercises, notebooks, and labs you work through in the browser.
+
+# --- Who made it (optional, at most one) ---
+# Added 2026-07-25. Five index pages already hand-maintained a "Made by" column
+# in three incompatible vocabularies. These tags give that one spelling and make
+# it filterable. The `by-` prefix avoids colliding with `community`, which
+# already means "places to find peers".
+by-university:
+  label: Made by a university
+  permalink: /by-university
+  description: Published openly by a university or its faculty — course materials, not admission.
+by-government:
+  label: Government program
+  permalink: /by-government
+  description: Run by a government or an intergovernmental body. Often free and national, and often needs a national ID.
+by-product-company:
+  label: Made by a product company
+  permalink: /by-product-company
+  description: Published by a for-profit company about the tools or models it makes, or through its corporate programs. Provenance, not a quality score.
+by-commercial-publisher:
+  label: Made by a commercial publisher
+  permalink: /by-commercial-publisher
+  description: Published by a for-profit whose business is the courses, content, or community itself rather than the tools taught. Provenance, not a quality score.
+by-nonprofit:
+  label: Made by a nonprofit
+  permalink: /by-nonprofit
+  description: Published by a registered charity, foundation, or standards consortium.
+by-open-project:
+  label: Made by an open project
+  permalink: /by-open-project
+  description: Published by a volunteer or open-source collective under open governance, with no single corporate or personal owner.
+by-individual:
+  label: Made by an individual
+  permalink: /by-individual
+  description: A named person's own material — a channel, a blog, a book, a course they run themselves.
+
+# --- Who it is for (optional, any number) ---
+# Added 2026-07-25. Distinct from level, which answers "how hard" rather than
+# "is this for me" — a working developer new to AI wants newcomer-level AI
+# material and advanced-level engineering material.
+for-beginners:
+  label: For beginners
+  permalink: /for-beginners
+  description: For people starting with no coding background at all.
+for-students:
+  label: For students
+  permalink: /for-students
+  description: For people in formal education — including the offers and programs that need proof of enrollment.
+for-developers:
+  label: For working developers
+  permalink: /for-developers
+  description: For people already writing software who are adding AI assistance to an existing workflow.
+for-teachers:
+  label: For teachers
+  permalink: /for-teachers
+  description: For people teaching this to others — curricula, classroom policy, and material you can reuse.
+
+# --- Topics (optional, any number) ---
+courses:
+  label: Courses
+  permalink: /courses
+  description: Structured courses and learning paths.
+tools:
+  label: Tools
+  permalink: /tools
+  description: AI coding assistants, editors, and developer tools.
+guides:
+  label: Guides
+  permalink: /guides
+  description: Plain-language explainers and how-tos.
+prompting:
+  label: Prompting
+  permalink: /prompting
+  description: How to talk to AI tools to get useful results.
+credits:
+  label: Cloud & AI credits
+  permalink: /credits
+  description: Free compute, API, and cloud credits.
+scholarships:
+  label: Scholarships & aid
+  permalink: /scholarships
+  description: Scholarships, financial aid, and fee waivers.
+internships:
+  label: Internships & programs
+  permalink: /internships
+  description: Paid internships, fellowships, and mentored programs.
+careers:
+  label: Careers & study
+  permalink: /careers
+  description: Career and study advice.
+low-bandwidth:
+  label: Low bandwidth
+  permalink: /low-bandwidth
+  description: Works well on cheap devices and slow or unreliable connections.
+community:
+  label: Community
+  permalink: /community
+  description: Communities, events, and places to find peers and mentors.
+university-courses:
+  label: University open courses
+  permalink: /university-courses
+  description: Open university course materials that anyone can start without admission.
+francophone-mena:
+  label: French & Arabic learning
+  permalink: /francophone-mena
+  description: French- and Arabic-language routes useful across Francophone Africa and MENA.
+inclusion:
+  label: Women & underrepresented groups
+  permalink: /inclusion
+  description: Learning, mentoring, and career routes created to widen participation in technology.
+ai-free-tier:
+  label: AI tool free tiers
+  permalink: /ai-free-tier
+  description: AI developer tools with an officially confirmed, usable no-cost plan.
+accessibility:
+  label: Accessibility
+  permalink: /accessibility
+  description: Learn to build and test software that people with disabilities can use.
+documentation:
+  label: Official docs, standards & policy
+  permalink: /documentation
+  description: Official docs, references, standards and policy texts you return to while working.
+practice:
+  label: Practice platforms
+  permalink: /practice
+  description: Places to practice coding with exercises, challenges, and feedback.
+forums:
+  label: Forums & Q&A
+  permalink: /forums
+  description: Communities where you can ask when you're stuck and get human answers.
+media:
+  label: Books, video, podcasts & newsletters
+  permalink: /media
+  description: Free books, video channels, podcasts, and newsletters worth following.
+research:
+  label: Research, studies & benchmarks
+  permalink: /research
+  description: Primary studies on AI-assisted software development, learning, productivity, quality, and security.
+evals:
+  label: AI evals & observability
+  permalink: /evals
+  description: Testing model-backed behavior across tasks and runs, then tracing why it succeeded or failed.
+architecture:
+  label: AI product architecture
+  permalink: /architecture
+  description: Decide where models belong, keep deterministic controls around them, and design fallbacks, evaluation, and human responsibility.
+retrieval:
+  label: Retrieval & grounded generation
+  permalink: /retrieval
+  description: Find checked evidence for model-backed answers, preserve source and access boundaries, abstain on gaps, and evaluate retrieval separately from generation.
+age-limits:
+  label: Age limits
+  permalink: /age-limits
+  description: Entries whose sign-up terms set a minimum age or require a parent or guardian, so an under-18 learner finds out here and not at the sign-up screen.
+data:
+  label: Project data
+  permalink: /data
+  description: Safe, reproducible ways to find, verify, fetch, license, and use data in a software project.

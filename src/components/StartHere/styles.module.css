@@ -1,0 +1,101 @@
+/* The same altitude as the plain Short answer panel (custom.css,
+   `h2[id='short-answer'] + p`): surface, hairline border, and the 4px primary
+   inline-start stripe that on this site means one thing — this is the
+   recommendation. A page that adopts the block looks like a page that has
+   not, plus the record. */
+.startHere {
+  max-width: 76ch;
+  margin: 0 0 var(--ifm-leading);
+  border: 1px solid var(--hub-border);
+  border-inline-start: 4px solid var(--ifm-color-primary);
+  border-radius: var(--ifm-global-radius);
+  background: var(--hub-surface);
+}
+
+.prose {
+  padding: 1rem 1.25rem;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.record {
+  padding: 0.75rem 1.25rem 0.85rem;
+  border-top: 1px solid var(--hub-border);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin: 0 0 0.65rem;
+}
+
+.fact {
+  margin: 0;
+}
+
+.fact dt {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+}
+
+.fact dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+}
+
+/* A button, so not underlined by `.markdown a`. */
+.startHere a.open {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 0.3em;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.host {
+  font-weight: 400;
+}
+
+/* A text link with a 44px target: padding on the inline box grows what a
+   pointer hits without growing the line (the .hub-tap-target rule). */
+.secondary {
+  padding-block: 0.7rem;
+}
+
+/* The one warning a reader must meet before choosing. The site's warning
+   surface, inside the block, so it is read with the recommendation rather
+   than after the shelf. */
+.check {
+  margin: 0;
+  padding: 0.7rem 1.25rem 0.75rem;
+  border-top: 1px solid var(--hub-border);
+  background: var(--hub-warning-surface);
+  border-end-end-radius: var(--ifm-global-radius);
+}
+
+@media (max-width: 600px) {
+  .prose,
+  .record,
+  .check {
+    padding-inline: 0.9rem;
+  }
+
+  .startHere a.open {
+    width: 100%;
+  }
+}

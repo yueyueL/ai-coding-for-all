@@ -1,0 +1,178 @@
+{
+  "version": 2,
+  "comment": "The reference map behind /landscape. The three pillars and their visible groups are canonical here; placement is independent of docs/ folders. 'hub' items reference an explanatory page on this site and inherit display facts from its front matter. 'map-only' items carry their own factual summary, evidence, and typed official links. Neither kind is a rating. Retired rows remain as research tombstones and do not render. Gated by scripts/validate-landscape.mjs.",
+  "licensing": "Logos referenced via data/logos-manifest.json identify the products they belong to (nominative use). They remain trademarks of their owners and are not covered by this repository license. Any owner removal request is honored immediately.",
+  "categories": [
+    {
+      "key": "tools",
+      "label": "Tools",
+      "description": "Software and infrastructure used to understand, create, verify, and ship software with AI.",
+      "groups": [
+        {
+          "key": "work-surfaces",
+          "label": "AI assistants & coding agents",
+          "glyph": "terminal",
+          "description": "The AI you hand work to: chat assistants, extensions and editors with AI built in, coding agents on your computer or in the cloud, and app builders. Also the voice, screen-reader and alternative-input tools that make them usable."
+        },
+        {
+          "key": "ship-run",
+          "label": "Editors, hosting & databases",
+          "glyph": "upload",
+          "description": "The ordinary developer tools around the AI: code editors and notebooks, places to put what you build online, and the databases and sign-in behind it."
+        },
+        {
+          "key": "engineering-jobs",
+          "label": "Check & maintain code",
+          "glyph": "shield-check",
+          "description": "Review, test, secure and understand the code you and your tools write."
+        },
+        {
+          "key": "models-inference",
+          "label": "Models & where they run",
+          "glyph": "cube",
+          "description": "The models themselves, and the APIs, gateways and local runtimes that serve them."
+        },
+        {
+          "key": "ai-application-stack",
+          "label": "Build an AI application",
+          "glyph": "layers",
+          "description": "Frameworks and parts for putting a model to work — agents, retrieval, memory, sandboxes — and for checking what it does."
+        },
+        {
+          "key": "train-adapt",
+          "label": "Train & adapt models",
+          "glyph": "sliders",
+          "description": "For changing a model rather than calling it. Skip this for a first AI feature."
+        }
+      ],
+      "subcategories": [
+        "tools/general-assistants.json",
+        "tools/editor-assistants.json",
+        "tools/ai-native-editors.json",
+        "tools/terminal-desktop-agents.json",
+        "tools/remote-background-agents.json",
+        "tools/app-ui-builders.json",
+        "tools/personal-bots.json",
+        "tools/accessible-input.json",
+        "tools/code-editors-runtimes.json",
+        "tools/notebooks-dev-environments.json",
+        "tools/hosting-deployment.json",
+        "tools/backend-data-auth.json",
+        "tools/code-review.json",
+        "tools/testing-debugging-performance.json",
+        "tools/security-supply-chain.json",
+        "tools/code-knowledge-maintenance.json",
+        "tools/foundation-models.json",
+        "tools/language-and-regional-models.json",
+        "tools/hosted-inference-apis.json",
+        "tools/model-gateways-routing.json",
+        "tools/local-runtimes-serving.json",
+        "tools/local-interfaces.json",
+        "tools/agent-application-frameworks.json",
+        "tools/visual-agent-workflow-builders.json",
+        "tools/context-ingestion-parsing.json",
+        "tools/retrieval-vector-stores.json",
+        "tools/agent-memory.json",
+        "tools/agent-sandboxes-code-execution.json",
+        "tools/evaluation.json",
+        "tools/observability.json",
+        "tools/ai-application-safety-guardrails.json",
+        "tools/ai-red-team-evaluation.json",
+        "tools/ml-frameworks-libraries.json",
+        "tools/model-customization-training.json"
+      ]
+    },
+    {
+      "key": "resources",
+      "label": "Resources",
+      "description": "Structured learning, primary references, practice, and evidence for understanding AI-assisted software development.",
+      "groups": [
+        {
+          "key": "structured-learning",
+          "label": "Courses & lessons",
+          "glyph": "cap",
+          "description": "Full courses, the platforms and academies that host many, single lessons, and the published materials of university classes."
+        },
+        {
+          "key": "reference-evidence",
+          "label": "Guides, docs & research",
+          "glyph": "book",
+          "description": "How-to guides and cookbooks, official documentation, standards and policy, and research on how the field works."
+        },
+        {
+          "key": "read-watch-listen",
+          "label": "Read, watch & listen",
+          "glyph": "play",
+          "description": "Books, video channels and podcasts, and blogs and newsletters that keep arriving."
+        },
+        {
+          "key": "practice-support",
+          "label": "Practice & get help",
+          "glyph": "code",
+          "description": "Places to practice with feedback, and forums where you can ask."
+        }
+      ],
+      "subcategories": [
+        "resources/courses-you-can-finish.json",
+        "resources/learning-platforms.json",
+        "resources/single-lessons-and-material.json",
+        "resources/university-class-materials.json",
+        "resources/guides-cookbooks.json",
+        "resources/official-docs.json",
+        "resources/specifications-references.json",
+        "resources/research-benchmarks.json",
+        "resources/books.json",
+        "resources/video-podcasts.json",
+        "resources/blogs-newsletters.json",
+        "resources/practice-projects.json",
+        "resources/forums-qa.json"
+      ]
+    },
+    {
+      "key": "opportunities",
+      "label": "Opportunities",
+      "description": "Programs, credits, funding, events, and communities that require joining, applying, qualifying, or participating.",
+      "groups": [
+        {
+          "key": "credits-access",
+          "label": "Free model & compute access",
+          "glyph": "key",
+          "description": "Model APIs, cloud machines, notebooks, GPU time and research computing you can use on a free tier, on trial credit or by allocation. Read the cost label: a few entries are the plain paid route that tutorials assume."
+        },
+        {
+          "key": "plans-by-status",
+          "label": "Plans for students, teachers, open source & startups",
+          "glyph": "key",
+          "description": "Free or cheaper plans and credit you claim by who you are: a student, a teacher or school, an open-source project or nonprofit, a startup or research lab. Read the cost label: some award credit you spend, some only discount a plan you must buy first."
+        },
+        {
+          "key": "programmes-pathways",
+          "label": "Training programs",
+          "glyph": "compass",
+          "description": "Free and funded training, bootcamps, coding schools and apprenticeships: programs with an intake that teach you."
+        },
+        {
+          "key": "funding-participation",
+          "label": "Funding, fellowships & community",
+          "glyph": "gift",
+          "description": "Scholarships, grants and fellowships, competitions, and the communities and events where people meet and contribute."
+        }
+      ],
+      "subcategories": [
+        "opportunities/model-api-access.json",
+        "opportunities/cloud-compute-gpu.json",
+        "opportunities/research-computing.json",
+        "opportunities/student-programmes.json",
+        "opportunities/educator-programmes.json",
+        "opportunities/developer-memberships.json",
+        "opportunities/startup-research-credits.json",
+        "opportunities/sponsored-training.json",
+        "opportunities/bootcamps-apprenticeships.json",
+        "opportunities/funding-grants.json",
+        "opportunities/fellowships-mentorships.json",
+        "opportunities/competitions-hackathons.json",
+        "opportunities/communities-networks.json"
+      ]
+    }
+  ]
+}

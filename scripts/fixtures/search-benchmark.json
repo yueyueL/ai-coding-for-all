@@ -1,0 +1,1230 @@
+{
+  "version": 3,
+  "method": "Replay the production search worker, then rank canonical pages after cross-partition merging and grouping. Redirects and section fragments do not count as separate answers.",
+  "minimumTop5": 48,
+  "minimumTop10": 50,
+  "queries": [
+    {
+      "query": "free university open course",
+      "expected": [
+        "/docs/learn/courses/coding-foundations/harvard-cs50x"
+      ]
+    },
+    {
+      "query": "chat tool start today",
+      "expected": [
+        "/docs/tools/chat-assistants"
+      ]
+    },
+    {
+      "query": "get a free API key",
+      "expected": [
+        "/docs/opportunities/model-apis"
+      ]
+    },
+    {
+      "query": "I only have a phone",
+      "expected": [
+        "/docs/start-here/paths/limited-device"
+      ]
+    },
+    {
+      "query": "certificate actually free worth it",
+      "expected": [
+        "/docs/learn/collections/proof-of-learning"
+      ]
+    },
+    {
+      "query": "understand free tiers and avoid surprise bills",
+      "expected": [
+        "/docs/handbook/practice/what-ai-coding-costs"
+      ]
+    },
+    {
+      "query": "screen reader coding route",
+      "expected": [
+        "/docs/learn/collections/accessible-ai-coding"
+      ]
+    },
+    {
+      "query": "under 18 sign up",
+      "expected": [
+        "/docs/learn/collections/under-18-and-signing-up"
+      ]
+    },
+    {
+      "query": "slow unreliable internet",
+      "expected": [
+        "/docs/learn/collections/offline-and-low-bandwidth"
+      ]
+    },
+    {
+      "query": "keep code private local",
+      "expected": [
+        "/docs/learn/collections/private-and-local"
+      ]
+    },
+    {
+      "query": "learn coding in Spanish",
+      "expected": [
+        "/language-navigator"
+      ]
+    },
+    {
+      "query": "gentle Python university course",
+      "expected": [
+        "/docs/learn/courses/coding-foundations/harvard-cs50p"
+      ]
+    },
+    {
+      "query": "read first error message",
+      "expected": [
+        "/docs/tutorials/basics/read-your-first-error-message"
+      ]
+    },
+    {
+      "query": "protect an API key",
+      "expected": [
+        "/docs/tutorials/basics/protect-an-api-key"
+      ]
+    },
+    {
+      "query": "make first git commit",
+      "expected": [
+        "/docs/tutorials/basics/your-first-git-commit"
+      ]
+    },
+    {
+      "query": "publish static page free",
+      "expected": [
+        "/docs/tools/hosting-deployment"
+      ]
+    },
+    {
+      "query": "database and sign in free",
+      "expected": [
+        "/docs/tools/backend-data"
+      ]
+    },
+    {
+      "query": "coding assistant in a terminal",
+      "expected": [
+        "/docs/tools/terminal-agents"
+      ]
+    },
+    {
+      "query": "local model graphical 8 GB laptop",
+      "expected": [
+        "/docs/tools/local-models"
+      ]
+    },
+    {
+      "query": "build and publish app in browser",
+      "expected": [
+        "/docs/tools/app-builders"
+      ]
+    },
+    {
+      "query": "check website accessibility",
+      "expected": [
+        "/docs/tools/quality/accessibility-insights"
+      ]
+    },
+    {
+      "query": "scan code security first",
+      "expected": [
+        "/docs/tools/quality"
+      ]
+    },
+    {
+      "query": "evaluate model backed app",
+      "expected": [
+        "/docs/tools/evals-observability"
+      ]
+    },
+    {
+      "query": "call one model safely",
+      "expected": [
+        "/docs/tutorials/model-backed-apps/call-one-model-safely"
+      ]
+    },
+    {
+      "query": "answer from documents with citations",
+      "expected": [
+        "/docs/tutorials/model-backed-apps/ground-one-answer-in-evidence"
+      ]
+    },
+    {
+      "query": "public data API beginner project",
+      "expected": [
+        "/docs/learn/collections/public-data-and-apis-for-projects"
+      ]
+    },
+    {
+      "query": "women in Africa mentorship community",
+      "expected": [
+        "/docs/opportunities/communities/she-code-africa"
+      ]
+    },
+    {
+      "query": "where ask programming question",
+      "expected": [
+        "/docs/learn/forums-qa"
+      ]
+    },
+    {
+      "query": "practice Python with feedback",
+      "expected": [
+        "/docs/learn/practice-platforms/exercism"
+      ]
+    },
+    {
+      "query": "student cloud credit eligibility",
+      "expected": [
+        "/docs/opportunities/students"
+      ]
+    },
+    {
+      "query": "beginner online hackathon team",
+      "expected": [
+        "/docs/opportunities/competitions-hackathons"
+      ]
+    },
+    {
+      "query": "paid fellowship underrepresented",
+      "expected": [
+        "/docs/opportunities/fellowships-mentorships/outreachy"
+      ]
+    },
+    {
+      "query": "GPU grant open source project",
+      "expected": [
+        "/docs/opportunities/funding-grants/hugging-face-community-gpu-grants"
+      ]
+    },
+    {
+      "query": "free courses through library card",
+      "expected": [
+        "/docs/opportunities/smart-budget/your-library-card-is-a-free-tier"
+      ]
+    },
+    {
+      "query": "restore sqlite backup",
+      "expected": [
+        "/docs/tutorials/operate/back-up-and-restore-sqlite"
+      ]
+    },
+    {
+      "query": "roll back bad AI change",
+      "expected": [
+        "/docs/tutorials/operate/roll-back-a-bad-change"
+      ]
+    },
+    {
+      "query": "write incident note",
+      "expected": [
+        "/docs/tutorials/operate/write-a-small-incident-note"
+      ]
+    },
+    {
+      "query": "indirect prompt injection research",
+      "expected": [
+        "/docs/learn/research-evidence/injecagent"
+      ]
+    },
+    {
+      "query": "hallucinated software packages research",
+      "expected": [
+        "/docs/learn/research-evidence/package-hallucinations"
+      ]
+    },
+    {
+      "query": "AI developer productivity study",
+      "expected": [
+        "/docs/handbook/understand/what-the-research-says"
+      ]
+    },
+    {
+      "query": "teach AI coding class",
+      "expected": [
+        "/docs/handbook/grow/teach-with-this-site"
+      ]
+    },
+    {
+      "query": "is AI allowed at school",
+      "expected": [
+        "/docs/start-here/is-using-ai-allowed-at-my-school"
+      ]
+    },
+    {
+      "query": "what AI coding costs billing",
+      "expected": [
+        "/docs/handbook/practice/what-ai-coding-costs"
+      ]
+    },
+    {
+      "query": "AI generated code licensing attribution",
+      "expected": [
+        "/docs/handbook/practice/whose-code-is-it-licensing-and-attribution"
+      ]
+    },
+    {
+      "query": "where pasted code goes privacy",
+      "expected": [
+        "/docs/handbook/practice/where-your-code-goes"
+      ]
+    },
+    {
+      "query": "is coding career worth learning AI",
+      "expected": [
+        "/docs/handbook/grow/careers-in-the-ai-era"
+      ]
+    },
+    {
+      "query": "what learn after guided path",
+      "expected": [
+        "/docs/handbook/grow/learning-paths"
+      ]
+    },
+    {
+      "query": "use AI without account",
+      "expected": [
+        "/docs/tutorials/first-steps/your-first-conversation-with-an-ai"
+      ]
+    },
+    {
+      "query": "old laptop learning route",
+      "expected": [
+        "/docs/start-here/paths/limited-device"
+      ]
+    },
+    {
+      "query": "free training in my country",
+      "expected": [
+        "/docs/learn/collections/free-training-in-your-country"
+      ]
+    }
+  ],
+  "development": {
+    "provenance": "Thirty-five natural paraphrases written by the fresh adversarial reviewer, then disclosed and used as development data before the semantic concept map was frozen. They are not the final blind holdout and must not be represented as one.",
+    "rationale": "At least 30 of 35 development paraphrases must put the answer in the first five canonical pages, and at least 34 must appear by the second ten-page batch. A different reviewer will author the final blind holdout only after the concept map is frozen.",
+    "minimumTop5": 30,
+    "minimumTop10": 34,
+    "queries": [
+      {
+        "query": "What no-cost introductory computer-science class can I take from a university?",
+        "expected": [
+          "/docs/learn/courses/coding-foundations/harvard-cs50x"
+        ]
+      },
+      {
+        "query": "I want a browser AI helper and do not want to install anything",
+        "expected": [
+          "/docs/tools/chat-assistants"
+        ]
+      },
+      {
+        "query": "Can I follow the curriculum using just an Android phone?",
+        "expected": [
+          "/docs/start-here/paths/limited-device"
+        ]
+      },
+      {
+        "query": "materiales para aprender programación en español",
+        "expected": [
+          "/language-navigator"
+        ]
+      },
+      {
+        "query": "beginner-friendly college Python class",
+        "expected": [
+          "/docs/learn/courses/coding-foundations/harvard-cs50p"
+        ]
+      },
+      {
+        "query": "put a simple HTML site online without paying",
+        "expected": [
+          "/docs/tools/hosting-deployment"
+        ]
+      },
+      {
+        "query": "I need authentication plus a database on a free plan",
+        "expected": [
+          "/docs/tools/backend-data"
+        ]
+      },
+      {
+        "query": "run an LLM locally on an eight-gigabyte notebook with a GUI",
+        "expected": [
+          "/docs/tools/local-models"
+        ]
+      },
+      {
+        "query": "audit my web page for disabled users",
+        "expected": [
+          "/docs/tools/quality/accessibility-insights"
+        ]
+      },
+      {
+        "query": "how do I undo a broken change written by an AI?",
+        "expected": [
+          "/docs/tutorials/operate/roll-back-a-bad-change"
+        ]
+      },
+      {
+        "query": "find evidence about models inventing dependency names",
+        "expected": [
+          "/docs/learn/research-evidence/package-hallucinations"
+        ]
+      },
+      {
+        "query": "help me facilitate an AI programming workshop",
+        "expected": [
+          "/docs/handbook/grow/teach-with-this-site"
+        ]
+      },
+      {
+        "query": "does my school permit using code generators?",
+        "expected": [
+          "/docs/start-here/is-using-ai-allowed-at-my-school"
+        ]
+      },
+      {
+        "query": "what should I study after completing the beginner track?",
+        "expected": [
+          "/docs/handbook/grow/learning-paths"
+        ]
+      },
+      {
+        "query": "coding lessons when broadband drops often",
+        "expected": [
+          "/docs/learn/collections/offline-and-low-bandwidth"
+        ]
+      },
+      {
+        "query": "where can a student get hosted-development credit without entering payment details?",
+        "expected": [
+          "/docs/opportunities/students"
+        ]
+      },
+      {
+        "query": "I need an AI coding setup that works with NVDA",
+        "expected": [
+          "/docs/learn/collections/accessible-ai-coding"
+        ]
+      },
+      {
+        "query": "what free chat service can a teenager legally sign up for?",
+        "expected": [
+          "/docs/learn/collections/under-18-and-signing-up"
+        ]
+      },
+      {
+        "query": "keep a proprietary repository entirely on my computer",
+        "expected": [
+          "/docs/learn/collections/private-and-local"
+        ]
+      },
+      {
+        "query": "how can I store an API secret without exposing it in front-end code?",
+        "expected": [
+          "/docs/tutorials/basics/protect-an-api-key"
+        ]
+      },
+      {
+        "query": "which hosted model service minimizes prompt retention on a free route?",
+        "expected": [
+          "/docs/opportunities/model-apis"
+        ]
+      },
+      {
+        "query": "a beginner project using an open public-sector dataset",
+        "expected": [
+          "/docs/learn/collections/public-data-and-apis-for-projects"
+        ]
+      },
+      {
+        "query": "free mentoring community for women software developers in Africa",
+        "expected": [
+          "/docs/opportunities/communities/she-code-africa"
+        ]
+      },
+      {
+        "query": "where can I post a programming problem and get moderated answers?",
+        "expected": [
+          "/docs/learn/forums-qa"
+        ]
+      },
+      {
+        "query": "Python exercises with automatic feedback after each attempt",
+        "expected": [
+          "/docs/learn/practice-platforms/exercism"
+        ]
+      },
+      {
+        "query": "paid remote fellowship for contributors underrepresented in technology",
+        "expected": [
+          "/docs/opportunities/fellowships-mentorships/outreachy"
+        ]
+      },
+      {
+        "query": "compute sponsorship for an open-source machine-learning project",
+        "expected": [
+          "/docs/opportunities/funding-grants/hugging-face-community-gpu-grants"
+        ]
+      },
+      {
+        "query": "use my public-library membership to unlock online classes",
+        "expected": [
+          "/docs/opportunities/smart-budget/your-library-card-is-a-free-tier"
+        ]
+      },
+      {
+        "query": "recover a SQLite database from a saved copy",
+        "expected": [
+          "/docs/tutorials/operate/back-up-and-restore-sqlite"
+        ]
+      },
+      {
+        "query": "document what happened after a small production incident",
+        "expected": [
+          "/docs/tutorials/operate/write-a-small-incident-note"
+        ]
+      },
+      {
+        "query": "research on malicious instructions hidden inside retrieved content",
+        "expected": [
+          "/docs/learn/research-evidence/injecagent"
+        ]
+      },
+      {
+        "query": "who owns model-suggested code and when must I give attribution?",
+        "expected": [
+          "/docs/handbook/practice/whose-code-is-it-licensing-and-attribution"
+        ]
+      },
+      {
+        "query": "where does source code pasted into a hosted assistant go?",
+        "expected": [
+          "/docs/handbook/practice/where-your-code-goes"
+        ]
+      },
+      {
+        "query": "how do I avoid surprise charges while learning AI coding?",
+        "expected": [
+          "/docs/handbook/practice/what-ai-coding-costs"
+        ]
+      },
+      {
+        "query": "find a no-cost skills program available where I live",
+        "expected": [
+          "/docs/learn/collections/free-training-in-your-country"
+        ]
+      }
+    ]
+  },
+  "blind": {
+    "provenance": "Thirty-five natural-language queries authored by the fresh adversarial reviewer only after semantic map b09c081199b3d17a8666039cf6b3328ed4a6cf66a899049bcbb0a2f4766ba31e and relaxed fallback 208f6e37cc486b6a8b5191edaaca89f29e09439ae646e998d40b762523351c35 were frozen. The map and algorithm were not inspected or changed after authoring, and this corpus is executed exactly once without tuning.",
+    "rationale": "The blind corpus must exceed the frozen baseline rates: at least 32 of 35 answers in the first five canonical pages and at least 33 in the first ten. Every rank is printed so the first run remains auditable.",
+    "minimumTop5": 32,
+    "minimumTop10": 33,
+    "queries": [
+      {
+        "query": "I am completely new to programming; give me one interactive curriculum",
+        "expected": [
+          "/docs/learn/courses/coding-foundations/freecodecamp"
+        ]
+      },
+      {
+        "query": "introductory computer science from Harvard with no tuition",
+        "expected": [
+          "/docs/learn/courses/coding-foundations/harvard-cs50x"
+        ]
+      },
+      {
+        "query": "learn Python through a university without paying",
+        "expected": [
+          "/docs/learn/courses/coding-foundations/harvard-cs50p"
+        ]
+      },
+      {
+        "query": "I need to code using only an iPad and no desktop",
+        "expected": [
+          "/docs/start-here/paths/limited-device"
+        ]
+      },
+      {
+        "query": "which coding assistant can I open on the web without installing software?",
+        "expected": [
+          "/docs/tools/chat-assistants"
+        ]
+      },
+      {
+        "query": "provider-issued model credentials at zero cost and without billing details",
+        "expected": [
+          "/docs/opportunities/model-apis"
+        ]
+      },
+      {
+        "query": "a programming course written in Portuguese rather than just translated menus",
+        "expected": [
+          "/language-navigator"
+        ]
+      },
+      {
+        "query": "learning and coding materials that work with VoiceOver",
+        "expected": [
+          "/docs/learn/collections/accessible-ai-coding"
+        ]
+      },
+      {
+        "query": "a lesson for understanding stack traces and the first failure",
+        "expected": [
+          "/docs/tutorials/basics/read-your-first-error-message"
+        ]
+      },
+      {
+        "query": "save a checkpoint before allowing an assistant to edit my files",
+        "expected": [
+          "/docs/tutorials/basics/your-first-git-commit"
+        ]
+      },
+      {
+        "query": "serve a plain website publicly at no monthly cost",
+        "expected": [
+          "/docs/tools/hosting-deployment"
+        ]
+      },
+      {
+        "query": "add user accounts and persistent storage to a hobby application",
+        "expected": [
+          "/docs/tools/backend-data"
+        ]
+      },
+      {
+        "query": "a shell-based coding assistant with explicit command approvals",
+        "expected": [
+          "/docs/tools/terminal-agents"
+        ]
+      },
+      {
+        "query": "desktop interface for an offline model on a low-memory computer",
+        "expected": [
+          "/docs/tools/local-models"
+        ]
+      },
+      {
+        "query": "inspect a web interface for keyboard and contrast problems",
+        "expected": [
+          "/docs/tools/quality/accessibility-insights"
+        ]
+      },
+      {
+        "query": "security utilities to inspect dependencies and source before release",
+        "expected": [
+          "/docs/tools/quality"
+        ]
+      },
+      {
+        "query": "measure whether my language-model feature is reliable in production",
+        "expected": [
+          "/docs/tools/evals-observability"
+        ]
+      },
+      {
+        "query": "small Node example that calls a hosted language model without leaking its secret",
+        "expected": [
+          "/docs/tutorials/model-backed-apps/call-one-model-safely"
+        ]
+      },
+      {
+        "query": "build a question-answering feature that cites only the supplied documents",
+        "expected": [
+          "/docs/tutorials/model-backed-apps/ground-one-answer-in-evidence"
+        ]
+      },
+      {
+        "query": "beginner application idea using a government open-data endpoint",
+        "expected": [
+          "/docs/learn/collections/public-data-and-apis-for-projects"
+        ]
+      },
+      {
+        "query": "an African network for women who are learning software development",
+        "expected": [
+          "/docs/opportunities/communities/she-code-africa"
+        ]
+      },
+      {
+        "query": "best place to post a concrete coding problem with a reproducible example",
+        "expected": [
+          "/docs/learn/forums-qa"
+        ]
+      },
+      {
+        "query": "interactive Python exercises where feedback follows each solution",
+        "expected": [
+          "/docs/learn/practice-platforms/exercism"
+        ]
+      },
+      {
+        "query": "education credit for hosted computing after student verification",
+        "expected": [
+          "/docs/opportunities/students"
+        ]
+      },
+      {
+        "query": "an inclusive paid open-source internship I can complete remotely",
+        "expected": [
+          "/docs/opportunities/fellowships-mentorships/outreachy"
+        ]
+      },
+      {
+        "query": "free accelerator hardware for community machine-learning work",
+        "expected": [
+          "/docs/opportunities/funding-grants/hugging-face-community-gpu-grants"
+        ]
+      },
+      {
+        "query": "online technical training included with a public-library membership",
+        "expected": [
+          "/docs/opportunities/smart-budget/your-library-card-is-a-free-tier"
+        ]
+      },
+      {
+        "query": "restore my local database after accidentally deleting its data",
+        "expected": [
+          "/docs/tutorials/operate/back-up-and-restore-sqlite"
+        ]
+      },
+      {
+        "query": "create a short postmortem after a minor service outage",
+        "expected": [
+          "/docs/tutorials/operate/write-a-small-incident-note"
+        ]
+      },
+      {
+        "query": "a paper about dependency names fabricated by code-generation models",
+        "expected": [
+          "/docs/learn/research-evidence/package-hallucinations"
+        ]
+      },
+      {
+        "query": "evidence on malicious web content taking control of an AI agent",
+        "expected": [
+          "/docs/learn/research-evidence/injecagent"
+        ]
+      },
+      {
+        "query": "lesson plan for teaching novices to program with AI assistance",
+        "expected": [
+          "/docs/handbook/grow/teach-with-this-site"
+        ]
+      },
+      {
+        "query": "rules for getting AI help on coursework and examinations",
+        "expected": [
+          "/docs/start-here/is-using-ai-allowed-at-my-school"
+        ]
+      },
+      {
+        "query": "a budget guide for staying free and preventing usage charges",
+        "expected": [
+          "/docs/handbook/practice/what-ai-coding-costs"
+        ]
+      },
+      {
+        "query": "roadmap for what to study after finishing the ten beginner activities",
+        "expected": [
+          "/docs/handbook/grow/learning-paths"
+        ]
+      }
+    ]
+  },
+  "blind2": {
+    "provenance": "Thirty disjoint natural-language queries were pinned by the fresh adversarial reviewer, but both architecture guards fired on the one-shot run because another worker changed search concurrently. Blind2 is therefore invalid as post-freeze acceptance evidence and is preserved only as a non-gating adversarial diagnostic; no route aliases were tuned against it.",
+    "rationale": "The invalidated run retained its predeclared target of at least 28 of 30 top-five and 29 top-ten, and its first result (16/30 and 19/30) remains printed. A genuinely external holdout against a stable future freeze is still required before claiming search generalization.",
+    "minimumTop5": 28,
+    "minimumTop10": 29,
+    "queries": [
+      {
+        "query": "What is a good first curriculum if I have never written a line of code?",
+        "expected": [
+          "/docs/learn/courses/coding-foundations/freecodecamp"
+        ]
+      },
+      {
+        "query": "My only device is a tablet; can I still follow the beginner pathway?",
+        "expected": [
+          "/docs/start-here/paths/limited-device"
+        ]
+      },
+      {
+        "query": "Show me full programming lessons available in Brazilian Portuguese",
+        "expected": [
+          "/language-navigator"
+        ]
+      },
+      {
+        "query": "Which learning route documents support for a blind programmer?",
+        "expected": [
+          "/docs/learn/collections/accessible-ai-coding"
+        ]
+      },
+      {
+        "query": "I pasted an exception traceback; teach me how to interpret it",
+        "expected": [
+          "/docs/tutorials/basics/read-your-first-error-message"
+        ]
+      },
+      {
+        "query": "How do I make a safe restore point in Git before accepting generated code?",
+        "expected": [
+          "/docs/tutorials/basics/your-first-git-commit"
+        ]
+      },
+      {
+        "query": "What service can host my HTML and CSS without charging me?",
+        "expected": [
+          "/docs/tools/hosting-deployment"
+        ]
+      },
+      {
+        "query": "I need login and data persistence for a prototype on a zero-dollar plan",
+        "expected": [
+          "/docs/tools/backend-data"
+        ]
+      },
+      {
+        "query": "I need observability and evaluation for an application powered by a model",
+        "expected": [
+          "/docs/tools/evals-observability"
+        ]
+      },
+      {
+        "query": "Tutorial for a server-side model request with validation, timeout, and fallback",
+        "expected": [
+          "/docs/tutorials/model-backed-apps/call-one-model-safely"
+        ]
+      },
+      {
+        "query": "How should I write up a small incident so the team learns from it?",
+        "expected": [
+          "/docs/tutorials/operate/write-a-small-incident-note"
+        ]
+      },
+      {
+        "query": "Resources for an instructor running an introductory AI coding workshop",
+        "expected": [
+          "/docs/handbook/grow/teach-with-this-site"
+        ]
+      },
+      {
+        "query": "Can I use an AI tutor for assignments without breaking academic integrity?",
+        "expected": [
+          "/docs/start-here/is-using-ai-allowed-at-my-school"
+        ]
+      },
+      {
+        "query": "After completing the guided track, what learning path comes next?",
+        "expected": [
+          "/docs/handbook/grow/learning-paths"
+        ]
+      },
+      {
+        "query": "I have exactly one hour tonight and have never coded; what do I do?",
+        "expected": [
+          "/docs/start-here/paths/the-full-path"
+        ]
+      },
+      {
+        "query": "Let me try one AI coding task before I sign up for a course",
+        "expected": [
+          "/docs/learn/collections/hands-on-activities"
+        ]
+      },
+      {
+        "query": "How can a model help me learn without writing my assignment for me?",
+        "expected": [
+          "/docs/skills/studying-with-ai"
+        ]
+      },
+      {
+        "query": "An experienced developer wants an agent to make one tightly bounded repository change",
+        "expected": [
+          "/docs/start-here/paths/working-developer"
+        ]
+      },
+      {
+        "query": "What evidence says experienced developers become faster or slower with coding AI?",
+        "expected": [
+          "/docs/handbook/understand/what-the-research-says"
+        ]
+      },
+      {
+        "query": "Keep a confidential repository on my computer and away from cloud services",
+        "expected": [
+          "/docs/learn/collections/private-and-local"
+        ]
+      },
+      {
+        "query": "Give me a complete development machine in the browser with nothing to install",
+        "expected": [
+          "/docs/opportunities/cloud-compute"
+        ]
+      },
+      {
+        "query": "Which AI editor should I pick when privacy is the deciding requirement?",
+        "expected": [
+          "/docs/tools/editors"
+        ]
+      },
+      {
+        "query": "What official reference should I trust for HTML, CSS, and JavaScript?",
+        "expected": [
+          "/docs/learn/documentation/mdn"
+        ]
+      },
+      {
+        "query": "Where can a beginner practise web security legally in real labs?",
+        "expected": [
+          "/docs/learn/practice-platforms/portswigger-web-security-academy"
+        ]
+      },
+      {
+        "query": "Find me a recurring online hackathon that welcomes beginners",
+        "expected": [
+          "/docs/opportunities/competitions-hackathons"
+        ]
+      },
+      {
+        "query": "A free course explaining AI for someone with no mathematics background",
+        "expected": [
+          "/docs/learn/courses/ai-and-ml/elements-of-ai"
+        ]
+      },
+      {
+        "query": "What no-cost program is open to learners in my country right now?",
+        "expected": [
+          "/opportunity-navigator"
+        ]
+      },
+      {
+        "query": "Which free assistant has independent proof that it is most accurate for programming?",
+        "expected": [
+          "/docs/tools/chat-assistants"
+        ]
+      },
+      {
+        "query": "Is there a native phone app builder that exports all source on its free plan?",
+        "expected": [
+          "/docs/tools/app-builders"
+        ]
+      },
+      {
+        "query": "Which serverless PostgreSQL service wakes itself when a request arrives?",
+        "expected": [
+          "/docs/tools/backend-data/neon"
+        ]
+      }
+    ]
+  },
+  "blind3": {
+    "provenance": "Forty-two natural-language queries authored on 2026-08-01 by three independent reviewers who were instructed NOT to open plugins/scalable-search.js, scripts/test-search-benchmark.mjs, or any file with \"search\" in its name. They wrote from the page content alone, in a reader's voice rather than a librarian's (\"a bunch of red text popped up and it says error, did i break something\"). All three reported no exposure to alias vocabulary. Authored AFTER the semantic map was changed and frozen, which is what makes this valid post-freeze acceptance evidence of the kind Blind2 asked for and could not supply.",
+    "rationale": "Target predeclared BEFORE the first measurement: at least 34 of 42 top-five and 36 of 42 top-ten. FIRST RESULT, 2026-08-01: 20/42 top-five and 26/42 top-ten — the target was MISSED, and the number is recorded here rather than the target being lowered to meet it. The ablation is the finding that matters: with the entire semantic alias vocabulary REMOVED, Blind3 scores 20/42 top-five and 25/42 top-ten. The aliases are worth zero top-five places on queries nobody tuned them against, while on the fixed benchmark they are worth 20 places (29/50 -> 49/50) and on development paraphrases 17 (16/35 -> 33/35). That gap is the honest measure of how much of this search quality is real and how much is fitted to seen queries. Blind3 is therefore NON-GATING: a gate that can only be satisfied by tuning against the holdout would destroy the one clean measurement the repo has. No alias may ever be tuned against these queries. Improving this number means improving retrieval generally — better page text, better descriptions, or a different ranking approach — not more hand-written phrases.",
+    "minimumTop5": 34,
+    "minimumTop10": 36,
+    "queries": [
+      {
+        "query": "will i get in trouble if i use ai to help with my homework",
+        "expected": [
+          "/docs/start-here/is-using-ai-allowed-at-my-school"
+        ]
+      },
+      {
+        "query": "ive never written a line of code in my life, is this even for me",
+        "expected": [
+          "/docs/start-here/do-i-need-to-know-how-to-code"
+        ]
+      },
+      {
+        "query": "all i have is my phone and the computer at the library, is that enough to start",
+        "expected": [
+          "/docs/start-here/paths/limited-device"
+        ]
+      },
+      {
+        "query": "what should i be careful about before i type anything into one of these ai chats",
+        "expected": [
+          "/docs/start-here/safety-before-starting"
+        ]
+      },
+      {
+        "query": "a bunch of red text popped up and it says error, did i break something",
+        "expected": [
+          "/docs/tutorials/basics/read-your-first-error-message"
+        ]
+      },
+      {
+        "query": "everyone keeps saying open a terminal and go to your folder and i have no idea what any of that means",
+        "expected": [
+          "/docs/tutorials/basics/run-and-change-a-small-program"
+        ]
+      },
+      {
+        "query": "im scared ill break it if i change code somebody else wrote",
+        "expected": [
+          "/docs/tutorials/basics/change-code-you-didnt-write"
+        ]
+      },
+      {
+        "query": "my data bundle is expensive and my laptop is really old, what can i still actually do",
+        "expected": [
+          "/docs/learn/collections/offline-and-low-bandwidth"
+        ]
+      },
+      {
+        "query": "im 15, am i even old enough to make an account for these",
+        "expected": [
+          "/docs/learn/collections/under-18-and-signing-up"
+        ]
+      },
+      {
+        "query": "do i have to pay to get the certificate at the end or is there something free",
+        "expected": [
+          "/docs/learn/collections/proof-of-learning"
+        ]
+      },
+      {
+        "query": "are there free training programs where i live that i could apply to",
+        "expected": [
+          "/docs/learn/collections/free-training-in-your-country"
+        ]
+      },
+      {
+        "query": "i want to understand what ai actually is but im hopeless at maths and cant program",
+        "expected": [
+          "/docs/learn/courses/ai-and-ml/elements-of-ai"
+        ]
+      },
+      {
+        "query": "is there something short i can try for an hour without installing anything or making an account",
+        "expected": [
+          "/docs/learn/courses/coding-foundations/openlearn-simple-coding"
+        ]
+      },
+      {
+        "query": "how do i compare free tiers and avoid surprise usage bills",
+        "expected": [
+          "/docs/handbook/practice/what-ai-coding-costs"
+        ]
+      },
+      {
+        "query": "copilot suggested a big block that looks lifted from some repo, do I have to credit it or is that a legal problem",
+        "expected": [
+          "/docs/handbook/practice/whose-code-is-it-licensing-and-attribution"
+        ]
+      },
+      {
+        "query": "if I paste work code into an assistant does it get stored or trained on",
+        "expected": [
+          "/docs/handbook/practice/where-your-code-goes"
+        ]
+      },
+      {
+        "query": "my side project has real users now and I think anyone could change the id in the url and read someone else's record",
+        "expected": [
+          "/docs/handbook/practice/authentication-privacy-and-consent"
+        ]
+      },
+      {
+        "query": "the model told me to npm install a package I've never heard of - how do I check it's real before running it",
+        "expected": [
+          "/docs/skills/dependency-and-supply-chain-safety"
+        ]
+      },
+      {
+        "query": "pretty sure I committed an api key weeks ago, anything that scans git history for secrets",
+        "expected": [
+          "/docs/tools/quality/gitleaks"
+        ]
+      },
+      {
+        "query": "claude wrote me a bunch of tests and every single one passed first try, that feels wrong",
+        "expected": [
+          "/docs/skills/testing-with-ai"
+        ]
+      },
+      {
+        "query": "how do I score model outputs when there isn't one correct answer to compare against",
+        "expected": [
+          "/docs/skills/evaluating-ai-outputs"
+        ]
+      },
+      {
+        "query": "adding my first llm call to an app - where does the key live, what if it hangs or returns junk json",
+        "expected": [
+          "/docs/tutorials/model-backed-apps/call-one-model-safely"
+        ]
+      },
+      {
+        "query": "I want it to answer only from my own docs and say I don't know when nothing matches, without setting up a vector db",
+        "expected": [
+          "/docs/tutorials/model-backed-apps/ground-one-answer-in-evidence"
+        ]
+      },
+      {
+        "query": "which parts of my app should actually call a model and which should just be normal code",
+        "expected": [
+          "/docs/skills/designing-ai-boundaries"
+        ]
+      },
+      {
+        "query": "16gb macbook - what size open model can I realistically run for coding",
+        "expected": [
+          "/docs/tools/local-models/choosing-an-open-coding-model"
+        ]
+      },
+      {
+        "query": "these launch charts say swe-bench verified and pass@1 - what am I actually reading",
+        "expected": [
+          "/docs/handbook/grow/making-sense-of-benchmarks"
+        ]
+      },
+      {
+        "query": "agent rewrote files I didn't want and I already committed it, how do I get back",
+        "expected": [
+          "/docs/tutorials/operate/roll-back-a-bad-change"
+        ]
+      },
+      {
+        "query": "want github to run my test on every push and actually go red when the code breaks",
+        "expected": [
+          "/docs/tutorials/share/add-a-basic-ci-check"
+        ]
+      },
+      {
+        "query": "what ai tools can i start using for free and what happens at the quota",
+        "expected": [
+          "/docs/handbook/practice/what-ai-coding-costs"
+        ]
+      },
+      {
+        "query": "can my public library get me into paid coding courses for nothing",
+        "expected": [
+          "/docs/opportunities/smart-budget/your-library-card-is-a-free-tier"
+        ]
+      },
+      {
+        "query": "im enrolled at uni, how do i prove it so i stop paying for developer tools",
+        "expected": [
+          "/docs/opportunities/students/verify-your-student-status"
+        ]
+      },
+      {
+        "query": "how many free hours do i get on a github browser dev machine each month",
+        "expected": [
+          "/docs/opportunities/cloud-compute/github-codespaces"
+        ]
+      },
+      {
+        "query": "one api key that reaches many models with a few free calls a day",
+        "expected": [
+          "/docs/opportunities/model-apis/openrouter"
+        ]
+      },
+      {
+        "query": "my demo needs a gpu and i cant pay for the hardware, can i ask someone to cover it",
+        "expected": [
+          "/docs/opportunities/funding-grants/hugging-face-community-gpu-grants"
+        ]
+      },
+      {
+        "query": "got accepted to a conference overseas but no money for flights or hotel",
+        "expected": [
+          "/docs/opportunities/funding-grants/conference-travel-grants"
+        ]
+      },
+      {
+        "query": "is there a paid remote internship for someone tech usually shuts out in my country",
+        "expected": [
+          "/docs/opportunities/fellowships-mentorships/outreachy"
+        ]
+      },
+      {
+        "query": "can i get paid to write open source if im not a student anymore",
+        "expected": [
+          "/docs/opportunities/fellowships-mentorships/google-summer-of-code"
+        ]
+      },
+      {
+        "query": "i want work that trains me and pays from day one, not another course i pay for",
+        "expected": [
+          "/docs/opportunities/find-a-paid-tech-apprenticeship"
+        ]
+      },
+      {
+        "query": "free mentoring for women in africa, and is there anywhere that helps with a laptop",
+        "expected": [
+          "/docs/opportunities/communities/she-code-africa"
+        ]
+      },
+      {
+        "query": "how do i join people doing nlp for my african language when i have no research job",
+        "expected": [
+          "/docs/opportunities/communities/masakhane"
+        ]
+      },
+      {
+        "query": "is there government funded free tech training in my own country instead of these global sites",
+        "expected": [
+          "/docs/learn/collections/free-training-in-your-country"
+        ]
+      },
+      {
+        "query": "show me programmes i can start now that accept my country",
+        "expected": [
+          "/opportunity-navigator"
+        ]
+      }
+    ]
+  },
+  "blind4": {
+    "provenance": "Thirty natural learner-intent queries authored on 2026-08-13 by an isolated reviewer before the canonical-page fusion was executed. The reviewer was forbidden to open the search implementation, semantic alias map, benchmark runner, or any existing search fixture, and did not run search or a build. This corpus was frozen before its first measurement.",
+    "rationale": "The reviewer predeclared a diagnostic target of at least 24 of 30 top-five and 27 of 30 top-ten. This is a one-shot, non-gating acceptance diagnostic: record the first result and never tune the ranking algorithm, metadata, or aliases against these queries.",
+    "minimumTop5": 24,
+    "minimumTop10": 27,
+    "queries": [
+      {"query": "My internet is unreliable and I need lessons I can download once and use offline", "expected": ["/docs/learn/collections/offline-and-low-bandwidth"]},
+      {"query": "I finished a beginner coding course; should I practice or build something next?", "expected": ["/docs/learn/after-your-first-course"]},
+      {"query": "Where can I get public data for a project and check its license first?", "expected": ["/docs/learn/collections/public-data-and-apis-for-projects"]},
+      {"query": "I'm 16 and a coding site won't let me sign up—what are my honest options?", "expected": ["/docs/learn/collections/under-18-and-signing-up"]},
+      {"query": "How can I find coding lessons taught in my own language?", "expected": ["/docs/learn/collections/learn-in-your-language"]},
+      {"query": "I want to understand how AI can answer from my own documents and show its evidence", "expected": ["/docs/learn/retrieval-and-grounded-generation", "/docs/tutorials/model-backed-apps/ground-one-answer-in-evidence"]},
+      {"query": "I want AI help with a tiny page in my browser and nothing to install", "expected": ["/docs/tools/chat-assistants"]},
+      {"query": "What kind of assistant can edit several project files and run commands for me?", "expected": ["/docs/tools/terminal-agents"]},
+      {"query": "My small web app needs shared data and user sign-in—what should I use?", "expected": ["/docs/tools/backend-data"]},
+      {"query": "Can I keep the coding model on my laptop so my code stays private?", "expected": ["/docs/tools/local-models", "/docs/learn/collections/private-and-local"]},
+      {"query": "I may have committed an API key; what scans current files and old repository history?", "expected": ["/docs/tools/quality/gitleaks"]},
+      {"query": "Model answers change between runs—how can I test them and trace failures?", "expected": ["/docs/tools/evals-observability"]},
+      {"query": "A wall of red text popped up—how do I find the actual error and line?", "expected": ["/docs/tutorials/basics/read-your-first-error-message"]},
+      {"query": "Before AI edits my files, how do I save a working version and compare changes?", "expected": ["/docs/tutorials/basics/your-first-git-commit"]},
+      {"query": "How can my one-page app remember data after refresh without a server?", "expected": ["/docs/tutorials/data-and-apis/save-data-in-the-browser"]},
+      {"query": "I need to use a public API but keep a checked snapshot if it changes or goes down", "expected": ["/docs/tutorials/data-and-apis/use-a-public-data-api-safely"]},
+      {"query": "The AI changed the wrong files and I already committed it; how do I undo that safely?", "expected": ["/docs/tutorials/operate/roll-back-a-bad-change"]},
+      {"query": "How do I call a model without exposing my key or crashing on bad JSON and timeouts?", "expected": ["/docs/tutorials/model-backed-apps/call-one-model-safely"]},
+      {"query": "Why can an AI sound sure while inventing functions or packages that don't exist?", "expected": ["/docs/handbook/understand/how-ai-coding-models-actually-work"]},
+      {"query": "How does a coding assistant decide which files from a big project it can see?", "expected": ["/docs/handbook/understand/how-tools-see-your-codebase"]},
+      {"query": "What happens to private code after I paste it into an online AI chat?", "expected": ["/docs/handbook/practice/where-your-code-goes"]},
+      {"query": "Why did one agent task burn through so many tokens and credits?", "expected": ["/docs/handbook/practice/what-ai-coding-costs"]},
+      {"query": "Can I publish AI-generated code, and which licenses or credits do I need?", "expected": ["/docs/handbook/practice/whose-code-is-it-licensing-and-attribution"]},
+      {"query": "Is it still worth learning to code if AI can generate whole apps?", "expected": ["/docs/handbook/grow/careers-in-the-ai-era"]},
+      {"query": "My laptop cannot train a model; where can I get free GPU time in a browser?", "expected": ["/docs/opportunities/cloud-compute", "/docs/opportunities/cloud-compute/google-colab"]},
+      {"query": "My university email was rejected—what proof can I use for student developer benefits?", "expected": ["/docs/opportunities/students/verify-your-student-status"]},
+      {"query": "I want paid open-source experience with a mentor and recurring application rounds", "expected": ["/docs/opportunities/fellowships-mentorships", "/docs/opportunities/fellowships-mentorships/lfx-mentorship-linux-foundation"]},
+      {"query": "Is there free structured cloud and AI training with hands-on labs?", "expected": ["/docs/opportunities/free-training", "/docs/opportunities/free-training/aws-educate"]},
+      {"query": "Our public open-source project has outgrown free tiers; where can we apply for compute credits or a grant?", "expected": ["/docs/opportunities/funding-grants"]},
+      {"query": "I need a beginner project deadline and an online hackathon I can join regularly", "expected": ["/docs/opportunities/competitions-hackathons", "/docs/opportunities/competitions-hackathons/mlh-hackathons"]}
+    ]
+  }
+}

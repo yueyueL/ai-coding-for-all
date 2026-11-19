@@ -1,0 +1,870 @@
+{
+  "key": "general-assistants",
+  "label": "Chat assistants",
+  "group": "work-surfaces",
+  "items": [
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/chat-assistants/chatgpt",
+      "landmark": "Answers a first coding question signed out; a free account adds limited Codex, file and data-analysis use, on quotas that change.",
+      "links": {
+        "documentation": "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
+        "pricing": "https://chatgpt.com/pricing/",
+        "privacy": "https://openai.com/policies/privacy-policy/",
+        "changelog": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "prompt-engineering"
+      ],
+      "skills": [
+        "prompting-and-context",
+        "debugging-with-ai",
+        "evaluating-ai-outputs"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "adoption": {
+        "signal": "published-users-weekly",
+        "value": 1000000000,
+        "evidence": {
+          "url": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/",
+          "checked": "2026-08-21"
+        }
+      },
+      "track": "chat-assistants",
+      "recommendedFor": "Asking your first coding questions before creating any account",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/chat-assistants/claude",
+      "landmark": "A free plan with no card for file analysis and multi-step technical work; sign-up needs a texting phone and age 18 or over.",
+      "links": {
+        "pricing": "https://claude.com/pricing",
+        "privacy": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents",
+        "prompt-engineering"
+      ],
+      "skills": [
+        "prompting-and-context",
+        "debugging-with-ai",
+        "evaluating-ai-outputs"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "adoption": {
+        "signal": "survey-share-percent",
+        "value": 8,
+        "evidence": {
+          "url": "https://devecosystem-2025.jetbrains.com/artificial-intelligence",
+          "checked": "2026-08-21"
+        }
+      },
+      "track": "chat-assistants",
+      "recommendedFor": "Pasting in a file or error log and working through it step by step",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/chat-assistants/deepseek",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "privacy": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+      },
+      "linksChecked": "2026-11-18",
+      "track": "chat-assistants"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/tools/chat-assistants/gemini",
+      "links": {
+        "documentation": "https://support.google.com/gemini/answer/13275745?hl=en",
+        "pricing": "https://gemini.google/us/subscriptions/?hl=en",
+        "privacy": "https://support.google.com/gemini/answer/13594961?hl=en",
+        "community": "https://support.google.com/gemini/community?hl=en"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "ai-assisted-coding",
+        "prompt-engineering",
+        "rag-and-data"
+      ],
+      "skills": [
+        "prompting-and-context",
+        "studying-with-ai",
+        "evaluating-ai-outputs"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "adoption": {
+        "signal": "published-users-monthly",
+        "value": 1000000000,
+        "evidence": {
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/",
+          "checked": "2026-08-21"
+        }
+      },
+      "track": "chat-assistants",
+      "landmark": "Its web app works in 70+ languages and partly without signing in; a Google account adds uploads and saved history.",
+      "recommendedFor": "Asking coding questions in a language other than English",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "gemini-notebook",
+      "name": "Gemini Notebook (formerly NotebookLM)",
+      "homepage": "https://notebook.google.com/",
+      "summary": "Freemium source-grounded research and study workspace with cited chat, reports, quizzes, flashcards, mind maps, audio/video overviews and slide decks.",
+      "cost": "freemium",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://support.google.com/gemininotebook/answer/16213268?hl=en",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "links": {
+        "documentation": "https://support.google.com/gemininotebook/answer/16164461",
+        "pricing": "https://support.google.com/gemininotebook/answer/16213268?hl=en"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "rag-and-data",
+        "prompt-engineering",
+        "machine-learning"
+      ],
+      "skills": [
+        "studying-with-ai",
+        "prompting-and-context",
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Browser access requires a signed-in personal, work or school Google Account and the local age of consent in a supported territory; most managed accounts also need admin enablement. Workspace for Education access is all-age, while some features remain 18+.",
+          "url": "https://support.google.com/gemininotebook/answer/16164461",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Open notebook.google.com and sign in. Standard access is free with Gmail; qualifying Workspace and Education licences also work. Notebooks created in Gemini Apps and Gemini Notebook synchronize, but in-app notebook creation currently requires a personal account.",
+          "url": "https://support.google.com/gemini/answer/16972047?hl=en",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Grounded chat cites uploaded PDFs, websites, YouTube, audio, Google Docs and Slides. It turns sources into study guides, reports, flashcards, quizzes, mind maps, infographics, slide decks, and audio or video overviews; Standard allows 100 notebooks and 50 sources each.",
+          "url": "https://support.google.com/gemininotebook/answer/16164461",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A supported browser or mobile app, Google Account, internet and source rights are required. Daily and monthly quotas vary by plan and reset rather than roll over; mobile, work/school, sharing and premium-feature availability differ from personal browser access.",
+          "url": "https://support.google.com/gemininotebook/answer/16213268?hl=en",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a self-guided workspace, not a course or credential. Consumer data is not used to train Gemini Notebook unless feedback is sent; feedback can expose full interaction context to review. Qualified Workspace/Education data is not human-reviewed or used to train AI models.",
+          "url": "https://support.google.com/gemininotebook/answer/16164461",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing service with no enrollment deadline. Standard limits currently include 50 chats/day, 3 audio and 3 video overviews/day, 10 quizzes/day and 10 Deep Research runs/month; Google labels all quotas subject to change.",
+          "url": "https://support.google.com/gemininotebook/answer/16213268?hl=en",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The browser supports 80+ languages and a broad published territory list for users above local age of consent. Mobile availability differs. Workspace for Education supports users of all ages; some features remain age- or plan-restricted.",
+          "url": "https://support.google.com/gemininotebook/answer/16164461",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "task-specific-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "chatprd",
+      "name": "ChatPRD",
+      "homepage": "https://www.chatprd.ai/",
+      "summary": "Freemium assistant for creating and reviewing product requirements, specifications and templates, with work-tool, coding-platform and MCP integrations.",
+      "cost": "freemium",
+      "added": "2026-08-08",
+      "costEvidence": {
+        "url": "https://www.chatprd.ai/pricing",
+        "checked": "2026-08-08"
+      },
+      "links": {
+        "documentation": "https://www.chatprd.ai/docs",
+        "pricing": "https://www.chatprd.ai/pricing",
+        "security": "https://www.chatprd.ai/docs/security-and-privacy",
+        "privacy": "https://app.chatprd.ai/terms-of-service"
+      },
+      "linksChecked": "2026-08-08",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "mcp-and-tools"
+      ],
+      "sharesDomainWith": "map-only:how-i-ai-workflows",
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Account signup is free by email or Google; SSO is limited to Enterprise plans. Profile setup asks for name and role, with optional company details, before the learner starts chats, documents, templates or integrations.",
+          "url": "https://www.chatprd.ai/docs/how-to-sign-up",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "benefit",
+          "value": "Creates and critiques PRDs, specifications, one-pagers and templates, saves product context, and connects to work tools and coding platforms. Its MCP server exposes product documents inside supported IDEs and assistants.",
+          "url": "https://www.chatprd.ai/product/features/integrations",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "application",
+          "value": "Embedded v0 generation is available on Pro and Team plans and to trial users and requires a v0 API token. Quick Open in v0 uses the learner's own v0 account without a connected token.",
+          "url": "https://www.chatprd.ai/docs/v0-integration",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "Open in Replit requires an active ChatPRD Pro, Team or Enterprise plan plus a separate free or paid Replit account. It sends generated code or specifications to Replit for development and testing.",
+          "url": "https://www.chatprd.ai/docs/replit-integration",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "deadline",
+          "value": "Paid subscriptions auto-renew until canceled. Cancellation preserves access through the current billing period, trials charge at the end unless canceled, and subscriptions are generally non-refundable.",
+          "url": "https://www.chatprd.ai/docs/managing-billing-and-subscriptions",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "region",
+          "value": "The checked web product and documentation are in English and globally reachable, subject to local service, payment and connected-provider availability.",
+          "url": "https://www.chatprd.ai/",
+          "checked": "2026-08-08"
+        }
+      ],
+      "track": "task-specific-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "duck-ai",
+      "name": "Duck.ai",
+      "homepage": "https://duck.ai/",
+      "summary": "DuckDuckGo chat page that relays prompts to third-party models with IP and personal metadata removed before the request is sent.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/aichat/",
+        "checked": "2026-07-31"
+      },
+      "links": {
+        "documentation": "https://duckduckgo.com/duckduckgo-help-pages/aichat/",
+        "pricing": "https://duckduckgo.com/pro"
+      },
+      "linksChecked": "2026-07-31",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Free models are Claude 4.5 Haiku, Mistral Small 4, GPT-6 Luna, GPT-5.4 mini, gpt-oss-120b and Gemma 4 31B. Plus adds GPT-5.6 Terra and Claude Sonnet 4.6; Pro adds Claude Opus 4.8 and GPT-5.6 Sol, higher reasoning effort and twice Plus's usage limits.",
+          "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai/chat-models",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Free use has a daily limit, enforced anonymously. Subscribers get higher limits: a daily limit plus a weekly allowance to fall back on; daily limits reset at midnight UTC, weekly ones Sundays at midnight UTC, and Pro's are twice Plus's. Subscribers see usage in Duck.ai settings.",
+          "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai/usage-limits",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "application",
+          "value": "Advanced models need a paid DuckDuckGo subscription: Plus at $9.99 a month or $99.99 a year, or Pro at $19.99 a month or $199.99 a year. Outside the US it is sold in local currency, VAT included, in Canada, the UK and many European countries.",
+          "url": "https://duckduckgo.com/duckduckgo-help-pages/get-duckduckgo/how-much-does-duckduckgo-cost",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Duck.ai is intended for people 18 or older; under-18s may use it with a parent or legal guardian's supervision. Its terms bar automated querying, getting around rate limits or safeguards, and using it to develop or offer AI services such as training a model.",
+          "url": "https://duckduckgo.com/duckai/privacy-terms",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "commitment",
+          "value": "Recent chats stay on your device unless you opt out; optional Sync & Backup keeps them encrypted on DuckDuckGo servers. Providers agree not to use prompts or outputs to develop or improve models and to delete them within 30 days, bar limited safety and legal exceptions.",
+          "url": "https://duckduckgo.com/duckai/privacy-terms",
+          "checked": "2026-10-22"
+        }
+      ],
+      "track": "multi-model-and-private-relays"
+    },
+    {
+      "kind": "map-only",
+      "id": "grok",
+      "name": "Grok (assistant)",
+      "homepage": "https://grok.com/",
+      "summary": "xAI's consumer assistant for web, iOS, and Android with chat, file analysis, image and video creation, voice, and connectors.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://docs.x.ai/grok/overview",
+        "checked": "2026-10-22"
+      },
+      "sharesDomainWith": "map-only:grok-model",
+      "links": {
+        "documentation": "https://docs.x.ai/grok/overview",
+        "pricing": "https://x.ai/pricing"
+      },
+      "linksChecked": "2026-07-29",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Consumer Grok runs at grok.com, which xAI says to open in a Chrome or Chromium browser, and in iOS and Android apps; xAI also provides Grok inside X.com and the X apps. Companions are only in the iOS app.",
+          "url": "https://docs.x.ai/grok/faq",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "benefit",
+          "value": "New self-serve customers choose The X Subscription, covering Grok, Cursor and X: Free $0 (limited), Plus $8 a month, Premium $30, Super $100 or Ultra $200, each cheaper yearly. Paid tiers' weekly pool covers Grok models in Grok and Cursor; existing SuperGrok plans continue.",
+          "url": "https://docs.x.ai/x-subscription/pricing",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Sign-in options include email, Google, Apple and X. A subscription is tied to the account that bought it and may not show under a different login; linking X under Settings → Account on grok.com lets xAI (SpaceXSI) apply your X subscription benefits.",
+          "url": "https://docs.x.ai/grok/faq",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "commitment",
+          "value": "xAI says deleted chats and files are removed within standard retention windows unless it must keep them for legal, compliance or safety reasons. Data choices sit under Profile → Settings → Data Controls, and a deleted account can be restored within 30 days.",
+          "url": "https://docs.x.ai/grok/faq",
+          "checked": "2026-10-22"
+        }
+      ],
+      "track": "chat-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "kimi",
+      "name": "Kimi",
+      "homepage": "https://www.kimi.com/",
+      "summary": "Moonshot AI's assistant for chat, agent tasks, and coding, with limited free credits and paid membership tiers adding credits for chat and agents.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.kimi.ai/help/membership/membership-pricing",
+        "checked": "2026-10-22"
+      },
+      "links": {
+        "documentation": "https://www.kimi.com/code/docs/en/",
+        "community": "https://discord.gg/rGSAZtWSZg",
+        "privacy": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Kimi runs on the web at kimi.com, in iOS, Android and HarmonyOS apps, and in a desktop app: Kimi Work needs Windows or an Apple-silicon Mac, while Intel Macs get chat only. Chat conversations sync across web, desktop and mobile on one Kimi account.",
+          "url": "https://www.kimi.com/en/products/download",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "benefit",
+          "value": "The help centre lists five paid plans, Go, Plus, Pro, Max and Ultra, priced for China at ¥49 to ¥1,399 a month, with all member features drawing on one monthly credit pool. Go excludes Kimi Code. The page sets out no free-user allowance.",
+          "url": "https://www.kimi.com/en/help/membership/membership-pricing",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Kimi's terms, effective 31 August 2026, are with Beijing Moonshot Technology under mainland Chinese law and cover free basic and paid services. You register with a mobile number or a real-name-verified third-party account; under-18s need a guardian's consent.",
+          "url": "https://www.kimi.com/user/agreement/modelUse?version=v2",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "commitment",
+          "value": "Moonshot may train on de-identified inputs, instructions and replies. To opt out, email customer support: it takes 5-7 working days, applies to the whole account including past chats, and leaves membership unchanged. Data is stored on servers in mainland China.",
+          "url": "https://www.kimi.com/en/help/others/data-usage",
+          "checked": "2026-10-22"
+        }
+      ],
+      "track": "chat-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "meta-ai",
+      "name": "Meta AI",
+      "homepage": "https://ai.meta.com/meta-ai/assistant/",
+      "links": {
+        "documentation": "https://ai.meta.com/meta-ai/assistant/"
+      },
+      "linksChecked": "2026-10-22",
+      "summary": "Meta's assistant in the Meta AI app, on meta.ai and inside WhatsApp, Instagram, Facebook and Messenger, free for everyday use with paid Meta One upgrades.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://about.fb.com/news/2026/09/introducing-meta-one-subscription-service-more-features-ai/",
+        "checked": "2026-10-22"
+      },
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "application",
+          "value": "Meta AI runs in the Meta AI app and website and inside WhatsApp, Instagram, Facebook, Messenger and Threads. Meta's May 2026 update says its Muse Spark model, first used in the app and website, is reaching those apps, plus Ray-Ban and Oakley Meta glasses in the US and Canada.",
+          "url": "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Logging in to the Meta AI app or website needs a Meta account, which you can create with Facebook, Instagram, an email address or a phone number, plus a Meta AI username. Meta says the Meta AI app and website are not yet available everywhere.",
+          "url": "https://www.meta.com/help/artificial-intelligence/1147689446890043/",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Meta's AI terms, effective 13 May 2026, bar anyone under 13 or under the higher age their country sets. People in the UK, Brazil and the European region are covered by separate regional AI terms.",
+          "url": "https://www.facebook.com/legal/ai-terms",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "benefit",
+          "value": "Meta says Meta AI stays free for everyday use. Its paid Meta One bundles, Core at $7.99 a month and Premium at $19.99, add more Meta AI image and video generation; plans, prices and availability vary by region, app and account.",
+          "url": "https://about.fb.com/news/2026/09/introducing-meta-one-subscription-service-more-features-ai/",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "commitment",
+          "value": "The AI terms say your AI interactions are used to personalise experiences and ads and to improve AI at Meta, the AIs may retain what you share, and chats may be reviewed by automated systems or people. Meta says it cannot read chats that use Private Processing.",
+          "url": "https://www.facebook.com/legal/ai-terms",
+          "checked": "2026-10-22"
+        }
+      ],
+      "track": "chat-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "microsoft-365-copilot-education",
+      "name": "Microsoft 365 Copilot in Education",
+      "homepage": "https://www.microsoft.com/en-us/education/products/copilot-in-education",
+      "summary": "Microsoft's assistant for schools, with Copilot Chat at no extra cost on A1, A3, or A5 licences and the full Copilot as a paid academic add-on.",
+      "cost": "freemium",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://www.microsoft.com/en-us/education/products/copilot-in-education",
+        "checked": "2026-07-31"
+      },
+      "links": {
+        "documentation": "https://learn.microsoft.com/en-us/copilot/microsoft-365/"
+      },
+      "linksChecked": "2026-07-31",
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "sharesDomainWith": [
+        "map-only:microsoft-copilot",
+        "map-only:microsoft-for-startups",
+        "map-only:microsoft-copilot-bounty"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Copilot Chat is included on an A1, A3 or A5 school licence. The full Microsoft 365 Copilot is a paid academic add-on at $18 per user per month on top of that licence.",
+          "url": "https://www.microsoft.com/en-us/education/products/copilot-in-education",
+          "checked": "2026-08-09"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Students under 13 aren't eligible. For students 13 and older, admins must take extra deployment steps; the FAQ advises students and faculty to sign in with Microsoft Entra ID and says admin-center controls let admins validate the school type and apply age-group classifications.",
+          "url": "https://learn.microsoft.com/en-us/copilot/faq",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "application",
+          "value": "Copilot Chat is pinned by default in the Microsoft Copilot app, Teams and Outlook for most eligible users on web, mobile and desktop, and runs in Edge, Chrome, Firefox and Safari; the side pane is Edge-only. There is no Copilot Chat API.",
+          "url": "https://learn.microsoft.com/en-us/copilot/faq",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Without a paid Copilot licence, Copilot Chat can't draw on school or personal work data in Microsoft Graph, though you can upload files. File uploads and image generation run on standard access with limits, and real-time voice is for licensed users only.",
+          "url": "https://learn.microsoft.com/en-us/copilot/faq",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "commitment",
+          "value": "With a school Entra sign-in, enterprise data protection applies: prompts, responses and uploaded files aren't used to train foundation models, but prompts and responses are logged and kept for audit and eDiscovery. FERPA support excludes web search queries.",
+          "url": "https://learn.microsoft.com/en-us/copilot/faq",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "region",
+          "value": "Copilot Chat is available in many regions but not in certain markets, where some organizations may get access through a support escalation subject to approval. Microsoft points to its Microsoft 365 international availability list.",
+          "url": "https://learn.microsoft.com/en-us/copilot/faq",
+          "checked": "2026-10-22"
+        }
+      ],
+      "track": "chat-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "microsoft-copilot",
+      "name": "Microsoft Copilot",
+      "homepage": "https://www.microsoft.com/en-us/copilot",
+      "summary": "Microsoft's general-purpose assistant on web and mobile that answers questions, drafts text, and explains code, with a limited free version and paid plans.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://www.microsoft.com/en-us/copilot/pricing/individuals",
+        "checked": "2026-10-22"
+      },
+      "links": {
+        "documentation": "https://learn.microsoft.com/en-us/copilot/",
+        "pricing": "https://www.microsoft.com/en-us/copilot/pricing/individuals",
+        "security": "https://www.microsoft.com/en-us/trust-center",
+        "privacy": "https://www.microsoft.com/en-us/privacy/privacystatement"
+      },
+      "linksChecked": "2026-10-22",
+      "sharesDomainWith": [
+        "map-only:microsoft-365-copilot-education",
+        "map-only:microsoft-for-startups",
+        "map-only:microsoft-copilot-bounty"
+      ],
+      "topics": [
+        "ai-assisted-coding"
+      ],
+      "facts": [
+        {
+          "kind": "region",
+          "value": "Copilot's terms say that because laws vary by country, Copilot isn't available everywhere; they name no countries and link no country list.",
+          "url": "https://www.microsoft.com/en-us/microsoft-copilot/for-individuals/termsofuse",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "benefit",
+          "value": "Copilot 101 is a free, ungated article hub with an Introduction to Copilot plus explainers on agent types, how agents work and how to build an agent.",
+          "url": "https://www.microsoft.com/en-us/copilot/ai-knowledge",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Copilot's terms, effective August 18, 2026, require signing in with a Microsoft account and being at least 13, or older where local law requires. Without a paid Microsoft 365 plan, Copilot may show ads.",
+          "url": "https://www.microsoft.com/en-us/microsoft-copilot/for-individuals/termsofuse",
+          "checked": "2026-10-22"
+        }
+      ],
+      "track": "chat-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "mistral-vibe",
+      "name": "Mistral Vibe (formerly Le Chat)",
+      "homepage": "https://mistral.ai/products/vibe/",
+      "summary": "Mistral chat and coding agent across web, mobile, terminal and editors, with limited Free access and paid individual, team and enterprise plans.",
+      "cost": "freemium",
+      "added": "2026-07-29",
+      "costEvidence": {
+        "url": "https://mistral.ai/pricing/",
+        "checked": "2026-10-22"
+      },
+      "links": {
+        "documentation": "https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli",
+        "pricing": "https://mistral.ai/pricing/",
+        "privacy": "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models"
+      },
+      "linksChecked": "2026-10-22",
+      "topics": [
+        "ai-assisted-coding",
+        "ai-agents"
+      ],
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "sharesDomainWith": [
+        "map-only:mistral-education-plan",
+        "map-only:mistral-model",
+        "map-only:mistral-vibe-cli"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Free includes limited messages, searches, creation and coding sessions.",
+          "url": "https://mistral.ai/pricing/",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "commitment",
+          "value": "Higher limits, long-running work, remote agents and support depend on paid plans.",
+          "url": "https://mistral.ai/pricing/",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Hosted use requires a Mistral account; enterprise private deployment is separately contracted.",
+          "url": "https://mistral.ai/products/vibe/",
+          "checked": "2026-10-22"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Consumer terms require users to be at least 13, with parental permission where required; the non-EU terms exclude anyone located in or resident in comprehensively sanctioned places such as Cuba, Iran and North Korea.",
+          "url": "https://legal.mistral.ai/terms/row-consumer-terms",
+          "checked": "2026-10-22"
+        }
+      ],
+      "track": "chat-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "poe",
+      "name": "Poe",
+      "homepage": "https://poe.com/",
+      "summary": "Quora multi-model chat and app platform with limited free use, paid points, third-party bots, and creator development tools.",
+      "cost": "freemium",
+      "added": "2026-07-28",
+      "costEvidence": {
+        "url": "https://poe.com/subscription_plans",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "documentation": "https://creator.poe.com/docs",
+        "pricing": "https://poe.com/subscription_plans",
+        "privacy": "https://poe.com/pages/privacy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "ai-assisted-coding",
+        "prompt-engineering",
+        "career-and-community"
+      ],
+      "sharesDomainWith": "map-only:poe-creator-monetization-program",
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "Bot-specific points, availability and privacy shields must be checked before use.",
+          "url": "https://poe.com/pages/privacy-center",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "multi-model-and-private-relays"
+    },
+    {
+      "kind": "map-only",
+      "id": "cs50-ai-duck-debugger",
+      "name": "CS50.ai",
+      "homepage": "https://cs50.ai/",
+      "summary": "CS50's tutor-like AI duck debugger for students and teachers, available on the web and inside CS50's Visual Studio Code environment.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://marketplace.visualstudio.com/items?itemName=CS50.ddb50",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://cs50.readthedocs.io/cs50.ai/",
+        "repository": "https://github.com/cs50/ddb50.vsix"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-assisted-coding",
+        "programming-foundations"
+      ],
+      "skills": [
+        "debugging-with-ai",
+        "studying-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "CS50 presents the service for students and teachers. The logged-out web page currently requires GitHub login before chat; the same assistant is integrated into Visual Studio Code for CS50.",
+          "url": "https://cs50.ai/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Log in at cs50.ai with GitHub or use the duck in CS50's development environment. There is no selective application, but users in a CS50 course must follow that course's current AI and academic-honesty rules.",
+          "url": "https://cs50.readthedocs.io/cs50.ai/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "The assistant supports rubber-duck debugging and is designed to guide a learner toward an answer rather than hand over a finished solution, approximating always-available tutor-style help.",
+          "url": "https://cs50.readthedocs.io/cs50.ai/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The tool can be wrong and does not replace course materials, testing or independent reasoning. It provides neither a course credential nor permission to use other answer-generating tools where a course forbids them.",
+          "url": "https://cs50.readthedocs.io/cs50.ai/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "CS50.ai is a standing service with no cohort deadline. The public pages publish no numeric usage quota, guaranteed availability, model-version commitment or retention schedule.",
+          "url": "https://cs50.ai/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "madeBy": "university",
+      "track": "chat-assistants"
+    },
+    {
+      "kind": "map-only",
+      "id": "perplexity",
+      "name": "Perplexity",
+      "homepage": "https://www.perplexity.ai/",
+      "summary": "Answer engine that searches the web and cites sources; paid plans add advanced models and a mode that builds dashboards and simple web apps.",
+      "cost": "freemium",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "topics": [
+        "llm-foundations",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "evaluating-ai-outputs"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The free Standard plan gives practically unlimited basic searches and very few Pro Searches, with no advanced models, image generation or premium support.",
+          "url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "Pro includes a limited number of 'Create files and apps' queries every 30 days; Max extends them for dashboards, spreadsheets, presentations and web applications.",
+          "url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Verified students and educators can get Education Pro, which includes everything in Pro, for $10 a month after verification through SheerID.",
+          "url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+          "checked": "2026-11-01"
+        }
+      ],
+      "track": "chat-assistants",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "alice-ai-yandex",
+      "name": "Alice AI (Yandex)",
+      "homepage": "https://alice.yandex.ru/",
+      "summary": "Yandex's chat assistant in Russian and English on the web and in apps; it writes and explains code. Free, with a paid Alice Plus option.",
+      "cost": "freemium",
+      "added": "2026-11-12",
+      "costEvidence": {
+        "url": "https://alice.yandex.ru/support/ru/assistant/chat-alice.md",
+        "checked": "2026-11-12"
+      },
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://alice.yandex.ru/support/ru/assistant/chat/code.md",
+        "pricing": "https://alice.yandex.ru/support/ru/assistant/alice-plus.md"
+      },
+      "linksChecked": "2026-11-12",
+      "topics": [
+        "ai-assisted-coding",
+        "llm-foundations"
+      ],
+      "skills": [
+        "debugging-with-ai"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The help centre says the chat writes code in various programming languages and can explain each line, suggest alternatives, point out errors, suggest optimizations and help debug existing code, with no special skill to start.",
+          "url": "https://alice.yandex.ru/support/ru/assistant/chat/code.md",
+          "checked": "2026-11-12"
+        },
+        {
+          "kind": "region",
+          "value": "The chat is free and works outside Russia, but Alice Plus features are available only in Russia and Belarus. Without Alice Plus, reasoning, image generation and file analysis may be unavailable at peak load; text answers remain.",
+          "url": "https://alice.yandex.ru/support/ru/assistant/chat-alice.md",
+          "checked": "2026-11-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Alice Plus costs 199 ₽ a month and works only with a Yandex Plus subscription. First-time subscribers get a free trial, after which the card is charged automatically.",
+          "url": "https://alice.yandex.ru/support/ru/assistant/alice-plus.md",
+          "checked": "2026-11-12"
+        },
+        {
+          "kind": "application",
+          "value": "Use it at alice.yandex.ru or in the Alice AI app for Android 8.0+ and iOS 16.0+, in Russian or English. Signing in to a Yandex account keeps all chats in one place; without Alice Plus, history is kept for 14 days.",
+          "url": "https://alice.yandex.ru/support/ru/assistant/chat-alice.md",
+          "checked": "2026-11-12"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Yandex's Alice terms (published 28 October 2025) let a minor use it only with a legal representative's consent and supervision. Generated content is for personal non-commercial use unless another Yandex document says otherwise; Yandex may use content for any purpose.",
+          "url": "https://yandex.ru/legal/alice_termsofuse/ru/",
+          "checked": "2026-11-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "Ads can appear in every Alice AI dialogue and cannot be turned off, even for Alice Plus subscribers; only a child account in the Yandex app is excluded.",
+          "url": "https://alice.yandex.ru/support/ru/assistant/chat/advertisement.md",
+          "checked": "2026-11-12"
+        }
+      ],
+      "track": "chat-assistants",
+      "madeBy": "product-company"
+    }
+  ],
+  "overview": [
+    "microsoft-copilot",
+    "deepseek",
+    "grok",
+    "perplexity",
+    "mistral-vibe",
+    "kimi",
+    "duck-ai",
+    "poe",
+    "meta-ai",
+    "cs50-ai-duck-debugger",
+    "gemini-notebook",
+    "chatprd",
+    "microsoft-365-copilot-education"
+  ]
+}

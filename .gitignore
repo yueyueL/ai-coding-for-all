@@ -1,0 +1,67 @@
+# Dependencies
+/node_modules
+# Local agent state (settings, worktrees) stays out; the shared agent skills
+# in .claude/skills/ are part of the repository.
+/.claude/*
+!/.claude/skills/
+# Production
+/build
+# Any scratch build output. An audit once produced a 70MB `build-verify/` copy
+# that `git add -A` happily staged; the name is not fixed, the shape is.
+/build-*
+/research
+# `hub apply --receipt receipt.json` writes the pull request's body here; it
+# goes in the pull request, not in a commit.
+/receipt*.json
+/scratchpad
+
+# Keep readable audit summaries; generated evidence stays local or in CI artifacts.
+/audits/*
+!/audits/*.md
+# Do not force-add raw browser reports, screenshots, traces or research dumps.
+/audits/evidence/
+/audits/shots/
+/audit-evidence/
+# Generated files
+.docusaurus
+.cache-loader
+
+
+# Working docs — planning, research briefs, and returned search results.
+# Kept local, never published or committed.
+/hub-planning
+/research
+# Throwaway measurement scripts written during audits. The committed Playwright
+# suite lives in tests/e2e/ and MUST stay tracked — CI (.github/workflows/e2e.yml)
+# runs it. Never ignore /tests wholesale: it silently removes the suite from CI
+# while the workflow still reports green on zero tests.
+/tests/tools/*
+# ...except the standing instruments, which our published numbers depend on.
+# gzip-serve.cjs is load-bearing: `docusaurus serve` sends nothing compressed,
+# but GitHub Pages gzips everything, so measuring against :4173 overstates
+# transfer cost by up to 40x. Measure through the mirror, never the dev server.
+!/tests/tools/gzip-serve.cjs
+
+# Misc
+.DS_Store
+.env
+.env.*
+!.env.example
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Playwright artifacts
+/test-results/
+/playwright-report/
+
+__pycache__/
+*.py[cod]
+
+# Agent worktrees created by the Claude Code harness.
+/.claude/worktrees/
+
+# Avatar run outputs: regenerated on demand, and they quote third-party pages.
+/data/people-avatars/fetch-results.json
+/data/people-avatars/contact-sheet.html

@@ -1,0 +1,633 @@
+/* The navbar search's own additions — see index.tsx. Everything else is the
+   package's stylesheet, imported as `upstream` there; the variables below
+   hand its colours and surfaces to the site's tokens.
+
+   - The dropdown is a flat list on the page surface with the floating
+     shadow (it floats), not grey cards on grey.
+   - The row the arrow keys chose is the site's selected tint with body ink
+     (DESIGN.md §5: "selected" is never filled blue). Upstream drew it white
+     on the primary blue, 3.1:1 on dark's #4493f8.
+   - Second lines use the muted ink the site's hints use (upstream's #969faf
+     was 2.5–2.7:1 in light). */
+.root {
+  --search-local-modal-background: var(--hub-page-bg);
+  --search-local-modal-shadow: var(--hub-shadow-floating);
+  --search-local-modal-width: 36rem;
+  --search-local-hit-background: transparent;
+  --search-local-hit-shadow: none;
+  --search-local-hit-color: var(--ifm-font-color-base);
+  --search-local-hit-active-color: var(--ifm-font-color-base);
+  --search-local-highlight-color: var(--hub-selected-bg);
+  --search-local-muted-color: var(--hub-muted-text);
+  --search-local-spacing: var(--hub-space-2);
+}
+
+/* ---- The dropdown ---------------------------------------------------- */
+
+.root .menu {
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  max-height: max(0px, calc(var(--hub-search-available-height, 100dvh) - 1rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--hub-space-2);
+}
+
+/* One row: glyph · name over its line · kind word. As tall as two lines of
+   text need, never shorter than the 44px touch target. */
+.root .menu :global([role='option']) {
+  height: auto;
+  min-height: 44px;
+  padding: var(--hub-space-2) var(--hub-space-3);
+  border-radius: var(--hub-radius-sm);
+  transition: background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.root .menu :global([role='option']):not(:last-child) {
+  margin-bottom: 0;
+}
+
+.root .menu :global([role='option'][aria-selected='true']) {
+  background-color: var(--hub-selected-bg);
+}
+
+.optionVisual {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--hub-space-3);
+  width: 100%;
+  min-width: 0;
+}
+
+/* The package's text column, restated: two lines, each cut with an ellipsis
+   rather than wrapping the row taller. */
+.optionVisual > :global([class*='hitWrapper']) {
+  margin: 0;
+  width: auto;
+  min-width: 0;
+  font-weight: var(--hub-weight-regular);
+  gap: 2px;
+}
+
+.optionVisual :global([class*='hitTitle']) {
+  font-size: var(--hub-type-small);
+  line-height: 1.35;
+}
+
+.optionVisual :global([class*='hitPath']) {
+  font-size: var(--hub-type-meta);
+  line-height: 1.35;
+}
+
+/* The words that matched, in the strong weight and body ink. */
+.root .menu mark.match,
+.root .menu :global([role='option'][aria-selected='true']) mark.match {
+  background: none;
+  color: inherit !important;
+  font-weight: var(--hub-weight-strong);
+  text-decoration: none;
+}
+
+/* What kind of thing a row is: a 16px glyph in its pillar's ink (the
+   ledger's one use of pillar colour in a list), then the word at the end. */
+.glyph {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--hub-muted-text);
+}
+
+/* 16px at ordinary text, growing with it to 20px, so at 200% the glyph
+   does not shrink to a dot beside doubled words. */
+.glyph :global(svg) {
+  width: clamp(16px, 1rem, 20px);
+  height: clamp(16px, 1rem, 20px);
+}
+
+.glyph[data-tone='tools'] {
+  color: var(--land-tools-ink);
+}
+
+.glyph[data-tone='learning'] {
+  color: var(--land-resources-ink);
+}
+
+.glyph[data-tone='opportunities'] {
+  color: var(--land-opps-ink);
+}
+
+.glyph[data-tone='people'] {
+  color: var(--land-people-ink);
+}
+
+.kindWord {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* A glossary definition leads the list when the query names a term: its
+   text gets three lines instead of one, and a hairline sets it off. */
+.definitionRow {
+  align-items: flex-start;
+}
+
+.definitionRow .glyph,
+.definitionRow .kindWord {
+  margin-top: 1px;
+}
+
+.root .menu .definitionText {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  color: var(--ifm-font-color-base);
+}
+
+.root .menu :global([role='option']):has(.definitionRow) {
+  margin-bottom: var(--hub-space-1);
+  border-bottom: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-sm) var(--hub-radius-sm) 0 0;
+}
+
+.emptyNote {
+  margin: 0;
+  padding: var(--hub-space-3);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-small);
+  line-height: 1.4;
+}
+
+.root .footer {
+  margin-top: var(--hub-space-1);
+  padding: var(--hub-space-2) var(--hub-space-3) 0;
+  border-top: 1px solid var(--hub-border);
+  text-align: start;
+  font-size: var(--hub-type-small);
+}
+
+.root .footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ifm-link-color);
+  font-weight: var(--hub-weight-strong);
+  text-decoration: none;
+}
+
+.root .footer a:hover {
+  text-decoration: underline;
+}
+
+.progress {
+  padding: var(--hub-space-1) 0;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.4;
+  white-space: normal;
+}
+
+/* ---- Floating notes under the box -------------------------------------- */
+
+/* The scope strip: the section chip, a retry, and "All results". */
+.scopeAction {
+  position: absolute;
+  top: calc(100% + var(--hub-space-2));
+  right: 0;
+  z-index: var(--ifm-z-index-dropdown);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--hub-space-1) var(--hub-space-3);
+  width: var(--search-local-modal-width);
+  max-width: calc(100vw - var(--ifm-navbar-padding-horizontal) * 2);
+  padding: var(--hub-space-1) var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-page-bg);
+  color: var(--hub-muted-text);
+  box-shadow: var(--hub-shadow-floating);
+  font-size: var(--hub-type-small);
+  line-height: 1.4;
+  /* Leave room for useful suggestions when enlarged text or the phone's
+     keyboard shortens the viewport. */
+  max-height: max(0px, calc((var(--hub-search-available-height, 100dvh) - 1.5rem) / 2));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 0.25rem;
+}
+
+.scopeAction a,
+.scopeAction button,
+.loadingNote a,
+.loadingNote button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: var(--hub-weight-strong);
+}
+
+.scopeAction > a {
+  margin-inline-start: auto;
+}
+
+.scopeAction button:not(.scopeChip),
+.loadingNote button {
+  padding: var(--hub-space-1) var(--hub-space-3);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-weight: var(--hub-weight-strong);
+  cursor: pointer;
+}
+
+/* The chip: off, a quiet outlined control; on, the selected tint (never a
+   filled blue). A box beside the words says which, for those who do not
+   read colour. */
+.scopeChip {
+  gap: var(--hub-space-2);
+  margin: 0;
+  padding: 0 var(--hub-space-3);
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-pill);
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-weight: var(--hub-weight-strong);
+  cursor: pointer;
+  transition:
+    background-color var(--hub-motion-fast) var(--hub-ease),
+    border-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.scopeChip:hover {
+  background: var(--hub-surface);
+}
+
+.scopeChip[aria-pressed='true'] {
+  border-color: var(--hub-selected-border);
+  background: var(--hub-selected-bg);
+  color: var(--hub-selected-ink);
+}
+
+.chipBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentcolor;
+  border-radius: var(--hub-radius-sm);
+  font-size: var(--hub-type-micro);
+  line-height: 1;
+}
+
+.scopeChip:focus-visible,
+.scopeAction a:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.root.hasScopeAction .menu {
+  margin-top: calc(var(--hub-search-actions-height, 3rem) + 1rem);
+  max-height: max(0px, calc(var(--hub-search-available-height, 100dvh) - var(--hub-search-actions-height, 3rem) - 1.5rem));
+}
+
+.hasScopeAction .loadingNote,
+.hasScopeAction .destinations {
+  top: calc(100% + var(--hub-search-actions-height, 3rem) + 1rem);
+  max-height: max(0px, calc(var(--hub-search-available-height, 100dvh) - var(--hub-search-actions-height, 3rem) - 1.5rem));
+}
+
+.hasScopeAction .destinations {
+  max-height: max(0px, min(calc(var(--hub-search-available-height, 100dvh) - var(--hub-search-actions-height, 3rem) - 1.5rem), 60dvh));
+}
+
+/* The strip and the panel under it read as ONE surface: the strip is its
+   first row, a hairline under it, no gap and one shadow. Two stacked boxes
+   looked like two unrelated popups. Only while a panel is really open
+   (the library hides its menu with display: none on Escape); a browser
+   without :has() keeps the two panels apart, as before. */
+.root.hasScopeAction:has(.destinations, .menu[style*='display: block']) .scopeAction {
+  border-bottom-color: var(--hub-border);
+  border-radius: var(--hub-radius-md) var(--hub-radius-md) 0 0;
+  box-shadow: none;
+}
+
+.root.hasScopeAction:has(.menu[style*='display: block']) .menu {
+  margin-top: calc(var(--hub-search-actions-height, 3rem) + var(--hub-space-2) - 1px);
+  border-top-color: transparent;
+  border-radius: 0 0 var(--hub-radius-md) var(--hub-radius-md);
+}
+
+.root.hasScopeAction .destinations {
+  top: calc(100% + var(--hub-search-actions-height, 3rem) + var(--hub-space-2) - 1px);
+  border-top-color: transparent;
+  border-radius: 0 0 var(--hub-radius-md) var(--hub-radius-md);
+}
+
+/* Before anything is typed: the header's subjects, then the cost line. */
+.destinations {
+  position: absolute;
+  top: calc(100% + var(--hub-space-2));
+  right: 0;
+  z-index: var(--ifm-z-index-dropdown);
+  width: var(--search-local-modal-width);
+  max-width: calc(100vw - var(--ifm-navbar-padding-horizontal) * 2);
+  /* Never the whole screen: with enlarged text the list scrolls inside and
+     the page stays visible under it, so a tap outside can close it. */
+  max-height: max(0px, min(calc(var(--hub-search-available-height, 100dvh) - 1rem), 60dvh));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--hub-space-2);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-page-bg);
+  box-shadow: var(--hub-shadow-floating);
+  white-space: normal;
+}
+
+.destinationsHead {
+  margin: 0;
+  padding: var(--hub-space-1) var(--hub-space-3) var(--hub-space-2);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.4;
+}
+
+.destinations ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.destination {
+  display: flex;
+  align-items: center;
+  gap: var(--hub-space-3);
+  min-height: 44px;
+  padding: var(--hub-space-2) var(--hub-space-3);
+  border-radius: var(--hub-radius-sm);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  transition: background-color var(--hub-motion-fast) var(--hub-ease);
+}
+
+.destination:hover {
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.destination:hover .destinationLabel {
+  text-decoration: underline;
+}
+
+.destination:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+  background: var(--hub-selected-bg);
+}
+
+.destination .glyph {
+  color: var(--hub-muted-text);
+}
+
+.destinationText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.destinationLabel {
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-strong);
+  line-height: 1.35;
+}
+
+.destinationLine {
+  overflow: hidden;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.costNote {
+  margin: var(--hub-space-1) 0 0;
+  padding: var(--hub-space-2) var(--hub-space-3) var(--hub-space-1);
+  border-top: 1px solid var(--hub-border);
+  color: var(--hub-muted-text);
+  font-size: var(--hub-type-meta);
+  line-height: 1.4;
+}
+
+/* "Loading search (2.2 MB)…" and the retry, under the box, where the
+   suggestions will appear. A message, not a control: the 1.45:1 border is
+   decoration and the text carries it. */
+.loadingNote {
+  position: absolute;
+  top: calc(100% + var(--hub-space-2));
+  right: 0;
+  z-index: var(--ifm-z-index-dropdown);
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: var(--hub-space-2) var(--hub-space-3);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  background: var(--hub-page-bg);
+  box-shadow: var(--hub-shadow-floating);
+  color: var(--ifm-font-color-base);
+  font-size: var(--hub-type-small);
+  font-weight: var(--hub-weight-regular);
+  line-height: 1.4;
+  white-space: normal;
+  max-height: max(0px, calc(var(--hub-search-available-height, 100dvh) - 1rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---- The field ------------------------------------------------------- */
+
+/* Autocomplete measures the input in an invisible pre beside it. Long
+   queries must not widen the document. Clamping to the field's wrapper
+   preserves its only check (width >= input width - 2px) and clips the text. */
+.root :global(pre[aria-hidden='true']) {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* The ✕ sat on the last letters of a query ("python cour✕e"): room for the
+   button while it shows. */
+.hasClear :global(.navbar__search-input) {
+  padding-right: 2.5rem;
+}
+
+/* As tall as the box and 40px wide, instead of the glyph's own 16px. No
+   `display` here: upstream's phone rule hides the button while the box is
+   collapsed, and must keep winning. */
+:global(.navbar__search).root .clearButton {
+  top: 0;
+  right: 0;
+  width: 2.5rem;
+  height: 100%;
+  transform: none;
+  color: var(--ifm-font-color-base);
+  text-align: center;
+  cursor: pointer;
+}
+
+/* On a phone the open field takes every pixel the bar can give it — the
+   logo and the menu button stay, the site's name steps aside (custom.css) —
+   so a typed question reads whole ("what is an agent" showed as "an
+   agent" in a 9rem field; visitor journey, 2026-11-11). 16px text, so iOS
+   does not zoom the page into the field. The panels under it span the bar. */
+@media (max-width: 576px) {
+  .root {
+    --search-local-modal-width: calc(100vw - var(--ifm-navbar-padding-horizontal) * 2);
+    --search-local-modal-width-sm: calc(100vw - var(--ifm-navbar-padding-horizontal) * 2);
+  }
+
+  .root:focus-within :global(.navbar__search-input) {
+    width: calc(100vw - var(--ifm-navbar-padding-horizontal) * 2 - 44px - 3rem - 16px);
+    /* Never under 16px: iOS zooms the page into a field with smaller text. */
+    font-size: max(16px, var(--hub-type-body));
+  }
+
+  .hasClear:not(:focus-within) :global(.navbar__search-input) {
+    padding-right: 0.5rem;
+  }
+
+  /* Keep useful text space when the reader enlarges text. Decorative icon
+     padding must not consume the remaining field, and Clear keeps a full
+     44px target. */
+  .root :global(.navbar__search-input) {
+    padding-left: min(2.25rem, 44px);
+  }
+
+  .hasClear :global(.navbar__search-input) {
+    padding-right: 44px;
+  }
+
+  .root .searchIcon {
+    left: min(0.75rem, 12px);
+    width: min(1rem, 24px);
+    height: min(1rem, 24px);
+  }
+
+  :global(.navbar__search).root .clearButton {
+    width: 44px;
+  }
+
+  .root .menu,
+  .scopeAction,
+  .destinations {
+    width: var(--search-local-modal-width);
+    max-width: var(--search-local-modal-width);
+  }
+
+  /* At rest the field is an icon button: no sliver of the placeholder or
+     the query beside the magnifier at 200% text (review 2, 2026-11-12). */
+  .root:not(:focus-within) :global(.navbar__search-input),
+  .root:not(:focus-within) :global(.navbar__search-input)::placeholder {
+    color: transparent;
+  }
+
+  /* Enlarged text (the script sets data-search-cramped, root text 150% or
+     more): while the box is open the logo steps aside as the site's name
+     already has, and the field takes its room, so the query reads whole. */
+  :global(.navbar__search).root[data-search-cramped]:focus-within {
+    margin-inline-start: 8px;
+  }
+
+  .root[data-search-cramped]:focus-within :global(.navbar__search-input) {
+    width: calc(100vw - var(--ifm-navbar-padding-horizontal) * 2 - 44px - 8px);
+    max-width: calc(100vw - var(--ifm-navbar-padding-horizontal) * 2 - 44px - 8px);
+    padding-left: 40px;
+  }
+
+  :global(.navbar__inner:has(.navbar__search[data-search-cramped]:focus-within) .navbar__brand) {
+    display: none;
+  }
+}
+
+/* A tablet's bar (577–996px, the menu button, the brand, then Search) has
+   room the 9rem field left unused: "vibe coding" showed as "vibe codi" at
+   768px. The open field takes up to 20rem, never past the brand's space
+   (the max-width in custom.css keeps it clear at 200% text). */
+@media (min-width: 577px) and (max-width: 996px) {
+  .root:focus-within :global(.navbar__search-input) {
+    width: min(20rem, calc(100vw - var(--ifm-navbar-padding-horizontal) * 2 - 44px - 16rem));
+  }
+}
+
+/* A narrow row — a phone at 200% text — moves the kind word from the end
+   of the row to the start of its second line ("Tool · Coding agents…"), so
+   the name and its line keep the row's width rather than being cut to a
+   few letters beside a column of kind words. The trigger is in rem, which
+   grows with the reader's text size: 15rem is 240px at ordinary text, below
+   any phone's row (a 320px phone's is about 250px), and 480px at 200%.
+   (It was 18rem, which also fired on an ordinary 360px phone and stacked
+   every row three lines tall; review 2026-11-12.) */
+.root .menu :global([role='option']) {
+  container: search-option / inline-size;
+}
+
+.kindLead,
+.kindOnly {
+  display: none;
+}
+
+@container search-option (max-width: 15rem) {
+  .optionVisual {
+    align-items: flex-start;
+  }
+
+  .optionVisual > .kindWord {
+    display: none;
+  }
+
+  .kindLead {
+    display: inline;
+    color: var(--hub-muted-text);
+  }
+
+  .optionVisual .kindOnly {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root .menu :global([role='option']),
+  .scopeChip,
+  .destination {
+    transition: none;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

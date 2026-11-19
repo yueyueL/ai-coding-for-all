@@ -1,0 +1,53 @@
+{
+  "comment": "Maintainers' re-check list for candidates that are not catalogue-ready yet, edited by hand. Same shape and same purpose as data/watchlist.json: next_check (YYYY-MM) surfaces an item for re-verification when the month arrives (scripts/freshness-report.mjs, npm run doctor and the hub worklist read it). Split out of watchlist.json on 2026-07-25 when the maintainer-facing candidates moved off the reader-facing watchlist page — the scheduling has to follow them, or moving an item would quietly cancel its re-check.",
+  "items": [
+    {
+      "name": "Saylor University — Software Engineering & AI specializations",
+      "url": "https://learn.saylor.org/",
+      "next_check": "2027-01",
+      "note": "Re-checked 2026-10-16: learn.saylor.org still lists \"Software Engineering\" (7 courses) and \"AI & Machine Learning\" (5 courses) as \"Coming Soon\", with no links, and the program catalogue shows only the 11 live specializations. Add if launched with the free-certificate policy (the home page still reads \"100% Free to Learn\" and \"Earn Certificates\")."
+    },
+    {
+      "name": "picoCTF — final URL and 2027 competition dates",
+      "url": "https://cylabacademy.org",
+      "next_check": "2027-01",
+      "note": "Re-checked 2026-10-16: picoctf.org is still the transition page (\"picoCTF.org is now CyLab Security Academy\") with a \"Coming Soon: picoCTF.com\" button; picoctf.com only 301-redirects plain HTTP to picoctf.org and gives no HTTPS response. cylabacademy.org/competitors.html still says \"Upcoming event dates, prize details, and eligibility rules will land here\", the home page's \"Learn about the competition\" link (/competitions/2026-spring) still returns 404, and no post since 15 April 2026 gives 2027 dates. The hub page's dated sentences still hold. Re-check in January, ahead of the March flagship slot seen in 2026."
+    },
+    {
+      "name": "Kilo free-tier and quota terms",
+      "url": "https://kilo.ai/docs/getting-started/using-kilo-for-free",
+      "next_check": "2027-01",
+      "note": "Re-checked 2026-10-16: the free route is still Auto Free, which \"routes to free models through Kilo Gateway where available\" (pricing page); free models are labeled \"(free)\", \"change over time\" and \"may be rate limited by the upstream provider\", and no token allowance or daily quota is published. By default, agent conversations, autocomplete and the background small model (Auto Small) all use credits. Not in the row's August facts: Anaconda acquired Kilo (announced 15 July 2026); the terms, updated 30 September 2026, are with Anaconda, Inc., require users aged 18 or over and list embargoed places; the free-usage page warns that Auto Free may route to providers that log prompts. The kilo row now carries these. Re-check in January; the free-model roster changes often."
+    },
+    {
+      "name": "NVIDIA NIM trial terms (build.nvidia.com)",
+      "url": "https://build.nvidia.com/",
+      "next_check": "2027-02",
+      "note": "Re-checked 2026-11-12: still no public free-tier quota. The NIM FAQ (forums.developer.nvidia.com/t/nvidia-nim-faq/300317) reads \"The rate of requests will vary per model queried and may vary based on the number of concurrent users. To verify rate limits of the models being used, please check your account at the top right of the navigation bar of build.nvidia.com .\" The catalog row nvidia-nim-free-tier already says this. Re-check whether NVIDIA ever states a quota outside the signed-in console."
+    },
+    {
+      "name": "OpenAI Certifications",
+      "url": "https://academy.openai.com/",
+      "next_check": "2027-02",
+      "note": "Re-checked 2026-11-12: the terms could not be read. academy.openai.com gives fetchers only its navigation, and the help article help.openai.com/en/articles/20001270-openai-academy-courses and openai.com/index/openai-certificate-courses returned 403. Course or exam price and a certificate policy are still unestablished; keep parked until official terms settle those load-bearing claims, and read them in a browser."
+    },
+    {
+      "name": "Summer of Bitcoin — RESOLVED 2026-07-25, moved to the watchlist",
+      "url": "https://www.summerofbitcoin.org/",
+      "next_check": "2027-01",
+      "note": "Resolved: the park was a wrong-URL problem (no /faq; FAQ is inside /how-it-works) and a Softr site whose copy sits in JSON value fields, not a JS shell. Deadline 'February 15, 2026, by 23:59 UTC' has passed. Publishes a PPP stipend table across ~190 countries (India/Nigeria/Kenya/Pakistan $3000 vs US/UK $6000)."
+    },
+    {
+      "name": "Code for Good Tech (C4GT) — org cataloged, DMP row still parked",
+      "url": "https://codeforgoodtech.in/dmp-2026",
+      "next_check": "2027-02",
+      "note": "Re-checked 2026-10-16. The organization is already cataloged as code-for-good-tech-c4gt (opportunities/communities-networks, added 2026-09-01, lifecycle check, cited to the wiki), so this item now tracks only a separate row for the stipended Dedicated Mentoring Program (DMP) on fellowships-mentorships. codeforgovtech.in is a Wix placeholder titled 'old-page | My Site 1' that shows only a Careers link (/dedicated-mentoring-program is 404); github.com/Code4GovTech/C4GT redirects to github.com/CodeForGoodTech/C4GT; and codeforgoodtech.in is a JavaScript app that gives fetchers only its title. The wiki says DMP 2026 projects were selected (list at pl-app.iiit.ac.in/c4gt/dmp2026, another JavaScript app) and that contributors earn 'a stipend', with no amount, dates or eligibility; the site's script text names ₹1 lakh and 40 projects from 14 organizations, and its DMP 2026 timeline is an image. Nothing is quotable as page text, and the 2026 cohort is already chosen. Re-check in February 2027 for a DMP 2027 call, in a browser."
+    },
+    {
+      "name": "The mooc.fi family — four courses listed, platform page still unreadable",
+      "url": "https://www.mooc.fi/en/courses/",
+      "next_check": "2027-01",
+      "note": "Re-checked 2026-10-16: the four courses this item held are all cataloged now, read from their own course sites: devops-with-docker-helsinki (added 2026-07-30), ethics-of-ai-university-of-helsinki, cyber-security-base-university-of-helsinki and building-ai-university-of-helsinki-minnalearn (added 2026-08-01). What remains is a platform row for MOOC.fi itself, held as inaccessible on 2026-09-25 (ledger 2026-09-25-p3#172): courses.mooc.fi still serves no readable text, and www.mooc.fi/en/ and /en/courses/ render only navigation and the footer, with no course list. Re-check in January."
+    }
+  ]
+}

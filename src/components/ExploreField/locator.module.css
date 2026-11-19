@@ -1,0 +1,141 @@
+/* A guide's locator: the field map drawn small, this area marked, and the
+   areas it connects to by name. */
+
+.locator {
+  display: grid;
+  gap: 0.65rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 19rem;
+}
+
+.mapLink {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.7rem 0.75rem 0.6rem;
+  border: 1px solid var(--hub-explore-border);
+  border-radius: 12px;
+  background: var(--hub-explore-card);
+  color: var(--hub-explore-link);
+  text-decoration: none;
+}
+
+.mapLink:hover {
+  border-color: var(--hub-explore-link);
+  text-decoration: none;
+}
+
+.mapLink:focus-visible {
+  outline: 2px solid var(--hub-explore-link);
+  outline-offset: 2px;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.zone {
+  fill: var(--zone-bg, var(--hub-explore-surface));
+  fill-opacity: 0.75;
+  stroke: none;
+}
+
+.zone[data-zh='0'] {--zone-bg: var(--hub-explore-hue-0-bg);}
+.zone[data-zh='1'] {--zone-bg: var(--hub-explore-hue-1-bg);}
+.zone[data-zh='2'] {--zone-bg: var(--hub-explore-hue-2-bg);}
+.zone[data-zh='3'] {--zone-bg: var(--hub-explore-hue-3-bg);}
+.zone[data-zh='4'] {--zone-bg: var(--hub-explore-hue-4-bg);}
+.zone[data-zh='5'] {--zone-bg: var(--hub-explore-hue-5-bg);}
+
+.edge {
+  fill: none;
+  stroke: var(--hub-explore-edge-moderate);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.3;
+}
+
+.lit {
+  stroke: var(--hub-explore-chip-border);
+  stroke-width: 2;
+  opacity: 1;
+}
+
+/* Every other area is a faint bar inside its zone: the drawing reads as a
+   map with three kinds of place (here, next door, elsewhere), not as a
+   placeholder waiting for content. */
+.node {
+  fill: var(--hub-explore-card);
+  fill-opacity: 0.7;
+  stroke: none;
+}
+
+.node[data-role='near'] {
+  fill: var(--hub-explore-card);
+  fill-opacity: 1;
+  stroke: var(--hub-explore-chip-border);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.node[data-role='self'] {
+  fill: var(--hub-explore-chip-border);
+  fill-opacity: 1;
+  stroke: none;
+}
+
+.see {
+  font-size: var(--hub-text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.mapLink:hover .see {
+  text-decoration: underline;
+}
+
+.near {
+  margin: 0;
+  color: var(--hub-explore-muted);
+  font-size: var(--hub-text-sm);
+  line-height: 1.55;
+}
+
+.nearLabel {
+  font-weight: 600;
+}
+
+/* The zone, in the kicker's ink and weight; a phone's alone (see Locator). */
+.zoneName {
+  display: none;
+  color: var(--hub-muted-text);
+  font-weight: 600;
+}
+
+@media (max-width: 575px) {
+  .zoneName {
+    display: inline;
+  }
+}
+
+/* Each name moves to the next line whole; it wraps inside only when it is
+   wider than the line (a phone at doubled text). */
+.nearItem a {
+  display: inline-block;
+  max-width: 100%;
+  font-weight: 600;
+}
+
+/* Phones: the names only, as one line under the title. */
+@media (max-width: 899.98px) {
+  .locator {
+    max-width: none;
+  }
+
+  .mapLink {
+    display: none;
+  }
+}

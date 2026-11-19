@@ -1,0 +1,1121 @@
+{
+  "key": "ml-frameworks-libraries",
+  "label": "ML frameworks & libraries",
+  "group": "train-adapt",
+  "items": [
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "pytorch",
+      "landmark": "Free BSD tensor and autograd library for building and training neural networks on CPU or GPU; small tutorials need no GPU.",
+      "name": "PyTorch",
+      "homepage": "https://pytorch.org/",
+      "summary": "Free BSD deep-learning framework; tensors, autograd and training loops used across free neural-net courses.",
+      "license": "BSD-3-Clause",
+      "links": {
+        "documentation": "https://docs.pytorch.org/docs/stable/index.html",
+        "repository": "https://github.com/pytorch/pytorch"
+      },
+      "topics": [
+        "machine-learning",
+        "llm-foundations",
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "PyTorch is a tensor library with automatic differentiation for building and training neural networks on CPU or GPU.",
+          "url": "https://pytorch.org/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://pytorch.org/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Pick an install command on pytorch.org for your OS/Python, then follow the beginner basics tutorials.",
+          "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3; a GPU is optional for small tutorials.",
+          "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "PyTorch is BSD-licensed open source.",
+          "url": "https://github.com/pytorch/pytorch",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://pytorch.org/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://pytorch.org/",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "deep-learning-frameworks",
+      "recommendedFor": "Following a deep-learning course that asks you to write training loops",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "homepage": "https://www.tensorflow.org/",
+      "summary": "Free Apache-2.0 machine-learning platform; Keras APIs and tutorials for training models in Python.",
+      "license": "Apache-2.0",
+      "links": {
+        "documentation": "https://www.tensorflow.org/tutorials",
+        "repository": "https://github.com/tensorflow/tensorflow"
+      },
+      "topics": [
+        "machine-learning",
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "TensorFlow plus Keras lets beginners define and train neural networks with free official tutorials.",
+          "url": "https://www.tensorflow.org/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://www.tensorflow.org/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip as shown on tensorflow.org, then open the tutorials catalog.",
+          "url": "https://www.tensorflow.org/tutorials",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3; GPU optional for small examples.",
+          "url": "https://www.tensorflow.org/tutorials",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "TensorFlow is Apache-2.0 open source.",
+          "url": "https://github.com/tensorflow/tensorflow",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://www.tensorflow.org/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://www.tensorflow.org/",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "sharesDomainWith": [
+        "map-only:tensorboard"
+      ],
+      "track": "deep-learning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "jax",
+      "name": "JAX",
+      "homepage": "https://docs.jax.dev/",
+      "summary": "Free Apache-2.0 NumPy-style library with composable transforms for research ML and accelerator code.",
+      "license": "Apache-2.0",
+      "links": {
+        "documentation": "https://docs.jax.dev/en/latest/",
+        "repository": "https://github.com/jax-ml/jax"
+      },
+      "topics": [
+        "machine-learning",
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "JAX looks like NumPy but adds jit, grad and vmap transforms used in many research ML notebooks.",
+          "url": "https://docs.jax.dev/en/latest/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://docs.jax.dev/en/latest/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with pip following the docs.jax.dev installation page, then try the quickstart.",
+          "url": "https://docs.jax.dev/en/latest/installation.html",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3 and NumPy familiarity help.",
+          "url": "https://docs.jax.dev/en/latest/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "JAX is Apache-2.0 open source.",
+          "url": "https://github.com/jax-ml/jax",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://docs.jax.dev/en/latest/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://docs.jax.dev/en/latest/",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "deep-learning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "keras",
+      "name": "Keras",
+      "homepage": "https://keras.io/",
+      "summary": "Free Apache-2.0 deep-learning API; high-level model building that can run on TensorFlow, JAX or PyTorch.",
+      "license": "Apache-2.0",
+      "links": {
+        "documentation": "https://keras.io/getting_started/",
+        "repository": "https://github.com/keras-team/keras"
+      },
+      "topics": [
+        "machine-learning",
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Keras lets beginners define neural nets with a small Layer/Model API while choosing a backend framework.",
+          "url": "https://keras.io/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://keras.io/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install Keras with pip as shown on keras.io Getting Started, then run a first Sequential example.",
+          "url": "https://keras.io/getting_started/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3 and a chosen backend (TensorFlow, JAX or PyTorch).",
+          "url": "https://keras.io/getting_started/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "Keras is Apache-2.0 open source.",
+          "url": "https://github.com/keras-team/keras",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://keras.io/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://keras.io/",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "deep-learning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "transformers",
+      "landmark": "Loads pretrained text, vision and speech models through one Apache-2.0 Python API, to run or fine-tune without coding the model.",
+      "name": "Hugging Face Transformers",
+      "homepage": "https://github.com/huggingface/transformers",
+      "summary": "Free Apache-2.0 library of pretrained models for NLP, vision and audio with a consistent Python API.",
+      "license": "Apache-2.0",
+      "sharesDomainWith": [
+        "map-only:hugging-face-peft",
+        "map-only:hugging-face-trl",
+        "map-only:diffusers",
+        "map-only:accelerate",
+        "map-only:timm"
+      ],
+      "links": {
+        "documentation": "https://huggingface.co/docs/transformers",
+        "repository": "https://github.com/huggingface/transformers"
+      },
+      "topics": [
+        "machine-learning",
+        "llm-foundations",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Transformers loads pretrained models for text, vision and speech so beginners can fine-tune or run inference without writing architectures from scratch.",
+          "url": "https://github.com/huggingface/transformers",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://github.com/huggingface/transformers",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install transformers` and follow the quicktour on huggingface.co/docs/transformers.",
+          "url": "https://huggingface.co/docs/transformers",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Current installation guidance uses PyTorch and is tested on Python 3.11+ with PyTorch 2.6+. Model downloads, memory and accelerators depend on the chosen workload.",
+          "url": "https://huggingface.co/docs/transformers/installation",
+          "checked": "2026-11-02"
+        },
+        {
+          "kind": "commitment",
+          "value": "Transformers is Apache-2.0 open source.",
+          "url": "https://github.com/huggingface/transformers",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://github.com/huggingface/transformers",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://github.com/huggingface/transformers",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "pretrained-model-libraries",
+      "recommendedFor": "Running or fine-tuning a pretrained model in Python without writing its architecture",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "diffusers",
+      "name": "Hugging Face Diffusers",
+      "homepage": "https://github.com/huggingface/diffusers",
+      "summary": "Free Apache-2.0 Hugging Face library for diffusion models; run text-to-image and related pipelines from Python scripts.",
+      "license": "Apache-2.0",
+      "sharesDomainWith": [
+        "map-only:hugging-face-peft",
+        "map-only:hugging-face-trl",
+        "map-only:transformers",
+        "map-only:datasets"
+      ],
+      "links": {
+        "documentation": "https://huggingface.co/docs/diffusers",
+        "repository": "https://github.com/huggingface/diffusers"
+      },
+      "topics": [
+        "machine-learning",
+        "model-customization",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Diffusers loads pretrained diffusion pipelines so beginners can try text-to-image locally or on free GPUs.",
+          "url": "https://github.com/huggingface/diffusers",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://github.com/huggingface/diffusers",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install diffusers` and follow huggingface.co/docs/diffusers quicktour.",
+          "url": "https://huggingface.co/docs/diffusers",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3, PyTorch, and significant RAM/GPU for larger models.",
+          "url": "https://huggingface.co/docs/diffusers",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "Diffusers is Apache-2.0 open source.",
+          "url": "https://github.com/huggingface/diffusers",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://github.com/huggingface/diffusers",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://github.com/huggingface/diffusers",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "pretrained-model-libraries"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "timm",
+      "name": "pytorch-image-models (timm)",
+      "homepage": "https://timm.fast.ai/",
+      "summary": "Free Apache-2.0 collection of PyTorch image models and training helpers for vision experiments.",
+      "license": "Apache-2.0",
+      "sharesDomainWith": [
+        "map-only:hugging-face-peft",
+        "map-only:hugging-face-trl",
+        "map-only:transformers",
+        "map-only:datasets",
+        "map-only:diffusers",
+        "map-only:accelerate"
+      ],
+      "links": {
+        "documentation": "https://huggingface.co/docs/timm",
+        "repository": "https://github.com/huggingface/pytorch-image-models"
+      },
+      "topics": [
+        "machine-learning",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "timm provides pretrained vision backbones and training utilities used in many computer-vision notebooks.",
+          "url": "https://timm.fast.ai/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://timm.fast.ai/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install timm` and follow huggingface.co/docs/timm or timm.fast.ai examples.",
+          "url": "https://huggingface.co/docs/timm",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3 and PyTorch.",
+          "url": "https://huggingface.co/docs/timm",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "timm is Apache-2.0 open source.",
+          "url": "https://github.com/huggingface/pytorch-image-models",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://timm.fast.ai/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://timm.fast.ai/",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "pretrained-model-libraries"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "scikit-learn",
+      "name": "scikit-learn",
+      "homepage": "https://scikit-learn.org/stable/",
+      "summary": "Free BSD classic machine-learning library for Python; train simple models with a consistent estimator API.",
+      "license": "BSD-3-Clause",
+      "links": {
+        "documentation": "https://scikit-learn.org/stable/user_guide.html",
+        "repository": "https://github.com/scikit-learn/scikit-learn"
+      },
+      "topics": [
+        "machine-learning",
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "scikit-learn covers classification, regression, clustering and preprocessing with one fit/predict style for beginners.",
+          "url": "https://scikit-learn.org/stable/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://scikit-learn.org/stable/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install scikit-learn` and start from the Getting Started page.",
+          "url": "https://scikit-learn.org/stable/getting_started.html",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3 with NumPy/SciPy; a notebook or script editor helps.",
+          "url": "https://scikit-learn.org/stable/getting_started.html",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "scikit-learn is BSD-licensed open source.",
+          "url": "https://github.com/scikit-learn/scikit-learn",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://scikit-learn.org/stable/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://scikit-learn.org/stable/",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "classical-ml-and-nlp"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "spacy",
+      "name": "spaCy",
+      "homepage": "https://spacy.io/",
+      "summary": "Python NLP library for tokenization, tagging, parsing and entity extraction, with configurable pipelines and language models.",
+      "license": "MIT",
+      "links": {
+        "documentation": "https://spacy.io/usage",
+        "repository": "https://github.com/explosion/spaCy"
+      },
+      "topics": [
+        "machine-learning",
+        "llm-foundations",
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "spaCy provides fast NLP pipelines for tokenization and entities without training a model from scratch.",
+          "url": "https://spacy.io/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://spacy.io/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install spacy` and download a model as shown on spacy.io/usage.",
+          "url": "https://spacy.io/usage",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3 and disk space for language models.",
+          "url": "https://spacy.io/usage",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "spaCy is MIT open source.",
+          "url": "https://github.com/explosion/spaCy",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://spacy.io/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://spacy.io/",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "classical-ml-and-nlp"
+    },
+    {
+      "kind": "map-only",
+      "cost": "free",
+      "added": "2026-08-27",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "id": "nltk",
+      "name": "NLTK",
+      "homepage": "https://www.nltk.org/",
+      "summary": "Free Apache-2.0 Natural Language Toolkit for Python; classic corpora and teaching APIs for NLP courses.",
+      "license": "Apache-2.0",
+      "links": {
+        "documentation": "https://www.nltk.org/book/",
+        "repository": "https://github.com/nltk/nltk"
+      },
+      "topics": [
+        "machine-learning",
+        "programming-foundations",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "NLTK ships teaching materials and corpora used in many free NLP university courses.",
+          "url": "https://www.nltk.org/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Anyone may install this software. No account is required.",
+          "url": "https://www.nltk.org/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Install with `pip install nltk` then download datasets via `nltk.download` as in the book.",
+          "url": "https://www.nltk.org/book/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Python 3 and network access for optional corpus downloads.",
+          "url": "https://www.nltk.org/book/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "NLTK is Apache-2.0 open source.",
+          "url": "https://github.com/nltk/nltk",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "No application deadline. Docs and releases stay public.",
+          "url": "https://www.nltk.org/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "costEvidence": {
+        "url": "https://www.nltk.org/",
+        "checked": "2026-08-27"
+      },
+      "linksChecked": "2026-08-27",
+      "track": "classical-ml-and-nlp"
+    },
+    {
+      "kind": "map-only",
+      "id": "numpy",
+      "name": "NumPy",
+      "homepage": "https://numpy.org/",
+      "summary": "BSD-licensed Python library for N-dimensional arrays and numerical computing, used underneath most Python data and ML code.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://numpy.org/",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://numpy.org/doc/stable/",
+        "repository": "https://github.com/numpy/numpy",
+        "changelog": "https://numpy.org/news/"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "machine-learning",
+        "programming-foundations",
+        "data-and-sql"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "numpy.org calls NumPy 'the fundamental package for scientific computing with Python', with N-dimensional arrays, linear algebra, random numbers and Fourier transforms.",
+          "url": "https://numpy.org/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "BSD licence (PyPI expression BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0). NumPy 2.5.0 was released on 2026-06-21 and 2.5.3 uploaded on 2026-09-06.",
+          "url": "https://pypi.org/pypi/numpy/json",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "NumPy 2.5 declares Requires-Python >=3.12, so on Python 3.11 pip installs an older 2.x release.",
+          "url": "https://pypi.org/pypi/numpy/json",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "numpy.org has an interactive shell that runs NumPy examples in the browser with no install.",
+          "url": "https://numpy.org/",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 32824,
+        "evidence": {
+          "url": "https://github.com/numpy/numpy",
+          "checked": "2026-09-25"
+        }
+      },
+      "track": "arrays-and-dataframes",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "pandas",
+      "name": "pandas",
+      "homepage": "https://pandas.pydata.org/",
+      "summary": "BSD-3-Clause Python library for loading, cleaning, reshaping and analysing tabular data with DataFrames.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://pypi.org/pypi/pandas/json",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "BSD-3-Clause",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://pandas.pydata.org/docs/",
+        "repository": "https://github.com/pandas-dev/pandas",
+        "changelog": "https://pandas.pydata.org/docs/whatsnew/index.html"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "data-and-sql",
+        "machine-learning",
+        "programming-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The homepage describes an 'open source data analysis and manipulation tool, built on top of the Python programming language', with a getting-started guide and a try-online page.",
+          "url": "https://pandas.pydata.org/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Code written for pandas 2 can behave differently: 3.0.0 (21 Jan 2026) made copy-on-write and a dedicated string dtype the defaults, and the notes advise upgrading to 2.3 and clearing warnings first.",
+          "url": "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "BSD-3-Clause. Version 3.0.6 was released on 2026-09-17.",
+          "url": "https://pandas.pydata.org/",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 49796,
+        "evidence": {
+          "url": "https://github.com/pandas-dev/pandas",
+          "checked": "2026-09-25"
+        }
+      },
+      "track": "arrays-and-dataframes",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "mlx",
+      "name": "MLX (Apple)",
+      "homepage": "https://ml-explore.github.io/mlx/build/html/index.html",
+      "summary": "Apple's MIT array framework for machine learning on Apple silicon, with a NumPy-like Python API and unified CPU and GPU memory.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://pypi.org/pypi/mlx/json",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://ml-explore.github.io/mlx/build/html/index.html",
+        "repository": "https://github.com/ml-explore/mlx",
+        "changelog": "https://github.com/ml-explore/mlx/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "machine-learning",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README calls MLX 'an array framework for machine learning on Apple silicon' with a Python API that 'closely follows NumPy', PyTorch-like nn and optimizers packages, and C++, C and Swift APIs.",
+          "url": "https://github.com/ml-explore/mlx",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "On a Mac it needs Apple silicon, macOS 14 or later and native (not Rosetta) Python 3.10+. Linux packages add a CUDA backend (NVIDIA SM 7.5+, CUDA 12+) or CPU only; no Windows build is documented.",
+          "url": "https://ml-explore.github.io/mlx/build/html/install.html",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "MIT licence. Version 0.32.2 was uploaded to PyPI on 2026-08-25.",
+          "url": "https://pypi.org/pypi/mlx/json",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 28541,
+        "evidence": {
+          "url": "https://github.com/ml-explore/mlx",
+          "checked": "2026-09-25"
+        }
+      },
+      "track": "deep-learning-frameworks",
+      "added": "2026-09-25"
+    },
+    {
+      "kind": "map-only",
+      "id": "paddlepaddle",
+      "name": "PaddlePaddle (飞桨)",
+      "homepage": "https://github.com/PaddlePaddle/Paddle",
+      "summary": "Baidu's Apache-2.0 deep-learning framework for training and inference, documented in Chinese and English, and the base of PaddleOCR.",
+      "cost": "free",
+      "costEvidence": {
+        "url": "https://github.com/PaddlePaddle/Paddle",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "documentation": "https://www.paddlepaddle.org.cn/documentation/docs/en/guides/index_en.html",
+        "repository": "https://github.com/PaddlePaddle/Paddle",
+        "changelog": "https://github.com/PaddlePaddle/Paddle/releases"
+      },
+      "linksChecked": "2026-09-25",
+      "topics": [
+        "machine-learning",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The README describes a deep-learning platform, open source since 2016, covering core frameworks, model libraries, development kits and tools.",
+          "url": "https://github.com/PaddlePaddle/Paddle",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "The README links English and Chinese documentation and a quick-install guide on paddlepaddle.org.cn; the README itself is also in Chinese and Japanese.",
+          "url": "https://github.com/PaddlePaddle/Paddle",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "Apache-2.0. Release v3.4.0 was published on GitHub on 2026-09-11; its Chinese-only notes say it is the last version to support Windows.",
+          "url": "https://github.com/PaddlePaddle/Paddle/releases/tag/v3.4.0",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The English install guide pins 3.3.0 and installs from Paddle's own index (pip install paddlepaddle==3.3.0 -i https://www.paddlepaddle.org.cn/packages/stable/cpu/) on Python 3.9 to 3.13; PyPI carries 3.3.1.",
+          "url": "https://www.paddlepaddle.org.cn/documentation/docs/en/install/pip/linux-pip_en.html",
+          "checked": "2026-09-25"
+        }
+      ],
+      "adoption": {
+        "signal": "github-stars",
+        "value": 24103,
+        "evidence": {
+          "url": "https://github.com/PaddlePaddle/Paddle",
+          "checked": "2026-09-25"
+        }
+      },
+      "track": "deep-learning-frameworks",
+      "added": "2026-09-25",
+      "sharesDomainWith": [
+        "map-only:paddleocr"
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "candle",
+      "name": "Candle",
+      "homepage": "https://github.com/huggingface/candle",
+      "summary": "Minimalist ML framework for Rust from Hugging Face, with GPU support and examples that run models such as Whisper and LLaMA, also in the browser.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/huggingface/candle",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0 OR MIT",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/huggingface/candle"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "machine-learning",
+        "llm-foundations"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Write and run models in Rust instead of Python; CUDA and cuDNN are opt-in features, and online demos run Whisper, LLaMA2, T5 and Segment Anything.",
+          "url": "https://github.com/huggingface/candle",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:accelerate",
+        "map-only:datasets",
+        "map-only:diffusers",
+        "map-only:hugging-face-lighteval",
+        "map-only:hugging-face-peft",
+        "map-only:hugging-face-trl",
+        "map-only:transformers"
+      ],
+      "track": "deep-learning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "flax",
+      "name": "Flax",
+      "homepage": "https://github.com/google/flax",
+      "summary": "Google's Apache-2.0 neural-network library for JAX; its NNX API builds models from ordinary Python objects so they are easy to inspect and debug.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://github.com/google/flax",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "n/a",
+      "links": {
+        "repository": "https://github.com/google/flax",
+        "documentation": "https://flax.readthedocs.io"
+      },
+      "linksChecked": "2026-11-01",
+      "topics": [
+        "machine-learning",
+        "model-customization"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Flax NNX, released in 2024, adds Python reference semantics so models are regular Python objects; it evolved from the older Linen API.",
+          "url": "https://github.com/google/flax",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The current PyPI release requires Python 3.12 or later and uses JAX. Install a JAX build compatible with the target CPU, GPU or TPU; older Flax releases may have different Python requirements.",
+          "url": "https://pypi.org/project/flax/",
+          "checked": "2026-11-02"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:langextract",
+        "map-only:oss-fuzz-gen"
+      ],
+      "track": "deep-learning-frameworks"
+    },
+    {
+      "kind": "map-only",
+      "id": "pythainlp",
+      "name": "PyThaiNLP",
+      "homepage": "https://pythainlp.org/",
+      "summary": "Open-source Thai natural-language-processing library with tutorials published in Thai as well as English.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://pythainlp.org/",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "machine-learning",
+        "programming-foundations"
+      ],
+      "track": "classical-ml-and-nlp",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "The tutorial index lists worked notebooks including a Thai Wikipedia language model for text generation and a WangchanBERTa getting-started notebook.",
+          "url": "https://pythainlp.org/tutorials/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Documentation is published in Thai and English. The code is Apache 2.0, with data and models under CC0 or CC BY 4.0, stated on the project's own licence page.",
+          "url": "https://pythainlp.org/dev-docs/notes/license.html",
+          "checked": "2026-08-29"
+        }
+      ],
+      "madeBy": "open-project"
+    },
+    {
+      "kind": "map-only",
+      "id": "malaya-nlp-toolkit",
+      "name": "Malaya",
+      "homepage": "https://malaya.readthedocs.io/",
+      "summary": "Open-source natural-language toolkit for Malay, with full tutorial documentation and pretrained models.",
+      "cost": "free",
+      "added": "2026-08-29",
+      "costEvidence": {
+        "url": "https://malaya.readthedocs.io/",
+        "checked": "2026-08-29"
+      },
+      "topics": [
+        "machine-learning",
+        "programming-foundations"
+      ],
+      "track": "classical-ml-and-nlp",
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "A natural-language toolkit for Malay built on PyTorch, installable with pip, documented page by page with worked examples.",
+          "url": "https://malaya.readthedocs.io/",
+          "checked": "2026-08-29"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Documentation is in English; the models cover Malay and Jawi script. MIT licensed.",
+          "url": "https://malaya.readthedocs.io/",
+          "checked": "2026-08-29"
+        }
+      ],
+      "madeBy": "individual"
+    }
+  ],
+  "overview": [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "tensorflow",
+    "keras",
+    "jax",
+    "diffusers",
+    "mlx",
+    "flax",
+    "spacy",
+    "nltk",
+    "paddlepaddle",
+    "timm",
+    "candle",
+    "pythainlp",
+    "malaya-nlp-toolkit"
+  ]
+}

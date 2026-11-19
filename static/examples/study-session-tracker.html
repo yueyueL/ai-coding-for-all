@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Study-session tracker reference</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family:
+          system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 1.5rem;
+        background: #f8fafc;
+        color: #172033;
+        line-height: 1.6;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -10000px;
+        top: 0;
+      }
+
+      .skip-link:focus {
+        left: 1rem;
+        top: 1rem;
+        padding: 0.5rem 0.75rem;
+        background: #ffffff;
+        color: #172033;
+        border: 2px solid #1d4ed8;
+        z-index: 1;
+      }
+
+      main {
+        padding: 1.5rem;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 1rem;
+        box-shadow: 0 0.5rem 1.5rem rgb(15 23 42 / 8%);
+      }
+
+      .count {
+        font-size: 1.25rem;
+      }
+
+      output {
+        display: inline-block;
+        min-width: 2ch;
+        font-size: 2rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-block: 1rem;
+      }
+
+      button {
+        padding: 0.7rem 1rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: #1d4ed8;
+        color: #ffffff;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #f59e0b;
+        outline-offset: 3px;
+      }
+
+      #status {
+        min-height: 1.6em;
+        margin-bottom: 0;
+      }
+
+      .note {
+        color: #475569;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #0f172a;
+          color: #e2e8f0;
+        }
+
+        main {
+          background: #172033;
+          border-color: #475569;
+        }
+
+        .note {
+          color: #cbd5e1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      id="__docusaurus_skipToContent_fallback"
+      class="skip-link"
+      href="#main"
+    >
+      Skip to tracker
+    </a>
+    <main id="main">
+      <h1>Study-session tracker</h1>
+      <p class="note">
+        This is the runnable reference for the hub tutorial. It stores nothing
+        and sends no data anywhere.
+      </p>
+
+      <section aria-labelledby="progress-heading">
+        <h2 id="progress-heading">Today's progress</h2>
+        <p class="count">
+          Completed sessions:
+          <output id="count" aria-live="polite">0</output>
+        </p>
+
+        <div class="controls">
+          <button id="addBtn" type="button">Add session</button>
+          <button id="undoBtn" type="button">Undo</button>
+          <button id="resetBtn" type="button">Reset</button>
+        </div>
+
+        <p id="status" aria-live="polite">Ready.</p>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        let count = 0;
+        const countOutput = document.getElementById("count");
+        const status = document.getElementById("status");
+
+        function render(message) {
+          countOutput.textContent = String(count);
+          status.textContent = message;
+        }
+
+        document.getElementById("addBtn").addEventListener("click", () => {
+          count += 1;
+          render(`Added one session. Count: ${count}.`);
+        });
+
+        document.getElementById("undoBtn").addEventListener("click", () => {
+          count = Math.max(0, count - 1);
+          render(`Undid one session. Count: ${count}.`);
+        });
+
+        document.getElementById("resetBtn").addEventListener("click", () => {
+          if (!confirm("Reset completed sessions to 0?")) {
+            render(`Reset canceled. Count: ${count}.`);
+            return;
+          }
+          count = 0;
+          render("Count reset to 0.");
+        });
+
+        render("Ready.");
+      })();
+    </script>
+  </body>
+</html>

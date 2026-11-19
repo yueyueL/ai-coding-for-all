@@ -1,0 +1,113 @@
+{
+  "_about": "The doors of the /explore landing (view 'outline', plugins/explore-views/outline.js; rules in plugins/lib/explore-outline.js, doorsProblems). A door is a reader's situation, not a topic: its 'chip' is the words at the top of the page that jump to it (an in-page link, so it works without JavaScript), its 'key' is its id on the page, and its section says, in one 'lead' sentence, where someone in that situation starts, then gives a few real pages ('links': a docs page, whose title is the link's text unless 'text' is given, or one of the site's maps), activities that state their own time and device ('activities', read from each page at build), the areas to open first ('areas'), the shelves of one pillar ('shelves': each shelf's heading on its own page) or the first person each listed area names with a reason ('people'). Written on 2026-10-17 from the pages each door links: every lead and note says what its page says, in fewer words. No digits: a door explains, and its one number, where it has one, is a link to all of something. The opportunities door keeps the id 'ways-in', the old landing's name for that chapter, so its links still land. Keys starting with '_' are notes and are never read.",
+  "doors": [
+    {
+      "key": "never-coded",
+      "chip": "I have never written code",
+      "heading": "Never written code before",
+      "lead": "You do not need to know how to code to start: follow one free path from a safe first chat, or try one short activity first.",
+      "links": [
+        {
+          "to": "/docs/start-here/paths/the-full-path",
+          "note": "Five stages from a safe first chat to a project you built and checked, on a phone or a computer, at no cost."
+        },
+        {
+          "to": "/docs/start-here/do-i-need-to-know-how-to-code",
+          "note": "An honest answer, and realistic ways forward."
+        }
+      ],
+      "activities": ["/docs/tutorials/first-steps/your-first-conversation-with-an-ai"],
+      "areas": ["programming-foundations", "ai-assisted-coding", "prompt-engineering"]
+    },
+    {
+      "key": "new-to-ai",
+      "chip": "I already write software",
+      "heading": "You code, and AI is new to you",
+      "lead": "Add AI to the way you already work without giving up scope, review, tests, security or ownership of the result.",
+      "links": [
+        {
+          "to": "/docs/start-here/paths/working-developer",
+          "note": "Ends with a bounded change made with AI that you reviewed and verified yourself."
+        },
+        {
+          "to": "/docs/handbook/grow/understanding-agents",
+          "note": "How a coding agent's loop, tools and permissions work, and why you still set the scope."
+        }
+      ],
+      "activities": ["/docs/tutorials/projects/steer-a-coding-agent-through-a-small-change"],
+      "areas": ["ai-assisted-coding", "ai-agents", "ai-safety-security"]
+    },
+    {
+      "key": "no-money",
+      "chip": "I can't pay, or I'm on a slow phone",
+      "heading": "No money, an old phone or a slow connection",
+      "lead": "Every core step of the guided path works on a phone and costs nothing, and these pages say what still works on little data.",
+      "links": [
+        {
+          "to": "/docs/start-here/paths/limited-device",
+          "note": "A complete phone and browser route, with offline practice."
+        },
+        {
+          "to": "/docs/learn/collections/offline-and-low-bandwidth",
+          "note": "What still works on a slow or metered connection or an old laptop, and what to download while you have signal."
+        },
+        {
+          "to": "/docs/opportunities/free-training",
+          "note": "Training someone else has already paid for, and how to tell which you can start."
+        }
+      ],
+      "activities": ["/docs/tutorials/first-steps/build-a-tiny-site-in-chat"],
+      "areas": ["programming-foundations", "web-development", "career-and-community"]
+    },
+    {
+      "key": "one-hour",
+      "chip": "I have an hour",
+      "heading": "An hour to spare",
+      "lead": "Choose one activity, finish it and keep what it made: each one says how long it takes and what you need.",
+      "links": [
+        {
+          "to": "/docs/learn/collections/hands-on-activities",
+          "note": "Every activity by the result you want, with its time and device."
+        }
+      ],
+      "activities": [
+        "/docs/tutorials/first-steps/catch-the-ai-being-wrong",
+        "/docs/tutorials/basics/your-first-git-commit",
+        "/docs/tutorials/projects/connect-a-tool-with-mcp"
+      ]
+    },
+    {
+      "key": "ways-in",
+      "chip": "Opportunities to apply for",
+      "heading": "Opportunities to apply for",
+      "lead": "Free access, funding, training, programs and communities, by kind; who can apply is on each program's own page, so check it there.",
+      "links": [
+        {
+          "to": "/opportunity-navigator",
+          "text": "The Opportunity Navigator",
+          "note": "Filters free and low-cost programs by what you need, when they start and your country."
+        },
+        {
+          "to": "/docs/opportunities",
+          "note": "Every kind of access and participation route, starting from who you are."
+        }
+      ],
+      "shelves": "opportunities",
+      "areas": ["career-and-community"]
+    },
+    {
+      "key": "people",
+      "chip": "People to follow",
+      "heading": "People to follow",
+      "lead": "People who explain this field well, with where to follow them; each area's guide gives the reason we name each one.",
+      "links": [
+        {
+          "to": "/people",
+          "text": "The People map",
+          "note": "What each person publishes, where to follow them, and the pages that show it."
+        }
+      ],
+      "people": ["ai-assisted-coding", "ai-agents", "rag-and-data", "ai-safety-security"]
+    }
+  ]
+}

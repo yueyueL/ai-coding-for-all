@@ -1,0 +1,75 @@
+{
+  "_about": "The authored input of the /explore pages: this file holds the foundation's sections, and each view's own section is a file of its own, data/explore/sections/<name>.json, declared by that view in plugins/explore-views/<id>.js (so parallel views add files and never edit this one). One file there is the foundation's own, not a view's: areaMeanings.json, the one plain sentence per area that every view prints (owner-edited prose, so it is a file of its own; plugins/lib/explore-model.js reads and checks it). Everything else the pages print is derived from the catalogue, the people file and the docs by plugins/lib/explore-model.js. Shelf keys, track keys and group keys live under data/, so no code names a shelf. Every key in every section is checked against the live data at build and by scripts/test-explore.mjs, so a renamed shelf, track, topic or glossary term fails instead of silently matching nothing; a section here that the foundation does not read, or a section file no view declares, fails too. Keys starting with '_' are notes and are never read.",
+  "zones": {
+    "_about": "The Hub's own grouping of the 18 topics into six zones, used as headings and for layout. Every TOPIC_LABELS key appears in exactly one zone. Zone order is reading order; topic order inside a zone is the order the zone lists them. A grouping, not a ranking.",
+    "_order": "Accessibility (then called Access) moved ahead of Foundations on 2026-10-17, for the landing's field of tiles: a zone of four areas and one of two share a row on a wide screen (Build with AI and Trust, Models and Accessibility, Foundations and Around everything), so reading order and the order on screen stay one order for a keyboard, and the two areas for disabled developers are on the first screen and a half rather than the last.",
+    "_accessibility": "The zone was labelled Access until 2026-10-18. The landing's opportunities door also says access in its other sense (Free access, funding…; Every kind of access and participation route), so one word meant two things on one page (explore judge D10). The zone now says what it holds.",
+    "list": [
+      {"key": "build-with-ai", "label": "Build with AI", "topics": ["ai-assisted-coding", "ai-agents", "mcp-and-tools", "rag-and-data"]},
+      {"key": "trust", "label": "Trust", "topics": ["ai-evaluation", "ai-safety-security"]},
+      {"key": "models", "label": "Models", "topics": ["llm-foundations", "machine-learning", "model-customization", "prompt-engineering"]},
+      {"key": "access", "label": "Accessibility", "topics": ["coding-with-a-disability", "building-accessible-software"]},
+      {"key": "foundations", "label": "Foundations", "topics": ["programming-foundations", "web-development", "data-and-sql", "devops-deployment"]},
+      {"key": "around-everything", "label": "Around everything", "topics": ["software-engineering-practice", "career-and-community"]}
+    ]
+  },
+  "questionKinds": {
+    "_about": "What kind of thing a shelf's reader questions are about, which decides where a question sits and what an edge between two areas is made of. The most specific entry wins: shelf, then '<pillar>/<group>', then pillar. function = tools (what a tool does); mechanism = opportunities (how access or money reaches you); subject = reference, evidence and practice material (what it is about); format = courses, lectures, books, video, blogs and forums (a way of learning, not a subject). Every live shelf must resolve to exactly one kind.",
+    "pillars": {"tools": "function", "opportunities": "mechanism"},
+    "groups": {
+      "resources/reference-evidence": "subject",
+      "resources/structured-learning": "format",
+      "resources/read-watch-listen": "format"
+    },
+    "shelves": {"practice-projects": "subject", "forums-qa": "format"}
+  },
+  "evidence": {
+    "_about": "Evidence by placement: every live row on these shelves, grouped by its track.",
+    "shelves": ["research-benchmarks"]
+  },
+  "security": {
+    "_about": "Security by placement: every live row on these shelves or tracks. The rows that merely carry the topic are counted separately (topicTagged), because a tag is not a placement.",
+    "topic": "ai-safety-security",
+    "shelves": ["security-supply-chain", "ai-application-safety-guardrails", "agent-sandboxes-code-execution", "ai-red-team-evaluation"],
+    "tracks": ["security-standards", "security-wargames", "security-contests", "security-benchmarks", "tool-permissions-and-security-docs", "ai-safety-research", "governance-and-policy", "provenance-and-openness", "coding-agent-containment", "mcp-server-isolation"]
+  },
+  "opportunities": {
+    "_about": "Which opportunity lifecycles are standing: open with no date that ends them (/landscape's 'Open or standing'), so a view may list those rows as open. Values must be ones the catalogue uses. A lifecycle whose window ends on a date (the ones src/lib/datePassed.ts marks: a deadline, a closing service) can never be standing, and the checker refuses one here: a page is read for days after its build, so it would call a window open after it had closed. The model lists those rows apart instead, by date (topics[*].opportunities.dated), for a view to mark with DeadlineNote on the reader's own clock, and names one at build only when its day is at least 14 days after the build's day (asOf; nameableAtBuild in plugins/lib/explore-model.js).",
+    "standingLifecycles": ["open"]
+  },
+  "startForTopics": {
+    "_about": "The areas each /people starter lane speaks to BEYOND its own homeQuery.topic. A lane's homeQuery.topic (STARTER_LANES in src/lib/peopleFilter.ts) is read from there and never copied here; list a lane only for the areas it adds. A person is named under an area through a lane only when they also carry that area's topic.",
+    "extend": {
+      "ai-coding-agents": ["ai-agents"],
+      "learn-ai": ["machine-learning"],
+      "accessibility": ["building-accessible-software"]
+    }
+  },
+  "tagEdges": {
+    "_about": "One setting for every view that draws tag edges. A moderate edge (15+ shared rows, lift 1.3+ on rows AND on people) has no z gate of its own; moderateMinZ adds one (for example 1.96), and a moderate pair under it is held back from every view (pairs[*].heldBackByZ says which). null keeps every moderate edge. Strong edges (z 3+) never move.",
+    "_set": "1.96 since 2026-09-29, for the map of the areas (then /explore/map, later the figure on /explore, retired on 2026-10-17): a tag edge means the two areas are filed together more than their sizes alone would give, and prompt-engineering × rag-and-data (20 rows, lift 1.32) was moderate at z 1.25, which is within chance on rows alone, so it is no edge. It is the only pair the floor moves. Since 2026-10-17 every edge must carry a sentence on how the two areas connect (data/explore/sections/areaChapters.json), which the landing and the guides print instead of a number.",
+    "moderateMinZ": 1.96
+  },
+  "startWith": {
+    "_about": "How each area guide's 'Start with' is filled (topics[*].start, startWithPicks in plugins/lib/explore-model.js). Only the Hub's picks (a landmark or a recommendedFor line) tagged with the area whose MAIN subject is the area (their first topic) qualify, or whose recommendedFor line holds one of the area's jobWords (whole words, any case). A pick merely tagged with the area is never named under it, and the list is never padded: fewer than five qualifying picks is a thin step ('only a few'). Order: picks whose reason line (recommendedFor, else landmark) names a language, country or place (the names in src/data/languageLabels.json and data/regions.json, plus placeWords), or whose languageCodes exclude English, come after the language-neutral ones; in an 'understanding' area learning resources come before tools, newcomer level first; the area's own picks before the job-word ones; then catalogue order. Every key is checked: a topic that is not an area, a job word that admits no pick today, a place word no row names.",
+    "understanding": ["llm-foundations", "machine-learning", "programming-foundations", "prompt-engineering", "web-development", "data-and-sql"],
+    "jobWords": {
+      "_about": "A word or phrase per area that, in a pick's recommendedFor line, names the area's own job. Kept to words that name it plainly; each must admit at least one live pick today.",
+      "prompt-engineering": ["prompt"],
+      "mcp-and-tools": ["MCP", "tool calls"],
+      "model-customization": ["fine-tuning"],
+      "rag-and-data": ["retrieval"],
+      "software-engineering-practice": ["pull request", "tests"],
+      "devops-deployment": ["serving"],
+      "career-and-community": ["interviews"]
+    },
+    "placeWords": ["African", "European", "Ugandan"]
+  },
+  "questionHomes": {
+    "_about": "A reader question whose rule home (questionHome: the area on the most of its live rows, at least half and 3, a tie to the area more rows list first) is not where a reader looks for it, with the reason a person wrote. The rule is not changed for one line, and no catalogue row is retagged here. Checked at every build: the line must exist, the home must be on at least 3 of its live rows and the first topic of at least one, and the rule must still give another home (an override the rule agrees with is stale and fails). Its alsoIn is recomputed, so an area on half its rows still lists it as a part it shares.",
+    "guides-cookbooks/design-llm-feature": {
+      "home": "ai-agents",
+      "why": "The question asks how to design an agent or LLM feature, and its three authored starts are agent-design guides mainly about AI agents; the rule gives Evaluation because four eval guides are filed under it and three agent-design guides also carry the evaluation tag (7 of 13 rows, against 6 for agents)."
+    }
+  }
+}

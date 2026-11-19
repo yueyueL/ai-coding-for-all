@@ -1,0 +1,14 @@
+.choices {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding: 0 !important; margin: 1rem 0; list-style: none;}
+.choices li {display: flex; flex-direction: column; gap: .25rem; min-width: 0; margin: 0 !important; padding: .7rem .85rem .45rem; border: 1px solid var(--hub-border); border-radius: var(--hub-radius-md); background: var(--hub-page-bg);}
+.job {font-size: var(--hub-text-sm); line-height: 1.45; color: var(--hub-muted-text);}
+.destination {margin-top: auto;}
+.destination a {display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere;}
+.comparison {margin: 1rem 0 1.5rem; padding: 0; border: 1px solid var(--hub-border); border-radius: var(--hub-radius-md); background: var(--hub-page-bg);}
+.comparison > summary {min-height: 48px; padding: .65rem .85rem; cursor: pointer; color: var(--ifm-link-color); font-weight: 600; line-height: 1.5;}
+.comparison[open] > summary {border-bottom: 1px solid var(--hub-border); margin-bottom: .75rem;}
+.comparison > :not(summary) {margin-inline: .75rem;}
+.comparison a:focus-visible, .comparison > summary:focus-visible, .destination a:focus-visible {outline: 3px solid var(--ifm-color-primary); outline-offset: 3px; border-radius: var(--hub-radius-sm);}
+@media (max-width: 600px) {
+  .choices {grid-template-columns: minmax(0, 1fr);}
+  .choices li {padding: .6rem .85rem .35rem;}
+}

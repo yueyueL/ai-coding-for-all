@@ -1,0 +1,156 @@
+/* /new. The header, the chips and the closing note come from
+   src/components/ClosingSoon/styles.module.css, whose header comment records
+   the contrast of each pairing; what is here uses the same tokens. */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* "Nothing has been added since …": a fact about the catalogue, said plainly
+   and first, on the reader's clock. */
+.quiet {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-surface);
+}
+
+.day {
+  padding: 1.5rem 0 0.25rem;
+}
+
+.dayTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.65rem;
+  margin: 0 0 0.2rem;
+  font-size: 1.3rem;
+}
+
+.dayCount {
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+}
+
+.dayMix {
+  margin: 0 0 0.6rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius-md);
+  list-style: none;
+}
+
+.row + .row {
+  border-top: 1px solid var(--hub-border-muted);
+}
+
+/* The whole row is the entry's one link (SITE-REVIEW item 25): at least
+   44px tall, its name in the link colour, its facts muted inside it. The
+   first and last rows take the list's corners, so the hover wash stays
+   inside the border. */
+.rowLink {
+  display: flex;
+  min-height: 44px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.85rem;
+  padding: 0.6rem 0.9rem;
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.row:first-child > .rowLink {
+  border-radius: var(--hub-radius-md) var(--hub-radius-md) 0 0;
+}
+
+.row:last-child > .rowLink {
+  border-radius: 0 0 var(--hub-radius-md) var(--hub-radius-md);
+}
+
+.row:only-child > .rowLink {
+  border-radius: var(--hub-radius-md);
+}
+
+.rowLink:hover {
+  background: var(--hub-surface);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.rowLink:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.rowLink:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.name {
+  color: var(--ifm-link-color);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.85rem;
+  color: var(--hub-muted-text);
+  font-size: var(--hub-text-sm);
+}
+
+.fold {
+  margin-top: 0.5rem;
+}
+
+.fold > summary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--hub-control-border);
+  border-radius: var(--hub-radius-pill);
+  cursor: pointer;
+  font-size: var(--hub-text-md);
+  font-weight: 600;
+}
+
+.fold > summary:hover,
+.fold > summary:focus-visible {
+  background: var(--hub-accent-muted);
+}
+
+.fold > summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.fold[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+.empty {
+  margin: 1.5rem 0;
+  color: var(--hub-muted-text);
+}
+
+/* In the list column from 997px, level with the filters' top. */
+@media (min-width: 997px) {
+  .quiet:first-child {
+    margin-top: 0;
+  }
+}

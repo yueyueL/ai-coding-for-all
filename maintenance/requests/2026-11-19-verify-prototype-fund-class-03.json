@@ -1,0 +1,35 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-19-verify-prototype-fund-class-03",
+  "title": "Prototype Fund Class 03: applications still close 30 November 2026, 3 pm CET",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The application page and the application details page were re-read today. Both still give the Class 03 window: \"from 1st of October through 30th of November 2026 at 3.00 pm (CET)\" and \"open until 30 November 2026, 3 p.m. (CET)\". The Up and Coming conditions (no older than 25, or in a bachelor's or master's degree or a computer science apprenticeship; a mentor for up to 10% of the hours), the funding sums (up to EUR 47,500 or 95,000, Second Stage up to EUR 31,667 or 63,333 from 1 December 2027) and the jury timeline (25 to 30 projects, decisions in March) still match. The FAQ and funding-tracks pages were not re-read, so their dates stay.",
+  "tasks": [
+    "closing-soon:prototype-fund-class-03"
+  ],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "prototype-fund-class-03",
+      "checked": "2026-11-19",
+      "urls": [
+        "https://www.prototypefund.de/en/application/",
+        "https://www.prototypefund.de/en/application/details"
+      ],
+      "quotes": [
+        {
+          "url": "https://www.prototypefund.de/en/application/",
+          "quote": "Applications for Class 03 are accepted from 1st of October through 30th of November 2026 at 3.00 pm (CET)."
+        },
+        {
+          "url": "https://www.prototypefund.de/en/application/details",
+          "quote": "Applications for Cohort 03 are open until 30 November 2026, 3 p.m. (CET)."
+        }
+      ]
+    }
+  ]
+}

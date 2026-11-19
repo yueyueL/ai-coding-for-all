@@ -1,0 +1,1776 @@
+{
+  "key": "educator-programmes",
+  "label": "For teachers & classrooms",
+  "group": "plans-by-status",
+  "intents": {
+    "note": "Grouped by who claims it: a teacher for a class, or the school itself. Most need a school email or proof that you teach.",
+    "restLabel": "Other educator routes",
+    "groups": [
+      {
+        "key": "classroom",
+        "question": "Free tools for my classroom",
+        "hint": "Teacher accounts that bring free seats, classroom workspaces or licenses for students. Verification is usually a school email or a document.",
+        "match": {
+          "track": [
+            "classroom-tool-plans"
+          ]
+        },
+        "starts": [
+          "github-education-for-teachers",
+          "hugging-face-classrooms"
+        ]
+      },
+      {
+        "key": "institution",
+        "question": "For my school or institution",
+        "hint": "The school applies as an organization and an administrator manages access for staff and students.",
+        "match": {
+          "track": [
+            "school-and-institution-programmes"
+          ]
+        },
+        "starts": [
+          "github-education-for-schools"
+        ]
+      },
+      {
+        "key": "training-and-roles",
+        "question": "Training, materials and roles for educators",
+        "hint": "Curriculum, teaching certifications, desk copies and invited instructor roles.",
+        "match": {
+          "track": [
+            "educator-training-and-roles"
+          ]
+        },
+        "starts": [
+          "microsoft-learn-for-educators-msle"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "map-only",
+      "id": "datacamp-classrooms",
+      "name": "DataCamp Classrooms",
+      "homepage": "https://www.datacamp.com/universities",
+      "summary": "Free six-month DataCamp access for a whole class, covering data analytics, SQL and Python, for verified instructors and eligible school teachers and students.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://www.datacamp.com/universities",
+        "checked": "2026-08-10"
+      },
+      "sharesDomainWith": [
+        "map-only:datacamp-ai-developer-learning",
+        "map-only:datacamp-donates",
+        "map-only:datacamp-ai-engineer-developers-certification",
+        "map-only:datacamp-github-student-benefit",
+        "map-only:datacamp-hugging-face-fundamentals",
+        "map-only:datacamp-vibe-coding-with-replit"
+      ],
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "check",
+      "lifecycleNote": "Each classroom lasts six months and requires reapplication; official country, catalog and minor-use sources currently conflict.",
+      "lifecycleEvidence": {
+        "url": "https://support.datacamp.com/hc/en-us/articles/4407010316823-DataCamp-Classrooms-Frequently-Asked-Questions",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://support.datacamp.com/hc/en-us/articles/4407010316823-DataCamp-Classrooms-Frequently-Asked-Questions",
+        "pricing": "https://www.datacamp.com/pricing",
+        "privacy": "https://www.datacamp.com/privacy-policy"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "data-and-sql",
+        "programming-foundations",
+        "machine-learning"
+      ],
+      "access": {
+        "region": "Higher education is described worldwide; secondary sources differ because the updated FAQ includes Singapore while the landing page does not.",
+        "account": "application",
+        "audience": [
+          "educators"
+        ],
+        "url": "https://support.datacamp.com/hc/en-us/articles/4407010316823-DataCamp-Classrooms-Frequently-Asked-Questions",
+        "checked": "2026-11-11"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Verified higher-education teaching staff can apply; secondary teachers are limited to listed countries. Students join only through an approved instructor.",
+          "url": "https://support.datacamp.com/hc/en-us/articles/4407010316823-DataCamp-Classrooms-Frequently-Asked-Questions",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Apply with institutional identity and class details. DataCamp reviews applications in three to four business days, longer at peak times; if it asks for more information, you have 14 days to respond.",
+          "url": "https://support.datacamp.com/en-us/articles/17599022-datacamp-classrooms-frequently-asked-questions",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "An approved group receives six months of courses, tracks, assignments, reporting, selected certifications and DataLab for its assigned learners.",
+          "url": "https://support.datacamp.com/hc/en-us/articles/4407010316823-DataCamp-Classrooms-Frequently-Asked-Questions",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Use is for one verified teacher, school and subject group; seat limits are enforced and teaching at multiple schools needs separate account handling.",
+          "url": "https://support.datacamp.com/hc/en-us/articles/4407010316823-DataCamp-Classrooms-Frequently-Asked-Questions",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Platform content is licensed, not transferred; learner data follows DataCamp terms and privacy policy, and the program is not academic credit or employment.",
+          "url": "https://www.datacamp.com/terms-of-use",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "A classroom runs six months from its fixed start date. Continuing requires a fresh classroom application and new group.",
+          "url": "https://support.datacamp.com/hc/en-us/articles/4407010316823-DataCamp-Classrooms-Frequently-Asked-Questions",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "Higher education is described worldwide; secondary sources differ because the updated FAQ includes Singapore while the landing page does not.",
+          "url": "https://support.datacamp.com/hc/en-us/articles/4407010316823-DataCamp-Classrooms-Frequently-Asked-Questions",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "classroom-tool-plans"
+    },
+    {
+      "kind": "map-only",
+      "id": "chatgpt-for-teachers",
+      "name": "ChatGPT for Teachers",
+      "homepage": "https://chatgpt.com/plans/k12-teachers/",
+      "summary": "Verification-gated U.S. K-12 educator workspace, free through June 2028, with ChatGPT tools, collaboration, admin controls and training off by default.",
+      "cost": "free",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://chatgpt.com/plans/k12-teachers/",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "Free now for verified U.S. K–12 teachers and school staff. The plan page says free through June 2028; OpenAI's general pricing FAQ still says June 2027, so check again before June 2027. OpenAI says pricing may change after the free period, with advance notice.",
+      "openness": "proprietary",
+      "links": {
+        "privacy": "https://openai.com/policies/privacy-policy/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "ai-assisted-coding",
+        "career-and-community"
+      ],
+      "skills": [
+        "studying-with-ai",
+        "prompting-and-context",
+        "collaborating-with-ai-and-humans"
+      ],
+      "sharesDomainWith": "/docs/tools/chat-assistants/chatgpt",
+      "access": {
+        "region": "United States only, for K-12 teachers and school staff.",
+        "countries": [
+          "United States"
+        ],
+        "account": "application",
+        "audience": [
+          "educators"
+        ],
+        "url": "https://chatgpt.com/plans/k12-teachers/",
+        "checked": "2026-11-11"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The dedicated page limits the offer to verified U.S. K-12 teachers and school staff. Individual educators can create a workspace; schools and districts can contact OpenAI and claim a domain. No global educator route is promised.",
+          "url": "https://chatgpt.com/plans/k12-teachers/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Use the official Get verified action and create or sign in to the ChatGPT workspace. The public page does not enumerate acceptable verification documents, review time or an appeal route; schools and districts have a separate contact path.",
+          "url": "https://chatgpt.com/plans/k12-teachers/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "The educator workspace includes ChatGPT tools for lesson and classroom-material creation, shared projects, co-editing, custom GPT templates, educator examples, supported app connections, MFA, SAML SSO, role-based access and data export.",
+          "url": "https://chatgpt.com/plans/k12-teachers/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "A verified ChatGPT account, compatible device and internet are required. Google Drive, Microsoft 365, Canva and other connections retain their own accounts, licences and policies. No API key, API credits, VM, GPU or general hosted IDE is included.",
+          "url": "https://chatgpt.com/plans/k12-teachers/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is a managed productivity workspace rather than a course or cohort. The dedicated page promises free access through June 2028 and says pricing may change afterward with advance notice; it publishes no lesson hours or credential.",
+          "url": "https://chatgpt.com/plans/k12-teachers/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "No verification or signup cutoff is stated. The free-price period runs through June 2028, with no exact final day on the page. Recheck the dedicated page because the general pricing FAQ still carries an older June 2027 statement.",
+          "url": "https://chatgpt.com/plans/k12-teachers/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "United States only, for K-12 teachers and school staff. The product page does not extend the free educator workspace to higher education, students, educators abroad or unsupported ChatGPT regions.",
+          "url": "https://chatgpt.com/plans/k12-teachers/",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "classroom-tool-plans"
+    },
+    {
+      "kind": "map-only",
+      "id": "github-education-for-teachers",
+      "name": "GitHub Education for Teachers",
+      "homepage": "https://github.com/education/teachers",
+      "summary": "Free GitHub Team and Copilot Pro for teachers, faculty and researchers who send proof of academic employment, such as a faculty ID, from an institutional email.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://docs.github.com/en/education/about-github-education/github-education-for-teachers/about-github-education-for-teachers",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "Teacher applications are standing, but approval requires current affiliation and Copilot eligibility is re-evaluated periodically. Benefits and partner resources can change.",
+      "links": {
+        "documentation": "https://docs.github.com/en/education/about-github-education/github-education-for-teachers/about-github-education-for-teachers",
+        "community": "https://github.com/education/teachers",
+        "privacy": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+      },
+      "linksChecked": "2026-11-11",
+      "topics": [
+        "career-and-community",
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "git-and-version-control",
+        "collaborating-with-ai-and-humans"
+      ],
+      "access": {
+        "region": "No complete teacher-programme country list is published; school verification, trade controls and sanctions apply.",
+        "account": "application",
+        "audience": [
+          "educators",
+          "researchers"
+        ],
+        "url": "https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher",
+        "checked": "2026-11-11"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Applicants must be an educator, faculty member or researcher with a verifiable school-issued email, current affiliation evidence and a personal GitHub account. Approval is not automatic.",
+          "url": "https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Sign in to a personal GitHub account, start the Education teacher application, submit school email and affiliation documents, then wait for approval before using verified benefits.",
+          "url": "https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Verified teachers receive GitHub Team and can access curriculum, training, Toolbox and educator community resources. GitHub Classroom is retired; the teachers page lists Codio and Classroom 50 instead. Verified-teacher Copilot Pro access is separately re-evaluated by GitHub.",
+          "url": "https://github.com/education/teachers",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The benefit uses a personal GitHub account and continuing verified educator status. Teachers are not eligible for Student Developer Pack partner offers; third-party Toolbox resources retain separate accounts and terms.",
+          "url": "https://github.com/education/teachers/toolbox",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is product and teaching-resource access, not a degree, certificate, academic credit, model API quota, GPU, general cloud grant, assigned mentor, guaranteed support, internship or employment outcome.",
+          "url": "https://github.com/education/teachers",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "No final teacher-application cutoff is published. GitHub verifies current affiliation, and free Copilot eligibility is checked periodically; recheck benefits before planning a course or renewal.",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "No complete teacher-program country list is published. GitHub availability, school verification, trade controls, sanctions, partner terms and local law can limit access; Global is not assumed.",
+          "url": "https://github.com/education/teachers",
+          "checked": "2026-11-11"
+        }
+      ],
+      "sharesDomainWith": "map-only:github-education-for-schools",
+      "track": "classroom-tool-plans",
+      "landmark": "Verified teachers get GitHub Team at no cost, with Copilot Pro re-checked periodically; approval needs a school email.",
+      "recommendedFor": "Teachers running a coding class on GitHub who can verify a school affiliation",
+      "landmarkReviewed": "2026-09-24"
+    },
+    {
+      "kind": "map-only",
+      "id": "hugging-face-classrooms",
+      "name": "Hugging Face Classrooms",
+      "homepage": "https://huggingface.co/classrooms",
+      "summary": "Hosted classroom spaces where a teacher and their students share datasets, models and demos on the Hub.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://huggingface.co/classrooms",
+        "checked": "2026-08-08"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "devops-deployment",
+        "data-and-sql",
+        "career-and-community"
+      ],
+      "access": {
+        "region": "Global.",
+        "account": "free",
+        "audience": [
+          "students",
+          "educators"
+        ],
+        "url": "https://huggingface.co/classrooms",
+        "checked": "2026-08-08"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Teachers and students with Hugging Face accounts. The public page states no institutional verification or competitive application beyond creating the classroom workspace.",
+          "url": "https://huggingface.co/classrooms",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "region",
+          "value": "Global.",
+          "url": "https://huggingface.co/classrooms",
+          "checked": "2026-08-08"
+        }
+      ],
+      "track": "classroom-tool-plans"
+    },
+    {
+      "kind": "map-only",
+      "id": "khanmigo-for-teachers",
+      "name": "Khanmigo for Teachers",
+      "homepage": "https://www.khanmigo.ai/teachers",
+      "summary": "Khan Academy's AI assistant for teachers, generating lesson plans, rubrics and progress summaries at no cost.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://www.khanmigo.ai/teachers",
+        "checked": "2026-08-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "programming-foundations",
+        "career-and-community"
+      ],
+      "access": {
+        "region": "44 listed countries and territories.",
+        "account": "free",
+        "audience": [
+          "educators"
+        ],
+        "url": "https://www.khanmigo.ai/teachers",
+        "checked": "2026-08-01"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Educators aged 18 or older living in one of 44 listed countries or territories; English-language interface. Learner access is separate and restricted to under-18s via a parent or a partnered school district.",
+          "url": "https://www.khanmigo.ai/teachers",
+          "checked": "2026-08-01"
+        },
+        {
+          "kind": "region",
+          "value": "44 listed countries and territories.",
+          "url": "https://www.khanmigo.ai/teachers",
+          "checked": "2026-08-01"
+        }
+      ],
+      "track": "classroom-tool-plans"
+    },
+    {
+      "kind": "map-only",
+      "id": "mongodb-for-educators",
+      "name": "MongoDB for Educators",
+      "homepage": "https://www.mongodb.com/academia",
+      "summary": "Verified educator program with $500 in Atlas credits, modular curriculum, educator community and a certification voucher after a qualifying learning path.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://www.mongodb.com/academia",
+        "checked": "2026-08-10"
+      },
+      "topics": [
+        "data-and-sql",
+        "career-and-community"
+      ],
+      "sharesDomainWith": [
+        "map-only:mongodb-for-startups",
+        "map-only:mongodb-student-pack",
+        "/docs/opportunities/fellowships-mentorships/mongodb-phd-fellowship"
+      ],
+      "deployment": "hosted",
+      "inferenceLocation": "n/a",
+      "lifecycle": "open",
+      "lifecycleNote": "Applications are standing. Codes must be applied within 90 days and credits used within 12 months after redemption; certification vouchers require completion of a qualifying MongoDB University learning path.",
+      "links": {
+        "community": "https://www.mongodb.com/community/forums/",
+        "privacy": "https://www.mongodb.com/legal/privacy/privacy-policy"
+      },
+      "linksChecked": "2026-08-10",
+      "access": {
+        "region": "Educators outside the United States may apply. US, Spain and UK have instant-verification support for traditional institutions; applicants elsewhere are manually reviewed.",
+        "account": "application",
+        "audience": [
+          "educators",
+          "researchers"
+        ],
+        "url": "https://www.mongodb.com/academia",
+        "checked": "2026-08-10"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Educators, faculty or researchers at accredited schools and institutions, plus bootcamp instructors, with a verifiable school email or affiliation documents. Students and self-directed learners are excluded.",
+          "url": "https://www.mongodb.com/academia",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "US, Spain and UK traditional-institution educators use SheerID; other countries and bootcamp instructors receive manual review. Non-instant reviews normally take 5–7 days.",
+          "url": "https://www.mongodb.com/academia",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "$500 in Atlas credits, educator curriculum and community, plus a free certification voucher after completing the MongoDB Developer or DBA learning path.",
+          "url": "https://www.mongodb.com/academia",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Applicants provide institution, status, country, course and syllabus details; manual applicants also provide a staff, faculty or scholar profile proving educator affiliation.",
+          "url": "https://www.mongodb.com/academia",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "The promotional code can be redeemed once to one Atlas organization. Paid Atlas usage beyond or outside credits follows organization billing; the voucher has separate exam terms.",
+          "url": "https://www.mongodb.com/academia",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Apply the Atlas code within 90 days of issue and use the credits within 12 months after applying it. MongoDB emails a qualifying certification voucher 2–3 days after path completion.",
+          "url": "https://www.mongodb.com/academia",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Educators outside the United States may apply. US, Spain and UK have instant-verification support for traditional institutions; applicants elsewhere are manually reviewed.",
+          "url": "https://www.mongodb.com/academia",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "classroom-tool-plans"
+    },
+    {
+      "kind": "map-only",
+      "id": "jetbrains-teacher-pack",
+      "name": "JetBrains Teacher Pack",
+      "homepage": "https://www.jetbrains.com/academy/teacher-pack/",
+      "summary": "Free one-year proprietary tool packs for verified educators and accredited classrooms, combining JetBrains IDEs, course authoring and selected team tools.",
+      "cost": "free",
+      "added": "2026-08-10",
+      "costEvidence": {
+        "url": "https://www.jetbrains.com/academy/teacher-pack/",
+        "checked": "2026-11-11"
+      },
+      "sharesDomainWith": [
+        "/docs/opportunities/students/jetbrains-student-pack",
+        "/docs/tools/editors/jetbrains-ai",
+        "map-only:jetbrains-course-creators-program",
+        "map-only:jetbrains-internships",
+        "map-only:jetbrains-non-commercial-ide-licences",
+        "map-only:jetbrains-open-source-development-licence",
+        "map-only:junie",
+        "map-only:jetbrains-academy"
+      ],
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "n/a",
+      "lifecycle": "check",
+      "lifecycleNote": "Standing one-year program; the landing-page renewal reminder and educational agreements’ written-request wording should be rechecked before expiry.",
+      "lifecycleEvidence": {
+        "url": "https://www.jetbrains.com/academy/teacher-pack/",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://www.jetbrains.com/help/classroom-licenses/intro.html",
+        "privacy": "https://www.jetbrains.com/legal/docs/terms/product_data_collection/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "programming-foundations",
+        "software-engineering-practice",
+        "career-and-community"
+      ],
+      "skills": [
+        "studying-with-ai",
+        "collaborating-with-ai-and-humans"
+      ],
+      "access": {
+        "region": "No exhaustive country list is published; institution recognition, sanctions and export rules control access.",
+        "account": "application",
+        "audience": [
+          "educators",
+          "organisations"
+        ],
+        "url": "https://www.jetbrains.com/academy/teacher-pack/",
+        "checked": "2026-11-11"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Verified educators or IT staff and accredited institutions. Individual route expects an educational program longer than one year; short courses use a separate provider route.",
+          "url": "https://www.jetbrains.com/academy/teacher-pack/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Individual and classroom forms require a JetBrains Account and educator/institution proof such as official documents, institutional email or accepted status evidence.",
+          "url": "https://www.jetbrains.com/academy/teacher-pack/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Both packs include all JetBrains IDEs and in-IDE course creation; other tools on request. The classroom pack adds central license management, network or cloud deployment, LMS integration, per-course AI control with your own provider (BYOK) and remote dev environments.",
+          "url": "https://www.jetbrains.com/academy/teacher-pack/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Individual licences are assigned to the educator; classroom licences use supported distribution. Account/internet validation and each product’s terms remain required.",
+          "url": "https://www.jetbrains.com/help/classroom-licenses/intro.html",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "Use is limited to classroom instruction or personal non-commercial education, not internal institutional development or unrelated commercial projects; products remain proprietary.",
+          "url": "https://www.jetbrains.com/legal/docs/toolbox/license_educational/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "Licences last one year with no perpetual fallback. Renewal wording differs between the landing page and agreements, so reapply/request renewal before expiry and verify current steps.",
+          "url": "https://www.jetbrains.com/legal/docs/toolbox/license_educational/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "Institution recognition, proof, age/legal-capacity, service availability and EU/US sanctions/export rules control access; no exhaustive country matrix is published.",
+          "url": "https://www.jetbrains.com/legal/docs/toolbox/license_classroom/",
+          "checked": "2026-11-11"
+        }
+      ],
+      "track": "classroom-tool-plans"
+    },
+    {
+      "kind": "map-only",
+      "id": "gemini-for-education",
+      "name": "Gemini for Education",
+      "homepage": "https://edu.google.com/ai/gemini-for-education/",
+      "summary": "No-cost, admin-managed Gemini Core Service for qualifying Workspace for Education institutions, with all-age standard access and separate paid 18+ upgrades.",
+      "cost": "free",
+      "added": "2026-07-31",
+      "costEvidence": {
+        "url": "https://edu.google.com/ai/gemini-for-education/",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "links": {
+        "documentation": "https://support.google.com/gemini/answer/14620100?co=DASHER._Family%3DEducation&hl=en",
+        "pricing": "https://edu.google.com/workspace-for-education/editions/education-fundamentals/",
+        "privacy": "https://support.google.com/a/answer/14130944?co=DASHER._Family%3DEducation&hl=en-GB"
+      },
+      "linksChecked": "2026-08-10",
+      "sharesDomainWith": [
+        "/docs/opportunities/fellowships-mentorships/google-higher-ed-faculty-ai-fellowship",
+        "map-only:google-for-education-gemini-certifications"
+      ],
+      "topics": [
+        "machine-learning",
+        "ai-safety-security",
+        "career-and-community"
+      ],
+      "access": {
+        "region": "More than 230 countries and territories, subject to local rules and institutional eligibility.",
+        "account": "application",
+        "audience": [
+          "organisations"
+        ],
+        "url": "https://support.google.com/a/answer/134628?hl=en",
+        "checked": "2026-08-10"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "School-issued access needs a qualifying Workspace for Education domain and admin enablement. Google requires a government-recognized, accredited K-12 or higher-ed school delivering instruction. Standard Gemini is all-age; selected features and Google AI Pro require 18+.",
+          "url": "https://support.google.com/a/answer/134628?hl=en",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "An institution signs up for Education Fundamentals, can enable only the standalone Gemini app even while using another productivity suite, and controls access by organizational unit or group. Individuals cannot self-enroll a school-issued account or assign their own paid licence.",
+          "url": "https://edu.google.com/ai/gemini-for-education/",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Standard access provides Pro, Thinking and Fast modes, a 32K context window, limited Deep Research, Audio Overviews, Workspace connections, Canvas and Gems. School chats/files are not human-reviewed or used to improve generative AI models; no API key or Cloud credit is included.",
+          "url": "https://support.google.com/gemini/answer/14620100?co=DASHER._Family%3DEducation&hl=en",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Requires a supported school account, web or mobile access and admin permission. Under-18 users get extra safeguards and AI-literacy onboarding; some connected apps and features remain 18+, English-only or separately controlled, and work/school mobile accounts have limits.",
+          "url": "https://support.google.com/gemini/answer/14620100?co=DASHER._Family%3DEducation&hl=en",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing Core Service with no enrollment or end-user completion deadline. All-age Education access rolled out in June 2025; model names, feature availability, limits and capacity priority continue to change, so the current education-specific Help table is controlling.",
+          "url": "https://workspaceupdates.googleblog.com/2025/06/the-gemini-app-is-now-available-for-all-google-workspace-for-education-users.html",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Web access currently spans more than 70 languages and 230 countries and territories, subject to local rules and institutional eligibility. Mobile, feature and rollout coverage can differ; localized education pages do not prove language parity.",
+          "url": "https://support.google.com/gemini/answer/13575153?hl=en",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "There is no learner course or completion requirement, and the app awards no credential. Separate Educator Series sessions can issue micro-credentials, while separate free Gemini certification exams issue three-year certificates or badges.",
+          "url": "https://edu.google.com/learning-center/certifications/",
+          "checked": "2026-08-10"
+        }
+      ],
+      "track": "school-and-institution-programmes"
+    },
+    {
+      "kind": "map-only",
+      "id": "github-education-for-schools",
+      "name": "GitHub Campus Program for schools",
+      "homepage": "https://github.com/education/schools",
+      "summary": "No-cost annual GitHub Enterprise Cloud and Server program for eligible teaching institutions adopting GitHub across technical and academic departments.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://docs.github.com/en/education/about-github-education/use-github-at-your-educational-institution/about-github-campus-program",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "The institutional application is standing. Each licence lasts one year and automatically renews while the school remains compliant; GitHub may change benefits and agreement terms.",
+      "links": {
+        "documentation": "https://docs.github.com/en/education/about-github-education/use-github-at-your-educational-institution/about-github-campus-program",
+        "pricing": "https://docs.github.com/en/site-policy/github-terms/github-educational-use-agreement",
+        "privacy": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "devops-deployment",
+        "career-and-community",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "git-and-version-control",
+        "dependency-and-supply-chain-safety"
+      ],
+      "access": {
+        "region": "No complete country list is published; institutional eligibility, trade controls and sanctions apply.",
+        "account": "application",
+        "audience": [
+          "organisations"
+        ],
+        "url": "https://docs.github.com/en/education/about-github-education/use-github-at-your-educational-institution/about-github-campus-program",
+        "checked": "2026-08-10"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "A teaching-focused institution must be accredited, grant degrees, diplomas or certificates, offer GitHub across technical and academic departments and apply through an authorized school employee.",
+          "url": "https://docs.github.com/en/education/about-github-education/use-github-at-your-educational-institution/about-github-campus-program",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "The school appoints one designated administrator, submits the institution application and agreement, identifies eligible organizations and supports qualified users. Individual students cannot activate the campus licence directly.",
+          "url": "https://github.com/education/schools",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Eligible departments receive GitHub Enterprise Cloud and Server plus 50,000 monthly Actions minutes and 50 GB Packages storage. The benefit is institution-managed and free while compliant.",
+          "url": "https://docs.github.com/en/education/about-github-education/use-github-at-your-educational-institution/about-github-campus-program",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The school must maintain qualified-user access, remove former or misusing users, support their accounts and provide communications channels. Enterprise Support, Advanced Security, EMU and Copilot Business are excluded from self-serve benefits.",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-educational-use-agreement",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Use is limited to non-commercial academic purposes. The school may not resell or charge users, must share approved logo material for the campaign and receives no default qualified-user support obligation from GitHub.",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-educational-use-agreement",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "No final application cutoff is published. The licence term is one year and automatically renews annually while compliant; GitHub can change benefits or terminate under the governing agreement.",
+          "url": "https://docs.github.com/en/education/about-github-education/use-github-at-your-educational-institution/about-github-campus-program",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "The public pages do not publish a complete country list. Institutional eligibility, GitHub account availability, trade controls, sanctions, local law and agreement review still apply; broad Global is not assumed.",
+          "url": "https://github.com/education/schools",
+          "checked": "2026-08-10"
+        }
+      ],
+      "sharesDomainWith": "map-only:github-education-for-teachers",
+      "track": "school-and-institution-programmes"
+    },
+    {
+      "kind": "map-only",
+      "id": "gitlab-for-education-program",
+      "name": "GitLab for Education Program",
+      "homepage": "https://about.gitlab.com/solutions/education/",
+      "summary": "One-year GitLab Ultimate licences with unlimited institutional seats and 50,000 monthly CI minutes for eligible teaching and non-commercial research.",
+      "cost": "free",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://about.gitlab.com/solutions/education/join/",
+        "checked": "2026-11-11"
+      },
+      "lifecycle": "check",
+      "lifecycleNote": "The program accepts applications on a standing basis, but each complimentary licence lasts one year and requires annual employment verification and GitLab reacceptance. Eligibility, benefits and renewal requirements can change.",
+      "lifecycleEvidence": {
+        "url": "https://about.gitlab.com/solutions/education/join/",
+        "checked": "2026-11-11"
+      },
+      "links": {
+        "documentation": "https://docs.gitlab.com/subscriptions/community_programs/",
+        "pricing": "https://about.gitlab.com/solutions/education/join/",
+        "privacy": "https://about.gitlab.com/privacy/"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "devops-deployment",
+        "ai-assisted-coding",
+        "career-and-community"
+      ],
+      "access": {
+        "region": "Worldwide for qualifying institutions, except China, where GitLab directs applicants to JiHu.",
+        "account": "application",
+        "audience": [
+          "organisations"
+        ],
+        "url": "https://about.gitlab.com/solutions/education/join/",
+        "checked": "2026-11-11"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The institution must be accredited or officially recognized, primarily teach enrolled learners, actively grant recognized credentials and be nonprofit. A full-time faculty or staff member applies with its institutional email; licences are not issued directly to students.",
+          "url": "https://about.gitlab.com/solutions/education/join/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "application",
+          "value": "Apply through the GitLab Customer Portal and verify institutional employment through Proxi.id. The subscription is institution-owned; the same portal owner normally renews, or ownership must first be transferred or changed through the documented support route.",
+          "url": "https://about.gitlab.com/solutions/education/join/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "benefit",
+          "value": "Accepted institutions receive one year of GitLab Ultimate with unlimited seats on SaaS or self-managed, 50,000 monthly CI compute minutes, AI Chat and Code Suggestions, and community help. Paid support, extra minutes, AI usage credits and other add-ons are separate.",
+          "url": "https://handbook.gitlab.com/handbook/marketing/developer-relations/programs/education-program/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Use is limited to institutional instruction, learning or training and non-commercial academic research. It cannot run campus administration or IT, serve third parties, generate commercial results or revenue, or give graduates a personal continuing entitlement.",
+          "url": "https://handbook.gitlab.com/handbook/legal/education-agreement/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "commitment",
+          "value": "The Education agreement grants a limited, revocable, non-transferable institutional right and no contractual support. Ultimate is not wholly open source: CE components use MIT while Enterprise Edition features use GitLab's restrictive EE licence.",
+          "url": "https://handbook.gitlab.com/handbook/legal/education-agreement/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "deadline",
+          "value": "No fixed application deadline is published. Each licence lasts one year; renewal requires employment verification and GitLab reacceptance. Program requirements may change, and loss of eligibility or agreement compliance can end participation under the notice terms.",
+          "url": "https://about.gitlab.com/solutions/education/join/",
+          "checked": "2026-11-11"
+        },
+        {
+          "kind": "region",
+          "value": "The program is worldwide for qualifying institutions except that GitLab Inc. does not issue licences in China and directs applicants to JiHu. Institutions enrolling learners under 13 cannot use GitLab SaaS through the program but may request self-managed licences.",
+          "url": "https://about.gitlab.com/solutions/education/join/",
+          "checked": "2026-11-11"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:gitlab-duo",
+        "map-only:gitlab-for-open-source-program"
+      ],
+      "track": "school-and-institution-programmes"
+    },
+    {
+      "kind": "map-only",
+      "id": "arm-academic-access",
+      "name": "Arm Academic Access",
+      "homepage": "https://www.arm.com/resources/research/enablement/academic-access",
+      "summary": "Global institutional program giving academia no-cost Arm IP, tools, models and training for non-commercial AI, systems and silicon research.",
+      "cost": "free",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://www.arm.com/resources/research/enablement/academic-access",
+        "checked": "2026-08-15"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "machine-learning",
+        "model-customization",
+        "programming-foundations"
+      ],
+      "access": {
+        "region": "Global, subject to export controls, sanctions and technology-access restrictions.",
+        "account": "application",
+        "audience": [
+          "researchers",
+          "organisations"
+        ],
+        "url": "https://www.arm.com/resources/research/enablement/academic-access",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Accredited universities, higher-education institutions and eligible research organizations conducting non-commercial research or education may join.",
+          "url": "https://www.arm.com/resources/research/enablement/academic-access",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "application",
+          "value": "The institution completes an application, signs a standard membership agreement and nominates administrators for researchers, faculty and postgraduate students.",
+          "url": "https://www.arm.com/resources/research/enablement/academic-access",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "benefit",
+          "value": "Members receive no-cost commercial-grade Arm IP, software, tools, models and training for work including TinyML, edge AI, robotics and AI accelerators.",
+          "url": "https://www.arm.com/resources/research/enablement/academic-access",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "commitment",
+          "value": "Use is non-commercial. Eligible experimental silicon projects can manufacture up to 1,000 units after a manufacturing agreement.",
+          "url": "https://www.arm.com/resources/research/enablement/academic-access",
+          "checked": "2026-08-15"
+        },
+        {
+          "kind": "region",
+          "value": "Available globally, subject to Arm eligibility, export-control laws, sanctions and technology-access restrictions.",
+          "url": "https://www.arm.com/resources/research/enablement/academic-access",
+          "checked": "2026-08-15"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:arm-university-program-education-kits",
+        "map-only:arm-learn-the-architecture-guides",
+        "map-only:arm-systemready-compliance-program"
+      ],
+      "track": "school-and-institution-programmes"
+    },
+    {
+      "kind": "map-only",
+      "id": "hostinger-educational-partnership-program",
+      "name": "Hostinger Educational Partnership Program",
+      "homepage": "https://www.hostinger.com/educational-partnership",
+      "summary": "Program for educators, course creators and institutions, with Hostinger teaching materials, partner support, student discounts and commissions.",
+      "cost": "free",
+      "added": "2026-08-12",
+      "costEvidence": {
+        "url": "https://www.hostinger.com/educational-partnership",
+        "checked": "2026-08-12"
+      },
+      "links": {
+        "privacy": "https://www.hostinger.com/legal/privacy-policy"
+      },
+      "linksChecked": "2026-08-12",
+      "topics": [
+        "career-and-community",
+        "web-development",
+        "ai-assisted-coding"
+      ],
+      "lifecycle": "open",
+      "skills": [
+        "studying-with-ai",
+        "collaborating-with-ai-and-humans"
+      ],
+      "sharesDomainWith": [
+        "map-only:hostinger-horizons"
+      ],
+      "access": {
+        "region": "The program has localized pages, but acceptance and product availability can vary by market.",
+        "account": "application",
+        "audience": [
+          "educators",
+          "organisations"
+        ],
+        "url": "https://www.hostinger.com/educational-partnership",
+        "checked": "2026-08-12"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Educators, online course creators and educational institutions can apply; approval is reviewed rather than automatic.",
+          "url": "https://www.hostinger.com/educational-partnership",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "application",
+          "value": "Submit the partnership form with educator or institution details and await Hostinger review and onboarding.",
+          "url": "https://www.hostinger.com/educational-partnership",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "benefit",
+          "value": "Approved partners receive product materials, a dashboard, support and student-facing discounts across eligible Hostinger products.",
+          "url": "https://www.hostinger.com/educational-partnership",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "commitment",
+          "value": "No application fee is published, but downstream hosting and Horizons access are discounted commercial products rather than universal free service.",
+          "url": "https://www.hostinger.com/educational-partnership",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Partners must teach or reach learners and comply with program, brand and referral terms.",
+          "url": "https://www.hostinger.com/educational-partnership",
+          "checked": "2026-08-12"
+        },
+        {
+          "kind": "region",
+          "value": "The program has localized pages, but acceptance and product availability can vary by market.",
+          "url": "https://www.hostinger.com/educational-partnership",
+          "checked": "2026-08-12"
+        }
+      ],
+      "track": "school-and-institution-programmes"
+    },
+    {
+      "kind": "map-only",
+      "id": "microsoft-learn-for-educators-msle",
+      "name": "Microsoft Learn for Educators (MSLE)",
+      "homepage": "https://learn.microsoft.com/en-us/training/educator-center/programs/msle/overview",
+      "summary": "Verified-educator program for Microsoft courseware, teaching labs, training, community support and conditional exam vouchers.",
+      "cost": "free-tier",
+      "added": "2026-08-01",
+      "costEvidence": {
+        "url": "https://learn.microsoft.com/en-us/training/educator-center/programs/msle/overview",
+        "checked": "2026-08-10"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "Individual educator signup and institution nomination are standing, subject to school-domain and accreditation verification.",
+      "links": {
+        "documentation": "https://learn.microsoft.com/en-us/training/educator-center/programs/msle/programguide",
+        "privacy": "https://www.microsoft.com/en-us/privacy/privacystatement",
+        "community": "https://learn.microsoft.com/en-us/training/educator-center/programs/msle/faq"
+      },
+      "linksChecked": "2026-08-10",
+      "topics": [
+        "machine-learning",
+        "ai-safety-security",
+        "career-and-community"
+      ],
+      "skills": [
+        "studying-with-ai",
+        "collaborating-with-ai-and-humans",
+        "designing-ai-boundaries"
+      ],
+      "access": {
+        "region": "Country is collected at sign-up; no complete availability list is published.",
+        "account": "application",
+        "audience": [
+          "educators"
+        ],
+        "url": "https://learn.microsoft.com/en-us/training/educator-center/programs/msle/overview",
+        "checked": "2026-08-10"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Higher-education faculty at accredited degree, diploma, certificate or continuing-education programs, plus secondary educators with a STEM-focused curriculum.",
+          "url": "https://learn.microsoft.com/en-us/training/educator-center/programs/msle/overview",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "application",
+          "value": "Create or use a personal Microsoft account, create an MSLE profile, verify the school email within five days, select country/language and accept the program terms.",
+          "url": "https://learn.microsoft.com/en-us/training/educator-center/programs/msle/program-instructions",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "benefit",
+          "value": "Official curriculum, training and community are free; institution labs are free, individual labs discounted, Fundamentals vouchers discounted and advanced educator vouchers free for taught courses.",
+          "url": "https://learn.microsoft.com/en-us/training/educator-center/programs/msle/overview",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "An institution email and academic affiliation are verified. The institution option adds accreditation, Program Advisor, courseware, survey and testing-center duties.",
+          "url": "https://learn.microsoft.com/en-us/training/educator-center/programs/msle/programguide",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "commitment",
+          "value": "Vouchers are nontransferable and tied to relevant taught courses. Student exams, academic credit, employment, unrestricted Azure use and a universal certificate are not included.",
+          "url": "https://learn.microsoft.com/en-us/training/educator-center/programs/msle/programguide",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "deadline",
+          "value": "No final program cutoff is published. Verification links, vouchers, labs, course inventory and institution acceptance retain their own windows and availability.",
+          "url": "https://learn.microsoft.com/en-us/training/educator-center/programs/msle/faq",
+          "checked": "2026-08-10"
+        },
+        {
+          "kind": "region",
+          "value": "Country is collected during signup, but no exhaustive public availability list is published; school verification, service, export and local-law limits still apply.",
+          "url": "https://learn.microsoft.com/en-us/training/educator-center/programs/msle/program-instructions",
+          "checked": "2026-08-10"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/learn/courses/career-and-regional/microsoft-learn-localized-editions",
+        "map-only:accessibility-fundamentals-microsoft-learn",
+        "map-only:azure-ai-content-safety",
+        "map-only:microsoft-agent-framework",
+        "map-only:microsoft-certification-practice-assessments",
+        "map-only:microsoft-qna",
+        "map-only:wsl",
+        "map-only:microsoft-learn-mcp-server",
+        "map-only:microsoft-learn-github-copilot-fundamentals",
+        "map-only:microsoft-learn-code-maintenance-copilot-agent",
+        "map-only:microsoft-learn-agentic-programming-tools",
+        "map-only:github-copilot-certification-gh-300",
+        "map-only:microsoft-learn-build-with-playwright",
+        "map-only:microsoft-learn-pull-requests-on-github",
+        "map-only:microsoft-learn-testing-with-pytest",
+        "map-only:microsoft-learn-develop-ai-agents-azure",
+        "map-only:microsoft-learn-introduction-to-mcp-server",
+        "map-only:microsoft-learn-get-started-ai-assisted-development"
+      ],
+      "track": "educator-training-and-roles"
+    },
+    {
+      "kind": "map-only",
+      "id": "nvidia-dli-university-ambassador-program",
+      "name": "NVIDIA DLI University Ambassador Program",
+      "homepage": "https://www.nvidia.com/en-us/training/educator-programs/university-ambassador-program/",
+      "summary": "Invited academic-educator program providing instructor certification and materials to deliver AI workshops to university communities.",
+      "cost": "free",
+      "added": "2026-08-15",
+      "costEvidence": {
+        "url": "https://www.nvidia.com/en-us/training/educator-programs/university-ambassador-program/",
+        "checked": "2026-08-27"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "machine-learning",
+        "ai-agents",
+        "career-and-community"
+      ],
+      "access": {
+        "region": "A local NVIDIA representative must sponsor the applicant; no finite participating-country list is published.",
+        "account": "application",
+        "audience": [
+          "educators"
+        ],
+        "url": "https://www.nvidia.com/en-us/training/educator-programs/university-ambassador-program/",
+        "checked": "2026-08-15"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Applicants must be educators or trainers employed by an academic institution, be invited by a local NVIDIA representative and qualify for at least one DLI workshop.",
+          "url": "https://www.nvidia.com/en-us/training/educator-programs/university-ambassador-program/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Join the free NVIDIA Developer Program, contact a local NVIDIA representative for sponsorship, then complete workshop-specific instructor evaluations.",
+          "url": "https://www.nvidia.com/en-us/training/educator-programs/university-ambassador-program/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "benefit",
+          "value": "The program provides free instructor certification, workshop materials and event assets, early teaching-kit access and free self-paced DLI courses for students in the ambassador’s class.",
+          "url": "https://www.nvidia.com/en-us/training/educator-programs/university-ambassador-program/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "commitment",
+          "value": "This is not open self-enrollment: approval and certification are required. DLI instructor qualifications call for faculty or full-time lecturers able to teach at least two workshops each year.",
+          "url": "https://www.nvidia.com/en-us/learn/certified-instructor-program/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "region",
+          "value": "Participation depends on local NVIDIA sponsorship and workshop availability; the program page does not publish a finite country list.",
+          "url": "https://www.nvidia.com/en-us/training/educator-programs/university-ambassador-program/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:nvidia-nemotron",
+        "map-only:nvidia-teaching-kits",
+        "map-only:nvidia-connect",
+        "map-only:nvidia-inception",
+        "/docs/learn/courses/ai-and-ml/nvidia-deep-learning-institute"
+      ],
+      "track": "educator-training-and-roles"
+    },
+    {
+      "kind": "map-only",
+      "id": "manning-academic-evaluation-copies",
+      "name": "Manning Academic Evaluation Copies",
+      "homepage": "https://www.manning.com/academic",
+      "summary": "Approval-based no-charge ebook evaluation copies for North American educators, plus complimentary print desk copies after formal course adoption.",
+      "cost": "free",
+      "added": "2026-08-06",
+      "costEvidence": {
+        "url": "https://www.manning.com/academic",
+        "checked": "2026-08-27"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "career-and-community",
+        "programming-foundations"
+      ],
+      "access": {
+        "region": "Educators teaching in North America; the programme is not offered worldwide.",
+        "account": "application",
+        "audience": [
+          "educators"
+        ],
+        "url": "https://www.manning.com/academic",
+        "checked": "2026-08-27"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Educators teaching in North America may request up to two evaluation titles per course and semester; desk copies require formal adoption of the title.",
+          "url": "https://www.manning.com/academic",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "Create an account and submit the evaluation form with course details, institutional email and a verifiable staff or department page; review normally takes two to four business days.",
+          "url": "https://www.manning.com/academic",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "benefit",
+          "value": "Up to two downloadable ebook evaluation titles per course and semester; after formal adoption, up to two complimentary print desk copies, subject to approval.",
+          "url": "https://www.manning.com/academic",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "region",
+          "value": "North America; the current page does not extend the request program worldwide.",
+          "url": "https://www.manning.com/academic",
+          "checked": "2026-08-27"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:build-a-large-language-model-from-scratch",
+        "map-only:learn-ai-assisted-python-programming",
+        "map-only:manning-publications",
+        "map-only:test-yourself-build-a-large-language-model-from-scratch",
+        "map-only:manning-manuscript-reviewers"
+      ],
+      "track": "educator-training-and-roles"
+    },
+    {
+      "kind": "map-only",
+      "id": "google-ai-for-education-accelerator",
+      "name": "Google AI for Education Accelerator",
+      "homepage": "https://grow.google/certificates-academic-institutions/",
+      "summary": "No-cost U.S. institution programme providing Career Certificates, AI courses, education AI tools, implementation support, and a peer network.",
+      "cost": "free",
+      "added": "2026-08-06",
+      "costEvidence": {
+        "url": "https://grow.google/eduapply/",
+        "checked": "2026-08-27"
+      },
+      "topics": [
+        "career-and-community",
+        "machine-learning"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "U.S.-based, government-recognized and accredited nonprofit higher-education institutions or public higher-education systems with an active website.",
+          "url": "https://grow.google/eduapply/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "application",
+          "value": "A member with authority to apply for the institution submits the live form and commits the institution to use Career Certificates, AI Essentials and/or Gemini education accounts.",
+          "url": "https://grow.google/eduapply/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "benefit",
+          "value": "No-cost Career Certificate and AI-course licenses for students, faculty and staff; Gemini and NotebookLM through Education Fundamentals; onboarding, playbooks, webinars and a peer network.",
+          "url": "https://grow.google/certificates-academic-institutions/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "deadline",
+          "value": "Standing application; no closing date is stated on the overview or live application form.",
+          "url": "https://grow.google/eduapply/",
+          "checked": "2026-08-27"
+        },
+        {
+          "kind": "region",
+          "value": "United States only.",
+          "url": "https://grow.google/eduapply/",
+          "checked": "2026-08-27"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:google-ai-essentials",
+        "map-only:google-career-certificates",
+        "map-only:google-generative-ai-for-educators-with-gemini",
+        "map-only:google-ai-for-app-building"
+      ],
+      "track": "school-and-institution-programmes",
+      "access": {
+        "region": "U.S.-based, government-recognized, accredited not-for-profit higher-education institutions and public higher-education systems with an active website; the applicant must belong to the institution.",
+        "countries": [
+          "United States"
+        ],
+        "account": "application",
+        "url": "https://grow.google/certificates-academic-institutions/",
+        "checked": "2026-09-24"
+      },
+      "lifecycle": "open"
+    },
+    {
+      "kind": "map-only",
+      "id": "geeksforgeeks-campus-training-program",
+      "name": "GeeksforGeeks Campus Training Program",
+      "homepage": "https://www.geeksforgeeks.org/campus-training-program/",
+      "summary": "Institution-purchased placement training with customized coding curriculum, live experts, projects, assessments, support, hiring assistance and certification.",
+      "cost": "unknown",
+      "costNote": "The page describes institution-tailored ‘affordable’ pricing but publishes no amount, quote range, subsidy or contract terms. Only a placement department or faculty member can submit the inquiry.",
+      "added": "2026-08-08",
+      "costEvidence": {
+        "url": "https://www.geeksforgeeks.org/campus-training-program/",
+        "checked": "2026-08-08"
+      },
+      "topics": [
+        "programming-foundations",
+        "career-and-community"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Students in semesters three through seven who target software-developer roles may participate through a college. The public inquiry form is expressly limited to the institution's training and placement department or faculty.",
+          "url": "https://www.geeksforgeeks.org/campus-training-program/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "application",
+          "value": "An authorized college representative submits the contact form with name, email, mobile, designation and institute. GeeksforGeeks follows up to establish curriculum, pricing, delivery and institutional terms; students cannot directly enroll from this page.",
+          "url": "https://www.geeksforgeeks.org/campus-training-program/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "benefit",
+          "value": "Live classes from industry experts, around-the-clock TA doubt support, LMS practice and quizzes, hands-on projects, coding contests, performance tracking, resume and interview workshops, placement assistance, a key account manager and completion certification.",
+          "url": "https://www.geeksforgeeks.org/campus-training-program/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "commitment",
+          "value": "Curriculum and duration are customized to the university or institution. Hiring assistance and the page's ‘Get a SDE Role’ journey language do not guarantee an interview, employer selection or placement.",
+          "url": "https://www.geeksforgeeks.org/campus-training-program/",
+          "checked": "2026-08-08"
+        },
+        {
+          "kind": "region",
+          "value": "Campus-delivered B2B programme aimed at colleges; the official page gives Indian contact details and partner institutions but publishes no exhaustive country or campus-availability list.",
+          "url": "https://www.geeksforgeeks.org/campus-training-program/",
+          "checked": "2026-08-08"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:geeksforgeeks",
+        "map-only:geeksforgeeks-campus-mantri",
+        "map-only:geeksforgeeks-connect",
+        "map-only:geeksforgeeks-contributors"
+      ],
+      "track": "school-and-institution-programmes"
+    },
+    {
+      "kind": "map-only",
+      "id": "moe-industry-university-collaborative-education",
+      "name": "教育部产学合作协同育人项目 (MOE Industry-University Collaborative Education Programme)",
+      "homepage": "https://cxhz.hep.com.cn/",
+      "summary": "Chinese Ministry of Education platform where companies fund university teachers' course reform, teacher training and lab projects, with rolling calls.",
+      "cost": "free",
+      "costNote": "Companies fund the projects; applying costs nothing, but the teacher's university must approve and sign.",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://jwc.jnu.edu.cn/2026/0327/c6765a852510/page.htm",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "Since June 2024 company guides are accepted at any time and published once approved, with no annual call notice; each university confirms its own projects (Jinan University selects in batches each year).",
+      "topics": [
+        "career-and-community"
+      ],
+      "track": "educator-training-and-roles",
+      "access": {
+        "region": "Teachers at universities in China, applying with their university's approval to guides posted by participating companies.",
+        "countries": [
+          "China"
+        ],
+        "account": "application",
+        "audience": [
+          "educators"
+        ],
+        "url": "https://jwc.jnu.edu.cn/2026/0327/c6765a852510/page.htm",
+        "checked": "2026-09-25"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Company funding per project of at least CNY 20,000 for teacher training, CNY 50,000 for curriculum and teaching-content reform or new engineering, and CNY 200,000 in software and hardware for practice bases; each company's guide sets the actual amount.",
+          "url": "https://jwc.jnu.edu.cn/2026/0327/c6765a852510/page.htm",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Register on cxhz.hep.com.cn, read the company project guides, agree the project with the company, get the application signed by your school and university, then upload it and sign a cooperation agreement.",
+          "url": "https://jwc.jnu.edu.cn/2026/0327/c6765a852510/page.htm",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Teachers at Chinese universities apply, and their university confirms which projects go ahead; Jinan University's 2026 notice, for example, allows each applicant three active projects and three applications a year.",
+          "url": "https://jwc.jnu.edu.cn/2026/0327/c6765a852510/page.htm",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "deadline",
+          "value": "Rolling: under the Ministry of Education's 2024 notice on adjusting the programme, projects are collected at any time and published as they are approved (随时征集、动态发布), so teachers may apply at any time.",
+          "url": "https://jwc.jnu.edu.cn/2026/0327/c6765a852510/page.htm",
+          "checked": "2026-11-11"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "google-cloud-teaching-credits",
+      "name": "Google Cloud teaching credits for faculty",
+      "homepage": "https://cloud.google.com/edu/faculty",
+      "summary": "Google Cloud credits for teaching: up to $100 per teaching staff member and $50 per student, requested by eligible faculty for a class.",
+      "cost": "free",
+      "added": "2026-09-25",
+      "costEvidence": {
+        "url": "https://cloud.google.com/edu/faculty",
+        "checked": "2026-09-25"
+      },
+      "lifecycle": "open",
+      "lifecycleNote": "No application window is published; faculty apply through the teaching-credits form.",
+      "topics": [
+        "devops-deployment",
+        "machine-learning"
+      ],
+      "track": "classroom-tool-plans",
+      "sharesDomainWith": [
+        "map-only:google-cloud-research-credits",
+        "map-only:google-for-startups-cloud",
+        "/docs/opportunities/cloud-compute/google-cloud-free-program"
+      ],
+      "access": {
+        "region": "Faculty teaching a course in one of the countries listed on the application form; students cannot apply but can ask their teacher to.",
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Bolivia",
+          "Brazil",
+          "Bulgaria",
+          "Cameroon",
+          "Canada",
+          "Chile",
+          "Colombia",
+          "Cyprus",
+          "Czech Republic",
+          "Denmark",
+          "Ecuador",
+          "Egypt",
+          "Estonia",
+          "Ethiopia",
+          "Finland",
+          "France",
+          "Germany",
+          "Ghana",
+          "Greece",
+          "Hong Kong",
+          "Hungary",
+          "India",
+          "Indonesia",
+          "Ireland",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Kenya",
+          "Kuwait",
+          "Latvia",
+          "Lithuania",
+          "Luxembourg",
+          "Macau",
+          "Malaysia",
+          "Malta",
+          "Mexico",
+          "Morocco",
+          "Namibia",
+          "Netherlands",
+          "New Zealand",
+          "Nigeria",
+          "Norway",
+          "Oman",
+          "Pakistan",
+          "Paraguay",
+          "Peru",
+          "Philippines",
+          "Poland",
+          "Portugal",
+          "Qatar",
+          "Romania",
+          "Rwanda",
+          "Saudi Arabia",
+          "Senegal",
+          "Singapore",
+          "Slovakia",
+          "South Africa",
+          "South Korea",
+          "Spain",
+          "Sweden",
+          "Switzerland",
+          "Taiwan",
+          "Thailand",
+          "Tunisia",
+          "Turkey",
+          "United Arab Emirates",
+          "United Kingdom",
+          "United States",
+          "Uruguay",
+          "Venezuela",
+          "Vietnam",
+          "Zimbabwe"
+        ],
+        "account": "application",
+        "audience": [
+          "educators"
+        ],
+        "url": "https://edu.google.com/programs/credits/teaching/",
+        "checked": "2026-09-25"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Up to $100 in Google Cloud credits per teaching staff member and up to $50 per student, plus the Career Launchpad programme for Google Cloud certificates.",
+          "url": "https://cloud.google.com/edu/faculty",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Faculty only, in the countries listed on the form; you give your faculty-directory profile and a course URL that shows you teach the course, ideally from a school email address.",
+          "url": "https://edu.google.com/programs/credits/teaching/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "commitment",
+          "value": "The course must start within a year of applying; credits can be redeemed until 16 weeks after the course start and last up to a year after it. One application covers up to three courses.",
+          "url": "https://edu.google.com/programs/credits/teaching/",
+          "checked": "2026-09-25"
+        },
+        {
+          "kind": "application",
+          "value": "Apply for teaching credits on the faculty page; only verified faculty approved for credits can join the Faculty Community, using a school-issued email address.",
+          "url": "https://cloud.google.com/edu/faculty",
+          "checked": "2026-09-25"
+        }
+      ]
+    },
+    {
+      "kind": "map-only",
+      "id": "anthropic-claude-for-teachers",
+      "name": "Claude for Teachers",
+      "homepage": "https://claude.com/solutions/teachers",
+      "summary": "A free year of Claude with Pro-level features, Claude Code and Cowork, for verified US K-12 educators, on their own or through their school or district.",
+      "cost": "free",
+      "costNote": "Free for a full year if you sign up by June 30, 2027; the pages do not say what it costs after that year.",
+      "added": "2026-10-16",
+      "costEvidence": {
+        "url": "https://claude.com/solutions/teachers",
+        "checked": "2026-10-16"
+      },
+      "lifecycle": "deadline",
+      "lifecycleDate": "2027-06-30",
+      "lifecycleNote": "Teachers, schools and districts that sign up by June 30, 2027, get a full year of free access. The pages do not say what the plan costs after that year or what later sign-ups get.",
+      "lifecycleEvidence": {
+        "url": "https://claude.com/solutions/teachers",
+        "checked": "2026-10-16"
+      },
+      "openness": "proprietary",
+      "links": {
+        "privacy": "https://support.claude.com/en/articles/15926041-claude-for-teachers-your-data-and-our-terms",
+        "documentation": "https://support.claude.com/en/articles/16559896-set-up-claude-for-teachers-for-your-school-or-district"
+      },
+      "linksChecked": "2026-10-16",
+      "topics": [
+        "ai-assisted-coding",
+        "career-and-community"
+      ],
+      "sharesDomainWith": [
+        "/docs/tools/terminal-agents/claude-code",
+        "map-only:anthropic-claude-for-nonprofits",
+        "map-only:anthropic-claude-for-open-source",
+        "map-only:anthropic-claude-for-startups",
+        "map-only:anthropic-claude-team-research-labs",
+        "map-only:claude-campus-program",
+        "map-only:claude-community-ambassadors"
+      ],
+      "access": {
+        "region": "United States only, for verified K-12 educators and for K-12 schools and districts.",
+        "countries": [
+          "United States"
+        ],
+        "account": "application",
+        "audience": [
+          "educators",
+          "organisations"
+        ],
+        "url": "https://support.claude.com/en/articles/15926041-claude-for-teachers-your-data-and-our-terms",
+        "checked": "2026-10-16"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Educators in US K-12 schools and districts, such as classroom teachers, instructional coaches, specialists, librarians, counselors and other certificated staff. Teachers verify with a school email, or a school or district sets up one organization for everyone. Not for students.",
+          "url": "https://support.claude.com/en/articles/15926041-claude-for-teachers-your-data-and-our-terms",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "application",
+          "value": "For the school or district route, an authorized administrator applies at claude.ai/k12districts with a school or district email and a document showing their role. Goodstack confirms the affiliation; only one application per email domain can be open at a time.",
+          "url": "https://support.claude.com/en/articles/16559896-set-up-claude-for-teachers-for-your-school-or-district",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "benefit",
+          "value": "Pro-level features with Claude Code and Claude Cowork, the Learning Commons connector for state standards, teaching skills for lesson planning and differentiation, and partner connectors such as MagicSchool and TeachFX. Anthropic does not train models on your inputs or outputs.",
+          "url": "https://support.claude.com/en/articles/15926041-claude-for-teachers-your-data-and-our-terms",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Educators only, in line with Claude's 18-and-over policy. Before using identifiable student information, a teacher needs authorization from the school or district.",
+          "url": "https://www.anthropic.com/news/claude-for-teachers",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "commitment",
+          "value": "Usage limits are higher than a standard free account's, in rolling five-hour and weekly windows; an individual account has no billing, usage credits or premium seats. A district's primary owner can use the Compliance API to read or delete members' chats, files and projects.",
+          "url": "https://support.claude.com/en/articles/15926041-claude-for-teachers-your-data-and-our-terms",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "deadline",
+          "value": "Sign up by June 30, 2027, for a full year of free access; the page gives no time of day or time zone. It does not say what the plan costs after that year, and it says Anthropic may change prices and plans at its discretion.",
+          "url": "https://claude.com/solutions/teachers",
+          "checked": "2026-10-16"
+        },
+        {
+          "kind": "region",
+          "value": "United States only. The plan page has one route for US K-12 teachers and one for US K-12 schools and districts, and points higher education to a separate Claude for Higher Education page.",
+          "url": "https://claude.com/solutions/teachers",
+          "checked": "2026-10-16"
+        }
+      ],
+      "track": "classroom-tool-plans"
+    },
+    {
+      "kind": "map-only",
+      "id": "tower-for-teachers-and-universities",
+      "name": "Tower for Teachers & Universities",
+      "homepage": "https://www.git-tower.com/education",
+      "summary": "Free Tower Git client licenses for education: Tower Pro for a teacher, or a multi-seat Tower Enterprise license for a school, college or bootcamp.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://www.git-tower.com/education",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "git-and-version-control"
+      ],
+      "access": {
+        "region": "Teaching staff at accredited colleges or universities, and universities, colleges and other schools, including bootcamps and codecamps; the page names no country limit.",
+        "account": "application",
+        "audience": [
+          "educators",
+          "organisations"
+        ],
+        "url": "https://www.git-tower.com/education",
+        "checked": "2026-11-01"
+      },
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Teachers, professors and faculty staff at an accredited college or university qualify for a single license; universities, colleges and other schools, bootcamps included, can apply for a multi-seat license for their students.",
+          "url": "https://www.git-tower.com/education",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "benefit",
+          "value": "A teacher gets one Tower Pro license; an institution gets a multi-user Tower Enterprise license. No payment information is needed.",
+          "url": "https://www.git-tower.com/education",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Apply with a school-affiliated email, school name and type, role, who will use the licenses, how many users and how they will be used; a school email that is not a .edu address needs other proof of educational status.",
+          "url": "https://www.git-tower.com/education",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "commitment",
+          "value": "Licenses last 12 months and can be extended by re-confirming educational status; you confirm they are for educational purposes only. Subscriptions already paid for are not refunded.",
+          "url": "https://www.git-tower.com/education",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": "map-only:tower-for-students",
+      "track": "classroom-tool-plans",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "tinker-teaching-grants",
+      "name": "Tinker Teaching Grants (Thinking Machines Lab)",
+      "homepage": "https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/",
+      "summary": "$250 of Tinker credit per student for academic classes that train or fine-tune open-weight LLMs with Tinker, sized for the whole course.",
+      "cost": "free",
+      "added": "2026-11-01",
+      "costEvidence": {
+        "url": "https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/",
+        "checked": "2026-11-01"
+      },
+      "lifecycle": "open",
+      "topics": [
+        "model-customization",
+        "llm-foundations",
+        "machine-learning"
+      ],
+      "access": {
+        "region": "Instructors of academic classes that use Tinker, for assignments or self-directed student projects; no country list is published.",
+        "account": "application",
+        "audience": [
+          "educators"
+        ],
+        "url": "https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/",
+        "checked": "2026-11-01"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "$250 in free Tinker credit per student, sized to support the whole class for the duration of the course, whether Tinker is used in an assignment or for self-directed projects.",
+          "url": "https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "application",
+          "value": "Instructors apply through the teaching-grant form linked from the announcement; applications are assessed on a rolling basis, with a reply aimed for within a week.",
+          "url": "https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/",
+          "checked": "2026-11-01"
+        },
+        {
+          "kind": "deadline",
+          "value": "No closing date is published; the grants were announced on 29 October 2025 and are reviewed on a rolling basis.",
+          "url": "https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/",
+          "checked": "2026-11-01"
+        }
+      ],
+      "sharesDomainWith": "map-only:tinker-research-grants",
+      "track": "classroom-tool-plans",
+      "madeBy": "product-company"
+    }
+  ],
+  "overview": [
+    "hugging-face-classrooms",
+    "microsoft-learn-for-educators-msle",
+    "google-cloud-teaching-credits",
+    "mongodb-for-educators",
+    "github-education-for-schools",
+    "gemini-for-education",
+    "chatgpt-for-teachers",
+    "anthropic-claude-for-teachers",
+    "tower-for-teachers-and-universities",
+    "khanmigo-for-teachers",
+    "nvidia-dli-university-ambassador-program",
+    "tinker-teaching-grants",
+    "arm-academic-access",
+    "google-ai-for-education-accelerator"
+  ]
+}
