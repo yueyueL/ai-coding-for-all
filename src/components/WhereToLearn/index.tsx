@@ -8,9 +8,13 @@ import {glyphForShelf} from '@site/src/lib/entryGlyph';
 import styles from './styles.module.css';
 
 /**
- * Where to learn: six kinds of place, each an open card with its suggested
- * starting points (the shelf's own authored starts and Featured rows, at most
- * three) and one link to the whole category.
+ * Where to learn: the lead door, then six kinds of place, each an open card
+ * with its suggested starting points (the shelf's own authored starts and
+ * Featured rows, at most three) and one link to the whole category.
+ *
+ * ADDED 2026-11-20: the lead door, university classes on coding with AI,
+ * across the whole row above the six, so the first screen of /learning names
+ * classes on this site's own subject (src/lib/learningPlaces.ts).
  *
  * CHANGED 2026-11-04: these were six closed disclosures, so the first thing
  * /learning showed was six titles and counts and no actual place; a reader
@@ -31,9 +35,12 @@ export default function WhereToLearn({places, onBrowse, onOpenEntry}: {
       <p className={styles.lead}>Places to study, practise or ask questions, each with a few starting points from our catalogue.</p>
       <ul className={styles.places} role="list">
         {places.map((place) => {
-          const noun = place.key === 'practice' ? 'resources' : 'places';
           return (
-            <li key={place.key} className={styles.place} data-learning-place={place.key}>
+            <li
+              key={place.key}
+              className={place.lead ? `${styles.place} ${styles.leadPlace}` : styles.place}
+              data-learning-place={place.key}
+              data-lead={place.lead ? '' : undefined}>
               <h3 className={styles.name} id={`where-${place.key}`}>{place.label}</h3>
               <p className={styles.hint}>{place.hint}</p>
               {place.examples.length ? (
@@ -53,7 +60,7 @@ export default function WhereToLearn({places, onBrowse, onOpenEntry}: {
                 to={`/learning${learningSearchFromState(place.query, 'shelf')}#${place.anchor}`}
                 aria-describedby={`where-${place.key}`}
                 onClick={(event) => onBrowse(place.query, place.anchor, event)}>
-                Browse all {place.count.toLocaleString('en-US')} {noun} <span aria-hidden="true">→</span>
+                Browse all {place.count.toLocaleString('en-US')} {place.noun} <span aria-hidden="true">→</span>
               </Link>
             </li>
           );

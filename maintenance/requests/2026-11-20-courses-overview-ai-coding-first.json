@@ -1,0 +1,66 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-20-courses-overview-ai-coding-first",
+  "title": "Full courses: the default preview opens with coding with AI",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The owner asked (2026-11-20) that courses on AI-assisted software development lead the Learning pages, with general CS and ML foundations kept but not dominating. The shelf's default Landscape preview opened with a Python course and two ML introductions before most coding-with-AI courses. Reordered: coding with AI first, then building with models and agents, coding foundations, AI and ML literacy, and the regional and teacher courses. Claude Code 101 and Cursor Learn leave the list because they are now Featured, and an ordinary preview shows only entries that are not; two ordinary coding-with-AI courses take their places: OpenAI Academy's Get Started with Codex (its course page read on 2026-11-20) and GitHub's Copilot agents workshop (its facts checked 2026-11-11).",
+  "operations": [
+    {
+      "op": "update",
+      "shelf": "resources/courses-you-can-finish",
+      "set": {
+        "overview": [
+          "openai-academy-get-started-with-codex",
+          "github-copilot-agents-workshop",
+          "southampton-coding-with-ai",
+          "openclassrooms-ai-coding-agents",
+          "openssf-lfel1012-secure-ai-ml-driven-development",
+          "anthropic-claude-platform-101",
+          "microsoft-ai-agents-for-beginners",
+          "microsoft-generative-ai-for-beginners",
+          "harvard-cs50p",
+          "full-stack-open",
+          "university-helsinki-python-mooc",
+          "python-for-everybody",
+          "sqlbolt",
+          "w3c-digital-accessibility-foundations",
+          "django-girls-tutorial",
+          "elements-of-ai",
+          "cs50-ai",
+          "google-machine-learning-crash-course",
+          "edraak-ai-for-employment",
+          "moeys-khmer-scratch-ai"
+        ]
+      },
+      "expect": {
+        "overview": [
+          "harvard-cs50p",
+          "anthropic-claude-code-101",
+          "cursor-learn",
+          "elements-of-ai",
+          "full-stack-open",
+          "microsoft-generative-ai-for-beginners",
+          "google-machine-learning-crash-course",
+          "southampton-coding-with-ai",
+          "openssf-lfel1012-secure-ai-ml-driven-development",
+          "university-helsinki-python-mooc",
+          "cs50-ai",
+          "anthropic-claude-platform-101",
+          "python-for-everybody",
+          "sqlbolt",
+          "w3c-digital-accessibility-foundations",
+          "microsoft-ai-agents-for-beginners",
+          "openclassrooms-ai-coding-agents",
+          "edraak-ai-for-employment",
+          "django-girls-tutorial",
+          "moeys-khmer-scratch-ai"
+        ]
+      },
+      "reason": "Lead the default preview with ordinary courses on coding with AI; the two now-Featured entries make way for two ordinary ones."
+    }
+  ]
+}

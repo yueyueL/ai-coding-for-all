@@ -19,9 +19,9 @@
           }
         },
         "starts": [
+          "stanford-modern-software-developer",
           "cmu-15-113-effective-coding-with-ai",
-          "njit-cs485-ai-assisted-software-engineering",
-          "stanford-modern-software-developer"
+          "njit-cs485-ai-assisted-software-engineering"
         ]
       },
       {
@@ -2396,7 +2396,10 @@
         "debugging-with-ai"
       ],
       "track": "lectures-and-assignments",
-      "madeBy": "university"
+      "madeBy": "university",
+      "landmark": "Builds something with AI every week from day one, starting with a portfolio site; assumes CMU 15-112-level Python first.",
+      "recommendedFor": "Python programmers building their first complete apps with AI help",
+      "landmarkReviewed": "2026-11-20"
     },
     {
       "kind": "map-only",
@@ -2504,7 +2507,6 @@
     {
       "kind": "map-only",
       "id": "cmu-advanced-nlp-11-711",
-      "landmark": "A finished graduate NLP course to self-study: decks, readings, code and specs for a small-Llama build and a RAG system.",
       "name": "CMU 11-711: Advanced Natural Language Processing",
       "homepage": "https://cmu-l3.github.io/anlp-spring2026/",
       "summary": "Completed Spring 2026 CMU graduate NLP course with 23 public lecture decks, readings, code examples and detailed assignment specifications.",
@@ -2569,8 +2571,6 @@
         }
       ],
       "track": "lectures-and-assignments",
-      "recommendedFor": "Self-studying LLMs at graduate depth, if you know Python, linear algebra and deep learning",
-      "landmarkReviewed": "2026-09-24",
       "madeBy": "university",
       "languageCodes": [
         "en"
@@ -16351,7 +16351,10 @@
         "plan-before-you-build",
         "testing-with-ai"
       ],
-      "track": "lectures-and-assignments"
+      "track": "lectures-and-assignments",
+      "landmark": "Fall 2025 slides open directly; both runs' assignments are in a public GitHub repo; Fall 2026 slides need a newsletter sign-up.",
+      "recommendedFor": "Experienced programmers learning to direct coding agents across a project",
+      "landmarkReviewed": "2026-11-20"
     },
     {
       "kind": "map-only",
@@ -27909,11 +27912,80 @@
       ],
       "track": "lectures-and-assignments",
       "madeBy": "university"
+    },
+    {
+      "kind": "map-only",
+      "id": "stanford-cs193v-effective-vibecoding",
+      "name": "Stanford CS193V: Effective Vibecoding",
+      "homepage": "https://web.stanford.edu/class/cs193v/",
+      "summary": "Stanford's Fall 2026 class on building software with Claude Code and Codex without writing code: lecture slides, assignment briefs and a final project.",
+      "cost": "free",
+      "added": "2026-11-20",
+      "costEvidence": {
+        "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/assignments/a0/",
+        "checked": "2026-11-20"
+      },
+      "costNote": "Slide PDFs, briefs and installer are public; Stanford licenses Claude Code and Codex for its students, so others need their own.",
+      "scope": "course",
+      "level": "intermediate",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice",
+        "web-development"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "testing-with-ai",
+        "git-and-version-control"
+      ],
+      "languageCodes": [
+        "en"
+      ],
+      "languageEvidence": {
+        "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+        "checked": "2026-11-20"
+      },
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Public pages give 17 dated lectures, 15 with slide PDFs, from the terminal, Git and testing to deployment, databases, authentication, teamwork and code quality, plus 11 assignment briefs.",
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/",
+          "checked": "2026-11-20"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "CS106A or at least three months of programming; the syllabus expects little to no code reading or writing and recommends CS146S to computer science students instead.",
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+          "checked": "2026-11-20"
+        },
+        {
+          "kind": "eligibility",
+          "value": "Homework runs Claude Code and OpenAI Codex inside the course environment, with starter repositories in a GitHub organization that enrolled students join from their Stanford email.",
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/assignments/a1/",
+          "checked": "2026-11-20"
+        },
+        {
+          "kind": "commitment",
+          "value": "Three units, about nine hours a week (three in lecture and tutorial, six on homework), with in-person lectures that are not recorded and a team final project.",
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+          "checked": "2026-11-20"
+        }
+      ],
+      "sharesDomainWith": [
+        "map-only:a-philosophy-of-software-design",
+        "map-only:speech-and-language-processing",
+        "map-only:stanford-cs224n",
+        "map-only:stanford-cs25-transformers-united",
+        "map-only:stanford-cs253-web-security"
+      ],
+      "track": "lectures-and-assignments",
+      "madeBy": "university"
     }
   ],
   "overview": [
-    "stanford-modern-software-developer",
-    "cmu-15-113-effective-coding-with-ai",
+    "tsinghua-advanced-ai-programming-2026",
+    "uiuc-cs598lmz-software-qa-generative-ai",
+    "kaist-cs454-ai-based-software-engineering",
     "mit-opencourseware-6-100l-introduction-to-cs-and-programming-using-python",
     "berkeley-cs61a-fall-2026",
     "cs229-machine-learning",
@@ -27922,11 +27994,8 @@
     "dtu-02476-machine-learning-operations",
     "full-stack-llm-bootcamp",
     "cmu-10-414-10-714-deep-learning-systems",
-    "tsinghua-advanced-ai-programming-2026",
     "epfl-cs-433-machine-learning-2025",
     "stanford-cs231n",
-    "uiuc-cs598lmz-software-qa-generative-ai",
-    "kaist-cs454-ai-based-software-engineering",
     "lmu-munich-introduction-to-machine-learning",
     "dtu-02456-deep-learning-pytorch",
     "harvard-cs-2881r-ai-safety",

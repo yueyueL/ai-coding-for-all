@@ -55302,10 +55302,10 @@
               "cost": "free",
               "added": "2026-09-23",
               "costEvidence": {
-                "url": "https://academy.claude.com/",
-                "checked": "2026-10-19"
+                "url": "https://academy.claude.com/courses/claude-code-101",
+                "checked": "2026-11-20"
               },
-              "costNote": "The course is free; practising in Claude Code needs a paid Claude plan (Pro, Max or Enterprise) or an API key.",
+              "costNote": "The course is free; practicing in Claude Code needs a paid Claude plan (Pro, Max, Ultra, Team or Enterprise) or an API key.",
               "lifecycle": "open",
               "topics": [
                 "ai-assisted-coding",
@@ -55345,9 +55345,9 @@
                 },
                 {
                   "kind": "prerequisite",
-                  "value": "Stated prerequisites: basic familiarity with a code editor and the command line, and a Claude account (Pro, Max or Enterprise) or an API key for the hands-on parts.",
+                  "value": "Stated prerequisites: basic familiarity with a code editor and the command line, and a Claude account (Pro, Max, Ultra, Team or Enterprise) or an API key; no prior experience with AI tools is assumed.",
                   "url": "https://academy.claude.com/courses/claude-code-101",
-                  "checked": "2026-10-19"
+                  "checked": "2026-11-20"
                 },
                 {
                   "kind": "commitment",
@@ -55360,7 +55360,10 @@
                 "/docs/learn/courses/ai-assisted-development/anthropic-academy",
                 "map-only:anthropic-introduction-to-mcp"
               ],
-              "madeBy": "product-company"
+              "madeBy": "product-company",
+              "landmark": "Twelve lessons and a quiz, about 1.5 hours, built around explore, plan, code, commit; practicing needs a paid plan or API key.",
+              "recommendedFor": "Developers trying a terminal coding agent for the first time",
+              "landmarkReviewed": "2026-11-20"
             },
             {
               "kind": "map-only",
@@ -58881,14 +58884,11 @@
             {
               "kind": "hub",
               "permalink": "/docs/learn/courses/ai-and-ml/fast-ai",
-              "landmark": "A free 2022 course for people who already code: lesson one trains and uses a working model, then later lessons show what it did.",
               "topics": [
                 "machine-learning"
               ],
               "scope": "course",
-              "track": "project-paths",
-              "recommendedFor": "Coders with a year of experience who want to train a model first, theory after",
-              "landmarkReviewed": "2026-09-24"
+              "track": "project-paths"
             },
             {
               "kind": "hub",
@@ -58902,7 +58902,6 @@
             {
               "kind": "hub",
               "permalink": "/docs/learn/courses/ai-and-ml/hugging-face-llm-course",
-              "landmark": "A free, ad-free, text-first course from transformers to fine-tuning, with community translations; solid Python is expected.",
               "topics": [
                 "llm-foundations"
               ],
@@ -58911,9 +58910,7 @@
                 "hugging-face-hub"
               ],
               "scope": "course",
-              "track": "self-paced-courses",
-              "recommendedFor": "Python programmers moving from calling models to fine-tuning them",
-              "landmarkReviewed": "2026-09-24"
+              "track": "self-paced-courses"
             },
             {
               "kind": "hub",
@@ -58932,9 +58929,6 @@
               ],
               "scope": "course",
               "track": "self-paced-courses",
-              "landmark": "Self-paced with no deadline and a free account; its notebooks use limited hosted credits, so plan a local or other compute route.",
-              "recommendedFor": "Python programmers building a first agent with open-source frameworks",
-              "landmarkReviewed": "2026-09-24",
               "about": [
                 "smolagents",
                 "llamaindex",
@@ -59151,10 +59145,7 @@
                 "debugging-with-ai",
                 "git-and-version-control"
               ],
-              "track": "short-courses",
-              "landmark": "Nine short lectures on the shell, Git and debugging an agent relies on, one on agentic coding; the notes clone for offline use.",
-              "recommendedFor": "Learners who can code but freeze at the terminal an agent works in",
-              "landmarkReviewed": "2026-09-24"
+              "track": "short-courses"
             },
             {
               "kind": "hub",
@@ -60696,7 +60687,10 @@
                 "cursor"
               ],
               "track": "product-courses",
-              "madeBy": "product-company"
+              "madeBy": "product-company",
+              "landmark": "Shown in Cursor but meant for any AI tool: limits, tokens and pricing, then agents for features, bugs and review; no sign-in.",
+              "recommendedFor": "Programmers who want a working mental model before paying for AI tools",
+              "landmarkReviewed": "2026-11-20"
             },
             {
               "kind": "map-only",
@@ -67376,8 +67370,9 @@
               "cost": "free",
               "costEvidence": {
                 "url": "https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/",
-                "checked": "2026-09-16"
+                "checked": "2026-11-20"
               },
+              "costNote": "The video lessons need no payment; the graded quiz and the accomplishment come with DeepLearning.AI Pro.",
               "topics": [
                 "ai-assisted-coding",
                 "software-engineering-practice",
@@ -67402,7 +67397,10 @@
                 "map-only:deeplearning-ai-events",
                 "/docs/learn/courses/ai-assisted-development/deeplearning-ai-short-courses"
               ],
-              "madeBy": "commercial-publisher"
+              "madeBy": "commercial-publisher",
+              "landmark": "Fifteen video lessons built with JetBrains: a project constitution, feature specs, plan-implement-verify loops, then legacy code.",
+              "recommendedFor": "Coding-agent users who want specs to keep longer features on track",
+              "landmarkReviewed": "2026-11-20"
             },
             {
               "kind": "map-only",
@@ -75564,25 +75562,25 @@
             }
           ],
           "overview": [
-            "harvard-cs50p",
-            "anthropic-claude-code-101",
-            "cursor-learn",
-            "elements-of-ai",
-            "full-stack-open",
-            "microsoft-generative-ai-for-beginners",
-            "google-machine-learning-crash-course",
+            "openai-academy-get-started-with-codex",
+            "github-copilot-agents-workshop",
             "southampton-coding-with-ai",
+            "openclassrooms-ai-coding-agents",
             "openssf-lfel1012-secure-ai-ml-driven-development",
-            "university-helsinki-python-mooc",
-            "cs50-ai",
             "anthropic-claude-platform-101",
+            "microsoft-ai-agents-for-beginners",
+            "microsoft-generative-ai-for-beginners",
+            "harvard-cs50p",
+            "full-stack-open",
+            "university-helsinki-python-mooc",
             "python-for-everybody",
             "sqlbolt",
             "w3c-digital-accessibility-foundations",
-            "microsoft-ai-agents-for-beginners",
-            "openclassrooms-ai-coding-agents",
-            "edraak-ai-for-employment",
             "django-girls-tutorial",
+            "elements-of-ai",
+            "cs50-ai",
+            "google-machine-learning-crash-course",
+            "edraak-ai-for-employment",
             "moeys-khmer-scratch-ai"
           ]
         },
@@ -98793,9 +98791,9 @@
                   }
                 },
                 "starts": [
+                  "stanford-modern-software-developer",
                   "cmu-15-113-effective-coding-with-ai",
-                  "njit-cs485-ai-assisted-software-engineering",
-                  "stanford-modern-software-developer"
+                  "njit-cs485-ai-assisted-software-engineering"
                 ]
               },
               {
@@ -101170,7 +101168,10 @@
                 "debugging-with-ai"
               ],
               "track": "lectures-and-assignments",
-              "madeBy": "university"
+              "madeBy": "university",
+              "landmark": "Builds something with AI every week from day one, starting with a portfolio site; assumes CMU 15-112-level Python first.",
+              "recommendedFor": "Python programmers building their first complete apps with AI help",
+              "landmarkReviewed": "2026-11-20"
             },
             {
               "kind": "map-only",
@@ -101278,7 +101279,6 @@
             {
               "kind": "map-only",
               "id": "cmu-advanced-nlp-11-711",
-              "landmark": "A finished graduate NLP course to self-study: decks, readings, code and specs for a small-Llama build and a RAG system.",
               "name": "CMU 11-711: Advanced Natural Language Processing",
               "homepage": "https://cmu-l3.github.io/anlp-spring2026/",
               "summary": "Completed Spring 2026 CMU graduate NLP course with 23 public lecture decks, readings, code examples and detailed assignment specifications.",
@@ -101343,8 +101343,6 @@
                 }
               ],
               "track": "lectures-and-assignments",
-              "recommendedFor": "Self-studying LLMs at graduate depth, if you know Python, linear algebra and deep learning",
-              "landmarkReviewed": "2026-09-24",
               "madeBy": "university",
               "languageCodes": [
                 "en"
@@ -115125,7 +115123,10 @@
                 "plan-before-you-build",
                 "testing-with-ai"
               ],
-              "track": "lectures-and-assignments"
+              "track": "lectures-and-assignments",
+              "landmark": "Fall 2025 slides open directly; both runs' assignments are in a public GitHub repo; Fall 2026 slides need a newsletter sign-up.",
+              "recommendedFor": "Experienced programmers learning to direct coding agents across a project",
+              "landmarkReviewed": "2026-11-20"
             },
             {
               "kind": "map-only",
@@ -126683,11 +126684,80 @@
               ],
               "track": "lectures-and-assignments",
               "madeBy": "university"
+            },
+            {
+              "kind": "map-only",
+              "id": "stanford-cs193v-effective-vibecoding",
+              "name": "Stanford CS193V: Effective Vibecoding",
+              "homepage": "https://web.stanford.edu/class/cs193v/",
+              "summary": "Stanford's Fall 2026 class on building software with Claude Code and Codex without writing code: lecture slides, assignment briefs and a final project.",
+              "cost": "free",
+              "added": "2026-11-20",
+              "costEvidence": {
+                "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/assignments/a0/",
+                "checked": "2026-11-20"
+              },
+              "costNote": "Slide PDFs, briefs and installer are public; Stanford licenses Claude Code and Codex for its students, so others need their own.",
+              "scope": "course",
+              "level": "intermediate",
+              "topics": [
+                "ai-assisted-coding",
+                "software-engineering-practice",
+                "web-development"
+              ],
+              "skills": [
+                "plan-before-you-build",
+                "testing-with-ai",
+                "git-and-version-control"
+              ],
+              "languageCodes": [
+                "en"
+              ],
+              "languageEvidence": {
+                "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+                "checked": "2026-11-20"
+              },
+              "facts": [
+                {
+                  "kind": "benefit",
+                  "value": "Public pages give 17 dated lectures, 15 with slide PDFs, from the terminal, Git and testing to deployment, databases, authentication, teamwork and code quality, plus 11 assignment briefs.",
+                  "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/",
+                  "checked": "2026-11-20"
+                },
+                {
+                  "kind": "prerequisite",
+                  "value": "CS106A or at least three months of programming; the syllabus expects little to no code reading or writing and recommends CS146S to computer science students instead.",
+                  "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+                  "checked": "2026-11-20"
+                },
+                {
+                  "kind": "eligibility",
+                  "value": "Homework runs Claude Code and OpenAI Codex inside the course environment, with starter repositories in a GitHub organization that enrolled students join from their Stanford email.",
+                  "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/assignments/a1/",
+                  "checked": "2026-11-20"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "Three units, about nine hours a week (three in lecture and tutorial, six on homework), with in-person lectures that are not recorded and a team final project.",
+                  "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+                  "checked": "2026-11-20"
+                }
+              ],
+              "sharesDomainWith": [
+                "map-only:a-philosophy-of-software-design",
+                "map-only:speech-and-language-processing",
+                "map-only:stanford-cs224n",
+                "map-only:stanford-cs25-transformers-united",
+                "map-only:stanford-cs253-web-security"
+              ],
+              "track": "lectures-and-assignments",
+              "madeBy": "university"
             }
           ],
           "overview": [
-            "stanford-modern-software-developer",
-            "cmu-15-113-effective-coding-with-ai",
+            "tsinghua-advanced-ai-programming-2026",
+            "uiuc-cs598lmz-software-qa-generative-ai",
+            "kaist-cs454-ai-based-software-engineering",
             "mit-opencourseware-6-100l-introduction-to-cs-and-programming-using-python",
             "berkeley-cs61a-fall-2026",
             "cs229-machine-learning",
@@ -126696,11 +126766,8 @@
             "dtu-02476-machine-learning-operations",
             "full-stack-llm-bootcamp",
             "cmu-10-414-10-714-deep-learning-systems",
-            "tsinghua-advanced-ai-programming-2026",
             "epfl-cs-433-machine-learning-2025",
             "stanford-cs231n",
-            "uiuc-cs598lmz-software-qa-generative-ai",
-            "kaist-cs454-ai-based-software-engineering",
             "lmu-munich-introduction-to-machine-learning",
             "dtu-02456-deep-learning-pytorch",
             "harvard-cs-2881r-ai-safety",

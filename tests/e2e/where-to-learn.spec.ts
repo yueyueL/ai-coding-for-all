@@ -4,14 +4,55 @@ import {gotoHydrated} from './helpers';
 // CHANGED 2026-11-04: Where to learn is six open cards, each showing its
 // reviewed starting points and one link to the whole category, instead of six
 // closed disclosures that hid every place behind a click.
+// CHANGED 2026-11-20: a lead card comes first, across the row: university
+// classes on coding with AI, with its route's own starting points.
 for (const width of [360, 1280]) {
+  test(`Where to learn leads with classes on coding with AI at ${width}px`, async ({page}) => {
+    await page.setViewportSize({width, height: 900});
+    await gotoHydrated(page, 'learning');
+    const places = page.locator('#where-to-learn [data-learning-place]');
+    const lead = places.first();
+    await expect(lead).toHaveAttribute('data-learning-place', 'ai-coding-classes');
+    await expect(lead.getByRole('heading', {level: 3})).toHaveText('University classes on coding with AI');
+    // The route's first suggested start: Stanford CS146S (2026-11-20).
+    const first = lead.getByRole('list').getByRole('link').first();
+    await expect(first).toContainText('Stanford CS146S');
+    await expect(lead.getByRole('list').getByRole('link')).toHaveCount(3);
+    // Above the six places, and as wide as the row they sit in.
+    const [leadBox, nextBox] = await Promise.all([lead.boundingBox(), places.nth(1).boundingBox()]);
+    expect(leadBox!.y + leadBox!.height).toBeLessThanOrEqual(nextBox!.y + 1);
+    const rowWidth = await page.locator('#where-to-learn > ul').evaluate((list) => list.getBoundingClientRect().width);
+    expect(Math.abs(leadBox!.width - rowWidth)).toBeLessThanOrEqual(1);
+    // Its three starting points side by side where there is room, so the
+    // card adds one short row; stacked on a phone.
+    const starts = await lead.getByRole('list').getByRole('link').evaluateAll((links) =>
+      links.map((link) => ({x: Math.round(link.getBoundingClientRect().x), y: Math.round(link.getBoundingClientRect().y)})),
+    );
+    if (width > 700) {
+      expect(new Set(starts.map((start) => start.y)).size, 'three across, on one line').toBe(1);
+      expect(starts[0]!.x).toBeLessThan(starts[1]!.x);
+      expect(starts[1]!.x).toBeLessThan(starts[2]!.x);
+    } else {
+      expect(starts[0]!.y).toBeLessThan(starts[1]!.y);
+      expect(starts[1]!.y).toBeLessThan(starts[2]!.y);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll').toBe(true);
+    await first.click();
+    await expect(page.locator('#learn-stanford-modern-software-developer')).toHaveAttribute('open', '');
+    await page.keyboard.press('Escape');
+    await lead.getByRole('link', {name: /^Browse all \d+ classes/}).click();
+    await expect(page).toHaveURL(/\?kind=university-class-materials#lroute-university-class-materials-ai-assisted-coding$/);
+    await expect(page.locator('#lroute-university-class-materials-ai-assisted-coding')).toBeFocused();
+  });
+
+
   test(`Where to learn opens a canonical category and preserves its address at ${width}px`, async ({page}) => {
     await page.setViewportSize({width, height: 900});
     await gotoHydrated(page, 'learning');
     await page.getByRole('link', {name: 'Where to learn', exact: true}).click();
     const places = page.locator('#where-to-learn');
     await expect(places).toBeVisible();
-    await expect(places.locator('[data-learning-place]')).toHaveCount(6);
+    await expect(places.locator('[data-learning-place]')).toHaveCount(7);
     await expect(places.locator('details')).toHaveCount(0);
     const academy = places.locator('[data-learning-place="product-academies"]');
     // The starting points are visible without opening anything.

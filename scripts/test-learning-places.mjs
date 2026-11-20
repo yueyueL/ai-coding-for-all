@@ -16,6 +16,8 @@ assert.equal(places.find(p => p.key === 'free-academies').count, 1);
 assert.deepEqual(places.find(p => p.key === 'universities').examples.map(i => i.id), ['university']);
 assert.equal(places.find(p => p.key === 'universities').query.maker, 'university');
 assert.ok(!places.some(p => p.key === 'product-academies'), 'do not invent categories or examples when an authored route is absent');
+assert.ok(!places.some(p => p.key === 'ai-coding-classes'), 'no lead door without its shelf');
+assert.equal(places.find(p => p.key === 'free-academies').noun, 'places');
 // A source edit changes the projection without any provider list to update.
 const changed = structuredClone(index);
 changed.items[1].cost = 'free';
@@ -32,7 +34,17 @@ const generated = '.docusaurus/materials-index/default/learning-index.json';
 if (fs.existsSync(generated)) {
   const catalogue = JSON.parse(fs.readFileSync(generated, 'utf8'));
   const result = learningPlaces(catalogue);
-  assert.equal(result.length, 6);
+  // The lead door (2026-11-20) and the six places.
+  assert.equal(result.length, 7);
+  const lead = result[0];
+  assert.equal(lead.key, 'ai-coding-classes');
+  assert.ok(lead.lead && result.slice(1).every((place) => !place.lead), 'one lead door, first');
+  assert.equal(lead.noun, 'classes');
+  assert.equal(lead.anchor, 'lroute-university-class-materials-ai-assisted-coding');
+  // Its starting points are its route's own starts, in the shelf's order.
+  const shelf = catalogue.shelves.find((candidate) => candidate.key === 'university-class-materials');
+  const starts = shelf.intents.groups.find((group) => group.key === 'ai-assisted-coding').starts;
+  assert.deepEqual(lead.examples.map((item) => item.id), starts.slice(0, 3));
   for (const place of result) {
     assert.ok(place.count > 0);
     for (const item of place.examples) {
