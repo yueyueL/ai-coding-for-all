@@ -9,13 +9,15 @@
 // What it shows, and why:
 //   - current entries only: a tombstone is on no surface, and a retired
 //     product's logo, unmarked, would read as a live choice;
-//   - one logo per file on a shelf: a provider's sixteen courses on one
-//     shelf drew sixteen identical logos in a row; the logo stands once and
-//     its alt text and tooltip name every entry it stands for;
+//   - every entry with a logo has its own, linked to its official site (the
+//     address its card's Open button uses), so a logo opens what it shows
+//     whether or not the site itself is reachable; a shelf's name opens the
+//     shelf on the Landscape;
 //   - entries without a logo are counted on their shelf's line, not drawn;
 //   - A–Z by name, never an order of merit;
-//   - one link per shelf, around its logos: a link per logo (2,705 of them,
-//     2026-11-19) took the README past the 500 KiB GitHub shows of it.
+//   - each logo carries its name as alt text and no title: with both, the
+//     links took the README past the 500 KiB GitHub shows of one (549 KiB,
+//     2026-11-20); hovering a logo shows where it goes.
 //
 // The section's lines can name a row id (an alt text that equals its id, as
 // 67 names do): scripts/find-landscape.mjs files them as generated, so a
@@ -30,9 +32,9 @@ const require = createRequire(import.meta.url);
 
 export const START = '<!-- landscape-at-a-glance:start -->';
 export const END = '<!-- landscape-at-a-glance:end -->';
-/** GitHub shows the first 500 KiB of a README and cuts the rest; the whole
- * file stays clear of it. */
-export const README_BUDGET = 480_000;
+/** GitHub shows the first 500 KiB (512,000 bytes) of a README and cuts the
+ * rest; the whole file stays clear of it. */
+export const README_BUDGET = 500_000;
 const ICON_HEIGHT = 20;
 const LOGO_DIR = 'static/logos';
 
@@ -76,7 +78,13 @@ export function readCatalogue(root) {
         if (!file) throw new Error(`data/landscape.json: hub item ${item.permalink} has no docs page`);
         const front = fs.readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/);
         const data = front ? yaml.load(front[1]) ?? {} : {};
-        pages.set(item.permalink, {title: data.title == null ? null : String(data.title), lastChecked: data.last_checked ?? null});
+        pages.set(item.permalink, {
+          title: data.title == null ? null : String(data.title),
+          lastChecked: data.last_checked ?? null,
+          // What the card's Open button opens (plugins/materials-index.js
+          // officialUrl, else its primarySourceUrl).
+          official: data.homepage ?? data.source ?? null,
+        });
       }
     }
   }
@@ -96,6 +104,17 @@ const byName = (a, b) => {
   const left = a.toLowerCase();
   const right = b.toLowerCase();
   return left < right ? -1 : left > right ? 1 : a < b ? -1 : a > b ? 1 : 0;
+};
+
+/** An address a README link may carry: http or https only. */
+const webAddress = (value) => {
+  if (typeof value !== 'string') return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+  } catch {
+    return null;
+  }
 };
 
 /** The section's content: pillars, their groups and shelves, each shelf's
@@ -129,7 +148,7 @@ export function buildModel({landscape, logoRows, aliasGroups, logoFiles, registr
     for (const group of category.groups ?? []) {
       const shelves = [];
       for (const sub of (category.subcategories ?? []).filter((candidate) => candidate.group === group.key)) {
-        const byFile = new Map();
+        const icons = [];
         let count = 0;
         let withoutLogo = 0;
         for (const item of sub.items ?? []) {
@@ -137,6 +156,7 @@ export function buildModel({landscape, logoRows, aliasGroups, logoFiles, registr
           const hub = item.kind === 'hub';
           const id = hub ? String(item.permalink).split('/').pop() : item.id;
           const name = hub ? pages.get(item.permalink)?.title : item.name;
+          const url = webAddress(hub ? pages.get(item.permalink)?.official : item.homepage);
           if (!id || !name) throw new Error(`data/landscape.json: an entry on ${category.key}/${sub.key} has no ${id ? 'name' : 'id'}`);
           count += 1;
           const file = logoFor(id);
@@ -144,12 +164,10 @@ export function buildModel({landscape, logoRows, aliasGroups, logoFiles, registr
             withoutLogo += 1;
             continue;
           }
-          if (!byFile.has(file)) byFile.set(file, []);
-          byFile.get(file).push(name);
+          icons.push({file, name, url});
         }
         if (count === 0) continue;
-        const icons = [...byFile].map(([file, names]) => ({file, names: [...names].sort(byName)}));
-        icons.sort((a, b) => byName(a.names[0], b.names[0]) || (a.file < b.file ? -1 : 1));
+        icons.sort((a, b) => byName(a.name, b.name) || (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
         shelves.push({key: sub.key, label: sub.label, count, withoutLogo, icons});
       }
       if (shelves.length === 0) continue;
@@ -188,9 +206,9 @@ export function renderSection(model) {
     START,
     '<!-- Generated by `npm run readme:landscape` from data/landscape.json and data/logos-manifest.json. Edit those, then run it; an edit here is overwritten. -->',
     '',
-    `Every current entry on [the Landscape](${landscape}), by its logo and grouped as the site groups it: **${entries(total)}**, of which ${listed(counts)}${model.updated ? ` (catalogue updated ${recordedDateText(model.updated)})` : ''}. Hover over a logo for its name. A shelf's name and its logos open that shelf on the site, where every entry has its cost, who can use it and its sources.`,
+    `Every current entry on [the Landscape](${landscape}), by its logo and grouped as the site groups it: **${entries(total)}**, of which ${listed(counts)}${model.updated ? ` (catalogue updated ${recordedDateText(model.updated)})` : ''}. Each logo opens that entry's official site. A shelf's name opens the shelf on the Landscape, where every entry has its cost, who can use it and its sources.`,
     '',
-    "Nothing here is ranked. Logos are in A–Z order; a provider's logo appears once on a shelf, however many of its entries the shelf holds; entries without a logo are counted, not drawn.",
+    'Nothing here is ranked: logos are in A–Z order by name. Entries without a logo are counted on their shelf, not drawn.',
     '',
   ];
   for (const pillar of model.pillars) {
@@ -201,12 +219,13 @@ export function renderSection(model) {
         const missing = shelf.withoutLogo > 0 ? `, ${number(shelf.withoutLogo)} without a logo` : '';
         out.push(`**[${escapeMarkdown(shelf.label)}](${shelfUrl(pillar, group, shelf)})** · ${entries(shelf.count)}${missing}`, '');
         if (shelf.icons.length === 0) continue;
-        out.push(`<a href="${escapeHtml(shelfUrl(pillar, group, shelf))}">`);
+        // One logo a line, each in its own link: a paragraph of inline HTML,
+        // so the lines sit side by side.
         for (const icon of shelf.icons) {
-          const label = escapeHtml(icon.names.join('; '));
-          out.push(`<img src="${LOGO_DIR}/${encodeURI(icon.file)}" height="${ICON_HEIGHT}" alt="${label}" title="${label}">`);
+          const image = `<img src="${LOGO_DIR}/${encodeURI(icon.file)}" height="${ICON_HEIGHT}" alt="${escapeHtml(icon.name)}">`;
+          out.push(icon.url ? `<a href="${escapeHtml(icon.url)}">${image}</a>` : image);
         }
-        out.push('</a>', '');
+        out.push('');
       }
     }
     out.push('</details>', '');
@@ -244,7 +263,7 @@ export function summarize(model) {
   return {
     entries: model.pillars.reduce((sum, pillar) => sum + pillar.count, 0),
     logos: shelves.reduce((sum, shelf) => sum + shelf.icons.length, 0),
-    drawnEntries: shelves.reduce((sum, shelf) => sum + shelf.icons.reduce((count, icon) => count + icon.names.length, 0), 0),
+    linked: shelves.reduce((sum, shelf) => sum + shelf.icons.filter((icon) => icon.url).length, 0),
     shelves: shelves.length,
   };
 }
