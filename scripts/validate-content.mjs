@@ -1526,10 +1526,7 @@ const latestCheckDate = latestPlausibleCheckDate();
 // block. The study_*, tutorial_status, maturity, paid_reference and
 // country_shelf_* families are already caught by required-field rules — this
 // set is not what protects them, and should not be described as if it were.
-//
-// blog/ is deliberately out of scope: it has its own namespace (authors, slug,
-// image) and one shared set would either fail every post or dilute this one
-// into uselessness.
+
 // Leaf pages that are catalogues rather than one resource, so they carry no
 // level, cost, language or tags of their own (as index pages carry none).
 // 2026-09-24: the technical inventory became the AI application stack overview
@@ -2150,50 +2147,6 @@ for (const [directory, claimed] of [...positionsByDirectory].sort()) {
   }
 }
 
-// Blog posts are not materials, but their description is what the RSS/Atom
-// feed and the meta description carry, and nothing checked it: Docusaurus
-// throws on unknown tags and authors and on an untruncated post, never on a
-// missing description.
-const blogRoot = path.join(projectRoot, 'blog');
-let blogCount = 0;
-if (fs.existsSync(blogRoot)) {
-  for (const file of walkMarkdownFiles(blogRoot).sort()) {
-    blogCount += 1;
-    const frontmatter = parseFrontmatter(fs.readFileSync(file, 'utf8'));
-    if (!frontmatter) {
-      report(file, 'blog post is missing YAML front matter');
-      continue;
-    }
-    for (const field of ['title', 'description']) {
-      if (frontmatter[field] === undefined || frontmatter[field] === '') {
-        reportMissingField(
-          file,
-          frontmatter,
-          field,
-          `blog post is missing '${field}'`,
-        );
-      }
-    }
-    if (typeof frontmatter.description === 'string') {
-      if (
-        frontmatter.description !== '' &&
-        !frontmatter.description.endsWith('.')
-      ) {
-        report(file, "'description' must end with a period");
-      }
-      if (
-        frontmatter.description !== '' &&
-        frontmatter.description.length < MIN_DESCRIPTION_LENGTH
-      ) {
-        report(
-          file,
-          `'description' is only ${frontmatter.description.length} characters — it is the post's feed summary and meta description, so write at least ${MIN_DESCRIPTION_LENGTH}`,
-        );
-      }
-    }
-  }
-}
-
 for (const note of notes) {
   console.log(`note: ${note}`);
 }
@@ -2658,7 +2611,7 @@ if (errors.length > 0) {
   process.exitCode = 1;
 } else {
   console.log(
-    `Content validation passed: ${materialCount} materials, ${externalCount} external resources, ${blogCount} blog posts.`,
+    `Content validation passed: ${materialCount} materials, ${externalCount} external resources.`,
   );
   if (!REQUIRE_BROWSE_AXES) {
     const pct = (n) =>

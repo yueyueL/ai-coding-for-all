@@ -15,10 +15,10 @@
   color: var(--hub-muted-text);
 }
 
-/* Six open cards: three across on a wide screen, two on a tablet, one on a
-   phone. Each card is a title, one muted line, up to three starting points
-   with their marks, and the category link pinned to the card's foot so the
-   links line up across a row. */
+/* The lead card across the row, then six open cards: three across on a wide
+   screen, two on a tablet, one on a phone. Each card is a title, one muted
+   line, up to three starting points with their marks, and the category link
+   pinned to the card's foot so the links line up across a row. */
 .places {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -36,6 +36,18 @@
   border: 1px solid var(--hub-border);
   border-radius: var(--hub-radius-md);
   background: var(--hub-page-bg, var(--ifm-background-color));
+}
+
+/* The lead door (2026-11-20): the whole row, with its three starting points
+   side by side where there is room, so it adds one short row, not a tall
+   card. */
+.leadPlace {
+  grid-column: 1 / -1;
+}
+
+.leadPlace .examples {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--hub-space-3);
 }
 
 .name {
@@ -120,6 +132,10 @@
   .places {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--hub-space-2);
+  }
+
+  .leadPlace .examples {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .title {

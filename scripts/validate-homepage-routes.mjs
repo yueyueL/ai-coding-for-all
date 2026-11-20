@@ -115,9 +115,9 @@ for (const row of rows) {
     report(`row '${row.id}' has an invalid text pattern: ${error.message}`);
     continue;
   }
-  // A row whose destination moves on its own schedule (the newest Updates
-  // post) declares `hrefPattern`, a regular expression over the normalized
-  // route, instead of a fixed `href`.
+  // A row whose destination is one of several pages (an index group's door
+  // opens /landscape or /people) declares `hrefPattern`, a regular
+  // expression over the normalized route, instead of a fixed `href`.
   let hrefMatches;
   if (typeof row.hrefPattern === 'string') {
     let hrefPattern;

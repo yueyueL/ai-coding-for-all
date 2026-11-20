@@ -15,12 +15,15 @@ for (const width of [360, 1280]) {
     await disclosure.focus();
     await page.keyboard.press('Enter');
     // The drawer's destinations (2026-11-11): the seven subjects, then its
-    // shortcuts, from the same data (src/data/siteNav.ts). It listed the old
-    // bar and every door of the Browse panel.
+    // shortcuts, from the same data (src/data/siteNav.ts), then the source
+    // code on GitHub, as the drawer ends (2026-11-20). It listed the old bar
+    // and every door of the Browse panel.
     await expect(navigation.getByRole('link')).toHaveText([
       'Start here', 'Tools', 'Learn', 'People', 'Opportunities', 'Explore', 'Landscape',
       'Tutorials', 'Communities', 'Learn in your language', 'Closing soon', 'What’s new', 'Help',
+      'Source code on GitHub',
     ]);
+    await expect(navigation.getByRole('link', {name: 'Source code on GitHub', exact: true})).toHaveAttribute('href', 'https://github.com/yueyueL/ai-coding-for-all');
     await expect(navigation.getByRole('link', {name: 'Landscape', exact: true})).toBeVisible();
     await expect(navigation.getByRole('link', {name: 'Tutorials', exact: true})).toHaveAttribute('href', /\/docs\/tutorials\/?$/);
     await expect(navigation.getByRole('link', {name: 'Communities', exact: true})).toHaveAttribute('href', /\/docs\/opportunities\/communities\/?$/);

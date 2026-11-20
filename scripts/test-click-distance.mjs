@@ -35,8 +35,8 @@
 // Assertions (gating):
 //   1. no docs/ route is deeper than MAX_DOC_DEPTH content clicks
 //   2. the set of routes unreachable by ANY click has not grown beyond the
-//      three legitimate utility routes (/search, /updates/archive,
-//      /updates/authors)
+//      one legitimate utility route (/search; /updates/archive and
+//      /updates/authors left with the Updates feed on 2026-11-20)
 //
 // Reported, never asserted: the canonical non-tag page count, full
 // click-distance histogram and level-1 branching factor under BOTH link
@@ -148,15 +148,16 @@ const MAX_DOC_DEPTH = 3;
 // action boundaries and are linked by their category and country shelves.
 // Current policy supersedes the historical ratchet rationale above: retain
 // the reviewed value as an advisory comparison point, not a growth veto.
+// 2026-11-20: the Updates feed was removed, so its six posts (one argued at
+// 428 above) no longer count; their lasting facts are on the entries, and
+// /new lists what the catalogue added. The threshold is advisory, so it is
+// not lowered.
 const CANONICAL_PAGE_ADVISORY_THRESHOLD = 457;
 // Reachable by neither content nor chrome, and legitimately so: /search is the
-// search UI the navbar opens as a widget, and the two /updates/* routes are
-// blog plumbing Docusaurus emits.
-const ALLOWED_UNREACHABLE = new Set([
-  '/search',
-  '/updates/archive',
-  '/updates/authors',
-]);
+// search UI the navbar opens as a widget. (Until 2026-11-20 two /updates/*
+// routes, blog plumbing Docusaurus emitted, were here too; the site has no
+// blog now.)
+const ALLOWED_UNREACHABLE = new Set(['/search']);
 
 const errors = [];
 const advisories = [];

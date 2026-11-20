@@ -174,9 +174,9 @@ const PAGE_PROBE = () => {
     canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '',
     ogTitle: document.querySelector('meta[property="og:title"]')?.getAttribute('content') || '',
     robots: document.querySelector('meta[name="robots"]')?.getAttribute('content') || '',
-    // Scoped to <main> at first, which reported /updates/archive as having no
-    // h1. It has one — Docusaurus puts the hero <h1> in a <header> BESIDE
-    // main, not inside it. Count every h1 that is page content, meaning
+    // Scoped to <main> at first, which reported the Updates archive (removed
+    // 2026-11-20) as having no h1. It had one — Docusaurus put the hero <h1>
+    // in a <header> BESIDE main, not inside it. Count every h1 that is page content, meaning
     // anything outside the navigation and footer landmarks.
     h1Count: pageH1s.length,
     h1Texts: pageH1s.map((h) => norm(h.textContent).slice(0, 120)),

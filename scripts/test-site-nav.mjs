@@ -83,7 +83,7 @@ check('the rows are the decided ones', () => {
     ],
     People: ['People to follow → /people', 'Communities → /docs/opportunities/communities', 'Forums & Q&A → /docs/learn/forums-qa'],
     Opportunities: ['Navigator → /opportunity-navigator', 'Closing soon → /closing-soon', 'Guides → /docs/opportunities'],
-    Explore: ['The field → /explore', 'Organizations → /made-by', 'What’s new → /new', 'Updates → /updates'],
+    Explore: ['The field → /explore', 'Organizations → /made-by', 'What’s new → /new'],
     Landscape: [],
   });
 });
@@ -106,8 +106,7 @@ const DOCS = docsRoutes();
 const SITE_PAGES = [
   '/learning', '/language-navigator', '/people', '/opportunity-navigator', '/opportunity-navigator/for/students',
   '/closing-soon', '/explore', '/explore/ai-agents', '/explore/security', '/made-by', '/made-by/github', '/new',
-  '/updates', '/updates/2026/10/17/free-ai-coding-october', '/updates/tags', '/materials', '/docs/tags',
-  '/docs/tags/newcomer', '/landscape',
+  '/materials', '/docs/tags', '/docs/tags/newcomer', '/landscape',
 ];
 const UNOWNED = ['/', '/search', '/docs', '/learn', '/learnings', '/explorer', '/peoples', '/new-things', '/landscapes'];
 
@@ -162,7 +161,6 @@ check('the lit rule is the decided one', () => {
     ['/explore/ai-agents', 'Explore'],
     ['/made-by/github', 'Explore'],
     ['/new', 'Explore'],
-    ['/updates/2026/10/17/free-ai-coding-october', 'Explore'],
     ['/materials', 'Explore'],
     ['/landscape', 'Landscape'],
     ['/landscape?pillar=tools', 'Landscape'],
@@ -198,7 +196,6 @@ check('a page gets its subject\'s row with the right tab current; a deeper docs 
     ['/made-by', 'Explore | Organizations'],
     ['/made-by/github', 'Explore | Organizations'],
     ['/new', 'Explore | What’s new'],
-    ['/updates', 'Explore | Updates'],
     ['/materials', 'Explore | —'],
     ['/docs/tools', 'Tools | Choose a tool'],
     ['/docs/tutorials', 'Start here | Tutorials'],
@@ -246,7 +243,7 @@ check('the footer is the header\'s subjects in its order, then the project; the 
       ['Learning map', 'Courses', 'Learn in your language', 'By your situation', 'Learning guides'],
       ['People to follow', 'Communities', 'Forums & Q&A'],
       ['Opportunity Navigator', 'Closing soon', 'Opportunity guides'],
-      ['Explore the field', 'Landscape', 'What’s new', 'Updates', 'RSS feed', 'Our pages by tag', 'How we verify', 'Report a problem', 'Suggest a resource'],
+      ['Explore the field', 'Landscape', 'What’s new', 'Our pages by tag', 'How we verify', 'Report a problem', 'Suggest a resource'],
     ],
   );
   // The first five columns are their rows: same routes, same order.
@@ -261,7 +258,7 @@ check('the footer is the header\'s subjects in its order, then the project; the 
 });
 
 // Routes the site builds that are not a Markdown page or a file in src/pages.
-const PLUGIN_ROUTES = new Set(['/explore', '/made-by', '/new', '/closing-soon', '/updates', '/opportunity-navigator']);
+const PLUGIN_ROUTES = new Set(['/explore', '/made-by', '/new', '/closing-soon', '/opportunity-navigator']);
 check('every route the navigation names is a page the repository builds, and none is a redirect', () => {
   const redirects = JSON.parse(fs.readFileSync(path.join(root, 'data/redirects.json'), 'utf8')).redirects;
   const redirected = new Set(redirects.flatMap((entry) => (Array.isArray(entry.from) ? entry.from : [entry.from])));
@@ -275,7 +272,7 @@ check('every route the navigation names is a page the repository builds, and non
     ...SUBJECTS.map((subject) => subject.to),
     ...allTabs.map(({tab}) => tab.to),
     ...SHORTCUTS.map((link) => link.to),
-    ...FOOTER_COLUMNS.flatMap((column) => column.links.filter((link) => !link.file).map((link) => link.to)),
+    ...FOOTER_COLUMNS.flatMap((column) => column.links.map((link) => link.to)),
   ];
   for (const route of new Set(routes)) {
     assert.ok(exists(route), `${route} is not a page`);

@@ -467,11 +467,6 @@ function fixtureAddedLandscape() {
     '日本語',
     'the language by its own name, when the caller knows it',
   );
-  assert.equal(pulse.dispatch, undefined, 'no post, no description');
-  assert.deepEqual(
-    projection.hubPulse({windows: [], recent, updated, dispatch: {date: '2026-10-01', summary: 'What changed.'}}).dispatch,
-    {date: '2026-10-01', summary: 'What changed.'},
-  );
 
   // Which five (latestAdded): the newest day first; within a day one row
   // from each pillar in turn and a shelf once, so the list is not five rows

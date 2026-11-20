@@ -1,0 +1,64 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-20-university-overview-ai-coding-first",
+  "title": "University classes: the default preview opens with coding with AI",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Stanford CS146S and CMU 15-113 led this shelf's default Landscape preview; both are Featured now (request 2026-11-20-learning-leads-with-ai-coding), and an ordinary preview shows only entries that are not, so their two slots did nothing. They leave the list, and the three ordinary classes already in it whose main subject is AI-assisted software work move to the front: Tsinghua's Advanced AI Programming (2026), UIUC CS598LMZ on software quality assurance with generative AI, and KAIST CS454 on AI-based software engineering. The rest keep their order. Nothing is added; the list is eighteen long.",
+  "operations": [
+    {
+      "op": "update",
+      "shelf": "resources/university-class-materials",
+      "set": {
+        "overview": [
+          "tsinghua-advanced-ai-programming-2026",
+          "uiuc-cs598lmz-software-qa-generative-ai",
+          "kaist-cs454-ai-based-software-engineering",
+          "mit-opencourseware-6-100l-introduction-to-cs-and-programming-using-python",
+          "berkeley-cs61a-fall-2026",
+          "cs229-machine-learning",
+          "stanford-cs224n",
+          "cmu-machine-learning-in-production",
+          "dtu-02476-machine-learning-operations",
+          "full-stack-llm-bootcamp",
+          "cmu-10-414-10-714-deep-learning-systems",
+          "epfl-cs-433-machine-learning-2025",
+          "stanford-cs231n",
+          "lmu-munich-introduction-to-machine-learning",
+          "dtu-02456-deep-learning-pytorch",
+          "harvard-cs-2881r-ai-safety",
+          "ruc-llmbook-zh-course-slides",
+          "pes-university-genai-101-from-llms-to-agents"
+        ]
+      },
+      "expect": {
+        "overview": [
+          "stanford-modern-software-developer",
+          "cmu-15-113-effective-coding-with-ai",
+          "mit-opencourseware-6-100l-introduction-to-cs-and-programming-using-python",
+          "berkeley-cs61a-fall-2026",
+          "cs229-machine-learning",
+          "stanford-cs224n",
+          "cmu-machine-learning-in-production",
+          "dtu-02476-machine-learning-operations",
+          "full-stack-llm-bootcamp",
+          "cmu-10-414-10-714-deep-learning-systems",
+          "tsinghua-advanced-ai-programming-2026",
+          "epfl-cs-433-machine-learning-2025",
+          "stanford-cs231n",
+          "uiuc-cs598lmz-software-qa-generative-ai",
+          "kaist-cs454-ai-based-software-engineering",
+          "lmu-munich-introduction-to-machine-learning",
+          "dtu-02456-deep-learning-pytorch",
+          "harvard-cs-2881r-ai-safety",
+          "ruc-llmbook-zh-course-slides",
+          "pes-university-genai-101-from-llms-to-agents"
+        ]
+      },
+      "reason": "Drop the two now-Featured classes from the ordinary preview and lead with the ordinary classes on AI-assisted software work."
+    }
+  ]
+}

@@ -10,17 +10,12 @@ import {OPPORTUNITY_E2E_SAMPLE} from './opportunity-routes';
  * WHY: a screen-reader user navigates a long page by jumping heading to
  * heading. A jump from h1 straight to h3 tells them a level of structure
  * exists that they missed, so they go looking for it. Two pages here shipped
- * exactly that defect:
- *
- *   /updates        - no <h1> at all (fixed in 04f01c6, src/theme/BlogListPage)
- *   /updates/archive - h1 -> h3, no h2 anywhere (fixed in
- *                      src/theme/BlogArchivePage; the ONLY axe-core violation
- *                      on the site across 76 scans of 34 URLs, 2026-08-13)
- *
- * Both were upstream theme-classic defaults, which means both come back the
- * moment someone deletes a swizzle to "reduce customisation". scripts/
- * validate-build.mjs counts <h1> tags on every built page but says nothing
- * about the ORDER of the rest, so nothing but this file stops the return.
+ * exactly that defect, both upstream theme-classic defaults: the Updates list
+ * had no <h1> at all and its archive went h1 -> h3 (the ONLY axe-core
+ * violation on the site across 76 scans of 34 URLs, 2026-08-13). Both left
+ * with the blog on 2026-11-20. scripts/validate-build.mjs counts <h1> tags on
+ * every built page but says nothing about the ORDER of the rest, so nothing
+ * but this file stops the same defect on another template.
  *
  * This mirrors axe-core's `heading-order` rule: whole document, DOM order,
  * every level counted, a failure being any heading more than one level below
@@ -35,10 +30,6 @@ import {OPPORTUNITY_E2E_SAMPLE} from './opportunity-routes';
  */
 
 const PAGES = [
-  // The archive: hero <h1> from the theme, year groups rendered in main.
-  {label: '/updates/archive', path: 'updates/archive'},
-  // The blog list template that carries the 04f01c6 fix.
-  {label: '/updates', path: 'updates'},
   // Custom React landing page, headings written by hand.
   {label: 'the homepage', path: ''},
   // A handbook doc: MDX prose plus a client-rendered Mermaid diagram.
@@ -77,8 +68,8 @@ async function headingsInDomOrder(page: Page): Promise<Heading[]> {
         // display. visibilityProperty adds visibility:hidden.
         //
         // Note what this deliberately does NOT filter: headings that are
-        // visually hidden but still read aloud (the sr-only h2 on /updates
-        // is clipped to 1px, not hidden). Those are real headings to the
+        // visually hidden but still read aloud (an sr-only heading is
+        // clipped to 1px, not hidden). Those are real headings to the
         // reader this test exists for, so they must count.
         return element.checkVisibility({visibilityProperty: true});
       })

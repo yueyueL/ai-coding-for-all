@@ -28,7 +28,6 @@ import {loadLandscapeSource} from './lib/landscape-source.mjs';
 
 const projectRoot = process.cwd();
 const docsRoot = path.join(projectRoot, 'docs');
-const blogRoot = path.join(projectRoot, 'blog');
 const buildRoot = path.join(projectRoot, 'build');
 const jsonOnly = process.argv.includes('--json');
 const collectOnly = process.argv.includes('--collect-only');
@@ -206,11 +205,6 @@ for (const rel of walk(docsRoot)) {
     }
   }
   addMarkdownBodyLinks(source, `docs/${rel}`);
-}
-
-for (const rel of walk(blogRoot)) {
-  const source = fs.readFileSync(path.join(blogRoot, rel), 'utf8');
-  addMarkdownBodyLinks(source, `blog/${rel}`);
 }
 
 // Built HTML catches links emitted by React/MDX components and custom pages,

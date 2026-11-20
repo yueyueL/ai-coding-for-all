@@ -5,13 +5,13 @@ description: Stanford's public course schedule, readings, and slides on coding m
 level: advanced
 language: English
 cost: free
-access: "Open the public schedule, readings, and linked slides without payment. This entry does not include Stanford enrollment, credit, instructor access, or private class systems; the material assumes substantial programming experience."
+access: "Open the public schedule and readings, the Fall 2025 slides and both runs' assignments in the course's public GitHub repository without payment or an account; the Fall 2026 slide links first ask for a free email newsletter sign-up. This entry does not include Stanford enrollment, credit, instructor access, or private class systems; the material assumes substantial programming experience."
 source: "https://themodernsoftware.dev/"
 tags: [advanced, free, courses, university-courses, tools, reading, by-university]
 format: reading
 made_by: university
 maturity: experimental
-last_checked: "2026-08-04"
+last_checked: "2026-11-20"
 ---
 
 Stanford CS146S studies AI-assisted coding as a modern development
@@ -29,13 +29,22 @@ full-lifecycle shape is more durable than any single product lesson.
 ## Good to know
 
 - The course page and linked public materials opened without payment when
-  checked on 2026-08-04. This entry covers public materials, not Stanford
+  checked on 2026-11-20. This entry covers public materials, not Stanford
   admission, enrollment, credit, or access to private class systems.
-- **Re-verification note.** On 2026-08-04 the site rendered fully for
-  our fetch again: it now fronts the upcoming Fall 2026 run (instructor
-  Mihail Eric) and keeps the complete Fall 2025 archive — ten weeks of
-  topics, readings, public Google Slides decks, and assignments in a
-  public GitHub repository — reachable without payment or login.
+- **What is public (checked 2026-11-20).** The site fronts the Fall 2026
+  run (instructor Mihail Eric). Its Syllabus tab lists each week's topics
+  and readings, from the internals of a coding agent through context
+  engineering, spec-driven development, MCP, agent skills and CLAUDE.md or
+  AGENTS.md set-ups, and for some sessions completed code and transcripts,
+  which open directly. Its Fall 2026 slide links first ask for a free sign-up
+  to the course's email newsletter. The linked Fall 2025 archive opens its
+  slides directly.
+- **Assignments.** Both runs' assignments are in the course's public GitHub
+  repository: its main branch now holds Fall 2026's and a `fall2025` branch
+  keeps Fall 2025's (weeks 1 to 8). The Fall 2025 archive's assignment links
+  still point at the main branch, so weeks 1 to 6 open the newer briefs and
+  weeks 7 and 8 are missing there; switch to the `fall2025` branch for the
+  ones that archive taught.
 - The official page lists "CS111/CS161 equivalent programming
   experience" as the prerequisite and recommends Stanford's AI courses
   ("CS221/229 recommended"). It is not a start-from-zero course.

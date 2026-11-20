@@ -156,12 +156,11 @@ export const SUBJECTS: readonly Subject[] = [
     label: 'Explore',
     to: '/explore',
     // /docs/tags is /materials' second level (a tag's own list of pages).
-    owns: ['/explore', '/made-by', '/new', '/updates', '/materials', '/docs/tags'],
+    owns: ['/explore', '/made-by', '/new', '/materials', '/docs/tags'],
     tabs: [
       {id: 'field', label: 'The field', long: 'Explore the field', to: '/explore'},
       {id: 'organizations', label: 'Organizations', to: '/made-by'},
       {id: 'new', label: 'What’s new', to: '/new'},
-      {id: 'updates', label: 'Updates', to: '/updates'},
     ],
   },
   {
@@ -283,14 +282,9 @@ export const SHORTCUTS: readonly NavLink[] = [
 /** The drawer's first row: the beginner's door, with its one line. */
 export const START_LINE = 'New to coding? The free guided path';
 
-export interface FooterLink extends NavLink {
-  /** A file the site serves (the feed), not a page. */
-  file?: boolean;
-}
-
 export interface FooterColumn {
   title: string;
-  links: readonly FooterLink[];
+  links: readonly NavLink[];
 }
 
 const column = (id: SubjectId): FooterColumn => ({title: subject(id).label, links: subject(id).tabs.map(named)});
@@ -312,8 +306,6 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
       named(tab('explore', 'field')),
       {label: subject('landscape').label, to: subject('landscape').to},
       named(tab('explore', 'new')),
-      named(tab('explore', 'updates')),
-      {label: 'RSS feed', to: '/updates/rss.xml', file: true},
       {label: 'Our pages by tag', to: '/materials'},
       {label: 'How we verify', to: '/docs/start-here/how-we-verify'},
       {label: 'Report a problem', to: '/docs/help/report-a-problem'},

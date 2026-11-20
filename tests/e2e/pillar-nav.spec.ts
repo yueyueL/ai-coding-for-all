@@ -39,7 +39,6 @@ const ROWS: Array<[route: string, subject: string, current: string, token: 'page
   ['made-by', 'Explore', 'Organizations', 'page'],
   ['made-by/github', 'Explore', 'Organizations', 'true'],
   ['new', 'Explore', 'What’s new', 'page'],
-  ['updates', 'Explore', 'Updates', 'page'],
   ['materials', 'Explore', '', ''],
   ['docs/tools', 'Tools', 'Choose a tool', 'page'],
   ['docs/start-here/paths/the-full-path', 'Start here', 'Guided path', 'page'],
@@ -194,7 +193,7 @@ test.describe('the tab row', () => {
       const context = await browser.newContext({baseURL, viewport: {width, height: 844}, isMobile: true, hasTouch: true});
       const page = await context.newPage();
       try {
-        for (const [route, current] of [['docs/help', 'Help'], ['docs/learn', 'Guides'], ['updates', 'Updates'], ['learning', 'Learning map'], ['docs/start-here/glossary', 'Glossary']] as const) {
+        for (const [route, current] of [['docs/help', 'Help'], ['docs/learn', 'Guides'], ['new', 'What’s new'], ['learning', 'Learning map'], ['docs/start-here/glossary', 'Glossary']] as const) {
           await gotoHydrated(page, route);
           const facts = await page.evaluate(() => {
             const nav = document.querySelector<HTMLElement>('[data-pillar-nav]')!;

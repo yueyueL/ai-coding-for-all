@@ -576,10 +576,10 @@
       "cost": "free",
       "added": "2026-09-23",
       "costEvidence": {
-        "url": "https://academy.claude.com/",
-        "checked": "2026-10-19"
+        "url": "https://academy.claude.com/courses/claude-code-101",
+        "checked": "2026-11-20"
       },
-      "costNote": "The course is free; practising in Claude Code needs a paid Claude plan (Pro, Max or Enterprise) or an API key.",
+      "costNote": "The course is free; practicing in Claude Code needs a paid Claude plan (Pro, Max, Ultra, Team or Enterprise) or an API key.",
       "lifecycle": "open",
       "topics": [
         "ai-assisted-coding",
@@ -619,9 +619,9 @@
         },
         {
           "kind": "prerequisite",
-          "value": "Stated prerequisites: basic familiarity with a code editor and the command line, and a Claude account (Pro, Max or Enterprise) or an API key for the hands-on parts.",
+          "value": "Stated prerequisites: basic familiarity with a code editor and the command line, and a Claude account (Pro, Max, Ultra, Team or Enterprise) or an API key; no prior experience with AI tools is assumed.",
           "url": "https://academy.claude.com/courses/claude-code-101",
-          "checked": "2026-10-19"
+          "checked": "2026-11-20"
         },
         {
           "kind": "commitment",
@@ -634,7 +634,10 @@
         "/docs/learn/courses/ai-assisted-development/anthropic-academy",
         "map-only:anthropic-introduction-to-mcp"
       ],
-      "madeBy": "product-company"
+      "madeBy": "product-company",
+      "landmark": "Twelve lessons and a quiz, about 1.5 hours, built around explore, plan, code, commit; practicing needs a paid plan or API key.",
+      "recommendedFor": "Developers trying a terminal coding agent for the first time",
+      "landmarkReviewed": "2026-11-20"
     },
     {
       "kind": "map-only",
@@ -4155,14 +4158,11 @@
     {
       "kind": "hub",
       "permalink": "/docs/learn/courses/ai-and-ml/fast-ai",
-      "landmark": "A free 2022 course for people who already code: lesson one trains and uses a working model, then later lessons show what it did.",
       "topics": [
         "machine-learning"
       ],
       "scope": "course",
-      "track": "project-paths",
-      "recommendedFor": "Coders with a year of experience who want to train a model first, theory after",
-      "landmarkReviewed": "2026-09-24"
+      "track": "project-paths"
     },
     {
       "kind": "hub",
@@ -4176,7 +4176,6 @@
     {
       "kind": "hub",
       "permalink": "/docs/learn/courses/ai-and-ml/hugging-face-llm-course",
-      "landmark": "A free, ad-free, text-first course from transformers to fine-tuning, with community translations; solid Python is expected.",
       "topics": [
         "llm-foundations"
       ],
@@ -4185,9 +4184,7 @@
         "hugging-face-hub"
       ],
       "scope": "course",
-      "track": "self-paced-courses",
-      "recommendedFor": "Python programmers moving from calling models to fine-tuning them",
-      "landmarkReviewed": "2026-09-24"
+      "track": "self-paced-courses"
     },
     {
       "kind": "hub",
@@ -4206,9 +4203,6 @@
       ],
       "scope": "course",
       "track": "self-paced-courses",
-      "landmark": "Self-paced with no deadline and a free account; its notebooks use limited hosted credits, so plan a local or other compute route.",
-      "recommendedFor": "Python programmers building a first agent with open-source frameworks",
-      "landmarkReviewed": "2026-09-24",
       "about": [
         "smolagents",
         "llamaindex",
@@ -4425,10 +4419,7 @@
         "debugging-with-ai",
         "git-and-version-control"
       ],
-      "track": "short-courses",
-      "landmark": "Nine short lectures on the shell, Git and debugging an agent relies on, one on agentic coding; the notes clone for offline use.",
-      "recommendedFor": "Learners who can code but freeze at the terminal an agent works in",
-      "landmarkReviewed": "2026-09-24"
+      "track": "short-courses"
     },
     {
       "kind": "hub",
@@ -5970,7 +5961,10 @@
         "cursor"
       ],
       "track": "product-courses",
-      "madeBy": "product-company"
+      "madeBy": "product-company",
+      "landmark": "Shown in Cursor but meant for any AI tool: limits, tokens and pricing, then agents for features, bugs and review; no sign-in.",
+      "recommendedFor": "Programmers who want a working mental model before paying for AI tools",
+      "landmarkReviewed": "2026-11-20"
     },
     {
       "kind": "map-only",
@@ -12650,8 +12644,9 @@
       "cost": "free",
       "costEvidence": {
         "url": "https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/",
-        "checked": "2026-09-16"
+        "checked": "2026-11-20"
       },
+      "costNote": "The video lessons need no payment; the graded quiz and the accomplishment come with DeepLearning.AI Pro.",
       "topics": [
         "ai-assisted-coding",
         "software-engineering-practice",
@@ -12676,7 +12671,10 @@
         "map-only:deeplearning-ai-events",
         "/docs/learn/courses/ai-assisted-development/deeplearning-ai-short-courses"
       ],
-      "madeBy": "commercial-publisher"
+      "madeBy": "commercial-publisher",
+      "landmark": "Fifteen video lessons built with JetBrains: a project constitution, feature specs, plan-implement-verify loops, then legacy code.",
+      "recommendedFor": "Coding-agent users who want specs to keep longer features on track",
+      "landmarkReviewed": "2026-11-20"
     },
     {
       "kind": "map-only",
@@ -20838,25 +20836,25 @@
     }
   ],
   "overview": [
-    "harvard-cs50p",
-    "anthropic-claude-code-101",
-    "cursor-learn",
-    "elements-of-ai",
-    "full-stack-open",
-    "microsoft-generative-ai-for-beginners",
-    "google-machine-learning-crash-course",
+    "openai-academy-get-started-with-codex",
+    "github-copilot-agents-workshop",
     "southampton-coding-with-ai",
+    "openclassrooms-ai-coding-agents",
     "openssf-lfel1012-secure-ai-ml-driven-development",
-    "university-helsinki-python-mooc",
-    "cs50-ai",
     "anthropic-claude-platform-101",
+    "microsoft-ai-agents-for-beginners",
+    "microsoft-generative-ai-for-beginners",
+    "harvard-cs50p",
+    "full-stack-open",
+    "university-helsinki-python-mooc",
     "python-for-everybody",
     "sqlbolt",
     "w3c-digital-accessibility-foundations",
-    "microsoft-ai-agents-for-beginners",
-    "openclassrooms-ai-coding-agents",
-    "edraak-ai-for-employment",
     "django-girls-tutorial",
+    "elements-of-ai",
+    "cs50-ai",
+    "google-machine-learning-crash-course",
+    "edraak-ai-for-employment",
     "moeys-khmer-scratch-ai"
   ]
 }

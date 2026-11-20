@@ -1,0 +1,47 @@
+/* The repository link (index.tsx). The header's mark is drawn as the theme
+   toggle beside it is: a 44px box, the bar's link colour, the toggle's hover
+   wash. Hidden below 997px, where the drawer names it instead. */
+.navbarLink {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ifm-navbar-link-color);
+  transition: background var(--ifm-transition-fast);
+}
+
+.navbarLink:hover,
+.navbarLink:focus-visible {
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-navbar-link-color);
+}
+
+@media (min-width: 997px) {
+  .navbarLink {
+    display: inline-flex;
+  }
+}
+
+/* The drawer's row: a shortcut's size, over the same hairline as the
+   Shortcuts heading, with the mark before the words. */
+.drawerLink {
+  gap: var(--hub-space-2);
+  margin-top: var(--hub-space-2);
+  padding-top: 12px;
+  padding-bottom: 8px;
+  border-top: 1px solid var(--hub-border-muted);
+  border-radius: 0;
+}
+
+.drawerMark {
+  flex: 0 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbarLink {
+    transition: none;
+  }
+}

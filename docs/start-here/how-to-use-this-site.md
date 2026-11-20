@@ -77,7 +77,7 @@ opens with its own short answer, so this list only points the way:
 - **Solve today's problem:** [search](/search), or the
   front pages of [Tools](tools/index.md), [Learning resources](learn/index.md)
   and [Opportunities](opportunities/index.md). [Help](help/index.md) is for
-  errors and stuck moments; [Updates](/updates) notes some notable access changes.
+  errors and stuck moments; [What's new](/new) lists the newest additions.
 
 Each of the three maps has a **Show** switch. **Names**, the default, prints
 every entry's name. **Icons only** draws each entry as its logo, photo or two

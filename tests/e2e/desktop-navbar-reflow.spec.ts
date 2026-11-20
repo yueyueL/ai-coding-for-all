@@ -174,10 +174,18 @@ for (const [name, engine] of [['Chromium', chromium], ['WebKit', webkit]] as con
         await assertHeader(page, 997, 600, 2, 200);
         await assertSubjects(page);
         await textSize(page, 100);
-        // Seven links, the theme toggle and Search share one row at 997px in
-        // a wide face too: the field rests as its icon button below 1200px.
+        // Seven links, the repository's mark, the theme toggle and Search
+        // share one row at 997px in a wide face too: the field rests as its
+        // icon button below 1260px.
         await assertHeader(page, 997, 600, 1, 100);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(997);
+        // And where the field becomes a field (2026-11-20: in Verdana the bar
+        // wrapped at 1200-1210px once the mark joined it, while the field
+        // still opened at 1200px).
+        for (const wide of [1259, 1260]) {
+          await page.setViewportSize({width: wide, height: 600});
+          await assertHeader(page, wide, 600, 1, 100);
+        }
       } finally { await context.close(); await browser.close(); }
     });
   }

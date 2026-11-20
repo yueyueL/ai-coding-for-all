@@ -85,5 +85,5 @@ executed by CI.
 ## What you can expect
 
 No bounty program exists for this project, and none is planned. What a
-reporter gets is an acknowledgement, a fix, a dated note in the site's Updates
-feed when the problem affected readers, and credit if you want it.
+reporter gets is an acknowledgement, a fix, a dated note on the affected page
+when the problem affected readers, and credit if you want it.

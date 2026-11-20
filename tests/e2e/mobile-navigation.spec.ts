@@ -48,6 +48,12 @@ for (const [engine, browserType] of [['Chromium', chromium], ['WebKit', webkit]]
         await expect(shortcuts.getByRole('link')).toHaveText(['Tutorials', 'Communities', 'Learn in your language', 'Closing soon', 'What’s new', 'Help']);
         const tops = await shortcuts.getByRole('link').evaluateAll((links) => links.map((link) => Math.round(link.getBoundingClientRect().top)));
         expect(new Set(tops).size, 'one shortcut per row').toBe(tops.length);
+        // The source code under the shortcuts, by name (2026-11-20): a row of
+        // its own, not a seventh shortcut, and on the first screen.
+        const repo = drawer.getByRole('link', {name: 'Source code on GitHub', exact: true});
+        await expect(repo).toHaveAttribute('href', 'https://github.com/yueyueL/ai-coding-for-all');
+        await expect(repo).toBeInViewport({ratio: 1});
+        await fitsPhone(repo, width, 800);
         const close = drawer.getByRole('button', {name: 'Close navigation bar'});
         const mode = drawer.getByRole('button', {name: /Switch between dark and light mode/});
         await expect(close, 'focus enters the visible Close control').toBeFocused();

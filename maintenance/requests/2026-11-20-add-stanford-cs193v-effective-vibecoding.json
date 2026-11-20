@@ -1,0 +1,120 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-20-add-stanford-cs193v-effective-vibecoding",
+  "title": "Add Stanford CS193V: Effective Vibecoding",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The owner asked (2026-11-20) for Stanford CS193V to be considered after verifying its content and availability. Read on 2026-11-20: it is Stanford's Fall 2026 class on building and deploying software with Claude Code and OpenAI Codex without reading or writing code, written for students outside computer science. Its 17 lecture pages (15 with slide PDFs), 11 assignment briefs and the course environment's installer are public; the starter repositories sit in a GitHub organization for enrolled students, the homework's Claude Code and Codex come through Stanford's site licenses (the equivalent of their $20-a-month tiers), and lectures are in person and not recorded, so the row says what an outside reader can use and what they must bring. Level intermediate, not newcomer: the syllabus asks for CS106A or about three months of programming, and newcomer on this site means no coding background. It sits beside CS146S on the AI-assisted coding route; the syllabus itself sends computer science students to CS146S. Not Featured and not a suggested start: it is the inaugural run, and its own syllabus warns of rough edges. Logo: Stanford's existing mark, recorded in data/logo-brand-aliases.json beside CS231n and CS253; the class publishes no mark of its own.",
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "resources/university-class-materials",
+      "row": {
+        "kind": "map-only",
+        "id": "stanford-cs193v-effective-vibecoding",
+        "name": "Stanford CS193V: Effective Vibecoding",
+        "homepage": "https://web.stanford.edu/class/cs193v/",
+        "summary": "Stanford's Fall 2026 class on building software with Claude Code and Codex without writing code: lecture slides, assignment briefs and a final project.",
+        "cost": "free",
+        "costEvidence": {
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/assignments/a0/",
+          "checked": "2026-11-20"
+        },
+        "costNote": "Slide PDFs, briefs and installer are public; Stanford licenses Claude Code and Codex for its students, so others need their own.",
+        "scope": "course",
+        "level": "intermediate",
+        "topics": [
+          "ai-assisted-coding",
+          "software-engineering-practice",
+          "web-development"
+        ],
+        "skills": [
+          "plan-before-you-build",
+          "testing-with-ai",
+          "git-and-version-control"
+        ],
+        "languageCodes": [
+          "en"
+        ],
+        "languageEvidence": {
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+          "checked": "2026-11-20"
+        },
+        "facts": [
+          {
+            "kind": "benefit",
+            "value": "Public pages give 17 dated lectures, 15 with slide PDFs, from the terminal, Git and testing to deployment, databases, authentication, teamwork and code quality, plus 11 assignment briefs.",
+            "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/",
+            "checked": "2026-11-20"
+          },
+          {
+            "kind": "prerequisite",
+            "value": "CS106A or at least three months of programming; the syllabus expects little to no code reading or writing and recommends CS146S to computer science students instead.",
+            "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+            "checked": "2026-11-20"
+          },
+          {
+            "kind": "eligibility",
+            "value": "Homework runs Claude Code and OpenAI Codex inside the course environment, with starter repositories in a GitHub organization that enrolled students join from their Stanford email.",
+            "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/assignments/a1/",
+            "checked": "2026-11-20"
+          },
+          {
+            "kind": "commitment",
+            "value": "Three units, about nine hours a week (three in lecture and tutorial, six on homework), with in-person lectures that are not recorded and a team final project.",
+            "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+            "checked": "2026-11-20"
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "lectures-and-assignments",
+        "madeBy": "university"
+      },
+      "evidence": [
+        {
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/",
+          "quote": "This new explores how to build software with AI-assisted coding agents without reading or writing any code by hand."
+        },
+        {
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+          "quote": "This course is meant to serve a wide cross-section of the university. You are not expected to be a CS major. The only prerequisite is CS106A"
+        },
+        {
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+          "quote": "If you have at least three months' programming experience, you should be in the right place."
+        },
+        {
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+          "quote": "We strongly recommend that CS students take CS146S instead of this course."
+        },
+        {
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+          "quote": "Expect to spend around nine total hours each week on this course: three hours in lecture plus tutorials, and six hours on homework."
+        },
+        {
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus",
+          "quote": "Lectures are not recorded this quarter and you will need to attend in person."
+        },
+        {
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/assignments/a1/",
+          "quote": "We've created a development environment you can use to run Claude Code and OpenAI Codex, as well as to download assignment starter files and submit your homework."
+        },
+        {
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/assignments/a1/",
+          "quote": "You should have received (or will soon receive) an email at your @stanford.edu address with a link you can use to join."
+        },
+        {
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/cs193v-dev/install-macos",
+          "quote": "curl -fsSL cs193v.stanford.edu/cs193v-dev/files/install-cs193v.sh | bash"
+        },
+        {
+          "url": "https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/assignments/a0/",
+          "quote": "Stanford has site licenses with each company, providing you free access to the equivalent of their $20/month paid tiers."
+        }
+      ]
+    }
+  ]
+}

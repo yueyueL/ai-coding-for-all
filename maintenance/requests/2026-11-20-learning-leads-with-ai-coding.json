@@ -1,0 +1,554 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-20-learning-leads-with-ai-coding",
+  "title": "Learning: Featured courses lead with AI-assisted software development",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The owner asked (2026-11-20) that courses teaching AI-assisted software development lead the Learning pages, with Stanford CS146S strongly visible, and that general CS and ML foundations stay but not dominate Featured. Full courses go from eight picks to seven, five of them about coding with AI: Claude Code 101, Cursor Learn and spec-driven development join GitHub Copilot Fundamentals and NPTEL, beside two coding foundations, CS50x and The Odin Project (which keeps \"Learn by building real projects\" its pick). By group that is product courses 3, self-paced 2, short courses 1, project paths 1, so the places above six go to groups with no other pick. MIT's Missing Semester, fast.ai and the Hugging Face LLM and agents courses step back. The Codex course stays an ordinary entry, first on the Codex guide: its lessons sit behind an Academy sign-in and its page names no plan for the lab, so its on-ramp is not settled enough for a large tile. University classes: CS146S and CMU 15-113 join NJIT CS 485 and UMD CMSC 398Z; Stanford CS336 stays as the LLM-internals pick and NTU's course as the agents pick; CMU 11-711 steps back. Recorded exception to \"a group with none before a second in one with some\": \"Use AI while writing and maintaining software\" holds four of six picks while some ML groups hold none, because it is this site's subject and the owner asked for it to lead. Every row stays in the catalogue, and the rows stepping back keep their suggested-start places. CS146S is re-verified: its access line now names the Fall 2026 slide sign-up and where each run's assignments are, and it is first on its route. Two rows were corrected while re-read: Claude Code 101's plan list and the spec-driven course's Pro features.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "stanford-modern-software-developer",
+      "set": {
+        "landmark": "Fall 2025 slides open directly; both runs' assignments are in a public GitHub repo; Fall 2026 slides need a newsletter sign-up.",
+        "recommendedFor": "Experienced programmers learning to direct coding agents across a project",
+        "landmarkReviewed": "2026-11-20"
+      },
+      "reason": "The owner asked for this class to be easy to find. Its public schedule covers the whole AI-native workflow: agent internals, context, spec-driven development, MCP, skills, review and testing. The sentence names what a reader meets on 2026-11-20: Fall 2026 slide links ask for a newsletter sign-up in the rendered Syllabus tab, Fall 2025 slides open directly, and the assignment repository keeps Fall 2026 on its main branch and Fall 2025 on a fall2025 branch.",
+      "evidence": {
+        "url": "https://themodernsoftware.dev/",
+        "checked": "2026-11-20",
+        "quote": "This course examines the emerging practices and technologies behind AI-native software development, including MCP, agent skills, spec-driven development, loop engineering, and the software factory."
+      }
+    },
+    {
+      "op": "update",
+      "id": "stanford-modern-software-developer",
+      "set": {
+        "access": "Open the public schedule and readings, the Fall 2025 slides and both runs' assignments in the course's public GitHub repository without payment or an account; the Fall 2026 slide links first ask for a free email newsletter sign-up. This entry does not include Stanford enrollment, credit, instructor access, or private class systems; the material assumes substantial programming experience."
+      },
+      "expect": {
+        "access": "Open the public schedule, readings, and linked slides without payment. This entry does not include Stanford enrollment, credit, instructor access, or private class systems; the material assumes substantial programming experience."
+      },
+      "reason": "Read 2026-11-20: the rendered Syllabus tab shows a \"Sign up to view the slides\" dialog on every Fall 2026 slide link, while the Fall 2025 slide links open the decks directly; the assignment repository (mihail911/modern-software-dev-assignments) holds Fall 2026 on master and Fall 2025 on its fall2025 branch. The access line said only \"linked slides without payment\".",
+      "evidence": {
+        "url": "https://themodernsoftware.dev/",
+        "checked": "2026-11-20",
+        "quote": "AI coding strategies that work delivered to your inbox."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "stanford-modern-software-developer",
+      "checked": "2026-11-20",
+      "urls": [
+        "https://themodernsoftware.dev/"
+      ],
+      "quotes": [
+        {
+          "url": "https://themodernsoftware.dev/",
+          "quote": "CS111/CS161 equivalent programming experience. CS221/229 recommended."
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "id": "cmu-15-113-effective-coding-with-ai",
+      "set": {
+        "landmark": "Builds something with AI every week from day one, starting with a portfolio site; assumes CMU 15-112-level Python first.",
+        "recommendedFor": "Python programmers building their first complete apps with AI help",
+        "landmarkReviewed": "2026-11-20"
+      },
+      "reason": "A whole public semester of building software with AI tools, with weekly projects, quality standards and attribution.",
+      "evidence": {
+        "url": "https://www.cs.cmu.edu/~mdtaylor/113/S26/",
+        "checked": "2026-11-20",
+        "quote": "This course jumps into AI-assisted programming from Day 1."
+      }
+    },
+    {
+      "op": "update",
+      "id": "cmu-advanced-nlp-11-711",
+      "unset": [
+        "landmark",
+        "recommendedFor",
+        "landmarkReviewed"
+      ],
+      "expect": {
+        "landmark": "A finished graduate NLP course to self-study: decks, readings, code and specs for a small-Llama build and a RAG system.",
+        "recommendedFor": "Self-studying LLMs at graduate depth, if you know Python, linear algebra and deep learning",
+        "landmarkReviewed": "2026-09-24"
+      },
+      "reason": "Rebalancing Featured toward AI-assisted software development (owner request, 2026-11-20). Stanford CS336 stays Featured as the LLM-internals pick, so this group keeps one; 11-711 stays on the shelf and a suggested start there."
+    },
+    {
+      "op": "update",
+      "shelf": "resources/university-class-materials",
+      "set": {
+        "intents": {
+          "note": "A class as it was taught to enrolled students — slides, recordings, notes, often the assignments. Nobody checks your work and you set the pace. What was published decides the shelf, never who published it. Grouped by what the class is MAINLY about (its first topics); the Kind view says what each class published.",
+          "restLabel": "Programming, software engineering and everything else",
+          "groups": [
+            {
+              "key": "ai-assisted-coding",
+              "question": "Use AI while writing and maintaining software",
+              "hint": "Coding assistants and AI-assisted software engineering — the closest campus equivalent of this site's central workflow.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "ai-assisted-coding"
+                  ],
+                  "n": 2
+                }
+              },
+              "starts": [
+                "stanford-modern-software-developer",
+                "cmu-15-113-effective-coding-with-ai",
+                "njit-cs485-ai-assisted-software-engineering"
+              ]
+            },
+            {
+              "key": "agents-and-tools",
+              "question": "Build agents and connect tools to them",
+              "hint": "Agent architectures, tool use and MCP rather than day-to-day coding assistance.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "ai-agents",
+                    "mcp-and-tools"
+                  ],
+                  "n": 2
+                }
+              },
+              "starts": [
+                "university-of-virginia-cs6501-workshop-on-building-ai-agents",
+                "michigan-eecs498-mobile-full-stack-agentic-ai"
+              ]
+            },
+            {
+              "key": "safety-and-evaluation",
+              "question": "Safety, alignment and how these systems are evaluated",
+              "hint": "Classes whose main subject is what goes wrong, how it is measured, and what is being done about it.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "ai-safety-security",
+                    "ai-evaluation"
+                  ],
+                  "n": 1
+                }
+              },
+              "starts": [
+                "harvard-cs-2881r-ai-safety"
+              ]
+            },
+            {
+              "key": "ml-systems",
+              "question": "ML systems: training, serving and operating models",
+              "hint": "GPUs, distributed training, serving, efficiency and MLOps — the engineering beneath a model rather than the apps built with it.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "devops-deployment"
+                  ],
+                  "n": 2
+                }
+              },
+              "starts": [
+                "cmu-10-414-10-714-deep-learning-systems",
+                "dtu-02476-machine-learning-operations"
+              ]
+            },
+            {
+              "key": "building-on-models",
+              "question": "Build on a model: prompting, retrieval, fine-tuning",
+              "hint": "The engineering between a base model and a working system, including prompt design and its limits. Many are NLP classes that spend their second half here.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "rag-and-data",
+                    "model-customization",
+                    "prompt-engineering"
+                  ],
+                  "n": 2
+                }
+              },
+              "starts": [
+                "sdsu-cs668-applied-large-language-models"
+              ]
+            },
+            {
+              "key": "llm-internals",
+              "question": "How language models work, from the inside",
+              "hint": "Architecture, pretraining, and the NLP that came before. Usually assumes linear algebra and Python.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "llm-foundations"
+                  ],
+                  "n": 1
+                }
+              },
+              "starts": [
+                "stanford-cs336-language-modeling-from-scratch",
+                "stanford-cs224n",
+                "cmu-advanced-nlp-11-711"
+              ]
+            },
+            {
+              "key": "deep-learning",
+              "question": "Deep learning, through to transformers",
+              "hint": "Neural networks from the ground up, ending at attention and language models. The usual step between a first ML class and an LLM class.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "machine-learning"
+                  ],
+                  "n": 1
+                },
+                "topicsAny": [
+                  "llm-foundations"
+                ]
+              },
+              "starts": [
+                "brown-csci1470-deep-learning",
+                "charles-university-npfl138-deep-learning"
+              ]
+            },
+            {
+              "key": "ml-theory",
+              "question": "Machine learning as a subject",
+              "hint": "Classical ML, statistics, vision and deep learning taught as mathematics. The math is the point, not an obstacle to route around.",
+              "match": {
+                "topicsAny": [
+                  "machine-learning"
+                ]
+              },
+              "starts": [
+                "epfl-cs-433-machine-learning-2025"
+              ]
+            }
+          ]
+        }
+      },
+      "expect": {
+        "intents": {
+          "note": "A class as it was taught to enrolled students — slides, recordings, notes, often the assignments. Nobody checks your work and you set the pace. What was published decides the shelf, never who published it. Grouped by what the class is MAINLY about (its first topics); the Kind view says what each class published.",
+          "restLabel": "Programming, software engineering and everything else",
+          "groups": [
+            {
+              "key": "ai-assisted-coding",
+              "question": "Use AI while writing and maintaining software",
+              "hint": "Coding assistants and AI-assisted software engineering — the closest campus equivalent of this site's central workflow.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "ai-assisted-coding"
+                  ],
+                  "n": 2
+                }
+              },
+              "starts": [
+                "cmu-15-113-effective-coding-with-ai",
+                "njit-cs485-ai-assisted-software-engineering",
+                "stanford-modern-software-developer"
+              ]
+            },
+            {
+              "key": "agents-and-tools",
+              "question": "Build agents and connect tools to them",
+              "hint": "Agent architectures, tool use and MCP rather than day-to-day coding assistance.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "ai-agents",
+                    "mcp-and-tools"
+                  ],
+                  "n": 2
+                }
+              },
+              "starts": [
+                "university-of-virginia-cs6501-workshop-on-building-ai-agents",
+                "michigan-eecs498-mobile-full-stack-agentic-ai"
+              ]
+            },
+            {
+              "key": "safety-and-evaluation",
+              "question": "Safety, alignment and how these systems are evaluated",
+              "hint": "Classes whose main subject is what goes wrong, how it is measured, and what is being done about it.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "ai-safety-security",
+                    "ai-evaluation"
+                  ],
+                  "n": 1
+                }
+              },
+              "starts": [
+                "harvard-cs-2881r-ai-safety"
+              ]
+            },
+            {
+              "key": "ml-systems",
+              "question": "ML systems: training, serving and operating models",
+              "hint": "GPUs, distributed training, serving, efficiency and MLOps — the engineering beneath a model rather than the apps built with it.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "devops-deployment"
+                  ],
+                  "n": 2
+                }
+              },
+              "starts": [
+                "cmu-10-414-10-714-deep-learning-systems",
+                "dtu-02476-machine-learning-operations"
+              ]
+            },
+            {
+              "key": "building-on-models",
+              "question": "Build on a model: prompting, retrieval, fine-tuning",
+              "hint": "The engineering between a base model and a working system, including prompt design and its limits. Many are NLP classes that spend their second half here.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "rag-and-data",
+                    "model-customization",
+                    "prompt-engineering"
+                  ],
+                  "n": 2
+                }
+              },
+              "starts": [
+                "sdsu-cs668-applied-large-language-models"
+              ]
+            },
+            {
+              "key": "llm-internals",
+              "question": "How language models work, from the inside",
+              "hint": "Architecture, pretraining, and the NLP that came before. Usually assumes linear algebra and Python.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "llm-foundations"
+                  ],
+                  "n": 1
+                }
+              },
+              "starts": [
+                "stanford-cs336-language-modeling-from-scratch",
+                "stanford-cs224n",
+                "cmu-advanced-nlp-11-711"
+              ]
+            },
+            {
+              "key": "deep-learning",
+              "question": "Deep learning, through to transformers",
+              "hint": "Neural networks from the ground up, ending at attention and language models. The usual step between a first ML class and an LLM class.",
+              "match": {
+                "topicsAnyFirst": {
+                  "topics": [
+                    "machine-learning"
+                  ],
+                  "n": 1
+                },
+                "topicsAny": [
+                  "llm-foundations"
+                ]
+              },
+              "starts": [
+                "brown-csci1470-deep-learning",
+                "charles-university-npfl138-deep-learning"
+              ]
+            },
+            {
+              "key": "ml-theory",
+              "question": "Machine learning as a subject",
+              "hint": "Classical ML, statistics, vision and deep learning taught as mathematics. The math is the point, not an obstacle to route around.",
+              "match": {
+                "topicsAny": [
+                  "machine-learning"
+                ]
+              },
+              "starts": [
+                "epfl-cs-433-machine-learning-2025"
+              ]
+            }
+          ]
+        }
+      },
+      "reason": "CS146S first among the suggested starting points for \"Use AI while writing and maintaining software\": its public schedule spans the whole agent workflow, and the owner asked for it to be easy to find. Same three classes, new order."
+    },
+    {
+      "op": "update",
+      "id": "anthropic-claude-code-101",
+      "set": {
+        "landmark": "Twelve lessons and a quiz, about 1.5 hours, built around explore, plan, code, commit; practicing needs a paid plan or API key.",
+        "recommendedFor": "Developers trying a terminal coding agent for the first time",
+        "landmarkReviewed": "2026-11-20"
+      },
+      "reason": "A beginner on-ramp to working with a coding agent, from the agent loop to CLAUDE.md, subagents, MCP and hooks; read on the course page on 2026-11-20.",
+      "evidence": {
+        "url": "https://academy.claude.com/courses/claude-code-101",
+        "checked": "2026-11-20",
+        "quote": "By the end of this course, you’ll be able to"
+      }
+    },
+    {
+      "op": "update",
+      "id": "anthropic-claude-code-101",
+      "set": {
+        "costNote": "The course is free; practicing in Claude Code needs a paid Claude plan (Pro, Max, Ultra, Team or Enterprise) or an API key."
+      },
+      "expect": {
+        "costNote": "The course is free; practising in Claude Code needs a paid Claude plan (Pro, Max or Enterprise) or an API key."
+      },
+      "reason": "The course page now names five plans.",
+      "evidence": {
+        "url": "https://academy.claude.com/courses/claude-code-101",
+        "checked": "2026-11-20",
+        "quote": "You'll also need a Claude account (Pro, Max, Ultra, Team, or Enterprise) or an API key."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "anthropic-claude-code-101",
+      "kind": "prerequisite",
+      "expect": "Stated prerequisites: basic familiarity with a code editor and the command line, and a Claude account (Pro, Max or Enterprise) or an API key for the hands-on parts.",
+      "value": "Stated prerequisites: basic familiarity with a code editor and the command line, and a Claude account (Pro, Max, Ultra, Team or Enterprise) or an API key; no prior experience with AI tools is assumed.",
+      "evidence": {
+        "url": "https://academy.claude.com/courses/claude-code-101",
+        "checked": "2026-11-20",
+        "quote": "No prior experience with AI tools is assumed."
+      },
+      "reason": "The course page now names five plans and says no AI-tool experience is assumed."
+    },
+    {
+      "op": "update",
+      "id": "cursor-learn",
+      "set": {
+        "landmark": "Shown in Cursor but meant for any AI tool: limits, tokens and pricing, then agents for features, bugs and review; no sign-in.",
+        "recommendedFor": "Programmers who want a working mental model before paying for AI tools",
+        "landmarkReviewed": "2026-11-20"
+      },
+      "reason": "A free, readable track on how models behave and how to work with agents across a codebase; read on 2026-11-20.",
+      "evidence": {
+        "url": "https://cursor.com/learn",
+        "checked": "2026-11-20",
+        "quote": "We’ll show examples using Cursor, but these patterns apply to any AI model or product."
+      }
+    },
+    {
+      "op": "update",
+      "id": "deeplearning-ai-spec-driven-development",
+      "set": {
+        "landmark": "Fifteen video lessons built with JetBrains: a project constitution, feature specs, plan-implement-verify loops, then legacy code.",
+        "recommendedFor": "Coding-agent users who want specs to keep longer features on track",
+        "landmarkReviewed": "2026-11-20"
+      },
+      "reason": "Spec-driven development is a discipline the owner named; this course applies it to new and existing codebases. Read on 2026-11-20 (updated 13 Nov 2026).",
+      "evidence": {
+        "url": "https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/",
+        "checked": "2026-11-20",
+        "quote": "Apply a repeatable plan-implement-verify workflow to both new and existing codebases, then automate it with custom agent skills."
+      }
+    },
+    {
+      "op": "update",
+      "id": "deeplearning-ai-spec-driven-development",
+      "set": {
+        "costNote": "The video lessons need no payment; the graded quiz and the accomplishment come with DeepLearning.AI Pro."
+      },
+      "reason": "The course page sells the graded quiz and the accomplishment through Pro (its lesson data locks only the graded quiz; the videos and an optional quiz are open); the row said only \"free\".",
+      "evidence": {
+        "url": "https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/",
+        "checked": "2026-11-20",
+        "quote": "Additional learning features, such as quizzes and projects, are included with DeepLearning.AI Pro."
+      }
+    },
+    {
+      "op": "update",
+      "id": "mit-missing-semester",
+      "unset": [
+        "landmark",
+        "recommendedFor",
+        "landmarkReviewed"
+      ],
+      "expect": {
+        "landmark": "Nine short lectures on the shell, Git and debugging an agent relies on, one on agentic coding; the notes clone for offline use.",
+        "recommendedFor": "Learners who can code but freeze at the terminal an agent works in",
+        "landmarkReviewed": "2026-09-24"
+      },
+      "reason": "Rebalancing Featured toward AI-assisted software development (owner request, 2026-11-20) within this shelf's group rule: seven picks, so the place above six goes to a group with no other pick (product courses 3, self-paced 2, short courses 1, project paths 1). Missing Semester teaches the tools a programmer and an agent share, with AI folded into each 2026 lecture; it stays on the shelf and the first suggested start for short courses.",
+      "evidence": {
+        "url": "https://missing.csail.mit.edu/",
+        "checked": "2026-11-20",
+        "quote": "use a powerful text editor, use fancy features of version control systems, and much more!"
+      }
+    },
+    {
+      "op": "update",
+      "id": "fast-ai",
+      "unset": [
+        "landmark",
+        "recommendedFor",
+        "landmarkReviewed"
+      ],
+      "expect": {
+        "landmark": "A free 2022 course for people who already code: lesson one trains and uses a working model, then later lessons show what it did.",
+        "recommendedFor": "Coders with a year of experience who want to train a model first, theory after",
+        "landmarkReviewed": "2026-09-24"
+      },
+      "reason": "Rebalancing Featured toward AI-assisted software development (owner request, 2026-11-20): training deep-learning models is ML foundations. It stays on the shelf and a suggested start for project paths.",
+      "evidence": {
+        "url": "https://course.fast.ai",
+        "checked": "2026-11-20",
+        "quote": "This free course is designed for people (and bunnies!) with some coding experience who want to learn how to apply deep learning and machine learning to practical problems."
+      }
+    },
+    {
+      "op": "update",
+      "id": "hugging-face-llm-course",
+      "unset": [
+        "landmark",
+        "recommendedFor",
+        "landmarkReviewed"
+      ],
+      "expect": {
+        "landmark": "A free, ad-free, text-first course from transformers to fine-tuning, with community translations; solid Python is expected.",
+        "recommendedFor": "Python programmers moving from calling models to fine-tuning them",
+        "landmarkReviewed": "2026-09-24"
+      },
+      "reason": "Rebalancing Featured toward AI-assisted software development (owner request, 2026-11-20): transformers and fine-tuning are ML foundations. It stays on the shelf.",
+      "evidence": {
+        "url": "https://huggingface.co/learn/llm-course/chapter1/1",
+        "checked": "2026-11-20",
+        "quote": "This course will teach you about large language models (LLMs) and natural language processing (NLP) using libraries from the Hugging Face ecosystem"
+      }
+    },
+    {
+      "op": "update",
+      "id": "hugging-face-ai-agents-course",
+      "unset": [
+        "landmark",
+        "recommendedFor",
+        "landmarkReviewed"
+      ],
+      "expect": {
+        "landmark": "Self-paced with no deadline and a free account; its notebooks use limited hosted credits, so plan a local or other compute route.",
+        "recommendedFor": "Python programmers building a first agent with open-source frameworks",
+        "landmarkReviewed": "2026-09-24"
+      },
+      "reason": "Rebalancing Featured toward AI-assisted software development (owner request, 2026-11-20): building agents with frameworks is AI application work rather than coding with agents. It stays on the shelf.",
+      "evidence": {
+        "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+        "checked": "2026-11-20",
+        "quote": "This free course will take you on a journey, from beginner to expert, in understanding, using and building AI agents."
+      }
+    }
+  ]
+}

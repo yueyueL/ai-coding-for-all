@@ -5,13 +5,15 @@ import {useThemeConfig} from '@docusaurus/theme-common';
 import {useNavbarMobileSidebar} from '@docusaurus/theme-common/internal';
 import NavbarItem, {type Props as NavbarItemConfig} from '@theme/NavbarItem';
 import {SHORTCUTS, START_LINE, SUBJECTS} from '@site/src/data/siteNav';
+import {RepoDrawerLink} from '@site/src/components/RepoLink';
 import {useSubject} from '@site/src/lib/useSubject';
 import styles from './styles.module.css';
 
 /**
  * The phone drawer, in the header's model (2026-11-11): the beginner's door
  * as one full row, the six other subjects as boxes in the header's order,
- * then six shortcuts, one line each. Everything is on the first screen: the
+ * then six shortcuts, one line each, and the source code on GitHub under them
+ * (2026-11-20). Everything is on the first screen: the
  * drawer was nineteen rows in page-type groups (Maps, Guides, Finders &
  * dates, More to browse), 992px in a 783px sheet, with the last group below
  * the fold and no word for communities anywhere.
@@ -25,9 +27,10 @@ export default function NavbarMobilePrimaryMenu(): ReactNode {
   const {subject: current, pathname} = useSubject();
   const lineId = useId();
   const [start, ...subjects] = SUBJECTS;
-  // Links out of the site that the bar carries, after the shortcuts. It
-  // carries none at present: the public repository is linked from the
-  // footer instead (docusaurus.config.ts explains why).
+  // Links out of the site that the bar carries as `href` items, after the
+  // shortcuts. It carries none at present: the repository's mark is a custom
+  // item (src/theme/NavbarItem/ComponentTypes.tsx), named in its own row
+  // below rather than as a seventh shortcut.
   const external = (useThemeConfig().navbar.items as NavbarItemConfig[]).filter(
     (item) => 'href' in item && typeof item.href === 'string',
   );
@@ -78,6 +81,7 @@ export default function NavbarMobilePrimaryMenu(): ReactNode {
           <NavbarItem mobile {...item} onClick={toggle} key={`external-${index}`} />
         ))}
       </ul>
+      <RepoDrawerLink />
     </>
   );
 }

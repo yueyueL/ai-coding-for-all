@@ -17,8 +17,7 @@
 //   EVIDENCE   missing cost evidence · stale checked dates · future dates ·
 //              lifecycle claims with no date or note · reviewed-status claims
 //              with no hub page
-//   CONSISTENCY card vs entry front matter · card vs the update log ·
-//              category fit signals
+//   CONSISTENCY card vs entry front matter · category fit signals
 //   PROSE      description length · marketing vocabulary · truncation ·
 //              missing summaries
 //
@@ -30,7 +29,6 @@ import path from 'node:path';
 
 const projectRoot = process.cwd();
 const docsRoot = path.join(projectRoot, 'docs');
-const blogRoot = path.join(projectRoot, 'blog');
 const landscapeFile = path.join(projectRoot, 'data', 'landscape.json');
 const jsonOnly = process.argv.includes('--json');
 
@@ -145,16 +143,6 @@ for (const rel of walk(docsRoot)) {
   docByPermalink.set(permalink, {rel, fm});
 }
 
-// The update log is the site's own record of what changed. A card that
-// contradicts it is the highest-value contradiction available.
-const updates = [];
-if (fs.existsSync(blogRoot)) {
-  for (const f of fs.readdirSync(blogRoot)) {
-    if (!/\.mdx?$/.test(f)) continue;
-    updates.push({file: `blog/${f}`, text: fs.readFileSync(path.join(blogRoot, f), 'utf8')});
-  }
-}
-
 // -------------------------------------------------------------------- items
 const items = [];
 let retired = 0;
@@ -210,47 +198,6 @@ const DECLARED_SAME_URL = new Set([
   // not the same product twice.
   'google-ai-studio-build',
 ]);
-
-// Every name on the map, longest first. Used to stop a SHORT name claiming a
-// sentence that is about a LONGER-named product: adding a tile called "GitHub"
-// made `\bGitHub\b` match "GitHub Models retires July 30" in the update log and
-// report that GitHub had shut down. Longest match wins, so the sentence is
-// attributed to "GitHub Models" — the retired product — and not to its host.
-const everyName = [...new Set(
-  items
-    .map((item) =>
-      item.kind === 'hub'
-        ? docByPermalink.get(item.permalink)?.fm.title ?? null
-        : item.name,
-    )
-    .filter(Boolean),
-)].sort((a, b) => b.length - a.length);
-
-function namedByALongerEntry(sentence, name) {
-  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  // 1. A longer entry name that CONTAINS this one and also appears here. Cheap
-  //    and exact, but only works while that product is still on the map.
-  if (
-    everyName.some(
-      (other) =>
-        other.length > name.length &&
-        other.toLowerCase().includes(name.toLowerCase()) &&
-        new RegExp(
-          `\\b${other.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`,
-          'i',
-        ).test(sentence),
-    )
-  ) {
-    return true;
-  }
-  // 2. The retired product is usually GONE from the map — that is what the
-  //    update log is announcing — so rule 1 cannot see it. "GitHub Models"
-  //    was deleted when it retired, leaving `\bGitHub\b` free to match the
-  //    sentence about its retirement. So: if a Capitalised word follows the
-  //    match, the sentence is naming a longer product than this entry, and
-  //    this entry is not what closed.
-  return new RegExp(`\\b${escaped}\\s+[A-Z][a-zA-Z0-9]`).test(sentence);
-}
 
 for (const item of items) {
   const where = `${item.category}/${item.subcategory}`;
@@ -361,27 +308,6 @@ for (const item of items) {
   }
   if (isHub && doc && !doc.fm.source) {
     finding('warn', 'hub-no-source', id, `hub entry on the landscape has no source: URL`, doc.rel);
-  }
-  // Contradiction against the update log: the log says removed/retired/closed
-  // while the map still lists it as an ordinary option.
-  if (name) {
-    for (const u of updates) {
-      const near = u.text.match(new RegExp(`[^.]{0,180}\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b[^.]{0,180}\\.`, 'i'));
-      if (!near) continue;
-      const sentence = near[0].replace(/\s+/g, ' ');
-      // A sentence can name a closure elsewhere in the same breath as saying
-      // this product is fine ("X is still free … Y shut down"). Require the
-      // closure language AND the absence of a still-available statement.
-      const saysClosed = /\b(retired|removed|shut down|shutting down|closed to new|discontinued|no longer available)\b/i.test(sentence);
-      const saysOpen = /\b(still (free|available|open|works)|remains (free|available|open))\b/i.test(sentence);
-      if (saysClosed && !saysOpen && !namedByALongerEntry(sentence, name)) {
-        if (!lifecycle || lifecycle === 'open') {
-          finding('error', 'contradicts-update-log', id,
-            `the update log describes a closure but this tile carries no lifecycle status`,
-            `${u.file}: “${sentence.trim().slice(0, 190)}”`);
-        }
-      }
-    }
   }
 
   // -------------------------------------------------------------- PROSE

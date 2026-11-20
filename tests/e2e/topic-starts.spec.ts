@@ -12,7 +12,15 @@ for (const width of [360, 1280]) {
     await expect(page).toHaveURL(/#start-learn$/);
     const learn = page.getByRole('tabpanel', {name: 'Learn', exact: true});
     await expect(learn).toBeInViewport();
-    await expect(learn.getByRole('link', {name: 'GitHub Skills'})).toBeVisible();
+    // One named start per level: the first marked row of each rung, courses
+    // first and a Featured row before a suggested start. Since 2026-11-20 the
+    // advanced start is Stanford CS146S, which the owner asked to be easy to
+    // find; the newcomer start was GitHub Skills until Claude Code 101 became
+    // Featured that day.
+    const levels = learn.getByRole('listitem');
+    await expect(levels).toHaveCount(3);
+    for (const level of await levels.all()) await expect(level.getByRole('link')).toHaveCount(1);
+    await expect(learn.getByRole('link', {name: /^Stanford CS146S/})).toBeVisible();
     await expect(learn).toContainText('Newcomer');
     await expect(learn).toContainText('Advanced');
     await page.getByRole('tab', {name: 'Research', exact: true}).click();
