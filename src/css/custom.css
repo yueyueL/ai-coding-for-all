@@ -687,7 +687,7 @@ body {
   line-height: 1.5;
 }
 
-/* "Source on GitHub" sits inside the legal sentence, so it is a link in a
+/* "Source code on GitHub" sits inside the legal sentence, so it is a link in a
    text block and is underlined like one (WCAG 1.4.1), not told apart by
    color alone. */
 .footer__copyright .hub-footer-legal a {
@@ -1775,13 +1775,16 @@ img {
 }
 
 /* On a narrow laptop the seven subjects need the bar (2026-11-11). From
-   997px to 1199px the field rests as the icon button a phone shows, so the
-   bar is one row at ordinary text even in a wide system face; with focus it
+   997px to 1259px the field rests as the icon button a phone shows, so the
+   bar is one row at ordinary text even in a wide system face (1199px until
+   2026-11-20, when the repository's 44px mark joined the bar's right end:
+   measured in Verdana, the full field then wrapped the bar at 1200-1210px);
+   with focus it
    opens leftwards over the bar's end, in place: the negative margin gives
    back exactly the width it gains, so nothing beside it moves. The two
    change in the same frame (no width transition, which let the bar wrap for
    its 200ms); the opening is drawn by unclipping the field instead. */
-@media (min-width: 997px) and (max-width: 1199px) {
+@media (min-width: 997px) and (max-width: 1259px) {
   /* Seven links in Verdana are 55px wider than in the system face and broke
      the bar at 997px even with the field at rest: the links stand a little
      closer here (4px between, 6px inside, for 8 and 8). */

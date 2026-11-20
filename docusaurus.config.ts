@@ -18,9 +18,11 @@ import {FOOTER_COLUMNS, SUBJECTS, litRegex} from './src/data/siteNav';
 // than the reviewed fraction. Readers are pointed at that instead.
 // CONTRIBUTING.md ("Languages") says what bringing a locale back would take.
 
-// The links the theme renders into the repository — "Source on GitHub" in the
-// footer's legal line, and the "Edit this page" link on every doc page and
-// post — are gated on this one flag. The repository is public, so it is true.
+// The links the site renders into the repository — the GitHub mark in the
+// header and its row in the phone drawer (customFields.repoUrl, read by
+// src/components/RepoLink), "Source code on GitHub" in the footer's legal
+// line, and the "Edit this page" link on every doc page — are gated on this
+// one flag. The repository is public, so it is true.
 // Set it to false only if the repository stops being public: each of those
 // links would then return 404 to every reader, and so would the issue-form
 // and security-report links written into docs/help/report-a-problem.md, which
@@ -49,6 +51,13 @@ const config: Config = {
   organizationName: 'yueyueL',
   projectName: 'ai-coding-for-all',
   trailingSlash: false,
+
+  // The repository's address for the components that link it (the header's
+  // mark and the drawer's row, src/components/RepoLink); null while the
+  // repository is not public, so they render nothing (see PUBLIC_REPO).
+  customFields: {
+    repoUrl: PUBLIC_REPO ? REPO_URL : null,
+  },
 
   // The dev-only "your site is not loading its assets" banner ships a small
   // inline script to every production page. The baseUrl above is correct and
@@ -374,17 +383,22 @@ const config: Config = {
       // the drawer, the footer, the tab rows and the breadcrumbs also read.
       // "Browse" and its panel are gone: it held fifteen doors behind a word
       // that named none of them, and was lit on two thirds of the site.
-      // No GitHub item, though the repository is public (2026-11-19): measured
-      // with one, the bar took three rows instead of two at 997px with 200%
-      // text, and the phone drawer (which repeats the bar's external links)
-      // grew a seventh shortcut. The footer's legal line and every page's
-      // "Edit this page" link into the repository instead.
-      items: SUBJECTS.map((subject) => ({
-        to: subject.to,
-        label: subject.label,
-        position: 'left' as const,
-        activeBaseRegex: litRegex(subject.id, BASE_URL),
-      })),
+      // The repository, at the bar's right end beside the theme toggle
+      // (2026-11-20): GitHub's mark alone, a 44px target named "Source code
+      // on GitHub" (src/components/RepoLink). A text item was tried on
+      // 2026-11-19 and took the bar to three rows at 997px with 200% text;
+      // the mark keeps its 44px when the text grows. A custom type, not an
+      // `href` item, so the phone drawer does not repeat it as a seventh
+      // shortcut: it names the repository in a row of its own.
+      items: [
+        ...SUBJECTS.map((subject) => ({
+          to: subject.to,
+          label: subject.label,
+          position: 'left' as const,
+          activeBaseRegex: litRegex(subject.id, BASE_URL),
+        })),
+        ...(PUBLIC_REPO ? [{type: 'custom-repoLink', position: 'right' as const}] : []),
+      ],
     },
     footer: {
       style: 'light',
@@ -416,7 +430,7 @@ const config: Config = {
       // footer links: on a phone any link added to the last group costs a
       // 44px row and took the footer past one screen (850px at 390,
       // measured 2026-11-19); in this line it costs at most one 20px line.
-      copyright: `<p class="hub-footer-purpose">AI Coding for All is a free, source-checked guide to learning to build software with AI. Nobody can pay to be listed or featured.</p><p class="hub-footer-legal">Copyright © ${new Date().getFullYear()} AI Coding for All contributors. Code: MIT. Content: CC BY 4.0. Built with Docusaurus.${PUBLIC_REPO ? ` <a href="${REPO_URL}">Source on GitHub</a>.` : ''}</p>`,
+      copyright: `<p class="hub-footer-purpose">AI Coding for All is a free, source-checked guide to learning to build software with AI. Nobody can pay to be listed or featured.</p><p class="hub-footer-legal">Copyright © ${new Date().getFullYear()} AI Coding for All contributors. Code: MIT. Content: CC BY 4.0. Built with Docusaurus.${PUBLIC_REPO ? ` <a href="${REPO_URL}">Source code on GitHub</a>.` : ''}</p>`,
     },
     prism: {
       theme: prismThemes.github,

@@ -39,6 +39,27 @@ test.describe('the header', () => {
     await expect(page.locator('.navbar__inner').getByRole('button', {name: 'Browse'})).toHaveCount(0);
   });
 
+  // The source code where a reader looks for it (2026-11-20): GitHub's mark
+  // at the bar's right end, beside the theme toggle, named for a screen
+  // reader and on hover. A phone's bar keeps its right end for Search; the
+  // drawer names the repository in a row of its own (mobile-navigation).
+  test('the source code: GitHub\'s mark at the right end, beside the theme toggle', async ({page}) => {
+    await page.setViewportSize({width: 1280, height: 900});
+    await gotoHydrated(page, '');
+    const repo = page.locator('.navbar__inner .navbar__items--right').getByRole('link', {name: 'Source code on GitHub', exact: true});
+    await expect(repo).toHaveAttribute('href', REPOSITORY);
+    await expect(repo).toHaveAttribute('title', 'Source code on GitHub');
+    await expect(repo).toBeVisible();
+    const toggle = page.locator('.navbar [class*="colorModeToggle"]');
+    const [mark, mode] = await Promise.all([repo.boundingBox(), toggle.boundingBox()]);
+    expect(mark!.width).toBeGreaterThanOrEqual(44);
+    expect(mark!.height).toBeGreaterThanOrEqual(44);
+    expect(mark!.x + mark!.width, 'it stands before the theme toggle').toBeLessThanOrEqual(mode!.x + 1);
+    expect(Math.abs(mark!.y + mark!.height / 2 - (mode!.y + mode!.height / 2)), 'on the toggle\'s line').toBeLessThanOrEqual(1);
+    await page.setViewportSize({width: 390, height: 844});
+    await expect(repo).toBeHidden();
+  });
+
   // Every page in a subject says so in the bar: exactly one lit item. Three
   // or more routes per subject, front doors and pages deep under them, and
   // the two docs shelves that sit under People, not under their folder.
@@ -107,11 +128,11 @@ test.describe('the header', () => {
     }
   });
 
-  // From 997px to 1199px the field rests as the phone's icon button, so the
+  // From 997px to 1259px the field rests as the phone's icon button, so the
   // seven links and the bar's right end share one row at ordinary text; with
   // focus it opens over the bar's end and moves nothing.
   test('on a narrow laptop the search rests as an icon button and opens in place', async ({page}) => {
-    for (const width of [997, 1100, 1199]) {
+    for (const width of [997, 1100, 1199, 1259]) {
       await page.setViewportSize({width, height: 800});
       await gotoHydrated(page, 'docs/tools');
       const measure = () => page.evaluate(() => {
@@ -145,7 +166,7 @@ test.describe('the header', () => {
     await page.setViewportSize({width: 1280, height: 800});
     await gotoHydrated(page, 'docs/tools');
     const wide = await page.locator('input.navbar__search-input').evaluate((input) => input.getBoundingClientRect().width);
-    expect(wide, 'from 1200px the field is a field').toBeGreaterThanOrEqual(180);
+    expect(wide, 'from 1260px the field is a field').toBeGreaterThanOrEqual(180);
   });
 });
 
@@ -265,7 +286,7 @@ test.describe('the footer', () => {
     // The public repository is linked from the legal line, not as a footer
     // link (docusaurus.config.ts, PUBLIC_REPO): one more link in the last
     // group costs a 44px row and took the phone footer past one screen.
-    await expect(footer.locator('.hub-footer-legal').getByRole('link', {name: 'Source on GitHub', exact: true})).toHaveAttribute('href', REPOSITORY);
+    await expect(footer.locator('.hub-footer-legal').getByRole('link', {name: 'Source code on GitHub', exact: true})).toHaveAttribute('href', REPOSITORY);
     // Words a reader looks for, in the column they would look in.
     await expect(columns.nth(3).getByRole('link', {name: 'Communities', exact: true})).toHaveAttribute('href', /\/docs\/opportunities\/communities$/);
     await expect(columns.nth(5).getByRole('link', {name: 'Our pages by tag', exact: true})).toHaveAttribute('href', /\/materials$/);
