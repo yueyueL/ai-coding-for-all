@@ -1222,7 +1222,12 @@ if (!fs.existsSync(sitemapFile)) {
   // give-a-personal-bot-a-checkable-task teaches a bounded handoff with a
   // source packet and a no-account review exercise. Product cards add no
   // routes of their own. No headroom for later pages is included.
-  const SITEMAP_BASE_CEILING = 551;
+  // 551 -> 536 on 2026-11-20: the Updates feed was removed, and with it the
+  // 15 sitemap URLs the blog plugin emitted (the list, six posts, the
+  // archive, the authors page, the tags index and five tag pages; counted in
+  // the last built sitemap). Each address forwards (data/redirects.json). The
+  // ceiling follows the count down: the freed slots are not banked.
+  const SITEMAP_BASE_CEILING = 536;
   const sitemapPaths = [...fs.readFileSync(sitemapFile, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => {
     const pathname = new URL(match[1]).pathname;
     const siteBase = '/ai-coding-for-all';

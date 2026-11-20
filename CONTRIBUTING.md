@@ -786,22 +786,6 @@ than merely reading badly, so they are worth stating on their own:
 - **Internal links use bare content-root paths**: `skills/prompting-and-context.md`, not `/docs/skills/…` and not `../skills/…`. A relative link to a page that has, or may later gain, a translation breaks the localized builds; the site is English-only today, but bare paths are part of what keeps that locale removal reversible (see Languages below). Older files still contain `./sibling.md` and that is tolerated where it already works; new content uses bare paths. Do not convert links in bulk — fix one when it is broken or when you are editing that line anyway.
 - **Never write a custom heading id.** `## Foo {#foo}` fails the build. Use plain `## Foo` and link to the anchor Docusaurus generates.
 
-## Adding an Updates post
-
-Updates posts live in `blog/` (published under `/updates` on the site).
-
-- **File name:** `blog/YYYY-MM-DD-short-slug.md`.
-- **Front matter:** `title`, `authors`, and `tags` at minimum.
-- **Authors** must be declared in [`blog/authors.yml`](./blog/authors.yml) —
-  inline authors fail the build (`onInlineAuthors: 'throw'`). Use the shared
-  `hub` author or add yourself to `authors.yml` in the same PR.
-- **Tags** must be declared in [`blog/tags.yml`](./blog/tags.yml) — note this
-  is a separate, smaller taxonomy than the docs one. Unknown tags fail the build.
-- **Truncate marker:** every post must contain `{/* truncate */}` on its own
-  line after its opening paragraph. The build fails without it
-  (`onUntruncatedBlogPosts: 'throw'`). Use exactly this MDX comment form —
-  the HTML form `<!-- truncate -->` breaks the MDX build.
-
 ## Adding a hub-written tutorial
 
 A tutorial promises "do these steps and observe this result." Use one of three
@@ -922,7 +906,7 @@ field-relevant item can appear in the reference map.
    commit, make no tracked edits afterward, and record the command's actual
    exit code in the pull request.
 3. Open a pull request. The [pull request template](./.github/pull_request_template.md) asks for what a review actually needs: what changed, the official source you verified against, and the date you checked.
-4. CI runs the same `npm run check` — the build fails on broken links and anchors, undeclared tags or authors, and untruncated blog posts — and, in parallel, the browser suite against a fresh build of the same commit (`.github/workflows/e2e.yml`).
+4. CI runs the same `npm run check` — the build fails on broken links and anchors and on undeclared tags — and, in parallel, the browser suite against a fresh build of the same commit (`.github/workflows/e2e.yml`).
 5. A maintainer reviews against the bar below.
 
 ### The review bar

@@ -8,8 +8,9 @@ import {gotoHydrated} from './helpers';
 const yaml = createRequire(path.join(process.cwd(), 'package.json'))('js-yaml') as {load: (source: string) => unknown};
 
 // ADDED 2026-10-27 (round 2, entries-docs): course and opportunity entries,
-// the docs section indexes, the guided path page and /updates
-// (SITE-REVIEW.md items 3, 4, 5, 7, 8, 9, 10, 12, 21).
+// the docs section indexes and the guided path page (SITE-REVIEW.md items 3,
+// 4, 5, 7, 8, 9, 10, 12, 21). The two /updates tests left with the blog on
+// 2026-11-20; short-addresses.spec.ts checks that its addresses forward.
 
 function frontMatter(docPath: string): Record<string, unknown> {
   const file = path.join(process.cwd(), `${docPath}.md`);
@@ -96,70 +97,6 @@ test('an entry ends with its shelf, not Previous and Next among entries', async 
   await expect(back).toContainText('More in');
   await expect(back).toContainText('Student offers');
   await expect(back).toHaveAttribute('href', /\/docs\/opportunities\/students$/);
-});
-
-test('/updates is a dated list: the day in the site format, the title, its summary, its kinds', async ({page}) => {
-  await gotoHydrated(page, 'updates');
-  await expect(page.locator('h1')).toHaveText('Updates');
-  const first = page.locator('main ol > li').first();
-  await expect(first.locator('time')).toHaveText('17 Oct 2026');
-  await expect(first.locator('time')).toHaveAttribute('datetime', '2026-10-17');
-  await expect(first.getByRole('heading', {level: 3})).toContainText('Free AI coding in October 2026');
-  await expect(first).toContainText('Gemini and v0 trimmed their free plans');
-  await expect(first.getByRole('link', {name: 'Free tier'})).toHaveCount(1);
-  // No US-style dates anywhere on the list, and no stock left rail.
-  await expect(page.locator('main')).not.toContainText(/(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}/);
-  await expect(page.locator('main aside')).toHaveCount(0);
-  await first.getByRole('heading', {level: 3}).getByRole('link').click();
-  await expect(page.locator('article header time').first()).toHaveText('17 Oct 2026');
-});
-
-// Refinement (critique fix 3): the click after /updates stays in its frame —
-// a post, a tag's page and the archive open at /updates' left edge with the
-// same rows, and none of them brings back the stock "Recent updates" rail.
-test('every page under /updates shares its frame, its rows and its dates', async ({page}) => {
-  await page.setViewportSize({width: 1440, height: 900});
-  await gotoHydrated(page, 'updates');
-  const left = await page.locator('h1').evaluate((h1) => Math.round(h1.getBoundingClientRect().left));
-  const titleSize = await page.locator('h1').evaluate((h1) => getComputedStyle(h1).fontSize);
-  await expect(page.locator('[data-page-header]')).not.toContainText('Archive');
-  for (const route of ['updates/tags/students', 'updates/archive', 'updates/tags', 'updates/2026/10/17/free-ai-coding-october']) {
-    await gotoHydrated(page, route);
-    const h1 = page.locator('h1');
-    expect(await h1.evaluate((node) => Math.round(node.getBoundingClientRect().left)), `${route}: the title starts where /updates' does`).toBe(left);
-    expect(await h1.evaluate((node) => getComputedStyle(node).fontSize), `${route}: one page-title size`).toBe(titleSize);
-    await expect(page.getByText('Recent updates')).toHaveCount(0);
-    // The site's date format on every list (a post's own prose may say
-    // "October 9," — its dateline is checked below). Post titles are the
-    // posts' own words ("GitHub Models retires July 30, Amazon Q…"), so the
-    // check reads the page with the list's titles set aside, and every date
-    // cell must be in the site's format.
-    if (!route.includes('/2026/')) {
-      const chrome = await page.locator('main').evaluate((main) => {
-        const copy = main.cloneNode(true) as HTMLElement;
-        copy.querySelectorAll('[data-updates-list] h3').forEach((title) => title.remove());
-        return copy.textContent ?? '';
-      });
-      expect(chrome).not.toMatch(/(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}(,| -)/);
-      for (const day of await page.locator('[data-updates-list] time').allTextContents()) {
-        expect(day.trim(), `${route}: a list date in the site's format`).toMatch(/^\d{1,2} [A-Z][a-z]{2} \d{4}$/);
-      }
-    }
-  }
-  // A tag's page: the kind as the title, its posts as /updates' rows.
-  await gotoHydrated(page, 'updates/tags/students');
-  await expect(page.locator('h1')).toHaveText('Students');
-  await expect(page.locator('[data-updates-list] li')).toHaveCount(2);
-  await expect(page.getByRole('link', {name: 'Read more'})).toHaveCount(0);
-  // The archive: newest first inside a year (upstream listed July before October).
-  await gotoHydrated(page, 'updates/archive');
-  const days = await page.locator('[data-updates-list] time').evaluateAll((times) => times.map((time) => time.getAttribute('datetime')));
-  expect(days).toEqual([...days].sort().reverse());
-  await expect(page.locator('h2[id="2026"]')).toHaveCount(1);
-  // A post: "Updates" above the title leads back.
-  await gotoHydrated(page, 'updates/2026/10/17/free-ai-coding-october');
-  await expect(page.locator('[data-updates-back] a')).toHaveAttribute('href', /\/updates$/);
-  await expect(page.locator('article header time').first()).toHaveText('17 Oct 2026');
 });
 
 test('the full path draws the Learning map\'s timeline, not a checkbox grid', async ({page}) => {

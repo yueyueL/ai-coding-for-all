@@ -8,10 +8,9 @@
 //   recently-added.json   the 30 days of additions up to the newest one — the
 //                         route module of /new (src/components/RecentlyAdded)
 //   hub-pulse.json        about 8 KB (with the next deadlines named since
-//                         2026-10-25, and five of the newest additions and
-//                         the newest Updates post's description since
-//                         2026-11-11) for src/components/HubPulse, which
-//                         the homepage imports (its own chunk, like
+//                         2026-10-25, and five of the newest additions
+//                         since 2026-11-11) for src/components/HubPulse,
+//                         which the homepage imports (its own chunk, like
 //                         landscape-summary.json)
 //   routes-manifest.json  what this plugin registered and the reason each route
 //                         argues, for scripts/validate-build.mjs's sitemap gate
@@ -39,7 +38,6 @@
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
-const yaml = require('js-yaml');
 const {normalizeUrl} = require('@docusaurus/utils');
 const {datedWindows, hubPulse, icsCalendar, icsPath, ICS_ALL_PATH, newestChange, recentlyAdded} = require('./lib/dated-windows');
 
@@ -129,34 +127,8 @@ async function buildTimeData(siteDir, generated) {
     windows,
     closingSoon: {windows, updated},
     recent: {...recent, updated},
-    pulse: hubPulse({windows, recent, updated, languageName, dispatch: newestDispatch(siteDir)}),
+    pulse: hubPulse({windows, recent, updated, languageName}),
   };
-}
-
-/**
- * The newest Updates post's day and its own description (its front matter),
- * for the homepage's "Latest update" (2026-11-11). The blog plugin's
- * recent-posts list, which the homepage already reads for the title and the
- * address, carries no description; the homepage joins the two by the day, so
- * a post this function does not see (a draft or unlisted one) shows no
- * borrowed sentence. Null when there is no post with a description.
- */
-function newestDispatch(siteDir) {
-  const dir = path.join(siteDir, 'blog');
-  if (!fs.existsSync(dir)) return null;
-  const posts = fs
-    .readdirSync(dir)
-    .map((name) => /^(\d{4}-\d{2}-\d{2})-.+\.mdx?$/.exec(name))
-    .filter(Boolean)
-    .sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0));
-  for (const [name, date] of posts) {
-    const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(fs.readFileSync(path.join(dir, name), 'utf8'));
-    const meta = front ? yaml.load(front[1]) ?? {} : {};
-    if (meta.draft || meta.unlisted) continue;
-    const summary = typeof meta.description === 'string' ? meta.description.trim() : '';
-    return summary ? {date, summary} : null;
-  }
-  return null;
 }
 
 function checkedModule(route, data) {
@@ -223,7 +195,6 @@ function timePagesPlugin(context) {
         path.join(context.siteDir, 'data', 'landscape.json'),
         path.join(context.siteDir, 'data', 'retired-ids.json'),
         path.join(context.siteDir, 'docs', '**', '*.{md,mdx}'),
-        path.join(context.siteDir, 'blog', '*.{md,mdx}'),
         path.join(context.siteDir, 'plugins', 'lib', 'dated-windows.js'),
         path.join(context.siteDir, 'plugins', 'lib', 'window-dates.js'),
         path.join(context.siteDir, 'plugins', 'lib', 'day-words.js'),
@@ -274,7 +245,6 @@ timePagesPlugin.ROUTES_MANIFEST = ROUTES_MANIFEST;
 timePagesPlugin.E2E_ROUTES = E2E_ROUTES;
 timePagesPlugin.GENERATED_INPUTS = GENERATED_INPUTS;
 timePagesPlugin.buildTimeData = buildTimeData;
-timePagesPlugin.newestDispatch = newestDispatch;
 timePagesPlugin.readGenerated = readGenerated;
 timePagesPlugin.routesManifest = routesManifest;
 timePagesPlugin.sitemapTimeProblems = sitemapTimeProblems;

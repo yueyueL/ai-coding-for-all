@@ -43,7 +43,7 @@ export const ROW_REFERENCE_SITES = Object.freeze([
   {file: 'data/redirects.json', at: ['(page paths, not ids: a hub page that moves gets an entry here)']},
   {file: 'design/explore/explore-words.yml', at: ['node: entry:<id> (and through them the homepage start words)', 'node: doc:<page path>']},
   {file: 'data/search-aliases.json', at: ['rows[].ids.<id> (a renamed row takes its names with it; a merged or removed one leaves them for a person)', '(and page paths: docs[].routes.<path>, pages[].routes.<path>; a moved page takes its aliases with it, a removed one leaves them for a person — the search benchmark freezes this file)']},
-  {file: 'docs/**, blog/**', at: ['/landscape?q=<name>#landscape-entry-<id>', '<section page>#shelf-entry-<id>']},
+  {file: 'docs/**', at: ['/landscape?q=<name>#landscape-entry-<id>', '<section page>#shelf-entry-<id>']},
   {file: 'scripts/fixtures/*.json', at: ['"<id>"', 'entry-<id>']},
 ]);
 
@@ -341,8 +341,7 @@ function followLink(ws, pathPart, kind, target, name) {
 /** Page links to the row: follow it to its new id (and new name), or report
  * each sentence a person must rewrite. */
 function rewriteDocsLinks(ws, oldId, {target, names, out, change}) {
-  const files = [...ws.model.pages.map((page) => page.rel), ...blogFiles(ws)];
-  for (const rel of files) {
+  for (const rel of ws.model.pages.map((page) => page.rel)) {
     const text = ws.text(rel);
     if (!ENTRY_LINK(oldId).test(text)) continue;
     if (!target) {
@@ -364,11 +363,6 @@ function rewriteDocsLinks(ws, oldId, {target, names, out, change}) {
     ws.setText(rel, next);
     change(rel, 'links', `#…-entry-${oldId}`, `#…-entry-${target}${names.new && names.new !== names.old ? ` ("${names.new}")` : ''}`);
   }
-}
-
-export function blogFiles(ws) {
-  const result = spawnSync('git', ['-C', ws.root, 'ls-files', 'blog'], {encoding: 'utf8', env: childEnv()});
-  return result.stdout.split('\n').filter((file) => /\.mdx?$/.test(file));
 }
 
 /** Test fixtures name rows to pin behaviour. A rename follows the row; a

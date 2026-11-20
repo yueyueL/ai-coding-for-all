@@ -464,10 +464,9 @@ function latestAdded(recent, limit = PULSE_LATEST_LIMIT) {
  * `latest` (2026-11-11) names five of the newest additions in /new's row
  * design (latestAdded): the cell under "Recently added" held a count and
  * about 120px of nothing. `languageName` gives a language code its own name
- * (src/data/languageEndonyms.json, read by plugins/time-pages.js). `dispatch`
- * is the newest Updates post's day and description, when the caller has one.
+ * (src/data/languageEndonyms.json, read by plugins/time-pages.js).
  */
-function hubPulse({windows, recent, updated, languageName = (code) => code, dispatch = null}) {
+function hubPulse({windows, recent, updated, languageName = (code) => code}) {
   const perDay = new Map();
   for (const item of recent.items) perDay.set(item.added, (perDay.get(item.added) ?? 0) + 1);
   return {
@@ -498,7 +497,6 @@ function hubPulse({windows, recent, updated, languageName = (code) => code, disp
         ...(item.homepage ? {homepage: item.homepage} : {}),
       };
     }),
-    ...(dispatch ? {dispatch} : {}),
     windows: windows.map((window) => (window.aoe ? [window.date, window.lifecycle, 1] : [window.date, window.lifecycle])),
     next: windows
       .filter((window) => window.lifecycle === 'deadline' && (updated === null || window.date >= updated))

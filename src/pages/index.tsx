@@ -33,8 +33,8 @@ import styles from './index.module.css';
  *                      and the catalogue's own groups, counted
  *   3. New here?       the default door (the free guided path) and the seven
  *                      situations, then the questions a newcomer has first
- *   4. What's new      five recent additions, the next three deadlines, the
- *                      latest update (src/components/HubPulse)
+ *   4. What's new      five recent additions and the next three deadlines
+ *                      (src/components/HubPulse)
  *
  * WHY IT CHANGED. Until then the page was a funnel into the guided path: the
  * first screen offered nine links, all doors into the path or a situation
@@ -1068,8 +1068,8 @@ export default function Home(): ReactNode {
         <Hero />
         <CatalogueIndex />
         <StartingPointScenes />
-        {/* What's new closes the page: five recent additions, the next three
-            deadlines and the latest update. */}
+        {/* What's new closes the page: five recent additions and the next
+            three deadlines. */}
         <HubPulse />
       </main>
     </Layout>

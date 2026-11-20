@@ -112,9 +112,9 @@ const config: Config = {
       {
         hashed: true,
         language: ['en'],
-        // Blog (Updates) is excluded from full-text search: dated release
-        // notes are the lowest-value surface for someone trying to find a
-        // durable lesson, tool, resource, or opportunity.
+        // The site has no blog (the Updates feed was removed on 2026-11-20:
+        // its lasting facts are on the entries, and /new lists what the
+        // catalogue added). Said here so the search plugin looks for none.
         indexBlog: false,
         // Large code listings plus repeated rendered UI blocks do not help
         // readers find the page. Headings, descriptions, article prose,
@@ -302,26 +302,12 @@ const config: Config = {
           // taxonomy stays consistent. Unknown tags fail the build.
           onInlineTags: 'throw',
         },
-        blog: {
-          routeBasePath: 'updates',
-          blogTitle: 'Updates',
-          // What the feed is, from its own posts (2026-11-11): every one is
-          // about a free tier, a price, a closure or a re-check. It read
-          // "News on new AI models, tools, and releases", which none is.
-          blogDescription:
-            'What changed in free and affordable access to AI coding tools — new free tiers, price changes, closures and re-checked entries — posted when enough has changed.',
-          blogSidebarTitle: 'Recent updates',
-          blogSidebarCount: 20,
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          editUrl: PUBLIC_REPO ? `${REPO_URL}/tree/main/` : undefined,
-          onInlineTags: 'throw',
-          onInlineAuthors: 'throw',
-          onUntruncatedBlogPosts: 'throw',
-        },
+        // No blog. The Updates feed (/updates, six dated posts) was removed on
+        // 2026-11-20: the facts that last are on the entries the posts were
+        // about (dated news, such as one month's model prices, was not carried
+        // over), and /new lists what the catalogue added. Its addresses
+        // forward (data/redirects.json).
+        blog: false,
         theme: {
           // shelf-glyphs.css: the icons a row without a logo draws (src/lib/entryGlyph.ts).
           customCss: ['./src/css/custom.css', './src/css/shelf-glyphs.css'],
@@ -329,15 +315,6 @@ const config: Config = {
         // A sitemap should not advertise a page that asks crawlers to skip it.
         // /search is an internal search-results route with no content of its
         // own; it carries `noindex, follow` and was in the sitemap anyway.
-        //
-        // NOT excluded, though they deserve to be: /updates/authors and
-        // /updates/tags are blog scaffolding over seven posts, measured on
-        // 2026-09-07 at 39 and 75 characters of main text, and /updates/tags
-        // holds the only duplicate title on the site (with /docs/tags, both
-        // "Tags | AI Coding for All"). Neither `'/updates/tags'` nor
-        // `'/updates/tags/**'` removes them — the pattern that works for
-        // /search does not match a blog plugin route — so they stay for now
-        // rather than being removed by a bigger change made at speed.
         sitemap: {
           ignorePatterns: ['/search'],
         },
@@ -416,11 +393,7 @@ const config: Config = {
       links: FOOTER_COLUMNS.map((column, index) => ({
         title: column.title,
         items: [
-          ...column.links.map((link) => ({
-            label: link.label,
-            // A served file (the feed) is not a route the router knows.
-            to: link.file ? `pathname://${link.to}` : link.to,
-          })),
+          ...column.links.map((link) => ({label: link.label, to: link.to})),
           ...(index === FOOTER_COLUMNS.length - 1
             ? [
                 // A new /explore view's door, from its own file

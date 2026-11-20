@@ -2,8 +2,8 @@
   "version": 6,
   "measuredOn": "2026-11-11",
   "surface": "/",
-  "why": "The homepage is the catalogue's front desk since 2026-11-11. Until then it was a funnel into the guided path: the first screen offered nine links, all doors into the path or a situation page; search sat 1.3 screens down (1.9 on a phone) under a heading that began 'Or'; and the page named no tool, course or person. Now, in order: the hero (what the site holds, one line to the free guided path — still the first link — the search form with the page's one filled button and things to try, and beside them every word Explore's cloud opens with); 'Browse the catalogue' (one box, four columns — Tools, Learning, Opportunities, People & communities — each with its Featured logos or faces and the catalogue's own groups, counted, then the Landscape); 'New here? Start from where you are' (the default door and the seven situations, unchanged in words and addresses, and the questions a newcomer has first); and What's new (five recent additions, the next three deadlines, the latest update, each with the door to its list). The policy that nobody can pay to be listed or featured is said once, in the footer under every page.",
-  "howToChangeThis": "Changing the homepage is allowed. Changing it silently is not. If a row's wording or destination moves, update the matching entry here in the same commit and say why in the commit message. A row you delete must first be removed from every requiredQuestion that names it. A row whose destination changes on its own schedule (the newest Updates post) declares `hrefPattern`, a regular expression over the route, instead of `href`. A row for links the catalogue chooses (a Featured logo, a group, a recent addition) declares `attr`, a data attribute its links carry, and `repeat`, how few and how many of them the page may hold; it matches every link with that mark, and a link with the mark that fits no such row is undeclared like any other. A link drawn as a logo or a face is read by its aria-label.",
+  "why": "The homepage is the catalogue's front desk since 2026-11-11. Until then it was a funnel into the guided path: the first screen offered nine links, all doors into the path or a situation page; search sat 1.3 screens down (1.9 on a phone) under a heading that began 'Or'; and the page named no tool, course or person. Now, in order: the hero (what the site holds, one line to the free guided path — still the first link — the search form with the page's one filled button and things to try, and beside them every word Explore's cloud opens with); 'Browse the catalogue' (one box, four columns — Tools, Learning, Opportunities, People & communities — each with its Featured logos or faces and the catalogue's own groups, counted, then the Landscape); 'New here? Start from where you are' (the default door and the seven situations, unchanged in words and addresses, and the questions a newcomer has first); and What's new (five recent additions and the next three deadlines, each with the door to its list; the latest Updates post and its door left with the feed on 2026-11-20). The policy that nobody can pay to be listed or featured is said once, in the footer under every page.",
+  "howToChangeThis": "Changing the homepage is allowed. Changing it silently is not. If a row's wording or destination moves, update the matching entry here in the same commit and say why in the commit message. A row you delete must first be removed from every requiredQuestion that names it. A row whose destination is one of several pages (an index group's door, a recommended page) declares `hrefPattern`, a regular expression over the route, instead of `href`. A row for links the catalogue chooses (a Featured logo, a group, a recent addition) declares `attr`, a data attribute its links carry, and `repeat`, how few and how many of them the page may hold; it matches every link with that mark, and a link with the mark that fits no such row is undeclared like any other. A link drawn as a logo or a face is read by its aria-label.",
   "defaultRouteId": "guided-path",
   "rows": [
     {
@@ -250,29 +250,6 @@
       "text": "^All ([\\d,]+ deadlines and start dates, in date order|dates: ([\\d,]+ close|nothing closes) in the next 14 days)$",
       "href": "/closing-soon",
       "role": "The door under 'Closing soon' in What's new: every deadline and start date on the Landscape in date order. Before the reader's clock is known it says how many dated windows were ahead at our last update; after, how many close in the next 14 days."
-    },
-    {
-      "id": "pulse-updates",
-      "text": "^All updates$",
-      "href": "/updates",
-      "role": "The door under 'Latest update' in What's new (2026-11-11): the Updates list."
-    },
-    {
-      "id": "pulse-dispatch",
-      "text": ".+",
-      "hrefPattern": "^/updates/\\d{4}/\\d{2}/\\d{2}/[a-z0-9-]+$",
-      "role": "The newest Updates post, by its own title, with its date and its own description, under 'Latest update' in What's new (src/components/HubPulse). Its address changes with each post, so the row matches the route's shape. Declared before the earlier posts so it claims the first such link."
-    },
-    {
-      "id": "pulse-earlier",
-      "text": ".+",
-      "hrefPattern": "^/updates/\\d{4}/\\d{2}/\\d{2}/[a-z0-9-]+$",
-      "repeat": {
-        "min": 0,
-        "max": 2
-      },
-      "attr": "data-hub-pulse-earlier",
-      "role": "The two posts before the newest, by their own titles and dates, under it in What's new (2026-11-11): the column would otherwise end a third of the way down the box. Fewer while the blog holds fewer posts."
     },
     {
       "id": "index-group",

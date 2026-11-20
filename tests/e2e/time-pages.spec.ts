@@ -597,17 +597,10 @@ test.describe('the homepage strip', () => {
       await expect(strip.locator('[data-hub-pulse-next] > li').first()).toHaveAttribute('data-window', firstAfterUpdate.id);
       await expect(strip.locator('[data-hub-pulse-next] > li').first()).toContainText(dayWords(firstAfterUpdate.date));
     }
-    // The newest Updates post, by its own title (2026-10-25), with its date
-    // and its own description, then the posts before it and the door to all
-    // of them (2026-11-11).
-    const dispatch = strip.locator('a[data-hub-pulse-dispatch]');
-    await expect(dispatch).toHaveCount(1);
-    await expect(dispatch).toHaveAttribute('href', /\/updates\/\d{4}\/\d{2}\/\d{2}\/[a-z0-9-]+$/);
-    await expect(dispatch).not.toBeEmpty();
-    const update = strip.getByRole('region', {name: 'Latest update'});
-    await expect(update.locator('time').first()).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
-    expect((await update.locator('p').nth(1).innerText()).length, 'the post’s own description').toBeGreaterThan(40);
-    await expect(update.getByRole('link', {name: 'All updates'})).toHaveAttribute('href', /\/updates$/);
+    // No "Latest update" column since the Updates feed was removed
+    // (2026-11-20); /new lists what the catalogue added.
+    await expect(strip.getByRole('region', {name: 'Latest update'})).toHaveCount(0);
+    await expect(strip.locator('a[href*="/updates"]')).toHaveCount(0);
     // The five names under "Recently added" are in the page too.
     await expect(strip.locator('[data-hub-pulse-latest] > li')).toHaveCount(5);
     await context.close();
@@ -654,9 +647,9 @@ test.describe('the homepage strip', () => {
     await expect(page.locator(`[data-added="${expected[0]!.id}"] a`).first()).toHaveAttribute('href', first!);
   });
 
-  // No column of the box stands empty: each has names, and the three doors
-  // stand on one line.
-  test('three columns in one box, each with names, their doors on one line', async ({page}) => {
+  // No column of the box stands empty: each has names, and the two doors
+  // stand on one line (three columns until the Updates feed left, 2026-11-20).
+  test('two columns in one box, each with names, their doors on one line', async ({page}) => {
     await page.setViewportSize({width: 1440, height: 900});
     await pinClock(page, plusDays(updated, 2));
     await gotoHydrated(page, '');
@@ -675,10 +668,10 @@ test.describe('the homepage strip', () => {
         }),
       };
     });
-    expect(layout.titles).toEqual(['Recently added', 'Closing soon', 'Latest update']);
-    expect(layout.lefts).toBe(3);
+    expect(layout.titles).toEqual(['Recently added', 'Closing soon']);
+    expect(layout.lefts).toBe(2);
     for (const names of layout.names) expect(names).toBeGreaterThanOrEqual(2);
-    expect(layout.doors, 'the three doors stand on one line').toBe(1);
+    expect(layout.doors, 'the two doors stand on one line').toBe(1);
     for (const hole of layout.holes) expect(hole, 'no column ends in a hole').toBeLessThan(120);
   });
 });

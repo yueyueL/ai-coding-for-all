@@ -505,37 +505,6 @@ for (const list of trackedLists) {
 section('watchlist items due for re-check', watchlistLines);
 section('watchlist page/data out of sync', watchlistSyncLines);
 
-// 6b. Updates-feed cadence ---------------------------------------------------
-// The Updates blog is the one surface that records access-affecting changes.
-// Nothing else watches whether it has gone quiet while entries kept moving, so
-// warn when the newest post ages past the quarterly cadence the plan commits to.
-const BLOG_CADENCE_DAYS = 100;
-const blogRoot = path.join(projectRoot, 'blog');
-const blogCadenceLines = [];
-if (fs.existsSync(blogRoot)) {
-  const postDates = fs
-    .readdirSync(blogRoot)
-    .map((name) => name.match(/^(\d{4}-\d{2}-\d{2})/))
-    .filter(Boolean)
-    .map((m) => m[1])
-    .sort();
-  const newest = postDates[postDates.length - 1];
-  if (newest) {
-    const ageDays = Math.floor(
-      (today.getTime() - new Date(`${newest}T00:00:00Z`).getTime()) /
-        (24 * 3600 * 1000),
-    );
-    if (ageDays > BLOG_CADENCE_DAYS) {
-      blogCadenceLines.push(
-        `newest Updates post is ${newest} (${ageDays} days old, past the ${BLOG_CADENCE_DAYS}-day cadence) — check for unposted access changes`,
-      );
-    }
-  } else {
-    blogCadenceLines.push('no dated posts found in blog/');
-  }
-}
-section('Updates feed past its check-in cadence', blogCadenceLines);
-
 // 7. Optional network probe --------------------------------------------------
 if (flag('--fetch')) {
   const targets = entries

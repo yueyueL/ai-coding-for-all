@@ -18,7 +18,7 @@ import {requestRuleChecks, rowRulesBefore} from './row-rules.mjs';
 // records and pages), inside the repository. A path a request built
 // (`docs/../../x.md`, 2026-11-19) is refused before anything is written.
 export const WRITABLE = Object.freeze([
-  'data/', 'docs/', 'src/data/', 'static/', 'maintenance/', 'blog/', 'scripts/fixtures/',
+  'data/', 'docs/', 'src/data/', 'static/', 'maintenance/', 'scripts/fixtures/',
   'design/explore/explore-words.yml', 'docusaurus.config.ts',
 ]);
 
@@ -213,7 +213,7 @@ export function runStep(root, command, env) {
  * always puts it back. Never throws with the tree half-written.
  */
 /** The directories a rollback must cover: what the generators write, plus
- * the top two levels of anything this plan touches (static/logos, blog,
+ * the top two levels of anything this plan touches (static/logos,
  * scripts/fixtures). */
 function directoriesFor(planned) {
   const directories = new Set(SNAPSHOT_DIRECTORIES);
@@ -271,7 +271,7 @@ export function apply(planned, root, {validate = true, keep = true, validators =
       else fs.renameSync(path.join(root, move.from), path.join(root, move.to));
     }
     if (failAfterWrite) throw new Error('simulated failure after writing (test)');
-    const touched = new Set(planned.files.map((file) => file.rel.startsWith('data/landscape-source/') ? 'shelves' : file.rel === 'data/people.json' ? 'people' : /^(docs|blog)\//.test(file.rel) ? 'docs' : 'other'));
+    const touched = new Set(planned.files.map((file) => file.rel.startsWith('data/landscape-source/') ? 'shelves' : file.rel === 'data/people.json' ? 'people' : file.rel.startsWith('docs/') ? 'docs' : 'other'));
     for (const generator of GENERATORS) {
       if (!generator.when.split('|').some((part) => touched.has(part))) continue;
       log(`generate: ${generator.run.join(' ')}`);

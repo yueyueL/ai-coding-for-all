@@ -5,7 +5,6 @@ import {swayamCatalogueAccessProblems} from './lib/standing-catalogue-access.mjs
 
 const projectRoot = process.cwd();
 const docsRoot = path.join(projectRoot, 'docs');
-const blogRoot = path.join(projectRoot, 'blog');
 const pagesRoot = path.join(projectRoot, 'src/pages');
 const scriptsRoot = path.join(projectRoot, 'scripts');
 const errors = [];
@@ -464,7 +463,6 @@ function validateRoute(route, owner) {
 
 function validateCorpusBudgets() {
   const docs = walkFiles(docsRoot, (file) => /\.mdx?$/.test(file));
-  const blogs = walkFiles(blogRoot, (file) => /\.mdx?$/.test(file));
   const customPages = walkFiles(
     pagesRoot,
     (file) => /\.(?:[jt]sx|mdx?)$/.test(file) && !/\.d\.ts$/.test(file),
@@ -476,7 +474,9 @@ function validateCorpusBudgets() {
     bytes += contents.length;
     words += contents.toString('utf8').match(/\S+/g)?.length ?? 0;
   }
-  const authored = docs.length + blogs.length + customPages.length;
+  // The six Updates posts counted here too until the blog was removed on
+  // 2026-11-20.
+  const authored = docs.length + customPages.length;
 
   if (docs.length > BUDGETS.documentationPages) {
     advise(
@@ -487,7 +487,7 @@ function validateCorpusBudgets() {
   if (authored > BUDGETS.authoredSurfaces) {
     advise(
       '.',
-      `${authored} authored surfaces (${docs.length} docs + ${blogs.length} blog + ${customPages.length} custom pages) exceed the ${BUDGETS.authoredSurfaces}-surface advisory reference`,
+      `${authored} authored surfaces (${docs.length} docs + ${customPages.length} custom pages) exceed the ${BUDGETS.authoredSurfaces}-surface advisory reference`,
     );
   }
   if (words >= BUDGETS.documentationWords) {

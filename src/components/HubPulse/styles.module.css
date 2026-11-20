@@ -1,8 +1,9 @@
-/* The homepage's "What's new": one Primer-style box, three columns divided
-   by hairlines — Recently added, Closing soon, Latest update — each a
-   heading, a short list of names and the door to its whole list
-   (2026-11-11; until then two short cells stacked beside one tall one, and
-   "Recently added" was a count over about 120px of nothing).
+/* The homepage's "What's new": one Primer-style box, two columns divided
+   by a hairline — Recently added, Closing soon — each a heading, a short
+   list of names and the door to its whole list (2026-11-11; until then two
+   short cells stacked beside one tall one, and "Recently added" was a count
+   over about 120px of nothing; a third column, "Latest update", left with
+   the Updates feed on 2026-11-20).
 
    The type steps are the homepage's (--home-*, src/pages/index.module.css),
    with their values as fallbacks so the component reads the same anywhere.
@@ -11,7 +12,7 @@
    lines 6.11:1 and 6.50:1. */
 
 /* The page's last band: it carries the space above the footer. A container,
-   so the three columns stack where the text is large for the width, not
+   so the two columns stack where the text is large for the width, not
    only where the screen is narrow (the homepage's rule, index.module.css). */
 .pulse {
   padding: var(--home-band, 3rem) 0 var(--hub-space-8);
@@ -32,11 +33,11 @@
   line-height: 1.25;
 }
 
-/* The middle column a little wider: its "who can apply" sentences are the
-   longest lines in the box, and the three columns end nearer one height. */
+/* Closing soon a little wider: its "who can apply" sentences are the
+   longest lines in the box, and the two columns end nearer one height. */
 .box {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   overflow: hidden;
   border: 1px solid var(--hub-border);
   border-radius: var(--hub-radius-md);
@@ -44,7 +45,7 @@
 }
 
 /* A column: its heading, its list, and its door on the box's foot, so the
-   three doors stand on one line whatever the lists' heights. */
+   two doors stand on one line whatever the lists' heights. */
 .cell {
   display: flex;
   min-width: 0;
@@ -210,8 +211,7 @@
 /* The day and "closes today" on one line, with a real space between the
    two, so a copied line reads "Sun 25 Oct closes today". */
 .nextWhen,
-.nextSame,
-.when {
+.nextSame {
   color: var(--hub-muted-text);
   font-size: var(--hub-type-meta);
   font-variant-numeric: tabular-nums;
@@ -262,50 +262,6 @@
   font-weight: var(--hub-weight-strong);
 }
 
-/* ---- Latest update ---- */
-.dispatch p {
-  margin: 0;
-}
-
-/* The post's title, as the column's headline. */
-.headline {
-  display: inline-block;
-  margin-block: -0.5rem;
-  padding-block: 0.5rem;
-  font-weight: var(--hub-weight-strong);
-  line-height: 1.35;
-  text-wrap: pretty;
-}
-
-.dispatch .summary {
-  margin-top: var(--hub-space-1);
-  font-size: var(--hub-type-small);
-  line-height: 1.5;
-}
-
-.earlier {
-  margin: var(--hub-space-3) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.earlier li {
-  padding: var(--hub-space-2) 0;
-  border-top: 1px solid var(--hub-border-muted);
-}
-
-.earlier p {
-  margin: 0;
-}
-
-.earlierTitle {
-  display: inline-block;
-  margin-block: -0.5rem;
-  padding-block: 0.5rem;
-  font-size: var(--hub-type-small);
-  line-height: 1.4;
-}
-
 /* When the catalogue last changed, under the box. */
 .updated {
   margin: var(--hub-space-2) 0 0;
@@ -331,7 +287,7 @@
   }
 }
 
-/* One column: the three lists stacked, divided by the same hairline, below
+/* One column: the two lists stacked, divided by the same hairline, below
    about 900px at the default text size. */
 @container pulse (max-width: 55.99rem) {
   .box {

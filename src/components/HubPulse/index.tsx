@@ -1,6 +1,6 @@
 /**
  * "What's new" — the catalogue's own dates, for the homepage: what was added
- * lately, what closes soon, and the latest update.
+ * lately and what closes soon.
  *
  * WHY IT EXISTS (product-gaps audit, 2026-10-16). The homepage carried no date
  * at all, so a returning reader saw nothing change between visits and a
@@ -10,15 +10,15 @@
  * rebuild with no data change claims nothing new. An honest date also shows a
  * lapse; that is the point of printing it.
  *
- * THREE COLUMNS IN ONE BOX, EACH WITH NAMES (2026-11-11). Recently added:
+ * TWO COLUMNS IN ONE BOX, EACH WITH NAMES (2026-11-11). Recently added:
  * five of the newest additions in /new's own row design (name, pillar and
  * shelf, cost, language), then the door to all of them. Closing soon: the
  * next three deadlines on the reader's day, each with its date, a link to
  * its card here and who can apply in the record's first sentence, then the
- * door to every date. Latest update: the newest Updates post with its own
- * description, the two before it, and the door to the rest. Until then
- * "Recently added" was a count over about 120px of nothing, and the page's
- * only named records were three deadlines.
+ * door to every date. Until then "Recently added" was a count over about
+ * 120px of nothing, and the page's only named records were three deadlines.
+ * A third column, "Latest update", named the newest Updates posts until the
+ * feed was removed on 2026-11-20; /new lists what the catalogue added.
  *
  * EACH DOOR'S NUMBER IS ONE ITS PAGE PRINTS. The server and a reader without
  * JavaScript get what the data alone can say: how many dated windows were
@@ -35,7 +35,6 @@
 import {useEffect, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import rawPulse from '@generated/time-pages/default/hub-pulse.json';
-import rawPosts from '@generated/docusaurus-plugin-content-blog/default/blog-post-list-prop-default.json';
 import CostLabel from '@site/src/components/CostLabel';
 import EntryName from '@site/src/components/EntryName';
 import TrailingArrow from '@site/src/components/TrailingArrow';
@@ -63,8 +62,6 @@ interface Pulse {
   next?: NextDeadline[];
   /** Five of the newest additions, as /new lists them (latestAdded). */
   latest?: LatestAdded[];
-  /** The newest Updates post's day and its own description. */
-  dispatch?: {date: string; summary: string};
 }
 
 interface LatestAdded {
@@ -99,23 +96,6 @@ interface NextDeadline {
 const pulse = rawPulse as Pulse;
 
 const count = (value: number) => value.toLocaleString('en-US');
-
-/** How many earlier posts the third column lists under the newest. */
-const EARLIER_POSTS = 2;
-
-/**
- * The newest Updates posts, from the blog plugin's own recent-posts list (a
- * few hundred bytes the blog sidebar already builds): the monthly free-access
- * dispatch is the most editorial thing the site writes. A permalink carries
- * the base URL, which Link keeps as is.
- */
-function dispatches(): Array<{title: string; permalink: string; date: string}> {
-  const posts = (rawPosts as {items: Array<{title: string; permalink: string; date: string; unlisted?: boolean}>}).items;
-  return posts
-    .filter((item) => !item.unlisted)
-    .slice(0, 1 + EARLIER_POSTS)
-    .map((post) => ({title: post.title, permalink: post.permalink, date: post.date.slice(0, 10)}));
-}
 
 /** A column's door: its words and the homepage's arrow, kept with the last
  * word when the line wraps (decoration beside the words). */
@@ -171,9 +151,6 @@ export default function HubPulse(): ReactNode {
         ? 'All dates: nothing closes in the next 14 days'
         : `All dates: ${count(closing)} close in the next 14 days`;
 
-  const [dispatch, ...earlier] = dispatches();
-  // The post's own description, when the build read it from the same post.
-  const summary = dispatch && pulse.dispatch?.date === dispatch.date ? pulse.dispatch.summary : null;
   // The next three to close, named. On the reader's day, the first three
   // still open; before the clock is known (the server, a reader without
   // JavaScript), the first three after our last update, with full dates, as
@@ -194,10 +171,10 @@ export default function HubPulse(): ReactNode {
         <h2 id="whats-new" className={styles.heading}>
           What&apos;s new
         </h2>
-        {/* One box, three ruled columns (stacked below about 900px, or where
-            the text is large for the width), in the order a
-            returning reader asks: what is new, what is about to close, what
-            did you write. Each ends in the door to its whole list. */}
+        {/* One box, two ruled columns (stacked below about 900px, or where
+            the text is large for the width), in the order a returning
+            reader asks: what is new, what is about to close. Each ends in
+            the door to its whole list. */}
         <div className={styles.box}>
           <section className={styles.cell} aria-labelledby="pulse-added">
             <h3 id="pulse-added" className={styles.cellTitle}>
@@ -296,41 +273,6 @@ export default function HubPulse(): ReactNode {
             <p className={styles.all}>
               <Link to="/closing-soon" data-hub-pulse-closing={closing ?? ahead}>
                 <Door text={closingDoor} />
-              </Link>
-            </p>
-          </section>
-          <section className={styles.cell} aria-labelledby="pulse-update">
-            <h3 id="pulse-update" className={styles.cellTitle}>
-              Latest update
-            </h3>
-            {dispatch && (
-              <div className={styles.dispatch}>
-                <p className={styles.when}>
-                  <time dateTime={dispatch.date}>{formatDay(dispatch.date)}</time>
-                </p>
-                <Link className={styles.headline} to={dispatch.permalink} data-hub-pulse-dispatch="">
-                  {dispatch.title}
-                </Link>
-                {summary && <p className={styles.summary}>{summary}</p>}
-              </div>
-            )}
-            {earlier.length > 0 && (
-              <ul className={styles.earlier} role="list" aria-label="Earlier updates">
-                {earlier.map((post) => (
-                  <li key={post.permalink}>
-                    <p className={styles.when}>
-                      <time dateTime={post.date}>{formatDay(post.date)}</time>
-                    </p>
-                    <Link className={styles.earlierTitle} to={post.permalink} data-hub-pulse-earlier="">
-                      {post.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p className={styles.all}>
-              <Link to="/updates">
-                <Door text="All updates" />
               </Link>
             </p>
           </section>

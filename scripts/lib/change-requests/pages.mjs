@@ -28,7 +28,7 @@
 import {spawnSync} from 'node:child_process';
 import path from 'node:path';
 import {childEnv, placeKey, rowName} from './core.mjs';
-import {blogFiles, findResidualReferences, rewriteRowReferences} from './references.mjs';
+import {findResidualReferences, rewriteRowReferences} from './references.mjs';
 import {refuseUnattended} from './lifecycle.mjs';
 
 const REASON_MIN = 20;
@@ -94,13 +94,13 @@ function resolveLink(ws, fromRel, target, relSet, relByPermalink) {
   return relSet.has(rooted) ? rooted : null;
 }
 
-/** Rewrite every link in every page (and blog post) that resolves to `fromRel`. */
+/** Rewrite every link in every page that resolves to `fromRel`. */
 function rewriteLinksTo(ws, fromRel, {toRel = null, toPath = null, out, warn = false, skip = null}) {
   const {rels, relSet, relByPermalink} = linkIndex(ws);
   relSet.add(fromRel);
   relByPermalink.set(permalinkOf(fromRel), fromRel);
   let count = 0;
-  for (const page of [...rels.map((rel) => ({rel})), ...blogFiles(ws).map((rel) => ({rel}))]) {
+  for (const page of rels.map((rel) => ({rel}))) {
     if (page.rel === skip) continue;
     const text = ws.text(page.rel);
     let changed = false;
@@ -176,7 +176,7 @@ function addRedirect(ws, from, to, note, out) {
 
 /** The site's navigation names pages by path: the header, the tab rows, the
  * drawer and the footer are src/data/siteNav.ts (since 2026-11-11), the
- * blog and plugin routes the site config. */
+ * plugin routes the site config. */
 const NAVIGATION_FILES = ['docusaurus.config.ts', 'src/data/siteNav.ts'];
 
 /** Literal mentions of the old path in the site's navigation and in test

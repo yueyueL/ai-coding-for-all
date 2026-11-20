@@ -1,4 +1,4 @@
-// CHECK — every `/landscape?q=` deep link in docs/ and blog/ still finds
+// CHECK — every `/landscape?q=` deep link in docs/ still finds
 // something, executed through the filter the page itself runs.
 //
 // Prose links a reader to the map with a pre-filled query: "([map](/landscape
@@ -164,10 +164,7 @@ const DEEP_LINK =
 // were silently outside that check until this was measured.
 const LABEL_BEFORE = /\[([^\]]{1,200})\]\($/s;
 const links = [];
-for (const file of [
-  ...markdownFiles(path.join(projectRoot, 'docs')),
-  ...markdownFiles(path.join(projectRoot, 'blog')),
-]) {
+for (const file of markdownFiles(path.join(projectRoot, 'docs'))) {
   const relative = path.relative(projectRoot, file);
   const text = fs.readFileSync(file, 'utf8');
   for (const match of text.matchAll(DEEP_LINK)) {

@@ -41,7 +41,6 @@ ranking or endorsement.
 - **People** — people who publish about building software with AI: who they are, where to follow them, and the pages that show their work.
 - **Closing soon** and **Recently added** — every deadline and start date on the Landscape in date order, each with a calendar file, and the month of additions up to the newest one; both generated from the catalog at build (`plugins/time-pages.js`), with a "What's new" strip on the homepage.
 - **Help** — routes for errors, setup problems, lost access, human support, and outdated information.
-- **Updates** — what changed in free and affordable access: new free tiers, price changes, closures and re-checked entries.
 
 ## The landscape at a glance
 
@@ -3021,7 +3020,7 @@ canonical data, so one record change shows up everywhere it is relevant:
 | --- | --- |
 | `data/landscape-source/<pillar>/<shelf>.json` | Tools, learning resources and opportunities: the Landscape's rows |
 | `data/people.json`, `data/entities.json` | People (/people) and organizations (/made-by) |
-| `docs/`, `blog/` | Guides, tutorials, handbook chapters and Updates posts; a hub row's facts live in its page's front matter |
+| `docs/` | Guides, tutorials and handbook chapters; a hub row's facts live in its page's front matter |
 | `plugins/`, `src/` | The Docusaurus plugins and React components that turn the data into pages |
 | `scripts/` | The `hub` maintenance CLI, generators, validators and audits |
 | `tests/e2e/` | The Playwright browser suite (Chromium and WebKit) |
@@ -3217,7 +3216,7 @@ reports of anything stale or broken. Start with
 ## License
 
 - **Code** is licensed under the [MIT License](./LICENSE).
-- **Content** (everything under `docs/` and `blog/`) and the original editorial
+- **Content** (everything under `docs/`) and the original editorial
   figures under `static/img/figures/` are additionally licensed under
   [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 - **Third-party logos and marks** under `static/logos/` identify their owners.

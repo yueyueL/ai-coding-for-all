@@ -8,7 +8,7 @@
 //
 // Catalogue cards are the size problem: ~2,800 Landscape entries with full
 // evidence would dwarf the docs corpus. llms-full.txt inlines every published
-// doc and Updates post, then summarises directory-only Landscape rows as
+// doc, then summarises directory-only Landscape rows as
 // name + one-line summary + official URL. It states that split in its first
 // lines.
 //
@@ -259,11 +259,6 @@ function collectDocs(docsContent) {
   return docs;
 }
 
-function collectPosts(blogContent) {
-  const posts = (blogContent && blogContent.blogPosts) || [];
-  return posts.filter((post) => !post.metadata?.unlisted && !post.metadata?.draft);
-}
-
 function collectPages(pagesContent, siteDir, siteConfig) {
   const pages = [];
   for (const page of pagesContent || []) {
@@ -483,7 +478,7 @@ function requireSection(heading, items) {
   return `## ${heading}\n\n${body}`;
 }
 
-function renderIndex({siteConfig, docs, posts, pages, landscape, blog, explore = []}) {
+function renderIndex({siteConfig, docs, pages, landscape, explore = []}) {
   const home =
     pages.find((page) => page.isHome) || {
       title: siteConfig.title,
@@ -591,21 +586,10 @@ function renderIndex({siteConfig, docs, posts, pages, landscape, blog, explore =
     optional.push(toLink(siteConfig, languageNav));
   }
   optional.push({
-    title: blog.blogTitle || 'Updates',
-    url: absoluteUrl(siteConfig, blog.blogBasePath || `${siteConfig.baseUrl}updates`),
-    description: flatten(blog.blogDescription || ''),
-  });
-  for (const post of [...posts].sort(
-    (a, b) =>
-      new Date(b.metadata.date).getTime() - new Date(a.metadata.date).getTime(),
-  )) {
-    optional.push(toLink(siteConfig, post.metadata));
-  }
-  optional.push({
     title: `${siteConfig.title} — full text`,
     url: absoluteUrl(siteConfig, `${siteConfig.baseUrl}llms-full.txt`),
     description:
-      'Fuller ingest: every published doc and Updates post, plus one-line Landscape directory summaries. The file states its own scope in its first lines.',
+      'Fuller ingest: every published doc, plus one-line Landscape directory summaries. The file states its own scope in its first lines.',
   });
 
   const indexUrl = absoluteUrl(siteConfig, `${siteConfig.baseUrl}llms.txt`);
@@ -657,7 +641,7 @@ function renderIndex({siteConfig, docs, posts, pages, landscape, blog, explore =
   ].join('\n');
 }
 
-function renderFull({siteConfig, docs, posts, pages, landscape, siteDir, blog, explore = []}) {
+function renderFull({siteConfig, docs, pages, landscape, siteDir, explore = []}) {
   const indexUrl = absoluteUrl(siteConfig, `${siteConfig.baseUrl}llms.txt`);
   const fullUrl = absoluteUrl(siteConfig, `${siteConfig.baseUrl}llms-full.txt`);
   const landscapeUrl = absoluteUrl(siteConfig, `${siteConfig.baseUrl}landscape`);
@@ -686,9 +670,6 @@ function renderFull({siteConfig, docs, posts, pages, landscape, siteDir, blog, e
   parts.push('');
   parts.push(
     `- The full Markdown body of every published documentation page (${publishedDocs.length} pages: start-here, handbook, tutorials, skills, tools, resources, opportunities, help).`,
-  );
-  parts.push(
-    `- The full Markdown body of every Updates post (${posts.length} posts).`,
   );
   parts.push(
     `- One-line Landscape records (name, summary, official URL) for directory-only entries that do not have a local explanatory page (${landscape.directory} rows).`,
@@ -814,34 +795,6 @@ function renderFull({siteConfig, docs, posts, pages, landscape, siteDir, blog, e
     }
   }
 
-  parts.push(`## ${blog.blogTitle || 'Updates'}`);
-  parts.push('');
-  if (blog.blogDescription) {
-    parts.push(flatten(blog.blogDescription));
-    parts.push('');
-  }
-  const orderedPosts = [...posts].sort(
-    (a, b) =>
-      new Date(b.metadata.date).getTime() - new Date(a.metadata.date).getTime(),
-  );
-  for (const post of orderedPosts) {
-    parts.push(`### ${post.metadata.title}`);
-    parts.push('');
-    parts.push(`Source: ${absoluteUrl(siteConfig, post.metadata.permalink)}`);
-    const date = post.metadata.date
-      ? new Date(post.metadata.date).toISOString().slice(0, 10)
-      : null;
-    if (date && date !== 'Invalid Date') {
-      parts.push(`Date: ${date}`);
-    }
-    parts.push('');
-    parts.push(
-      markdownBody(siteDir, post.metadata.source) ||
-        flatten(post.metadata.description || ''),
-    );
-    parts.push('');
-  }
-
   parts.push('## Landscape directory (summaries only)');
   parts.push('');
   parts.push(
@@ -884,7 +837,6 @@ function llmsTxtPlugin(context) {
     name: 'llms-txt',
     async postBuild({outDir, siteConfig, plugins}) {
       const docsPlugin = pluginByName(plugins, 'docusaurus-plugin-content-docs');
-      const blogPlugin = pluginByName(plugins, 'docusaurus-plugin-content-blog');
       const pagesPlugin = pluginByName(
         plugins,
         'docusaurus-plugin-content-pages',
@@ -896,15 +848,11 @@ function llmsTxtPlugin(context) {
             .join(', ')}`,
         );
       }
-      if (!blogPlugin || !blogPlugin.content) {
-        throw new Error('llms-txt: blog plugin missing');
-      }
       if (!pagesPlugin || !pagesPlugin.content) {
         throw new Error('llms-txt: pages plugin missing');
       }
 
       const docs = collectDocs(docsPlugin.content);
-      const posts = collectPosts(blogPlugin.content);
       const pages = collectPages(
         pagesPlugin.content,
         context.siteDir,
@@ -916,23 +864,13 @@ function llmsTxtPlugin(context) {
         outDir,
         siteConfig,
       );
-      const blogTagsListPath = blogPlugin.content.blogTagsListPath;
-      const blog = {
-        blogTitle: blogPlugin.content.blogTitle,
-        blogDescription: blogPlugin.content.blogDescription,
-        blogBasePath: blogTagsListPath
-          ? String(blogTagsListPath).replace(/\/tags\/?$/, '')
-          : `${stripTrailingSlash(siteConfig.baseUrl)}/updates`,
-      };
 
       const payload = {
         siteConfig,
         docs,
-        posts,
         pages,
         landscape,
         siteDir: context.siteDir,
-        blog,
         explore,
       };
       const indexText = renderIndex(payload);

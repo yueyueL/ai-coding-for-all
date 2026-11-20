@@ -42,7 +42,7 @@ process.on('exit', cleanup);
 // `src` joins the list for validate-content.mjs, which reads
 // src/data/languageLabels.json at import time: without it the script throws
 // before it reads a single table and every control "passes".
-for (const dir of ['data', 'docs', 'blog', 'scripts', 'plugins', 'src']) {
+for (const dir of ['data', 'docs', 'scripts', 'plugins', 'src']) {
   const from = path.join(projectRoot, dir);
   if (fs.existsSync(from)) fs.cpSync(from, path.join(tmp, dir), {recursive: true});
 }

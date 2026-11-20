@@ -70,7 +70,6 @@ test.describe('the header', () => {
     ['explore/ai-agents', 'Explore'],
     ['made-by/github', 'Explore'],
     ['new', 'Explore'],
-    ['updates', 'Explore'],
     ['materials', 'Explore'],
     ['landscape', 'Landscape'],
     ['landscape?pillar=tools', 'Landscape'],
