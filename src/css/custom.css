@@ -527,6 +527,16 @@ html {
   background-color: var(--hub-page-bg);
 }
 
+/* A compare bar at the foot of the screen (a shelf page's, the Landscape's
+   tray) makes the page's bottom scroll padding its height while it shows
+   (src/lib/useStickyFootPadding.ts), so Tab never stops on a row behind it.
+   Its own buttons sit in that padding too: focusing one, by Tab or as focus
+   came back from the comparison, scrolled the page about 400px (2026-11-28).
+   While focus is in the bar, the padding is off. */
+html:has([data-compare-bar]:focus-within, [data-compare-tray]:focus-within) {
+  scroll-padding-bottom: 0px !important;
+}
+
 body {
   overflow-wrap: break-word;
   background-color: var(--hub-page-bg);

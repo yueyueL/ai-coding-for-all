@@ -74,6 +74,7 @@ import {useCardDismissal} from '@site/src/lib/useCardDismissal';
 // plugins/materials-index.js. Read only by useOpenTargetedEntry.
 import retiredAliases from '@generated/materials-index/default/retired-aliases.json';
 import {useModalDialog} from '@site/src/lib/useModalDialog';
+import {useStickyFootPadding} from '@site/src/lib/useStickyFootPadding';
 import {bareShelfAliases, parseRetiredShelfGroupHash} from '@site/src/lib/shelfAliases';
 import {loadRowHomes, rowHomeRedirect} from '@site/src/lib/rowHomes';
 import {MADE_BY_LABELS} from '@site/plugins/lib/made-by';
@@ -651,6 +652,12 @@ export default function ShelfLandscape({
   const compareDialogRef = useRef<HTMLDivElement>(null);
   const closeCompare = useCallback(() => setCompareOpen(false), []);
   useModalDialog(compareOpen, compareDialogRef, closeCompare);
+  // WCAG 2.4.11, Focus Not Obscured: the compare bar sticks to the foot of the
+  // screen, and Tab scrolled each next row to the bottom edge, behind it
+  // (accessibility review, 2026-11-28: 10 of 80 stops fully hidden at 1440,
+  // 12 at 390). /landscape's tray had the fix already; this is its hook.
+  const compareBarRef = useRef<HTMLDivElement | null>(null);
+  useStickyFootPadding(compareIds.length > 0, compareBarRef);
   const compareFull = compareIds.length >= COMPARE_MAX;
   const onToggleCompare = (id: string) =>
     setCompareIds((ids) => toggleCompareSelection(ids, id));
@@ -1453,7 +1460,7 @@ export default function ShelfLandscape({
       {/* The compare tray. Two selections is the point at which a comparison
           exists at all, so the tray stays out of the way until then. */}
       {compareIds.length > 0 && (
-        <div className={styles.compareBar} data-card-keep="">
+        <div ref={compareBarRef} className={styles.compareBar} data-compare-bar="" data-card-keep="">
           {/* What to do next, in /landscape's words: it read "4 selected to
               compare (maximum 4)". */}
           <p className={styles.compareCount}>

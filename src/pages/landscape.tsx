@@ -25,6 +25,7 @@ import {decodeCatalogueTransport} from '@site/plugins/lib/catalogue-transport';
 const rawLandscape = decodeCatalogueTransport(landscapeTransport, 'landscape');
 import {COST_LABELS} from '@site/src/data/catalogLabels';
 import {useModalDialog} from '@site/src/lib/useModalDialog';
+import {useStickyFootPadding} from '@site/src/lib/useStickyFootPadding';
 import rawLanguageLabels from '@site/src/data/languageLabels.json';
 import rawSectionPages from '@generated/materials-index/default/shelf-section-pages.json';
 // {landscape: {oldId: liveId}} from data/retired-ids.json, derived by
@@ -3494,23 +3495,10 @@ export default function LandscapePage(): ReactNode {
   // the screen, and Tab walked onto tiles entirely behind it (judged: 24 of 60
   // focus stops at 390, 5 at 1440). While it is shown, the page's scroll
   // padding is its height, so the browser scrolls a focused tile clear of it.
+  // One implementation, shared with the shelf pages' compare bar since
+  // 2026-11-28 (src/lib/useStickyFootPadding.ts).
   const compareTrayRef = useRef<HTMLDivElement | null>(null);
-  const trayShown = compareIds.length > 0;
-  useEffect(() => {
-    const tray = compareTrayRef.current;
-    if (!trayShown || !tray) return undefined;
-    const root = document.documentElement;
-    const apply = () => {
-      root.style.scrollPaddingBottom = `${Math.ceil(tray.getBoundingClientRect().height)}px`;
-    };
-    apply();
-    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(apply) : null;
-    observer?.observe(tray);
-    return () => {
-      observer?.disconnect();
-      root.style.scrollPaddingBottom = '';
-    };
-  }, [trayShown]);
+  useStickyFootPadding(compareIds.length > 0, compareTrayRef);
 
   // One implementation, shared with the shelf pages' compare dialog: focus in,
   // Escape out, Tab trapped, page behind locked, focus restored on close.
