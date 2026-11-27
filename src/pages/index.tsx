@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 import Layout from '@theme/Layout';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Comic from '@site/src/components/Comic';
 import Icon, {type IconName} from '@site/src/components/Icon';
@@ -942,6 +943,9 @@ function StartingPointScenes(): ReactNode {
 
   const [defaultScene, ...otherScenes] = STARTING_POINT_SCENES;
   const hiddenScenes = folded ? STARTING_POINT_SCENES.slice(NARROW_SCENE_CARDS) : [];
+  // A plain <h2>, so the broken-anchor checker needs telling: guides link
+  // here (/#find-starting-point) for the eight situation doors.
+  useBrokenLinks().collectAnchor('find-starting-point');
 
   return (
     <section

@@ -8,13 +8,14 @@ cost: free
 tags: [newcomer, free, guides]
 ---
 
-Start with [Find my starting point](/landscape?atlas=start) if you want
+Start with [Find my starting point](/#find-starting-point) if you want
 suggestions for your situation, or the [Landscape](/landscape) if you want the
-whole field. They are the same page, with three ways to look at it — **Start
-here**, **Browse** and **Directory** — over the same tools, learning material
-and opportunities. The Landscape is one searchable list of everything we track.
-Every card says what the thing is for, who it suits, what it costs, what device
-or access it needs, and when we last checked its official page.
+whole field. The Landscape shows every tool, learning resource and opportunity
+we track, in two views: the **Map** groups them by area, and the **List** puts
+each one on its own row. **Featured** narrows either view to the entries our
+editors highlight. Every card says what the thing is for, who it suits, what it
+costs, what device or access it needs, and when we last checked its official
+page.
 
 Some entries also have a full guide we wrote, and their cards have an
 **Our guide** button. The rest link straight to their official pages. Both
@@ -22,8 +23,8 @@ kinds are checked the same way: the difference is how much we have written,
 not a rating.
 
 If the question stopping you is whether you need to know how to code first,
-[Do I need to know how to code?](./do-i-need-to-know-how-to-code.md) is the
-honest answer.
+[Do I need to know how to code?](./do-i-need-to-know-how-to-code.md) answers
+that.
 
 Pages also share the same few labels, so you can tell at a glance whether
 something fits your level and budget.
