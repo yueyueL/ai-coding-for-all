@@ -348,7 +348,14 @@ module.exports = {
   // module shipped (only the guides' locator draws those now). Merged, the
   // module measured 162.4 KiB. Still well under the 207 KiB the route
   // shipped before the split.
-  maxGzipKiB: 165,
+  //
+  // 165 -> 170 on 2026-11-28 (pre-launch round). The round's content (about
+  // 200 applied requests, among them about 45 new rows: tools, AI-assisted
+  // development courses and opportunities) took the module to 165.7 KiB
+  // gzip, one index line per new node; no code change grew it. 170 leaves
+  // room for about twenty more rows before the next review of this budget,
+  // still well under the 207 KiB the route shipped before the split.
+  maxGzipKiB: 170,
   sitemap: {
     since: '2026-09-29',
     routes: 1,
