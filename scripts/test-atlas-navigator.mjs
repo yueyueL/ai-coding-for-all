@@ -8,6 +8,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {inLandscapeSection, landscapeSectionOptions, readLandscapeSection, selectLandscapeSection} from '../src/lib/landscapeSections.ts';
+import {FREE_TO_START, SKILL_LABELS, TOPIC_LABELS} from '../src/lib/landscapeFilter.ts';
+import {MADE_BY_VALUES} from '../plugins/lib/made-by.js';
+import {historyModeForChange} from '../src/data/navigatorUrlState.ts';
 import {
   ATLAS_MODE_LABELS,
   ATLAS_MODES,
@@ -18,8 +21,11 @@ import {
   DENSITY_LABELS_MAX,
   DENSITY_QUERY_MIN,
   DENSITY_ROWS_MAX,
+  DEPLOYMENT_TEXT,
   ENTRY_ROUTES,
+  INFERENCE_TEXT,
   LEGACY_VIEW_PARAMS,
+  SCOPE_TEXT,
   STARTING_POINT_SCENES,
   atlasModeFromSearch,
   mapDensityFor,
@@ -31,6 +37,7 @@ import {
   exactCountriesText,
   languageLabelPhrase,
   landscapeSearchFor,
+  landscapeStateFromSearch,
   parseCompareParam,
   serializeCompareParam,
   featuredFromSearch,
@@ -300,6 +307,58 @@ assert.deepEqual([...recovered.keys], ['inside'], 'related recovery runs inside 
 assert.equal(recovered.strictCount, 0);
 assert.equal(recovered.relatedUsed, true);
 
+// Reading an address (2026-11-28). The page records
+// landscapeSearchFor(address, landscapeStateFromSearch(address)) as already
+// written, so arriving by an old address rewrites it as a REPLACE, and Back
+// can leave the page. Until then it recorded the address with only the
+// section, mode and Featured keys tidied: each old address below pushed a
+// second entry, and Back to it pushed again. What it settles to must also
+// read back to itself, or a Back to it would rewrite it once more.
+{
+  const vocabulary = {
+    cost: [FREE_TO_START, 'free', 'free-tier', 'freemium', 'student', 'paid', 'unknown'],
+    topic: Object.keys(TOPIC_LABELS),
+    level: ['newcomer', 'intermediate', 'advanced'],
+    scope: Object.keys(SCOPE_TEXT),
+    skill: Object.keys(SKILL_LABELS),
+    lifecycle: ['open', 'cohort', 'deadline', 'closing', 'check', 'retired'],
+    deployment: Object.keys(DEPLOYMENT_TEXT),
+    inference: Object.keys(INFERENCE_TEXT),
+    maker: MADE_BY_VALUES,
+    section: (pillar, group) => readLandscapeSection(sectionCategories, pillar, group),
+  };
+  const read = (search, typed) => landscapeStateFromSearch(search, vocabulary, typed);
+  const settled = (search) => landscapeSearchFor(search, read(search));
+  for (const [arrive, healed] of [
+    ['state=reviewed', 'coverage=site-page'],
+    ['adoption=widely-used', 'adoption=shortlist'],
+    ['coverage=map-only', 'coverage=landscape-only'],
+    ['card=claude-code', ''],
+    ['cost=not-a-cost', ''],
+    ['level=varies&maker=nobody&lifecycle=gone&topic=x', ''],
+    ['compare=cursor,cursor', 'compare=cursor'],
+    ['view=card&tile=64&q=agent', 'q=agent&atlas=directory'],
+    ['atlas=start', 'featured=1'],
+    ['pillar=resources&group=work-surfaces', 'pillar=resources'],
+    ['pillar=nowhere', ''],
+    ['q=claude?_highlight=claude', 'q=claude&_highlight=claude'],
+    ['q=agent&cost=free-to-start&_highlight=agent', 'q=agent&cost=free-to-start&_highlight=agent'],
+    ['', ''],
+  ]) {
+    const once = settled(`?${arrive}`);
+    assert.equal(once, healed, `?${arrive} settles to "${healed}"`);
+    assert.equal(settled(once), once, `"${once}" reads back to itself`);
+    // The page's first write is landscapeSearchFor(address, the state it set),
+    // and the state it set is this read: the same string, so a replace.
+    assert.equal(historyModeForChange(once, landscapeSearchFor(`?${arrive}`, read(`?${arrive}`))), 'replace');
+  }
+  assert.equal(read('?atlas=directory').atlas, 'directory');
+  assert.equal(read('?q=agent').q, 'agent');
+  assert.equal(read('', 'python').q, 'python', 'a search typed before hydration is read');
+  assert.equal(read('', '   ').q, '', 'whitespace is not a search');
+
+}
+
 const liveItems = [];
 for (const category of landscape.categories) {
   for (const sub of category.subcategories) {
@@ -482,7 +541,11 @@ assert.match(landscapePage, /data-standard-card/);
 // the page source, chips and select alike (2026-10-17).
 assert.match(landscapePage, /Our guide/);
 assert.doesNotMatch(landscapePage, /Verified directory entry|'Explained guide'/);
-assert.match(landscapePage, /atlasModeFromSearch/);
+// The page reads its address through landscapeStateFromSearch, which reads
+// the mode with atlasModeFromSearch (2026-11-28; it called that directly
+// before), and claims as already written what the writer makes of that read.
+assert.match(landscapePage, /landscapeStateFromSearch\(/);
+assert.match(landscapePage, /lastWrittenSearch\.current = landscapeSearchFor\(window\.location\.search, next\)/);
 assert.match(landscapePage, /buildStandardCard/);
 assert.match(landscapePage, /toggleCompareSelection/);
 assert.match(landscapePage, /landscape-filter-drawer/);

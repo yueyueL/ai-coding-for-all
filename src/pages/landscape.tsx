@@ -66,7 +66,6 @@ import {
   madeByMatches,
   mapListOrder,
   mapOverviewOrder,
-  makerFromParam,
   nameMatches,
   shelfMatches,
   splitTiers,
@@ -97,11 +96,8 @@ import {
   DEPLOYMENT_TEXT,
   ENTRY_ROUTES,
   INFERENCE_TEXT,
-  LEGACY_VIEW_PARAMS,
   SCOPE_TEXT,
   STARTING_POINT_SCENES,
-  atlasModeFromSearch,
-  featuredFromSearch,
   audienceLine,
   buildStandardCard,
   canOpenCompare,
@@ -110,6 +106,7 @@ import {
   exactCountriesText,
   languageLabelPhrase,
   landscapeSearchFor,
+  landscapeStateFromSearch,
   mapDensityFor,
   parseCompareParam,
   serializeCompareParam,
@@ -636,6 +633,19 @@ const SHELF_ALIASES = (retiredAliases as {shelves?: Record<string, string>}).she
 const PILLAR_KEYS = (rawLandscape as {categories: {key: string}[]}).categories.map(
   (category) => category.key,
 );
+// What an address is read against (landscapeStateFromSearch): the values each
+// control has. The section is read with the address's own hash, in the reader.
+const LANDSCAPE_ADDRESS = {
+  cost: [FREE_TO_START, ...Object.keys(COST_LABELS)],
+  topic: Object.keys(TOPIC_LABELS),
+  level: Object.keys(LEVEL_SHORT),
+  scope: Object.keys(SCOPE_LABELS),
+  skill: Object.keys(SKILL_LABELS),
+  lifecycle: Object.keys(LIFECYCLE_FILTER_LABELS),
+  deployment: Object.keys(DEPLOYMENT_LABELS),
+  inference: Object.keys(INFERENCE_LABELS),
+  maker: MADE_BY_VALUES,
+};
 
 // The question a suggested starting point answers, per shelf and row: the shelf's own
 // route ("Add an assistant to the IDE you already use") whose authored
@@ -3332,105 +3342,40 @@ export default function LandscapePage(): ReactNode {
       // one Forward was pointing at. Measured: Back restored ?q=agent correctly
       // and Forward then had nowhere to go. Claiming the arrived-at URL as
       // already-written makes the follow-up write a no-op replace.
-      // The legacy view addresses (?view=card, ?view=grid, ?tile=) are read as
-      // the mode they named — card was the Directory, grid and its size the
-      // map — and the write below replaces them with atlas=. Claiming the
-      // CANONICAL address as already written makes that rewrite a replace,
-      // never a push: arriving by an old bookmark must not add a history step.
-      const arrivedMode = atlasModeFromSearch(window.location.search);
-      const canonical = new URLSearchParams(params);
-      const section = readLandscapeSection(landscape.categories, params.get('pillar'), params.get('group'), window.location.hash);
-      setPillar(section.pillar);
-      setGroup(section.group);
-      for (const key of ['pillar', 'group'] as const) {
-        if (section[key] === 'all') canonical.delete(key);
-        else canonical.set(key, section[key]);
-      }
-      for (const key of LEGACY_VIEW_PARAMS) canonical.delete(key);
-      if (arrivedMode === 'map') canonical.delete('atlas');
-      else canonical.set('atlas', arrivedMode);
-      // ?atlas=start, the old third mode, is the Map with Featured on; the
-      // canonical address says so, and the rewrite is a replace.
-      const arrivedFeatured = featuredFromSearch(window.location.search);
-      if (arrivedFeatured) canonical.set('featured', '1');
-      else canonical.delete('featured');
-      setFeatured(arrivedFeatured);
-      lastWrittenSearch.current = canonical.toString();
-      const legacyState = params.get('state');
-      const selectedCoverage =
-        params.get('coverage') ??
-        (legacyState === 'reviewed' ? 'site-page' : legacyState);
-      setQuery(typed.trim() ? typed : params.get('q') ?? '');
-      const selectedCost = params.get('cost');
-      setCost(
-        selectedCost && (selectedCost === FREE_TO_START || Object.hasOwn(COST_LABELS, selectedCost))
-          ? selectedCost
-          : 'all',
+      // An old address — ?view=card, ?tile=, ?atlas=start, ?state=reviewed,
+      // ?card=, ?adoption=widely-used, a value no control has, a repeated
+      // ?compare= id — is read as what it meant, and the write below
+      // rewrites it. What is claimed is exactly the address that write
+      // produces, so the rewrite is a replace: arriving by an old bookmark
+      // must not add a history step, or Back lands on the old address, which
+      // rewrites itself again, and the reader cannot leave the page.
+      const next = landscapeStateFromSearch(
+        window.location.search,
+        {
+          ...LANDSCAPE_ADDRESS,
+          section: (pillar, group) => readLandscapeSection(landscape.categories, pillar, group, window.location.hash),
+        },
+        typed,
       );
-      setCoverage(
-        selectedCoverage === 'map-only'
-          ? 'landscape-only'
-          : selectedCoverage &&
-              ['site-page', 'landscape-only'].includes(selectedCoverage)
-            ? selectedCoverage
-            : 'all',
-      );
-      const selectedTopic = params.get('topic');
-      setTopic(
-        selectedTopic && Object.hasOwn(TOPIC_LABELS, selectedTopic)
-          ? selectedTopic
-          : 'all',
-      );
-      const selectedLevel = params.get('level');
-      setLevel(
-        selectedLevel && Object.hasOwn(LEVEL_SHORT, selectedLevel)
-          ? selectedLevel
-          : 'all',
-      );
-      const selectedSkill = params.get('skill');
-      setSkill(
-        selectedSkill && Object.hasOwn(SKILL_LABELS, selectedSkill)
-          ? selectedSkill
-          : 'all',
-      );
-      const selectedScope = params.get('scope');
-      setScope(
-        selectedScope && Object.hasOwn(SCOPE_LABELS, selectedScope)
-          ? selectedScope
-          : 'all',
-      );
-      const selectedLifecycle = params.get('lifecycle');
-      setLifecycle(
-        selectedLifecycle &&
-          Object.hasOwn(LIFECYCLE_FILTER_LABELS, selectedLifecycle)
-          ? selectedLifecycle
-          : 'all',
-      );
-      const selectedDeployment = params.get('deployment');
-      setDeployment(
-        selectedDeployment && Object.hasOwn(DEPLOYMENT_LABELS, selectedDeployment)
-          ? selectedDeployment
-          : 'all',
-      );
-      const selectedInference = params.get('inference');
-      setInference(
-        selectedInference && Object.hasOwn(INFERENCE_LABELS, selectedInference)
-          ? selectedInference
-          : 'all',
-      );
-      setMaker(makerFromParam(params.get('maker'), MADE_BY_VALUES));
-      // Canonicalise the old measured-only URL to the practical discovery
-      // shortcut. Existing shared links keep working without preserving an
-      // empty state on shelves whose entries do not publish adoption counts.
-      const selectedAdoption = params.get('adoption');
-      setAdoption(
-        selectedAdoption === 'widely-used' || selectedAdoption === 'shortlist'
-          ? 'shortlist'
-          : 'all',
-      );
-      setAtlasMode(arrivedMode);
+      lastWrittenSearch.current = landscapeSearchFor(window.location.search, next);
+      setPillar(next.pillar);
+      setGroup(next.group);
+      setFeatured(next.featured === '1');
+      setQuery(next.q);
+      setCost(next.cost);
+      setCoverage(next.coverage);
+      setTopic(next.topic);
+      setLevel(next.level);
+      setSkill(next.skill);
+      setScope(next.scope);
+      setLifecycle(next.lifecycle);
+      setDeployment(next.deployment);
+      setInference(next.inference);
+      setMaker(next.maker);
+      setAdoption(next.adoption);
+      setAtlasMode(next.atlas);
       if ((params.get('q') ?? '').trim().length > 0) setSearchTokensWanted(true);
-      setCompareIds(parseCompareParam(params.get('compare')));
+      setCompareIds(parseCompareParam(next.compare));
     };
     readUrlStateRef.current = readUrlState;
     readUrlState(true);

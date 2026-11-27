@@ -307,6 +307,80 @@ export function landscapeSearchFor(
   return params.toString();
 }
 
+/** What a /landscape address is read against: the values each control has,
+ * and the section its ?pillar= and ?group= name (readLandscapeSection). The
+ * page passes its own, so this stays pure. */
+export type LandscapeAddressVocabulary = {
+  cost: readonly string[];
+  topic: readonly string[];
+  level: readonly string[];
+  scope: readonly string[];
+  skill: readonly string[];
+  lifecycle: readonly string[];
+  deployment: readonly string[];
+  inference: readonly string[];
+  maker: readonly string[];
+  section: (pillar: string | null, group: string | null) => {pillar: string; group: string};
+};
+
+/**
+ * The state a /landscape address asks for, which the page sets on arrival and
+ * on Back and Forward: a value no control has reads as that control's
+ * default, and each legacy spelling as what it meant (?state=reviewed and
+ * ?coverage=map-only, ?adoption=widely-used, ?view= and ?tile=, ?atlas=start).
+ * `typed` is a search typed before the page hydrated, which wins over an
+ * address that names none.
+ *
+ * The page records landscapeSearchFor(address, this) as the address it has
+ * already written, so the write its state change sets off is a replace
+ * (historyModeForChange). Until 2026-11-28 it recorded the address with only
+ * the section, mode and Featured keys tidied, while the writer also dropped
+ * ?state= and ?card=, renamed the legacy values, dropped values no control
+ * has and deduplicated compare ids. Each such address then PUSHED a second
+ * entry on arrival, and Back returned to the old address, which pushed again:
+ * a reader who arrived by an old shared link could not leave with Back.
+ */
+export function landscapeStateFromSearch(
+  search: string,
+  vocabulary: LandscapeAddressVocabulary,
+  typed = '',
+): LandscapeQueryState & {atlas: AtlasMode} {
+  const params = readSearchParams(search);
+  const known = (key: string, allowed: readonly string[]) => {
+    const value = params.get(key);
+    return value && allowed.includes(value) ? value : 'all';
+  };
+  const section = vocabulary.section(params.get('pillar'), params.get('group'));
+  const legacyState = params.get('state');
+  const coverage = params.get('coverage') ?? (legacyState === 'reviewed' ? 'site-page' : legacyState);
+  // The old measured-only ?adoption=widely-used is the "Widely used" shortcut.
+  const adoption = params.get('adoption');
+  return {
+    q: typed.trim() ? typed : params.get('q') ?? '',
+    pillar: section.pillar,
+    group: section.group,
+    cost: known('cost', vocabulary.cost),
+    coverage:
+      coverage === 'map-only'
+        ? 'landscape-only'
+        : coverage === 'site-page' || coverage === 'landscape-only'
+          ? coverage
+          : 'all',
+    topic: known('topic', vocabulary.topic),
+    level: known('level', vocabulary.level),
+    scope: known('scope', vocabulary.scope),
+    skill: known('skill', vocabulary.skill),
+    lifecycle: known('lifecycle', vocabulary.lifecycle),
+    deployment: known('deployment', vocabulary.deployment),
+    inference: known('inference', vocabulary.inference),
+    maker: known('maker', vocabulary.maker),
+    adoption: adoption === 'widely-used' || adoption === 'shortlist' ? 'shortlist' : 'all',
+    featured: featuredFromSearch(search) ? '1' : '',
+    atlas: atlasModeFromSearch(search),
+    compare: serializeCompareParam(parseCompareParam(params.get('compare'))),
+  };
+}
+
 /**
  * How much each tile says, from the mode and what the filters left.
  *
