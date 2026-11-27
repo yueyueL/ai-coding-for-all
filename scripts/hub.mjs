@@ -36,13 +36,20 @@
 //                                                 --pending F. If gh is missing or fails: exit 1, nothing written
 //   npm run hub -- set-aside <task key> --reason page-blocked|no-clear-answer|tool-refused|left-for-a-person|unexpected-change|other
 //                    [--note "one sentence"] [--days N] [--file F]
-//                                                 a task this run could not settle: worklist and brief
+//                                                 a task this run could not settle: worklist, brief and report
 //                                                 --set-aside F leave it out for N days (default 14, at most 90),
 //                                                 then ask it again. Setting a key aside again replaces its entry
 //   npm run hub -- set-aside --list [--json] [--file F]    every entry: active until when, or over
 //   npm run hub -- set-aside --clear <task key> [--file F] bring a task back now (exit 1 if it had no entry)
 //                                                 F defaults to maintenance/.set-aside.json, which git ignores; an
 //                                                 entry dated in the future hides nothing
+//   npm run hub -- report [--pending F] [--set-aside F] [--site <URL of build-info.json>] [--json]
+//                                                 a short Markdown status for a daily report, the same for the same
+//                                                 files and day: open tasks by area and kind (and how many each
+//                                                 file kept out), the time-sensitive tasks (deadline-passed,
+//                                                 closing-soon, date-passed), open proposals with their task keys,
+//                                                 the tasks set aside, and whether the live build's sha is
+//                                                 git rev-parse origin/main ("could not read" when it cannot tell)
 //   npm run hub -- reproduce <request.json> --base <commit> --head <commit> [--fetch] [--today YYYY-MM-DD] [--json]
 //                                                 is a pull request exactly what its request produces? Rebuilds the
 //                                                 change on <base> with <base>'s own tool (a temporary worktree,
@@ -52,11 +59,11 @@
 //                                                 not confirmed (all of them without --fetch) and every changed
 //                                                 url, homepage, links or source field. Exit 0 only when
 //                                                 reproduced with none of those; 1 otherwise; 2 a usage error
-//   Also: --pending F (worklist, brief, duplicates, plan, apply) skips what a pull request from this
+//   Also: --pending F (worklist, brief, report, duplicates, plan, apply) skips what a pull request from this
 //   repository already proposes: npm run hub -- pending --out F writes it (a file saved by hand with gh pr list
 //   --state open --limit 300 --json number,url,body,headRefName,isCrossRepository works too; an entry from a
 //   fork is ignored: anyone can open one);
-//   --today YYYY-MM-DD (worklist, brief, pending, set-aside, plan, describe, apply) judges as of that day,
+//   --today YYYY-MM-DD (worklist, brief, report, pending, set-aside, plan, describe, apply) judges as of that day,
 //   e.g. a historical example.
 //
 // A change request is JSON (maintenance/change-request.schema.json; examples
@@ -65,7 +72,7 @@
 // people and organizations). maintenance/README.md is the guide. This file
 // only parses arguments and prints; the rules live in
 // scripts/lib/change-requests/, the worklist in scripts/lib/maintenance-worklist.mjs,
-// and the daily-run commands in scripts/lib/maintenance-{memory,reproduce}.mjs.
+// and the daily-run commands in scripts/lib/maintenance-{memory,report,reproduce}.mjs.
 //
 // EXIT CODES: 0 done (or nothing to do); 1 refused or rolled back — nothing
 // was written (reproduce: not reproduced, or something needs review
@@ -90,7 +97,7 @@ import {
   plan,
   withQuoteResults,
 } from './lib/change-requests/index.mjs';
-import {TASK_KINDS, shelfFields, skeleton, worklist} from './lib/maintenance-worklist.mjs';
+import {FOCUS_FILE, TASK_KINDS, shelfFields, skeleton, worklist} from './lib/maintenance-worklist.mjs';
 import {briefFor, renderBrief} from './lib/maintenance-brief.mjs';
 import {contentModel, renderContentModel} from './lib/content-model.mjs';
 import {reviewCoverage, renderReviewCoverage} from './lib/review-coverage.mjs';
@@ -112,6 +119,7 @@ import {
   taskKeyProblem,
   writeSetAside,
 } from './lib/maintenance-memory.mjs';
+import {buildReport, renderReport} from './lib/maintenance-report.mjs';
 import {renderReproduce, reproduce} from './lib/maintenance-reproduce.mjs';
 
 // Large JSON goes to a pipe (`worklist --json | jq`); process.exit() would cut
@@ -178,7 +186,7 @@ function hubmatch() {
 }
 
 /** Tests only: HUB_FETCH_FIXTURE names a JSON map of URL -> page HTML, so
- * the quote check can be exercised without the network. */
+ * the quote check (and report --site) can be exercised without the network. */
 function fixtureFetch() {
   const file = process.env.HUB_FETCH_FIXTURE;
   if (!file) return null;
@@ -226,6 +234,12 @@ function wholeNumber(args, name, fallback, max) {
   const text = option(args, name, String(fallback));
   if (!/^\d+$/.test(text) || Number(text) < 1 || Number(text) > max) usage(`${name} must be a whole number from 1 to ${max}`);
   return Number(text);
+}
+
+/** origin/main as this checkout last fetched it, or null. */
+function originMain() {
+  const result = spawnSync('git', ['rev-parse', '--verify', '--quiet', 'origin/main^{commit}'], {cwd: root, encoding: 'utf8', env: childEnv()});
+  return result.status === 0 ? result.stdout.trim() : null;
 }
 
 function writeAtomic(file, text) {
@@ -387,7 +401,28 @@ async function main(args) {
     }
     writeSetAside(file, next);
     const entry = next.entries.find((other) => other.key === key);
-    console.log(`set aside ${key} (${reason}) until ${setAsideUntil(entry)} in ${shown}: worklist and brief --set-aside ${shown} leave it out until then`);
+    console.log(`set aside ${key} (${reason}) until ${setAsideUntil(entry)} in ${shown}: worklist, brief and report --set-aside ${shown} leave it out until then`);
+    return exit(0);
+  }
+
+  if (command === 'report') {
+    const today = dayOption(args) ?? undefined;
+    const pendingFile = option(args, '--pending');
+    const entries = pendingFile ? pendingEntries(pendingFile) : null;
+    const aside = setAsideOption(args);
+    const site = option(args, '--site');
+    if (site !== null && !/^https?:\/\/\S+$/.test(site)) usage('--site needs the http(s) URL of build-info.json');
+    const list = worklist(root, {area: 'all', today, pending: entries ? pendingFrom(entries) : undefined, setAside: aside.entries});
+    const report = await buildReport({
+      list,
+      focusFile: fs.existsSync(path.join(root, FOCUS_FILE)) ? FOCUS_FILE : null,
+      pending: entries ? {file: pendingFile, entries} : null,
+      setAside: aside.file ? {file: aside.file, entries: aside.entries} : null,
+      site,
+      fetchImpl: fixtureFetch() ?? fetch,
+      mainSha: site ? originMain() : null,
+    });
+    console.log(args.includes('--json') ? JSON.stringify(report, null, 2) : renderReport(report).trimEnd());
     return exit(0);
   }
 
