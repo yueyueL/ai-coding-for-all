@@ -248,6 +248,30 @@ test.describe('the Opportunity Navigator', () => {
     expect(hrefs[0], 'a coding tool you use, not a plan or a sandbox').toMatch(/^\/docs\/tools\//);
     for (const href of hrefs) expect(assistive.has(href), `the start ${href} is not built for one way of working`).toBe(false);
   });
+
+  // REVIEW 2026-11-28: the day after its printed date, a window its own
+  // evidence dates Anywhere on Earth is still open, and /closing-soon said
+  // "Closes today" while this view had dropped it and its row read "Closed".
+  test('an Anywhere-on-Earth deadline is still listed, and open, the day after its date', async ({page}) => {
+    const front = JSON.parse(fs.readFileSync(path.join(process.cwd(), '.docusaurus', 'opportunity-pages', 'default', 'opportunity-front.json'), 'utf8')) as {
+      catalogue: Array<{id: string; aoe?: true; access: {status: string; deadline: string | null}}>;
+    };
+    const aoe = front.catalogue.find((offer) => offer.aoe && offer.access.status === 'deadline' && /^\d{4}-\d{2}-\d{2}/.test(offer.access.deadline ?? ''));
+    test.skip(!aoe, 'this build has no Anywhere-on-Earth deadline in the Navigator');
+    const day = aoe!.access.deadline!.slice(0, 10);
+    await pinClock(page, plusDays(day, 1));
+    await gotoHydrated(page, 'opportunity-navigator?status=apply-now');
+    const row = page.locator(`[data-by-date] li[data-offer="${aoe!.id}"]`);
+    await expect(row, 'still under "Apply by a deadline"').toHaveCount(1);
+    const when = row.locator(':scope > div [data-when] [data-deadline]');
+    await expect(when).toContainText(`Closes ${dayWords(day, false)}`);
+    await expect(when).toContainText('today · Anywhere on Earth time');
+    // A day later it has closed everywhere, and this view drops it.
+    await pinClock(page, plusDays(day, 2));
+    await gotoHydrated(page, 'opportunity-navigator?status=apply-now');
+    await expect(page.locator('[data-by-date]')).toBeVisible();
+    await expect(page.locator(`[data-by-date] li[data-offer="${aoe!.id}"]`)).toHaveCount(0);
+  });
 });
 
 // A cohort's day on the Landscape and on its shelf page, in the Navigator's
