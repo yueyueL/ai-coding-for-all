@@ -3493,8 +3493,10 @@ export default function LandscapePage(): ReactNode {
 
   // WCAG 2.4.11, Focus Not Obscured: the compare tray sticks to the foot of
   // the screen, and Tab walked onto tiles entirely behind it (judged: 24 of 60
-  // focus stops at 390, 5 at 1440). While it is shown, the page's scroll
-  // padding is its height, so the browser scrolls a focused tile clear of it.
+  // focus stops at 390, 5 at 1440). While it is shown, <html> carries
+  // data-foot-bar and the tray's height (--foot-bar-room), and a focused
+  // control in <main> keeps that much scroll-margin-bottom (src/css/custom.css),
+  // so the browser scrolls it clear of the tray.
   // One implementation, shared with the shelf pages' compare bar since
   // 2026-11-28 (src/lib/useStickyFootPadding.ts).
   const compareTrayRef = useRef<HTMLDivElement | null>(null);

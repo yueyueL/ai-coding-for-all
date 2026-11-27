@@ -541,8 +541,19 @@ html {
    Not the page's scroll padding with html:has(... :focus-within) turning it
    off in the bar, its first form: Chrome re-checked that :has() across the
    whole document on every focus change (2026-11-28). This rule's attribute
-   changes only when the bar appears or goes. */
-html[data-foot-bar] main :focus:not([data-compare-bar] *, [data-compare-tray] *) {
+   changes only when the bar appears or goes.
+   Overlays above the bar (the comparison dialog, a card drawer or sheet, the
+   phone filter drawer, the Contents sheet) keep none either: the bar hides
+   nothing inside them, and a margin in their own scroll box only pushes the
+   focused control away (review, 2026-11-28). */
+html[data-foot-bar] main :focus:not([data-compare-bar] *, [data-compare-tray] *, [role='dialog'] *, dialog *, [popover] *) {
+  scroll-margin-bottom: var(--foot-bar-room, 0px);
+}
+
+/* A card's Previous and Next scroll the next entry into view without
+   focusing it (src/pages/landscape.tsx and ShelfLandscape, step()), so the
+   entry keeps the bar's room whether or not it has focus. */
+html[data-foot-bar] main details[data-landscape-id] > summary {
   scroll-margin-bottom: var(--foot-bar-room, 0px);
 }
 

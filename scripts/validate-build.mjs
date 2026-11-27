@@ -3750,6 +3750,12 @@ function walkDocFiles(directory) {
     ['html:not([data-has-hydrated=true]) .tileWrap:has(.tileDetails[open]) .card', false],
     ['html[data-theme=dark] :focus', false],
     ['.main :focus:not([tabindex="-1"])', false],
+    // <html> spelled another way (review, 2026-11-28), and the compare bar's
+    // rule, whose attribute changes only when the bar appears or goes.
+    ['.docs-doc-page:has(.x) :focus', true],
+    ['[data-theme=dark]:has(.x) :focus', true],
+    [':is(html:has(.x)) :focus', true],
+    ['html[data-foot-bar] main :focus:not([data-compare-bar] *)', false],
   ]) {
     if (wholeDocumentRestyleSelectors(`@media (max-width:996px){${selector}{color:red}}`).found.length !== (reported ? 1 : 0)) {
       errors.push(`validate-build self-check: the whole-document restyle check ${reported ? 'missed' : 'reported'} \`${selector}\``);

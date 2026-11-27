@@ -15,8 +15,8 @@
 //
 // HOW. The built stylesheet, read as text: every style rule's selectors, at
 // any depth of @media/@supports/@container/@layer, split into compounds. A
-// selector is reported when a compound left of its subject is html, body or
-// :root carrying :has( or [data-has-hydrated, and the subject keeps no class,
+// selector is reported when a compound left of its subject carries :has( or
+// [data-has-hydrated (however <html> is spelled), and the subject keeps no class,
 // id, attribute or tag once every (...) argument is set aside (:not() narrows
 // nothing; an :is()/:where() counts only when each of its arguments would).
 
@@ -175,8 +175,12 @@ export function keyedCompound(compound) {
   return logical.some((args) => selectorList(args).every((arg) => keyedCompound(compounds(arg).at(-1) ?? '')));
 }
 
-const anchoredOnRoot = (compound) =>
-  /^(?:html|body)(?![-\w])|^:root(?![-\w])/i.test(compound) && /:has\(|\[data-has-hydrated/i.test(compound);
+// Any compound left of the subject that carries :has() or [data-has-hydrated],
+// however <html> is spelled: html, :root, a class or attribute Docusaurus puts
+// on <html> (.docs-doc-page, [data-theme]), or inside :is()/:where(). Keyed
+// only on the tag at first, it missed `.docs-doc-page:has(.x) :focus` and
+// `:is(html:has(.x)) :focus` (review, 2026-11-28).
+const anchoredOnRoot = (compound) => /:has\(|\[data-has-hydrated/i.test(compound);
 
 /**
  * The selectors in `css` whose subject Chrome cannot narrow, behind a :has()
