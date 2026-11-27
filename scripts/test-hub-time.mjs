@@ -65,10 +65,15 @@ const timePages = require('../plugins/time-pages.js');
     [60, 'in 8 weeks'],
     [61, 'in 2 months'],
     [364, 'in 11 months'],
+    // A year is 365 days here: 365 is "a year", not "0 years", and 730 is
+    // two of them, not one.
+    [365, 'in a year'],
     [400, 'in a year'],
+    [730, 'in 2 years'],
     [2270, 'in 6 years'],
     [-12, '12 days ago'],
     [-45, '6 weeks ago'],
+    [-365, 'a year ago'],
   ]) {
     assert.equal(relativeDayWords(days), words, `relativeDayWords(${days})`);
   }
