@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-replit-docs",
+  "title": "Replit Docs: building needs a Replit plan; no free Starter plan for new builders",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Read on 2026-11-28. The costNote said building \"uses the Starter plan (capped daily Agent credits, Lite build only) or a paid Core or Pro plan\", and the prerequisite fact quoted the Starter plan docs' \"Using Plan Mode requires Core\". Replit's Starter plan docs now say \"As of November 2026, the Starter plan is no longer available to new builders. If you’re eligible, you can try Replit with a 3-day free trial of Replit Core after signup.\" and no longer mention Plan Mode. Replit's pricing help says \"Existing Starter builders keep a limited Free Mode allowance, limited monthly cloud credits, and one published app\" and \"A payment method is required to start the trial.\" The documentation is still free to read, so cost stays free; the costNote and the prerequisite fact now say what a new builder needs. Updating the costNote moves costEvidence from the welcome page to the pricing help page. Not changed: the application fact's \"Build quickstart that makes a small app with Agent in Free Mode\". Free Mode is an allowance on paid plans too (the Core page lists \"Free Mode : Build and chat with Replit at no extra cost within an allowance\"), not a free account; the welcome page has been reworded since 2026-10-22, which a later re-check of the whole row can settle.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "replit-docs",
+      "set": {
+        "costNote": "Reading is free; building needs a Replit plan. New builders get no free plan, at most a 3-day Core trial that needs a payment method."
+      },
+      "expect": {
+        "costNote": "Reading is free; building uses the Starter plan (capped daily Agent credits, Lite build only) or a paid Core or Pro plan."
+      },
+      "evidence": {
+        "url": "https://docs.replit.com/help/pricing-and-plans",
+        "checked": "2026-11-28",
+        "quote": "If you’re eligible, you can try Replit with a 3-day free trial of Replit Core. A payment method is required to start the trial … The Starter plan is no longer available to new builders as of November 2026."
+      },
+      "reason": "The costNote pointed new readers to a free Starter plan that Replit closed to new builders in November 2026."
+    },
+    {
+      "op": "fact",
+      "id": "replit-docs",
+      "kind": "prerequisite",
+      "expect": "Following along needs a Replit account. The free Starter plan gives daily Agent credits \"up to a monthly cap\" and Lite build only, and states \"Using Plan Mode requires Core\".",
+      "value": "Following along needs a Replit account. The free Starter plan closed to new builders in November 2026: eligible new builders get a 3-day Core trial that needs a payment method. Existing Starter builders keep a limited Free Mode allowance and one published app.",
+      "evidence": {
+        "url": "https://docs.replit.com/help/pricing-and-plans",
+        "checked": "2026-11-28",
+        "quote": "Starter is no longer available to new builders as of November 2026. Existing Starter builders keep a limited Free Mode allowance, limited monthly cloud credits, and one published app … A payment method is required to start the trial."
+      },
+      "reason": "The quoted Starter limits describe a plan new builders can no longer join, and \"Using Plan Mode requires Core\" is no longer on the Starter plan page."
+    }
+  ]
+}

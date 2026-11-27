@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-awesome-jules-prompts",
+  "title": "Awesome Jules Prompts: its prompts can no longer be run in Jules",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Read on 2026-11-28. Google's changelog post \"Jules Turndown\" (October 29, 2026) says \"Jules will wind down on December 31, 2026. You have until November 11, 2026 to continue finishing up sessions. After November 11, 2026, we will be turning Jules to read-only until the end of the year.\" The row's eligibility fact still said running the examples needs an eligible Jules user, English interaction, source context and \"remaining plan capacity\", which no reader can meet now. The repository is public and not archived; its README still opens \"Curated prompts for Jules, an async coding agent from Google Labs.\" The fact now says the list can be read but its prompts cannot be run in Jules. Left for a person: whether the row stays connected to Jules (about: [\"jules\"], which lists it under Learn it on the Jules page) and stays listed after December 31, 2026; and the region fact (\"Running prompts follows Jules account and product availability ...\") and deadline fact (\"... examples should be checked against current Jules documentation ...\"), which are not wrong today but assume Jules keeps running.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "awesome-jules-prompts",
+      "kind": "eligibility",
+      "expect": "Anyone can read the public repository. Running examples requires an eligible Jules user aged 18 or older, officially supported English interaction, appropriate source context and remaining plan capacity; contribution uses GitHub and the repository guide.",
+      "value": "Anyone can read the public repository. Its prompts can no longer be run in Jules: Google turned Jules read-only after November 11, 2026 and winds it down on December 31, 2026. Contribution uses GitHub and the repository guide.",
+      "evidence": {
+        "url": "https://jules.google/docs/changelog/2026-10-29",
+        "checked": "2026-11-28",
+        "quote": "Jules will wind down on December 31, 2026. You have until November 11, 2026 to continue finishing up sessions. After November 11, 2026, we will be turning Jules to read-only until the end of the year."
+      },
+      "reason": "The fact said running the prompts needs remaining Jules plan capacity; Jules has been read-only since November 11, 2026 and closes on December 31, 2026."
+    }
+  ]
+}

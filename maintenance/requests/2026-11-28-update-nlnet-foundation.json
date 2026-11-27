@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-nlnet-foundation",
+  "title": "NLnet: the propose page takes proposals again; next deadline 3 January 2027",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Read https://nlnet.nl/propose/ on 2026-11-28. The access sentence, dated 2026-11-11, says the propose page says \"that submitting is not possible right now\". The page no longer says that: it opens with \"Submit your proposals.\", prints \"Next deadline: January 3rd 2027 12:00 CET (noon)\" and \"Through this form you can request financial support for your project.\", offers Restack Fund, CodeSupply Fund and Other / open call in its fund menu, and ends with \"Currently open for proposals: Restack CodeSupply\". It also says \"Note that you will need to validate your email address before you can submit.\" The row's lifecycle (deadline, 2027-01-03) and access_deadline already match. Only the dated part of access changes; the eligibility and generative-AI sentences are kept word for word. last_checked stays 2026-11-11 because only the propose page was re-read.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "nlnet-foundation",
+      "set": {
+        "access": "Apply free via a short web-form proposal when a call is open; individuals, nonprofits, and companies can all apply, and the EU-funded calls expect a strong European dimension, though exceptional proposals from elsewhere can be considered. IMPORTANT: NLnet's generative AI policy 2.0 of 20 October 2026 bars generative AI for writing proposals and for producing code, design or documentation, though read-only use is allowed. At our 2026-11-28 check the propose page lists the Restack and CodeSupply funds as open for proposals and gives the next deadline as 3 January 2027 at 12:00 CET (noon); you must validate your email address before you can submit. Check the propose page for the live state."
+      },
+      "expect": {
+        "access": "Apply free via a short web-form proposal when a call is open; individuals, nonprofits, and companies can all apply, and the EU-funded calls expect a strong European dimension, though exceptional proposals from elsewhere can be considered. IMPORTANT: NLnet's generative AI policy 2.0 of 20 October 2026 bars generative AI for writing proposals and for producing code, design or documentation, though read-only use is allowed. At our 2026-11-11 check the 3 November 2026 deadline has passed; the propose page says the next deadline is 3 January 2027 at 12:00 CET (noon), that submitting is not possible right now, and it lists the Restack and CodeSupply funds as open for proposals. Check the propose page for the live state."
+      },
+      "evidence": {
+        "url": "https://nlnet.nl/propose/",
+        "checked": "2026-11-28",
+        "quote": "Next deadline: January 3rd 2027 12:00 CET (noon) Through this form you can request financial support for your project … Note that you will need to validate your email address before you can submit … Currently open for proposals: Restack CodeSupply"
+      },
+      "reason": "The access sentence told readers submitting was not possible; the propose page now takes proposals for Restack and CodeSupply until 3 January 2027, 12:00 CET."
+    }
+  ]
+}

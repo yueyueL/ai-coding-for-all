@@ -22,14 +22,16 @@ follow-up question. Six lines usually do it:
 Page: title or URL
 What it says: the exact claim, copied
 What I found: what the provider's page or my screen actually showed
-Date and region: when you looked, and from where
+Date you checked (and, optionally, your country): when you looked
 Official source: link to the provider's own page
 Impact: does this block learning, cost money, or create a risk? Why?
 ```
 
 Each line earns its place. The first two put the contradiction side by
-side. **Date and region** matters because free tiers and program
-availability differ by country and change weekly. **Official source** is
+side. **Date you checked** matters because free tiers and program
+availability change weekly. Your **country** helps too, because they also
+differ by country, but it is optional: an issue is public beside your
+GitHub account, so leave it out if you prefer. **Official source** is
 what makes the note checkable — the provider's own pricing, docs, or
 application page, not a search result or a news article. **Impact**
 decides what gets fixed first.

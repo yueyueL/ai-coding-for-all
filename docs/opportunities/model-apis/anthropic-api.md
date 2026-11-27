@@ -51,13 +51,13 @@ balance, not a dependable always-free tier.
 - Model, prompt-caching and batch prices differ. Verify the live
   [pricing page](https://platform.claude.com/docs/en/about-claude/pricing)
   before estimating a workload.
-- **Already on Max or Team?** Eligible active plans, including discounted
-  Team plans, offer a separate monthly API credit after seven days. A plan
-  owner must link a Console organization to claim it. Credits expire each
-  billing cycle and do not cover interactive Claude Code or extra chat usage.
-  Free, Pro and Enterprise are excluded. See the
-  [official claim and spending rules](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans)
-  (checked 2026-10-20); purchased credit or auto-reload can keep spending after
+- **Already on Max, Ultra or Team?** Eligible active plans, including
+  discounted Team plans, offer a separate monthly API credit after seven days.
+  A plan owner must link a Console organization to claim it. Credits expire
+  each billing cycle and do not cover interactive Claude Code or extra chat
+  usage. Free, Pro and Enterprise are excluded. See the
+  [official claim and spending rules](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)
+  (checked 2026-11-28); purchased credit or auto-reload can keep spending after
   the monthly balance runs out.
 
 ## Capabilities and limits
@@ -96,7 +96,7 @@ balance, not a dependable always-free tier.
 
 - Overview: [Free model APIs & trial credit](opportunities/model-apis/index.md)
 - The subscription side: [Claude](tools/chat-assistants/claude.md), whose
-  eligible Max and Team plans have a separately claimed API credit, and
+  eligible Max, Ultra and Team plans have a separately claimed API credit, and
   [Claude Code](tools/terminal-agents/claude-code.md), which can run on a
   Console account at API rates instead of a plan.
 - Genuinely free alternatives first: [Google AI Studio](opportunities/model-apis/google-ai-studio.md) · [Groq](opportunities/model-apis/groq.md)

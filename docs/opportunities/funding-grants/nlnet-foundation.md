@@ -5,7 +5,7 @@ description: "European nonprofit funding open-source internet technology with gr
 level: advanced
 language: English
 cost: free
-access: "Apply free via a short web-form proposal when a call is open; individuals, nonprofits, and companies can all apply, and the EU-funded calls expect a strong European dimension, though exceptional proposals from elsewhere can be considered. IMPORTANT: NLnet's generative AI policy 2.0 of 20 October 2026 bars generative AI for writing proposals and for producing code, design or documentation, though read-only use is allowed. At our 2026-11-11 check the 3 November 2026 deadline has passed; the propose page says the next deadline is 3 January 2027 at 12:00 CET (noon), that submitting is not possible right now, and it lists the Restack and CodeSupply funds as open for proposals. Check the propose page for the live state."
+access: "Apply free via a short web-form proposal when a call is open; individuals, nonprofits, and companies can all apply, and the EU-funded calls expect a strong European dimension, though exceptional proposals from elsewhere can be considered. IMPORTANT: NLnet's generative AI policy 2.0 of 20 October 2026 bars generative AI for writing proposals and for producing code, design or documentation, though read-only use is allowed. At our 2026-11-28 check the propose page lists the Restack and CodeSupply funds as open for proposals and gives the next deadline as 3 January 2027 at 12:00 CET (noon); you must validate your email address before you can submit. Check the propose page for the live state."
 source: "https://nlnet.nl/propose/"
 tags: [advanced, free, credits, community, by-nonprofit]
 maturity: established

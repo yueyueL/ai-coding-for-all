@@ -84,7 +84,7 @@ Lifecycle: open / cohort / deadline / closing / retired / check
 Official URL beside each fact above:
 Typed links you opened and read: Documentation / Repository / Pricing /
 Security / Privacy / Status / Changelog / Community
-Date you checked each source, and from which country:
+Date you checked each source (and, optionally, your country):
 Did you use it yourself? fully / partly / no
 Your relationship to it: none / user / volunteer / employee / owner
 Anything you are unsure about:
@@ -92,6 +92,9 @@ Anything you are unsure about:
 
 Write "unknown" where the official page does not answer — that is a useful
 answer, and it stops us inventing one.
+
+Your country is optional. An issue is public beside your GitHub account, so
+leave it out if you prefer.
 
 “No” is a valid answer to “Did you use it yourself?” Source checking does not
 claim lived experience; completing a resource can support observations its
