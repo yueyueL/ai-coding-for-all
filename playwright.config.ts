@@ -39,6 +39,12 @@ export default defineConfig({
   timeout: 30_000,
   use: {
     baseURL: BASE_URL,
+    // The reader's device is on UTC unless a test sets a zone of its own
+    // (time-pages.spec.ts's Caracas reader). readerToday takes the earlier of
+    // the device's date and UTC's, so the tests that pin the clock at 09:00
+    // UTC (window-dates, time-pages) failed on a machine west of UTC−9, where
+    // the browser inherited the host's zone and it was still the day before.
+    timezoneId: 'UTC',
   },
   webServer: {
     command: `npx docusaurus serve --port ${PORT} --host 127.0.0.1 --no-open`,
