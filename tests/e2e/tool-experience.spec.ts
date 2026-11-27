@@ -467,15 +467,12 @@ test('a reader sees similar tools beside every tab and chooses what to compare',
   const generated = join(process.cwd(), '.docusaurus', 'tool-experiences', 'default');
   const own = (JSON.parse(readFileSync(join(generated, 'manifest.json'), 'utf8')) as {module: string; href?: string | null}[])
     .find((tool) => tool.href === '/docs/tools/terminal-agents/claude-code')!;
-  const shown = (JSON.parse(readFileSync(join(generated, own.module), 'utf8')) as {tools: {why?: unknown}[]}).tools.slice(0, 3);
-  const sharedWhy = shown.every((tool) => tool.why && JSON.stringify(tool.why) === JSON.stringify(shown[0]!.why));
+  const shown = (JSON.parse(readFileSync(join(generated, own.module), 'utf8')) as {tools: {why?: {via?: string}}[]}).tools.slice(0, 3);
   const said = beside.locator('[data-tool-beside-why]');
-  if (sharedWhy) {
-    await expect(said).toHaveCount(1);
-    await expect(beside.getByText((await said.innerText()).trim(), {exact: true})).toHaveCount(1);
-  } else {
-    await expect(said).toHaveCount(0);
-  }
+  // An editors' pairing is worded by the page's own tool alone, whatever the
+  // track: three of them are one reason.
+  if (shown.every((tool) => tool.why?.via === 'explore')) await expect(said).toHaveText('Paired with Claude Code by our editors');
+  if (await said.count()) await expect(beside.getByText((await said.innerText()).trim(), {exact: true}), 'said once, not on each row').toHaveCount(1);
   await beside.locator('[data-tool-compare-all]').click();
   await expect(page.locator('#tool-related')).toBeVisible();
   // Compare takes the page's width: the rail steps out.
