@@ -16,7 +16,7 @@ then points to tools whose makers publish concrete instructions. A published
 guide is evidence of support, not a promise that every operating-system,
 terminal, extension, and assistive-technology combination will work.
 
-Every tool link below opens a hub entry with its cost, access route, caveats,
+Every tool link below opens our entry for that tool, with its cost, access route, caveats,
 official source, and check date. In particular, Talon's Linux support is X11
 only, while Cursorless's established setup is VS Code with Talon underneath;
 its keyboard control and Neovim route are experimental.
@@ -124,7 +124,7 @@ unreadable terminal is still a blocked workflow.
 Dyslexia, ADHD, autism, a brain injury, long COVID, chronic pain, or plain
 exhaustion all change the same three things: how much text you can process at
 once, how long you can hold a thread, and how much a page's own jargon costs you.
-Nothing on this route is a diagnosis or a therapy. It is four existing hub routes
+Nothing on this route is a diagnosis or a therapy. It is four of our existing routes
 assembled in one place, because until now they were filed under *device*,
 *bandwidth*, and *pacing* rather than here.
 
@@ -157,9 +157,9 @@ assembled in one place, because until now they were filed under *device*,
 maker-published guide for dyslexia, ADHD, autism, or any other
 cognitive-accessibility need, in the way VS Code publishes one for screen readers
 and Talon publishes one for voice. That is an absence of documentation, not a
-judgment that the tools do not work — and this hub does not rate how well a
-product suits a mind it has not tested with. The four routes above are the
-hub's own material, which it can stand behind.
+judgment that the tools do not work — and we do not rate how well a
+product suits a mind we have not tested with. The four routes above are our
+own material, which we can stand behind.
 
 ## If you need another spoken language
 
@@ -169,14 +169,14 @@ begin with its lowest-barrier match. Browser translation can leave this site's
 page language marked as English, which may make a screen reader pronounce the
 translated words incorrectly. If that happens, use your screen reader's
 language or voice control when one is available, or follow the provider-native
-material instead of treating the translated hub page as verified accessible.
+material instead of treating the translated page as verified accessible.
 
 ## Learn to build accessible software
 
 Using an accessible tool and making accessible software are different
 skills. Pair this route with:
 
-- the hub's [accessibility skill](skills/accessibility.md);
+- our [accessibility skill](skills/accessibility.md);
 - [W3C Digital Accessibility Foundations](learn/courses/coding-foundations/w3c-digital-accessibility-foundations.md);
 - the official [W3C WAI references](learn/documentation/w3c-wai-accessibility.md);
 - [Accessibility Insights](tools/quality/accessibility-insights.md) for

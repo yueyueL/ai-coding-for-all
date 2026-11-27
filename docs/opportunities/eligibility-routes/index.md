@@ -143,7 +143,7 @@ the [disability](./disability.md) page.
 ## How inclusion is decided
 
 An entry belongs here when the dated eligibility or access evidence on its
-Landscape card or hub page restricts to or explicitly centres the group.
+Landscape card or guide page restricts to or explicitly centres the group.
 A summary that merely mentions the group does not count. "Encouraged",
 "including", or "priority" without a restriction is not enough.
 

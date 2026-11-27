@@ -69,7 +69,7 @@ same time — you edit, push, and your change is live.
 - Publish your project: [Share & advance tutorials](tutorials/share/index.md)
 - Overview: [Hosting & deployment](tools/hosting-deployment/index.md)
 - Step by step: [publish with GitHub Pages](tutorials/share/publish-with-github-pages.md) —
-  the hub's own walkthrough of these five steps, screen by screen.
+  our own walkthrough of these five steps, screen by screen.
 - GitHub's own instructions: [GitHub Docs](learn/documentation/github-docs.md) —
   which of its pages to open for the Pages quickstart, readable without an
   account.

@@ -143,7 +143,7 @@ names differ, but these are the useful permission patterns to look for:
   reach. Full auto is reasonable only once you have also limited *reach* — a
   sandbox whose filesystem and network rules you have actually read, or a
   machine holding nothing you would mind losing. Keep the throwaway branch as
-  well; it is what gets your work back afterwards. The sandboxes the Hub maps
+  well; it is what gets your work back afterwards. The sandboxes we map
   are on the
   [agent sandboxes shelf](/landscape#tools-agent-sandboxes-code-execution),
   and whether yours actually refuses what you think it refuses is the "then
@@ -328,7 +328,7 @@ accounts are useful but partial; apply the site's
 [evidence policy](start-here/how-we-verify.md):
 
 - **[Building Effective AI Agents](https://www.anthropic.com/engineering/building-effective-agents)** — Anthropic. The primary-source essay on the difference between workflows and true agents, and the simple composable patterns real coding agents are built from.
-- **[Model Context Protocol documentation](https://modelcontextprotocol.io/)** — MCP project. The official docs behind the "standard plug" from this chapter, with free tutorials for building your first server or client. The hub's own hands-on version is [MCP: give your AI tool one new ability](tutorials/projects/connect-a-tool-with-mcp.md), where you write the server side in plain Node and drive it with the exact messages a real assistant sends.
+- **[Model Context Protocol documentation](https://modelcontextprotocol.io/)** — MCP project. The official docs behind the "standard plug" from this chapter, with free tutorials for building your first server or client. Our own hands-on version is [MCP: give your AI tool one new ability](tutorials/projects/connect-a-tool-with-mcp.md), where you write the server side in plain Node and drive it with the exact messages a real assistant sends.
 - **[LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/)** — Lilian Weng. The classic survey that gave the field its mental model of an agent — an LLM core plus planning, memory, and tool use — with clear diagrams.
 - **[Large Language Model Agents (CS294)](https://llmagents-learning.org/f24)** — Dawn Song and Xinyun Chen (UC Berkeley). A full university course with free videos and slides, including a dedicated lecture on agents for software development.
 

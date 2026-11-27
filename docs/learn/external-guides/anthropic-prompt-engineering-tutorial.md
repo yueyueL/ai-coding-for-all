@@ -22,7 +22,7 @@ free-to-view answer key. A Google Sheets version is linked from the README.
 
 ## Why it's here
 
-Prompting is the core skill this hub teaches, and this is one of the most
+Prompting is the core skill this site teaches, and this is one of the most
 complete structured courses on it — written by the company that makes
 Claude. Every lesson and the answer key can be read on GitHub without any
 account, so it is usable even with zero budget.

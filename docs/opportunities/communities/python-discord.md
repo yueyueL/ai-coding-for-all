@@ -20,7 +20,7 @@ last_checked: "2026-08-04"
 Python Discord is a large volunteer-run community for the Python
 language: "Our staff of over 100 dedicated expert Helpers are available
 around the clock in every timezone." Its stated belief is the same as
-this hub's: "We believe anyone can learn to code, and are very dedicated
+ours: "We believe anyone can learn to code, and are very dedicated
 to helping novice developers take their first steps into the world of
 programming." (An earlier version of this entry cited a 400,000+ member
 count; the site publishes no membership figure we could re-verify on
@@ -33,7 +33,7 @@ the mainstream, global, always-on version of that: real-time help
 channels where a stuck beginner gets unstuck in minutes, plus code jams
 and events that turn practice into something social. Since Python is the
 most common first language for AI-assisted work, this is the community
-most readers of this hub will actually use.
+most readers of this site will actually use.
 
 ## How to access it
 

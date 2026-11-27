@@ -8,7 +8,7 @@ cost: free
 tags: [newcomer, free, guides, courses, careers]
 ---
 
-The hub has one short core curriculum:
+This site has one short core curriculum:
 [The full path](start-here/paths/the-full-path.md). It takes you from starting
 safely to a small project you built, checked, explained, and showed to another
 person. Finish that road first when you do not yet have a working project.
@@ -142,7 +142,7 @@ one known retrieval miss.
 Choose this direction if you want to understand how language models are built,
 not only how to use them.
 
-1. Revisit the hub's
+1. Revisit our
    [tiny text predictor](tutorials/basics/build-a-tiny-text-predictor.md).
    Change its training text and one rule, predict the effect, then run it.
 2. Follow [Neural Networks: Zero to Hero](learn/media/karpathy-zero-to-hero.md)
@@ -212,7 +212,7 @@ Constraints are design inputs, not evidence that you chose the wrong field.
 
 ## Complete free curricula
 
-When you want a curriculum larger than this hub, these are strong, free
+When you want a curriculum larger than this site, these are strong, free
 references:
 
 - **[OSSU: Computer Science](https://github.com/ossu/computer-science)** — an

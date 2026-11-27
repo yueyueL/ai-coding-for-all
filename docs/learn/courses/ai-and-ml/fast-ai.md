@@ -27,7 +27,7 @@ fun parts. This one inverts that, which is why it has helped so many
 self-taught developers cross into machine learning. It is completely free —
 videos, a free online book, and notebooks you can run on free cloud
 services, so you do not need an expensive computer with a powerful graphics
-card. For readers of this hub who have outgrown using AI tools and want to
+card. For readers of this site who have outgrown using AI tools and want to
 understand the machinery, this is the natural next step.
 
 ## Good to know

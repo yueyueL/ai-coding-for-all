@@ -1,7 +1,7 @@
 ---
 title: "Build and run a real project for free"
 sidebar_position: 8
-description: "The end-to-end zero-cost route from an idea to something other people can open — brief, build, data, publish, keep alive, operate — as one ordered list of hub entries."
+description: "The end-to-end zero-cost route from an idea to something other people can open — brief, build, data, publish, keep alive, operate — as one ordered list of our entries."
 level: newcomer
 language: English
 cost: free

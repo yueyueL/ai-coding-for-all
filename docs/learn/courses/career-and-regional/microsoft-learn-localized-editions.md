@@ -22,7 +22,7 @@ and data.
 
 ## Why it's here
 
-Two things make it stand out for this hub. First, it is genuinely free —
+Two things make it stand out here. First, it is genuinely free —
 the training content requires no payment. Second, it is one of the most
 thoroughly localized learning platforms anywhere: many paths exist in Spanish,
 Portuguese, Chinese, and other supported languages. Coverage is

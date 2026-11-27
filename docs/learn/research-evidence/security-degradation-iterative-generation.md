@@ -22,7 +22,7 @@ experiment measured the opposite.
 
 ## Why it's here
 
-This hub already teaches
+This site already teaches
 [refreshing a stale context](skills/prompting-and-context.md#refresh-a-stale-context)
 as a working habit, triggered by symptoms you can see: replies that circle,
 contradict earlier facts, or revive rejected approaches. This study measures a

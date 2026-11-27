@@ -161,7 +161,7 @@ function relationDetail(relation, labelOf) {
   const kind = kindWords(relation);
   if (kind) parts.push(kind);
   if (relation.guides > 0) {
-    parts.push(`${countOf(relation.guides, 'of the Hub’s guides explains', 'of the Hub’s guides explain')} both`);
+    parts.push(`${countOf(relation.guides, 'of our guides explains', 'of our guides explain')} both`);
   }
   return parts.join('; ');
 }
@@ -174,16 +174,15 @@ function relationDetail(relation, labelOf) {
  * security area, when one is.
  *
  * On any page but the security area's own (from the other side):
- *   "Security still matters for Coding with AI: 5 of the Hub’s guides explain
- *    both, though only 44 entries are tagged with both, because the Hub files
- *    security tools and courses under an area of their own, AI safety &
- *    security."
+ *   "Security still matters for Coding with AI: 5 of our guides explain both,
+ *    though only 44 entries are tagged with both, because we file security
+ *    tools and courses under an area of their own, AI safety & security."
  * On the security area's guide (from === note.security):
- *   "Coding with AI needs security too: 5 of the Hub’s guides explain both,
- *    though only 44 entries are tagged with both, because the Hub files
- *    security tools and courses here rather than under Coding with AI."
+ *   "Coding with AI needs security too: 5 of our guides explain both, though
+ *    only 44 entries are tagged with both, because we file security tools and
+ *    courses here rather than under Coding with AI."
  * With no security side:
- *   "A and B are explained together in 3 of the Hub’s guides, though only 41
+ *   "A and B are explained together in 3 of our guides, though only 41
  *    entries are tagged with both."
  *
  * @param {{a: string, b: string, both: number, guides: number, security: string | null}} note
@@ -195,20 +194,20 @@ function relationDetail(relation, labelOf) {
  * @returns {string}
  */
 function apartDetail(note, labelOf, from = null) {
-  const guides = countOf(note.guides, 'of the Hub’s guides explains', 'of the Hub’s guides explain');
+  const guides = countOf(note.guides, 'of our guides explains', 'of our guides explain');
   const tagged = `though only ${countOf(note.both, 'entry is', 'entries are')} tagged with both`;
   if (!note.security) {
-    return `${labelOf(note.a)} and ${labelOf(note.b)} are explained together in ${formatCount(note.guides)} of the Hub’s guides, ${tagged}.`;
+    return `${labelOf(note.a)} and ${labelOf(note.b)} are explained together in ${formatCount(note.guides)} of our guides, ${tagged}.`;
   }
   const other = note.a === note.security ? note.b : note.a;
   if (from === note.security) {
     return (
-      `${labelOf(other)} needs security too: ${guides} both, ${tagged}, because the Hub files security tools ` +
+      `${labelOf(other)} needs security too: ${guides} both, ${tagged}, because we file security tools ` +
       `and courses here rather than under ${labelOf(other)}.`
     );
   }
   return (
-    `Security still matters for ${labelOf(other)}: ${guides} both, ${tagged}, because the Hub files security ` +
+    `Security still matters for ${labelOf(other)}: ${guides} both, ${tagged}, because we file security ` +
     `tools and courses under an area of their own, ${labelOf(note.security)}.`
   );
 }

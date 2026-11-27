@@ -9,7 +9,7 @@ tags: [newcomer, free, student, guides, careers]
 ---
 
 Choose this path if you are learning programming or computer science in a
-formal course. Your syllabus remains the main curriculum; the hub helps you
+formal course. Your syllabus remains the main curriculum; this site helps you
 use AI without letting it replace the work your course is designed to teach.
 
 **Device:** a computer for coursework; a phone is enough for reading — for

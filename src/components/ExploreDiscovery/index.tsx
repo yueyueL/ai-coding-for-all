@@ -146,9 +146,9 @@ export interface StageField {
 }
 
 const KIND_LABELS: Record<string, string> = {
-  topic: 'Area of the field', category: 'A closer look', pillar: 'Across the Hub',
+  topic: 'Area of the field', category: 'A closer look', pillar: 'Across the site',
   concept: 'Concept', tool: 'Tool', resource: 'Learning resource', opportunity: 'Opportunity',
-  tutorial: 'Hands-on tutorial', guide: 'Hub guide', person: 'Person', organization: 'Organization',
+  tutorial: 'Hands-on tutorial', guide: 'Our guide', person: 'Person', organization: 'Organization',
 };
 /** What a word is shown as (its colour, its shape and its legend entry). */
 const KIND_NAMES: Record<string, {one: string; many: string}> = {

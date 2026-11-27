@@ -25,8 +25,8 @@ OpenCourseWare.
 
 It is a genuine university course that anyone can take without paying.
 Unlike many "free" courses, the graded assignments and certificate are free
-too. Its breadth, required projects, and exact completion bar are why this hub
-uses it as the rigorous university default; that is an editorial fit judgment,
+too. Its breadth, required projects, and exact completion bar are why we
+use it as the rigorous university default; that is an editorial fit judgment,
 not a claim that one teaching style works for everyone. The lecture notes and
 slides also make it usable if streaming long videos on a slow connection is
 hard for you.

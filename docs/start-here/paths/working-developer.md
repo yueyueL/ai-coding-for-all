@@ -12,7 +12,7 @@ Choose this path if you already build and debug software. The goal is not to
 relearn programming through an AI interface. It is to make suitable work faster
 while preserving the controls that make engineering dependable.
 
-**Device:** development computer · **Hub content cost:** free ·
+**Device:** development computer · **Cost of this route:** free ·
 **Outcome:** a bounded AI-assisted change you reviewed and verified
 
 ## Follow these steps

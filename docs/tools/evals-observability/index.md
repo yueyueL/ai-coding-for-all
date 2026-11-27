@@ -19,7 +19,7 @@ failed score can become an explanation rather than a mystery.
 
 ## Short answer
 
-**Do not start with a tool on this page — build the hub's
+**Do not start with a tool on this page — build our
 [tiny eval](tutorials/projects/build-a-tiny-eval.md) first**, where the whole
 evaluation mechanism fits in one file and needs no account.
 

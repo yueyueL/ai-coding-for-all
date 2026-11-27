@@ -29,7 +29,7 @@ you think is helpful" — and then asks for exactly what a good question needs:
 "Write a clear, concise, title", "What technologies are you using?", "What were
 you expecting to happen?", "What is actually happening?", "What have you
 already tried/thought about?", "What errors are you getting?"
-That is the hub's
+That is our
 [asking-good-technical-questions skill](skills/asking-good-technical-questions.md)
 in the platform's own words.
 

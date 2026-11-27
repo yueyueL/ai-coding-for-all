@@ -98,12 +98,12 @@ as RAM.
 
 | Your next job | Use this route | Check before continuing |
 | --- | --- | --- |
-| Make the first download and offline response work | [Hub first-session walkthrough](tutorials/setup/ollama-first-local-model.md) | Experimental status, supported computer and free disk space |
+| Make the first download and offline response work | [Our first-session walkthrough](tutorials/setup/ollama-first-local-model.md) | Experimental status, supported computer and free disk space |
 | Work through a fuller local-model curriculum | [Handy Ollama](learn/courses/index.md#shelf-entry-handy-ollama) | Chinese lessons; current notebook and dependency instructions |
 | Study local LLMs and build an application | [Freiburg's local-LLM course](learn/courses/index.md#shelf-entry-freiburg-lokale-llms-und-anwendungen) | German material; later fine-tuning and project requirements |
 | Connect your existing editor or agent | [Ollama integrations](https://docs.ollama.com/integrations) | Model capability, allocated context, memory and the tool's permissions |
 
-The curriculum links open the existing Hub cards, which retain their source,
+The curriculum links open our existing cards, which retain their source,
 language, cost and prerequisite evidence. For a graphical chat app, compare
 [LM Studio](./lm-studio.md); for the whole offline workflow, follow
 [Private and local](learn/collections/private-and-local.md).

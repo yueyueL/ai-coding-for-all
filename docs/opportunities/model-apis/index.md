@@ -115,7 +115,7 @@ accDescr: A browser or caller sends a request to a trusted local or server-side 
 
 Getting a key and designing a dependable product boundary are different jobs.
 Use the provider quickstart to prove the credential, network, account, and
-current model work. Then use the hub's
+current model work. Then use our
 [Call one model safely](tutorials/model-backed-apps/call-one-model-safely.md)
 to put one call behind a useful baseline, minimized input, server-side key,
 timeout, size cap, checked output, visible fallback, metadata-only receipt,
@@ -134,7 +134,7 @@ Set that variable the safe way rather than pasting the key into a file:
 twenty-minute habit that stops your first key becoming your first
 incident.
 
-**You do not have to hunt for a walkthrough.** The hub walkthrough
+**You do not have to hunt for a walkthrough.** Our walkthrough
 uses one dependency-free, compatible Node client across local and hosted
 routes. Its ten offline tests execute success, invalid JSON,
 semantically invalid output, HTTP 429, timeout, oversized response, wrong

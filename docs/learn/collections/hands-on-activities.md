@@ -9,7 +9,7 @@ cost: free
 tags: [newcomer, free, guides]
 ---
 
-This is the **doing route** through the hub. It does not add another copy of
+This is the **doing route** through this site. It does not add another copy of
 the catalog. It connects activities that live in different places because they
 serve different jobs:
 

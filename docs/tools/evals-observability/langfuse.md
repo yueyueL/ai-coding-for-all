@@ -28,7 +28,7 @@ examples, examples become a dataset, and a prompt, model, or code change can
 be compared on that same dataset before release.
 
 It is most useful after a model-backed application has real multi-step
-behavior. For a first ten-task suite, use the hub's
+behavior. For a first ten-task suite, use our
 [tiny eval](tutorials/projects/build-a-tiny-eval.md) or
 [Promptfoo](tools/evals-observability/promptfoo.md) before operating a tracing
 service.

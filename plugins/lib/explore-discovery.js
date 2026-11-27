@@ -229,7 +229,7 @@ function projectDiscovery(model, {landscape = null, docPageLinks = [], labels = 
 
   for (const topic of model.topicKeys) {
     const value = model.topics[topic];
-    add(topicId(topic), topicLabel(topic), 'topic', value.meaning?.text ?? `Explore the Hub's tools, learning and opportunities for ${topicLabel(topic)}.`, {topic, href: `/explore/${topic}`});
+    add(topicId(topic), topicLabel(topic), 'topic', value.meaning?.text ?? `Explore our tools, learning and opportunities for ${topicLabel(topic)}.`, {topic, href: `/explore/${topic}`});
   }
   for (const pillar of model.pillars) {
     const label = model.labels.pillars[pillar] ?? humanise(pillar);
@@ -314,7 +314,7 @@ function projectDiscovery(model, {landscape = null, docPageLinks = [], labels = 
     for (const page of source?.mentionedIn ?? []) {
       if (!page.permalink || nodeForHref.has(page.permalink)) continue;
       const id = `doc:${page.permalink}`;
-      add(id, page.title ?? page.permalink.split('/').pop(), page.permalink.includes('/tutorials/') ? 'tutorial' : 'guide', pageByHref.get(page.permalink)?.description ?? `Read the Hub's guide mentioning ${row.name}.`, {href: page.permalink, topic: row.topics[0]});
+      add(id, page.title ?? page.permalink.split('/').pop(), page.permalink.includes('/tutorials/') ? 'tutorial' : 'guide', pageByHref.get(page.permalink)?.description ?? `Read our guide mentioning ${row.name}.`, {href: page.permalink, topic: row.topics[0]});
       nodes[id].related = [entryId(row), ...row.topics.slice(0, 2).map(topicId)];
       nodeForHref.set(page.permalink, id);
     }

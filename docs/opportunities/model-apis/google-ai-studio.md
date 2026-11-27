@@ -63,7 +63,7 @@ enter a false age or location.
 2. Create an API key only when you need your own code to call a model.
 3. Follow Google's current
    [getting-started guide](https://ai.google.dev/gemini-api/docs/get-started)
-   and keep `GEMINI_API_KEY` in an environment variable. The hub's
+   and keep `GEMINI_API_KEY` in an environment variable. Our
    [Protect an API key](../../tutorials/basics/protect-an-api-key.md)
    exercise uses a fake key first.
 4. Make one bounded call and record input, expected output, actual output,

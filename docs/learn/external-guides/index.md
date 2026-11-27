@@ -40,7 +40,7 @@ a group has a clear first step.
   to decide whether you need an agent at all. Copy from the cookbook for your
   API, or one for open models, in
   [copy working code](#shelf-group-guides-cookbooks-copy-and-adapt), and build
-  the hub's [tiny eval](tutorials/projects/build-a-tiny-eval.md) before you
+  our [tiny eval](tutorials/projects/build-a-tiny-eval.md) before you
   trust the output.
 - **Shipping to the public.** Keep a security checklist and an accessibility
   checklist open while you review: both kinds are in
@@ -55,7 +55,7 @@ its own place.
 
 | You want | Go to | Why there |
 | --- | --- | --- |
-| A walkthrough this hub wrote | [Hub tutorials](tutorials/index.md) | We wrote it; each tutorial's status line says what we ran and what is still untested. |
+| A walkthrough we wrote | [Our tutorials](tutorials/index.md) | We wrote it; each tutorial's status line says what we ran and what is still untested. |
 | An order to follow, with work to do | [Courses](learn/courses/index.md) | A first step, a last step and exercises is a course. |
 | One lesson, notebook or talk | [Single lessons, on this page](#single-lessons-and-course-material) | One artifact that finishes on its own. |
 | A method, code to copy, a design, a checklist, or something to read and understand | [Guide routes, on this page](#guide-routes) | Each route says what its guides are for and names where to start. |
@@ -75,10 +75,10 @@ understood.
 <ShelfRoutes data={guidesCookbooksShelf} />
 
 Reading is not practice. When the goal is to ship, evaluate, or design a
-model-backed feature, do the relevant [Hub tutorial](tutorials/index.md) as
+model-backed feature, do one of [our tutorials](tutorials/index.md) as
 well as reading a guide. The tutorial gives you a checked workflow to perform;
 the guide supplies a perspective, recipe, or checklist to compare against it.
-If you are evaluating a model-backed app, first build the Hub's
+If you are evaluating a model-backed app, first build our
 [tiny eval](tutorials/projects/build-a-tiny-eval.md); for an app that answers
 from documents, also type the
 [grounded-answer pipeline](tutorials/model-backed-apps/ground-one-answer-in-evidence.md).

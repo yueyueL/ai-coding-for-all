@@ -33,7 +33,7 @@ for working with Claude and understanding AI.
   language models; its product sections separate Claude, Cowork, Code and the
   developer platform.
 
-For a small task before a course, try the Hub's
+For a small task before a course, try our
 [guided coding-agent exercise](tutorials/projects/steer-a-coding-agent-through-a-small-change.md).
 It states its own time, device, cost and testing status before setup.
 
@@ -58,7 +58,7 @@ or the [Anthropic API entry](opportunities/model-apis/anthropic-api.md).
   matter when using other agents.
 - English course pages and the opening lesson text were checked. We did not
   complete the courses, sign in, earn a badge or test every exercise.
-- The Hub's [proof of learning collection](learn/collections/proof-of-learning.md)
+- Our [proof of learning collection](learn/collections/proof-of-learning.md)
   distinguishes badges, certificates and other completion evidence when that
   matters for your application or study plan.
 

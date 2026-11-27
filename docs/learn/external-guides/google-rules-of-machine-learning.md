@@ -22,7 +22,7 @@ metrics, keep the first model simple, and test the infrastructure separately.
 
 ## Why it's here
 
-The hub's [Design the AI boundary](skills/designing-ai-boundaries.md) skill
+Our [Design the AI boundary](skills/designing-ai-boundaries.md) skill
 needs an external source that treats “no model yet” as a legitimate
 architecture, not as a beginner compromise. This guide does that and then
 shows what earns the next step:

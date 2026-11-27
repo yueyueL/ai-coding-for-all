@@ -22,7 +22,7 @@ certifications at your own speed.
 
 ## Why it's here
 
-It is this hub's default "learn to code on a budget" option because it is
+It is our default "learn to code on a budget" option because it is
 interactive, browser-based, project-driven, and entirely free. There is
 no paid tier hiding the good parts, and the organization says so in its
 own FAQ: "Every aspect of freeCodeCamp is 100% free. The courses, the
@@ -31,7 +31,7 @@ in its own words, "a 501(c)(3) donor-supported public charity."
 Everything runs in a browser, so an old laptop
 or a shared computer is enough. And you are not alone — its forum and
 worldwide community mean there is almost always someone who has hit your
-exact error before. For anyone in this hub's audience who wants real
+exact error before. For anyone in our audience who wants real
 programming skills underneath their AI tools, this is the default
 recommendation.
 

@@ -475,4 +475,4 @@ specifications to front-end implementation and testing. In particular, its
 connects a user story, wireframe, and development specification to code, while
 its [testing material](https://ai-developer-tools.github.io/assets/pdfs/17-software-testing.pdf)
 starts from requirements and asks learners to run and review tests. The
-one-file tracker, checks, and wording are the hub's own.
+one-file tracker, checks, and wording are our own.

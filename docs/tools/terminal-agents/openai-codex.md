@@ -104,7 +104,7 @@ sandbox boundaries; approval without a sandbox is a different choice.
 
 ## Learn it
 
-- **Try one small change:** the Hub's
+- **Try one small change:** our
   [guided coding-agent task](tutorials/projects/steer-a-coding-agent-through-a-small-change.md)
   walks through scoping, reviewing and checking a change. Its opening facts
   state the device, time, product access and experimental testing status.

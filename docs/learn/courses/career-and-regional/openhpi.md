@@ -60,6 +60,6 @@ here.
   teacher development on AI in the classroom. Most of this channel is in
   German; grade guidance belongs to each course, not the whole channel.
 - The platform is video-heavy. Learners on a metered or slow connection should
-  use the hub's
+  use our
   [low-bandwidth routes](learn/collections/offline-and-low-bandwidth.md) for a
   text-first alternative.

@@ -301,7 +301,7 @@ An assistant drafted the wording. I ran the command myself and rewrote
 the final sentence.
 ```
 
-The third and fourth headings are the ones this hub cares about most.
+The third and fourth headings are the ones we care about most.
 They are the same honesty your
 [README](./write-a-project-readme.md) carries — *what AI did versus what
 you verified* — applied to a single change, and they follow the standard

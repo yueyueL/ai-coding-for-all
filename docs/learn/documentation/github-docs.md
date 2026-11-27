@@ -1,7 +1,7 @@
 ---
 title: GitHub Docs
 sidebar_position: 8
-description: "The official free reference for GitHub — repositories, pull requests, and Pages — the toolkit behind the hub's Share & publish track."
+description: "The official free reference for GitHub — repositories, pull requests, and Pages — the toolkit behind our Share & publish track."
 level: newcomer
 language: English, with official translations in Simplified Chinese, Spanish, Japanese, Portuguese (Brazil), Russian, French, Korean and German; GitHub notes some translated content may be machine or AI translated
 language_codes: [en, de, es, fr, ja, ko, pt-BR, ru, zh-Hans]
@@ -21,7 +21,7 @@ to the platform.
 
 ## Why it's here
 
-The hub's [Share & publish track](tutorials/share/index.md) runs on GitHub:
+Our [Share & publish track](tutorials/share/index.md) runs on GitHub:
 writing a README, opening pull requests, and putting a project online with
 Pages. When a tutorial or an AI tells you a GitHub step, this is where you
 confirm it — accurate, free, and readable without an account.
@@ -56,7 +56,7 @@ does not repeat it.
   Attribution still applies when you adapt the prose; the open repository is
   not permission to reuse trademarks or user-contributed code from elsewhere
   on GitHub.
-- A single free GitHub account covers everything in the hub's beginner
+- A single free GitHub account covers everything in our beginner
   tracks — creating repositories, publishing Pages, and running Actions.
 - **The docs are versioned, not split into plan columns.** The selector at the
   top of every page reads **"Free, Pro, & Team"**, with "Enterprise Cloud" and
@@ -73,7 +73,7 @@ does not repeat it.
 - Swapping `/en/` in a URL for another language code loads a translated page
   where one exists.
 - The docs are a reference, not a course. For the hands-on version, follow
-  the hub's own [publish with GitHub Pages](tutorials/share/publish-with-github-pages.md)
+  our own [publish with GitHub Pages](tutorials/share/publish-with-github-pages.md)
   tutorial and its [Git skill](skills/git-and-version-control.md).
 
 ## Related

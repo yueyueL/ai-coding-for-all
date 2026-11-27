@@ -196,4 +196,4 @@ This lesson adapts the test-first and reflection habits in CMU's public
 [Software Testing](https://ai-developer-tools.github.io/assets/pdfs/17-software-testing.pdf),
 [TDD and CI](https://ai-developer-tools.github.io/assets/pdfs/18-tdd-and-ci.pdf),
 and [testing discussion](https://ai-developer-tools.github.io/assets/pdfs/19-testing-discussion.pdf)
-materials. The bill-splitting example and wording here are the hub's own.
+materials. The bill-splitting example and wording here are our own.
