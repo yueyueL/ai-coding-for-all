@@ -22,16 +22,13 @@ If you do not want to compare hundreds of resources, follow this route.
 - **Cost:** $0. Nothing on this path asks for a card.
 - **Device:** a phone and a browser are enough. There is a computer route too,
   and every core step works on either.
-- **Time:** about 5–7 hours of listed activity; 10–15 hours realistically, with
-  retries and breaks. The first figure adds up the ten step times below (last
-  counted 2026-07-28).
-- **Account:** a free chat account you can open honestly — real age, real
-  country, no invented identity — where one is available. Which one:
-  [chat assistants](tools/chat-assistants/index.md) answers that in a line —
-  use the one your existing account already unlocks, and if you are signed into
-  Google that is Gemini. Every step that uses chat also has a complete
-  recorded or no-account route, so you can start this path with no account at
-  all.
+- **Time:** about 5–7 hours of activity, or 10–15 hours with retries and
+  breaks.
+- **Account:** a free chat account opened with your real age and country,
+  where one is available. Use one you already have (signed in to Google? That
+  is Gemini); [chat assistants](tools/chat-assistants/index.md) compares the
+  rest. Every step that uses chat also has a recorded, no-account version, so
+  you can start with no account at all.
 
 How it is built:
 

@@ -641,13 +641,13 @@ function validateToolKindCrosswalk() {
     );
   }
 
+  // A count the page states must match. CHANGED 2026-11-28: the page no
+  // longer has to state one. "The thirteen guides on this page are the ones
+  // in this list and the three under it" was maintainers' bookkeeping in
+  // reader copy (first-visit review, ux-5); the guides themselves stay pinned
+  // by the list check above.
   const countMatch = toolsIndex.match(/The (\w+) guides on this page/i);
-  if (!countMatch) {
-    report(
-      indexFile,
-      "missing the 'The <number-word> guides on this page' count claim",
-    );
-  } else {
+  if (countMatch) {
     const counted = COUNT_WORDS[countMatch[1].toLowerCase()];
     if (counted !== EXPECTED_CATALOGUE_SHELVES.length) {
       report(
