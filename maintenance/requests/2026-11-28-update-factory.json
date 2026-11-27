@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-factory",
+  "title": "Factory Droid: a Free plan with your own inference now exists",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Factory's individual plans page, public pricing page, CLI quickstart, data flows page, privacy policy, security page, docs home and status page on 2026-11-28 (factory.ai and docs.factory.ai now redirect to factory.com and docs.factory.com). Factory now offers a Free individual plan at $0 a month where you bring your own inference (ChatGPT, GitHub Copilot, OpenRouter, Vercel AI Gateway or your own API keys). Pro is $20 a month, Plus $100 and Max $200, with Factory-managed inference under rolling limits; Plus no longer lists Droid Computers, only about 5x the usage of Pro. So cost moves from paid to freemium, the summary stops saying 'paid' only, and the eligibility and benefit facts change. Extra Usage is still prepaid with a $10 minimum and Missions still need it; the install and review flow, data-flow boundaries and US-first processing still hold. For a person: the homepage and link URLs could move to factory.com.",
+  "tasks": ["stale-evidence:factory"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "factory",
+      "set": {
+        "cost": "freemium",
+        "summary": "Hosted and hybrid coding agent for desktop, CLI and SDK, with a free bring-your-own-inference plan and paid individual and organization plans."
+      },
+      "expect": {
+        "cost": "paid",
+        "summary": "Hosted and hybrid software-development agent available through desktop, CLI and SDK on paid individual and organization plans."
+      },
+      "evidence": {
+        "url": "https://docs.factory.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Compare Factory Free, Pro, Plus, and Max plans for individual developers."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "factory",
+      "kind": "eligibility",
+      "expect": "Individuals can buy Pro, Plus or Max; team and enterprise access, governance and support are separately contracted.",
+      "value": "Individuals can use Free with their own inference or buy Pro, Plus or Max; team, business and enterprise access, governance and support are separately contracted.",
+      "evidence": {
+        "url": "https://docs.factory.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Free: bring your own inference. Sign in with ChatGPT, GitHub Copilot, OpenRouter, or Vercel AI Gateway, or connect your own API keys/custom endpoint."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "factory",
+      "kind": "benefit",
+      "expect": "Paid plans provide rolling model usage; Plus adds managed Droid Computers, while Droid Core is a no-additional-cost fallback inside paid plans rather than an independent free plan.",
+      "value": "Free costs $0 with your own inference (ChatGPT, GitHub Copilot, OpenRouter, Vercel AI Gateway or API keys). Pro is $20 a month with Factory-managed inference; Plus at $100 and Max at $200 a month give about 5x and 10x the usage of Pro.",
+      "evidence": {
+        "url": "https://factory.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "$100/mo per individual Everything in Pro, and: • ~5x the usage of Pro"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "factory",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.factory.ai/pricing",
+        "https://docs.factory.ai/cli/getting-started/quickstart",
+        "https://docs.factory.ai/enterprise/privacy-and-data-flows",
+        "https://factory.ai/privacy-policy",
+        "https://docs.factory.ai/",
+        "https://factory.ai/security",
+        "https://status.factory.ai/"
+      ],
+      "quotes": [
+        {"url": "https://docs.factory.ai/pricing", "quote": "Extra Usage: prepaid credits, $10 minimum, no expiration."},
+        {"url": "https://docs.factory.ai/cli/getting-started/quickstart", "quote": "Review the diff and run the relevant tests before accepting the change."},
+        {"url": "https://docs.factory.ai/enterprise/privacy-and-data-flows", "quote": "Factory's answer: data boundaries are determined by the models, gateways, and deployment option you choose, and by your session sync and telemetry settings."},
+        {"url": "https://factory.ai/privacy-policy", "quote": "We operate and process data primarily in the United States."},
+        {"url": "https://docs.factory.ai/", "quote": "Install Droid, delegate your first task, and scale from a single session to an automated SDLC."},
+        {"url": "https://factory.ai/security", "quote": "All data is encrypted at rest using AES 256."},
+        {"url": "https://status.factory.ai/", "quote": "Get email notifications whenever Factory creates, updates or resolves an incident."}
+      ]
+    }
+  ]
+}

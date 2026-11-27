@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-dyad",
+  "title": "Dyad: plans unchanged, current release and star count refreshed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Dyad's pricing page, GitHub repository, terms, privacy policy and docs overview on 2026-11-28. Dyad Free is still free, downloadable for macOS and Windows with no sign-up, and works with your own API key; Pro is still $20 a month with 200 AI credits and Max $79 a month with 900 credits. The terms (last updated May 8, 2025) and privacy policy (June 22, 2026) still say what the facts record, and the README keeps code outside src/pro under Apache 2.0. Two things aged: the lifecycle note named version 1.9.0, while the releases page shows v1.24.0 released 23 November 2026; and the GitHub star figure was 21,285 from August. GitHub's API gives 22,466 stars today (the repository page shows 22.5k). The adoption update comes before the verify so the star date moves with the new number.",
+  "tasks": ["stale-evidence:dyad"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "dyad",
+      "set": {
+        "adoption": {"signal": "github-stars", "value": 22466, "evidence": {"url": "https://github.com/dyad-sh/dyad", "checked": "2026-11-28"}}
+      },
+      "expect": {
+        "adoption": {"signal": "github-stars", "value": 21285, "evidence": {"url": "https://github.com/dyad-sh/dyad", "checked": "2026-08-20"}}
+      },
+      "evidence": {
+        "url": "https://github.com/dyad-sh/dyad",
+        "checked": "2026-11-28",
+        "quote": "Stars 22.5k stars"
+      }
+    },
+    {
+      "op": "lifecycle",
+      "id": "dyad",
+      "to": "open",
+      "note": "The desktop project is active; v1.24.0, released 23 November 2026, was the latest stable release when checked. Source outside src/pro is Apache-2.0; each Pro version converts from FSL-1.1-ALv2 after two years.",
+      "expect": {"lifecycle": "open"},
+      "evidence": {
+        "url": "https://github.com/dyad-sh/dyad/releases/tag/v1.24.0",
+        "checked": "2026-11-28",
+        "quote": "github-actions released this 23 Nov 18:39"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "dyad",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.dyad.sh/pro",
+        "https://github.com/dyad-sh/dyad",
+        "https://www.dyad.sh/docs/policies/terms",
+        "https://www.dyad.sh/docs/policies/privacy-policy",
+        "https://www.dyad.sh/docs"
+      ],
+      "quotes": [
+        {"url": "https://www.dyad.sh/pro", "quote": "Dyad Pro $20 /month Unlock powerful AI modes and exclusive Pro features."},
+        {"url": "https://github.com/dyad-sh/dyad", "quote": "All the code in this repo outside of src/pro is open-source and licensed under Apache 2.0"},
+        {"url": "https://www.dyad.sh/docs/policies/terms", "quote": "For paid Services that offer a free trial, we explain the length of trial when you sign up."},
+        {"url": "https://www.dyad.sh/docs/policies/privacy-policy", "quote": "When using Dyad Pro, your prompts and code are proxied through Dyad’s servers to reach hosted model providers."},
+        {"url": "https://www.dyad.sh/docs", "quote": "Dyad is a free, local, open-source AI app builder."}
+      ]
+    }
+  ]
+}

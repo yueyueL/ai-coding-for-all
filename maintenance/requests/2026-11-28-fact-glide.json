@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-glide",
+  "title": "Glide: GlideOS Free now allows 10 projects but no published apps; paid plans from $25",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The GlideOS pricing page (the old /new/pricing address now redirects to /pricing), re-read today, still offers a Free plan at $0 with \"a limited number of credits\", so the freemium cost holds. Changed: Free now lists 2 team members and 10 projects (the eligibility fact said one project) and 0 published apps, and paid plans start at Basic, $25 a month with 100 credits (Plus $50, Pro $125, Enterprise custom). The FAQ still says GlideOS is a standalone product separate from Glide Classic with its own subscription, that you can start from a prompt, a PDF, a screenshot or a spreadsheet, and that GlideOS and Classic apps cannot share data or be migrated, so the application, benefit and commitment facts hold.",
+  "tasks": ["stale-evidence:glide"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "glide",
+      "kind": "eligibility",
+      "expect": "GlideOS Free currently provides one project with limited credits; Glide Classic retains separate free and paid limits and accounts.",
+      "value": "GlideOS Free costs $0 with limited credits, 2 team members and 10 projects but no published apps; paid plans start at $25 a month. Glide Classic keeps separate plans and accounts.",
+      "evidence": {
+        "url": "https://www.glideapps.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "The Free plan includes a limited number of credits to help you experience the power of GlideOS at no cost."
+      },
+      "reason": "The Free plan now lists 10 projects and no published apps, and paid plans start at $25 a month."
+    },
+    {
+      "op": "verify",
+      "id": "glide",
+      "checked": "2026-11-28",
+      "urls": ["https://www.glideapps.com/new/pricing"],
+      "quotes": [
+        {"url": "https://www.glideapps.com/new/pricing", "quote": "GlideOS is a standalone product, completely separate from the original Glide platform (Glide Classic)."}
+      ]
+    }
+  ]
+}

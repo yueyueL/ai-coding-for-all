@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-atoms",
+  "title": "Atoms: new Discord invite; free credits, Pro $20, Max $100 and terms unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read every page the row cites today. Pricing still says all plans get 15 daily bonus credits capped at 25 a month, Pro starts at $20 (100, 250 or 350 credits) and Max at $100 (500 to 40,000 credits), and Free is free forever without video models. The terms still require age 13 or the local minimum with guardian permission under 18, still auto-renew subscriptions, call fees non-refundable in principle, and send data to third-party model APIs; the privacy policy still says Atoms is hosted in the United States and international use transfers data there; the home page still describes agents that research, plan, build, test and market. The community link changed: Discord's invite API answers \"Unknown Invite\" for fzqnBqup, and atoms.dev's \"Join us on Discord\" link now points to discord.gg/NMrp44aahe, which Discord reports as a live invite with no expiry. The Discord invite page itself is a JavaScript shell, so its quote cannot be checked from the page.",
+  "tasks": ["stale-evidence:atoms"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "atoms",
+      "set": {"links.community": "https://discord.gg/NMrp44aahe"},
+      "expect": {"links.community": "https://discord.gg/fzqnBqup"},
+      "evidence": {
+        "url": "https://atoms.dev/",
+        "checked": "2026-11-28",
+        "quote": "Join us on Discord."
+      },
+      "reason": "The old invite code is unknown to Discord; the home page's Discord link now uses NMrp44aahe."
+    },
+    {
+      "op": "verify",
+      "id": "atoms",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://atoms.dev/pricing",
+        "https://atoms.dev/terms-of-service",
+        "https://atoms.dev/",
+        "https://atoms.dev/privacy-policy",
+        "https://help.atoms.dev/en"
+      ],
+      "quotes": [
+        {"url": "https://atoms.dev/pricing", "quote": "All plans offer 15 daily bonus credits, capped at 25 bonus credits per month."},
+        {"url": "https://atoms.dev/terms-of-service", "quote": "If you are under 18 years old, you are required to secure permission from your parent or legal guardian prior to using our Services."},
+        {"url": "https://atoms.dev/", "quote": "You decide, and your agents handle research, planning, building, testing, and marketing."},
+        {"url": "https://atoms.dev/privacy-policy", "quote": "Atoms is hosted in the United States and is intended for and directed to users in the United States."},
+        {"url": "https://help.atoms.dev/en", "quote": "Search the docs, ask our AI, or reach our team - everything you need to keep building."}
+      ]
+    }
+  ]
+}

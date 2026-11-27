@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-mini-swe-agent",
+  "title": "mini-SWE-agent: licence, install route and bash-only design still match",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the mini-SWE-agent docs home and quick start, the GitHub repository and its LICENSE.md on 2026-11-28. It is still MIT, installs with pip, pipx or uvx, asks for a model on first run (or via mini-extra config setup) with the provider named in the model string, and supports models through litellm, OpenRouter, Portkey and more. Bash is still the only tool, each action is still an independent subprocess with a linear history, the docs still report over 74% on SWE-bench verified, and local, Docker/Podman, Singularity/Apptainer and Bubblewrap environments are still listed.",
+  "tasks": ["stale-evidence:mini-swe-agent"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "mini-swe-agent",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://mini-swe-agent.com/latest/",
+        "https://github.com/SWE-agent/mini-swe-agent/blob/main/LICENSE.md",
+        "https://mini-swe-agent.com/latest/quickstart/",
+        "https://github.com/SWE-agent/mini-swe-agent"
+      ],
+      "quotes": [
+        {"url": "https://mini-swe-agent.com/latest/", "quote": "Does not have any tools other than bash — it doesn't even use the tool-calling interface of the LMs."},
+        {"url": "https://github.com/SWE-agent/mini-swe-agent/blob/main/LICENSE.md", "quote": "MIT License Copyright (c) 2025 Kilian A. Lieret and Carlos E. Jimenez"},
+        {"url": "https://mini-swe-agent.com/latest/quickstart/", "quote": "If you missed the setup wizard, just run mini-extra config setup"},
+        {"url": "https://github.com/SWE-agent/mini-swe-agent", "quote": "The minimal AI software engineering agent"}
+      ]
+    }
+  ]
+}

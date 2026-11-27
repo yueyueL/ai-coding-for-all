@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-openhands",
+  "title": "OpenHands: Teams plan now includes 10 users with paid extra seats",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the OpenHands pricing page, the repository README and the OpenHands Cloud setup page on 2026-11-28. Open source stays free to self-host under MIT, the direct-host route still needs Node.js 24 or later and uv, a Docker route is documented, and Cloud sign-in still goes through GitHub, GitLab or Bitbucket. The Teams plan changed: it is still $500 a month with a 30-day trial, but it now includes 10 users with extra seats at $50 a month each, and it is capped at 5,000 sessions a month. The page access sentence said 'up to 10 users'. No verify here: the page body still has a 'Individual Cloud' table row and '(checked 2026-09-20)' sentences that a person must review before last_checked can move.",
+  "tasks": ["stale-evidence:openhands"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "openhands",
+      "set": {
+        "access": "Public source is MIT-licensed, free to self-host and needs no OpenHands account; the direct-host route requires Node.js 24+ and uv and gives agents access to the host filesystem. A Docker route is also documented. The pricing page lists Agent Canvas free to self-host, Teams at $500 a month with 10 users included and extra seats at $50 a month each (30-day trial, capped at 5,000 sessions a month) and custom Enterprise; it no longer shows a hosted individual plan. OpenHands Cloud sign-in, model and infrastructure terms are separate."
+      },
+      "expect": {
+        "access": "Public source is MIT-licensed, free to self-host and needs no OpenHands account; the direct-host route requires Node.js 24+ and uv and gives agents access to the host filesystem. A Docker route is also documented. The pricing page lists Agent Canvas free to self-host, Teams at $500 a month for up to 10 users (30-day trial) and custom Enterprise; it no longer shows a hosted individual plan. OpenHands Cloud sign-in, model and infrastructure terms are separate."
+      },
+      "evidence": {
+        "url": "https://www.openhands.dev/pricing",
+        "checked": "2026-11-28",
+        "quote": "Teams $500/month 10 users included (+$50/mo per seat) … The Teams plan is capped at 5,000 sessions per month."
+      }
+    }
+  ]
+}

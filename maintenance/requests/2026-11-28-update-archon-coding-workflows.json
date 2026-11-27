@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-archon-coding-workflows",
+  "title": "Archon: workflow packs replace the 19 bundled workflows; setup refreshed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the Archon GitHub README, its v0.16.1 release page, the docs home and the Discussions page on 2026-11-28. Archon is still MIT, self-hosted and free, runs Claude Code, Codex and Pi on your own subscriptions, and still offers YAML workflows with approval gates, per-run git worktrees, a CLI and a web console. What changed: the README no longer says it ships 19 workflows; it now describes workflow packs, led by a bundled SDLC pack that takes an issue to a merged pull request, with Slack, Telegram, GitHub and Discord connections. The quick start now installs Claude Code or Codex and then Archon via a script or Homebrew plus 'archon setup'; the README no longer lists Bun and GitHub CLI. The deadline fact's 'active on 7 August 2026' is replaced by the current release (v0.16.1, 27 November 2026). GitHub's API gives 24,019 stars today (the page shows 24.0k), up from 23,235 in August.",
+  "tasks": ["stale-evidence:archon-coding-workflows"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "archon-coding-workflows",
+      "set": {
+        "summary": "MIT workflow engine that runs coding agents through YAML workflows with approval gates, isolated worktrees, a CLI and web console, and a bundled SDLC pack.",
+        "adoption": {"signal": "github-stars", "value": 24019, "evidence": {"url": "https://github.com/coleam00/Archon", "checked": "2026-11-28"}}
+      },
+      "expect": {
+        "summary": "MIT workflow engine for coding agents with YAML flows, approval gates, isolated worktrees, CLI and web UI, and 19 bundled workflows.",
+        "adoption": {"signal": "github-stars", "value": 23235, "evidence": {"url": "https://github.com/coleam00/Archon", "checked": "2026-08-20"}}
+      },
+      "evidence": {
+        "url": "https://github.com/coleam00/Archon",
+        "checked": "2026-11-28",
+        "quote": "Software is the first factory: the bundled SDLC pack takes an issue to a merged pull request."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "archon-coding-workflows",
+      "kind": "benefit",
+      "expect": "Archon executes reusable YAML workflows that mix deterministic and AI nodes, loops, approval gates and artifacts. It ships 19 workflows and exposes a CLI, web interface and optional remote adapters.",
+      "value": "Archon runs YAML workflows whose nodes can be agent prompts, bash commands, scripts, loops, waits for a person or child workflows. A bundled SDLC pack takes an issue to a merged pull request; runs use a CLI, web console or Slack, Telegram, GitHub or Discord.",
+      "evidence": {
+        "url": "https://github.com/coleam00/Archon",
+        "checked": "2026-11-28",
+        "quote": "A node can be an agent prompt, a bash command, a script, a loop, a wait for a person or a child workflow"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "archon-coding-workflows",
+      "kind": "prerequisite",
+      "expect": "Full source setup documents Bun, GitHub CLI and a compatible agent client such as Claude Code, Codex or Pi. Provider credentials, repositories and any deployment services remain separately governed.",
+      "value": "Install Claude Code and sign in, or install Codex (Pi is also supported), then install Archon and run archon setup. Source, Docker and server installs are in the installation guide; provider accounts, repositories and chat or forge services stay separately governed.",
+      "evidence": {
+        "url": "https://github.com/coleam00/Archon",
+        "checked": "2026-11-28",
+        "quote": "Install Claude Code and sign in, or install Codex."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "archon-coding-workflows",
+      "kind": "deadline",
+      "expect": "Standing open-source project with no application deadline; the repository was active on 7 August 2026. Releases, bundled workflows and integrations can change independently.",
+      "value": "Standing open-source project with no application deadline; releases continue (v0.16.1 on 27 November 2026). Workflow packs, plugins and integrations can change independently.",
+      "evidence": {
+        "url": "https://github.com/coleam00/Archon/releases/tag/v0.16.1",
+        "checked": "2026-11-28",
+        "quote": "Wirasm released this 27 Nov 10:53"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "archon-coding-workflows",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/coleam00/Archon",
+        "https://archon.diy/docs",
+        "https://github.com/coleam00/Archon/discussions"
+      ],
+      "quotes": [
+        {"url": "https://github.com/coleam00/Archon", "quote": "Self-hosted. One install on your machine or server."},
+        {"url": "https://archon.diy/docs", "quote": "Runs Claude Code, Codex and Pi on the subscriptions you have."},
+        {"url": "https://github.com/coleam00/Archon/discussions", "quote": "Welcome to the Official Community for Archon"}
+      ]
+    }
+  ]
+}

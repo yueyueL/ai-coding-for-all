@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-kodus",
+  "title": "Kodus: Teams price moved to the pricing fact; licence and model wording follow current pages",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Every page the row cites was re-read today (GitHub answered 503 to some requests, then served the licence file). The pricing page still lists the free BYOK Community plan (self-hosted or hosted by Kodus, unlimited PRs and users on your own key, up to 10 Kody Rules, 3 active plugins, Discord support) and Teams at $10 per developer a month plus tokens ($8 billed annually) with a 14-day trial of up to 35 PR reviews, so the freemium cost holds; the Teams price now sits in the eligibility fact, which cites that page. The licence file still says .ee. files and ee/ directories fall under the Kodus Enterprise Code License, not AGPL-3.0, and now adds that self-hosted Community users may run that code unmodified, so the commitment fact says that instead of the price it cannot support. The homepage now describes any OpenAI-compatible provider at list price, cross-repository context and plain-language rules rather than naming Claude, GPT, Gemini or Llama, so the benefit fact follows it. The docs still list GitHub, GitLab, Bitbucket and Azure Repos (plus Forgejo) and the homepage still describes Docker Compose or Helm self-hosting with your own model keys.",
+  "tasks": ["stale-evidence:kodus"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "kodus",
+      "kind": "eligibility",
+      "expect": "The Community plan is listed as free, self-hosted or hosted by Kodus, with unlimited pull requests using your own API key, up to 10 Kody Rules, 3 active plugins and Discord support.",
+      "value": "The free Community plan runs self-hosted or hosted by Kodus, with unlimited pull requests and users on your own API key, up to 10 Kody Rules and 3 active plugins. Teams costs $10 per developer a month ($8 billed annually) plus tokens, after a 14-day trial.",
+      "evidence": {
+        "url": "https://kodus.io/pricing",
+        "checked": "2026-11-28",
+        "quote": "Monthly: $10 per developer per month + tokens, billed monthly."
+      },
+      "reason": "The Teams price belongs with the pricing page that states it."
+    },
+    {
+      "op": "fact",
+      "id": "kodus",
+      "kind": "commitment",
+      "expect": "Files marked enterprise edition, meaning .ee. in the filename or ee/ in the path, sit under a separate commercial licence rather than AGPL-3.0. The Teams plan is $10 per developer per month plus token costs after a 14-day trial.",
+      "value": "Files with .ee. in the name or inside an ee/ directory fall under the Kodus Enterprise Code License, not AGPL-3.0. It lets self-hosted Community users run that code unmodified for Community features, but not modify it or use Enterprise-only features.",
+      "evidence": {
+        "url": "https://github.com/kodustech/kodus-ai/blob/main/license.md",
+        "checked": "2026-11-28",
+        "quote": "Files with .ee. in the filename or inside an ee/ directory are governed by the Kodus Enterprise Code License, not AGPL-3.0."
+      },
+      "reason": "The licence file names the Enterprise Code License and its Community-use terms; it never stated the Teams price."
+    },
+    {
+      "op": "fact",
+      "id": "kodus",
+      "kind": "benefit",
+      "expect": "The Kody agent reviews pull requests, flags security risks and posts concrete fixes inline, and works with Claude, GPT, Gemini, Llama or any OpenAI-compatible endpoint at the provider's own list price.",
+      "value": "Kody reviews every pull request with no hourly cap on your own key, maps callers, callees and tests across linked repositories, applies rules written in plain language, and works with any OpenAI-compatible provider at its list price.",
+      "evidence": {
+        "url": "https://kodus.io/",
+        "checked": "2026-11-28",
+        "quote": "Use any provider with an OpenAI-compatible API, pick a different model per repository, and set a fallback model."
+      },
+      "reason": "The homepage no longer names specific models or inline fixes; it describes these capabilities."
+    },
+    {
+      "op": "verify",
+      "id": "kodus",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://kodus.io/pricing",
+        "https://docs.kodus.io/",
+        "https://kodus.io/"
+      ],
+      "quotes": [
+        {"url": "https://kodus.io/pricing", "quote": "Unlimited PRs using your own API key"},
+        {"url": "https://docs.kodus.io/", "quote": "Kody reviews pull requests on GitHub, GitLab, Bitbucket, Azure Repos and Forgejo."},
+        {"url": "https://kodus.io/", "quote": "Clone the repository and deploy with Docker Compose on a VM, or with Helm on Kubernetes."}
+      ]
+    }
+  ]
+}

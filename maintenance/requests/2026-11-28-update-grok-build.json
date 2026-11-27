@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-grok-build",
+  "title": "Grok Build: docs-backed facts and star count refreshed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the Grok Build docs overview, the docs pricing page and the GitHub repository on 2026-11-28. The docs still describe an interactive TUI, headless use in scripts and Agent Client Protocol support, sign-in with an account or an API key, and permission and sandbox controls; the repository is still Apache-2.0. The benefit fact cited x.ai/cli, which answers 403 to a plain fetch, so it is re-sourced to the docs overview with the same meaning. GitHub's API gives 27,877 stars today (the page shows 27.9k), up from 25,748 in August. Not settled, for a person: x.ai/cli, x.ai/pricing, the changelog and the privacy policy all return 403, so the free-tier part of 'freemium' was not re-read and costEvidence is left as it was. The provider's pages now brand the company 'SpaceXSI' (docs) and 'SpaceXAI' (GitHub README) instead of xAI; the summary still says xAI.",
+  "tasks": ["stale-evidence:grok-build"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "grok-build",
+      "set": {
+        "adoption": {"signal": "github-stars", "value": 27877, "evidence": {"url": "https://github.com/xai-org/grok-build", "checked": "2026-11-28"}}
+      },
+      "expect": {
+        "adoption": {"signal": "github-stars", "value": 25748, "evidence": {"url": "https://github.com/xai-org/grok-build", "checked": "2026-08-20"}}
+      },
+      "evidence": {
+        "url": "https://github.com/xai-org/grok-build",
+        "checked": "2026-11-28",
+        "quote": "Stars 27.9k stars"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "grok-build",
+      "kind": "benefit",
+      "expect": "The client supports interactive terminal, headless and Agent Client Protocol workflows.",
+      "value": "The client runs as an interactive terminal UI, headlessly in scripts or bots, or through the Agent Client Protocol in other apps.",
+      "evidence": {
+        "url": "https://docs.x.ai/build/overview",
+        "checked": "2026-11-28",
+        "quote": "Use it as an interactive TUI, headlessly in scripts or bots, or through the Agent Client Protocol (ACP) in other apps."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "grok-build",
+      "checked": "2026-11-28",
+      "urls": ["https://docs.x.ai/build/overview"],
+      "quotes": [
+        {"url": "https://docs.x.ai/build/overview", "quote": "On first launch, Grok opens your browser to sign in, and keeps you signed in after that."}
+      ]
+    }
+  ]
+}

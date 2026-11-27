@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-emergent",
+  "title": "Emergent: published apps pay monthly tier fees; free-credit wording now conflicts",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the pages today. The pricing page still offers Free at $0 with \"10 free monthly credits\", Standard at $20 a month ($17 billed yearly) with 100 credits, GitHub integration and extra-credit purchases, and Pro at $200 ($167 yearly) with 750 credits, so freemium and the application fact hold. The help centre's credit guide now settles the old deployment question: \"publishing tiers carry fixed monthly fees\", plus 10 credits a month for an app with a mobile app, so the deadline fact and the lifecycle note no longer say the help pages conflict on it. A new conflict replaces it: the plans help page (plans-and-credits now redirects to plans-the-free-tier) says the Free tier gives 10 credits on the first day, while the pricing page says 10 free monthly credits. Left for a person: the benefit and commitment facts and the summary's \"ten free monthly credits\" (that conflict; the help page also no longer says free users cannot buy top-ups), the prerequisite fact (platform-documentation now redirects to What is Emergent?, which does not cover it), and the eligibility and region facts (enterprise.emergent.sh/privacy-policy and app.emergent.sh/privacy-policy are JavaScript shells with no readable text).",
+  "tasks": ["stale-evidence:emergent"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "emergent",
+      "to": "open",
+      "note": "Free and paid plans are active. The pricing page lists 10 free monthly credits, but the help centre says the Free tier gives 10 credits on the first day, so check the live account before relying on either.",
+      "expect": {"lifecycle": "open"},
+      "evidence": {
+        "url": "https://help.emergent.sh/plans-the-free-tier",
+        "checked": "2026-11-28",
+        "quote": "The Free tier gives you 10 credits on your first day to explore Emergent and understand how vibe-coding works."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "emergent",
+      "kind": "deadline",
+      "expect": "Free has no published close and refreshes monthly. Official help conflicts on whether a deployed paid app costs 50 credits monthly or once, so verify the live checkout before relying on either.",
+      "value": "Free has no published close date. Each published app pays a fixed monthly credit fee set by its publishing tier (Starter, Launch, Grow, Scale or Elite), plus 10 credits a month if it includes a mobile app.",
+      "evidence": {
+        "url": "https://help.emergent.sh/managing-credit-usage",
+        "checked": "2026-11-28",
+        "quote": "publishing tiers carry fixed monthly fees (Starter · Launch · Grow · Scale · Elite)."
+      },
+      "reason": "The credit guide now states that publishing is a fixed monthly fee by tier, which settles the old monthly-or-once conflict; whether free credits refresh monthly is now the open question."
+    },
+    {
+      "op": "verify",
+      "id": "emergent",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://emergent.sh/pricing"
+      ],
+      "quotes": [
+        {"url": "https://emergent.sh/pricing", "quote": "Get started with essential features at no cost"}
+      ]
+    }
+  ]
+}

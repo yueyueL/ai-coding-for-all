@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-augment-code",
+  "title": "Augment Code: plans unchanged, note that it has joined Harness",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Augment Code's pricing page and homepage on 2026-11-28. Standard is still $20 a month and Business $100 a month, flat for up to 50 seats with that amount of usage included; Enterprise is still custom with unlimited users; LLM usage is still billed at list price plus a flat 40% fee, with no fee on compute, and top-ups still expire after 12 months. New: the homepage now leads with 'Augment Code Joins Harness', and the site footer reads '© 2026 Harness, Inc.'. Harness's own blog (October 8, 2026) says it acquired select Augment Code assets, including Cosmos, the Auggie CLI and the Code Context Engine, and that Cosmos will become the Harness Cosmos Software Factory Agent. The row gets a present-tense note; a person should watch for a rename or a homepage move. The docs introduction no longer states the prerequisite fact about separate integration authorization, so the docs URL (and linksChecked) is not verified here.",
+  "tasks": ["stale-evidence:augment-code"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "augment-code",
+      "to": "open",
+      "note": "Augment Code has joined Harness. Cosmos, the CLI and the Standard, Business and Enterprise plans are still offered on augmentcode.com.",
+      "expect": {"lifecycle": "open"},
+      "evidence": {
+        "url": "https://www.augmentcode.com/",
+        "checked": "2026-11-28",
+        "quote": "Augment Code Joins Harness: Advancing the Autonomous SDLC from Idea to Production"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "augment-code",
+      "checked": "2026-11-28",
+      "urls": ["https://www.augmentcode.com/pricing"],
+      "quotes": [
+        {"url": "https://www.augmentcode.com/pricing", "quote": "Usage top-ups that are not part of your paid plan are valid 12 months after the date of purchase."}
+      ]
+    }
+  ]
+}

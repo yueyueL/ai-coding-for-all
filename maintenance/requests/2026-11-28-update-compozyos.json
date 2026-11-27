@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-compozyos",
+  "title": "CompozyOS: out of beta, one-time sign-in required, paid Pro plan beside the free MIT runtime",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read all seven pages the row cites, plus the pricing page the site now links, today. The project left beta: releases are labelled stable, and CompozyOS 0.7.8 came out on 22 November 2026 (the installer pins v0.7.8; old v0.3.0 betas update in place). There is now a paid plan: Free keeps every local feature and one remote computer, open source (MIT), with no card, while Pro costs USD 79.99 a year (USD 6.67 a month billed yearly) for unlimited remote computers, hosted routes, phone access and hosted webhooks, so cost moves from free to freemium with the pricing page as its source. Official release builds now require signing in once with Google or GitHub (source builds skip it), so the application fact no longer says no account is needed. The installation page now lists the desktop app for macOS (Apple silicon or Intel) and Linux x64, and the command by verified installer, Homebrew, npm or Linux packages, with Windows direct-binary installs still manual. The summary drops \"beta\", and the deadline and commitment facts are rewritten to match. The license is still MIT, SECURITY.md still says the OS account is the trust boundary and BackendLocal is not isolation, and the home page still describes durable sessions, loops, automations, approvals and MCP, so those facts hold.",
+  "tasks": ["stale-evidence:compozyos"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "compozyos",
+      "set": {"summary": "MIT-licensed local-first runtime for durable coding-agent sessions, tasks, memory, permissions, automation and multi-agent work."},
+      "expect": {"summary": "MIT-licensed local-first beta runtime for durable coding-agent sessions, tasks, memory, permissions, automation and multi-agent work."},
+      "reason": "Releases are now labelled stable; the project is no longer a beta."
+    },
+    {
+      "op": "update",
+      "id": "compozyos",
+      "set": {"cost": "freemium"},
+      "expect": {"cost": "free"},
+      "evidence": {
+        "url": "https://compozy.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "Every local feature and one remote computer are free."
+      },
+      "reason": "A paid Pro plan (USD 79.99 a year) now sits beside the free plan."
+    },
+    {
+      "op": "fact",
+      "id": "compozyos",
+      "kind": "application",
+      "expect": "No Compozy account or application is required. Install the beta, initialize its home, start the local daemon in a repository and open a session using a separately installed and authenticated compatible agent CLI.",
+      "value": "Install CompozyOS, start the local daemon and open a session in a repository with a separately installed, authenticated agent CLI. Official release builds require signing in once with Google or GitHub; local work then continues offline.",
+      "evidence": {
+        "url": "https://www.compozy.com/docs/getting-started/quick-start/",
+        "checked": "2026-11-28",
+        "quote": "Official release builds require signing in once with Google or GitHub on first run"
+      },
+      "reason": "Official builds now require a one-time sign-in."
+    },
+    {
+      "op": "fact",
+      "id": "compozyos",
+      "kind": "eligibility",
+      "expect": "Anyone may inspect or install the MIT-licensed project. The verified installer targets macOS and Linux x86_64 or arm64; Windows x86_64 has a manual direct-binary first-cut route, and npm, Go and source builds are documented.",
+      "value": "Anyone may inspect or install the MIT-licensed project. The desktop app runs on macOS (Apple silicon or Intel) and Linux x64; the compozy command installs by verified script, Homebrew, npm or Linux packages, and Windows direct-binary installs remain manual.",
+      "evidence": {
+        "url": "https://www.compozy.com/docs/getting-started/installation/",
+        "checked": "2026-11-28",
+        "quote": "The desktop app supports macOS on Apple silicon and Intel, and Linux on x64."
+      },
+      "reason": "The installation page now offers a desktop app and lists Homebrew and Linux packages; it no longer mentions Go builds."
+    },
+    {
+      "op": "fact",
+      "id": "compozyos",
+      "kind": "deadline",
+      "expect": "Standing beta with no application deadline. Version 0.3.0-beta.7 was released 8 August 2026; the previous 0.2.15 line is deprecated and receives only critical fixes, and no date is promised for 0.3 stable.",
+      "value": "Standing software with no application deadline. Releases are now marked stable: CompozyOS 0.7.8 was released on 22 November 2026.",
+      "evidence": {
+        "url": "https://github.com/compozy/compozy/releases",
+        "checked": "2026-11-28",
+        "quote": "CompozyOS 0.7.8 — stable"
+      },
+      "reason": "The 0.3 beta line has been followed by stable 0.6 and 0.7 releases."
+    },
+    {
+      "op": "fact",
+      "id": "compozyos",
+      "kind": "commitment",
+      "expect": "This is self-operated beta software, not a hosted agent, course, credential or support service. Setup, updates, provider configuration, repository backups and review of agent actions remain the operator's responsibility.",
+      "value": "This is self-operated software, not a hosted agent, course or credential; today's experience is technical: a terminal, a local daemon and a config file. Setup, updates, provider settings, repository backups and review of agent actions remain the operator's responsibility.",
+      "evidence": {
+        "url": "https://github.com/compozy/compozy",
+        "checked": "2026-11-28",
+        "quote": "Today's experience is technical: a terminal, a local daemon, and a config.toml."
+      },
+      "reason": "No longer beta; the README describes the current experience."
+    },
+    {
+      "op": "verify",
+      "id": "compozyos",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.compozy.com/docs/getting-started/installation/",
+        "https://www.compozy.com/docs/getting-started/quick-start/",
+        "https://www.compozy.com/",
+        "https://github.com/compozy/compozy",
+        "https://github.com/compozy/compozy/releases",
+        "https://github.com/compozy/compozy/blob/main/SECURITY.md"
+      ],
+      "quotes": [
+        {"url": "https://www.compozy.com/docs/getting-started/installation/", "quote": "Windows direct-binary installs remain manual in this first cut."},
+        {"url": "https://www.compozy.com/docs/getting-started/quick-start/", "quote": "Official release builds require signing in once with Google or GitHub on first run"},
+        {"url": "https://www.compozy.com/", "quote": "CompozyOS starts the agent CLIs you already have as durable sessions you can see, steer, and hand off."},
+        {"url": "https://github.com/compozy/compozy", "quote": "Today's experience is technical: a terminal, a local daemon, and a config.toml."},
+        {"url": "https://github.com/compozy/compozy/releases", "quote": "CompozyOS 0.7.8 — stable"},
+        {"url": "https://github.com/compozy/compozy/blob/main/SECURITY.md", "quote": "BackendLocal is not isolation."}
+      ]
+    }
+  ]
+}

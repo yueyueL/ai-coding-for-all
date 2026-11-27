@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-rork",
+  "title": "Rork: Cloud Credits merged into one credit balance; free design plan unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the row's pages today. The plans page (updated 23 November 2026) still offers a Free plan in Design mode with 5 design credits a day, up to 35 a month in major markets and 5 elsewhere, private projects on every plan, and Build mode only on a paid plan; new purchases are now Rork Max from $20 a month for 100 credits (Rork Start at ₹649 a month in India only; existing Rork Pro plans keep working). So freemium and the benefit fact hold. The commitment fact changed: build-credits-vs-cloud-credits now redirects to the credits guide, which says one credit balance pays for building and for Rork AI Cloud in your apps, and that Cloud Credits had their own balance only until 30 October 2026; the cloud simulator costs 0.2 credits a minute (Android emulator 0.1), AI Cloud is charged at cost ($1 = 5 credits), and top-ups cost $0.22 a credit. The first-app guide still says to sign in with Google or Apple and pick iPhone, Android or Web. The docs home and privacy links answered.",
+  "tasks": ["stale-evidence:rork"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "rork",
+      "kind": "commitment",
+      "expect": "Build credits pay for creating the app; Cloud credits separately pay for its runtime AI/backend features. Cloud simulator sessions can also incur compute charges. Review both balances and test generated applications.",
+      "value": "Since 30 October 2026 one credit balance pays for building and for Rork AI Cloud in your apps ($1 of usage is 5 credits). The cloud iOS simulator costs 0.2 credits a minute and the Android emulator 0.1; top-ups cost $0.22 a credit.",
+      "evidence": {
+        "url": "https://docs.rork.com/billing/credits",
+        "checked": "2026-11-28",
+        "quote": "Until October 30, 2026, Rork AI Cloud had its own balance, called Cloud Credits."
+      },
+      "reason": "Cloud Credits were merged into the single credit balance on 30 October 2026; the old page now redirects to the credits guide."
+    },
+    {
+      "op": "verify",
+      "id": "rork",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.rork.com/introduction/subscriptions",
+        "https://docs.rork.com/introduction/build-your-first-app",
+        "https://docs.rork.com/",
+        "https://rork.com/privacy"
+      ],
+      "quotes": [
+        {"url": "https://docs.rork.com/introduction/subscriptions", "quote": "Yes, Rork has a Free plan for designing your app, with up to 35 design credits a month."},
+        {"url": "https://docs.rork.com/introduction/build-your-first-app", "quote": "You can sign in with Google or Apple."},
+        {"url": "https://docs.rork.com/", "quote": "Rork is a platform for building and publishing apps without writing code: native iPhone apps, native Android apps, and web apps."},
+        {"url": "https://rork.com/privacy", "quote": "Rork, Inc. is the controller of the personal information described here unless a different party is identified at collection."}
+      ]
+    }
+  ]
+}

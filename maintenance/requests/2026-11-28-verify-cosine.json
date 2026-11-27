@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-cosine",
+  "title": "Cosine: paid credit plans, top-ups and sales-scoped private deployment unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The Cosine pricing page, re-read today, still lists only paid plans: Starter from $19 a month with 4M credits, Team at $199 a month with 47M credits and Enterprise at $999 a month with 240M credits, each with paid add-on credits. Its FAQ still says credits cover agent work, model calls and cloud execution, that every tier can buy top-ups, and that enterprise and private deployment pricing is scoped with sales, so the paid cost and the benefit, commitment and prerequisite facts hold.",
+  "tasks": ["stale-evidence:cosine"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "cosine",
+      "checked": "2026-11-28",
+      "urls": ["https://cosine.sh/pricing"],
+      "quotes": [
+        {"url": "https://cosine.sh/pricing", "quote": "Credits represent usage across agent work, model calls, and cloud execution."}
+      ]
+    }
+  ]
+}

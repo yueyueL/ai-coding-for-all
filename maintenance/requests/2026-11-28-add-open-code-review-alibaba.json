@@ -1,0 +1,160 @@
+{
+  "$schema": "../../../../maintenance/change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-add-open-code-review-alibaba",
+  "title": "Add Open Code Review (Alibaba)",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The open-source rows on the Code review shelf (PR-Agent, Kodus, AI-Codereview-Gitlab) are pull-request bots a team hosts beside its Git platform. Open Code Review is Alibaba's Apache-2.0 review CLI, opened from its internal review assistant in 2026: it reviews uncommitted work, a branch, a commit range or whole files before a pull request exists, runs in CI, and plugs into Claude Code, Codex, Cursor, Kimi Code and OpenCode as skills. A delegation mode lets a reader without a separate API key run the review through the coding agent they already use. Releases are frequent (v1.14.0 to v1.14.4 between 2026-11-21 and 2026-11-26).",
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "tools/code-review",
+      "row": {
+        "kind": "map-only",
+        "id": "open-code-review-alibaba",
+        "name": "Open Code Review (Alibaba)",
+        "homepage": "https://open-codereview.ai/",
+        "summary": "Apache-2.0 review CLI from Alibaba that sends Git changes to a model you configure and returns line-level comments, locally, in CI or in a coding agent.",
+        "cost": "free",
+        "costNote": "The tool is free. You pay for the model endpoint you configure; delegation mode uses your coding agent's own plan, limits and costs instead.",
+        "costEvidence": {
+          "url": "https://github.com/alibaba/open-code-review",
+          "checked": "2026-11-28"
+        },
+        "lifecycle": "open",
+        "openness": "open-source",
+        "license": "Apache-2.0",
+        "deployment": "local",
+        "inferenceLocation": "your-choice",
+        "links": {
+          "repository": "https://github.com/alibaba/open-code-review",
+          "documentation": "https://open-codereview.ai/docs",
+          "changelog": "https://github.com/alibaba/open-code-review/releases"
+        },
+        "linksChecked": "2026-11-28",
+        "topics": [
+          "software-engineering-practice",
+          "ai-assisted-coding"
+        ],
+        "skills": [
+          "ai-assisted-code-review"
+        ],
+        "facts": [
+          {
+            "kind": "benefit",
+            "value": "Reviews workspace changes, a branch, a commit range or whole files (ocr scan). Its agent can read full files and search the codebase, and built-in rules cover issues such as null pointers, thread safety, XSS and SQL injection.",
+            "url": "https://github.com/alibaba/open-code-review",
+            "checked": "2026-11-28",
+            "quote": "It reads Git diffs, sends changed files to a configurable LLM via an agent with tool-use capabilities, and generates structured review comments with line-level precision."
+          },
+          {
+            "kind": "application",
+            "value": "Install with npm install -g @alibaba-group/open-code-review, set a provider and model with ocr config, then run ocr review. Skills install with npx skills add alibaba/open-code-review; the docs cover GitHub Actions, GitLab CI, GitFlic CI and Gerrit.",
+            "url": "https://github.com/alibaba/open-code-review",
+            "checked": "2026-11-28",
+            "quote": "The interactive UI guides you through provider selection, API key entry, and model configuration, then automatically tests connectivity."
+          },
+          {
+            "kind": "prerequisite",
+            "value": "Runs on Windows, macOS or Linux and needs Git 2.41 or newer plus a model endpoint. Delegation mode skips that endpoint by letting your coding agent do the analysis, but not the agent's own sign-in, usage limits or costs.",
+            "url": "https://github.com/alibaba/open-code-review",
+            "checked": "2026-11-28",
+            "quote": "It skips OCR provider setup, not the host agent's own authentication, usage limits, or costs."
+          },
+          {
+            "kind": "commitment",
+            "value": "Changed files are sent to the model provider you configure, so that provider's data terms apply. The benchmark comparing it with Claude Code is the project's own.",
+            "url": "https://github.com/alibaba/open-code-review",
+            "checked": "2026-11-28",
+            "quote": "sends changed files to a configurable LLM"
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "hosted-review-agents",
+        "madeBy": "product-company"
+      },
+      "assessment": {
+        "kind": "product",
+        "useCase": "A developer or small team that wants an AI review of a change before pushing it or in CI, without subscribing to a hosted review service. They install the ocr CLI with npm, configure any OpenAI- or Anthropic-compatible model endpoint, and run ocr review on their workspace, a branch or a commit; or they install the skills in Claude Code, Codex, Cursor, Kimi Code or OpenCode and use delegation mode with that agent's own model.",
+        "support": "The README documents prerequisites, npm and binary installs, provider setup, every review mode, agent plugins, CI/CD and a FAQ, in eight languages. It is maintained in Alibaba's GitHub organisation (Copyright 2026 Alibaba), with releases v1.14.0 (2026-11-21) to v1.14.4 (2026-11-26) and commits on 2026-11-25. Unsettled: the open-codereview.ai documentation is a JavaScript application whose pages a plain fetch could not read, so the README is the evidence; precision and token figures come from the maintainer's own benchmark.",
+        "distinction": "pr-agent-community, kodus and ai-codereview-gitlab are pull-request bots hosted beside GitHub, GitLab or Bitbucket; coderabbit is a hosted service. Open Code Review is a local CLI first: it reviews uncommitted work, branches or whole files before a pull request exists, installs as skills inside coding agents, and can run without its own API key through delegation mode. CI use is optional rather than the entry point.",
+        "inclusion": "A free, Apache-2.0 tool from a large maintainer with a documented on-ramp and frequent releases, usable by an individual with any model endpoint, or with no separate key through delegation. Limits: model cost and data handling depend on the provider chosen; Git 2.41 or newer is required; its comparative claims are self-reported. This does not select Featured or a starting point.",
+        "comparedWith": [
+          "pr-agent-community",
+          "kodus",
+          "ai-codereview-gitlab",
+          "coderabbit"
+        ],
+        "evidence": [
+          {
+            "url": "https://github.com/alibaba/open-code-review",
+            "checked": "2026-11-28",
+            "quote": "Open Code Review is an AI-powered code review CLI tool. It originated as Alibaba Group's internal official AI code review assistant"
+          },
+          {
+            "url": "https://github.com/alibaba/open-code-review",
+            "checked": "2026-11-28",
+            "quote": "Use the skills in Claude Code, Codex, Cursor, Kimi Code, or another agent that supports Agent Skills and can run local commands."
+          },
+          {
+            "url": "https://github.com/alibaba/open-code-review",
+            "checked": "2026-11-28",
+            "quote": "No separate key? Start with delegation mode."
+          },
+          {
+            "url": "https://github.com/alibaba/open-code-review/releases",
+            "checked": "2026-11-28",
+            "quote": "feat(skills): review GitHub PRs from pinned snapshots"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/alibaba/open-code-review",
+          "quote": "Apache-2.0 — Copyright 2026 Alibaba"
+        },
+        {
+          "url": "https://github.com/alibaba/open-code-review",
+          "quote": "Beyond diff review, ocr scan reviews entire files for auditing unfamiliar codebases or directories that have no meaningful diff."
+        },
+        {
+          "url": "https://github.com/alibaba/open-code-review",
+          "quote": "npm install -g @alibaba-group/open-code-review"
+        },
+        {
+          "url": "https://github.com/alibaba/open-code-review",
+          "quote": "Operating system: Windows, macOS, or Linux."
+        },
+        {
+          "url": "https://github.com/alibaba/open-code-review",
+          "quote": "Open Code Review relies on Git for diff generation, code search, and repository operations."
+        },
+        {
+          "url": "https://github.com/alibaba/open-code-review",
+          "quote": "Visit the official website for more details."
+        },
+        {
+          "url": "https://github.com/alibaba/open-code-review",
+          "quote": "GitHub Actions, GitLab CI, GitFlic CI, and Gerrit integration"
+        }
+      ],
+      "notDuplicateOf": [
+        {
+          "id": "spring-ai-alibaba",
+          "reason": "Also hosted in Alibaba's GitHub organisation, but it is a Java agent framework, not a code review tool."
+        },
+        {
+          "id": "opencode",
+          "reason": "Shares words with the name only; OpenCode is a terminal coding agent (Open Code Review can plug into it)."
+        },
+        {
+          "id": "coder",
+          "reason": "Shares a word with the name only; Coder is a remote development environment platform."
+        }
+      ]
+    }
+  ]
+}

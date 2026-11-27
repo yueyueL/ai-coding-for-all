@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-tembo",
+  "title": "Tembo: free plan replaced by a 7-day Max trial; Pro $60 and Max $200 a month",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the pricing page and the docs, privacy and security links today. The pricing page no longer has a free plan with 10 credits: it says \"Start with a 7-day free trial of Max\", then Pro at $60 a month (includes $90 in usage, up to 5 users) and Max at $200 a month (includes $400 in usage, up to 10 users), both with overage billing, plus custom Enterprise. So cost moves from freemium to paid, and the benefit fact, which now carries the trial and prices, is replaced. The page still describes agents in isolated cloud environments or self-hosted in your VPC, working across repositories, Linear, GitHub, Slack and Sentry, so the summary holds. The docs, privacy center and security page (SOC 2 Type II) answered.",
+  "tasks": ["stale-evidence:tembo"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "tembo",
+      "set": {"cost": "paid"},
+      "expect": {"cost": "freemium"},
+      "evidence": {
+        "url": "https://www.tembo.io/pricing",
+        "checked": "2026-11-28",
+        "quote": "Start with a 7-day free trial of Max."
+      },
+      "reason": "The pricing page no longer offers a free plan; it starts every team on a 7-day trial of the paid Max plan."
+    },
+    {
+      "op": "fact",
+      "id": "tembo",
+      "kind": "benefit",
+      "expect": "Free plan includes 10 credits, up to three users, one repository and selected agents/models.",
+      "value": "Tembo offers a 7-day free trial of Max instead of a free plan. Pro costs $60 a month with $90 of usage for up to 5 users, and Max $200 a month with $400 of usage for up to 10; overage is billed.",
+      "evidence": {
+        "url": "https://www.tembo.io/pricing",
+        "checked": "2026-11-28",
+        "quote": "Try the Max plan free for 7 days."
+      },
+      "reason": "The free plan with 10 credits is gone from the pricing page."
+    },
+    {
+      "op": "verify",
+      "id": "tembo",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.tembo.io/pricing",
+        "https://docs.tembo.io/",
+        "https://www.tembo.io/privacy",
+        "https://www.tembo.io/privacy/security"
+      ],
+      "quotes": [
+        {"url": "https://www.tembo.io/pricing", "quote": "Includes $90 in usage every month"},
+        {"url": "https://docs.tembo.io/", "quote": "Run any coding agent across your repos, tickets, and tools, with full visibility."},
+        {"url": "https://www.tembo.io/privacy", "quote": "We are committed to protecting your privacy and being transparent about how we handle your data."},
+        {"url": "https://www.tembo.io/privacy/security", "quote": "Tembo has a SOC 2 Type II report."}
+      ]
+    }
+  ]
+}

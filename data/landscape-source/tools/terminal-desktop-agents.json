@@ -88,7 +88,7 @@
       "added": "2026-08-10",
       "costEvidence": {
         "url": "https://docs.gitlab.com/subscriptions/gitlab_credits/",
-        "checked": "2026-08-10"
+        "checked": "2026-11-28"
       },
       "lifecycle": "open",
       "openness": "open-source",
@@ -112,25 +112,25 @@
           "kind": "eligibility",
           "value": "General availability requires GitLab 19.2 or later, Duo and Agent Platform access, an authenticated account or token, a default namespace or eligible project, applicable permissions and credits or subscription. Administrators can disable CLI access.",
           "url": "https://docs.gitlab.com/user/gitlab_duo_cli/",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
-          "value": "Install through glab, npm or the standalone binary, authenticate with OAuth or a suitable personal access token, select a project or default namespace and start interactive or headless mode. Self-Managed and Dedicated admins must leave CLI access enabled.",
+          "value": "Install through glab or the standalone binary (the npm package no longer gets updates), sign in with OAuth via glab or a personal access token, pick a project or default namespace, then run interactive or headless mode. Self-Managed and Dedicated admins must keep CLI access on.",
           "url": "https://docs.gitlab.com/user/gitlab_duo_cli/",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
           "value": "The CLI brings Duo Agentic Chat to any terminal and editor with interactive and headless CI modes, codebase and GitLab project context, model selection, shared sessions, tool approvals, MCP connections, slash commands, skills and AGENTS.md rules.",
           "url": "https://docs.gitlab.com/user/gitlab_duo_cli/",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "The local client needs a supported operating environment, current CLI, authentication and project access. Model calls use the configured GitLab-managed or customer-hosted route; self-hosters supply models, gateway, hardware and licences, and CI use needs runners.",
           "url": "https://docs.gitlab.com/user/gitlab_duo_cli/",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
@@ -142,13 +142,13 @@
           "kind": "deadline",
           "value": "GitLab Duo CLI 9.0.0 became generally available with GitLab 19.2 in July 2026 and has no enrollment deadline. Keep the client current and recheck version, command, model, credit and feature tables because they change independently.",
           "url": "https://docs.gitlab.com/user/gitlab_duo_cli/",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "region",
           "value": "The client runs locally on supported environments, but hosted model and GitLab data processing follows the configured offering, instance and subprocessors. Self-hosting can alter residency; third-party MCP servers and model backends keep their own regions.",
           "url": "https://docs.gitlab.com/user/gitlab_duo/data_usage/",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         }
       ],
       "sharesDomainWith": [
@@ -509,7 +509,13 @@
         "ai-assisted-coding",
         "ai-agents"
       ],
-      "lifecycle": "open",
+      "lifecycle": "closing",
+      "lifecycleDate": "2026-12-01",
+      "lifecycleNote": "Codebuff shuts down on December 1, 2026, and new purchases are already closed. The pricing page points to Freebuff (freebuff.com), which it says is free; the GitHub repository now redirects to CodebuffAI/freebuff.",
+      "lifecycleEvidence": {
+        "url": "https://www.codebuff.com/pricing",
+        "checked": "2026-11-28"
+      },
       "openness": "open-source",
       "license": "Apache-2.0",
       "deployment": "hybrid",
@@ -649,12 +655,12 @@
       "id": "compozyos",
       "name": "CompozyOS",
       "homepage": "https://www.compozy.com/",
-      "summary": "MIT-licensed local-first beta runtime for durable coding-agent sessions, tasks, memory, permissions, automation and multi-agent work.",
-      "cost": "free",
+      "summary": "MIT-licensed local-first runtime for durable coding-agent sessions, tasks, memory, permissions, automation and multi-agent work.",
+      "cost": "freemium",
       "added": "2026-08-09",
       "costEvidence": {
-        "url": "https://github.com/compozy/compozy/blob/main/LICENSE",
-        "checked": "2026-08-09"
+        "url": "https://compozy.com/pricing",
+        "checked": "2026-11-28"
       },
       "openness": "open-source",
       "license": "MIT",
@@ -666,7 +672,7 @@
         "changelog": "https://github.com/compozy/compozy/releases",
         "security": "https://github.com/compozy/compozy/blob/main/SECURITY.md"
       },
-      "linksChecked": "2026-08-09",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-assisted-coding",
         "ai-agents",
@@ -680,45 +686,45 @@
       "facts": [
         {
           "kind": "eligibility",
-          "value": "Anyone may inspect or install the MIT-licensed project. The verified installer targets macOS and Linux x86_64 or arm64; Windows x86_64 has a manual direct-binary first-cut route, and npm, Go and source builds are documented.",
+          "value": "Anyone may inspect or install the MIT-licensed project. The desktop app runs on macOS (Apple silicon or Intel) and Linux x64; the compozy command installs by verified script, Homebrew, npm or Linux packages, and Windows direct-binary installs remain manual.",
           "url": "https://www.compozy.com/docs/getting-started/installation/",
-          "checked": "2026-08-09"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
-          "value": "No Compozy account or application is required. Install the beta, initialize its home, start the local daemon in a repository and open a session using a separately installed and authenticated compatible agent CLI.",
+          "value": "Install CompozyOS, start the local daemon and open a session in a repository with a separately installed, authenticated agent CLI. Official release builds require signing in once with Google or GitHub; local work then continues offline.",
           "url": "https://www.compozy.com/docs/getting-started/quick-start/",
-          "checked": "2026-08-09"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
           "value": "One local daemon coordinates durable sessions, tasks and loops, Markdown memory, permissions, automation, tools and peer messaging through a web shell, CLI, HTTP/SSE, Unix socket, MCP and native-tool surfaces.",
           "url": "https://www.compozy.com/",
-          "checked": "2026-08-09"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
-          "value": "This is self-operated beta software, not a hosted agent, course, credential or support service. Setup, updates, provider configuration, repository backups and review of agent actions remain the operator's responsibility.",
+          "value": "This is self-operated software, not a hosted agent, course or credential; today's experience is technical: a terminal, a local daemon and a config file. Setup, updates, provider settings, repository backups and review of agent actions remain the operator's responsibility.",
           "url": "https://github.com/compozy/compozy",
-          "checked": "2026-08-09"
+          "checked": "2026-11-28"
         },
         {
           "kind": "region",
           "value": "The public code and documentation state no residence or institutional restriction. Actual availability depends on the user's operating system and the separate regional, account and service terms of each connected agent or provider.",
           "url": "https://www.compozy.com/docs/getting-started/installation/",
-          "checked": "2026-08-09"
+          "checked": "2026-11-28"
         },
         {
           "kind": "deadline",
-          "value": "Standing beta with no application deadline. Version 0.3.0-beta.7 was released 8 August 2026; the previous 0.2.15 line is deprecated and receives only critical fixes, and no date is promised for 0.3 stable.",
+          "value": "Standing software with no application deadline. Releases are now marked stable: CompozyOS 0.7.8 was released on 22 November 2026.",
           "url": "https://github.com/compozy/compozy/releases",
-          "checked": "2026-08-09"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "Local execution needs a supported machine, repository and compatible ACP agent/provider credentials. The OS account is the trust boundary and BackendLocal is not isolation; provider and extension traffic may leave the machine.",
           "url": "https://github.com/compozy/compozy/blob/main/SECURITY.md",
-          "checked": "2026-08-09"
+          "checked": "2026-11-28"
         }
       ],
       "track": "multi-agent-workspaces"
@@ -733,12 +739,12 @@
       "added": "2026-07-28",
       "costEvidence": {
         "url": "https://github.com/charmbracelet/crush/blob/main/LICENSE.md",
-        "checked": "2026-08-19"
+        "checked": "2026-11-28"
       },
       "links": {
         "repository": "https://github.com/charmbracelet/crush"
       },
-      "linksChecked": "2026-08-12",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-assisted-coding",
         "ai-agents"
@@ -750,10 +756,10 @@
       "inferenceLocation": "your-choice",
       "adoption": {
         "signal": "github-stars",
-        "value": 27515,
+        "value": 29218,
         "evidence": {
           "url": "https://github.com/charmbracelet/crush",
-          "checked": "2026-08-20"
+          "checked": "2026-11-28"
         }
       },
       "track": "terminal-coding-agents"
@@ -768,7 +774,7 @@
       "added": "2026-07-28",
       "costEvidence": {
         "url": "https://cursor.com/pricing",
-        "checked": "2026-07-28"
+        "checked": "2026-11-28"
       },
       "sharesDomainWith": [
         "/docs/tools/editors/cursor",
@@ -804,7 +810,7 @@
       "added": "2026-08-13",
       "costEvidence": {
         "url": "https://github.com/langchain-ai/deepagents/blob/main/LICENSE",
-        "checked": "2026-08-13"
+        "checked": "2026-11-28"
       },
       "openness": "open-source",
       "license": "MIT",
@@ -816,7 +822,7 @@
         "documentation": "https://docs.langchain.com/deepagents-code",
         "repository": "https://github.com/langchain-ai/deepagents"
       },
-      "linksChecked": "2026-08-13",
+      "linksChecked": "2026-11-28",
       "sharesDomainWith": [
         "map-only:langchain",
         "map-only:langchain-docs",
@@ -831,51 +837,51 @@
           "kind": "eligibility",
           "value": "Anyone may install the MIT CLI. Useful runs need a tool-calling model: a hosted API key or a local runtime such as Ollama, vLLM or llama.cpp.",
           "url": "https://docs.langchain.com/deepagents-code",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
           "value": "Install with curl -LsSf https://langch.in/dcode | bash, then run dcode. The parent Deep Agents library instead installs with uv add deepagents and is not required for the CLI.",
           "url": "https://docs.langchain.com/deepagents-code",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
           "value": "The CLI edits files, runs shell commands, keeps memory across sessions, loads skills and MCP servers, can spawn subagents, and can require approval before sensitive tools run. Remote sandboxes are documented as an option.",
           "url": "https://docs.langchain.com/deepagents-code",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "Hosted providers keep their own prices and regions. Optional LangSmith tracing and deployment follow separate account and plan terms.",
           "url": "https://github.com/langchain-ai/deepagents",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
           "value": "MIT covers the software. The README says the agent can do anything its tools allow; boundaries belong at the sandbox, not in the model. Prompts go to the selected provider.",
           "url": "https://github.com/langchain-ai/deepagents",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "deadline",
           "value": "Standing software with no enrollment deadline. Installer URLs, skills and sandbox backends can change independently.",
           "url": "https://docs.langchain.com/deepagents-code",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "region",
           "value": "The client runs locally unless you enable a remote sandbox. Prompts go wherever the selected model processes them. No residence gate is published for the CLI itself.",
           "url": "https://docs.langchain.com/deepagents-code",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         }
       ],
       "adoption": {
         "signal": "github-stars",
-        "value": 27990,
+        "value": 31643,
         "evidence": {
           "url": "https://github.com/langchain-ai/deepagents",
-          "checked": "2026-08-20"
+          "checked": "2026-11-28"
         }
       },
       "track": "terminal-coding-agents"
@@ -1030,27 +1036,27 @@
           "kind": "prerequisite",
           "value": "The client needs an xAI-supported account and network access to hosted models.",
           "url": "https://docs.x.ai/build/overview",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
           "value": "Agent commands and file edits run with user-granted local permissions and require review.",
           "url": "https://docs.x.ai/build/overview",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
-          "value": "The client supports interactive terminal, headless and Agent Client Protocol workflows.",
-          "url": "https://x.ai/cli",
-          "checked": "2026-08-12"
+          "value": "The client runs as an interactive terminal UI, headlessly in scripts or bots, or through the Agent Client Protocol in other apps.",
+          "url": "https://docs.x.ai/build/overview",
+          "checked": "2026-11-28"
         }
       ],
       "adoption": {
         "signal": "github-stars",
-        "value": 25748,
+        "value": 27877,
         "evidence": {
           "url": "https://github.com/xai-org/grok-build",
-          "checked": "2026-08-20"
+          "checked": "2026-11-28"
         }
       },
       "track": "terminal-coding-agents"
@@ -1199,7 +1205,7 @@
       "added": "2026-08-13",
       "costEvidence": {
         "url": "https://github.com/MoonshotAI/kimi-code/blob/main/LICENSE",
-        "checked": "2026-08-13"
+        "checked": "2026-11-28"
       },
       "openness": "open-source",
       "license": "MIT",
@@ -1213,7 +1219,7 @@
         "security": "https://github.com/MoonshotAI/kimi-code/blob/main/SECURITY.md",
         "pricing": "https://www.kimi.ai/help/membership/membership-pricing"
       },
-      "linksChecked": "2026-10-22",
+      "linksChecked": "2026-11-28",
       "sharesDomainWith": [
         "map-only:kimi"
       ],
@@ -1226,43 +1232,43 @@
           "kind": "eligibility",
           "value": "Anyone may install the MIT CLI. Moonshot-hosted runs need a Kimi membership OAuth login or a Moonshot Open Platform API key. The README also allows other compatible providers.",
           "url": "https://github.com/MoonshotAI/kimi-code",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
           "value": "macOS and Linux use the official install.sh from code.kimi.com; Windows uses install.ps1 and needs Git for Windows. First launch requires /login inside the CLI. No Node.js is required for the binary install.",
           "url": "https://github.com/MoonshotAI/kimi-code",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
           "value": "The CLI reads and edits a local repo, runs shell commands, fetches pages, talks MCP, dispatches coder/explore/plan subagents, and can be driven from ACP clients such as Zed or JetBrains.",
           "url": "https://github.com/MoonshotAI/kimi-code",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "Moonshot-hosted Kimi Code needs a paid Kimi membership: Plus $19/mo through Ultra $199/mo on the new international plans. New plans have a rolling 5-hour Kimi Code limit and no weekly limit; legacy Moderato to Vivace plans keep both. Other providers keep their own prices.",
           "url": "https://www.kimi.ai/help/membership/membership-pricing",
-          "checked": "2026-10-22"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
           "value": "MIT covers the CLI only. Prompts and repository context go to the selected model. The older kimi-cli project is being wound down in favour of this binary.",
           "url": "https://github.com/MoonshotAI/kimi-code/blob/main/LICENSE",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "deadline",
           "value": "Standing software with no enrollment deadline. Membership prices, Kimi Code credit multipliers and the predecessor wind-down can change independently.",
           "url": "https://github.com/MoonshotAI/kimi-code",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "region",
           "value": "The client runs locally. Prompts go wherever the selected Moonshot or third-party provider processes them. No residence gate is published for the CLI itself.",
           "url": "https://github.com/MoonshotAI/kimi-code",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         }
       ],
       "track": "terminal-coding-agents",
@@ -1352,7 +1358,7 @@
       "added": "2026-08-16",
       "costEvidence": {
         "url": "https://github.com/SWE-agent/mini-swe-agent/blob/main/LICENSE.md",
-        "checked": "2026-08-16"
+        "checked": "2026-11-28"
       },
       "lifecycle": "open",
       "openness": "open-source",
@@ -1363,7 +1369,7 @@
         "documentation": "https://mini-swe-agent.com/latest/quickstart/",
         "repository": "https://github.com/SWE-agent/mini-swe-agent"
       },
-      "linksChecked": "2026-08-16",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-assisted-coding",
         "ai-agents",
@@ -1374,31 +1380,31 @@
           "kind": "eligibility",
           "value": "The MIT-licensed package is public on PyPI with no account or application. The user supplies model access; the docs say it works with all models via litellm, openrouter, portkey and more.",
           "url": "https://mini-swe-agent.com/latest/",
-          "checked": "2026-08-16"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
           "value": "Install with pip, pipx or uvx, run `mini`, and complete the first-run model wizard, or run `mini-extra config setup` if it is missed. The provider must be named inside the model string.",
           "url": "https://mini-swe-agent.com/latest/quickstart/",
-          "checked": "2026-08-16"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
           "value": "Bash is the only tool and each action runs in its own subprocess with a linear message history, which the project presents as a hackable base for research and benchmarking; the docs report over 74% on SWE-bench verified.",
           "url": "https://mini-swe-agent.com/latest/",
-          "checked": "2026-08-16"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "Users supply Python, a checkout of the repository the agent will change, and either a provider budget or a local OpenAI-compatible endpoint reachable through litellm.",
           "url": "https://mini-swe-agent.com/latest/quickstart/",
-          "checked": "2026-08-16"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
           "value": "The local environment executes the agent's commands directly on your machine. The docs list Docker, Podman, Singularity, Apptainer and Bubblewrap environments, which are the safer choice for untrusted tasks.",
           "url": "https://mini-swe-agent.com/latest/",
-          "checked": "2026-08-16"
+          "checked": "2026-11-28"
         }
       ],
       "track": "research-and-reference-agents"
@@ -1413,7 +1419,7 @@
       "added": "2026-07-28",
       "costEvidence": {
         "url": "https://github.com/mistralai/mistral-vibe",
-        "checked": "2026-08-12"
+        "checked": "2026-11-28"
       },
       "links": {
         "documentation": "https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli",
@@ -1421,7 +1427,7 @@
         "changelog": "https://github.com/mistralai/mistral-vibe/releases",
         "privacy": "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models"
       },
-      "linksChecked": "2026-08-12",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-agents",
         "ai-assisted-coding",
@@ -1445,19 +1451,19 @@
           "kind": "prerequisite",
           "value": "Python 3.12+ is needed for manual install; hosted providers require sign-in or an API key.",
           "url": "https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
           "value": "The CLI supports interactive and scripted agents, approvals, skills, MCP and resumable sessions.",
           "url": "https://docs.mistral.ai/vibe/code/cli/work-with-cli",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
           "value": "Users must review edits and commands and secure local credentials, logs and trusted-folder configuration.",
           "url": "https://docs.mistral.ai/vibe/code/cli/work-with-cli",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         }
       ],
       "track": "terminal-coding-agents"
@@ -1651,7 +1657,7 @@
       "added": "2026-08-13",
       "costEvidence": {
         "url": "https://github.com/earendil-works/pi/blob/main/LICENSE",
-        "checked": "2026-08-13"
+        "checked": "2026-11-28"
       },
       "openness": "open-source",
       "license": "MIT",
@@ -1675,51 +1681,51 @@
           "kind": "eligibility",
           "value": "Anyone may install the MIT-licensed CLI. Useful runs need a supported Node or release binary plus credentials for at least one listed model provider, or a local Ollama model.",
           "url": "https://pi.dev/",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
-          "value": "Install @earendil-works/pi-coding-agent from npm with ignore-scripts, or build from the GitHub source archive. No product account is required.",
+          "value": "Install with the official pi.dev script, which pins dependencies and updates with pi update, or with npm using --ignore-scripts (Node.js 22.19 or newer); Nix builds from source. No product account is required.",
           "url": "https://github.com/earendil-works/pi",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
           "value": "The CLI provides interactive, print, RPC and SDK modes, session trees, compaction, skills, prompt templates and TypeScript extensions. Model access is whatever you configure.",
           "url": "https://pi.dev/",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "Hosted providers keep their own prices, rate limits, regions and terms. Pi documents no built-in permission system; default runs use the launching user's filesystem and network rights.",
           "url": "https://github.com/earendil-works/pi",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
           "value": "MIT covers the harness only. Prompts, code and tool output go to the selected model and any installed packages. New issues from new contributors are auto-closed until maintainers review them.",
           "url": "https://github.com/earendil-works/pi/blob/main/CONTRIBUTING.md",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "deadline",
           "value": "Standing software with no enrollment deadline. Package names, providers and extension APIs can change independently of any cohort calendar.",
           "url": "https://github.com/earendil-works/pi",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         },
         {
           "kind": "region",
           "value": "The client runs locally. Prompts and context go wherever the selected model, OAuth provider or installed package processes them. No residence gate is published for the CLI itself.",
           "url": "https://pi.dev/",
-          "checked": "2026-08-13"
+          "checked": "2026-11-28"
         }
       ],
       "adoption": {
         "signal": "github-stars",
-        "value": 94153,
+        "value": 124240,
         "evidence": {
           "url": "https://github.com/earendil-works/pi",
-          "checked": "2026-08-20"
+          "checked": "2026-11-28"
         }
       },
       "track": "terminal-coding-agents"
@@ -1995,7 +2001,7 @@
       "added": "2026-08-08",
       "costEvidence": {
         "url": "https://t3.codes/",
-        "checked": "2026-08-08"
+        "checked": "2026-11-28"
       },
       "links": {
         "documentation": "https://github.com/pingdotgg/t3code/tree/main/docs",
@@ -2015,43 +2021,43 @@
           "kind": "eligibility",
           "value": "T3 Code itself is free and open source. Use requires at least one supported coding agent already installed and authenticated on the user's computer.",
           "url": "https://t3.codes/",
-          "checked": "2026-08-08"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
-          "value": "One surface can orchestrate Claude Code, Codex, OpenCode, Cursor, and Grok, switch harnesses during a thread, and expose locally running agents through desktop, web, and mobile clients.",
+          "value": "One surface orchestrates Claude Code, Codex, Antigravity, OpenCode, Cursor and Grok with the subscriptions you already have, switches models mid-thread, and reaches agents on your machine from desktop, web and mobile clients.",
           "url": "https://t3.codes/",
-          "checked": "2026-08-08"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
-          "value": "Run the local web app with npx, download a desktop release, or use the documented winget, Homebrew, and Arch Linux package routes.",
+          "value": "Download the desktop app for macOS, Windows or Linux, or install it with Homebrew, winget, Scoop, Arch Linux, Nix or a .deb; a script installs the t3 command, and npx t3@latest runs it once without installing.",
           "url": "https://github.com/pingdotgg/t3code",
-          "checked": "2026-08-08"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
-          "value": "The npx route requires a supported Node.js version. Every route requires at least one supported provider CLI and its own authenticated account or subscription.",
+          "value": "Every route needs at least one supported coding agent installed and signed in on that machine, with that agent's own account or subscription; T3 Code does not resell tokens.",
           "url": "https://github.com/pingdotgg/t3code",
-          "checked": "2026-08-08"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
-          "value": "The project describes itself as very early, warns users to expect bugs, and says it is mostly not accepting contributions beyond possible small fixes.",
+          "value": "Maintainers say review capacity is limited: small, focused fixes are most likely to be merged and features need an approved discussion first. The MIT licence covers the code, not the T3 Code name or branding.",
           "url": "https://github.com/pingdotgg/t3code",
-          "checked": "2026-08-08"
+          "checked": "2026-11-28"
         },
         {
           "kind": "deadline",
-          "value": "Standing software with no application deadline. Release v0.0.32 was published on 7 August 2026; versions and supported providers can change.",
+          "value": "Standing software with no application deadline. Stable release v0.1.13 came out on 26 November 2026, with nightly builds between releases; versions and supported agents change often.",
           "url": "https://github.com/pingdotgg/t3code/releases",
-          "checked": "2026-08-08"
+          "checked": "2026-11-28"
         },
         {
           "kind": "region",
           "value": "The latest release publishes macOS, Windows, and Linux artifacts. Mobile companion availability follows the linked Apple and Google stores.",
           "url": "https://github.com/pingdotgg/t3code/releases",
-          "checked": "2026-08-08"
+          "checked": "2026-11-28"
         }
       ],
       "track": "multi-agent-workspaces"
@@ -2143,7 +2149,7 @@
       "added": "2026-07-28",
       "costEvidence": {
         "url": "https://www.warp.dev/pricing",
-        "checked": "2026-08-12"
+        "checked": "2026-11-28"
       },
       "links": {
         "pricing": "https://www.warp.dev/pricing",
@@ -2153,7 +2159,7 @@
         "status": "https://status.warp.dev/",
         "privacy": "https://www.warp.dev/privacy"
       },
-      "linksChecked": "2026-08-12",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-agents",
         "ai-assisted-coding"
@@ -2172,39 +2178,39 @@
           "kind": "eligibility",
           "value": "Install the desktop client; account and plan requirements depend on cloud synchronization, hosted AI and team features.",
           "url": "https://docs.warp.dev/",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
           "value": "Use the local terminal normally, invoke agents for code tasks, or configure a supported BYOK or custom OpenAI-compatible endpoint.",
           "url": "https://www.warp.dev/blog/bring-your-own-inference-to-warp",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
           "value": "The local terminal, blocks and shell commands remain available without consuming hosted AI credits.",
           "url": "https://docs.warp.dev/support-and-community/plans-and-billing/credits",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
-          "value": "Free hosted AI has bounded monthly usage; Build and Business use variable credits and can require top-ups.",
+          "value": "Free includes no hosted AI usage: buy pay-as-you-go usage or bring your own key. Build ($20 a month) and Max ($200) include that much agent usage at API rates; Business is $50 per user a month. Warp takes payment by credit card only.",
           "url": "https://www.warp.dev/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "BYOK requires external model access and provider billing; cloud agents use Warp-hosted compute and data processing.",
           "url": "https://www.warp.dev/blog/bring-your-own-inference-to-warp",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         }
       ],
       "adoption": {
         "signal": "github-stars",
-        "value": 64388,
+        "value": 66157,
         "evidence": {
           "url": "https://github.com/warpdotdev/warp",
-          "checked": "2026-08-20"
+          "checked": "2026-11-28"
         }
       },
       "track": "desktop-agent-environments"
@@ -2529,12 +2535,12 @@
       "id": "archon-coding-workflows",
       "name": "Archon",
       "homepage": "https://github.com/coleam00/Archon",
-      "summary": "MIT workflow engine for coding agents with YAML flows, approval gates, isolated worktrees, CLI and web UI, and 19 bundled workflows.",
+      "summary": "MIT workflow engine that runs coding agents through YAML workflows with approval gates, isolated worktrees, a CLI and web console, and a bundled SDLC pack.",
       "cost": "free",
       "added": "2026-08-08",
       "costEvidence": {
         "url": "https://github.com/coleam00/Archon",
-        "checked": "2026-08-08"
+        "checked": "2026-11-28"
       },
       "openness": "open-source",
       "license": "MIT",
@@ -2543,7 +2549,7 @@
         "repository": "https://github.com/coleam00/Archon",
         "community": "https://github.com/coleam00/Archon/discussions"
       },
-      "linksChecked": "2026-08-08",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-assisted-coding",
         "ai-agents",
@@ -2554,45 +2560,45 @@
           "kind": "eligibility",
           "value": "The MIT-licensed source, documentation and release downloads are public. Running workflows requires a supported local environment and separately configured coding-agent and model access.",
           "url": "https://github.com/coleam00/Archon",
-          "checked": "2026-08-08"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
-          "value": "Archon executes reusable YAML workflows that mix deterministic and AI nodes, loops, approval gates and artifacts. It ships 19 workflows and exposes a CLI, web interface and optional remote adapters.",
-          "url": "https://archon.diy/docs",
-          "checked": "2026-08-08"
+          "value": "Archon runs YAML workflows whose nodes can be agent prompts, bash commands, scripts, loops, waits for a person or child workflows. A bundled SDLC pack takes an issue to a merged pull request; runs use a CLI, web console or Slack, Telegram, GitHub or Discord.",
+          "url": "https://github.com/coleam00/Archon",
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
           "value": "Install a published binary or clone the repository, complete setup, choose or author a YAML workflow, then run it through the CLI or web interface with a supported coding agent.",
           "url": "https://archon.diy/docs",
-          "checked": "2026-08-08"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
-          "value": "Full source setup documents Bun, GitHub CLI and a compatible agent client such as Claude Code, Codex or Pi. Provider credentials, repositories and any deployment services remain separately governed.",
+          "value": "Install Claude Code and sign in, or install Codex (Pi is also supported), then install Archon and run archon setup. Source, Docker and server installs are in the installation guide; provider accounts, repositories and chat or forge services stay separately governed.",
           "url": "https://github.com/coleam00/Archon",
-          "checked": "2026-08-08"
+          "checked": "2026-11-28"
         },
         {
           "kind": "deadline",
-          "value": "Standing open-source project with no application deadline; the repository was active on 7 August 2026. Releases, bundled workflows and integrations can change independently.",
-          "url": "https://github.com/coleam00/Archon",
-          "checked": "2026-08-08"
+          "value": "Standing open-source project with no application deadline; releases continue (v0.16.1 on 27 November 2026). Workflow packs, plugins and integrations can change independently.",
+          "url": "https://github.com/coleam00/Archon/releases/tag/v0.16.1",
+          "checked": "2026-11-28"
         },
         {
           "kind": "region",
           "value": "Documentation is in English and the project is self-hosted. Supported operating systems, agent availability, provider access and remote-channel services can vary by location and environment.",
           "url": "https://archon.diy/docs",
-          "checked": "2026-08-08"
+          "checked": "2026-11-28"
         }
       ],
       "adoption": {
         "signal": "github-stars",
-        "value": 23235,
+        "value": 24019,
         "evidence": {
           "url": "https://github.com/coleam00/Archon",
-          "checked": "2026-08-20"
+          "checked": "2026-11-28"
         }
       },
       "track": "multi-agent-workspaces"
@@ -3395,6 +3401,65 @@
         }
       ],
       "track": "agent-skills-and-plugins"
+    },
+    {
+      "kind": "map-only",
+      "id": "plannotator",
+      "name": "Plannotator",
+      "homepage": "https://plannotator.ai/",
+      "summary": "Free local app that opens a coding agent's plan or diff in your browser, lets you annotate it, and sends the comments back to the same agent session.",
+      "cost": "free",
+      "added": "2026-11-28",
+      "costEvidence": {
+        "url": "https://plannotator.ai/",
+        "checked": "2026-11-28"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0 OR MIT",
+      "deployment": "local",
+      "links": {
+        "documentation": "https://docs.plannotator.ai/",
+        "repository": "https://github.com/backnotprop/plannotator",
+        "changelog": "https://github.com/backnotprop/plannotator/releases"
+      },
+      "linksChecked": "2026-11-28",
+      "topics": [
+        "ai-assisted-coding",
+        "software-engineering-practice"
+      ],
+      "skills": [
+        "plan-before-you-build",
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "When the agent proposes a plan or finishes work, a local page opens where you mark up the plan, a document or the diff, including GitHub or GitLab pull requests, and your feedback goes back to the agent to act on.",
+          "url": "https://github.com/backnotprop/plannotator",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "application",
+          "value": "Run curl -fsSL https://plannotator.ai/install.sh | bash (a PowerShell installer covers Windows). It installs the plannotator binary and adds hooks, skills and slash commands to the agents it finds; Claude Code and Copilot CLI also add its plugin.",
+          "url": "https://github.com/backnotprop/plannotator",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Works with Claude Code, Codex, Copilot CLI, Gemini CLI, OpenCode, Kiro, Droid, Amp, DeepSeek Harness and Pi. Depth varies: Droid gets commands only, and Codex hooks on native Windows need manual setup.",
+          "url": "https://github.com/backnotprop/plannotator",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "commitment",
+          "value": "Review data stays on your machine by default, with no usage telemetry. Anyone holding a full share link can read it; larger shares are encrypted and expire after 7 days, and PLANNOTATOR_SHARE=disabled turns sharing off.",
+          "url": "https://plannotator.ai/",
+          "checked": "2026-11-28"
+        }
+      ],
+      "track": "agent-skills-and-plugins",
+      "madeBy": "individual"
     }
   ],
   "overview": [

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-baz",
+  "title": "Baz: Pro is $30 per active developer with 50 reviews, then $1 each; agents billed in dollars",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the pricing, enterprise, home and privacy pages today. Pricing changed on 3 November 2026 (from each customer's next billing cycle): Pro is \"Free for 14 days, then $30 per active developer per month\", includes 50 code reviews per developer each month and charges $1 per review after that, with custom reviewers, the Verification Agent, integrations and dashboards. Agent work is no longer described as Engineering Work Credits and Spec Reviewer is no longer listed: Fixer, Advanced Security, AI SRE and Skill Maintainer are billed by usage, shown in dollars. So the benefit and commitment facts change; cost stays paid. The enterprise page still offers SaaS, SaaS with Private Mode, or self-hosting in your own cloud with your own model provider through a demo, so the prerequisite fact holds. The home page still describes review of plans, pull requests, security and merge readiness (the summary holds); the privacy policy answered unchanged.",
+  "tasks": ["stale-evidence:baz"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "baz",
+      "kind": "benefit",
+      "expect": "Pro includes standard AI code review and custom reviewers for each active developer seat.",
+      "value": "Pro costs $30 per active developer a month after a 14-day free trial and includes 50 code reviews per developer each month, then $1 per review, plus custom reviewers, the Verification Agent, integrations and dashboards.",
+      "evidence": {
+        "url": "https://baz.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Pro includes 50 reviews per developer each month, then $1 per review."
+      },
+      "reason": "Pricing changed on 3 November 2026 to a 50-review monthly allowance per developer with a $1 overage per review."
+    },
+    {
+      "op": "fact",
+      "id": "baz",
+      "kind": "commitment",
+      "expect": "Fixer, Advanced Security, Spec Reviewer and AI SRE consume metered Engineering Work Credits with configurable limits.",
+      "value": "The Fixer, Advanced Security, AI SRE and Skill Maintainer agents are billed by usage on top of the seat price, shown in dollars in Account Settings.",
+      "evidence": {
+        "url": "https://baz.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Fixer, Advanced Security, AI SRE, and Skill Maintainer are billed by usage, shown in dollars in Account Settings."
+      },
+      "reason": "The pricing page no longer mentions Engineering Work Credits or Spec Reviewer; agent usage is billed in dollars."
+    },
+    {
+      "op": "verify",
+      "id": "baz",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://baz.ai/pricing",
+        "https://baz.ai/enterprise",
+        "https://baz.ai/",
+        "https://baz.ai/privacy"
+      ],
+      "quotes": [
+        {"url": "https://baz.ai/pricing", "quote": "Free for 14 days, then $30 per active developer per month."},
+        {"url": "https://baz.ai/enterprise", "quote": "Run Baz as SaaS, add Private Mode to keep your repositories in your network, or self-host the platform in your own cloud."},
+        {"url": "https://baz.ai/", "quote": "Review plans, pull requests, security, and merge readiness with AI agents that understand your entire codebase, verified from the commit objects up."},
+        {"url": "https://baz.ai/privacy", "quote": "Please read this Privacy Policy carefully, so you can fully understand our practices in relation to personal information."}
+      ]
+    }
+  ]
+}

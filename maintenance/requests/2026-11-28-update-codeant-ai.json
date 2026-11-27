@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-codeant-ai",
+  "title": "CodeAnt AI: per-module prices, trial terms no longer published",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read CodeAnt AI's pricing page, homepage, docs home, CLI review docs, terms and privacy policy on 2026-11-28. The pricing page is now a per-module price list: AI Code Review, Code Quality and Code Security are each $24 per developer a month billed annually ($40 for review plus security), Cloud Security is $299 per cloud account a month, pentests are one-time fees and Enterprise is a custom annual contract. It shows a 'Start free trial' button but no longer states the 14-day, 100-review trial, and it no longer advertises open-source or startup discounts. No free plan is listed, so the row moves from freemium to paid, the way other trial-only tools are recorded. The application, CLI-review and embargo facts still hold. For a person: confirm the cost change.",
+  "tasks": ["stale-evidence:codeant-ai"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "codeant-ai",
+      "set": {"cost": "paid"},
+      "expect": {"cost": "freemium"},
+      "evidence": {
+        "url": "https://codeant.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Prices in USD. Subscriptions billed annually upfront, or monthly at the monthly price."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "codeant-ai",
+      "kind": "eligibility",
+      "expect": "The trial is available to new accounts; open-source and startup discounts are advertised, but public pages do not define durable eligibility or approval terms.",
+      "value": "The pricing page offers a free trial but publishes no trial length or limits, and it no longer advertises open-source or startup discounts; durable eligibility terms are not published.",
+      "evidence": {
+        "url": "https://codeant.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Catch bugs before others do. Book a demo Start free trial"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "codeant-ai",
+      "kind": "benefit",
+      "expect": "The 14-day trial includes 100 PR reviews and premium features; paid plans add unlimited reviews or separately scoped security, quality and pentest capabilities.",
+      "value": "AI Code Review gives line-by-line pull-request reviews and summaries on GitHub, GitLab, Bitbucket and Azure DevOps; Code Quality and Code Security add quality gates, coverage, SAST, SCA, secrets and IaC checks as separate paid modules.",
+      "evidence": {
+        "url": "https://codeant.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "AI Code Review: line-by-line review on every pull request per developer per month $24"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "codeant-ai",
+      "kind": "commitment",
+      "expect": "Premium AI code review is advertised at US$24 per user monthly; enterprise terms, on-premise controls, pentest unlocks and other product pricing are separate.",
+      "value": "AI Code Review, Code Quality and Code Security are each US$24 per developer a month billed annually (review plus security $40); Cloud Security is $299 per cloud account a month, pentests are one-time fees and Enterprise is a custom annual contract.",
+      "evidence": {
+        "url": "https://codeant.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "AI Code Review and Code Security on the same seat, $8 less than buying both."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "codeant-ai",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://codeant.ai/pricing",
+        "https://docs.codeant.ai/",
+        "https://docs.codeant.ai/cli/review",
+        "https://www.codeant.ai/terms-and-conditions",
+        "https://www.codeant.ai/privacy-policy"
+      ],
+      "quotes": [
+        {"url": "https://codeant.ai/pricing", "quote": "Subscriptions billed annually upfront, or monthly at the monthly price."},
+        {"url": "https://docs.codeant.ai/", "quote": "AI agents that review every pull request and continuously secure your code, cloud, and runtime."},
+        {"url": "https://docs.codeant.ai/cli/review", "quote": "Can use tools to read other files, search the codebase, and explore directory structures"},
+        {"url": "https://www.codeant.ai/terms-and-conditions", "quote": "Customer shall not access or use the Services in any embargoed jurisdiction or permit access by any sanctioned person."},
+        {"url": "https://www.codeant.ai/privacy-policy", "quote": "we collect only what we need, never train AI models on your data, and delete what we no longer need."}
+      ]
+    }
+  ]
+}

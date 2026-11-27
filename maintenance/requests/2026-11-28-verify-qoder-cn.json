@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-qoder-cn",
+  "title": "Qoder CN: two-week Pro trial, free edition and China-hosted models unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the three pages the row cites today. The Lingma page at lingma.aliyun.com is still live and still offers free use for individuals (个人免费使用) with inline code generation, development Q&A, error diagnosis and repair, and a coding agent that runs terminal commands, so the free-tier cost and the benefit fact hold. The qoder.com.cn FAQ still gives new users a two-week free trial of the Pro edition, then drops the account to the free edition unless you pay, with usage metered in Credits. The English docs still say the series was renamed from Tongyi Lingma on 20 May 2026, list Qoder CN IDE, the JetBrains plug-in and Qoder CN CLI as the coding tools, and say it runs on GLM, DeepSeek, Kimi and MiniMax with the whole stack deployed in China. The series now also includes a Qoder CN desktop workspace, QoderWake CN and Cloud Agents CN; the summary's three coding tools remain accurate.",
+  "tasks": ["stale-evidence:qoder-cn"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "qoder-cn",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://lingma.aliyun.com/",
+        "https://qoder.com.cn/",
+        "https://docs.qoder.cn/en/product-overview/introduction-of-qodercn"
+      ],
+      "quotes": [
+        {"url": "https://lingma.aliyun.com/", "quote": "灵动指间，快码加编，你的智能编码助手 企业免费开通 个人免费使用"},
+        {"url": "https://qoder.com.cn/", "quote": "新用户可免费试用两周的专业版，尽享所有专业版功能。"},
+        {"url": "https://docs.qoder.cn/en/product-overview/introduction-of-qodercn", "quote": "The Qoder CN Series was formerly known as AI Coding Assistant Tongyi Lingma (Lingma) and was officially renamed on May 20, 2026."}
+      ]
+    }
+  ]
+}

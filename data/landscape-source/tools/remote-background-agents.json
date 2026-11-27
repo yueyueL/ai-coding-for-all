@@ -87,7 +87,7 @@
       "added": "2026-07-28",
       "costEvidence": {
         "url": "https://www.augmentcode.com/pricing",
-        "checked": "2026-09-07"
+        "checked": "2026-11-28"
       },
       "links": {
         "pricing": "https://www.augmentcode.com/pricing",
@@ -103,6 +103,7 @@
         "software-engineering-practice"
       ],
       "lifecycle": "open",
+      "lifecycleNote": "Augment Code has joined Harness. Cosmos, the CLI and the Standard, Business and Enterprise plans are still offered on augmentcode.com.",
       "openness": "proprietary",
       "deployment": "hosted",
       "inferenceLocation": "vendor-cloud",
@@ -116,25 +117,25 @@
           "kind": "eligibility",
           "value": "Self-serve access starts at the $20-a-month Standard workspace, with Business at $100 a month; both include up to 50 seats, and Enterprise is quoted for unlimited users.",
           "url": "https://www.augmentcode.com/pricing",
-          "checked": "2026-09-07"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
           "value": "Create a Cosmos workspace or contact sales, connect approved repositories and tools, then configure agents, CLI or pull-request review.",
           "url": "https://www.augmentcode.com/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
           "value": "Business includes $100 monthly usage pooled across the workspace plus standard compute and up to 50 concurrent sessions.",
           "url": "https://www.augmentcode.com/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
           "value": "Model inference is billed at the provider's public API list price plus a flat 40% fee on LLM usage, with no fee on compute; compute and top-ups are metered and top-ups expire after 12 months.",
           "url": "https://www.augmentcode.com/pricing",
-          "checked": "2026-09-07"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
@@ -291,12 +292,12 @@
       "id": "factory",
       "name": "Factory Droid",
       "homepage": "https://factory.ai/",
-      "summary": "Hosted and hybrid software-development agent available through desktop, CLI and SDK on paid individual and organization plans.",
-      "cost": "paid",
+      "summary": "Hosted and hybrid coding agent for desktop, CLI and SDK, with a free bring-your-own-inference plan and paid individual and organization plans.",
+      "cost": "freemium",
       "added": "2026-07-28",
       "costEvidence": {
         "url": "https://docs.factory.ai/pricing",
-        "checked": "2026-08-11"
+        "checked": "2026-11-28"
       },
       "openness": "proprietary",
       "deployment": "hybrid",
@@ -312,7 +313,7 @@
         "privacy": "https://factory.ai/privacy-policy",
         "status": "https://status.factory.ai/"
       },
-      "linksChecked": "2026-08-11",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-agents",
         "ai-assisted-coding"
@@ -324,39 +325,39 @@
       "facts": [
         {
           "kind": "eligibility",
-          "value": "Individuals can buy Pro, Plus or Max; team and enterprise access, governance and support are separately contracted.",
+          "value": "Individuals can use Free with their own inference or buy Pro, Plus or Max; team, business and enterprise access, governance and support are separately contracted.",
           "url": "https://docs.factory.ai/pricing",
-          "checked": "2026-08-11"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
           "value": "Install Droid for desktop or CLI, sign in, connect a repository and review its requested file, command and integration access.",
           "url": "https://docs.factory.ai/cli/getting-started/quickstart",
-          "checked": "2026-08-11"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
-          "value": "Paid plans provide rolling model usage; Plus adds managed Droid Computers, while Droid Core is a no-additional-cost fallback inside paid plans rather than an independent free plan.",
-          "url": "https://docs.factory.ai/pricing",
-          "checked": "2026-08-11"
+          "value": "Free costs $0 with your own inference (ChatGPT, GitHub Copilot, OpenRouter, Vercel AI Gateway or API keys). Pro is $20 a month with Factory-managed inference; Plus at $100 and Max at $200 a month give about 5x and 10x the usage of Pro.",
+          "url": "https://factory.ai/pricing",
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "Users supply repositories and remain responsible for changes, secrets, commands and integrations; model and telemetry flows depend on selected endpoints and settings.",
           "url": "https://docs.factory.ai/enterprise/privacy-and-data-flows",
-          "checked": "2026-08-11"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
           "value": "Extra Usage is prepaid with a ten-dollar minimum; Missions require it, while exact rolling token limits are not public.",
           "url": "https://docs.factory.ai/pricing",
-          "checked": "2026-08-11"
+          "checked": "2026-11-28"
         },
         {
           "kind": "region",
           "value": "Individual personal data is primarily processed in United States infrastructure; enterprise deployment and residency can be separately configured.",
           "url": "https://factory.ai/privacy-policy",
-          "checked": "2026-08-11"
+          "checked": "2026-11-28"
         }
       ],
       "track": "cloud-agent-workspaces"
@@ -385,8 +386,12 @@
         "ai-assisted-coding",
         "devops-deployment"
       ],
-      "lifecycle": "open",
-      "lifecycleNote": "Ona is part of OpenAI. Its pricing page now opens a contact-sales form, so no self-serve price is published there; ask sales before planning around a price.",
+      "lifecycle": "check",
+      "lifecycleNote": "Ona is part of OpenAI. New customer signup is closed: only existing customers and new members of existing organizations can use it, and Ona points new users to Codex. The pricing page opens a contact-sales form.",
+      "lifecycleEvidence": {
+        "url": "https://ona.com/docs/ona/getting-started",
+        "checked": "2026-11-28"
+      },
       "openness": "proprietary",
       "deployment": "hybrid",
       "inferenceLocation": "your-choice",
@@ -397,27 +402,27 @@
       "facts": [
         {
           "kind": "eligibility",
-          "value": "Self-serve organizations start on Core, which the pricing page lists from $20 a month with a monthly credit allocation that does not roll over; Enterprise is quoted separately. There is no free plan.",
-          "url": "https://ona.com/docs/ona/billing/overview",
-          "checked": "2026-09-07"
+          "value": "New customer signup is closed. Existing customers, and new members joining an existing organization, can keep using Ona; Ona points new users to Codex.",
+          "url": "https://ona.com/docs/ona/getting-started",
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
-          "value": "Create an organization, connect a repository, define a dev container or automation and start an interactive or background agent session.",
+          "value": "In an existing organization, create a project with Dev Containers and Automations, then start an interactive session or run background agents on a schedule, on pull request events or from your issue tracker.",
           "url": "https://ona.com/docs/ona/getting-started",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
-          "value": "Core supports up to 100 members, parallel environments, shared policies and agent work; Enterprise adds private VPC, audit controls, SSO, SLAs and dedicated support.",
+          "value": "Agents work in ephemeral, policy-enforced environments that connect to your repositories, tools and enterprise stack, and run in Ona's cloud or your own VPC.",
           "url": "https://ona.com/pricing/",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
-          "value": "Hosted environments process and store code, conversations and outputs. Customers manage repository rights, secrets and restricted data; inactive Core environments are auto-deleted after seven days.",
+          "value": "Ona copies and uses customer content, including in hosted environments, to run the service and does not currently use it to train its own AI models. Customers remain responsible for user access and for checking every output.",
           "url": "https://ona.com/legal/terms-of-service",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         }
       ],
       "track": "cloud-agent-workspaces"
@@ -428,11 +433,11 @@
       "name": "Tembo",
       "homepage": "https://www.tembo.io",
       "summary": "Hosted coding-agent platform that runs reviewable tasks across repositories and issue tools in isolated cloud environments.",
-      "cost": "freemium",
+      "cost": "paid",
       "added": "2026-07-31",
       "costEvidence": {
         "url": "https://www.tembo.io/pricing",
-        "checked": "2026-08-12"
+        "checked": "2026-11-28"
       },
       "links": {
         "documentation": "https://docs.tembo.io/",
@@ -440,7 +445,7 @@
         "privacy": "https://www.tembo.io/privacy",
         "security": "https://www.tembo.io/privacy/security"
       },
-      "linksChecked": "2026-08-12",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-agents",
         "ai-assisted-coding",
@@ -453,9 +458,9 @@
       "facts": [
         {
           "kind": "benefit",
-          "value": "Free plan includes 10 credits, up to three users, one repository and selected agents/models.",
+          "value": "Tembo offers a 7-day free trial of Max instead of a free plan. Pro costs $60 a month with $90 of usage for up to 5 users, and Max $200 a month with $400 of usage for up to 10; overage is billed.",
           "url": "https://www.tembo.io/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         }
       ],
       "track": "issue-to-pr-agents"
@@ -654,13 +659,13 @@
       "added": "2026-07-31",
       "costEvidence": {
         "url": "https://www.ellipsis.dev/pricing",
-        "checked": "2026-08-12"
+        "checked": "2026-11-28"
       },
       "links": {
         "documentation": "https://www.ellipsis.dev/docs",
         "pricing": "https://www.ellipsis.dev/pricing"
       },
-      "linksChecked": "2026-08-12",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-assisted-coding",
         "ai-agents"
@@ -677,19 +682,19 @@
           "kind": "benefit",
           "value": "Repository-defined agents can inspect, modify and test code in isolated task environments with configurable budgets.",
           "url": "https://www.ellipsis.dev/docs",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "Teams connect repositories and configure agent instructions, integrations and model access.",
           "url": "https://www.ellipsis.dev/docs",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
           "value": "Usage beyond introductory credit is metered across model tokens and execution resources.",
           "url": "https://www.ellipsis.dev/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         }
       ],
       "track": "issue-to-pr-agents"
@@ -704,7 +709,7 @@
       "added": "2026-07-31",
       "costEvidence": {
         "url": "https://cosine.sh/pricing",
-        "checked": "2026-08-12"
+        "checked": "2026-11-28"
       },
       "links": {
         "documentation": "https://docs.cosine.sh/",
@@ -725,19 +730,19 @@
           "kind": "benefit",
           "value": "Starter begins with four million monthly credits; higher plans increase included agent, model and cloud usage.",
           "url": "https://cosine.sh/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
           "value": "Credits cover agent work, model calls and cloud execution, and exhausted plans require paid top-ups.",
           "url": "https://cosine.sh/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "Use requires a paid account; private or air-gapped deployment is scoped separately with sales.",
           "url": "https://cosine.sh/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         }
       ],
       "track": "cloud-agent-workspaces"
@@ -752,7 +757,7 @@
       "added": "2026-07-31",
       "costEvidence": {
         "url": "https://www.atlassian.com/software/rovo-dev/pricing",
-        "checked": "2026-08-10"
+        "checked": "2026-11-28"
       },
       "sharesDomainWith": "map-only:atlassian-for-startups",
       "openness": "proprietary",
@@ -762,7 +767,7 @@
       "lifecycleNote": "Standalone Rovo Dev is transitioning into eligible Jira/TWC subscriptions. Current tools remain active; Code Reviewer changes billing on 2026-12-03, which is not the final product end-of-life date.",
       "lifecycleEvidence": {
         "url": "https://www.atlassian.com/licensing/rovo-dev",
-        "checked": "2026-11-02"
+        "checked": "2026-11-28"
       },
       "links": {
         "documentation": "https://support.atlassian.com/rovo/docs/work-with-rovo-dev-agents/",
@@ -770,7 +775,7 @@
         "privacy": "https://wac-cdn.atlassian.com/software/rovo/guides/admin-guide/rovo-data-usage-privacy",
         "community": "https://community.atlassian.com/learning"
       },
-      "linksChecked": "2026-08-10",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-assisted-coding",
         "ai-agents"
@@ -785,43 +790,43 @@
           "kind": "eligibility",
           "value": "The announced transition makes capabilities available with eligible Jira and Teamwork Collection subscriptions. Existing tools remain active while capability-specific migration dates are prepared.",
           "url": "https://www.atlassian.com/licensing/rovo-dev",
-          "checked": "2026-11-02"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
           "value": "Enable Rovo Dev for the site and connect supported Bitbucket Cloud or GitHub repositories with appropriate admin and repository permissions.",
           "url": "https://www.atlassian.com/software/rovo-dev",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
           "value": "Code Reviewer moves to Jira/TWC usage-based Rovo Credits on 2026-12-03. CLI migration and standalone IDE retirement schedules remain to be announced.",
           "url": "https://www.atlassian.com/licensing/rovo-dev",
-          "checked": "2026-11-02"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "Users supply repository access, local CLI/editor host, Atlassian configuration and review. Hosted inference uses Atlassian-selected third-party models.",
           "url": "https://wac-cdn.atlassian.com/software/rovo/guides/admin-guide/rovo-data-usage-privacy",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
           "value": "Review agent changes, permissions and connected data. OpenAI, Anthropic and other hosted providers are used; Atlassian says providers do not train on customer inputs/outputs.",
           "url": "https://wac-cdn.atlassian.com/software/rovo/guides/admin-guide/rovo-data-usage-privacy",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "deadline",
           "value": "Atlassian has not confirmed the final standalone product end-of-life date and says it will provide at least 60 days notice. Keep following the capability-specific transition FAQ.",
           "url": "https://www.atlassian.com/licensing/rovo-dev",
-          "checked": "2026-11-02"
+          "checked": "2026-11-28"
         },
         {
           "kind": "region",
           "value": "Cloud, repository-host and AI-model availability depend on Atlassian service, admin and legal terms; no universal country promise is encoded.",
           "url": "https://www.atlassian.com/legal/cloud-terms-of-service",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         }
       ],
       "track": "issue-to-pr-agents"

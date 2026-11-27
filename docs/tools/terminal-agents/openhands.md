@@ -6,7 +6,7 @@ level: advanced
 language: English (model-dependent prompts can use other languages)
 cost: free-tier
 cost_source: "https://www.openhands.dev/pricing"
-access: "Public source is MIT-licensed, free to self-host and needs no OpenHands account; the direct-host route requires Node.js 24+ and uv and gives agents access to the host filesystem. A Docker route is also documented. The pricing page lists Agent Canvas free to self-host, Teams at $500 a month for up to 10 users (30-day trial) and custom Enterprise; it no longer shows a hosted individual plan. OpenHands Cloud sign-in, model and infrastructure terms are separate."
+access: "Public source is MIT-licensed, free to self-host and needs no OpenHands account; the direct-host route requires Node.js 24+ and uv and gives agents access to the host filesystem. A Docker route is also documented. The pricing page lists Agent Canvas free to self-host, Teams at $500 a month with 10 users included and extra seats at $50 a month each (30-day trial, capped at 5,000 sessions a month) and custom Enterprise; it no longer shows a hosted individual plan. OpenHands Cloud sign-in, model and infrastructure terms are separate."
 source: "https://github.com/OpenHands/OpenHands"
 tags: [advanced, free-tier, tools, ai-free-tier, interactive, by-product-company]
 maturity: experimental

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-tinker-research-grants",
+  "title": "Tinker Research Grants: applications are still reviewed on a rolling basis, with no closing date",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The announcement, re-read today, is unchanged: it still offers research grants \"starting at $5,000\" for research projects and open-source software that use Tinker, links the research-grant form and says \"We’re assessing applications on a rolling basis and will aim to respond within a week of your application.\" Thinking Machines Lab has posted no closing notice, and its later grant announcements (Interactivity Research Grants, 19 May 2026; Safety Research Grants, 24 August 2026) are separate calls, so the row stays open. Its deadline fact named the 29 October 2025 announcement date, which the freshness report reads as a passed deadline; the new text keeps only what the page says about timing. The verify re-dates the cost, access, benefit and application claims, which the same page still supports.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "tinker-research-grants",
+      "kind": "deadline",
+      "expect": "No closing date is published; the program was announced on 29 October 2025 and reviews applications on a rolling basis.",
+      "value": "No closing date is published; research-grant applications are assessed on a rolling basis.",
+      "evidence": {
+        "url": "https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/",
+        "checked": "2026-11-28",
+        "quote": "We’re assessing applications on a rolling basis and will aim to respond within a week of your application."
+      },
+      "reason": "The announcement date read as a passed deadline; the page gives no closing date and still reviews applications on a rolling basis."
+    },
+    {
+      "op": "verify",
+      "id": "tinker-research-grants",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/"
+      ],
+      "quotes": [
+        {
+          "url": "https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/",
+          "quote": "We provide grants starting at $5,000 to support research projects and open-source software that uses Tinker."
+        }
+      ]
+    }
+  ]
+}

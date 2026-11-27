@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-recurse-center",
+  "title": "Recurse Center: the on-time deadline for the next batch is still Sunday 13 December 2026",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The apply page, re-read today, still says \"Applications are always open, and batches begin every six weeks.\" and \"The deadline to apply on time for our next batch is Sunday, December 13th.\" It lists Winter 2, 2027 (4 January – 26 March) and Spring 1, 2027 (15 February – 7 May) as accepting applications, as the deadline fact says, and 13 December 2026 is a Sunday. Only the apply page, which the deadline fact cites, is re-dated.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "recurse-center",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.recurse.com/apply"
+      ],
+      "quotes": [
+        {
+          "url": "https://www.recurse.com/apply",
+          "quote": "The deadline to apply on time for our next batch is Sunday, December 13th."
+        }
+      ]
+    }
+  ]
+}

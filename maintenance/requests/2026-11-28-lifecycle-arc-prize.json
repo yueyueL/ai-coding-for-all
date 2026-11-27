@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-arc-prize",
+  "title": "ARC Prize: the 2026 competition has finished, results are due 4 December, and no later edition is announced",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The 2026 competition page, read today, says \"ARC Prize 2026 has finished.\" and \"Results will be announced December 4, 2026.\"; its key dates list \"November 2, 2026 - Submissions due\" and \"November 8, 2026 - Papers due\". The home page carries the same banner. No later competition or date is published; the page offers a sign-up \"to hear about future ARC Prize competitions\". The row had no lifecycle and a present-tense deadline fact (\"Code submissions close 2 November 2026\"), so it moves to check with a present-tense note, the deadline fact is re-tensed, and the summary says the season offered, not offers, its $2 million. The benefit, eligibility and application facts describe the 2026 rules and are left as they are.",
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "arc-prize",
+      "to": "check",
+      "note": "ARC Prize 2026 is closed: code submissions were due 2 November and papers 8 November 2026, and results will be announced on 4 December 2026. No later competition is announced; the site takes sign-ups for news of future ARC Prize competitions.",
+      "evidence": {
+        "url": "https://arcprize.org/competitions/2026",
+        "checked": "2026-11-28",
+        "quote": "ARC Prize 2026 has finished."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "arc-prize",
+      "kind": "deadline",
+      "expect": "Code submissions close 2 November 2026, papers close 8 November, and results are scheduled for 4 December. The second ARC-AGI-3 milestone closes 30 September.",
+      "value": "ARC Prize 2026 has finished: code submissions were due 2 November 2026 and papers 8 November 2026. Results are scheduled for 4 December 2026, and the site publishes no dates for a later competition.",
+      "evidence": {
+        "url": "https://arcprize.org/competitions/2026",
+        "checked": "2026-11-28",
+        "quote": "Results will be announced December 4, 2026."
+      },
+      "reason": "The submission and paper deadlines have passed and the page says the competition has finished."
+    },
+    {
+      "op": "update",
+      "id": "arc-prize",
+      "set": {
+        "summary": "ARC-AGI benchmark foundation whose 2026 Kaggle season offered $2 million across static, interactive-agent and paper tracks for reproducible open-source work."
+      },
+      "expect": {
+        "summary": "ARC-AGI benchmark foundation whose 2026 Kaggle season offers $2 million across static, interactive-agent and paper tracks for reproducible open-source work."
+      },
+      "evidence": {
+        "url": "https://arcprize.org/competitions/2026",
+        "checked": "2026-11-28",
+        "quote": "ARC Prize 2026 - now closed"
+      },
+      "reason": "The 2026 season has closed, so the summary describes it in the past tense."
+    }
+  ]
+}

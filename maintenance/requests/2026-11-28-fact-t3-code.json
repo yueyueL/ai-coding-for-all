@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-t3-code",
+  "title": "T3 Code: Antigravity added, new install routes, contribution policy and v0.1.13 release",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Every page the row cites was re-read today. t3.codes still says \"T3 Code is free, open source and fast\" and that you plug in agents you already pay for, so the free cost and the eligibility fact hold; it now lists Antigravity beside Claude Code, Codex, OpenCode, Cursor and Grok. The README now offers Homebrew, winget, Scoop, Arch Linux, Nix and .deb installs, a script for the t3 command and npx t3@latest to try it once, says T3 Code needs one agent installed and signed in, and no longer calls the project very early or mostly closed to contributions: it says review capacity is limited, small focused fixes are most likely to be merged and features need an approved discussion first (the MIT licence covers the code, not the T3 Code name or branding). The releases page now marks v0.1.13 (26 November 2026) as Latest, with nightly builds between releases, and its assets still cover macOS, Windows and Linux, with an Android beta.",
+  "tasks": ["stale-evidence:t3-code"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "t3-code",
+      "kind": "benefit",
+      "expect": "One surface can orchestrate Claude Code, Codex, OpenCode, Cursor, and Grok, switch harnesses during a thread, and expose locally running agents through desktop, web, and mobile clients.",
+      "value": "One surface orchestrates Claude Code, Codex, Antigravity, OpenCode, Cursor and Grok with the subscriptions you already have, switches models mid-thread, and reaches agents on your machine from desktop, web and mobile clients.",
+      "evidence": {
+        "url": "https://t3.codes/",
+        "checked": "2026-11-28",
+        "quote": "Orchestrate Claude Code, Codex, Antigravity, OpenCode, Cursor, and Grok from one surface."
+      },
+      "reason": "Antigravity is now a supported agent."
+    },
+    {
+      "op": "fact",
+      "id": "t3-code",
+      "kind": "application",
+      "expect": "Run the local web app with npx, download a desktop release, or use the documented winget, Homebrew, and Arch Linux package routes.",
+      "value": "Download the desktop app for macOS, Windows or Linux, or install it with Homebrew, winget, Scoop, Arch Linux, Nix or a .deb; a script installs the t3 command, and npx t3@latest runs it once without installing.",
+      "evidence": {
+        "url": "https://github.com/pingdotgg/t3code",
+        "checked": "2026-11-28",
+        "quote": "To try it once without an install, run npx t3@latest."
+      },
+      "reason": "The README now lists more package managers and an install script."
+    },
+    {
+      "op": "fact",
+      "id": "t3-code",
+      "kind": "prerequisite",
+      "expect": "The npx route requires a supported Node.js version. Every route requires at least one supported provider CLI and its own authenticated account or subscription.",
+      "value": "Every route needs at least one supported coding agent installed and signed in on that machine, with that agent's own account or subscription; T3 Code does not resell tokens.",
+      "evidence": {
+        "url": "https://github.com/pingdotgg/t3code",
+        "checked": "2026-11-28",
+        "quote": "T3 Code needs one agent that is installed and signed in."
+      },
+      "reason": "The README states the signed-in agent requirement and no longer gives a Node.js requirement."
+    },
+    {
+      "op": "fact",
+      "id": "t3-code",
+      "kind": "commitment",
+      "expect": "The project describes itself as very early, warns users to expect bugs, and says it is mostly not accepting contributions beyond possible small fixes.",
+      "value": "Maintainers say review capacity is limited: small, focused fixes are most likely to be merged and features need an approved discussion first. The MIT licence covers the code, not the T3 Code name or branding.",
+      "evidence": {
+        "url": "https://github.com/pingdotgg/t3code",
+        "checked": "2026-11-28",
+        "quote": "Small, focused fixes are the most likely to be merged."
+      },
+      "reason": "The README dropped the very-early warning and states a new contribution policy."
+    },
+    {
+      "op": "fact",
+      "id": "t3-code",
+      "kind": "deadline",
+      "expect": "Standing software with no application deadline. Release v0.0.32 was published on 7 August 2026; versions and supported providers can change.",
+      "value": "Standing software with no application deadline. Stable release v0.1.13 came out on 26 November 2026, with nightly builds between releases; versions and supported agents change often.",
+      "evidence": {
+        "url": "https://github.com/pingdotgg/t3code/releases",
+        "checked": "2026-11-28",
+        "quote": "T3 Code v0.1.13 Latest"
+      },
+      "reason": "v0.1.13 is now the latest stable release."
+    },
+    {
+      "op": "verify",
+      "id": "t3-code",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://t3.codes/",
+        "https://github.com/pingdotgg/t3code/releases"
+      ],
+      "quotes": [
+        {"url": "https://t3.codes/", "quote": "T3 Code is free, open source and fast."},
+        {"url": "https://github.com/pingdotgg/t3code/releases", "quote": "t3-0.1.13-darwin-arm64.tar.gz … t3-0.1.13-linux-x64.tar.gz"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-grok",
+  "title": "Grok: FAQ no longer mentions Companions; free start and X Subscription prices unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the three docs.x.ai pages today. The overview still says \"Grok is free to start\" with paid SuperGrok plans on one weekly allowance (freemium holds). The X Subscription pricing page (last updated 11 October 2026) still lists Free $0 (limited), Plus $8/mo ($80/yr), Premium $30/mo, Super $100/mo and Ultra $200/mo, says new self-serve customers choose these plans and that existing SuperGrok plans continue. The FAQ (last updated 13 November 2026) still backs the sign-in, linked-X, retention, Data Controls and 30-day restore facts, and still says to use grok.com in a standard Chrome/Chromium browser, but it no longer mentions Companions, so the application fact drops that sentence. x.ai/pricing (the row's pricing link) answered 403 from Cloudflare to both a plain fetch and a browser user agent, so it was not read and linksChecked stays as it is. The docs now call the maker SpaceXSI while still naming xAI accounts and the xAI Console; the summary's \"xAI\" is left for a person to judge.",
+  "tasks": ["stale-evidence:grok"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "grok",
+      "kind": "application",
+      "expect": "Consumer Grok runs at grok.com, which xAI says to open in a Chrome or Chromium browser, and in iOS and Android apps; xAI also provides Grok inside X.com and the X apps. Companions are only in the iOS app.",
+      "value": "Consumer Grok runs at grok.com, which the docs say to open in a standard Chrome or Chromium browser, and in the iOS and Android apps. SpaceXSI also provides Grok inside X.com and the X apps.",
+      "evidence": {
+        "url": "https://docs.x.ai/grok/faq",
+        "checked": "2026-11-28",
+        "quote": "Use grok.com in a standard Chrome/Chromium browser for the web app."
+      },
+      "reason": "The FAQ this fact cites no longer mentions Companions; the browser, app and Grok-in-X parts still hold."
+    },
+    {
+      "op": "verify",
+      "id": "grok",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.x.ai/grok/overview",
+        "https://docs.x.ai/grok/faq",
+        "https://docs.x.ai/x-subscription/pricing"
+      ],
+      "quotes": [
+        {"url": "https://docs.x.ai/grok/overview", "quote": "Grok is free to start."},
+        {"url": "https://docs.x.ai/grok/faq", "quote": "Deleted chats and files are removed from systems within standard retention windows unless we are required to retain them longer for legal, compliance, or safety purposes."},
+        {"url": "https://docs.x.ai/x-subscription/pricing", "quote": "New self-serve customers choose from The X Subscription plans."}
+      ]
+    }
+  ]
+}

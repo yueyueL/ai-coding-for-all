@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-gptel",
+  "title": "gptel: README's llama.cpp example now uses a different port",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the gptel GitHub repository, README and LICENSE on 2026-11-28. gptel is still a GPL-3.0 Emacs package with NonGNU ELPA and MELPA badges, still requires Transient 0.7.8 or higher, and its backend table still lists Ollama, Llama.cpp and GPT4All as running locally with no API key. Tool use for agentic capabilities and media attachments are still documented. One detail changed: the README's llama.cpp example now registers localhost:9931 ('llama.cpp defaults to 9931, llamafile to 8080'), so the application fact no longer names localhost:8000. The Ollama (11434) and GPT4All (4891) examples are unchanged.",
+  "tasks": ["stale-evidence:gptel"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "gptel",
+      "kind": "application",
+      "expect": "Install from NonGNU ELPA or MELPA, then register a backend, for example Ollama at localhost:11434, a llama.cpp OpenAI-compatible server on localhost:8000, or GPT4All on localhost:4891, and call gptel from any buffer.",
+      "value": "Install from NonGNU ELPA or MELPA, then register a backend, for example Ollama at localhost:11434, a llama.cpp OpenAI-compatible server (the README example uses localhost:9931), or GPT4All on localhost:4891, and call gptel from any buffer.",
+      "evidence": {
+        "url": "https://github.com/karthink/gptel/blob/master/README.org",
+        "checked": "2026-11-28",
+        "quote": "Server location (llama.cpp defaults to 9931, llamafile to 8080)"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "gptel",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/karthink/gptel",
+        "https://github.com/karthink/gptel/blob/master/LICENSE",
+        "https://github.com/karthink/gptel/blob/master/README.org"
+      ],
+      "quotes": [
+        {"url": "https://github.com/karthink/gptel", "quote": "gptel is a simple Large Language Model chat client for Emacs, with support for multiple models and backends."},
+        {"url": "https://github.com/karthink/gptel/blob/master/LICENSE", "quote": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"},
+        {"url": "https://github.com/karthink/gptel/blob/master/README.org", "quote": "Note: gptel requires Transient 0.7.8 or higher."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-builder-io",
+  "title": "Builder.io: products now named Builder Code and Builder Content; free credits and prices unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the row's pages today. Pricing still offers Free at $0 with 15 Agent credits a day and 60 a month, Pro at $24 and Team at $40 per user a month with 500 monthly credits, and Enterprise on request, so freemium and the eligibility fact hold. The products are now called Builder Code (Visual IDE) and Builder Content (Visual CMS); none of Builder's own pages read today mention Fusion or Publish, so the summary, the application fact and the benefit fact use the current names. The credits page still says one credit pool covers AI generation, hosting and Builder-managed databases, priced by tokens and model. Left for a person: the commitment fact. The AI-use guide still says self-serve paid plans can turn AI content training off, but the pricing page lists \"AI training opt-out\" only from the Team plan (Pro shows \"On\"), and the guide no longer mentions Privacy Mode, so the ai-use page is not verified here. The forum and privacy links answered.",
+  "tasks": ["stale-evidence:builder-io"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "builder-io",
+      "set": {"summary": "Visual development platform and headless CMS; its Builder Code assistant turns prompts, Figma designs and repositories into app code using metered credits."},
+      "expect": {"summary": "Visual development and headless CMS whose Fusion agent builds apps from prompts, designs and repositories using metered model access."},
+      "reason": "Builder's pages now name the code product Builder Code and no longer mention Fusion."
+    },
+    {
+      "op": "fact",
+      "id": "builder-io",
+      "kind": "application",
+      "expect": "Create a Space, connect or import a design or repository and use Fusion or Publish. Repository and deployment credentials remain separately authorized.",
+      "value": "Create a Space and choose Builder Code, which turns Figma designs into production-ready code, or Builder Content, a drag-and-drop visual editor for managing content. Repository and deployment credentials remain separately authorized.",
+      "evidence": {
+        "url": "https://www.builder.io/c/docs/developers",
+        "checked": "2026-11-28",
+        "quote": "Builder Code is your AI-powered assistant for turning design files into responsive, accessible code — fast."
+      },
+      "reason": "The developer docs now start with a choice between Builder Code and Builder Content."
+    },
+    {
+      "op": "fact",
+      "id": "builder-io",
+      "kind": "benefit",
+      "expect": "Fusion generates and edits application code while Publish provides visual CMS and delivery workflows. One credit pool covers AI generation, Builder hosting and managed databases; model choice and task complexity determine AI credit use.",
+      "value": "Builder Code generates and edits application code while Builder Content provides a visual CMS. One credit pool covers AI generation, Builder hosting and managed databases; model choice and task complexity determine AI credit use.",
+      "evidence": {
+        "url": "https://www.builder.io/c/docs/credits",
+        "checked": "2026-11-28",
+        "quote": "Credits are Builder's usage currency for everything that runs on the platform: AI generation, hosting and serving your published projects, and Builder-managed databases."
+      },
+      "reason": "Same credit facts, with the products' current names."
+    },
+    {
+      "op": "verify",
+      "id": "builder-io",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.builder.io/pricing",
+        "https://www.builder.io/c/docs/developers",
+        "https://www.builder.io/c/docs/credits",
+        "https://forum.builder.io/",
+        "https://www.builder.io/legal/privacy"
+      ],
+      "quotes": [
+        {"url": "https://www.builder.io/pricing", "quote": "On the Free plan, you get 15 Agent credits per day, with a total limit of 60 Agent credits per month."},
+        {"url": "https://www.builder.io/c/docs/developers", "quote": "Builder Code is your AI-powered assistant for turning design files into responsive, accessible code — fast."},
+        {"url": "https://www.builder.io/c/docs/credits", "quote": "Credits are Builder's usage currency for everything that runs on the platform: AI generation, hosting and serving your published projects, and Builder-managed databases."},
+        {"url": "https://forum.builder.io/", "quote": "Community for questions, help, and tips on using Builder.io"},
+        {"url": "https://www.builder.io/legal/privacy", "quote": "Builder provides an AI-powered visual development platform, including content management, application building, hosting and database features"}
+      ]
+    }
+  ]
+}

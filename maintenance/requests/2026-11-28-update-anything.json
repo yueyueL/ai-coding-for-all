@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-anything",
+  "title": "Anything: building now requires a paid plan; the free 3,000-credit allotment is gone",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The credits documentation, re-read today, now says \"Building an app requires a paid plan\" and lists Pro 20k at $19 a month billed annually or $24 billed monthly (20k credits), with Max plans from $199 a month billed annually ($239 monthly); the FAQ also says \"Building requires a paid plan\". The one-time 3,000-credit Free allotment the eligibility fact describes is no longer mentioned, so the cost becomes paid and the eligibility fact names the entry price. The pricing page still says \"Everything in Free, plus\" above the Pro features without describing a Free plan; a reviewer may want to check whether a non-building free account remains. The docs overview (describe an app and the agent builds it), the FAQ (download the full project from the Code tab) and the credits page (messages and AI integrations use credits) still support the application, benefit and commitment facts.",
+  "tasks": ["stale-evidence:anything"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "anything",
+      "set": {"cost": "paid"},
+      "expect": {"cost": "freemium"},
+      "evidence": {
+        "url": "https://www.anything.com/docs/account/credits",
+        "checked": "2026-11-28",
+        "quote": "Building an app requires a paid plan."
+      },
+      "reason": "The credits documentation says building an app requires a paid plan; no free credit allotment is described."
+    },
+    {
+      "op": "fact",
+      "id": "anything",
+      "kind": "eligibility",
+      "expect": "Create an Anything account; the Free plan currently provides a one-time 3,000-credit allotment rather than a recurring monthly allowance.",
+      "value": "Create an Anything account and choose a paid plan, since building an app requires one. Pro costs $19 a month billed annually or $24 billed monthly for 20,000 monthly credits; Max plans start at $199 a month billed annually.",
+      "evidence": {
+        "url": "https://www.anything.com/docs/account/credits",
+        "checked": "2026-11-28",
+        "quote": "Pro 20k - $19/mo (annual); $24/mo (monthly) - 20k credits"
+      },
+      "reason": "The free one-time allotment is gone; the credits page lists the paid plans."
+    },
+    {
+      "op": "verify",
+      "id": "anything",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.anything.com/docs/account/credits",
+        "https://www.anything.com/docs",
+        "https://www.anything.com/docs/faq"
+      ],
+      "quotes": [
+        {"url": "https://www.anything.com/docs/account/credits", "quote": "Credits power AI generations and integrations in Anything."},
+        {"url": "https://www.anything.com/docs", "quote": "Anything is an AI agent that builds mobile apps and web apps from a conversation."},
+        {"url": "https://www.anything.com/docs/faq", "quote": "Go to the Code tab and click Download to get the full project."}
+      ]
+    }
+  ]
+}

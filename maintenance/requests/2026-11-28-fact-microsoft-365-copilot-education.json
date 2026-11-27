@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-microsoft-365-copilot-education",
+  "title": "Microsoft 365 Copilot in Education: price now sourced to Microsoft's announcement; who can use Copilot Chat",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The Copilot in Education page, re-read today, still says \"Copilot Chat is available at no cost for users with a Microsoft 365 A1, A3, or A5 license\" and that Microsoft 365 Copilot \"is available as an add-on\", so the freemium cost holds. It no longer prints the $18 price (only \"discounted pricing for education customers\"), so the benefit fact now cites Microsoft's own October 2025 education blog post, which announced the academic add-on at $18 (USD) per user per month from December 2025. The same page now says Copilot Chat \"is currently available to faculty, staff, and higher education students aged 13 and older\"; the eligibility fact cited the Copilot FAQ, which was rewritten and no longer mentions students or ages, so it now quotes the product page. The FAQ's other facts (application, prerequisite, commitment, region; checked 2026-10-22) are not re-stamped here: most of their wording is no longer on the FAQ and needs a person's review.",
+  "tasks": ["stale-evidence:microsoft-365-copilot-education"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "microsoft-365-copilot-education",
+      "kind": "benefit",
+      "expect": "Copilot Chat is included on an A1, A3 or A5 school licence. The full Microsoft 365 Copilot is a paid academic add-on at $18 per user per month on top of that licence.",
+      "value": "Copilot Chat is included at no extra cost with a Microsoft 365 A1, A3 or A5 school licence. The full Microsoft 365 Copilot is a paid academic add-on, which Microsoft announced at $18 (USD) per user per month from December 2025.",
+      "evidence": {
+        "url": "https://www.microsoft.com/en-us/education/blog/2025/10/designing-microsoft-365-copilot-to-empower-educators-students-and-staff/",
+        "checked": "2026-11-28",
+        "quote": "We’re excited to introduce an academic offering for Microsoft 365 Copilot in education at $18 (USD) per user per month for educators, staff, and students ages 13 and older starting in December 2025."
+      },
+      "reason": "The product page no longer states the amount; Microsoft's own announcement does, with its date."
+    },
+    {
+      "op": "fact",
+      "id": "microsoft-365-copilot-education",
+      "kind": "eligibility",
+      "expect": "Students under 13 aren't eligible. For students 13 and older, admins must take extra deployment steps; the FAQ advises students and faculty to sign in with Microsoft Entra ID and says admin-center controls let admins validate the school type and apply age-group classifications.",
+      "value": "Copilot Chat is currently available to faculty, staff and higher education students aged 13 and older, signed in with a school or work account. A school admin must first enable Copilot for eligible students in the tenant.",
+      "evidence": {
+        "url": "https://www.microsoft.com/en-us/education/products/copilot-in-education",
+        "checked": "2026-11-28",
+        "quote": "It is currently available to faculty, staff, and higher education students aged 13 and older."
+      },
+      "reason": "The Copilot FAQ the fact cited no longer covers students or ages; the product page now states who can use Copilot Chat."
+    },
+    {
+      "op": "verify",
+      "id": "microsoft-365-copilot-education",
+      "checked": "2026-11-28",
+      "urls": ["https://www.microsoft.com/en-us/education/products/copilot-in-education"],
+      "quotes": [
+        {"url": "https://www.microsoft.com/en-us/education/products/copilot-in-education", "quote": "Copilot Chat is available at no cost for users with a Microsoft 365 A1, A3, or A5 license when signed in with their school or work account."}
+      ]
+    }
+  ]
+}
