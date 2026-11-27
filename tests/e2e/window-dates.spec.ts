@@ -295,11 +295,14 @@ test.describe('a cohort with a day says what the day is', () => {
     throw new Error(`${id} is not on the Landscape`);
   };
   const READER_DAY = '2026-11-12';
-  const AFTER_CTD_DAY = '2027-03-25';
+  // A day after the apply-by cohort below has closed on the reader's clock.
+  const AFTER_CLOSE_DAY = '2026-12-05';
   const COHORTS = [
     // [id, what its note says the day is, passed at build, server words, words on READER_DAY]
-    // Re-read 2026-11-18: Code the Dream's Summer 2027 round closes 21 March 2027.
-    ['code-the-dream', 'apply-by', false, 'Apply by 21 Mar 2027', 'Apply by 21 Mar 2027'],
+    // 2026-11-28: Code the Dream left this table: re-read that day, 21 March 2027
+    // is its Summer 2027 last day to apply, so its row is now a deadline, not a
+    // cohort. The NeurIPS Competition Track's workshops start on 11 December.
+    ['neurips-competition-track', 'starts', false, 'Starts 11 Dec 2026', 'Starts 11 Dec'],
     ['cyberport-ccmf-hong-kong-programme', 'apply-by', false, 'Apply by 1 Dec 2026', 'Apply by 1 Dec'],
     ['school-21-uzbekistan', 'starts', false, 'Starts 30 Nov 2026', 'Starts 30 Nov'],
   ] as const;
@@ -339,26 +342,26 @@ test.describe('a cohort with a day says what the day is', () => {
     }
     // Once a cohort's day passes on the reader's clock, its card says Closed,
     // the day, and what to do now.
-    await pinClock(page, AFTER_CTD_DAY);
-    await gotoHydrated(page, `landscape?q=${encodeURIComponent('Code the Dream')}`);
+    await pinClock(page, AFTER_CLOSE_DAY);
+    await gotoHydrated(page, `landscape?q=${encodeURIComponent('Cyberport')}`);
     await expect(page.getByRole('status').first()).toHaveText(/^[\d,]+ of [\d,]+ shown/, {timeout: 20_000});
-    const entry = page.locator('details[data-landscape-id="code-the-dream"]').first();
+    const entry = page.locator('details[data-landscape-id="cyberport-ccmf-hong-kong-programme"]').first();
     await entry.locator('> summary').scrollIntoViewIfNeeded();
     await entry.locator('> summary').click();
     await expect(entry).toHaveAttribute('open', '');
     await expect(entry.locator('[class*="cardLifecycle"]').first()).toContainText(
-      'Closed 21 Mar 2027 — check the official page for the next round.',
+      'Closed 1 Dec 2026 — check the official page for the next round.',
     );
   });
 
   test('on its shelf page the tile and the card say it too', async ({page}) => {
-    await pinClock(page, AFTER_CTD_DAY);
-    const {page: shelfPage} = rowOf('code-the-dream');
-    expect(shelfPage, 'Code the Dream has a shelf page').not.toBe('');
+    await pinClock(page, AFTER_CLOSE_DAY);
+    const {page: shelfPage} = rowOf('cyberport-ccmf-hong-kong-programme');
+    expect(shelfPage, 'Cyberport CCMF has a shelf page').not.toBe('');
     // Arriving at its card the way Closing soon and the Navigator link it.
-    await gotoHydrated(page, `${shelfPage}#shelf-entry-code-the-dream`);
-    await expect(tile(page, 'code-the-dream')).toHaveAttribute('aria-label', said('Closed 21 Mar 2027'));
-    const line = page.locator('details[data-landscape-id="code-the-dream"][open] [class*="lifecycle"]').first();
-    await expect(line).toContainText('Closed 21 Mar 2027 — check the official page for what’s open now.');
+    await gotoHydrated(page, `${shelfPage}#shelf-entry-cyberport-ccmf-hong-kong-programme`);
+    await expect(tile(page, 'cyberport-ccmf-hong-kong-programme')).toHaveAttribute('aria-label', said('Closed 1 Dec 2026'));
+    const line = page.locator('details[data-landscape-id="cyberport-ccmf-hong-kong-programme"][open] [class*="lifecycle"]').first();
+    await expect(line).toContainText('Closed 1 Dec 2026 — check the official page for what’s open now.');
   });
 });
