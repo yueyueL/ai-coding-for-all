@@ -57,7 +57,7 @@ const FORBIDDEN_NAMES = new Set([
 /** What a browser reads as the scheme: control characters and spaces at the
  * ends stripped, tabs and newlines removed anywhere, any case. */
 function unsafeScheme(url) {
-  const cleaned = String(url).replace(/^[\u0000- ]+|[\u0000- ]+$/g, '').replace(/[\t\n\r]/g, '').toLowerCase();
+  const cleaned = String(url).replace(/^[\u0000-\u0020]+|[\u0000-\u0020]+$/g, '').replace(/[\t\n\r]/g, '').toLowerCase();
   return /^(?:javascript|vbscript|data):/.exec(cleaned)?.[0] ?? null;
 }
 
