@@ -10,7 +10,10 @@ import {gotoHydrated} from './helpers';
 // behind the bar. Of 70 stops from 30% down the live pages: at 720×450, a
 // laptop at 200% zoom, 2 on the handbook, 5 on the fellowships shelf, 2 on
 // Claude Code's page and 14 on /people; 3 on the Landscape at 390. A focused
-// control now keeps the bar's room above it (src/css/custom.css).
+// control now keeps the bar's room above it, a scroll-margin-top keyed on the
+// page's own wrapper: src/pages/landscape.module.css, people.module.css,
+// src/components/ToolPage/styles.module.css and
+// src/theme/DocItem/Content/styles.module.css.
 const PAGES = [
   {path: 'docs/handbook', width: 720, height: 450},
   {path: 'docs/opportunities/fellowships-mentorships', width: 720, height: 450},

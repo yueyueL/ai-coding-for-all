@@ -235,6 +235,27 @@
   position: static;
 }
 
+/* WCAG 2.4.11, Focus Not Obscured (accessibility review, 2026-11-28). The
+   filter bar (the index bar under 1100px) sticks under the navbar, but the
+   page's scroll padding clears only the navbar, so Shift+Tab scrolled the
+   previous control to the navbar's edge, entirely behind the bar (3 of 70
+   stops at 390px). A control on the page that takes focus keeps the bar's
+   room above it, so the browser scrolls it clear of the bar; the bars' own
+   controls and tabindex=-1 targets keep none. On the focused control rather
+   than as the page's scroll padding, which the review proposed: that padding
+   covered the bars' own controls too, so focusing the search while its bar
+   was stuck scrolled the page 858px, and it moved every anchor on the page.
+   Keyed on this page's <main>, which never changes, and not on
+   html:has(the bar): behind an html:has() or html[data-has-hydrated], a
+   subject with no class, attribute or tag made Chrome restyle all of the
+   page's ~58,000 elements once it hydrated and at every tile opened after a
+   focus (final review, 2026-11-28; scripts/validate-build.mjs refuses such a
+   selector). Before hydration the margin only adds room.
+   tests/e2e/focus-not-obscured.spec.ts holds both. */
+.main :focus:not([tabindex='-1'], .filterBar *, .indexBar *) {
+  scroll-margin-top: 3.5rem;
+}
+
 /* The control row itself is the shared FilterDrawer's row
    (src/components/FilterDrawer/styles.module.css), and since 2026-11-11 it is
    all the sticky bar holds: one row, whatever is chosen. */

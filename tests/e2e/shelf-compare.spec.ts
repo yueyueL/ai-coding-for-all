@@ -176,7 +176,7 @@ test('the compare dialog keeps and returns keyboard focus', async ({page}) => {
 // src/lib/useStickyFootPadding.ts. The bar's own buttons sit in that padding:
 // focusing one, by Tab or as focus comes back from the comparison, scrolled
 // the page about 400px until src/css/custom.css turned the padding off while
-// focus is in the bar.
+// focus is in the bar; it is on again once focus leaves.
 for (const [width, height] of [
   [1440, 900],
   [390, 844],
@@ -218,6 +218,11 @@ for (const [width, height] of [
     });
     expect(moved.focused, 'the bar\'s button took focus').toBe(true);
     expect(moved.by, 'focusing the bar\'s own button scrolled the page').toBeLessThanOrEqual(1);
+    // Once focus leaves the bar, a row keeps clear of it again.
+    const padding = () => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0);
+    expect(await padding(), 'the bottom padding while focus is in the bar').toBe(0);
+    await page.locator('details[data-landscape-id]').nth(30).locator('> summary').focus();
+    expect(await padding(), 'the bottom padding once focus left the bar').toBeGreaterThan(0);
   });
 }
 

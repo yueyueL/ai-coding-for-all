@@ -519,6 +519,11 @@
 
 /* GitHub-style chrome: flat surfaces separated by hairline borders. */
 html {
+  /* The navbar's room. A page that sticks a second bar under it keeps that
+     bar's room on the focused control instead, as a scroll-margin-top in the
+     page's own module (WCAG 2.4.11: the Landscape, /people, a tool page, a
+     doc page under 997px), and a compare bar stuck to the foot of the screen
+     sets the bottom padding (src/lib/useStickyFootPadding.ts). */
   scroll-padding-top: calc(var(--ifm-navbar-height) + 1rem);
   /* Infima leaves --ifm-background-color transparent in light mode. Opaque
      page paint keeps body text readable when the embedding surface is dark
@@ -532,37 +537,15 @@ html {
    (src/lib/useStickyFootPadding.ts), so Tab never stops on a row behind it.
    Its own buttons sit in that padding too: focusing one, by Tab or as focus
    came back from the comparison, scrolled the page about 400px (2026-11-28).
-   While focus is in the bar, the padding is off. */
+   While focus is in the bar, the padding is off. A rule, not focusin and
+   focusout listeners: Chrome scrolls the focused element into view before it
+   fires focus and focusin (measured 2026-11-28: the page had already moved
+   412px when a capturing focus listener ran), and :focus-within is matched
+   before that scroll. Its subject is <html> itself, so a focus change
+   restyles <html> alone, not the page under it as the rules that
+   scripts/validate-build.mjs refuses did. */
 html:has([data-compare-bar]:focus-within, [data-compare-tray]:focus-within) {
   scroll-padding-bottom: 0px !important;
-}
-
-/* WCAG 2.4.11, Focus Not Obscured (accessibility review, 2026-11-28). These
-   pages stick a second bar under the navbar: the Landscape's filter bar (its
-   index bar under 1100px), a tool page's tabs, /people's list header (its
-   bar under 997px) with a sticky letter, and a doc page's "On this page" row
-   at 996px and below. Shift+Tab scrolled the previous control to the
-   navbar's edge, entirely behind that bar (200% zoom, 70 stops from 30% down
-   the page: 2 on the handbook, 14 on /people). A control in the page that
-   takes focus now keeps the bar's room above it too, so the browser scrolls
-   it clear of the bar. On the focused control rather than as the page's
-   scroll padding, which the review proposed: that padding also covered the
-   bars' own controls, so focusing one while its bar was stuck scrolled the
-   page 200–900px (the Landscape's search, /people's), and it moved every
-   anchor on these pages. tests/e2e/focus-not-obscured.spec.ts holds both. */
-html:has([data-landscape-filter-bar]) main :focus:not([tabindex='-1'], [data-landscape-filter-bar] *, [data-landscape-index-bar] *),
-html[data-has-hydrated='true']:has([data-tool-tabs]) main :focus:not([tabindex='-1'], [data-tool-tabs] *) {
-  scroll-margin-top: 3.5rem;
-}
-
-html[data-has-hydrated='true']:has([data-people-list-head]) main :focus:not([tabindex='-1'], [data-people-list-head] *, [data-people-filter-bar] *) {
-  scroll-margin-top: 5rem;
-}
-
-@media (max-width: 996px) {
-  html[data-has-hydrated='true']:has([data-doc-page-controls]) main :focus:not([tabindex='-1'], [data-doc-page-controls] *) {
-    scroll-margin-top: 3.5rem;
-  }
 }
 
 body {
