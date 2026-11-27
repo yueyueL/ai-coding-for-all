@@ -173,10 +173,11 @@ test('the compare dialog keeps and returns keyboard focus', async ({page}) => {
 // scrolled each next row to the bottom edge, behind it (on the live shelf, 15
 // of the rows Tab reached at 1440, 19 at 390). /landscape's tray has the same
 // guard (landscape-judged-defects.spec.ts); both use
-// src/lib/useStickyFootPadding.ts. The bar's own buttons sit in that padding:
-// focusing one, by Tab or as focus comes back from the comparison, scrolled
-// the page about 400px until src/css/custom.css turned the padding off while
-// focus is in the bar; it is on again once focus leaves.
+// src/lib/useStickyFootPadding.ts: a focused control in <main> keeps the bar's
+// height below it as scroll-margin-bottom. The bar's own buttons keep none:
+// focusing one, by Tab or as focus comes back from the comparison, must not
+// move the page (it scrolled about 400px under the first, scroll-padding
+// form of this guard).
 for (const [width, height] of [
   [1440, 900],
   [390, 844],
@@ -187,7 +188,7 @@ for (const [width, height] of [
     await selectEntries(page, 2);
     await expect(page.locator('[data-compare-bar]')).toBeVisible();
     await expect
-      .poll(() => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0))
+      .poll(() => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--foot-bar-room')) || 0))
       .toBeGreaterThan(0);
     await page.locator('details[data-landscape-id]').nth(1).locator('> summary').focus();
     const hidden: string[] = [];
@@ -218,11 +219,11 @@ for (const [width, height] of [
     });
     expect(moved.focused, 'the bar\'s button took focus').toBe(true);
     expect(moved.by, 'focusing the bar\'s own button scrolled the page').toBeLessThanOrEqual(1);
-    // Once focus leaves the bar, a row keeps clear of it again.
-    const padding = () => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0);
-    expect(await padding(), 'the bottom padding while focus is in the bar').toBe(0);
+    // The room is on the focused control, never on the bar's own button.
+    const margin = () => page.evaluate(() => parseFloat(getComputedStyle(document.activeElement as Element).scrollMarginBottom) || 0);
+    expect(await margin(), 'the bar\'s own button keeps no room below it').toBe(0);
     await page.locator('details[data-landscape-id]').nth(30).locator('> summary').focus();
-    expect(await padding(), 'the bottom padding once focus left the bar').toBeGreaterThan(0);
+    expect(await margin(), 'a focused row keeps the bar\'s room below it').toBeGreaterThan(0);
   });
 }
 

@@ -522,8 +522,8 @@ html {
   /* The navbar's room. A page that sticks a second bar under it keeps that
      bar's room on the focused control instead, as a scroll-margin-top in the
      page's own module (WCAG 2.4.11: the Landscape, /people, a tool page, a
-     doc page under 997px), and a compare bar stuck to the foot of the screen
-     sets the bottom padding (src/lib/useStickyFootPadding.ts). */
+     doc page under 997px). A compare bar stuck to the foot of the screen
+     keeps its room the same way, as a scroll-margin-bottom (below). */
   scroll-padding-top: calc(var(--ifm-navbar-height) + 1rem);
   /* Infima leaves --ifm-background-color transparent in light mode. Opaque
      page paint keeps body text readable when the embedding surface is dark
@@ -533,19 +533,17 @@ html {
 }
 
 /* A compare bar at the foot of the screen (a shelf page's, the Landscape's
-   tray) makes the page's bottom scroll padding its height while it shows
-   (src/lib/useStickyFootPadding.ts), so Tab never stops on a row behind it.
-   Its own buttons sit in that padding too: focusing one, by Tab or as focus
-   came back from the comparison, scrolled the page about 400px (2026-11-28).
-   While focus is in the bar, the padding is off. A rule, not focusin and
-   focusout listeners: Chrome scrolls the focused element into view before it
-   fires focus and focusin (measured 2026-11-28: the page had already moved
-   412px when a capturing focus listener ran), and :focus-within is matched
-   before that scroll. Its subject is <html> itself, so a focus change
-   restyles <html> alone, not the page under it as the rules that
-   scripts/validate-build.mjs refuses did. */
-html:has([data-compare-bar]:focus-within, [data-compare-tray]:focus-within) {
-  scroll-padding-bottom: 0px !important;
+   tray): while it shows, src/lib/useStickyFootPadding.ts puts data-foot-bar
+   and the bar's height (--foot-bar-room) on <html>, and a focused control in
+   <main> keeps that room below it, so Tab never stops on a row behind the bar
+   (WCAG 2.4.11). The bar's own controls keep none, so focusing one, by Tab
+   or as focus comes back from the comparison, does not move the page.
+   Not the page's scroll padding with html:has(... :focus-within) turning it
+   off in the bar, its first form: Chrome re-checked that :has() across the
+   whole document on every focus change (2026-11-28). This rule's attribute
+   changes only when the bar appears or goes. */
+html[data-foot-bar] main :focus:not([data-compare-bar] *, [data-compare-tray] *) {
+  scroll-margin-bottom: var(--foot-bar-room, 0px);
 }
 
 body {

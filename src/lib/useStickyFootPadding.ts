@@ -10,12 +10,24 @@ import {useEffect, type RefObject} from 'react';
  * of 80 stops fully hidden at 1440, 12 at 390). This is the one
  * implementation both use.
  *
- * WHAT IT DOES. While `shown`, the page's bottom scroll padding is the bar's
- * height, so the browser scrolls a focused element clear of it. It follows
- * the bar's height (its words change, it wraps on a phone) and gives the
- * padding back when the bar goes. The bar's own buttons sit in that padding,
- * so src/css/custom.css turns it off while focus is in the bar: a bar this
- * serves carries data-compare-bar or data-compare-tray.
+ * WHAT IT DOES. While `shown`, <html> carries data-foot-bar and the bar's
+ * height as --foot-bar-room, and src/css/custom.css gives a focused control
+ * in <main> that much scroll-margin-bottom, so the browser scrolls it clear
+ * of the bar. The bar's own controls get none, so focusing one never moves
+ * the page. It follows the bar's height (its words change, it wraps on a
+ * phone) and takes both back when the bar goes. A bar this serves carries
+ * data-compare-bar or data-compare-tray.
+ *
+ * WHY NOT THE PAGE'S SCROLL PADDING (its first form, 2026-11-28). A root
+ * scroll-padding-bottom also covered the bar's own buttons, which sit inside
+ * it: focusing one scrolled the page about 400px. Turning the padding off
+ * while focus was in the bar took html:has(... :focus-within), and Chrome
+ * then re-checked that :has() across the whole document on every focus
+ * change: the Landscape's phone search missed its recovery banner in 2 of 4
+ * runs (4 of 4 passed without the rule). Focus listeners could not replace
+ * it: Chrome scrolls the focused element into view before focus events fire.
+ * Setting the attribute and the height restyles the page once when the bar
+ * appears, goes or changes height, never per focus change.
  *
  * WHAT IT DOES NOT DO: render the bar or decide when it shows. `barRef` must
  * point at the bar whenever `shown` is true.
@@ -28,15 +40,21 @@ export function useStickyFootPadding(
     const bar = barRef.current;
     if (!shown || !bar) return undefined;
     const root = document.documentElement;
+    let room = '';
     const apply = () => {
-      root.style.scrollPaddingBottom = `${Math.ceil(bar.getBoundingClientRect().height)}px`;
+      const next = `${Math.ceil(bar.getBoundingClientRect().height)}px`;
+      if (next === room) return;
+      room = next;
+      root.style.setProperty('--foot-bar-room', next);
     };
     apply();
+    root.setAttribute('data-foot-bar', '');
     const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(apply) : null;
     observer?.observe(bar);
     return () => {
       observer?.disconnect();
-      root.style.scrollPaddingBottom = '';
+      root.removeAttribute('data-foot-bar');
+      root.style.removeProperty('--foot-bar-room');
     };
   }, [shown, barRef]);
 }
