@@ -995,7 +995,9 @@ function faceName(name: string, nameNode: ReactNode): ReactNode {
   if (!/^[\x20-\x7e]+$/.test(name) || !name.split(' ').some((word) => word.length > 12 && /[./_]./.test(word))) {
     return nameNode;
   }
-  const parts = name.split(/(?<=[./_])(?=[^\s./_])/);
+  // Marked, then split: a lookbehind would make Safari before 16.4 refuse
+  // this whole route chunk (plugins/lib/day-words.js keeps the same rule).
+  const parts = name.replace(/([./_])(?=[^\s./_])/g, '$1\u0000').split('\u0000');
   return parts.map((part, index) => (
     <Fragment key={index}>
       {index > 0 ? <wbr /> : null}

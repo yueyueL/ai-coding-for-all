@@ -596,6 +596,89 @@ const HEAVY_ROUTE_CHUNKS = new Map([
   }
 }
 
+// No regular expression literal with a lookbehind may reach the browser.
+//
+// Safari before 16.4 (iOS 16.3 and earlier) cannot compile `(?<=…)` or
+// `(?<!…)`, so a chunk holding one as a literal fails to parse as a whole and
+// its pages never hydrate. plugins/lib/day-words.js stated the rule, and on
+// 2026-11-28 twelve route chunks still broke it (plugins/lib/access-countries.js
+// and the Landscape's face names), because nothing read the shipped bytes.
+// This parses each chunk with acorn (Docusaurus's own parser dependency, as
+// lunr above is search's) and looks only at regex tokens: a lookbehind inside
+// a string, such as a library's guarded `new RegExp('(?<=a)')` feature test,
+// cannot break the parse and is not counted.
+{
+  const acorn = require('acorn');
+  const hasLookbehind = (pattern) => {
+    let inClass = false;
+    for (let i = 0; i < pattern.length; i += 1) {
+      const char = pattern[i];
+      if (char === '\\') {
+        i += 1;
+      } else if (inClass) {
+        if (char === ']') inClass = false;
+      } else if (char === '[') {
+        inClass = true;
+      } else if (char === '(' && pattern.startsWith('?<', i + 1) && '=!'.includes(pattern[i + 3] ?? '-')) {
+        return true;
+      }
+    }
+    return false;
+  };
+  const lookbehindLiterals = (source) => {
+    const found = [];
+    const onToken = (token) => {
+      if (token.type === acorn.tokTypes.regexp && hasLookbehind(token.value.pattern)) {
+        found.push(`/${token.value.pattern}/${token.value.flags}`);
+      }
+    };
+    try {
+      acorn.parse(source, {ecmaVersion: 'latest', sourceType: 'script', onToken});
+    } catch {
+      found.length = 0;
+      acorn.parse(source, {ecmaVersion: 'latest', sourceType: 'module', onToken});
+    }
+    return found;
+  };
+  // A check that has never failed proves nothing: each of these must come out
+  // as stated, or the check is blind (or crying wolf).
+  for (const [source, want, why] of [
+    ['x.split(/(?<=[./_])(?=[^\\s./_])/)', 1, 'a lookbehind literal'],
+    ['/(?<!South[ -])Africa/i.test(s)', 1, 'a negative lookbehind literal'],
+    ["try { new RegExp('(?<=a)b') } catch (e) {}", 0, 'a lookbehind in a string'],
+    ['/(?<year>\\d{4})/.exec(s)', 0, 'a named group'],
+    ['/\\(?<=x/.test(s); /[(?<=]/.test(s)', 0, 'an escaped parenthesis, and one in a class'],
+    ['// (?<=a)\n/* /(?<!b)/ */ a = b / c / d', 0, 'comments and division'],
+  ]) {
+    const got = lookbehindLiterals(source).length;
+    if (got !== want) {
+      errors.push(`validate-build self-check: the lookbehind check found ${got} in ${why}, not ${want}`);
+    }
+  }
+  const assetsDir = path.join(buildRoot, 'assets', 'js');
+  if (fs.existsSync(assetsDir)) {
+    const files = fs.readdirSync(assetsDir).filter((file) => file.endsWith('.js')).sort();
+    let holding = 0;
+    for (const file of files) {
+      let found;
+      try {
+        found = lookbehindLiterals(fs.readFileSync(path.join(assetsDir, file), 'utf8'));
+      } catch (error) {
+        errors.push(`build/assets/js/${file}: could not be parsed to look for regex lookbehind (${error.message})`);
+        continue;
+      }
+      if (found.length === 0) continue;
+      holding += 1;
+      errors.push(
+        `build/assets/js/${file} holds a regex lookbehind, ${[...new Set(found)].join(' ')}: Safari before 16.4 ` +
+          'refuses the whole file, so its pages never hydrate there. Rewrite it without one, as ' +
+          'plugins/lib/day-words.js and plugins/lib/access-countries.js do (keep the character before in a group, or mark and split).',
+      );
+    }
+    notes.push(`regex lookbehind: ${holding === 0 ? 'none' : holding} in ${files.length} JavaScript files`);
+  }
+}
+
 // /people's no-JavaScript contract, both halves.
 //
 // Until 2026-09-09 every card body on /people was server-rendered, and nothing

@@ -620,7 +620,7 @@ function projectAreaGuide(model, key, sections, exploreLinks = null) {
     const who = eligibilityWords(r);
     const region = typeof r.region === 'string' && r.region.trim() !== '' ? r.region.trim() : null;
     if (region && r.countries.length === 0 && r.audience.some((value) => value !== 'anyone') && !openToAnyone({region})) {
-      who.push(region.replace(/(?<![A-Z])\.$/, ''));
+      who.push(region.replace(/(^|[^A-Z])\.$/, '$1'));
     }
     const out = {id: r.id, name: r.name, href: r.href, logo: r.logo, shelf: r.shelf ?? null, cost: r.cost, who};
     if (dated) {
