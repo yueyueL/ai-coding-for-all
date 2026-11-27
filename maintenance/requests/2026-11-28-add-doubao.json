@@ -1,0 +1,157 @@
+{
+  "$schema": "../../../../maintenance/change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-add-doubao",
+  "title": "Add Doubao 豆包 (ByteDance)",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Chat assistants lists Kimi and DeepSeek from China but not ByteDance's Doubao, the assistant many Chinese-speaking students meet first. Its App Store listing says it explains problems, analyzes data and writes code, and states a free basic tier with posted subscription prices; its own user agreement sets the age rule, PRC governing law and a restriction on using output commercially, which a reader should know before relying on it for code. The 2026-09-25 discovery pass verified it but did not land it for capacity; the listing and terms were re-read today.",
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "tools/general-assistants",
+      "row": {
+        "kind": "map-only",
+        "id": "doubao",
+        "name": "Doubao 豆包 (ByteDance)",
+        "homepage": "https://www.doubao.com/",
+        "summary": "ByteDance's Chinese-language assistant on the web, desktop and phones for questions, documents and code, free with paid subscription tiers.",
+        "cost": "freemium",
+        "costEvidence": {
+          "url": "https://apps.apple.com/cn/app/%E8%B1%86%E5%8C%85-%E7%94%9F%E6%B4%BB%E5%B7%A5%E4%BD%9C-ai-%E5%8A%A9%E6%89%8B/id6459478672",
+          "checked": "2026-11-28"
+        },
+        "openness": "proprietary",
+        "deployment": "hosted",
+        "inferenceLocation": "vendor-cloud",
+        "links": {
+          "pricing": "https://www.doubao.com/legal/ey01",
+          "privacy": "https://www.doubao.com/legal/privacy"
+        },
+        "linksChecked": "2026-11-28",
+        "topics": [
+          "ai-assisted-coding"
+        ],
+        "facts": [
+          {
+            "kind": "benefit",
+            "value": "The provider's App Store listing says it explains questions, summarizes material, analyzes data, writes code and generates documents and slides, and has a work-task mode for scheduled office tasks.",
+            "url": "https://apps.apple.com/cn/app/%E8%B1%86%E5%8C%85-%E7%94%9F%E6%B4%BB%E5%B7%A5%E4%BD%9C-ai-%E5%8A%A9%E6%89%8B/id6459478672",
+            "checked": "2026-11-28",
+            "quote": "也能总结资料、分析数据、写代码，并生成文档和 PPT"
+          },
+          {
+            "kind": "prerequisite",
+            "value": "A free basic tier covers daily needs. Subscriptions on the China App Store: Standard ¥68 a month or ¥688 a year, Enhanced ¥200 a month, Professional ¥500 a month.",
+            "url": "https://apps.apple.com/cn/app/%E8%B1%86%E5%8C%85-%E7%94%9F%E6%B4%BB%E5%B7%A5%E4%BD%9C-ai-%E5%8A%A9%E6%89%8B/id6459478672",
+            "checked": "2026-11-28",
+            "quote": "基础版：免费使用，满足日常需求"
+          },
+          {
+            "kind": "eligibility",
+            "value": "The user agreement says the service is mainly for adults and under-18s need a guardian's consent. Output is for reference only and may not be used as professional advice or for commercial purposes.",
+            "url": "https://www.doubao.com/legal/terms",
+            "checked": "2026-11-28",
+            "quote": "本软件及相关服务的主要适用人群是成年人"
+          },
+          {
+            "kind": "region",
+            "value": "Provided by Beijing Chuntian Zhiyun Technology under the law of the People's Republic of China and listed on the China App Store; readers outside mainland China should check availability and sign-in options first.",
+            "url": "https://www.doubao.com/legal/terms",
+            "checked": "2026-11-28",
+            "quote": "本协议的成立、生效、履行、解释及争议的解决均应适用中华人民共和国法律。"
+          },
+          {
+            "kind": "application",
+            "value": "Offered on the web, as apps including the Doubao Work desktop client, as a browser extension and as mini programs; the iPhone and iPad app is listed in Chinese and one other language.",
+            "url": "https://www.doubao.com/legal/terms",
+            "checked": "2026-11-28",
+            "quote": "包括豆包、豆包工作客户端"
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "chat-assistants",
+        "madeBy": "product-company"
+      },
+      "assessment": {
+        "kind": "product",
+        "useCase": "Chinese-speaking students and newcomers who want a free general assistant in their own language to explain code, write small snippets and draft documents, on the web, desktop or phone. They sign in at doubao.com or install the app.",
+        "support": "Operated by ByteDance's Beijing Chuntian Zhiyun Technology, with a user agreement updated 2026-09-10, a paid-service agreement effective 2026-08-22, a privacy policy effective 2026-11-26 and an App Store listing that states subscription prices. Unsettled: whether sign-up works outside mainland China was not checked, the free tier's limits are not specified, and the provider publishes no coding-specific documentation.",
+        "distinction": "kimi and deepseek are the Chinese chat assistants already listed, and alice-ai-yandex fills the same role for Russian speakers. Doubao is ByteDance's assistant: documents, slides, image and video generation and a work-task mode in one Chinese-language app, with an explicit free basic tier and posted subscription prices.",
+        "inclusion": "Adds the main ByteDance assistant for Chinese-speaking readers, with a stated free tier and published prices and terms. Limits: Chinese-first; governed by PRC law; the terms restrict commercial use of output; availability outside mainland China is unverified; it is a general assistant, not a coding tool. This does not select Featured or a starting point.",
+        "comparedWith": [
+          "kimi",
+          "deepseek",
+          "alice-ai-yandex"
+        ],
+        "evidence": [
+          {
+            "url": "https://apps.apple.com/cn/app/%E8%B1%86%E5%8C%85-%E7%94%9F%E6%B4%BB%E5%B7%A5%E4%BD%9C-ai-%E5%8A%A9%E6%89%8B/id6459478672",
+            "checked": "2026-11-28",
+            "quote": "Beijing Chuntian Zhiyun Technology Co., Ltd."
+          },
+          {
+            "url": "https://www.doubao.com/legal/terms",
+            "checked": "2026-11-28",
+            "quote": "更新日期：2026年9月10日 生效日期：2026年9月17日"
+          },
+          {
+            "url": "https://www.doubao.com/legal/privacy",
+            "checked": "2026-11-28",
+            "quote": "更新日期：2026年11月19日 生效日期：2026年11月26日"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/cn/app/%E8%B1%86%E5%8C%85-%E7%94%9F%E6%B4%BB%E5%B7%A5%E4%BD%9C-ai-%E5%8A%A9%E6%89%8B/id6459478672",
+          "quote": "标准版：连续包月每月 68 元，连续包年每年 688 元"
+        },
+        {
+          "url": "https://apps.apple.com/cn/app/%E8%B1%86%E5%8C%85-%E7%94%9F%E6%B4%BB%E5%B7%A5%E4%BD%9C-ai-%E5%8A%A9%E6%89%8B/id6459478672",
+          "quote": "加强版：连续包月每月 200 元"
+        },
+        {
+          "url": "https://apps.apple.com/cn/app/%E8%B1%86%E5%8C%85-%E7%94%9F%E6%B4%BB%E5%B7%A5%E4%BD%9C-ai-%E5%8A%A9%E6%89%8B/id6459478672",
+          "quote": "专业版：连续包月每月 500 元"
+        },
+        {
+          "url": "https://apps.apple.com/cn/app/%E8%B1%86%E5%8C%85-%E7%94%9F%E6%B4%BB%E5%B7%A5%E4%BD%9C-ai-%E5%8A%A9%E6%89%8B/id6459478672",
+          "quote": "在工作任务模式下，可以开启智能化的自动办公体验"
+        },
+        {
+          "url": "https://www.doubao.com/legal/terms",
+          "quote": "如你未满18周岁，请在法定监护人陪同下仔细阅读并充分理解本协议，并征得法定监护人的同意后使用本软件及相关服务。"
+        },
+        {
+          "url": "https://www.doubao.com/legal/terms",
+          "quote": "你不得将输出的内容作为专业建议、商业用途或用于其他目的"
+        },
+        {
+          "url": "https://www.doubao.com/legal/terms",
+          "quote": "北京春田知韵科技有限公司"
+        },
+        {
+          "url": "https://www.doubao.com/legal/terms",
+          "quote": "浏览器插件、小程序"
+        },
+        {
+          "url": "https://apps.apple.com/cn/app/%E8%B1%86%E5%8C%85-%E7%94%9F%E6%B4%BB%E5%B7%A5%E4%BD%9C-ai-%E5%8A%A9%E6%89%8B/id6459478672",
+          "quote": "语言 ZH + 1 种语言"
+        }
+      ],
+      "notDuplicateOf": [
+        {
+          "id": "trae-agent",
+          "reason": "ByteDance's open-source coding agent; it only lists Doubao among the model providers it can call."
+        },
+        {
+          "id": "deerflow",
+          "reason": "ByteDance's open-source research-agent framework; a different product that can use Doubao models."
+        }
+      ]
+    }
+  ]
+}

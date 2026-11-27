@@ -910,6 +910,64 @@
               ],
               "track": "chat-assistants",
               "madeBy": "product-company"
+            },
+            {
+              "kind": "map-only",
+              "id": "doubao",
+              "name": "Doubao 豆包 (ByteDance)",
+              "homepage": "https://www.doubao.com/",
+              "summary": "ByteDance's Chinese-language assistant on the web, desktop and phones for questions, documents and code, free with paid subscription tiers.",
+              "cost": "freemium",
+              "added": "2026-11-28",
+              "costEvidence": {
+                "url": "https://apps.apple.com/cn/app/%E8%B1%86%E5%8C%85-%E7%94%9F%E6%B4%BB%E5%B7%A5%E4%BD%9C-ai-%E5%8A%A9%E6%89%8B/id6459478672",
+                "checked": "2026-11-28"
+              },
+              "openness": "proprietary",
+              "deployment": "hosted",
+              "inferenceLocation": "vendor-cloud",
+              "links": {
+                "pricing": "https://www.doubao.com/legal/ey01",
+                "privacy": "https://www.doubao.com/legal/privacy"
+              },
+              "linksChecked": "2026-11-28",
+              "topics": [
+                "ai-assisted-coding"
+              ],
+              "facts": [
+                {
+                  "kind": "benefit",
+                  "value": "The provider's App Store listing says it explains questions, summarizes material, analyzes data, writes code and generates documents and slides, and has a work-task mode for scheduled office tasks.",
+                  "url": "https://apps.apple.com/cn/app/%E8%B1%86%E5%8C%85-%E7%94%9F%E6%B4%BB%E5%B7%A5%E4%BD%9C-ai-%E5%8A%A9%E6%89%8B/id6459478672",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "prerequisite",
+                  "value": "A free basic tier covers daily needs. Subscriptions on the China App Store: Standard ¥68 a month or ¥688 a year, Enhanced ¥200 a month, Professional ¥500 a month.",
+                  "url": "https://apps.apple.com/cn/app/%E8%B1%86%E5%8C%85-%E7%94%9F%E6%B4%BB%E5%B7%A5%E4%BD%9C-ai-%E5%8A%A9%E6%89%8B/id6459478672",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "eligibility",
+                  "value": "The user agreement says the service is mainly for adults and under-18s need a guardian's consent. Output is for reference only and may not be used as professional advice or for commercial purposes.",
+                  "url": "https://www.doubao.com/legal/terms",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "region",
+                  "value": "Provided by Beijing Chuntian Zhiyun Technology under the law of the People's Republic of China and listed on the China App Store; readers outside mainland China should check availability and sign-in options first.",
+                  "url": "https://www.doubao.com/legal/terms",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "application",
+                  "value": "Offered on the web, as apps including the Doubao Work desktop client, as a browser extension and as mini programs; the iPhone and iPad app is listed in Chinese and one other language.",
+                  "url": "https://www.doubao.com/legal/terms",
+                  "checked": "2026-11-28"
+                }
+              ],
+              "track": "chat-assistants",
+              "madeBy": "product-company"
             }
           ],
           "overview": [
@@ -1753,12 +1811,12 @@
               "id": "refact-ai",
               "name": "Refact.ai",
               "homepage": "https://github.com/JegernOUTT/refact",
-              "summary": "BSD-licensed local-first coding agent continued by a community fork as the original hosted Refact Cloud shuts down.",
+              "summary": "BSD-licensed local-first coding agent, now continued by a community fork after the hosted Refact Cloud was discontinued.",
               "cost": "free",
               "added": "2026-07-31",
               "costEvidence": {
                 "url": "https://github.com/JegernOUTT/refact/blob/main/LICENSE",
-                "checked": "2026-08-12"
+                "checked": "2026-11-28"
               },
               "links": {
                 "documentation": "https://github.com/JegernOUTT/refact/tree/main/docs",
@@ -1770,12 +1828,8 @@
                 "ai-assisted-coding",
                 "ai-agents"
               ],
-              "lifecycle": "closing",
-              "lifecycleNote": "Refact announced on 30 April 2026 that Refact Cloud is shutting down, final date to be published separately; the vendor repository is archived and the project continues as community-maintained open source.",
-              "lifecycleEvidence": {
-                "url": "https://refact.ai/blog/2026/refact-cloud-is-shutting-down/",
-                "checked": "2026-09-23"
-              },
+              "lifecycle": "open",
+              "lifecycleNote": "Refact Cloud has been discontinued. Refact continues as open-source, local-first, BYOK and community-maintained software; the vendor repository has been archived since May 30, 2026, and the community fork names its IDE plugins and core engine as the stable surfaces.",
               "openness": "open-source",
               "license": "BSD-3-Clause",
               "deployment": "local",
@@ -1788,19 +1842,19 @@
                   "kind": "benefit",
                   "value": "The local engine supports IDE clients, agents, tools and configured hosted or local model providers.",
                   "url": "https://github.com/JegernOUTT/refact",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
                   "value": "Users supply provider credentials or local model runtimes plus host resources and tool permissions.",
                   "url": "https://refact.ai/blog/2026/refact-cloud-is-shutting-down/",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
                   "value": "The original repository is archived; active development moved to a community fork with preview surfaces.",
                   "url": "https://github.com/smallcloudai/refact",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 }
               ],
               "track": "self-hosted-assistants"
@@ -3877,7 +3931,7 @@
               "added": "2026-08-13",
               "costEvidence": {
                 "url": "https://github.com/Hmbown/CodeWhale/blob/main/LICENSE",
-                "checked": "2026-08-13"
+                "checked": "2026-11-28"
               },
               "openness": "open-source",
               "license": "MIT",
@@ -3899,53 +3953,53 @@
               "facts": [
                 {
                   "kind": "eligibility",
-                  "value": "Anyone may install the MIT CLI. A first session can open with no API key in read-only Plan mode. Model replies need a configured hosted, gateway or local provider.",
-                  "url": "https://codewhale.net/",
-                  "checked": "2026-08-13"
+                  "value": "Anyone may install the MIT CLI. Model replies need a configured provider: choose one with /provider and paste an API key, or use a local Ollama server, which Codewhale offers when no key is set.",
+                  "url": "https://github.com/codewhale-hq/Codewhale",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
-                  "value": "npm install -g codewhale requires Node 18 or newer. Cargo, Docker, Nix, Scoop, prebuilt archives, Termux and a CNB mirror are documented. Then run codewhale or codewhale exec.",
-                  "url": "https://github.com/Hmbown/CodeWhale",
-                  "checked": "2026-08-13"
+                  "value": "npm install -g codewhale needs Node.js 22 or newer; the codewhale.net install script, winget, cargo and release binaries do not. Scoop, Nix, Homebrew on Linux, Termux and Docker are documented. Then run codewhale or codewhale exec.",
+                  "url": "https://github.com/codewhale-hq/Codewhale/blob/main/docs/INSTALL.md",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "benefit",
-                  "value": "The TUI and headless exec can read and edit a repo, run approved commands, mix models per role in a fleet, and resume from an append-only ledger. Plan mode is read-only until you allow more.",
-                  "url": "https://github.com/Hmbown/CodeWhale",
-                  "checked": "2026-08-13"
+                  "value": "The TUI and headless exec read and edit a repo, run approved commands, switch or route models, delegate to sub-agents and Fleets, and record receipts with one-step /undo. Plan is read-only; Accept Edits is the default mode.",
+                  "url": "https://github.com/codewhale-hq/Codewhale",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
                   "value": "Hosted providers keep their own prices and regions. The site says unknown prices stay unknown rather than showing zero. Local Ollama, vLLM or SGLang need compatible hardware.",
                   "url": "https://codewhale.net/",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
                   "value": "MIT covers the harness only. The README says it is an independent community project, not affiliated with any model provider. Prompts go to whichever route you configure.",
                   "url": "https://github.com/Hmbown/CodeWhale/blob/main/LICENSE",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "deadline",
                   "value": "Standing software with no enrollment deadline. The npm package, provider catalog and permission defaults can change independently.",
                   "url": "https://codewhale.net/",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "region",
-                  "value": "The client runs locally. Prompts go wherever the selected provider processes them. A CNB install mirror is documented for people who cannot reach GitHub. No residence gate is published for the CLI itself.",
-                  "url": "https://github.com/Hmbown/CodeWhale",
-                  "checked": "2026-08-13"
+                  "value": "The client runs locally. Prompts go wherever the selected provider processes them. The install guide documents a CNB mirror for mainland-China downloads. No residence gate is published for the CLI itself.",
+                  "url": "https://github.com/codewhale-hq/Codewhale/blob/main/docs/INSTALL.md",
+                  "checked": "2026-11-28"
                 }
               ],
               "adoption": {
                 "signal": "github-stars",
-                "value": 40828,
+                "value": 41217,
                 "evidence": {
-                  "url": "https://github.com/Hmbown/CodeWhale",
-                  "checked": "2026-08-20"
+                  "url": "https://github.com/codewhale-hq/Codewhale",
+                  "checked": "2026-11-28"
                 }
               },
               "track": "terminal-coding-agents"
@@ -4292,7 +4346,7 @@
               "added": "2026-08-16",
               "costEvidence": {
                 "url": "https://github.com/gptme/gptme/blob/master/LICENSE",
-                "checked": "2026-08-16"
+                "checked": "2026-11-28"
               },
               "lifecycle": "open",
               "openness": "open-source",
@@ -4303,7 +4357,7 @@
                 "documentation": "https://gptme.org/docs/getting-started.html",
                 "repository": "https://github.com/gptme/gptme"
               },
-              "linksChecked": "2026-08-16",
+              "linksChecked": "2026-11-28",
               "topics": [
                 "ai-assisted-coding",
                 "ai-agents"
@@ -4311,33 +4365,33 @@
               "facts": [
                 {
                   "kind": "eligibility",
-                  "value": "The MIT-licensed package is public on PyPI and there is no gptme account or waitlist. Useful runs need either a hosted provider key or a local llama.cpp or Ollama endpoint that the user supplies.",
+                  "value": "The MIT-licensed package is public on PyPI; on Windows the CLI needs WSL or Docker. Runs need a model route you supply: a provider API key, a ChatGPT Plus/Pro or SuperGrok sign-in, a free OpenRouter tier or a local server such as Ollama.",
                   "url": "https://gptme.org/docs/getting-started.html",
-                  "checked": "2026-08-16"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
                   "value": "Install with the one-line installer, pipx or uv, then run `gptme`. If no provider key is configured you are prompted for one and it is saved to the config file; a local route sets OPENAI_BASE_URL at an Ollama or llama.cpp server instead.",
                   "url": "https://gptme.org/docs/getting-started.html",
-                  "checked": "2026-08-16"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "benefit",
                   "value": "The agent executes shell commands with bash, runs Python in a persistent IPython session, applies patches to existing files and can browse and screenshot web pages when the browser extra is installed.",
                   "url": "https://gptme.org/docs/tools.html",
-                  "checked": "2026-08-16"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
-                  "value": "Users supply Python 3.10 or newer, a terminal, and either provider credentials and their per-token cost or local inference hardware. The docs state that local models via llama.cpp need no key.",
-                  "url": "https://gptme.org/",
-                  "checked": "2026-08-16"
+                  "value": "Users supply Python 3.11.5 or newer, a terminal, and a model route: provider credentials, a ChatGPT Plus/Pro or SuperGrok plan, or a local server such as Ollama, LM Studio, vLLM or llama.cpp, which needs no key.",
+                  "url": "https://github.com/gptme/gptme",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
-                  "value": "The shell and Python tools execute code on the machine running gptme, and the --no-confirm and --non-interactive flags skip all confirmation prompts, so scope the working directory and review actions before granting autonomy.",
-                  "url": "https://gptme.org/",
-                  "checked": "2026-08-16"
+                  "value": "The shell and Python tools execute code on the machine running gptme, and non-interactive mode (-n) runs with no confirmations, so scope the working directory and review actions before granting autonomy.",
+                  "url": "https://gptme.org/docs/cli.html",
+                  "checked": "2026-11-28"
                 }
               ],
               "track": "terminal-coding-agents"
@@ -4467,7 +4521,7 @@
               "added": "2026-08-13",
               "costEvidence": {
                 "url": "https://github.com/NousResearch/hermes-agent/blob/main/LICENSE",
-                "checked": "2026-08-13"
+                "checked": "2026-11-28"
               },
               "openness": "open-source",
               "license": "MIT",
@@ -4489,53 +4543,53 @@
               "facts": [
                 {
                   "kind": "eligibility",
-                  "value": "Anyone may install the MIT-licensed CLI, desktop apps or Termux extra. Useful runs need a supported OS plus credentials for at least one listed model provider, or a local endpoint.",
+                  "value": "Anyone may install the MIT-licensed CLI, the desktop apps or the Android (Termux) package. Useful runs need credentials for at least one model provider, such as Nous Portal, OpenRouter or OpenAI, or your own endpoint.",
                   "url": "https://github.com/NousResearch/hermes-agent",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
-                  "value": "Linux, macOS, WSL2 and Termux use the official install.sh; native Windows uses the official install.ps1. Desktop builds are published for macOS 12+, Windows 10/11 and Linux. No product account is required for the software itself.",
+                  "value": "Install Hermes Desktop on macOS 12+ or Windows 10/11 (Microsoft Store or .exe), or use the terminal installer, the route for Linux; deploying a hosted agent through Nous Portal is optional. The software itself needs no account.",
                   "url": "https://hermes-agent.nousresearch.com/",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "benefit",
-                  "value": "The CLI and gateway provide a TUI, skills, memory, cron, subagents and messaging on Telegram, Discord, Slack, WhatsApp, Signal and email. Terminal backends include local, Docker, SSH, Singularity, Modal, Daytona and Vercel Sandbox.",
+                  "value": "The CLI and gateway provide a TUI, skills, memory, cron, subagents and messaging on Telegram, Discord, Slack, WhatsApp, Signal and the CLI. Six terminal backends are built in (local, Docker, SSH, Modal, Daytona, Vercel Sandbox), with Singularity as a plugin.",
                   "url": "https://github.com/NousResearch/hermes-agent",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
                   "value": "Hosted providers keep their own prices, rate limits, regions and terms. The default local backend uses the launching user's filesystem and network rights; container backends are a separate isolation boundary.",
                   "url": "https://hermes-agent.nousresearch.com/docs/user-guide/security",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
-                  "value": "MIT covers the harness only. Prompts, files and tool output go to the selected model and any enabled gateway or MCP server. Optional Nous Portal login is a separate paid subscription.",
-                  "url": "https://github.com/NousResearch/hermes-agent/blob/main/LICENSE",
-                  "checked": "2026-08-13"
+                  "value": "MIT covers the software only; model providers and optional hosted services bill separately. Nous Portal, also optional, has a free pay-as-you-go tier and Plus ($20), Super ($100) and Ultra ($200) monthly plans.",
+                  "url": "https://hermes-agent.nousresearch.com/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "deadline",
                   "value": "Standing software with no enrollment deadline. Installer URLs, providers, backends and approval defaults can change independently of any cohort calendar.",
                   "url": "https://hermes-agent.nousresearch.com/",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "region",
                   "value": "The client runs on the machine you install it on. Prompts and context go wherever the selected model, OAuth provider or messaging platform processes them. No residence gate is published for the CLI itself.",
                   "url": "https://hermes-agent.nousresearch.com/",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 }
               ],
               "adoption": {
                 "signal": "github-stars",
-                "value": 233286,
+                "value": 266554,
                 "evidence": {
                   "url": "https://github.com/NousResearch/hermes-agent",
-                  "checked": "2026-08-20"
+                  "checked": "2026-11-28"
                 }
               },
               "track": "desktop-agent-environments"
@@ -4629,7 +4683,7 @@
               "added": "2026-08-13",
               "costEvidence": {
                 "url": "https://github.com/XiaomiMiMo/MiMo-Code/blob/main/LICENSE",
-                "checked": "2026-08-13"
+                "checked": "2026-11-28"
               },
               "openness": "open-source",
               "license": "MIT",
@@ -4642,7 +4696,7 @@
                 "repository": "https://github.com/XiaomiMiMo/MiMo-Code",
                 "security": "https://github.com/XiaomiMiMo/MiMo-Code/blob/main/USE_RESTRICTIONS.md"
               },
-              "linksChecked": "2026-08-13",
+              "linksChecked": "2026-11-28",
               "topics": [
                 "ai-assisted-coding",
                 "ai-agents"
@@ -4652,43 +4706,43 @@
                   "kind": "eligibility",
                   "value": "Anyone may install the MIT CLI. First launch can use Xiaomi MiMo OAuth, ChatGPT/Codex OAuth, an imported Claude Code login, a catalog API key or a custom OpenAI-compatible endpoint.",
                   "url": "https://github.com/XiaomiMiMo/MiMo-Code",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
-                  "value": "macOS and Linux use curl https://mimo.xiaomi.com/install | bash; Windows uses the official install.ps1; all platforms can npm install -g @mimo-ai/cli. Then run mimo. The built-in macOS Terminal.app is documented as unsupported.",
+                  "value": "macOS and Linux install with curl -fsSL https://mimo.xiaomi.com/install | bash; Windows uses the official install.ps1 in PowerShell. Then run mimo, and the first launch guides setup. The built-in macOS Terminal.app is documented as unsupported.",
                   "url": "https://github.com/XiaomiMiMo/MiMo-Code",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "benefit",
                   "value": "The TUI edits a local repo, runs commands, keeps SQLite-backed project memory, and can switch build, plan and compose agents. The product page says you can start without login for a free hosted-model experience; it does not publish a quota.",
                   "url": "https://mimo.xiaomi.com/coder",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
                   "value": "Useful runs need a supported terminal and either Xiaomi-hosted access or another provider. Hosted providers keep their own prices. Use of the software is also subject to Xiaomi's published use-restrictions file.",
                   "url": "https://github.com/XiaomiMiMo/MiMo-Code/blob/main/USE_RESTRICTIONS.md",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
                   "value": "MIT covers the source. The README states MiMoCode is a fork of OpenCode. Xiaomi-hosted services keep a separate terms of service. Military use and several other activities are barred by the use-restrictions file.",
                   "url": "https://github.com/XiaomiMiMo/MiMo-Code",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "deadline",
                   "value": "Standing software with no enrollment deadline. Installer URLs, bundled models and OAuth routes can change independently.",
                   "url": "https://mimo.xiaomi.com/coder",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "region",
                   "value": "The client runs locally. Prompts go wherever the selected Xiaomi or third-party provider processes them. No residence gate is published for the CLI itself.",
                   "url": "https://github.com/XiaomiMiMo/MiMo-Code",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 }
               ],
               "track": "terminal-coding-agents"
@@ -4823,7 +4877,7 @@
               "added": "2026-07-31",
               "costEvidence": {
                 "url": "https://www.openinterpreter.com/docs/terminal/license",
-                "checked": "2026-08-12"
+                "checked": "2026-11-28"
               },
               "links": {
                 "documentation": "https://www.openinterpreter.com/docs/terminal",
@@ -4848,27 +4902,27 @@
                   "kind": "benefit",
                   "value": "The current Rust implementation exposes Codex-compatible execution, MCP, ACP, skills, hooks and provider selection.",
                   "url": "https://www.openinterpreter.com/docs/terminal",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
                   "value": "Users supply a supported hosted-provider account or local model and the required machine resources.",
                   "url": "https://www.openinterpreter.com/docs/terminal",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
                   "value": "Sandbox and approval policies must be configured deliberately; full-access bypass flags remove both protections.",
                   "url": "https://www.openinterpreter.com/docs/terminal/sandbox",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 }
               ],
               "adoption": {
                 "signal": "github-stars",
-                "value": 68078,
+                "value": 68985,
                 "evidence": {
                   "url": "https://github.com/openinterpreter/openinterpreter",
-                  "checked": "2026-08-20"
+                  "checked": "2026-11-28"
                 }
               },
               "track": "terminal-coding-agents"
@@ -5085,7 +5139,7 @@
               "added": "2026-08-13",
               "costEvidence": {
                 "url": "https://github.com/plandex-ai/plandex/blob/main/LICENSE",
-                "checked": "2026-08-13"
+                "checked": "2026-11-28"
               },
               "openness": "open-source",
               "license": "MIT",
@@ -5095,7 +5149,7 @@
               "lifecycleNote": "The self-hosted and local-mode route is MIT software, but the repository has had no push since October 3, 2025; the hosted Plandex Cloud is wound down and accepts no new users.",
               "lifecycleEvidence": {
                 "url": "https://github.com/plandex-ai/plandex/commits/main",
-                "checked": "2026-11-11"
+                "checked": "2026-11-28"
               },
               "links": {
                 "repository": "https://github.com/plandex-ai/plandex",
@@ -5111,43 +5165,43 @@
                   "kind": "eligibility",
                   "value": "Anyone may clone or install the MIT CLI and self-hosted server. Windows is documented only via WSL; the README says the Windows CMD prompt and PowerShell are unsupported.",
                   "url": "https://github.com/plandex-ai/plandex",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
                   "value": "The README publishes a one-line install script and a local-mode Docker path. No new Plandex Cloud accounts are accepted.",
                   "url": "https://github.com/plandex-ai/plandex",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "benefit",
                   "value": "The CLI plans and applies multi-file edits in a review sandbox, with a REPL, project maps and optional automatic command debugging. Context handling is documented up to a 2M-token effective window in the default model pack.",
                   "url": "https://github.com/plandex-ai/plandex",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
                   "value": "Self-hosting needs Docker or your own server plus API keys for OpenRouter or another listed model provider. A Claude Pro or Max subscription can be connected for Anthropic models.",
                   "url": "https://github.com/plandex-ai/plandex",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
                   "value": "MIT covers the software only. Prompts and repository context go to whichever model provider you configure. Hosted-cloud reliability is no longer offered to new users.",
                   "url": "https://github.com/plandex-ai/plandex/blob/main/LICENSE",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "deadline",
                   "value": "Standing self-hosted software with no enrollment deadline. docs.plandex.ai and plandex.ai did not resolve from this environment on 2026-08-13; treat GitHub as the inspectable source until those hosts recover.",
                   "url": "https://github.com/plandex-ai/plandex",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "region",
                   "value": "The client and optional server run where you install them. Prompts go wherever the selected model provider processes them. No residence gate is published for the software itself.",
                   "url": "https://github.com/plandex-ai/plandex",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 }
               ],
               "track": "terminal-coding-agents"
@@ -5417,7 +5471,7 @@
               "added": "2026-08-13",
               "costEvidence": {
                 "url": "https://github.com/bytedance/trae-agent/blob/main/LICENSE",
-                "checked": "2026-08-13"
+                "checked": "2026-11-28"
               },
               "openness": "open-source",
               "license": "MIT",
@@ -5443,43 +5497,43 @@
                   "kind": "eligibility",
                   "value": "Anyone may clone the MIT repository. Useful runs need Python 3.12 or newer, uv, and an API key for a listed provider such as OpenAI, Anthropic, Gemini, OpenRouter, Doubao or Ollama.",
                   "url": "https://github.com/bytedance/trae-agent",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
                   "value": "Clone the repository, run uv sync --all-extras, copy trae_config.yaml.example to trae_config.yaml, add keys, then run trae-cli. Docker image, container-id and Dockerfile modes are also documented.",
                   "url": "https://github.com/bytedance/trae-agent",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "benefit",
                   "value": "The CLI runs natural-language software tasks with file-edit, bash and sequential-thinking tools, an interactive mode, and optional trajectory logs. MCP servers can be added in the YAML config.",
                   "url": "https://github.com/bytedance/trae-agent",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
                   "value": "Hosted providers keep their own prices and regions. Docker modes need a working Docker install. The config file is gitignored so keys stay local.",
                   "url": "https://github.com/bytedance/trae-agent",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
                   "value": "MIT covers the software only. Prompts and repository context go to the selected provider. The README presents the project as a research-friendly architecture rather than a finished product.",
                   "url": "https://github.com/bytedance/trae-agent/blob/main/LICENSE",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "deadline",
                   "value": "Standing software with no enrollment deadline. Tools, providers and the YAML schema can change while the project is under active development.",
                   "url": "https://github.com/bytedance/trae-agent",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "region",
                   "value": "The client runs locally or in a Docker container you choose. Prompts go wherever the selected provider processes them. No residence gate is published for the CLI itself.",
                   "url": "https://github.com/bytedance/trae-agent",
-                  "checked": "2026-08-13"
+                  "checked": "2026-11-28"
                 }
               ],
               "track": "research-and-reference-agents"
@@ -5642,12 +5696,12 @@
               "id": "traycer",
               "name": "Traycer",
               "homepage": "https://traycer.ai/",
-              "summary": "MIT-licensed planning and agent interface with a free bring-your-own-agent route plus paid synchronized and hosted-inference tiers.",
+              "summary": "MIT-licensed desktop app for running coding agents in parallel with shared plans; free for individuals, with paid team Sync and pay-as-you-go inference.",
               "cost": "freemium",
               "added": "2026-07-31",
               "costEvidence": {
                 "url": "https://traycer.ai/pricing",
-                "checked": "2026-08-12"
+                "checked": "2026-11-28"
               },
               "lifecycle": "open",
               "openness": "open-source",
@@ -5659,7 +5713,7 @@
                 "pricing": "https://traycer.ai/pricing",
                 "repository": "https://github.com/traycerai/traycer"
               },
-              "linksChecked": "2026-08-12",
+              "linksChecked": "2026-11-28",
               "topics": [
                 "ai-agents",
                 "ai-assisted-coding"
@@ -5671,33 +5725,33 @@
               "facts": [
                 {
                   "kind": "eligibility",
-                  "value": "The free BYOA plan uses supported agent subscriptions or keys supplied by the user; hosted Traycer credits belong to paid tiers.",
+                  "value": "Traycer is free for individuals who bring their own coding agents and subscriptions, with no token metering; teams that share a Task need Sync at $16 per user a month billed yearly, or $20 billed monthly.",
                   "url": "https://traycer.ai/pricing",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
                   "value": "Install Traycer, connect a repository and select a supported external agent or a Traycer-hosted model route.",
                   "url": "https://docs.traycer.ai/",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "benefit",
-                  "value": "Traycer structures plans and implementation work, coordinates agent sessions and can synchronize artifacts across devices on paid tiers.",
+                  "value": "Traycer runs coding agents side by side, each in its own worktree, with shared specs and tickets, agent-to-agent messaging, cloud sync across devices, remote hosts and a mobile app, all on the free plan.",
                   "url": "https://traycer.ai/pricing",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
-                  "value": "BYOA users supply provider accounts, usage entitlement and repository permissions; hosted routes consume plan credits.",
+                  "value": "Users of their own coding agents supply those accounts and repository permissions. Models run through the Traycer provider use optional pay-as-you-go credits ($1 each) at the upstream API price plus a 20% markup.",
                   "url": "https://docs.traycer.ai/account/pricing",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
-                  "value": "Monthly hosted credits reset while purchased bundles have separate rules; privacy settings and selected providers determine prompt and analytics handling.",
+                  "value": "Neither Free nor Sync includes monthly credits, and bought credit bundles never expire. Auto mode's hosted judge can use credits even in a Claude Code or Codex conversation unless you pick a specific judge model.",
                   "url": "https://docs.traycer.ai/account/pricing",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 }
               ],
               "track": "multi-agent-workspaces"
@@ -8032,6 +8086,79 @@
               ],
               "track": "self-operated-agent-infrastructure",
               "madeBy": "product-company"
+            },
+            {
+              "kind": "map-only",
+              "id": "codex-github-action",
+              "name": "Codex GitHub Action (OpenAI)",
+              "homepage": "https://github.com/openai/codex-action",
+              "summary": "Apache-2.0 GitHub Action from OpenAI that runs Codex in your workflows, for example to review each pull request, using an OpenAI or Azure OpenAI API key.",
+              "cost": "paid",
+              "added": "2026-11-28",
+              "costEvidence": {
+                "url": "https://github.com/openai/codex-action",
+                "checked": "2026-11-28"
+              },
+              "lifecycle": "open",
+              "openness": "open-source",
+              "license": "Apache-2.0",
+              "deployment": "hosted",
+              "inferenceLocation": "vendor-cloud",
+              "links": {
+                "repository": "https://github.com/openai/codex-action",
+                "security": "https://github.com/openai/codex-action/blob/main/docs/security.md",
+                "changelog": "https://github.com/openai/codex-action/blob/main/CHANGELOG.md"
+              },
+              "linksChecked": "2026-11-28",
+              "topics": [
+                "ai-agents",
+                "ai-assisted-coding",
+                "devops-deployment"
+              ],
+              "skills": [
+                "ai-assisted-code-review",
+                "designing-ai-boundaries"
+              ],
+              "facts": [
+                {
+                  "kind": "prerequisite",
+                  "value": "You supply an API key for your provider, such as OPENAI_API_KEY or an Azure OpenAI key, as a GitHub Actions secret. The action is free; model use is billed to that key.",
+                  "url": "https://github.com/openai/codex-action",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "benefit",
+                  "value": "Installs the Codex CLI and runs codex exec with your prompt on any workflow event. The README's example reviews each new pull request and posts Codex's final message as a comment.",
+                  "url": "https://github.com/openai/codex-action",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "application",
+                  "value": "Add a step using openai/codex-action@v1 after actions/checkout, pass the key from secrets and a prompt or prompt file, and choose a permission profile such as :workspace or :read-only for file and network access.",
+                  "url": "https://github.com/openai/codex-action",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "By default it removes the runner user's sudo access before Codex starts, and only users with write access, plus users or bots you list, can trigger it. GitHub-hosted Windows runners support only the unsafe mode.",
+                  "url": "https://github.com/openai/codex-action",
+                  "checked": "2026-11-28"
+                }
+              ],
+              "sharesDomainWith": [
+                "/docs/learn/external-guides/openai-cookbook",
+                "/docs/tools/terminal-agents/openai-codex",
+                "map-only:gpt-oss-openai-open-weight-models",
+                "map-only:gpt-oss-safeguard-openai-safety-models",
+                "map-only:mle-bench",
+                "map-only:openai-privacy-filter",
+                "map-only:openai-simple-evals",
+                "map-only:openai-symphony",
+                "map-only:openai-whisper",
+                "map-only:swe-lancer"
+              ],
+              "track": "issue-to-pr-agents",
+              "madeBy": "product-company"
             }
           ],
           "overview": [
@@ -9005,12 +9132,12 @@
               "id": "onlook",
               "name": "Onlook",
               "homepage": "https://www.onlook.com/",
-              "summary": "Apache-2.0 visual editor for React codebases, free to self-host from GitHub, with a hosted team version sold at custom pricing through sales.",
+              "summary": "Apache-2.0 local-first desktop editor for designing in your real React code with your own coding agent; free to download, with custom-priced team plans.",
               "cost": "freemium",
               "added": "2026-07-28",
               "costEvidence": {
                 "url": "https://www.onlook.com/pricing",
-                "checked": "2026-11-11"
+                "checked": "2026-11-28"
               },
               "links": {
                 "documentation": "https://docs.onlook.com/",
@@ -9022,8 +9149,8 @@
                 "web-development",
                 "ai-assisted-coding"
               ],
-              "lifecycle": "check",
-              "lifecycleNote": "Onlook can be self-hosted for free from GitHub; the hosted team version is offered at custom pricing through a demo or sales contact. The last commit on the repository's main branch was July 22, 2026.",
+              "lifecycle": "open",
+              "lifecycleNote": "Onlook is a free desktop app for Mac, Windows and Linux; team plans are sold at custom pricing through a demo or sales contact.",
               "openness": "open-source",
               "license": "Apache-2.0",
               "deployment": "hybrid",
@@ -9033,32 +9160,28 @@
                   "kind": "benefit",
                   "value": "The visual editor works against React source and supports local export or GitHub publishing.",
                   "url": "https://www.onlook.com/pricing",
-                  "checked": "2026-11-11"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
-                  "value": "Self-hosting requires the repository, development dependencies and any chosen model or deployment services.",
+                  "value": "Onlook ships no model: you connect your own Claude Code or ChatGPT/Codex account. The desktop app opens a local Git repository and runs your own dev server; a source build needs no Onlook account.",
                   "url": "https://github.com/onlook-dev/onlook",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
-                  "value": "The hosted team edition has custom pricing and is arranged by contacting Onlook or booking a demo; self-hosting remains free from the public repository.",
+                  "value": "The team plan (templates, branching, theming, SSO and admin controls) has custom pricing arranged by contacting Onlook or booking a demo; the desktop app is a free download and the source is on GitHub.",
                   "url": "https://www.onlook.com/pricing",
-                  "checked": "2026-11-11"
+                  "checked": "2026-11-28"
                 }
               ],
-              "linksChecked": "2026-08-12",
-              "lifecycleEvidence": {
-                "url": "https://www.onlook.com/pricing",
-                "checked": "2026-11-11"
-              },
+              "linksChecked": "2026-11-28",
               "adoption": {
                 "signal": "github-stars",
-                "value": 26524,
+                "value": 27996,
                 "evidence": {
                   "url": "https://github.com/onlook-dev/onlook",
-                  "checked": "2026-08-20"
+                  "checked": "2026-11-28"
                 }
               },
               "track": "local-and-self-hosted-builders"
@@ -9448,6 +9571,126 @@
                 }
               ],
               "track": "internal-tool-builders",
+              "madeBy": "product-company"
+            },
+            {
+              "kind": "map-only",
+              "id": "kombai",
+              "name": "Kombai",
+              "homepage": "https://kombai.com/",
+              "summary": "Front-end design agent, as a desktop app or IDE extension, that designs UIs on a canvas and writes code reusing your repo's components, with a free tier.",
+              "cost": "freemium",
+              "added": "2026-11-28",
+              "costEvidence": {
+                "url": "https://kombai.com/pricing",
+                "checked": "2026-11-28"
+              },
+              "lifecycle": "open",
+              "openness": "proprietary",
+              "deployment": "hybrid",
+              "inferenceLocation": "vendor-cloud",
+              "links": {
+                "pricing": "https://kombai.com/pricing",
+                "documentation": "https://docs.kombai.com/",
+                "changelog": "https://kombai.com/changelog/",
+                "privacy": "https://kombai.com/privacy/"
+              },
+              "linksChecked": "2026-11-28",
+              "topics": [
+                "web-development",
+                "ai-assisted-coding"
+              ],
+              "skills": [
+                "prompting-and-context"
+              ],
+              "facts": [
+                {
+                  "kind": "eligibility",
+                  "value": "The Free plan gives 150 credits on sign-up and 50 a day, up to 300 a month. Pro costs $20 a month for 2,000 credits; the Team plan starts at $40 a month.",
+                  "url": "https://kombai.com/pricing",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "benefit",
+                  "value": "Explores designs on an infinite canvas, imports Figma files natively, and writes code that reuses the components, tokens and hooks from your repository, npm packages or Storybook.",
+                  "url": "https://kombai.com/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "application",
+                  "value": "Install the desktop app, or the extension for VS Code, Cursor, Antigravity, Trae or Kiro from their marketplaces or the Open VSX Registry.",
+                  "url": "https://kombai.com/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "The pricing page lists 'No AI training on your data' and SOC 2 compliance from the Pro plan upward, not on the Free plan.",
+                  "url": "https://kombai.com/pricing",
+                  "checked": "2026-11-28"
+                }
+              ],
+              "track": "design-to-code",
+              "madeBy": "product-company"
+            },
+            {
+              "kind": "map-only",
+              "id": "manus",
+              "name": "Manus",
+              "homepage": "https://manus.im/",
+              "summary": "Hosted general AI agent that builds and deploys full-stack websites and apps from a description, plus research and slides, with a free plan of daily credits.",
+              "cost": "freemium",
+              "added": "2026-11-28",
+              "costEvidence": {
+                "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+                "checked": "2026-11-28"
+              },
+              "lifecycle": "open",
+              "openness": "proprietary",
+              "deployment": "hosted",
+              "inferenceLocation": "vendor-cloud",
+              "links": {
+                "pricing": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+                "documentation": "https://help.manus.im/en"
+              },
+              "linksChecked": "2026-11-28",
+              "topics": [
+                "web-development",
+                "ai-agents"
+              ],
+              "facts": [
+                {
+                  "kind": "eligibility",
+                  "value": "The Free plan gives 300 refresh credits a day, capped at 1,500 a month and usable only with Manus 2.0 lite, one task at a time and two scheduled automations. Pro starts at $20 a month for 4,000 credits.",
+                  "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "benefit",
+                  "value": "Describe a site or app in plain language and it writes the code with a database, backend and login, can set up Stripe payments and analytics, and lets you export the full code.",
+                  "url": "https://manus.im/features/webapp",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "prerequisite",
+                  "value": "Credits pay for model tokens, cloud virtual machines and third-party APIs, so each task's cost depends on its complexity and length; tasks that fail through Manus's own fault are refunded.",
+                  "url": "https://help.manus.im/en/articles/11711097-what-are-the-rules-for-credits-consumption-and-how-can-i-obtain-them",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "Deployed apps run on a separate pay-as-you-go hosting balance. Sites on a manus.space address stay online after a subscription ends while the free allowance or balance lasts; custom domains need a subscription.",
+                  "url": "https://help.manus.im/en/articles/13885710-how-does-webdev-billing-work",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "application",
+                  "value": "Use it in the browser, the Manus Studio desktop app or the mobile app. Opting out of data training is listed only on the Team plan, from $20 per seat a month.",
+                  "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+                  "checked": "2026-11-28"
+                }
+              ],
+              "sharesDomainWith": "map-only:manus-context-engineering-lessons",
+              "track": "hosted-app-builders",
               "madeBy": "product-company"
             }
           ],
@@ -75835,6 +76078,258 @@
               ],
               "track": "short-courses",
               "madeBy": "commercial-publisher"
+            },
+            {
+              "kind": "map-only",
+              "id": "anthropic-ai-native-sdlc-playbook",
+              "name": "The AI-native SDLC playbook (Anthropic Academy)",
+              "homepage": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+              "summary": "Anthropic's free course for leads whose teams use Claude Code: plays for each SDLC stage, from intent files and evals in CI to hooks as approval gates.",
+              "cost": "free",
+              "added": "2026-11-28",
+              "costEvidence": {
+                "url": "https://academy.claude.com/",
+                "checked": "2026-11-28"
+              },
+              "costNote": "Free; the plays assume your organization already uses Claude Code and that you can change its Git repository and CI pipeline.",
+              "lifecycle": "open",
+              "scope": "course",
+              "level": "advanced",
+              "topics": [
+                "ai-assisted-coding",
+                "software-engineering-practice",
+                "devops-deployment"
+              ],
+              "skills": [
+                "plan-before-you-build",
+                "ai-assisted-code-review",
+                "designing-ai-boundaries"
+              ],
+              "about": [
+                "claude-code"
+              ],
+              "languageCodes": [
+                "en",
+                "de",
+                "es",
+                "fr",
+                "ja",
+                "ko",
+                "zh-Hans",
+                "zh-Hant"
+              ],
+              "languageEvidence": {
+                "url": "https://academy.claude.com/ja/courses/ai-native-sdlc-playbook",
+                "checked": "2026-11-28"
+              },
+              "facts": [
+                {
+                  "kind": "benefit",
+                  "value": "Lessons for six stages (plan, design, build, test, deploy, maintain): intent.md, plan mode, CLAUDE.md, skills, parallel sessions and subagents, feedback loops, continuous evals in CI, AI pull-request review, hooks as approval gates and CI/CD.",
+                  "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "eligibility",
+                  "value": "Written for engineering, platform and security leads whose organization already uses Claude Code, especially large and regulated enterprises; anyone can open the lessons.",
+                  "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "prerequisite",
+                  "value": "Daily comfort with Claude Code, plus a Git repository and CI pipeline you are allowed to change; each play lists its own prerequisites.",
+                  "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "Listed as 14 lessons and 1.5 hours with no completion badge; signing in saves progress, and the same playbook is also published as one page on the Claude blog.",
+                  "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+                  "checked": "2026-11-28"
+                }
+              ],
+              "sharesDomainWith": [
+                "/docs/learn/courses/ai-assisted-development/anthropic-academy",
+                "map-only:anthropic-ai-fluency-for-builders",
+                "map-only:anthropic-building-with-the-claude-api",
+                "map-only:anthropic-claude-101",
+                "map-only:anthropic-claude-code-101",
+                "map-only:anthropic-claude-code-in-action",
+                "map-only:anthropic-claude-platform-101",
+                "map-only:anthropic-introduction-to-agent-skills",
+                "map-only:anthropic-introduction-to-subagents"
+              ],
+              "track": "product-courses",
+              "madeBy": "product-company"
+            },
+            {
+              "kind": "map-only",
+              "id": "bolt-onboarding-series",
+              "name": "Bolt Onboarding Series and video tutorials (Bolt)",
+              "homepage": "https://support.bolt.new/get-started/video-tutorials",
+              "summary": "Bolt's official video lessons: an hour-long onboarding playlist on the common tasks of building an app in Bolt, plus tutorials on integrations.",
+              "cost": "free",
+              "added": "2026-11-28",
+              "costEvidence": {
+                "url": "https://support.bolt.new/get-started/video-tutorials",
+                "checked": "2026-11-28"
+              },
+              "costNote": "Free to watch on YouTube; building along on Bolt's Free plan ($0, no card) is capped at 300K tokens a day and 1M a month.",
+              "lifecycle": "open",
+              "scope": "course",
+              "level": "newcomer",
+              "topics": [
+                "ai-assisted-coding",
+                "web-development"
+              ],
+              "skills": [
+                "prompting-and-context",
+                "plan-before-you-build",
+                "git-and-version-control"
+              ],
+              "about": [
+                "bolt"
+              ],
+              "languageCodes": [
+                "en"
+              ],
+              "languageEvidence": {
+                "url": "https://support.bolt.new/get-started/video-tutorials",
+                "checked": "2026-11-28"
+              },
+              "facts": [
+                {
+                  "kind": "benefit",
+                  "value": "An onboarding playlist of about an hour on the most common tasks and skills for building in Bolt, which you can watch whole or one video at a time.",
+                  "url": "https://support.bolt.new/get-started/video-tutorials",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "application",
+                  "value": "Featured lessons: use Plan Mode, prompt to reduce token use, manage version control in Bolt and GitHub, turn Google Stitch designs into an app, import a Figma frame, and connect MCP servers.",
+                  "url": "https://support.bolt.new/get-started/video-tutorials",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "eligibility",
+                  "value": "Watching needs no account, but building along needs a Bolt account, and StackBlitz's terms require users to be at least 18, or the age of majority where that is higher.",
+                  "url": "https://stackblitz.com/terms-of-service",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "prerequisite",
+                  "value": "Bolt's Free plan costs $0 with no card and allows 300K tokens a day and 1M tokens a month; Pro starts at $25 a month.",
+                  "url": "https://bolt.new/pricing",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "New tutorials are added to Bolt's YouTube channel regularly, so the tutorials playlist keeps growing beyond the onboarding hour.",
+                  "url": "https://support.bolt.new/get-started/video-tutorials",
+                  "checked": "2026-11-28"
+                }
+              ],
+              "track": "product-courses",
+              "madeBy": "product-company"
+            },
+            {
+              "kind": "map-only",
+              "id": "microsoft-learn-github-spec-kit-get-started",
+              "name": "Get started with spec-driven development and GitHub Spec Kit (Microsoft Learn)",
+              "homepage": "https://learn.microsoft.com/en-us/training/modules/spec-driven-development-github-spec-kit-greenfield-intro/",
+              "summary": "Free Microsoft Learn module on spec-driven development: use GitHub Spec Kit with Copilot to write a constitution, spec, plan and tasks, then build an app.",
+              "cost": "free",
+              "added": "2026-11-28",
+              "costEvidence": {
+                "url": "https://learn.microsoft.com/en-us/training/support/faq",
+                "checked": "2026-11-28"
+              },
+              "costNote": "Training is free; the exercise needs a GitHub account and VS Code, and Microsoft says the Copilot Free plan is enough.",
+              "lifecycle": "open",
+              "scope": "course",
+              "level": "intermediate",
+              "topics": [
+                "ai-assisted-coding",
+                "software-engineering-practice"
+              ],
+              "skills": [
+                "plan-before-you-build",
+                "prompting-and-context"
+              ],
+              "about": [
+                "github-spec-kit"
+              ],
+              "languageCodes": [
+                "en",
+                "ja",
+                "zh-Hans",
+                "zh-Hant",
+                "ko",
+                "es",
+                "pt-BR",
+                "de",
+                "fr",
+                "it"
+              ],
+              "languageEvidence": {
+                "url": "https://learn.microsoft.com/ja-jp/training/modules/spec-driven-development-github-spec-kit-greenfield-intro/",
+                "checked": "2026-11-28"
+              },
+              "facts": [
+                {
+                  "kind": "benefit",
+                  "value": "Eleven units: what spec-driven development is, its principles and phases (Specify, Plan, Tasks, Implement), a comparison with Waterfall, Agile and TDD, installing Spec Kit, its commands, a greenfield exercise, a knowledge check and a summary.",
+                  "url": "https://learn.microsoft.com/en-us/training/modules/spec-driven-development-github-spec-kit-greenfield-intro/1-introduction",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "prerequisite",
+                  "value": "Familiarity with GitHub and GitHub Copilot and a basic understanding of software development workflows.",
+                  "url": "https://learn.microsoft.com/en-us/training/modules/spec-driven-development-github-spec-kit-greenfield-intro/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "eligibility",
+                  "value": "The exercise needs a GitHub account and Visual Studio Code; a free individual GitHub account on the Copilot Free plan is enough to complete it.",
+                  "url": "https://learn.microsoft.com/en-us/training/modules/spec-driven-development-github-spec-kit-greenfield-intro/9-exercise-create-greenfield-application-github-spec-kit",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "application",
+                  "value": "The 60-minute exercise opens instructions on a public GitHub page: initialize Spec Kit, update the constitution from stakeholder documents, generate spec.md, plan.md and tasks.md, then implement an MVP app.",
+                  "url": "https://learn.microsoft.com/en-us/training/modules/spec-driven-development-github-spec-kit-greenfield-intro/9-exercise-create-greenfield-application-github-spec-kit",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "Each unit can be watched as video or read as text; signing in is optional and records progress, the knowledge check and a badge.",
+                  "url": "https://learn.microsoft.com/en-us/training/modules/spec-driven-development-github-spec-kit-greenfield-intro/1-introduction",
+                  "checked": "2026-11-28"
+                }
+              ],
+              "sharesDomainWith": [
+                "/docs/learn/courses/career-and-regional/microsoft-learn-localized-editions",
+                "map-only:accessibility-fundamentals-microsoft-learn",
+                "map-only:azure-ai-content-safety",
+                "map-only:github-copilot-certification-gh-300",
+                "map-only:microsoft-agent-framework",
+                "map-only:microsoft-certification-practice-assessments",
+                "map-only:microsoft-learn-agentic-programming-tools",
+                "map-only:microsoft-learn-build-with-playwright",
+                "map-only:microsoft-learn-code-maintenance-copilot-agent",
+                "map-only:microsoft-learn-develop-ai-agents-azure",
+                "map-only:microsoft-learn-for-educators-msle",
+                "map-only:microsoft-learn-get-started-ai-assisted-development",
+                "map-only:microsoft-learn-github-copilot-fundamentals",
+                "map-only:microsoft-learn-introduction-to-mcp-server",
+                "map-only:microsoft-learn-mcp-server",
+                "map-only:microsoft-learn-pull-requests-on-github",
+                "map-only:microsoft-learn-testing-with-pytest",
+                "map-only:microsoft-qna",
+                "map-only:wsl"
+              ],
+              "track": "product-courses",
+              "madeBy": "product-company"
             }
           ],
           "overview": [
@@ -91031,6 +91526,71 @@
               ],
               "track": "online-academies",
               "madeBy": "commercial-publisher"
+            },
+            {
+              "kind": "map-only",
+              "id": "devin-university",
+              "name": "Devin University (Cognition)",
+              "homepage": "https://learndevin.com/",
+              "summary": "Cognition's course site for its Devin cloud agent: short lessons on delegating, reviewing and managing Devin's work, with optional certification exams.",
+              "cost": "free",
+              "added": "2026-11-28",
+              "costEvidence": {
+                "url": "https://learndevin.com/",
+                "checked": "2026-11-28"
+              },
+              "costNote": "Lessons open without sign-in and show no price; practising needs Devin Cloud, which starts with the $20-a-month Pro plan.",
+              "lifecycle": "open",
+              "scope": "catalog",
+              "level": "intermediate",
+              "topics": [
+                "ai-agents",
+                "ai-assisted-coding",
+                "software-engineering-practice"
+              ],
+              "skills": [
+                "plan-before-you-build",
+                "ai-assisted-code-review",
+                "designing-ai-boundaries"
+              ],
+              "about": [
+                "devin"
+              ],
+              "languageCodes": [
+                "en"
+              ],
+              "languageEvidence": {
+                "url": "https://learndevin.com/",
+                "checked": "2026-11-28"
+              },
+              "facts": [
+                {
+                  "kind": "benefit",
+                  "value": "Five courses and 42 lessons: Devin Foundations, Cloud 101 to 103 (understanding a codebase with DeepWiki, scoping and handing off a task, Devin Review, Rules and Skills, session costs) and Devin for Admins; more tracks are marked coming soon.",
+                  "url": "https://learndevin.com/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "eligibility",
+                  "value": "Lessons can be read without an account; the Devin Basics and Devin Certified exams need sign-in, and Devin Certified asks for four courses and 16 of 20 exam questions correct.",
+                  "url": "https://learndevin.com/certifications/certified",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "prerequisite",
+                  "value": "Hands-on lessons hand tasks to Devin Cloud; Devin's Free plan has no cloud agents, which start with the Pro plan at $20 a month.",
+                  "url": "https://devin.ai/pricing",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "Courses are short: Cloud 101 is about 30 minutes in seven lessons that mix reading, one interactive lesson and a knowledge check.",
+                  "url": "https://learndevin.com/course/cloud-101",
+                  "checked": "2026-11-28"
+                }
+              ],
+              "track": "product-academies",
+              "madeBy": "product-company"
             }
           ],
           "overview": [
@@ -99018,6 +99578,137 @@
                 "map-only:cloudflare-sandbox-sdk",
                 "map-only:cloudflare-vectorize",
                 "map-only:cloudflare-workers"
+              ],
+              "track": "written-lessons",
+              "madeBy": "product-company"
+            },
+            {
+              "kind": "map-only",
+              "id": "freecodecamp-trae-ide-multi-agent-coding",
+              "name": "AI-Assisted Development Tutorial: Multi-Agent Coding & Deployment with TRAE IDE (freeCodeCamp)",
+              "homepage": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+              "summary": "Free 23-minute freeCodeCamp video by Ania Kubow on TRAE IDE: plan, build and deploy a full-stack habit tracker using its solo mode and several agents.",
+              "cost": "free",
+              "added": "2026-11-28",
+              "costEvidence": {
+                "url": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+                "checked": "2026-11-28"
+              },
+              "costNote": "Free to watch on YouTube; building along uses TRAE, whose plans and usage limits are on its own card.",
+              "lifecycle": "open",
+              "scope": "single",
+              "level": "intermediate",
+              "topics": [
+                "ai-assisted-coding",
+                "ai-agents",
+                "web-development"
+              ],
+              "skills": [
+                "plan-before-you-build",
+                "prompting-and-context"
+              ],
+              "about": [
+                "trae"
+              ],
+              "languageCodes": [
+                "en"
+              ],
+              "languageEvidence": {
+                "url": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+                "checked": "2026-11-28"
+              },
+              "facts": [
+                {
+                  "kind": "benefit",
+                  "value": "Covers TRAE's IDE mode and solo mode: turn one sentence into a requirements document and task list, run agents in parallel on a frontend and a Node.js and PostgreSQL backend, and work with local files and sandboxed execution.",
+                  "url": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "application",
+                  "value": "The last section prepares the app for production and deploys it to Vercel.",
+                  "url": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "One video of about 23 minutes on the freeCodeCamp.org YouTube channel, published in July 2026 and created by Ania Kubow; the description says it was made possible by a grant from TRAE.",
+                  "url": "https://www.youtube.com/watch?v=yVga-_gMfIM",
+                  "checked": "2026-11-28"
+                }
+              ],
+              "sharesDomainWith": [
+                "/docs/learn/courses/career-and-regional/freecodecamp-spanish-portuguese-chinese",
+                "/docs/learn/courses/coding-foundations/freecodecamp",
+                "map-only:freecodecamp-agentic-coding-with-codex",
+                "map-only:freecodecamp-evaluate-ai-code-quality",
+                "map-only:freecodecamp-learn-to-code-book",
+                "map-only:freecodecamp-news",
+                "map-only:freecodecamp-news-contributors",
+                "map-only:freecodecamp-run-and-customize-llms-locally-with-ollama"
+              ],
+              "track": "recorded-talks",
+              "madeBy": "nonprofit"
+            },
+            {
+              "kind": "map-only",
+              "id": "qwen-code-quick-start",
+              "name": "Qwen Code Quick Start: From Installation to Your First AI Coding Task (Qwen Team)",
+              "homepage": "https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/getting-started/",
+              "summary": "The Qwen team's quick start for Qwen Code, with a video per step: install it, connect a model provider, run a first task, add Skills and use VS Code.",
+              "cost": "free",
+              "added": "2026-11-28",
+              "costEvidence": {
+                "url": "https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/getting-started/",
+                "checked": "2026-11-28"
+              },
+              "costNote": "Free to read; the steps have you paste an API key from Alibaba Cloud Model Studio, whose account and billing terms apply.",
+              "lifecycle": "open",
+              "scope": "single",
+              "level": "newcomer",
+              "topics": [
+                "ai-assisted-coding",
+                "ai-agents"
+              ],
+              "skills": [
+                "prompting-and-context"
+              ],
+              "about": [
+                "qwen-code"
+              ],
+              "languageCodes": [
+                "en",
+                "zh-Hans",
+                "ja",
+                "ko",
+                "de",
+                "fr",
+                "ru",
+                "pt-BR"
+              ],
+              "languageEvidence": {
+                "url": "https://qwenlm.github.io/qwen-code-docs/zh/blog/quickstart/getting-started/",
+                "checked": "2026-11-28"
+              },
+              "facts": [
+                {
+                  "kind": "benefit",
+                  "value": "Five short sections, each with a video demo: install by script or npm, connect a model provider (or edit ~/.qwen/settings.json), start a first task in natural language, install Skills, and use the VS Code extension.",
+                  "url": "https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/getting-started/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "prerequisite",
+                  "value": "Install commands cover Windows, macOS and Linux; you then need an API key from a model provider, and the guide recommends Alibaba Cloud's Model Studio (Bailian).",
+                  "url": "https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/getting-started/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "A single tutorial page by the Qwen Team, dated 13 July 2026 and last updated 3 November 2026; it links to follow-on posts on real-world cases, advanced usage and showcase videos.",
+                  "url": "https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/getting-started/",
+                  "checked": "2026-11-28"
+                }
               ],
               "track": "written-lessons",
               "madeBy": "product-company"
@@ -127025,6 +127716,216 @@
                 "map-only:stanford-cs224n",
                 "map-only:stanford-cs25-transformers-united",
                 "map-only:stanford-cs253-web-security"
+              ],
+              "track": "lectures-and-assignments",
+              "madeBy": "university"
+            },
+            {
+              "kind": "map-only",
+              "id": "mit-6-s950-agency-with-ai",
+              "name": "6.S950 Agency with AI: Effective AI Use in Applied Machine-Learning Projects (MIT)",
+              "homepage": "https://agencyai.mit.edu/",
+              "summary": "Fall 2026 MIT class on working with coding agents in applied ML projects: spec-driven work, harness engineering and evals, with public slides and labs.",
+              "cost": "free",
+              "added": "2026-11-28",
+              "costEvidence": {
+                "url": "https://agencyai.mit.edu/",
+                "checked": "2026-11-28"
+              },
+              "costNote": "Slides, lab handouts and the lab repository are public; labs pair a local Ollama model with Claude, which you supply yourself.",
+              "lifecycle": "open",
+              "scope": "course",
+              "level": "advanced",
+              "topics": [
+                "ai-assisted-coding",
+                "ai-agents",
+                "ai-evaluation"
+              ],
+              "skills": [
+                "plan-before-you-build",
+                "designing-ai-boundaries",
+                "evaluating-ai-outputs"
+              ],
+              "languageCodes": [
+                "en"
+              ],
+              "languageEvidence": {
+                "url": "https://agencyai.mit.edu/syllabus/",
+                "checked": "2026-11-28"
+              },
+              "facts": [
+                {
+                  "kind": "benefit",
+                  "value": "Lecture pages embed slides (ten of twelve so far) and all nine lab handouts are public, in four modules: framing and reading; build and the harness (vibe or spec, the abstraction ladder, the harness, multi-agent work); data and evaluation; reflection and writing.",
+                  "url": "https://agencyai.mit.edu/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "prerequisite",
+                  "value": "MIT's 6.390 Introduction to Machine Learning, 6.101 Fundamentals of Programming and 6.121 Introduction to Algorithms, strictly enforced.",
+                  "url": "https://agencyai.mit.edu/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "eligibility",
+                  "value": "Enrollment was limited to MIT students and is closed, with no listeners or cross-registration; outside readers can use the public lecture and lab pages, and we found no recordings linked.",
+                  "url": "https://agencyai.mit.edu/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "application",
+                  "value": "Labs are hands-on: Lab 5 has you read a small agent's harness from the course's public GitHub repository, run it with qwen3:1.7b on Ollama, then work with Claude to catch or prevent a failure and swap the model and harness.",
+                  "url": "https://agencyai.mit.edu/lab5/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "Undergraduate class, 12 units: a lecture on Tuesdays and a lab on Thursdays, a semester-long project, and a personal portfolio of reusable AI workflows built along the way.",
+                  "url": "https://agencyai.mit.edu/",
+                  "checked": "2026-11-28"
+                }
+              ],
+              "track": "lectures-and-assignments",
+              "madeBy": "university"
+            },
+            {
+              "kind": "map-only",
+              "id": "mit-building-with-ai-scientists-engineers",
+              "name": "Building with AI: A Hands-On Course for Scientists and Engineers (MIT Schwarzman College of Computing)",
+              "homepage": "https://computing.mit.edu/building-with-ai-a-hands-on-course-for-scientists-and-engineers/",
+              "summary": "Recordings of MIT's 2026 five-session course for scientists and engineers without CS training: AI agents, coding with copilots, data, charts and models.",
+              "cost": "free",
+              "added": "2026-11-28",
+              "costEvidence": {
+                "url": "https://web.mit.edu/webcast/computing/s26/0926/1.html",
+                "checked": "2026-11-28"
+              },
+              "costNote": "Recordings play on public MIT webcast pages with no sign-in or price shown; the live sessions were for MIT researchers.",
+              "lifecycle": "open",
+              "scope": "course",
+              "level": "newcomer",
+              "topics": [
+                "ai-assisted-coding",
+                "ai-agents",
+                "data-and-sql"
+              ],
+              "skills": [
+                "plan-before-you-build",
+                "testing-with-ai",
+                "prompting-and-context"
+              ],
+              "languageCodes": [
+                "en"
+              ],
+              "languageEvidence": {
+                "url": "https://web.mit.edu/webcast/computing/s26/0926/1.html",
+                "checked": "2026-11-28"
+              },
+              "facts": [
+                {
+                  "kind": "benefit",
+                  "value": "Five recorded modules of about three hours each: Introduction to AI Agents; AI Coding for Non-CS; Data Scraping and Cleanup; Data Visualization; Foundation Models and Fine-Tuning.",
+                  "url": "https://web.mit.edu/webcast/computing/s26/0926/1.html",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "prerequisite",
+                  "value": "Written for people outside AI and computer science who want practical skills; no prior coding experience is assumed.",
+                  "url": "https://web.mit.edu/webcast/computing/s26/0926/1.html",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "application",
+                  "value": "Module 2 teaches copilot-driven development as a method: write a specification with a way to check correctness, split the problem into pieces a copilot can get right and you can verify, and test each phase before building on it.",
+                  "url": "https://web.mit.edu/webcast/computing/s26/0926/2.html",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "eligibility",
+                  "value": "The live workshop (31 August to 4 September 2026) was for MIT faculty, principal investigators and graduate students; outside learners can watch the recordings.",
+                  "url": "https://computing.mit.edu/building-with-ai-a-hands-on-course-for-scientists-and-engineers/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "Taught by Wojciech Matusik (MIT EECS) and Hanspeter Pfister (Harvard SEAS); each module page lists its session as 9:30 to 12:30 US Eastern time.",
+                  "url": "https://web.mit.edu/webcast/computing/s26/0926/1.html",
+                  "checked": "2026-11-28"
+                }
+              ],
+              "track": "lectures-only",
+              "madeBy": "university"
+            },
+            {
+              "kind": "map-only",
+              "id": "nycu-csic30216-ai-in-the-loop",
+              "name": "AI-in-the-Loop in Software Project Cycle (CSIC30216, National Yang Ming Chiao Tung University)",
+              "homepage": "https://csic30216-fall26.denniswang.net/",
+              "summary": "Fall 2026 NYCU class on software engineering with AI agents: public weekly lab guides and modules on prompts, tool use, RAG, testing and debugging.",
+              "cost": "free",
+              "added": "2026-11-28",
+              "costEvidence": {
+                "url": "https://csic30216-fall26.denniswang.net/calendar/",
+                "checked": "2026-11-28"
+              },
+              "costNote": "Lab guides and modules are public; starter files and submissions use NYCU's E3, and labs need your own Claude and API access.",
+              "lifecycle": "open",
+              "scope": "course",
+              "level": "intermediate",
+              "topics": [
+                "ai-assisted-coding",
+                "software-engineering-practice",
+                "prompt-engineering"
+              ],
+              "skills": [
+                "prompting-and-context",
+                "debugging-with-ai",
+                "evaluating-ai-outputs"
+              ],
+              "languageCodes": [
+                "en"
+              ],
+              "languageEvidence": {
+                "url": "https://csic30216-fall26.denniswang.net/syllabus/",
+                "checked": "2026-11-28"
+              },
+              "facts": [
+                {
+                  "kind": "benefit",
+                  "value": "The public calendar links weekly lab guides and self-paced modules: prompting for code generation, why prompts fail, tool use and MCP, RAG, prompt testing with PromptFoo, debugging an AI-generated codebase, and when an agent is the right tool.",
+                  "url": "https://csic30216-fall26.denniswang.net/calendar/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "prerequisite",
+                  "value": "Basic computer science and programming experience; no prior machine learning, AI or AI-assisted programming is needed, and the class does not teach basic programming.",
+                  "url": "https://csic30216-fall26.denniswang.net/syllabus/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "eligibility",
+                  "value": "Starter files, quizzes, grading and submissions use NYCU's E3 platform for enrolled students, and the class hands out Anthropic API keys there; outside readers can follow the guides but need their own files, keys and Claude access.",
+                  "url": "https://csic30216-fall26.denniswang.net/labs/week7/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "application",
+                  "value": "Example: the Week 11 lab debugs the same AI-written Python app twice, first by pasting code into claude.ai and then by letting Claude Code read files, run tests and edit code while you supervise.",
+                  "url": "https://csic30216-fall26.denniswang.net/labs/week11/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "One Monday session a week (about 60 minutes of lecture and 60 of lab) plus a self-paced module of about 60 minutes, with individual assignments and a team project all term.",
+                  "url": "https://csic30216-fall26.denniswang.net/syllabus/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "deadline",
+                  "value": "The Fall 2026 class is in progress: slides and lab guides are linked as they are released, and final presentations are on 21 December 2026.",
+                  "url": "https://csic30216-fall26.denniswang.net/calendar/",
+                  "checked": "2026-11-28"
+                }
               ],
               "track": "lectures-and-assignments",
               "madeBy": "university"

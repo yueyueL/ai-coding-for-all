@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-plandex",
+  "title": "Plandex: still MIT self-host only, cloud wound down, no new commits",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the Plandex GitHub README, LICENSE and main-branch commit history on 2026-11-28. Plandex is still MIT; the README still says Plandex Cloud has been winding down since 10/3/2025 and accepts no new users, and still documents the self-hosted local mode with Docker, your own OpenRouter or other provider key, an optional Claude Pro or Max subscription, Windows only through WSL, and a 2M-token effective context window. The newest commit on main is still from October 3, 2025, so the check note holds. plandex.ai and docs.plandex.ai still do not resolve from this environment, which also means the README's one-line install script (hosted on plandex.ai) could not be fetched; a person may want to say so on the row. The Discord invite returns no readable text to a plain fetch, so linksChecked is not moved.",
+  "tasks": ["stale-evidence:plandex"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "plandex",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/plandex-ai/plandex",
+        "https://github.com/plandex-ai/plandex/blob/main/LICENSE",
+        "https://github.com/plandex-ai/plandex/commits/main"
+      ],
+      "quotes": [
+        {"url": "https://github.com/plandex-ai/plandex", "quote": "Plandex Cloud Winding down as of 10/3/2025 and no longer accepting new users."},
+        {"url": "https://github.com/plandex-ai/plandex/blob/main/LICENSE", "quote": "MIT License Copyright (c) 2025 PlandexAI Inc."},
+        {"url": "https://github.com/plandex-ai/plandex/commits/main", "quote": "Commits on Oct 3, 2025 link to cloud wind down post"}
+      ]
+    }
+  ]
+}

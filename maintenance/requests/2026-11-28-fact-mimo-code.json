@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-mimo-code",
+  "title": "MiMo Code: README no longer lists an npm install; free no-login use and MIT licence unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the license, the README, the product page, the use-restrictions file and the docs start page today. The license is still MIT (cost stays free). The product page still says you can start without login for a free experience of a multimodal model it compares to Claude Sonnet 4.6, still lists Compose mode and memory, and publishes no quota. The README still offers Xiaomi MiMo OAuth, ChatGPT/Codex OAuth, a Claude Code import, catalog API keys and custom OpenAI-compatible providers at first launch, still says MiMoCode is built as a fork of OpenCode and that Xiaomi-hosted services follow the MiMo Terms of Service, and still calls Terminal.app unsupported; USE_RESTRICTIONS.md still bars military use. One change: the README's quick start now lists only the curl installer for macOS and Linux and install.ps1 for Windows, and no longer documents npm install -g @mimo-ai/cli, so the application fact drops it. The docs link answered.",
+  "tasks": ["stale-evidence:mimo-code"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "mimo-code",
+      "kind": "application",
+      "expect": "macOS and Linux use curl https://mimo.xiaomi.com/install | bash; Windows uses the official install.ps1; all platforms can npm install -g @mimo-ai/cli. Then run mimo. The built-in macOS Terminal.app is documented as unsupported.",
+      "value": "macOS and Linux install with curl -fsSL https://mimo.xiaomi.com/install | bash; Windows uses the official install.ps1 in PowerShell. Then run mimo, and the first launch guides setup. The built-in macOS Terminal.app is documented as unsupported.",
+      "evidence": {
+        "url": "https://github.com/XiaomiMiMo/MiMo-Code",
+        "checked": "2026-11-28",
+        "quote": "The first launch guides you through configuration automatically."
+      },
+      "reason": "The README's install section no longer mentions an npm route."
+    },
+    {
+      "op": "verify",
+      "id": "mimo-code",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/XiaomiMiMo/MiMo-Code/blob/main/LICENSE",
+        "https://github.com/XiaomiMiMo/MiMo-Code",
+        "https://mimo.xiaomi.com/coder",
+        "https://github.com/XiaomiMiMo/MiMo-Code/blob/main/USE_RESTRICTIONS.md",
+        "https://mimo.xiaomi.com/zh/mimocode/start"
+      ],
+      "quotes": [
+        {"url": "https://github.com/XiaomiMiMo/MiMo-Code/blob/main/LICENSE", "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy"},
+        {"url": "https://github.com/XiaomiMiMo/MiMo-Code", "quote": "MiMoCode is built as a fork of OpenCode."},
+        {"url": "https://mimo.xiaomi.com/coder", "quote": "无需登录，开箱即用，免费体验比肩 Claude Sonnet 4.6 级别多模态模型。"},
+        {"url": "https://github.com/XiaomiMiMo/MiMo-Code/blob/main/USE_RESTRICTIONS.md", "quote": "For any military purpose or application;"},
+        {"url": "https://mimo.xiaomi.com/zh/mimocode/start", "quote": "MiMo Code 是一款面向开发者的 AI 编码代理。"}
+      ]
+    }
+  ]
+}

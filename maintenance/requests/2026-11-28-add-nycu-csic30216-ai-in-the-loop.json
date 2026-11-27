@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "id": "2026-11-28-add-nycu-csic30216-ai-in-the-loop",
+  "title": "Add NYCU CSIC30216 AI-in-the-Loop in Software Project Cycle (Fall 2026)",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Learning discovery for the owner's priority, practical AI-assisted software engineering, from outside the US. Read on 2026-11-28: National Yang Ming Chiao Tung University's Fall 2026 class CSIC30216, taught by Dennis Wang and Yu-Chun (Grace) Yen, trains students to specify intent for AI coding agents, test prompts, evaluate agent output and keep software engineering practice (PR review, decision logs, documentation) in AI-assisted projects. Its course site publishes the syllabus, calendar, weekly lab guides and self-paced modules in English; starter files, slides on the course portal, quizzes and submissions sit on NYCU's E3 platform, and the labs use Claude, Claude Code and the Anthropic API with class-provided keys, so the row says what an outside reader can use and what they must bring. Level intermediate: the syllabus asks for programming experience and does not teach basic programming. It sits beside the US classes on the AI-assisted coding route (CMU 17-214, UT Austin CS 378) as an Asian example with public hands-on labs. Not Featured and not a suggested start: the class is its first term and still in progress.",
+  "tasks": [],
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "resources/university-class-materials",
+      "row": {
+        "kind": "map-only",
+        "id": "nycu-csic30216-ai-in-the-loop",
+        "name": "AI-in-the-Loop in Software Project Cycle (CSIC30216, National Yang Ming Chiao Tung University)",
+        "homepage": "https://csic30216-fall26.denniswang.net/",
+        "summary": "Fall 2026 NYCU class on software engineering with AI agents: public weekly lab guides and modules on prompts, tool use, RAG, testing and debugging.",
+        "cost": "free",
+        "costEvidence": {
+          "url": "https://csic30216-fall26.denniswang.net/calendar/",
+          "checked": "2026-11-28"
+        },
+        "costNote": "Lab guides and modules are public; starter files and submissions use NYCU's E3, and labs need your own Claude and API access.",
+        "lifecycle": "open",
+        "scope": "course",
+        "level": "intermediate",
+        "topics": [
+          "ai-assisted-coding",
+          "software-engineering-practice",
+          "prompt-engineering"
+        ],
+        "skills": [
+          "prompting-and-context",
+          "debugging-with-ai",
+          "evaluating-ai-outputs"
+        ],
+        "languageCodes": [
+          "en"
+        ],
+        "languageEvidence": {
+          "url": "https://csic30216-fall26.denniswang.net/syllabus/",
+          "checked": "2026-11-28"
+        },
+        "facts": [
+          {
+            "kind": "benefit",
+            "value": "The public calendar links weekly lab guides and self-paced modules: prompting for code generation, why prompts fail, tool use and MCP, RAG, prompt testing with PromptFoo, debugging an AI-generated codebase, and when an agent is the right tool.",
+            "url": "https://csic30216-fall26.denniswang.net/calendar/",
+            "checked": "2026-11-28",
+            "quote": "Tool use, function calling, and MCP … Build and run a prompt test suite (PromptFoo) … Debug an AI-generated codebase"
+          },
+          {
+            "kind": "prerequisite",
+            "value": "Basic computer science and programming experience; no prior machine learning, AI or AI-assisted programming is needed, and the class does not teach basic programming.",
+            "url": "https://csic30216-fall26.denniswang.net/syllabus/",
+            "checked": "2026-11-28",
+            "quote": "This course requires basic familiarity with computer science and experience with programming. Prior experience with machine learning, AI, or AI-assisted programming is not required."
+          },
+          {
+            "kind": "eligibility",
+            "value": "Starter files, quizzes, grading and submissions use NYCU's E3 platform for enrolled students, and the class hands out Anthropic API keys there; outside readers can follow the guides but need their own files, keys and Claude access.",
+            "url": "https://csic30216-fall26.denniswang.net/labs/week7/",
+            "checked": "2026-11-28",
+            "quote": "Download the starter file week7_lab_starter.py from the required files on E3 … Get your API key — distribution details are posted on E3"
+          },
+          {
+            "kind": "application",
+            "value": "Example: the Week 11 lab debugs the same AI-written Python app twice, first by pasting code into claude.ai and then by letting Claude Code read files, run tests and edit code while you supervise.",
+            "url": "https://csic30216-fall26.denniswang.net/labs/week11/",
+            "checked": "2026-11-28",
+            "quote": "Part 2 (15 min), Claude Code: you start again from the original, unfixed code and let Claude Code read files, run tests and edit code, while you supervise."
+          },
+          {
+            "kind": "commitment",
+            "value": "One Monday session a week (about 60 minutes of lecture and 60 of lab) plus a self-paced module of about 60 minutes, with individual assignments and a team project all term.",
+            "url": "https://csic30216-fall26.denniswang.net/syllabus/",
+            "checked": "2026-11-28",
+            "quote": "Lecture + Lab (120 min, Mondays) … Self-paced module (~60 min)"
+          },
+          {
+            "kind": "deadline",
+            "value": "The Fall 2026 class is in progress: slides and lab guides are linked as they are released, and final presentations are on 21 December 2026.",
+            "url": "https://csic30216-fall26.denniswang.net/calendar/",
+            "checked": "2026-11-28",
+            "quote": "Slides and lab guides are linked as they are released … Dec 21 Final Presentations"
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "lectures-and-assignments",
+        "madeBy": "university"
+      },
+      "evidence": [
+        {
+          "url": "https://csic30216-fall26.denniswang.net/syllabus/",
+          "quote": "This course trains students to work as software engineers in a world where AI agents are active participants in the development process."
+        },
+        {
+          "url": "https://csic30216-fall26.denniswang.net/calendar/",
+          "quote": "All classes meet on Mondays. Slides and lab guides are linked as they are released."
+        },
+        {
+          "url": "https://csic30216-fall26.denniswang.net/labs/week7/",
+          "quote": "You need Python 3.9 or newer and an API key."
+        },
+        {
+          "url": "https://csic30216-fall26.denniswang.net/syllabus/",
+          "quote": "Assignments are submitted via E3, unless an assignment's instructions say otherwise."
+        }
+      ],
+      "notDuplicateOf": [
+        {
+          "id": "ewant-nycu-beyond-prompts-115",
+          "reason": "Same university, different offer: that row is NYCU's self-paced ewant course on learning with AI prompts; this is the Fall 2026 CSIC30216 class site on AI in the software project cycle."
+        },
+        {
+          "id": "nycu-ocw-introduction-to-machine-learning",
+          "reason": "Same university, different class: that row is an archived machine learning course on NYCU OpenCourseWare."
+        }
+      ]
+    }
+  ]
+}

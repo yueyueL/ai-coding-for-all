@@ -1200,6 +1200,79 @@
       ],
       "track": "self-operated-agent-infrastructure",
       "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "codex-github-action",
+      "name": "Codex GitHub Action (OpenAI)",
+      "homepage": "https://github.com/openai/codex-action",
+      "summary": "Apache-2.0 GitHub Action from OpenAI that runs Codex in your workflows, for example to review each pull request, using an OpenAI or Azure OpenAI API key.",
+      "cost": "paid",
+      "added": "2026-11-28",
+      "costEvidence": {
+        "url": "https://github.com/openai/codex-action",
+        "checked": "2026-11-28"
+      },
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "repository": "https://github.com/openai/codex-action",
+        "security": "https://github.com/openai/codex-action/blob/main/docs/security.md",
+        "changelog": "https://github.com/openai/codex-action/blob/main/CHANGELOG.md"
+      },
+      "linksChecked": "2026-11-28",
+      "topics": [
+        "ai-agents",
+        "ai-assisted-coding",
+        "devops-deployment"
+      ],
+      "skills": [
+        "ai-assisted-code-review",
+        "designing-ai-boundaries"
+      ],
+      "facts": [
+        {
+          "kind": "prerequisite",
+          "value": "You supply an API key for your provider, such as OPENAI_API_KEY or an Azure OpenAI key, as a GitHub Actions secret. The action is free; model use is billed to that key.",
+          "url": "https://github.com/openai/codex-action",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "benefit",
+          "value": "Installs the Codex CLI and runs codex exec with your prompt on any workflow event. The README's example reviews each new pull request and posts Codex's final message as a comment.",
+          "url": "https://github.com/openai/codex-action",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "application",
+          "value": "Add a step using openai/codex-action@v1 after actions/checkout, pass the key from secrets and a prompt or prompt file, and choose a permission profile such as :workspace or :read-only for file and network access.",
+          "url": "https://github.com/openai/codex-action",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "commitment",
+          "value": "By default it removes the runner user's sudo access before Codex starts, and only users with write access, plus users or bots you list, can trigger it. GitHub-hosted Windows runners support only the unsafe mode.",
+          "url": "https://github.com/openai/codex-action",
+          "checked": "2026-11-28"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/learn/external-guides/openai-cookbook",
+        "/docs/tools/terminal-agents/openai-codex",
+        "map-only:gpt-oss-openai-open-weight-models",
+        "map-only:gpt-oss-safeguard-openai-safety-models",
+        "map-only:mle-bench",
+        "map-only:openai-privacy-filter",
+        "map-only:openai-simple-evals",
+        "map-only:openai-symphony",
+        "map-only:openai-whisper",
+        "map-only:swe-lancer"
+      ],
+      "track": "issue-to-pr-agents",
+      "madeBy": "product-company"
     }
   ],
   "overview": [

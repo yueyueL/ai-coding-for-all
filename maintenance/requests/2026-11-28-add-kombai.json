@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../../maintenance/change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-add-kombai",
+  "title": "Add Kombai",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The design-to-code track has hosted canvases (Magic Patterns, Stitch), Builder.io's visual CMS and Figma's MCP server, but no agent that designs front-end UIs inside your own editor and repository. Kombai runs as a desktop app or as an extension for VS Code, Cursor, Antigravity, Trae and Kiro, imports Figma designs, and writes code that reuses the components, tokens and hooks already in a project. It has a free plan (150 credits on sign-up, 50 a day, up to 300 a month) and a dated changelog with releases on 2026-11-24.",
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "tools/app-ui-builders",
+      "row": {
+        "kind": "map-only",
+        "id": "kombai",
+        "name": "Kombai",
+        "homepage": "https://kombai.com/",
+        "summary": "Front-end design agent, as a desktop app or IDE extension, that designs UIs on a canvas and writes code reusing your repo's components, with a free tier.",
+        "cost": "freemium",
+        "costEvidence": {
+          "url": "https://kombai.com/pricing",
+          "checked": "2026-11-28"
+        },
+        "lifecycle": "open",
+        "openness": "proprietary",
+        "deployment": "hybrid",
+        "inferenceLocation": "vendor-cloud",
+        "links": {
+          "pricing": "https://kombai.com/pricing",
+          "documentation": "https://docs.kombai.com/",
+          "changelog": "https://kombai.com/changelog/",
+          "privacy": "https://kombai.com/privacy/"
+        },
+        "linksChecked": "2026-11-28",
+        "topics": [
+          "web-development",
+          "ai-assisted-coding"
+        ],
+        "skills": [
+          "prompting-and-context"
+        ],
+        "facts": [
+          {
+            "kind": "eligibility",
+            "value": "The Free plan gives 150 credits on sign-up and 50 a day, up to 300 a month. Pro costs $20 a month for 2,000 credits; the Team plan starts at $40 a month.",
+            "url": "https://kombai.com/pricing",
+            "checked": "2026-11-28",
+            "quote": "300 credits / month 150 credits on sign-up 50 credits daily"
+          },
+          {
+            "kind": "benefit",
+            "value": "Explores designs on an infinite canvas, imports Figma files natively, and writes code that reuses the components, tokens and hooks from your repository, npm packages or Storybook.",
+            "url": "https://kombai.com/",
+            "checked": "2026-11-28",
+            "quote": "Kombai consistently reuses components, tokens, and hooks from your repo, npm package, or Storybook, and carries them into new work."
+          },
+          {
+            "kind": "application",
+            "value": "Install the desktop app, or the extension for VS Code, Cursor, Antigravity, Trae or Kiro from their marketplaces or the Open VSX Registry.",
+            "url": "https://kombai.com/",
+            "checked": "2026-11-28",
+            "quote": "Kombai is available as a desktop app and an extension for popular IDEs, including VS Code, Cursor, Antigravity, Trae, and Kiro."
+          },
+          {
+            "kind": "commitment",
+            "value": "The pricing page lists 'No AI training on your data' and SOC 2 compliance from the Pro plan upward, not on the Free plan.",
+            "url": "https://kombai.com/pricing",
+            "checked": "2026-11-28",
+            "quote": "Everything in Free, plus 2,000 credits per month Credit rollovers up to 5x monthly Email support No AI training on your data SOC2 compliance"
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "design-to-code",
+        "madeBy": "product-company"
+      },
+      "assessment": {
+        "kind": "product",
+        "useCase": "Front-end developers, and designers who code, who want an agent to design and build web interfaces that fit an existing codebase or Figma file instead of generic AI layouts. They install the desktop app or the extension in VS Code, Cursor, Antigravity, Trae or Kiro and start on the free plan's credits.",
+        "support": "Documentation at docs.kombai.com, a dated changelog (2.0.195 and 2.0.196 on 2026-11-24, the first adding support for coding agents running in the cloud or CI), and a pricing page with plan limits and a feature comparison. Unsettled: which models the Free plan may use and how many credits a typical task costs were not checked; the originality benchmark on the homepage is the vendor's own.",
+        "distinction": "magic-patterns and google-stitch design interfaces in a hosted canvas, builder-io pairs a visual CMS with an agent, and v0 generates components in the browser. Kombai works inside your own IDE and repository, reuses your design system, components and Storybook, and imports Figma designs without an MCP server, so its output is meant to fit an existing front-end codebase.",
+        "inclusion": "A maintained, documented design-to-code agent with a free allowance that works in editors readers already use, including Trae and Kiro. Limits: proprietary with cloud-hosted inference; the free plan is small (up to 300 credits a month) and lacks the no-training commitment; front-end work only. This does not select Featured or a starting point.",
+        "comparedWith": [
+          "magic-patterns",
+          "google-stitch",
+          "builder-io",
+          "v0"
+        ],
+        "evidence": [
+          {
+            "url": "https://kombai.com/",
+            "checked": "2026-11-28",
+            "quote": "Explore designs on an infinite canvas, ship production-ready code in your real repo, and refine the result in an editable browser."
+          },
+          {
+            "url": "https://kombai.com/changelog/",
+            "checked": "2026-11-28",
+            "quote": "Introducing Kombai in cloud coding agents"
+          },
+          {
+            "url": "https://kombai.com/changelog/",
+            "checked": "2026-11-28",
+            "quote": "2.0.196 November 24, 2026"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://kombai.com/pricing",
+          "quote": "For hobbyists experimenting with ideas and building small projects."
+        },
+        {
+          "url": "https://kombai.com/pricing",
+          "quote": "Daily credit top-up 50 credits / day (max 300)"
+        },
+        {
+          "url": "https://kombai.com/pricing",
+          "quote": "For individuals turning their ideas into real, polished products. $ 20 /month"
+        },
+        {
+          "url": "https://kombai.com/pricing",
+          "quote": "For teams building and shipping frontend in sync. $ 40 /month"
+        },
+        {
+          "url": "https://kombai.com/",
+          "quote": "You can import Figma designs into Kombai via its native integration."
+        },
+        {
+          "url": "https://kombai.com/",
+          "quote": "You can install it directly from these IDEs’ extension marketplaces or download it from the Open VSX Registry to install on any compatible IDE."
+        }
+      ]
+    }
+  ]
+}

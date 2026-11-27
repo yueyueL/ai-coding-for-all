@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-refact-ai",
+  "title": "Refact.ai: Refact Cloud is now discontinued; the local open-source agent continues",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The refact.ai site, re-read today, now carries the banner \"Refact Cloud has been discontinued\" above the 30 April 2026 announcement, which says \"Refact itself is not going away: the project will continue as open source, local-first, BYOK, and community maintained\" and lists the VS Code and JetBrains plugins, the local engine, BYOK providers and local runtimes as what keeps working. The closing state described the cloud shutdown, which has now happened, so the row (whose homepage is the community fork of the local agent) becomes open, with a note saying what changed; the summary drops \"shuts down\" for \"was discontinued\". The vendor repository is archived (\"This repository was archived by the owner on May 30, 2026\"); the community fork's README calls the IDE plugins and core engine \"the stable surfaces\" and its resident daemon an early preview; the fork's LICENSE is still BSD 3-Clause; and the announcement still tells users to configure a BYOK provider or local model runtime. A reviewer who prefers to keep the row marked as winding down can use check instead of open.",
+  "tasks": ["stale-evidence:refact-ai"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "refact-ai",
+      "to": "open",
+      "note": "Refact Cloud has been discontinued. Refact continues as open-source, local-first, BYOK and community-maintained software; the vendor repository has been archived since May 30, 2026, and the community fork names its IDE plugins and core engine as the stable surfaces.",
+      "expect": {"lifecycle": "closing"},
+      "evidence": {
+        "url": "https://refact.ai/blog/2026/refact-cloud-is-shutting-down/",
+        "checked": "2026-11-28",
+        "quote": "Refact Cloud has been discontinued"
+      }
+    },
+    {
+      "op": "update",
+      "id": "refact-ai",
+      "set": {"summary": "BSD-licensed local-first coding agent, now continued by a community fork after the hosted Refact Cloud was discontinued."},
+      "expect": {"summary": "BSD-licensed local-first coding agent continued by a community fork as the original hosted Refact Cloud shuts down."},
+      "evidence": {
+        "url": "https://refact.ai/blog/2026/refact-cloud-is-shutting-down/",
+        "checked": "2026-11-28",
+        "quote": "Refact itself is not going away: the project will continue as open source, local-first, BYOK, and community maintained."
+      },
+      "reason": "The cloud shutdown the summary anticipated has happened."
+    },
+    {
+      "op": "verify",
+      "id": "refact-ai",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/JegernOUTT/refact/blob/main/LICENSE",
+        "https://github.com/JegernOUTT/refact",
+        "https://refact.ai/blog/2026/refact-cloud-is-shutting-down/",
+        "https://github.com/smallcloudai/refact"
+      ],
+      "quotes": [
+        {"url": "https://github.com/JegernOUTT/refact/blob/main/LICENSE", "quote": "Redistribution and use in source and binary forms, with or without modification, are permitted"},
+        {"url": "https://github.com/JegernOUTT/refact", "quote": "The IDE plugins (VS Code/JetBrains) and core engine are the stable surfaces."},
+        {"url": "https://refact.ai/blog/2026/refact-cloud-is-shutting-down/", "quote": "Configure at least one BYOK provider or local model runtime."},
+        {"url": "https://github.com/smallcloudai/refact", "quote": "This repository was archived by the owner on May 30, 2026."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-gptme",
+  "title": "gptme: needs Python 3.11.5+, adds ChatGPT/SuperGrok sign-in; MIT CLI still free",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the license, getting-started, tools, home and repository pages, plus the CLI page, today. The license is still MIT and the home page still says \"no account needed\", so cost stays free (gptme.ai now also offers a hosted version in early access, which this row does not cover). Getting started still installs with the one-line installer, pipx or uv and prompts for a provider key on first run (application fact holds), and the tools page still lists the stateful shell, IPython, patch and browser tools (benefit holds). Three facts changed. Eligibility: besides a key or a local server, you can now sign in with a ChatGPT Plus/Pro or SuperGrok subscription or use a free OpenRouter tier with no card, and the page says Windows needs WSL or Docker. Prerequisite: the README now requires Python 3.11.5 or newer (the row said 3.10), so the fact cites the README. Commitment: the home page no longer names the confirmation flags; the CLI page says gptme -n is non-interactive with no confirmations, so the fact cites that page.",
+  "tasks": ["stale-evidence:gptme"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "gptme",
+      "kind": "eligibility",
+      "expect": "The MIT-licensed package is public on PyPI and there is no gptme account or waitlist. Useful runs need either a hosted provider key or a local llama.cpp or Ollama endpoint that the user supplies.",
+      "value": "The MIT-licensed package is public on PyPI; on Windows the CLI needs WSL or Docker. Runs need a model route you supply: a provider API key, a ChatGPT Plus/Pro or SuperGrok sign-in, a free OpenRouter tier or a local server such as Ollama.",
+      "evidence": {
+        "url": "https://gptme.org/docs/getting-started.html",
+        "checked": "2026-11-28",
+        "quote": "If you already subscribe to ChatGPT Plus/Pro or SuperGrok, you can sign in directly — no separate API key purchase required."
+      },
+      "reason": "Getting started now offers subscription sign-in and free OpenRouter tiers, and says Windows is not directly supported (WSL or Docker)."
+    },
+    {
+      "op": "fact",
+      "id": "gptme",
+      "kind": "prerequisite",
+      "expect": "Users supply Python 3.10 or newer, a terminal, and either provider credentials and their per-token cost or local inference hardware. The docs state that local models via llama.cpp need no key.",
+      "value": "Users supply Python 3.11.5 or newer, a terminal, and a model route: provider credentials, a ChatGPT Plus/Pro or SuperGrok plan, or a local server such as Ollama, LM Studio, vLLM or llama.cpp, which needs no key.",
+      "evidence": {
+        "url": "https://github.com/gptme/gptme",
+        "checked": "2026-11-28",
+        "quote": "Python 3.11.5 or newer"
+      },
+      "reason": "The README's prerequisites now require Python 3.11.5; the home page no longer states a Python version."
+    },
+    {
+      "op": "fact",
+      "id": "gptme",
+      "kind": "commitment",
+      "expect": "The shell and Python tools execute code on the machine running gptme, and the --no-confirm and --non-interactive flags skip all confirmation prompts, so scope the working directory and review actions before granting autonomy.",
+      "value": "The shell and Python tools execute code on the machine running gptme, and non-interactive mode (-n) runs with no confirmations, so scope the working directory and review actions before granting autonomy.",
+      "evidence": {
+        "url": "https://gptme.org/docs/cli.html",
+        "checked": "2026-11-28",
+        "quote": "non-interactive: no confirmations"
+      },
+      "reason": "The home page no longer names the flags; the CLI page documents -n as non-interactive with no confirmations."
+    },
+    {
+      "op": "verify",
+      "id": "gptme",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/gptme/gptme/blob/master/LICENSE",
+        "https://gptme.org/docs/getting-started.html",
+        "https://gptme.org/docs/tools.html",
+        "https://github.com/gptme/gptme"
+      ],
+      "quotes": [
+        {"url": "https://github.com/gptme/gptme/blob/master/LICENSE", "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy"},
+        {"url": "https://gptme.org/docs/getting-started.html", "quote": "you will be prompted for one which will be saved in the configuration file"},
+        {"url": "https://gptme.org/docs/tools.html", "quote": "gptme’s tools enable AI agents to execute code, edit files, browse the web, process images, and interact with your computer."},
+        {"url": "https://github.com/gptme/gptme", "quote": "Python 3.11.5 or newer"}
+      ]
+    }
+  ]
+}

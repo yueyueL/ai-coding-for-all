@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "id": "2026-11-28-add-mit-building-with-ai-scientists-engineers",
+  "title": "Add MIT's Building with AI: A Hands-On Course for Scientists and Engineers (2026 recordings)",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Learning discovery for readers without a computer-science background, a group the site serves. Read on 2026-11-28: the MIT Schwarzman College of Computing ran a five-session workshop from 31 August to 4 September 2026 for people outside AI and CS, taught by Wojciech Matusik (MIT EECS) and Hanspeter Pfister (Harvard SEAS). Module 2, 'AI Coding for Non-CS', teaches copilot-driven development as a method (write a checkable specification, decompose into pieces a copilot can get right and you can verify, test each phase before building on it); Module 1 covers putting AI agents to work with scheduled jobs and reusable skills; Modules 3-5 cover data scraping and cleanup, visualization, and adapting foundation models. All five sessions play as recordings on public MIT webcast pages (each Vimeo event shows an archived clip). The live workshop was for MIT faculty, principal investigators and graduate students; the course homepage at computing.mit.edu answers our evidence checker with 403, so the eligibility quote may show as unconfirmed and should be opened in a browser. Level newcomer: the page says no prior coding experience is assumed. Not Featured and not a suggested start.",
+  "tasks": [],
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "resources/university-class-materials",
+      "row": {
+        "kind": "map-only",
+        "id": "mit-building-with-ai-scientists-engineers",
+        "name": "Building with AI: A Hands-On Course for Scientists and Engineers (MIT Schwarzman College of Computing)",
+        "homepage": "https://computing.mit.edu/building-with-ai-a-hands-on-course-for-scientists-and-engineers/",
+        "summary": "Recordings of MIT's 2026 five-session course for scientists and engineers without CS training: AI agents, coding with copilots, data, charts and models.",
+        "cost": "free",
+        "costEvidence": {
+          "url": "https://web.mit.edu/webcast/computing/s26/0926/1.html",
+          "checked": "2026-11-28"
+        },
+        "costNote": "Recordings play on public MIT webcast pages with no sign-in or price shown; the live sessions were for MIT researchers.",
+        "lifecycle": "open",
+        "scope": "course",
+        "level": "newcomer",
+        "topics": [
+          "ai-assisted-coding",
+          "ai-agents",
+          "data-and-sql"
+        ],
+        "skills": [
+          "plan-before-you-build",
+          "testing-with-ai",
+          "prompting-and-context"
+        ],
+        "languageCodes": [
+          "en"
+        ],
+        "languageEvidence": {
+          "url": "https://web.mit.edu/webcast/computing/s26/0926/1.html",
+          "checked": "2026-11-28"
+        },
+        "facts": [
+          {
+            "kind": "benefit",
+            "value": "Five recorded modules of about three hours each: Introduction to AI Agents; AI Coding for Non-CS; Data Scraping and Cleanup; Data Visualization; Foundation Models and Fine-Tuning.",
+            "url": "https://web.mit.edu/webcast/computing/s26/0926/1.html",
+            "checked": "2026-11-28",
+            "quote": "MODULE 1: Introduction to AI Agents Recorded August 31, 2026 … MODULE 2: AI Coding for Non-CS Recorded September 1, 2026 … MODULE 3: Data Scraping and Cleanup … MODULE 4: Data Visualization … Foundation Models and Fine-Tuning"
+          },
+          {
+            "kind": "prerequisite",
+            "value": "Written for people outside AI and computer science who want practical skills; no prior coding experience is assumed.",
+            "url": "https://web.mit.edu/webcast/computing/s26/0926/1.html",
+            "checked": "2026-11-28",
+            "quote": "The course is designed for people outside of AI and CS who want practical capability rather than theory. No prior coding experience is assumed."
+          },
+          {
+            "kind": "application",
+            "value": "Module 2 teaches copilot-driven development as a method: write a specification with a way to check correctness, split the problem into pieces a copilot can get right and you can verify, and test each phase before building on it.",
+            "url": "https://web.mit.edu/webcast/computing/s26/0926/2.html",
+            "checked": "2026-11-28",
+            "quote": "We cover how to write a specification that defines what a system must do and how to know when it is correct, how to decompose a problem into pieces small enough for a copilot to get right and for you to verify, and how to develop in phases where each piece is tested before the next is built on it."
+          },
+          {
+            "kind": "eligibility",
+            "value": "The live workshop (31 August to 4 September 2026) was for MIT faculty, principal investigators and graduate students; outside learners can watch the recordings.",
+            "url": "https://computing.mit.edu/building-with-ai-a-hands-on-course-for-scientists-and-engineers/",
+            "checked": "2026-11-28",
+            "quote": "a five-session workshop for MIT faculty, principal investigators, and graduate students"
+          },
+          {
+            "kind": "commitment",
+            "value": "Taught by Wojciech Matusik (MIT EECS) and Hanspeter Pfister (Harvard SEAS); each module page lists its session as 9:30 to 12:30 US Eastern time.",
+            "url": "https://web.mit.edu/webcast/computing/s26/0926/1.html",
+            "checked": "2026-11-28",
+            "quote": "Wojciech Matusik is the Cadence Design Systems Professor of Electrical Engineering and Computer Science at MIT … Hanspeter Pfister is the An Wang Professor of Computer Science at the Harvard John A. Paulson School of Engineering and Applied Sciences"
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "lectures-only",
+        "madeBy": "university"
+      },
+      "evidence": [
+        {
+          "url": "https://web.mit.edu/webcast/computing/s26/0926/1.html",
+          "quote": "Over five sessions, participants will learn to put AI agents to work automating routine tasks, build reliable software with AI copilots, acquire and clean real-world data, visualize and communicate results, and adapt foundation models to their own problems."
+        },
+        {
+          "url": "https://web.mit.edu/webcast/computing/s26/0926/1.html",
+          "quote": "This module introduces what agents are and puts them to work on the kind of tasks that fill a scientist’s or engineer’s week: automating repetitive work, running scheduled jobs that execute on their own, and building reusable skills that package a workflow once and run it again on demand."
+        },
+        {
+          "url": "https://web.mit.edu/webcast/computing/s26/0926/2.html",
+          "quote": "Building real software with AI copilots, with no prior coding ability assumed."
+        }
+      ]
+    }
+  ]
+}

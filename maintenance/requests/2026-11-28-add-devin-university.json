@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "id": "2026-11-28-add-devin-university",
+  "title": "Add Devin University (Cognition) and connect it to Devin",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Found while answering learning-gap:devin-desktop: windsurf.com/university and devin.ai/resources/university now both redirect to learndevin.com, Cognition's 'Devin University', which teaches the Devin cloud agent and not Devin Desktop, so it does not answer that task (recorded separately). The Devin cloud agent is catalogued (`devin`, remote background agents) with no learning resource about it. Read on 2026-11-28: five courses and 42 lessons (Devin Foundations on the Plan–Act–Verify loop and delegate-and-review; Cloud 101 to 103 on DeepWiki, scoping and handing off a task, Devin Review, Rules and Skills, and compute-unit efficiency; Devin for Admins), with Cloud 201 and tracks for non-engineers and security marked coming soon. A lesson ('What is Devin?') opened in full without signing in and no price is shown; the certification exams need sign-in. Practising needs Devin Cloud, which the pricing page puts in Pro ($20 a month) and above, not in the Free plan, so the cost note says so. The site is a product academy for one company's paid cloud agent, so it goes under product academies at level intermediate. Not Featured and not a suggested start.",
+  "tasks": [],
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "resources/learning-platforms",
+      "row": {
+        "kind": "map-only",
+        "id": "devin-university",
+        "name": "Devin University (Cognition)",
+        "homepage": "https://learndevin.com/",
+        "summary": "Cognition's course site for its Devin cloud agent: short lessons on delegating, reviewing and managing Devin's work, with optional certification exams.",
+        "cost": "free",
+        "costEvidence": {
+          "url": "https://learndevin.com/",
+          "checked": "2026-11-28"
+        },
+        "costNote": "Lessons open without sign-in and show no price; practising needs Devin Cloud, which starts with the $20-a-month Pro plan.",
+        "lifecycle": "open",
+        "scope": "catalog",
+        "level": "intermediate",
+        "topics": [
+          "ai-agents",
+          "ai-assisted-coding",
+          "software-engineering-practice"
+        ],
+        "skills": [
+          "plan-before-you-build",
+          "ai-assisted-code-review",
+          "designing-ai-boundaries"
+        ],
+        "about": [
+          "devin"
+        ],
+        "languageCodes": [
+          "en"
+        ],
+        "languageEvidence": {
+          "url": "https://learndevin.com/",
+          "checked": "2026-11-28"
+        },
+        "facts": [
+          {
+            "kind": "benefit",
+            "value": "Five courses and 42 lessons: Devin Foundations, Cloud 101 to 103 (understanding a codebase with DeepWiki, scoping and handing off a task, Devin Review, Rules and Skills, session costs) and Devin for Admins; more tracks are marked coming soon.",
+            "url": "https://learndevin.com/",
+            "checked": "2026-11-28",
+            "quote": "5 Courses 42 Lessons … Learn the Devin loop by doing it: understand a real codebase with DeepWiki, hand a scoped task to Devin, then review and merge its tested PR."
+          },
+          {
+            "kind": "eligibility",
+            "value": "Lessons can be read without an account; the Devin Basics and Devin Certified exams need sign-in, and Devin Certified asks for four courses and 16 of 20 exam questions correct.",
+            "url": "https://learndevin.com/certifications/certified",
+            "checked": "2026-11-28",
+            "quote": "Sign in to continue … 20 Questions 16 Correct to pass 30 min Time limit"
+          },
+          {
+            "kind": "prerequisite",
+            "value": "Hands-on lessons hand tasks to Devin Cloud; Devin's Free plan has no cloud agents, which start with the Pro plan at $20 a month.",
+            "url": "https://devin.ai/pricing",
+            "checked": "2026-11-28",
+            "quote": "$20 per month … Everything in Free, plus … Access to cloud agents (Devin Cloud)"
+          },
+          {
+            "kind": "commitment",
+            "value": "Courses are short: Cloud 101 is about 30 minutes in seven lessons that mix reading, one interactive lesson and a knowledge check.",
+            "url": "https://learndevin.com/course/cloud-101",
+            "checked": "2026-11-28",
+            "quote": "Course · ~30 min Cloud 101 … 7 lessons"
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "product-academies",
+        "madeBy": "product-company"
+      },
+      "evidence": [
+        {
+          "url": "https://learndevin.com/",
+          "quote": "Interactive courses that take you from your first task to shipping real work with Devin."
+        },
+        {
+          "url": "https://learndevin.com/course/devin-foundations/lesson/r-what-is-devin",
+          "quote": "Meet Devin: an autonomous software engineer that runs in the cloud."
+        },
+        {
+          "url": "https://devin.ai/pricing",
+          "quote": "Access to cloud agents (Devin Cloud)"
+        }
+      ],
+      "notDuplicateOf": [
+        {
+          "id": "devin",
+          "reason": "That is the Devin tool card; this row is Cognition's course site about using it."
+        }
+      ]
+    }
+  ]
+}

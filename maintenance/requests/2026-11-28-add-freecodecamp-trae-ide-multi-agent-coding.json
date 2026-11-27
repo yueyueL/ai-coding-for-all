@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "id": "2026-11-28-add-freecodecamp-trae-ide-multi-agent-coding",
+  "title": "Add freeCodeCamp's Multi-Agent Coding & Deployment with TRAE IDE and connect it to Trae",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Answers learning-gap:trae: no course, guide or tutorial in the catalogue was about Trae. Read on 2026-11-28: TRAE publishes no course or academy of its own (its blog has a few tutorial posts from 2025 and January 2026 that predate the March 2026 'New SOLO' and the later app changes), the Chinese university programme 'TRAE for Educators' has no public course pages we could find, and the paid Juejin booklet and DataCamp tutorial are third-party. The newest free tutorial from a recognised educator is this freeCodeCamp video by Ania Kubow, published 22 July 2026: about 23 minutes on planning a full-stack habit tracker from one sentence, building in TRAE's IDE and solo modes, running several agents at once, and deploying to Vercel. The YouTube description says the course was made possible by a grant from TRAE, so the row says so in its commitment fact; that quote is on the YouTube page, which gives our evidence checker no readable text, so it may show as unconfirmed and should be checked in a browser. Level intermediate: the build uses React, Node.js and PostgreSQL and the page states no audience. Not Featured and not a suggested start.",
+  "tasks": [
+    "learning-gap:trae"
+  ],
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "resources/single-lessons-and-material",
+      "row": {
+        "kind": "map-only",
+        "id": "freecodecamp-trae-ide-multi-agent-coding",
+        "name": "AI-Assisted Development Tutorial: Multi-Agent Coding & Deployment with TRAE IDE (freeCodeCamp)",
+        "homepage": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+        "summary": "Free 23-minute freeCodeCamp video by Ania Kubow on TRAE IDE: plan, build and deploy a full-stack habit tracker using its solo mode and several agents.",
+        "cost": "free",
+        "costEvidence": {
+          "url": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+          "checked": "2026-11-28"
+        },
+        "costNote": "Free to watch on YouTube; building along uses TRAE, whose plans and usage limits are on its own card.",
+        "lifecycle": "open",
+        "scope": "single",
+        "level": "intermediate",
+        "topics": [
+          "ai-assisted-coding",
+          "ai-agents",
+          "web-development"
+        ],
+        "skills": [
+          "plan-before-you-build",
+          "prompting-and-context"
+        ],
+        "about": [
+          "trae"
+        ],
+        "languageCodes": [
+          "en"
+        ],
+        "languageEvidence": {
+          "url": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+          "checked": "2026-11-28"
+        },
+        "facts": [
+          {
+            "kind": "benefit",
+            "value": "Covers TRAE's IDE mode and solo mode: turn one sentence into a requirements document and task list, run agents in parallel on a frontend and a Node.js and PostgreSQL backend, and work with local files and sandboxed execution.",
+            "url": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+            "checked": "2026-11-28",
+            "quote": "You will learn about architecture by turning a simple sentence into a comprehensive product requirements document and structured task list."
+          },
+          {
+            "kind": "application",
+            "value": "The last section prepares the app for production and deploys it to Vercel.",
+            "url": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+            "checked": "2026-11-28",
+            "quote": "Finally, the course walks through production preparation, integrating with Vercel to take a project from a single sentence to a live application."
+          },
+          {
+            "kind": "commitment",
+            "value": "One video of about 23 minutes on the freeCodeCamp.org YouTube channel, published in July 2026 and created by Ania Kubow; the description says it was made possible by a grant from TRAE.",
+            "url": "https://www.youtube.com/watch?v=yVga-_gMfIM",
+            "checked": "2026-11-28",
+            "quote": "This course was made possible by a grant from TRAE."
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "recorded-talks",
+        "madeBy": "nonprofit"
+      },
+      "evidence": [
+        {
+          "url": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+          "quote": "The tutorial centers around TRAE IDE, an AI-native development environment featuring dual operating models."
+        },
+        {
+          "url": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+          "quote": "In solo mode, developers can describe goals in plain English and delegate entire implementation phases while supervising the outcome."
+        },
+        {
+          "url": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+          "quote": "such as one agent refining frontend UI guidelines while another configures a Node.js and PostgreSQL backend"
+        },
+        {
+          "url": "https://www.freecodecamp.org/news/multi-agent-coding-deployment-with-trae-ide/",
+          "quote": "Watch the full course on the freeCodeCamp.org YouTube channel (23-minute watch)."
+        }
+      ],
+      "notDuplicateOf": [
+        {
+          "id": "trae",
+          "reason": "That is the Trae tool card; this row is one freeCodeCamp video about using it."
+        },
+        {
+          "id": "freecodecamp",
+          "reason": "That is freeCodeCamp as a whole; this row is one video lesson it published."
+        }
+      ]
+    }
+  ]
+}

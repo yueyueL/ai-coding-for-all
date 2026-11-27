@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-codewhale",
+  "title": "Codewhale: npm now needs Node.js 22, setup and features refreshed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read codewhale.net, the GitHub README, LICENSE and docs/INSTALL.md on 2026-11-28. The repository moved from Hmbown/CodeWhale to codewhale-hq/Codewhale (old URLs redirect). Codewhale is still MIT, still free with no account, still backward-compatible with deepseek-tui and still independent of any model provider; the site still shows unknown costs as unknown. What changed: the npm route now needs Node.js 22 or newer (it stops on Node 18 or 20), and an install script, winget, cargo and release binaries are the main routes; the README now describes provider setup with /provider or a local Ollama server, receipts with /undo, sub-agents and Fleets, with Accept Edits as the default mode instead of an append-only ledger; the CNB mirror for mainland China is now documented in the install guide rather than the README. GitHub's API gives 41,217 stars today (the page shows 41.2k), up from 40,828; the adoption URL moves to the new repository. The Discord invite returns no readable text to a plain fetch, so linksChecked is not moved.",
+  "tasks": ["stale-evidence:codewhale"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "codewhale",
+      "set": {
+        "adoption": {"signal": "github-stars", "value": 41217, "evidence": {"url": "https://github.com/codewhale-hq/Codewhale", "checked": "2026-11-28"}}
+      },
+      "expect": {
+        "adoption": {"signal": "github-stars", "value": 40828, "evidence": {"url": "https://github.com/Hmbown/CodeWhale", "checked": "2026-08-20"}}
+      },
+      "evidence": {
+        "url": "https://github.com/codewhale-hq/Codewhale",
+        "checked": "2026-11-28",
+        "quote": "Stars 41.2k stars"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "codewhale",
+      "kind": "eligibility",
+      "expect": "Anyone may install the MIT CLI. A first session can open with no API key in read-only Plan mode. Model replies need a configured hosted, gateway or local provider.",
+      "value": "Anyone may install the MIT CLI. Model replies need a configured provider: choose one with /provider and paste an API key, or use a local Ollama server, which Codewhale offers when no key is set.",
+      "evidence": {
+        "url": "https://github.com/codewhale-hq/Codewhale",
+        "checked": "2026-11-28",
+        "quote": "DeepSeek is the default; if no key is configured and a local Ollama server responds, Codewhale offers its models on your first message."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "codewhale",
+      "kind": "application",
+      "expect": "npm install -g codewhale requires Node 18 or newer. Cargo, Docker, Nix, Scoop, prebuilt archives, Termux and a CNB mirror are documented. Then run codewhale or codewhale exec.",
+      "value": "npm install -g codewhale needs Node.js 22 or newer; the codewhale.net install script, winget, cargo and release binaries do not. Scoop, Nix, Homebrew on Linux, Termux and Docker are documented. Then run codewhale or codewhale exec.",
+      "evidence": {
+        "url": "https://github.com/codewhale-hq/Codewhale/blob/main/docs/INSTALL.md",
+        "checked": "2026-11-28",
+        "quote": "Prerequisites: Node.js 22+ and npm, with a global prefix you can write to."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "codewhale",
+      "kind": "benefit",
+      "expect": "The TUI and headless exec can read and edit a repo, run approved commands, mix models per role in a fleet, and resume from an append-only ledger. Plan mode is read-only until you allow more.",
+      "value": "The TUI and headless exec read and edit a repo, run approved commands, switch or route models, delegate to sub-agents and Fleets, and record receipts with one-step /undo. Plan is read-only; Accept Edits is the default mode.",
+      "evidence": {
+        "url": "https://github.com/codewhale-hq/Codewhale",
+        "checked": "2026-11-28",
+        "quote": "Accept Edits (default) applies edits inside the git repository and asks before commands."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "codewhale",
+      "kind": "region",
+      "expect": "The client runs locally. Prompts go wherever the selected provider processes them. A CNB install mirror is documented for people who cannot reach GitHub. No residence gate is published for the CLI itself.",
+      "value": "The client runs locally. Prompts go wherever the selected provider processes them. The install guide documents a CNB mirror for mainland-China downloads. No residence gate is published for the CLI itself.",
+      "evidence": {
+        "url": "https://github.com/codewhale-hq/Codewhale/blob/main/docs/INSTALL.md",
+        "checked": "2026-11-28",
+        "quote": "For mainland-China downloads and source validation, see CNB mirror."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "codewhale",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://codewhale.net/",
+        "https://github.com/Hmbown/CodeWhale/blob/main/LICENSE"
+      ],
+      "quotes": [
+        {"url": "https://codewhale.net/", "quote": "Version 0.10.4 is released, and it needs no account."},
+        {"url": "https://github.com/Hmbown/CodeWhale/blob/main/LICENSE", "quote": "MIT License Copyright (c) 2024-2025 DeepSeek-TUI Contributors"}
+      ]
+    }
+  ]
+}

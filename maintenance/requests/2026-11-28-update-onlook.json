@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-onlook",
+  "title": "Onlook: now a free desktop app with active releases",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Onlook's pricing page, homepage, docs, privacy policy, GitHub README and the v2.0.2 release page on 2026-11-28. The row was parked at check on 2026-11-11 because the main branch had been quiet since July 22, 2026 and the product was described as self-host-only with a hosted team version. Onlook is now a free, local-first desktop app (download for Mac, also Intel, Windows and Linux) that runs your own repository and dev server and uses your own Claude Code or ChatGPT/Codex account; 'Onlook 2.0' (v2.0.2) was released on 19 November 2026, and GitHub's API shows commits to main on 27 November 2026. Teams are still sold at custom pricing through a demo or sales contact, so the row stays freemium and moves back to open. The summary, team-plan and prerequisite wording are updated to match. GitHub's API gives 27,996 stars today (the page shows 28.0k), up from 26,524 in August.",
+  "tasks": ["stale-evidence:onlook"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "onlook",
+      "to": "open",
+      "note": "Onlook is a free desktop app for Mac, Windows and Linux; team plans are sold at custom pricing through a demo or sales contact.",
+      "expect": {"lifecycle": "check"},
+      "evidence": {
+        "url": "https://www.onlook.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "Download Onlook and start designing in your code Download for Mac Also for Intel · Windows · Linux"
+      }
+    },
+    {
+      "op": "update",
+      "id": "onlook",
+      "set": {
+        "summary": "Apache-2.0 local-first desktop editor for designing in your real React code with your own coding agent; free to download, with custom-priced team plans.",
+        "adoption": {"signal": "github-stars", "value": 27996, "evidence": {"url": "https://github.com/onlook-dev/onlook", "checked": "2026-11-28"}}
+      },
+      "expect": {
+        "summary": "Apache-2.0 visual editor for React codebases, free to self-host from GitHub, with a hosted team version sold at custom pricing through sales.",
+        "adoption": {"signal": "github-stars", "value": 26524, "evidence": {"url": "https://github.com/onlook-dev/onlook", "checked": "2026-08-20"}}
+      },
+      "evidence": {
+        "url": "https://github.com/onlook-dev/onlook",
+        "checked": "2026-11-28",
+        "quote": "Onlook is a free, local-first editor where designers craft exceptional experiences in code"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "onlook",
+      "kind": "commitment",
+      "expect": "The hosted team edition has custom pricing and is arranged by contacting Onlook or booking a demo; self-hosting remains free from the public repository.",
+      "value": "The team plan (templates, branching, theming, SSO and admin controls) has custom pricing arranged by contacting Onlook or booking a demo; the desktop app is a free download and the source is on GitHub.",
+      "evidence": {
+        "url": "https://www.onlook.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "For Teams Custom pricing tailored to your team's needs Contact us Book a demo"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "onlook",
+      "kind": "prerequisite",
+      "expect": "Self-hosting requires the repository, development dependencies and any chosen model or deployment services.",
+      "value": "Onlook ships no model: you connect your own Claude Code or ChatGPT/Codex account. The desktop app opens a local Git repository and runs your own dev server; a source build needs no Onlook account.",
+      "evidence": {
+        "url": "https://github.com/onlook-dev/onlook",
+        "checked": "2026-11-28",
+        "quote": "We don't ship our own model."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "onlook",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.onlook.com/pricing",
+        "https://docs.onlook.com/",
+        "https://github.com/onlook-dev/onlook",
+        "https://www.onlook.com/privacy-policy"
+      ],
+      "quotes": [
+        {"url": "https://www.onlook.com/pricing", "quote": "You can export it on your local machine, publish it to GitHub, or host it at a link"},
+        {"url": "https://docs.onlook.com/", "quote": "Onlook is a free, open-source editor for designers and visual engineers who shape their product in real code."},
+        {"url": "https://github.com/onlook-dev/onlook", "quote": "Open source. Apache 2.0."},
+        {"url": "https://www.onlook.com/privacy-policy", "quote": "Privacy Policy Effective date October 26, 2026"}
+      ]
+    }
+  ]
+}

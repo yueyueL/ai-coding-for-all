@@ -948,12 +948,12 @@
       "id": "onlook",
       "name": "Onlook",
       "homepage": "https://www.onlook.com/",
-      "summary": "Apache-2.0 visual editor for React codebases, free to self-host from GitHub, with a hosted team version sold at custom pricing through sales.",
+      "summary": "Apache-2.0 local-first desktop editor for designing in your real React code with your own coding agent; free to download, with custom-priced team plans.",
       "cost": "freemium",
       "added": "2026-07-28",
       "costEvidence": {
         "url": "https://www.onlook.com/pricing",
-        "checked": "2026-11-11"
+        "checked": "2026-11-28"
       },
       "links": {
         "documentation": "https://docs.onlook.com/",
@@ -965,8 +965,8 @@
         "web-development",
         "ai-assisted-coding"
       ],
-      "lifecycle": "check",
-      "lifecycleNote": "Onlook can be self-hosted for free from GitHub; the hosted team version is offered at custom pricing through a demo or sales contact. The last commit on the repository's main branch was July 22, 2026.",
+      "lifecycle": "open",
+      "lifecycleNote": "Onlook is a free desktop app for Mac, Windows and Linux; team plans are sold at custom pricing through a demo or sales contact.",
       "openness": "open-source",
       "license": "Apache-2.0",
       "deployment": "hybrid",
@@ -976,32 +976,28 @@
           "kind": "benefit",
           "value": "The visual editor works against React source and supports local export or GitHub publishing.",
           "url": "https://www.onlook.com/pricing",
-          "checked": "2026-11-11"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
-          "value": "Self-hosting requires the repository, development dependencies and any chosen model or deployment services.",
+          "value": "Onlook ships no model: you connect your own Claude Code or ChatGPT/Codex account. The desktop app opens a local Git repository and runs your own dev server; a source build needs no Onlook account.",
           "url": "https://github.com/onlook-dev/onlook",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
-          "value": "The hosted team edition has custom pricing and is arranged by contacting Onlook or booking a demo; self-hosting remains free from the public repository.",
+          "value": "The team plan (templates, branching, theming, SSO and admin controls) has custom pricing arranged by contacting Onlook or booking a demo; the desktop app is a free download and the source is on GitHub.",
           "url": "https://www.onlook.com/pricing",
-          "checked": "2026-11-11"
+          "checked": "2026-11-28"
         }
       ],
-      "linksChecked": "2026-08-12",
-      "lifecycleEvidence": {
-        "url": "https://www.onlook.com/pricing",
-        "checked": "2026-11-11"
-      },
+      "linksChecked": "2026-11-28",
       "adoption": {
         "signal": "github-stars",
-        "value": 26524,
+        "value": 27996,
         "evidence": {
           "url": "https://github.com/onlook-dev/onlook",
-          "checked": "2026-08-20"
+          "checked": "2026-11-28"
         }
       },
       "track": "local-and-self-hosted-builders"
@@ -1391,6 +1387,126 @@
         }
       ],
       "track": "internal-tool-builders",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "kombai",
+      "name": "Kombai",
+      "homepage": "https://kombai.com/",
+      "summary": "Front-end design agent, as a desktop app or IDE extension, that designs UIs on a canvas and writes code reusing your repo's components, with a free tier.",
+      "cost": "freemium",
+      "added": "2026-11-28",
+      "costEvidence": {
+        "url": "https://kombai.com/pricing",
+        "checked": "2026-11-28"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "pricing": "https://kombai.com/pricing",
+        "documentation": "https://docs.kombai.com/",
+        "changelog": "https://kombai.com/changelog/",
+        "privacy": "https://kombai.com/privacy/"
+      },
+      "linksChecked": "2026-11-28",
+      "topics": [
+        "web-development",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "prompting-and-context"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Free plan gives 150 credits on sign-up and 50 a day, up to 300 a month. Pro costs $20 a month for 2,000 credits; the Team plan starts at $40 a month.",
+          "url": "https://kombai.com/pricing",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "benefit",
+          "value": "Explores designs on an infinite canvas, imports Figma files natively, and writes code that reuses the components, tokens and hooks from your repository, npm packages or Storybook.",
+          "url": "https://kombai.com/",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "application",
+          "value": "Install the desktop app, or the extension for VS Code, Cursor, Antigravity, Trae or Kiro from their marketplaces or the Open VSX Registry.",
+          "url": "https://kombai.com/",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "commitment",
+          "value": "The pricing page lists 'No AI training on your data' and SOC 2 compliance from the Pro plan upward, not on the Free plan.",
+          "url": "https://kombai.com/pricing",
+          "checked": "2026-11-28"
+        }
+      ],
+      "track": "design-to-code",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "manus",
+      "name": "Manus",
+      "homepage": "https://manus.im/",
+      "summary": "Hosted general AI agent that builds and deploys full-stack websites and apps from a description, plus research and slides, with a free plan of daily credits.",
+      "cost": "freemium",
+      "added": "2026-11-28",
+      "costEvidence": {
+        "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+        "checked": "2026-11-28"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "pricing": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+        "documentation": "https://help.manus.im/en"
+      },
+      "linksChecked": "2026-11-28",
+      "topics": [
+        "web-development",
+        "ai-agents"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Free plan gives 300 refresh credits a day, capped at 1,500 a month and usable only with Manus 2.0 lite, one task at a time and two scheduled automations. Pro starts at $20 a month for 4,000 credits.",
+          "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "benefit",
+          "value": "Describe a site or app in plain language and it writes the code with a database, backend and login, can set up Stripe payments and analytics, and lets you export the full code.",
+          "url": "https://manus.im/features/webapp",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Credits pay for model tokens, cloud virtual machines and third-party APIs, so each task's cost depends on its complexity and length; tasks that fail through Manus's own fault are refunded.",
+          "url": "https://help.manus.im/en/articles/11711097-what-are-the-rules-for-credits-consumption-and-how-can-i-obtain-them",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "commitment",
+          "value": "Deployed apps run on a separate pay-as-you-go hosting balance. Sites on a manus.space address stay online after a subscription ends while the free allowance or balance lasts; custom domains need a subscription.",
+          "url": "https://help.manus.im/en/articles/13885710-how-does-webdev-billing-work",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "application",
+          "value": "Use it in the browser, the Manus Studio desktop app or the mobile app. Opting out of data training is listed only on the Team plan, from $20 per seat a month.",
+          "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+          "checked": "2026-11-28"
+        }
+      ],
+      "sharesDomainWith": "map-only:manus-context-engineering-lessons",
+      "track": "hosted-app-builders",
       "madeBy": "product-company"
     }
   ],

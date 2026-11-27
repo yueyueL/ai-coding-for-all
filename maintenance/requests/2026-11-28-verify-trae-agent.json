@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-trae-agent",
+  "title": "Trae Agent: MIT licence and README setup, tools and providers unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The repository and its LICENSE were re-read today. The LICENSE is still MIT. The README still describes trae-cli with Lakeview summaries, file-edit, bash and sequential-thinking tools, interactive mode, trajectory recording, YAML config with optional MCP servers and Docker modes; still lists OpenAI, Anthropic, Doubao, Azure, OpenRouter, Ollama and Gemini; still installs with git clone and uv sync --all-extras and a copied trae_config.yaml that \"is ignored by git to protect your API keys\"; and still says \"The project is still being actively developed\". The Python 3.12 minimum is in the repository's pyproject.toml (requires-python >=3.12). GitHub's repository API still shows the last push on 5 February 2026, matching the row's check note, which is not changed here.",
+  "tasks": ["stale-evidence:trae-agent"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "trae-agent",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/bytedance/trae-agent/blob/main/LICENSE",
+        "https://github.com/bytedance/trae-agent"
+      ],
+      "quotes": [
+        {"url": "https://github.com/bytedance/trae-agent/blob/main/LICENSE", "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy"},
+        {"url": "https://github.com/bytedance/trae-agent", "quote": "The trae_config.yaml file is ignored by git to protect your API keys."}
+      ]
+    }
+  ]
+}

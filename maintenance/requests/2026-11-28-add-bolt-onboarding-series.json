@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "id": "2026-11-28-add-bolt-onboarding-series",
+  "title": "Add Bolt's official onboarding series and video tutorials, connected to Bolt",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Answers learning-gap:bolt: no course or tutorial in the catalogue was about Bolt. Read on 2026-11-28: Bolt's help center page 'Learn Bolt with video tutorials' points new users to an official onboarding playlist on Bolt's YouTube channel ('about an hour', covering the most common tasks and skills) and a growing tutorials playlist; its featured lessons cover Plan Mode, prompting to reduce token use, version control with GitHub, Figma and Google Stitch imports and MCP servers. The onboarding playlist itself (opened 2026-11-28) has nine parts, from a welcome and overview through starting a project, the workspace, prompting and debugging, the database, authentication and custom domains, production settings, UI and UX, and team collaboration; YouTube pages give our evidence checker no readable text, so the row cites the help center page. Free to watch; building along uses a Bolt account, whose Free plan ($0, no card) is capped at 300K tokens a day and 1M a month, and StackBlitz's terms require users to be 18 or older, so the row names both. Other Bolt courses we found are third-party and paid (Udemy, Skillshare, Coursera/Packt, Thinkster). Level newcomer. Not Featured and not a suggested start.",
+  "tasks": [
+    "learning-gap:bolt"
+  ],
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "resources/courses-you-can-finish",
+      "row": {
+        "kind": "map-only",
+        "id": "bolt-onboarding-series",
+        "name": "Bolt Onboarding Series and video tutorials (Bolt)",
+        "homepage": "https://support.bolt.new/get-started/video-tutorials",
+        "summary": "Bolt's official video lessons: an hour-long onboarding playlist on the common tasks of building an app in Bolt, plus tutorials on integrations.",
+        "cost": "free",
+        "costEvidence": {
+          "url": "https://support.bolt.new/get-started/video-tutorials",
+          "checked": "2026-11-28"
+        },
+        "costNote": "Free to watch on YouTube; building along on Bolt's Free plan ($0, no card) is capped at 300K tokens a day and 1M a month.",
+        "lifecycle": "open",
+        "scope": "course",
+        "level": "newcomer",
+        "topics": [
+          "ai-assisted-coding",
+          "web-development"
+        ],
+        "skills": [
+          "prompting-and-context",
+          "plan-before-you-build",
+          "git-and-version-control"
+        ],
+        "about": [
+          "bolt"
+        ],
+        "languageCodes": [
+          "en"
+        ],
+        "languageEvidence": {
+          "url": "https://support.bolt.new/get-started/video-tutorials",
+          "checked": "2026-11-28"
+        },
+        "facts": [
+          {
+            "kind": "benefit",
+            "value": "An onboarding playlist of about an hour on the most common tasks and skills for building in Bolt, which you can watch whole or one video at a time.",
+            "url": "https://support.bolt.new/get-started/video-tutorials",
+            "checked": "2026-11-28",
+            "quote": "It walks you through the most common tasks and skills to get you building. The full playlist is about an hour, or you can watch individual tutorials based on what you need."
+          },
+          {
+            "kind": "application",
+            "value": "Featured lessons: use Plan Mode, prompt to reduce token use, manage version control in Bolt and GitHub, turn Google Stitch designs into an app, import a Figma frame, and connect MCP servers.",
+            "url": "https://support.bolt.new/get-started/video-tutorials",
+            "checked": "2026-11-28",
+            "quote": "Use Plan Mode to reason through complex problems Prompt effectively to reduce token use and improve accuracy Manage version control in Bolt and GitHub"
+          },
+          {
+            "kind": "eligibility",
+            "value": "Watching needs no account, but building along needs a Bolt account, and StackBlitz's terms require users to be at least 18, or the age of majority where that is higher.",
+            "url": "https://stackblitz.com/terms-of-service",
+            "checked": "2026-11-28",
+            "quote": "You must be at least eighteen (18) years old, or the age of majority in your jurisdiction if higher, to access or use the Services."
+          },
+          {
+            "kind": "prerequisite",
+            "value": "Bolt's Free plan costs $0 with no card and allows 300K tokens a day and 1M tokens a month; Pro starts at $25 a month.",
+            "url": "https://bolt.new/pricing",
+            "checked": "2026-11-28",
+            "quote": "Free $0 /month Free forever, no card required … 300K tokens daily limit 1M tokens per month … Pro $25 /month"
+          },
+          {
+            "kind": "commitment",
+            "value": "New tutorials are added to Bolt's YouTube channel regularly, so the tutorials playlist keeps growing beyond the onboarding hour.",
+            "url": "https://support.bolt.new/get-started/video-tutorials",
+            "checked": "2026-11-28",
+            "quote": "New tutorials are released regularly, so visit Bolt’s YouTube channel to browse all content and discover the latest."
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "product-courses",
+        "madeBy": "product-company"
+      },
+      "evidence": [
+        {
+          "url": "https://support.bolt.new/get-started/video-tutorials",
+          "quote": "If you’re new to Bolt, start with the onboarding playlist"
+        },
+        {
+          "url": "https://support.bolt.new/get-started/video-tutorials",
+          "quote": "The tutorials playlist covers a variety of topics for building with Bolt, including integrations, design, databases, and optimization techniques."
+        },
+        {
+          "url": "https://bolt.new/pricing",
+          "quote": "Try Bolt with daily limits. No credit card."
+        }
+      ],
+      "notDuplicateOf": [
+        {
+          "id": "bolt",
+          "reason": "That is the Bolt tool card and guide; this row is Bolt's own video course about using it."
+        }
+      ]
+    }
+  ]
+}
