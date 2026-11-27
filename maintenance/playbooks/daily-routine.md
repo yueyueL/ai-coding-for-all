@@ -23,7 +23,7 @@ They run in this order. One agent may play all four, or several agents may split
 
 ### Coordinator: what runs today
 
-1. **Check the clone.** `git remote get-url origin` and `git remote get-url --push origin` name this repository. `.git/hooks` holds only `*.sample` files. `git config --list --show-origin` sets no `core.hooksPath`, `core.fsmonitor`, `core.sshCommand`, `url.*`, `include.*`, `alias.*` or `filter.*`. If anything changed, stop: "stopped: setup changed: <what>".
+1. **Check the clone.** `git remote get-url origin` and `git remote get-url --push origin` name this repository. `.git/hooks` holds only `*.sample` files. `git config --list --show-origin` sets no `core.hooksPath`, `core.fsmonitor`, `core.sshCommand`, `url.*`, `include.*`, `alias.*` or `filter.*`. If any of this is not so, stop: "stopped: setup changed: <what>".
 2. **Check the account.** `gh api user --jq .login` must print `BOT`. If it prints another account, stop at once and do not log out: "stopped: GitHub is signed in as <login>".
 3. **Start from `main`.**
    ```bash
@@ -37,12 +37,12 @@ They run in this order. One agent may play all four, or several agents may split
    ```bash
    gh pr list --state open --limit 300 --json headRefName,isCrossRepository --jq '[.[] | select((.isCrossRepository | not) and (.headRefName | startswith("agent/")))] | length'
    ```
-   The maintainer may open `N` = the smaller of `LIMIT` and `OPEN_CAP` minus that count. At 0: "cap reached (<count> open)"; only the reviewer and the reporter run.
+   The maintainer may open `N` pull requests: `LIMIT`, or `OPEN_CAP` minus that count when that is smaller. At 0: "cap reached (<count> open)"; only the reviewer and the reporter run.
 6. **Mind the budget.** When the agent's usage allowance is low, skip the maintainer and the weekly discovery. The reviewer and the reporter come first: they are what the owner reads.
 
 ### Maintainer: up to N tasks, one pull request each
 
-Take tasks in worklist order. It puts passed and closing dates and dead links first, then the focus tasks (`maintenance/focus.json`: the shelves central to AI-assisted development). Stop when `N` pull requests are open, the list ends, or an hour has passed.
+Take tasks in worklist order. It puts passed and closing dates and dead links first, then the focus tasks (`maintenance/focus.json`: the shelves central to AI-assisted development). Stop when it has opened `N` pull requests, the list ends, or an hour has passed.
 
 ```bash
 npm run hub -- worklist --area verify --pending "$STATE/pending.json" --set-aside "$STATE/set-aside.json" --limit 20
@@ -132,7 +132,7 @@ gh pr list --state merged --search "merged:>=<yesterday's date>" --json number,t
 gh run list --workflow deploy.yml --limit 3 --json status,conclusion,headSha,url
 ```
 
-Write exactly this, and nothing else. Leave out an empty line, except the first line, the Maintainer line and the Site line:
+Write exactly this, and nothing else. Leave out any line that would be empty, except the first, the Maintainer and the Site lines:
 
 ```text
 Hub report <YYYY-MM-DD>: <R> ready, <X> need you, <W> waiting
@@ -198,7 +198,7 @@ The list goes in the report. Discovery never changes the repository, pushes or o
 
 ## Starting out
 
-1. **Dry run.** Run the maintainer's steps with `--check` in place of `--receipt` at step 6 (`apply` validates, then puts every file back), and stop there. Open the page yourself and find the quote.
+1. **Dry run.** Run the maintainer's steps with `--check` in place of `--receipt` at step 6 (`apply` validates, then puts every file back), stop there, and discard the branch. Open the page yourself and find the quote.
 2. **One real run,** with `LIMIT` 1. The pull request should be by the machine account, a draft, labelled `agent-proposal`, with checks that started on their own and no AI attribution in its commit.
 3. **Schedule** the maintainer, and the reviewer and the reporter after CI has had time to run (maintenance/README.md, section 4).
 
