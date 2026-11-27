@@ -287,6 +287,9 @@ test.describe('the footer', () => {
     // link (docusaurus.config.ts, PUBLIC_REPO): one more link in the last
     // group costs a 44px row and took the phone footer past one screen.
     await expect(footer.locator('.hub-footer-legal').getByRole('link', {name: 'Source code on GitHub', exact: true})).toHaveAttribute('href', REPOSITORY);
+    // And the Privacy section: what the site keeps in the browser and what
+    // its host receives (privacy review, 2026-11-28).
+    await expect(footer.locator('.hub-footer-legal').getByRole('link', {name: 'Privacy', exact: true})).toHaveAttribute('href', endsWith('/docs/start-here/how-to-use-this-site#privacy'));
     // Words a reader looks for, in the column they would look in.
     await expect(columns.nth(3).getByRole('link', {name: 'Communities', exact: true})).toHaveAttribute('href', /\/docs\/opportunities\/communities$/);
     await expect(columns.nth(5).getByRole('link', {name: 'Our pages by tag', exact: true})).toHaveAttribute('href', /\/materials$/);

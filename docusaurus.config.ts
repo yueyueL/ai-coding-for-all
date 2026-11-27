@@ -430,7 +430,9 @@ const config: Config = {
       // footer links: on a phone any link added to the last group costs a
       // 44px row and took the footer past one screen (850px at 390,
       // measured 2026-11-19); in this line it costs at most one 20px line.
-      copyright: `<p class="hub-footer-purpose">AI Coding for All is a free, source-checked guide to learning to build software with AI. Nobody can pay to be listed or featured.</p><p class="hub-footer-legal">Copyright © ${new Date().getFullYear()} AI Coding for All contributors. Code: MIT. Content: CC BY 4.0. Built with Docusaurus.${PUBLIC_REPO ? ` <a href="${REPO_URL}">Source code on GitHub</a>.` : ''}</p>`,
+      // "Privacy" goes to the section saying what the site keeps in the
+      // browser and what its host receives (review 2026-11-28).
+      copyright: `<p class="hub-footer-purpose">AI Coding for All is a free, source-checked guide to learning to build software with AI. Nobody can pay to be listed or featured.</p><p class="hub-footer-legal">Copyright © ${new Date().getFullYear()} AI Coding for All contributors. Code: MIT. Content: CC BY 4.0. Built with Docusaurus.${PUBLIC_REPO ? ` <a href="${REPO_URL}">Source code on GitHub</a>.` : ''} <a href="${BASE_URL}docs/start-here/how-to-use-this-site#privacy">Privacy</a>.</p>`,
     },
     prism: {
       theme: prismThemes.github,
