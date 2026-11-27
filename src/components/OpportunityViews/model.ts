@@ -14,7 +14,7 @@ import {matchesNeed, rankOpportunityMatches, type NeedFilter} from '@site/src/da
 import {countryFit, defersToProviderList, foldRegion, resolveCountry} from '@site/plugins/lib/access-countries';
 import type {MaterialEntry} from '@site/src/data/materials';
 import {compareNamesForRender} from '@site/src/lib/landscapeFilter';
-import {STATUS_VALUES, deadlineDay, matchesStatus, type StatusFilter} from './status';
+import {STATUS_VALUES, closesOnItsDay, deadlineDay, matchesStatus, type StatusFilter} from './status';
 
 export interface Fact {
   text: string;
@@ -75,6 +75,10 @@ export interface Offer {
   /** Its day is before the catalogue's last update: passed whatever the
    * reader's clock says, so the server-rendered row need not say "Closes". */
   datePassed?: true;
+  /** Its own evidence dates its window Anywhere on Earth (scripts/lib/
+   * deadline-clock.mjs): a deadline or a closing stays open one day past its
+   * date, as on /closing-soon. */
+  aoe?: true;
   /** A student offer the record calls free, or a discount (studentKind). */
   studentKind?: 'free' | 'discount';
   /** `who` is the page's access sentence (how to get it), not eligibility. */
@@ -197,7 +201,7 @@ export const NO_REFINE: Refine = {region: '', status: 'any', noApplication: fals
 // A row's recorded day and "When can you start?" (matchesStatus) live in
 // ./status, which Node can run: scripts/test-opportunity-filters.mjs tests
 // every answer against every kind of row there.
-export {deadlineDay, matchesStatus};
+export {closesOnItsDay, deadlineDay, matchesStatus};
 
 /** The reader's country as one of the canonical names, or '' when the field
  * is empty or holds something that is not a country ("Colom", "Zzzland"):
@@ -242,7 +246,7 @@ export function refineRows(rows: readonly Offer[], refine: Refine, today: string
   const country = chosenCountry(refine);
   return rows.filter((offer) => {
     if (!matchesNeed(offer as unknown as MaterialEntry, refine.need)) return false;
-    if (!matchesStatus(offer.access, refine.status, today)) return false;
+    if (!matchesStatus(offer.access, refine.status, today, offer.aoe === true)) return false;
     if (refine.noApplication && !(offer.access.account === 'none' || offer.access.account === 'free')) return false;
     if (country === '' || refine.showExcluded) return true;
     return fitFor(offer, country) !== 'other';

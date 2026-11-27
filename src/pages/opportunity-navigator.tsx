@@ -46,7 +46,7 @@ import OfferBrowser, {navigatorGroups, useOpenGroup} from '@site/src/components/
 import ProfileBar from '@site/src/components/OpportunityViews/ProfileBar';
 import {DayWord, OfferLogo, OfferRow, whoToken} from '@site/src/components/OpportunityViews/parts';
 import {useRefine} from '@site/src/components/OpportunityViews/useRefine';
-import {HOW_WE_CHOOSE, dayKind, type DateMeans, type Kind, type Offer, type Start} from '@site/src/components/OpportunityViews/model';
+import {HOW_WE_CHOOSE, closesOnItsDay, dayKind, type DateMeans, type Kind, type Offer, type Start} from '@site/src/components/OpportunityViews/model';
 import {audienceDoor} from '@site/src/components/OpportunityAudience';
 import {resolveCountry} from '@site/plugins/lib/access-countries';
 import views from '@site/src/components/OpportunityViews/styles.module.css';
@@ -63,7 +63,7 @@ interface Front {
   total: number;
   doors: Door[];
   needs: {need: Need; count: number}[];
-  windows: {id: string; title: string; permalink: string; date: string; cost: string; status: string; means?: DateMeans; audience: string[]}[];
+  windows: {id: string; title: string; permalink: string; date: string; cost: string; status: string; means?: DateMeans; aoe?: true; audience: string[]}[];
   catalogue: Offer[];
   kinds: Kind[];
 }
@@ -252,8 +252,14 @@ function Needs({hrefFor, onChoose}: {hrefFor: (need: Need) => string; onChoose: 
 const SOON_DAYS = 14;
 const SOON_SHOWN = 5;
 
+/** Days left on the reader's clock; an Anywhere-on-Earth deadline runs to
+ * the day after its date, as on /closing-soon. */
+function daysLeftOf(window: Front['windows'][number], today: string): number {
+  return daysUntil(today, window.date) + (window.aoe && closesOnItsDay(window) ? 1 : 0);
+}
+
 function ClosingSoonStrip({today}: {today: string | null}): ReactNode {
-  const ahead = today ? front.windows.filter((window) => window.date >= today && daysUntil(today, window.date) < SOON_DAYS) : [];
+  const ahead = today ? front.windows.filter((window) => daysLeftOf(window, today) >= 0 && daysLeftOf(window, today) < SOON_DAYS) : [];
   const next = ahead.slice(0, SOON_SHOWN);
   return (
     <section className={own.soonSection} aria-labelledby="oppnav-soon">
@@ -269,7 +275,7 @@ function ClosingSoonStrip({today}: {today: string | null}): ReactNode {
       {next.length > 0 ? (
         <ul className={own.soon} role="list" data-closing-soon="">
           {next.map((window) => {
-            const left = today ? daysUntil(today, window.date) : null;
+            const left = today ? daysLeftOf(window, today) : null;
             const kind = dayKind(window.status, window.means);
             const closing = kind === 'closes' || kind === 'apply-by';
             const who = whoToken({audience: window.audience ?? []});

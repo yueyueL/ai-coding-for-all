@@ -1037,6 +1037,13 @@ for (const [item, today, want] of [
   [{lifecycle: 'cohort', lifecycleDate: '2026-01-01'}, '2026-09-23', false],
   [{lifecycle: 'deadline', lifecycleDate: '2026-01-01'}, null, false],
   [{lifecycle: 'deadline', lifecycleDate: null}, '2026-09-23', false],
+  // Anywhere on Earth, in the record's own words: one more day, as on
+  // /closing-soon. An entry page passes its access_deadline words and region
+  // (ResourceMeta), so the day alone is not all it reads.
+  [{lifecycle: 'deadline', lifecycleDate: '2026-09-22', lifecycleNote: '2026-09-22 23:59 AoE'}, '2026-09-23', false],
+  [{lifecycle: 'deadline', lifecycleDate: '2026-09-22', lifecycleNote: '2026-09-22 23:59 AoE'}, '2026-09-24', true],
+  [{lifecycle: 'deadline', lifecycleDate: '2026-09-22', lifecycleNote: '2026-09-22', access: {region: 'Worldwide; deadlines are Anywhere on Earth'}}, '2026-09-23', false],
+  [{lifecycle: 'deadline', lifecycleDate: '2026-09-22', lifecycleNote: '2026-09-22 23:59 CET', access: {region: 'Worldwide'}}, '2026-09-23', true],
 ]) {
   assert.equal(datePassed(item, today), want, `datePassed(${JSON.stringify(item)}, ${today})`);
 }
@@ -1090,6 +1097,24 @@ assert.equal(readerToday(new Date('2026-09-23T23:30:00Z')), '2026-09-23', 'the r
   }
   assert.equal(deadlineDay(rows['deadline, dated with words']), DAY, 'the day a recorded deadline begins with');
   assert.equal(deadlineDay(access('deadline', 'Between rounds: no date yet')), null, 'words with no day');
+}
+
+// Anywhere on Earth (review 2026-11-28): /closing-soon kept such a window
+// open a day past its date while "Apply by a deadline" dropped it. The
+// row's `aoe` (plugins/lib/opportunity-offers.js, by the same test) now gives
+// a deadline or a closing that day here too; a cohort's day may be its start
+// and gets no grace on either page.
+{
+  const dated = (status) => ({region: '', countries: [], audience: [], status, account: null, deadline: '2026-12-03'});
+  assert.equal(matchesStatus(dated('deadline'), 'apply-now', '2026-12-04', true), true, 'the day after an AoE date it is still open');
+  assert.equal(matchesStatus(dated('deadline'), 'apply-now', '2026-12-04'), false, 'without AoE it closed on its date');
+  assert.equal(matchesStatus(dated('deadline'), 'apply-now', '2026-12-05', true), false, 'two days after, closed either way');
+  assert.equal(matchesStatus(dated('deadline'), 'apply-now', '2026-12-03', true), true, 'and on its date');
+  assert.equal(matchesStatus(dated('deadline'), 'cohort', '2026-12-04', true), true, '"Wait for a cohort" keeps it as long');
+  assert.equal(matchesStatus(dated('deadline'), 'cohort', '2026-12-05', true), false);
+  assert.equal(matchesStatus(dated('closing'), 'apply-now', '2026-12-04', true), true, 'a closing service too');
+  assert.equal(matchesStatus(dated('cohort'), 'apply-now', '2026-12-04', true), false, 'a cohort day gets no grace');
+  assert.equal(matchesStatus(dated('open'), 'start-now', '2026-12-04', true), true, 'an open row is unchanged');
 }
 
 // The navbar search appends ?_highlight=… to a URL that already has ?q=, so

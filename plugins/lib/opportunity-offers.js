@@ -368,6 +368,11 @@ function projectOffer(entry, ctx) {
   const means = access.status === 'cohort' && access.deadline
     ? cohortDateMeans(item?.lifecycleNote ?? facts.deadline?.text ?? accessProse, String(access.deadline).slice(0, 10))
     : null;
+  // A dated window its own evidence dates Anywhere on Earth: the test and the
+  // record /closing-soon read (dated-windows datedWindows), so the two pages
+  // give it the same extra day.
+  const aoe = item !== null && /^\s*\d{4}-\d{2}-\d{2}/.test(String(access.deadline ?? ''))
+    && Boolean(ctx.anywhereOnEarth(item.facts?.length ? item : {...item, facts: ctx.facts[item.id] ?? []}));
   const offer = {
     id,
     title: entry.title,
@@ -398,6 +403,7 @@ function projectOffer(entry, ctx) {
     flags: limitKinds(access, facts, accessProse),
     where: whereToken(access),
     ...(means ? {dateMeans: means} : {}),
+    ...(aoe ? {aoe: true} : {}),
     ...(card ? {card} : {}),
     ...(student ? {studentKind: student} : {}),
     ...(entry.landmark && entry.recommendedFor
@@ -416,11 +422,14 @@ function projectOffer(entry, ctx) {
  *
  * @param {{rows: object[], landscape: object, facts: Record<string, object[]>,
  *   toolGuides?: object[], organizations?: object[],
- *   frontMatter?: (permalink: string, field: string) => string | null}} input
+ *   frontMatter?: (permalink: string, field: string) => string | null,
+ *   anywhereOnEarth?: (item: object) => boolean}} input  anywhereOnEarth is
+ *   scripts/lib/deadline-clock.mjs's statesAnywhereOnEarth, passed in by the
+ *   plugin as time-pages passes it to datedWindows
  */
-function projectOffers({rows, landscape, facts = {}, toolGuides = [], organizations = [], frontMatter = () => null}) {
+function projectOffers({rows, landscape, facts = {}, toolGuides = [], organizations = [], frontMatter = () => null, anywhereOnEarth = () => false}) {
   const {items, shelves} = indexLandscape(landscape);
-  const ctx = {items, shelves, facts, guides: guidesByOffer(toolGuides), makers: makersByRow(organizations), frontMatter};
+  const ctx = {items, shelves, facts, guides: guidesByOffer(toolGuides), makers: makersByRow(organizations), frontMatter, anywhereOnEarth};
   return {offers: rows.filter(isClassified).map((entry) => projectOffer(entry, ctx)), shelves};
 }
 
