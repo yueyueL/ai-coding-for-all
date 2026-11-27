@@ -66,14 +66,11 @@ test('Replit distinguishes its specific course from its canonical learning platf
   const learn = page.locator('[data-tool-experience] #tool-learn');
   await expect(learn.getByRole('link', {name: 'Your first conversation with an AI'})).toHaveCount(0);
   await expect(learn.getByRole('link', {name: 'Building Your First App with Replit (Replit on Coursera)'})).toBeVisible();
-  // Replit Learn is a catalogue, so its stable identity now lives with
-  // platforms; it must stay discoverable beside the bounded courses.
-  const platform = learn.getByRole('link', {name: 'Replit Learn', exact: true});
-  await expect(platform).toBeVisible();
-  await expect(platform).toHaveAttribute('href', /\/docs\/learn\/where-to-learn#shelf-entry-replit-learn$/);
-  await platform.click();
-  const platformRow = page.locator('#shelf-entry-replit-learn');
-  await expect(platformRow).toHaveJSProperty('open', true);
-  await expect(platformRow.locator(':scope > summary')).toBeInViewport();
-  await expect(platformRow.getByRole('link', {name: /Open /}).first()).toHaveAttribute('href', 'https://learn.replit.com/');
+  // CHANGED 2026-11-28: learn.replit.com and its lessons return 404, so the
+  // replit-learn row is "check" with a dated note and no longer about Replit
+  // (maintenance/requests/2026-11-28-*). Replit's Learn tab must not send a
+  // reader to it; the row itself stays on Where to learn with that note.
+  await expect(learn.getByRole('link', {name: 'Replit Learn', exact: true})).toHaveCount(0);
+  await gotoHydrated(page, 'docs/learn/where-to-learn#shelf-entry-replit-learn');
+  await expect(page.locator('#shelf-entry-replit-learn')).toHaveCount(1);
 });
