@@ -1,0 +1,31 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-update-anthropic-api-credit",
+  "title": "Anthropic API: the new-user credit is unpublished, not small",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read Anthropic’s pricing page on 2026-11-28. Its FAQ answers \"Are there free tiers or trials?\" with \"New users receive free credits to test the API.\" and gives no amount; it does not call the credit small. The description and the access sentence called it \"small\"; they now say only what the page says. The body’s two \"small\" sentences are corrected by hand in the same change.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "anthropic-api",
+      "set": {
+        "description": "Usage-priced Anthropic API for Claude models and managed-agent features, with free test credits for new users (amount unpublished) and separate selective access programs.",
+        "access": "Create a Claude Console organization in a supported country or region. New users receive free credits to test the API (the amount is not published); ordinary self-service use is prepaid and metered. Standard paid accounts accept major cards, while Enterprise customers may arrange invoicing or another payment method."
+      },
+      "expect": {
+        "description": "Usage-priced Anthropic API for Claude models and managed-agent features, with a small unspecified new-user credit and separate selective access programs.",
+        "access": "Create a Claude Console organization in a supported country or region. New users receive a small unspecified test credit; ordinary self-service use is prepaid and metered. Standard paid accounts accept major cards, while Enterprise customers may arrange invoicing or another payment method."
+      },
+      "evidence": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checked": "2026-11-28",
+        "quote": "New users receive free credits to test the API."
+      },
+      "reason": "The official FAQ states free test credits for new users without an amount; \"small\" was not in the source."
+    }
+  ]
+}

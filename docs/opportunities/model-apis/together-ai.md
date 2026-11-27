@@ -27,28 +27,29 @@ is a good route when you specifically want open models behind one API.
 
 ## Why it's here
 
-It is a common choice for running open-weight models cheaply at scale, so
-learners ask about it. The honest note: there is no general free tier — you
-need a small prepaid minimum to start — but per-call prices are low and its
-data defaults are good.
+It serves many open-weight models behind one API, so learners ask about it.
+There is no free tier: you buy at least $15 of credit before you can create
+an API key (checked 2026-11-28).
 
 ## How to get it
 
 1. Register at [together.ai](https://together.ai).
-2. Buy prepaid credit — the documented minimum is $5.
+2. Buy prepaid credit: at least $15 for your organization's first purchase,
+   then $5 or more after that. Until then the playground, API keys and
+   teammate invites are unavailable.
 3. Create an API key and call the API per the
    [docs](https://docs.together.ai).
 
 ## Free and affordable access
 
 - No free tier and no self-serve free credits. Together's
-  [credits docs](https://docs.together.ai/docs/billing-credits) are blunt
-  about it: "Together AI does not currently offer free trials," "Access to
-  the Together platform requires a minimum $5 credit purchase," and
-  "Together AI is **fully prepaid**. You need a positive credit balance to
-  use the platform." At zero, "API access is suspended until you add
-  credits."
-- What you buy does keep: "prepaid balance credits in your Together.ai
+  [credits docs](https://docs.together.ai/docs/billing-credits) say:
+  "Together AI doesn’t currently offer free trials. To use the platform, you
+  must purchase at least $15 of credits. Free credits on your balance don’t
+  count toward this minimum." Together is fully prepaid: if your balance
+  reaches zero, "API access is suspended until you add credits" (checked
+  2026-11-28).
+- What you buy does keep: "prepaid balance credits in your Together AI
   account do not currently have an expiration date."
 - Pay-per-token prices are low, with smaller models cheapest — at our
   2026-07-25 check an open 20B model listed at "$0.05" input and "$0.20"
@@ -66,9 +67,9 @@ data defaults are good.
   remains invite-only and not widely available. It targets students doing
   research outside formal classes and describes support only as “a few
   hundred dollars.” Both programs issue product credits, not cash.
-- Program credits do **not** remove the paid access gate: the current billing
-  documentation says a minimum $5 purchased credit is still required even
-  when the account has free credits.
+- Program credits do **not** remove the paid access gate: the billing
+  documentation says the $15 minimum purchase is still required, and free
+  credits on your balance don't count toward it (checked 2026-11-28).
 
 ## Good to know
 
@@ -86,4 +87,4 @@ data defaults are good.
 ## Related
 
 - Overview: [Free model APIs & trial credit](opportunities/model-apis/index.md)
-- Genuinely free alternatives first: [Google AI Studio](opportunities/model-apis/google-ai-studio.md) · [Groq](opportunities/model-apis/groq.md) · [Mistral](opportunities/model-apis/mistral.md)
+- Free-tier alternatives first: [Google AI Studio](opportunities/model-apis/google-ai-studio.md) · [Groq](opportunities/model-apis/groq.md)

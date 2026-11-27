@@ -45,7 +45,7 @@ developers use, without spending anything.
 
 ## Good to know
 
-- **Copilot Student is listed as available again (re-checked 2026-08-27).** The
+- **Copilot Student is listed as available again (re-checked 2026-11-28).** The
   Copilot entry on the pack page now reads that "GitHub Copilot Student is
   available to verified students," with "unlimited code completions and an
   allowance of GitHub AI Credits, plus limited chat and agent usage with models

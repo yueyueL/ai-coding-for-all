@@ -28,8 +28,10 @@ whole AWS catalog.
 - The [official Free Tier page](https://aws.amazon.com/free/) and
   [FAQ](https://aws.amazon.com/free/free-tier-faqs/) say the Free plan starts
   with $100 of credits and offers activities that can earn up to $100 more.
-- A valid payment method is required at signup. AWS says it does not charge
-  usage while the account remains on the Free plan.
+- AWS's FAQ says a payment method "isn't required to sign up for most new
+  customers", though AWS may ask for one to verify your identity (checked
+  2026-11-28). AWS says it does not charge usage while the account remains on
+  the Free plan.
 - The plan ends after six months or when its credits are exhausted, whichever
   happens first. Eligible services, quotas, credit-earning activities, and
   always-free limits remain service- and Region-specific.

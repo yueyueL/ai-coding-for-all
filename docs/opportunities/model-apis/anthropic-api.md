@@ -1,12 +1,12 @@
 ---
 title: Anthropic API
 sidebar_position: 10
-description: "Usage-priced Anthropic API for Claude models and managed-agent features, with a small unspecified new-user credit and separate selective access programs."
+description: "Usage-priced Anthropic API for Claude models and managed-agent features, with free test credits for new users (amount unpublished) and separate selective access programs."
 level: intermediate
 language: English documentation; current Claude models support multilingual prompts
 cost: paid
 cost_source: "https://platform.claude.com/docs/en/about-claude/pricing"
-access: "Create a Claude Console organization in a supported country or region. New users receive a small unspecified test credit; ordinary self-service use is prepaid and metered. Standard paid accounts accept major cards, while Enterprise customers may arrange invoicing or another payment method."
+access: "Create a Claude Console organization in a supported country or region. New users receive free credits to test the API (the amount is not published); ordinary self-service use is prepaid and metered. Standard paid accounts accept major cards, while Enterprise customers may arrange invoicing or another payment method."
 source: "https://platform.claude.com"
 tags: [intermediate, paid, credits, tools, reading, by-product-company]
 maturity: established
@@ -29,9 +29,10 @@ Skills, Agents, Sessions and Environments.
 ## Why it's here
 
 Many learning resources assume this API, so its access, billing and retention
-boundaries matter. Anthropic documents a small introductory credit for new
-users, but publishes neither its amount nor expiry. It is therefore a trial
-balance, not a dependable always-free tier.
+boundaries matter. Anthropic's pricing page says new users "receive free
+credits to test the API" but publishes neither the amount nor the expiry
+(checked 2026-11-28). It is therefore a trial balance, not a dependable
+always-free tier.
 
 ## How to get it
 
@@ -44,8 +45,8 @@ balance, not a dependable always-free tier.
 
 ## Free and affordable access
 
-- There is no published renewable always-free tier. New users receive a small
-  introductory service credit, but its amount and expiry are not stated.
+- There is no published renewable always-free tier. New users receive free
+  credits to test the API, but their amount and expiry are not stated.
 - Ordinary self-service is prepaid and usage-priced. Purchased credits expire
   after one year, cannot be extended and are non-refundable.
 - Model, prompt-caching and batch prices differ. Verify the live
