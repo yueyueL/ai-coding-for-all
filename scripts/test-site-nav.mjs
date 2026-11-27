@@ -234,7 +234,7 @@ check('a docs page opens with its subject, to the subject\'s front door; Start h
 });
 
 check('the footer is the header\'s subjects in its order, then the project; the drawer has six shortcuts', () => {
-  assert.deepEqual(FOOTER_COLUMNS.map((column) => column.title), ['Start here', 'Tools', 'Learn', 'People', 'Opportunities', 'Explore & project']);
+  assert.deepEqual(FOOTER_COLUMNS.map((column) => column.title), ['Start here', 'Tools', 'Learn', 'People', 'Opportunities', 'More']);
   assert.deepEqual(
     FOOTER_COLUMNS.map((column) => column.links.map((link) => link.label)),
     [

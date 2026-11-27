@@ -274,7 +274,7 @@ test.describe('the footer', () => {
     await page.setViewportSize({width: 1440, height: 900});
     await gotoHydrated(page, 'closing-soon');
     const footer = page.locator('footer');
-    await expect(footer.locator('.footer__title')).toHaveText(['Start here', 'Tools', 'Learn', 'People', 'Opportunities', 'Explore & project']);
+    await expect(footer.locator('.footer__title')).toHaveText(['Start here', 'Tools', 'Learn', 'People', 'Opportunities', 'More']);
     const columns = footer.locator('.footer__col');
     for (const [index, column] of FOOTER_COLUMNS.entries()) {
       const links = columns.nth(index).locator('.footer__link-item');
@@ -356,18 +356,18 @@ test.describe('the footer', () => {
         expect(layout.titles.filter((title) => title.lines > 1).map((title) => title.text), 'no title wraps').toEqual([]);
         if (across === 3) {
           // Row by row, in the header's order, each row's titles level.
-          for (const row of [['Start here', 'Tools', 'Learn'], ['People', 'Opportunities'], ['Explore & project']]) {
+          for (const row of [['Start here', 'Tools', 'Learn'], ['People', 'Opportunities'], ['More']]) {
             expect(new Set(row.map((text) => named(text).top)).size, `${row.join(' · ')}: one baseline`).toBe(1);
             expect(row.map((text) => named(text).left), `${row.join(' · ')}: left to right`).toEqual([...layout.lefts].slice(0, row.length));
           }
           expect(named('Start here').top).toBeLessThan(named('People').top);
-          expect(named('People').top).toBeLessThan(named('Explore & project').top);
+          expect(named('People').top).toBeLessThan(named('More').top);
           expect(layout.height, 'the footer is under one phone screen').toBeLessThan(844);
         } else {
           // Down each column in reading order, the two first titles level.
           expect(named('Start here').top, 'the two columns\' first titles are level').toBe(named('People').top);
           const order = [...layout.titles].sort((a, b) => a.left - b.left || a.top - b.top).map((title) => title.text);
-          expect(order).toEqual(['Start here', 'Tools', 'Learn', 'People', 'Opportunities', 'Explore & project']);
+          expect(order).toEqual(['Start here', 'Tools', 'Learn', 'People', 'Opportunities', 'More']);
         }
         expect(layout.minLink, '44px targets').toBeGreaterThanOrEqual(44);
         expect(layout.overflow).toBeLessThanOrEqual(0);
