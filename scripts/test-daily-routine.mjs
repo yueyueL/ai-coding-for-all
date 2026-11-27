@@ -48,6 +48,8 @@ const check = (name, fn) => {
 // ---- the copy, its origin, the run's state and a stub gh ------------------------------
 
 const copy = copyRepository(projectRoot, 'daily-routine-');
+// Removed however the run ends: a failed assertion leaves no copy behind.
+process.on('exit', () => copy.cleanup());
 const {scratch, root} = copy;
 const origin = path.join(scratch, 'origin.git');
 const state = path.join(scratch, 'state');
@@ -285,5 +287,4 @@ check('a commit with one hand edit beside the request is DIFFERENT, and the edit
   assert.deepEqual(report.differences, [`M\t${edited}`]);
 });
 
-copy.cleanup();
 console.log(`Daily routine rehearsal passed (${passed}): one task from worklist to a draft pull request, skipped by the next run, a refused request set aside, the pull request reproduced, and a hand edit caught.`);
