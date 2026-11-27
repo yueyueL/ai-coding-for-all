@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-replit",
+  "title": "Replit: no free plan for new builders since November 2026; a 3-day Core trial instead",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read Replit's Starter plan docs, its pricing help, its pricing page and its terms of service on 2026-11-28. The Starter plan docs now open with \"As of November 2026, the Starter plan is no longer available to new builders. If you’re eligible, you can try Replit with a 3-day free trial of Replit Core after signup.\" The pricing help adds \"A payment method is required to start the trial.\" and \"Existing Starter builders keep a limited Free Mode allowance, limited monthly cloud credits, and one published app.\" The pricing page lists only Core (\"$18 / month, billed annually\", with the $20 monthly price struck through; its page data gives 2000 cents a month and 21600 cents a year), Pro and Enterprise. The site still told new readers that Replit's free Starter plan was open to them: an access sentence about the Starter allowance, and a Featured line saying \"the Starter plan is free but capped\". This replaces the Starter sentence in access and corrects only the factual clause of the Featured line. landmarkReviewed is left at 2026-09-24 because the editorial judgement itself was not re-made. The age sentence is unchanged and keeps its own date: the terms still say \"You must be at least 13 years old to use the Service. If you are under 18, you must have your parent or guardian’s permission to use the Service.\" Not in this request: the cost label (freemium), which is in the separate request 2026-11-28-reprice-replit because a paid tool page needs paid_reference: true and a paid-reference section first (a person's decision; no operation sets paid_reference). Also left for a person: whether Replit stays Featured, its recommendedFor (\"Beginners putting a first app online without installing anything\"), whether it stays a suggested starting point on the shelf's 'web' question (starts lovable, replit, v0), and the page's ai-free-tier tag (\"AI developer tools with an officially confirmed, usable no-cost plan\"), which no operation can change. Replit's pricing help still says \"Core is $204/year\", which disagrees with the pricing page's $18 a month billed annually; the page quotes both. Page prose (docs/tools/app-builders/replit.md and docs/tools/app-builders/index.md) is edited by hand in the same change.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "replit",
+      "set": {
+        "access": "Create a Replit account, verify your email, describe the app on the home page, and let the agent build it. As of November 2026 the free Starter plan is no longer available to new builders: eligible new builders can start a 3-day free trial of Replit Core, which needs a payment method, and Core then costs $20 a month, or $18 a month billed annually (checked 2026-11-28). Existing Starter builders keep a limited Free Mode allowance and one published app, whose link goes down after 30 days. Replit's terms require you to be at least 13, with a parent's or guardian's permission under 18, but the official pages do not publish exhaustive phone-verification rules or a country list beyond a U.S. sanctions clause, so the live sign-up flow may add checks (checked 2026-10-22)."
+      },
+      "expect": {
+        "access": "Create a Replit account, verify your email, describe the app on the home page, and let the agent build it. The free Starter plan has a capped daily Agent allowance and one published app, whose link goes down after 30 days. Replit's terms require you to be at least 13, with a parent's or guardian's permission under 18, but the official pages do not publish exhaustive phone-verification rules or a country list beyond a U.S. sanctions clause, so the live sign-up flow may add checks (checked 2026-10-22)."
+      },
+      "evidence": {
+        "url": "https://docs.replit.com/help/pricing-and-plans",
+        "checked": "2026-11-28",
+        "quote": "Existing Starter builders keep a limited Free Mode allowance, limited monthly cloud credits, and one published app. … A payment method is required to start the trial."
+      },
+      "reason": "The access sentence told new readers they get the free Starter allowance. The price is the pricing page's (\"$18 / month, billed annually\", $20 struck through), which Replit's pricing help names as the place for current rates."
+    },
+    {
+      "op": "update",
+      "id": "replit",
+      "set": {
+        "landmark": "An agent builds and publishes the app in one browser workspace, database and sign-in included; no free plan for new builders."
+      },
+      "expect": {
+        "landmark": "An agent builds and publishes the app in one browser workspace, database and sign-in included; the Starter plan is free but capped."
+      },
+      "evidence": {
+        "url": "https://docs.replit.com/billing/plans/starter-plan",
+        "checked": "2026-11-28",
+        "quote": "As of November 2026, the Starter plan is no longer available to new builders."
+      },
+      "reason": "Only the factual clause changes: the Featured tile said the Starter plan is free, which is no longer true for a new reader. Whether Replit stays Featured, and its recommendedFor, are left to a person; landmarkReviewed is unchanged because the editorial judgement was not re-made."
+    }
+  ]
+}

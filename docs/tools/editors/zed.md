@@ -101,8 +101,8 @@ predictions from GitHub Copilot or a local model instead.
   privacy](https://zed.dev/docs/ai/privacy-and-security) (checked 2026-10-22).
 - Bring-your-own-key is the money-saver here: unlimited AI at only the model
   provider's cost, and $0 with a local model.
-- The extension ecosystem is smaller than VS Code's, and it reached its first
-  stable release only recently, so some language tooling still lags.
+- The extension ecosystem is smaller than VS Code's, and Zed only reached
+  version 1.0 on April 29, 2026, so some language tooling still lags.
 - External agents you plug in can run commands — review what they propose.
 
 ## Lower-risk starter configuration

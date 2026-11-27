@@ -23,10 +23,11 @@ you can take elsewhere.**
 
 Bolt's
 [terms](https://stackblitz.com/terms-of-service) require you to be 18 or older
-(checked 2026-10-22). If you are younger, try [Replit](./replit.md). Its
+(checked 2026-10-22). If you are younger, [Replit](./replit.md)'s
 [terms](https://replit.com/terms-of-service) allow age 13 and up with a
-parent's or guardian's permission (checked 2026-10-22), but its one free
-published app goes offline after 30 days. Use the free route for one small
+parent's or guardian's permission, but since November 2026 Replit has no free
+plan for new builders: they get a 3-day trial of the paid Core plan, which
+needs a payment method (checked 2026-11-28). Use a free route for one small
 prototype, then export it before platform limits or lock-in become urgent.
 
 ## Choose by what must survive the prototype

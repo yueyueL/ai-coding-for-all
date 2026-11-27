@@ -7,7 +7,7 @@ language: English prompts and instructions only; checked interface and documenta
 language_codes: [en]
 cost: free-tier
 cost_source: "https://antigravity.google/pricing"
-access: "You must be at least 18, use a personal Google account in a country or territory that Antigravity's FAQ lists, and sign in. The generally available Individual plan is listed at $0/month with capacity-dependent weekly limits; its Claude and GPT-OSS models are marked for removal on November 18, 2026, after which Gemini 3.8 Flash is the only model it lists. Paid Google AI plans and purchased AI-credit overages are separate."
+access: "You must be at least 18, use a personal Google account in a country or territory that Antigravity's FAQ lists, and sign in. The generally available Individual plan is listed at $0/month with capacity-dependent weekly limits. Its default model is Gemini 4 Hydrogen; Gemini 3.8 Flash, the two Claude 4.6 models and GPT-OSS-120b are marked for removal on November 30, 2026, after which Gemini 4 Hydrogen is the only model it lists (checked 2026-11-28). Paid Google AI plans and purchased AI-credit overages are separate."
 source: "https://antigravity.google/"
 tags: [intermediate, free-tier, tools, ai-free-tier, interactive, by-product-company]
 format: interactive
@@ -67,9 +67,9 @@ separate:
   (checked 2026-10-22). Prices differ by country, so verify the offer available
   to your account. Google's
   [student offer](/docs/opportunities/students#shelf-entry-google-ai-student-offer)
-  can include a free year of Google AI Pro in the U.S., but the FAQ says
-  Gemini 4 Argon, Claude Opus 5.5 and Claude Sonnet 5.5 "are not included in
-  free trials".
+  can include a free year of Google AI Pro in the U.S., but the FAQ says paid
+  Google AI Pro and Ultra subscriptions include "additional frontier models
+  that may not be included in free trials" (checked 2026-11-28).
 - Pro and Ultra users can buy AI credits for model overage after baseline
   quota is exhausted. Credits are consumed at "standard Gemini Enterprise
   consumption pricing", not supplied as cash or a reusable cloud balance.
@@ -79,21 +79,26 @@ separate:
   history, and links to upgrade or buy more. Running the command does not award
   free credits.
 
-**The free plan is losing its Claude and GPT-OSS models.** The Plans page
-sends you to the Models page for which models each plan gets. There the "Free
-& Google AI Plus" column lists Gemini 3.8 Flash, Claude Sonnet 4.6 (thinking),
-Claude Opus 4.6 (thinking) and GPT-OSS-120b, and marks the last three "Will be
-removed on November 18, 2026." From that date the free column lists only Gemini
-3.8 Flash. Google AI Plus shares that column, so it adds no models here. The
-newer Gemini 4 Argon, Claude Sonnet 5.5 and Claude Opus 5.5 are marked for
-Google AI Ultra, and for Google AI Pro "for non-trial subscriptions only"
-(checked 2026-10-22). The pricing page itself now says only "Access to a
-variety of agent models", so plan free work around Gemini 3.8 Flash and check
-the in-product model selector for your account.
+**The free plan's models change on November 30, 2026.** The Plans page
+sends you to the [Models page](https://antigravity.google/docs/models) for
+which models each plan gets. There the "Free & Google AI Plus" column lists
+Gemini 4 Hydrogen, Gemini 3.8 Flash, Claude Sonnet 4.6 (thinking), Claude Opus
+4.6 (thinking) and GPT-OSS-120b, and marks the last four "Will be removed on
+November 30, 2026." The same page says "Gemini 4 Hydrogen is available on all
+plans and is the default model for Free, Google AI Plus, and standard Google
+AI Pro trial accounts", so from that date the free column lists only Gemini 4
+Hydrogen. Google AI Plus shares that column, so it adds no models here. The
+newer Gemini 4 Neon and Gemini 4 Carbon are marked for Google AI Ultra and for
+paid Google AI Pro plans, and Claude Sonnet 5.5 and Claude Opus 5.5 for Google
+AI Ultra, and for Google AI Pro "for non-trial subscriptions only" (checked
+2026-11-28). The [pricing page](https://antigravity.google/pricing) lists the
+same five models and the same removal date for the $0 Individual plan, so plan
+free work around Gemini 4 Hydrogen and check the in-product model selector for
+your account.
 
-Likewise, “Unlimited Command requests” on the pricing page does not mean
-unlimited model work: the same table and the Plans page apply baseline weekly
-rate limits to agent usage, and Google says limits can change with capacity.
+Likewise, “Unlimited Tab completions” on the Plans page does not mean
+unlimited model work: the same page applies baseline weekly rate limits to
+agent usage, and Google says limits can change with capacity.
 
 ## Eligibility, language, and region
 

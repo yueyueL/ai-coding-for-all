@@ -43,8 +43,8 @@ send code and prompts to provider infrastructure.
 4. Choose deliberately between a local agent and a hosted Devin session. A
    local editor does not make a remote model local.
 
-The old page's Mac-only warning is no longer correct: the current download
-surface publishes macOS, Windows and Linux packages.
+The current download page publishes macOS, Windows and Linux packages
+(checked 2026-11-28).
 
 ## Free and affordable access
 

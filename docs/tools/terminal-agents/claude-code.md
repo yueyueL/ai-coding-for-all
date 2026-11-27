@@ -256,8 +256,10 @@ rollout, covering a tool it also sells, and merged pull requests count output,
 not quality. [Early-2025 AI on experienced maintainers](learn/research-evidence/metr-developer-productivity-rct.md)
 points the other way — a randomized trial in which AI-allowed tasks took 19%
 longer — but its developers mainly used Cursor with Claude 3.5 or 3.7 Sonnet,
-not Claude Code, and the authors' own 2026 update on newer tools leaves the
-direction unsettled.
+not Claude Code. METR's February 2026 update estimated speedups with newer
+tools (−18% for returning developers, −4% for new ones), but both confidence
+intervals cross zero, and METR calls its new data "an unreliable signal of the
+current productivity effect of AI tools".
 
 For what gets shipped,
 [Understanding the (In)Security of Vibe-Coded Applications](/landscape?q=Understanding%20the%20%28In%29Security%20of%20Vibe-Coded%20Applications#landscape-entry-vibe-coded-applications-insecurity)

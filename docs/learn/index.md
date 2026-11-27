@@ -37,8 +37,9 @@ free picks for newcomers below; if you already write code, read
 
 The groups match the Resources pillar of the [Landscape](/landscape#resources).
 Each kind's name opens its own page, where its entries are grouped by what
-you want to do. Under the name are some of its entries, the best-known at the
-top, each with its level, so not all of them are for beginners. The links below
+you want to do. Under the name are some of its entries, Featured ones first,
+then ones marked "Widely used", each with its level, so not all of them are
+for beginners. The links below
 them open the whole kind on the [Learning map](/learning), or only the entries
 that are free and made for newcomers.
 

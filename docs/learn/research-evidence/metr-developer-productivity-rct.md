@@ -1,7 +1,7 @@
 ---
 title: "Early-2025 AI on experienced maintainers"
 sidebar_position: 10
-description: A randomized trial found experienced open-source maintainers took longer with early-2025 AI tools, despite believing the tools made them faster; METR's own 2026 update reports newer tools trending toward speedups.
+description: "A randomized trial found experienced open-source maintainers took longer with early-2025 AI tools, despite believing the tools made them faster; METR's February 2026 update estimated speedups with newer tools, but both confidence intervals cross zero."
 level: intermediate
 language: English
 cost: free

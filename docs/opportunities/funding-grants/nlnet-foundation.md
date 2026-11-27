@@ -39,16 +39,16 @@ this is a legitimate next step.
 
 ## Good to know
 
-- **Two funds are open (checked 2026-10-22):** the propose page invites
+- **Two funds are open (checked 2026-11-28):** the propose page invites
   you to "Submit your proposals" through the **Restack Fund** and the
-  **CodeSupply Fund**, and prints "Next deadline: November 3rd 2026 12:00 CET
+  **CodeSupply Fund**, and prints "Next deadline: January 3rd 2027 12:00 CET
   (noon)." The [funding page](https://nlnet.nl/funding.html) says "There is a
   deadline on the 3rd of every odd month." NLnet has moved from Next Generation
-  Internet to its successor, Open Internet Stack, and says the offerings and
-  requirements "have largely stayed the same." The Restack guide says new calls
-  run until its budget is allocated, expected early 2027. Deadlines here are
-  hard, so do not plan to write in the last hour. Check the propose page for the
-  live state before starting.
+  Internet to its successor, Open Internet Stack, and said the offerings and
+  requirements "have largely stayed the same" (checked 2026-10-22). The Restack
+  guide says new calls run until its budget is allocated, expected early 2027.
+  Deadlines here are hard, so do not plan to write in the last hour. Check the
+  propose page for the live state before starting.
 - **Generative AI is restricted (checked 2026-10-22).** NLnet's
   [policy version 2.0](https://nlnet.nl/foundation/policies/generativeAI/2.0/),
   published 20 October 2026, says "It is not allowed to use generative AI during

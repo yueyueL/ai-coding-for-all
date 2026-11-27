@@ -5,7 +5,7 @@ description: A browser platform where an AI agent builds apps, with an editable 
 level: newcomer
 language: English (works with prompts in many languages)
 cost: freemium
-access: Create a Replit account, verify your email, describe the app on the home page, and let the agent build it. The free Starter plan has a capped daily Agent allowance and one published app, whose link goes down after 30 days. Replit's terms require you to be at least 13, with a parent's or guardian's permission under 18, but the official pages do not publish exhaustive phone-verification rules or a country list beyond a U.S. sanctions clause, so the live sign-up flow may add checks (checked 2026-10-22).
+access: "Create a Replit account, verify your email, describe the app on the home page, and let the agent build it. As of November 2026 the free Starter plan is no longer available to new builders: eligible new builders can start a 3-day free trial of Replit Core, which needs a payment method, and Core then costs $20 a month, or $18 a month billed annually (checked 2026-11-28). Existing Starter builders keep a limited Free Mode allowance and one published app, whose link goes down after 30 days. Replit's terms require you to be at least 13, with a parent's or guardian's permission under 18, but the official pages do not publish exhaustive phone-verification rules or a country list beyond a U.S. sanctions clause, so the live sign-up flow may add checks (checked 2026-10-22)."
 source: "https://replit.com/"
 format: interactive
 made_by: product-company
@@ -35,35 +35,46 @@ are responsible for reviewing it.
 ## How to access it
 
 1. Go to [replit.com](https://replit.com/), create an account, and verify your
-   email.
+   email. A new builder then starts the 3-day Core trial from the
+   [pricing page](https://replit.com/pricing), which needs a payment method.
 2. Describe a non-sensitive, authorized app on the home page and let the agent
    create the project.
 3. Refine it in the editor, then publish, or export the source via a Git remote.
 
 ## Free and affordable access
 
-- Free Starter, from the
-  [Starter plan docs](https://docs.replit.com/billing/plans/starter-plan)
-  (checked 2026-10-22): daily Agent credits "up to a monthly cap", and only Lite
-  build, which those docs describe as a build experience for quick edits and
-  targeted changes. In Replit's words, "Full build requires Core or Pro." The
-  Free Mode docs say Free Mode is available on Starter, but Starter builders
-  must upgrade before using Power Mode or Max Mode.
-- You get one free published app, and "This published link will automatically
-  go down after 30 days." It carries a "Made with Replit" badge containing
-  your referral link, and removing the badge needs Core. A second published
-  app needs Core or Pro.
-- Paid access: the [current pricing help](https://docs.replit.com/help/pricing-and-plans)
-  lists Core at $204/year, with $20 in monthly credits, and Pro at $100/month
-  with tiered credits. The [Core guide](https://docs.replit.com/billing/plans/replit-core)
-  describes five collaboration seats and one active background task. The
-  [pricing page](https://replit.com/pricing) remains the place to confirm
-  monthly, annual and checkout terms (documentation checked 2026-10-29).
+- **No free plan for new builders.** Replit's
+  [Starter plan docs](https://docs.replit.com/billing/plans/starter-plan) say
+  "As of November 2026, the Starter plan is no longer available to new
+  builders." Eligible new builders can try a 3-day free trial of Replit Core
+  after signup, and the
+  [pricing help](https://docs.replit.com/help/pricing-and-plans) says "A
+  payment method is required to start the trial" (checked 2026-11-28).
+- Existing Starter builders keep a limited Free Mode allowance and only Lite
+  build, which the Starter docs describe as a build experience for quick edits
+  and targeted changes. In Replit's words, "Full build requires Core or Pro."
+  The Free Mode docs say Starter builders must upgrade before using Power Mode
+  or Max Mode (checked 2026-11-28).
+- Existing Starter builders get one free published app, and "This published
+  link will automatically go down after 30 days." It carries a "Made with
+  Replit" badge containing your referral link, and removing the badge needs
+  Core. A second published app needs Core or Pro.
+- Paid access: the [pricing page](https://replit.com/pricing) lists Core at
+  $20 a month, or $18 a month billed annually, and Pro at $100 a month, or $90
+  a month billed annually. The
+  [current pricing help](https://docs.replit.com/help/pricing-and-plans) says
+  Core includes $20 in monthly credits and Pro adds tiered credits, but it
+  still says "Core is $204/year", which does not match the pricing page, so
+  confirm the amount at checkout. The
+  [Core guide](https://docs.replit.com/billing/plans/replit-core) describes
+  five collaboration seats and one active background task (checked
+  2026-11-28).
 - Students: Replit's
   [pricing help](https://docs.replit.com/help/pricing-and-plans) says it "runs
-  an education program for students and educators" that "offers discounted
-  access to eligible students", and leaves amounts and eligibility to the
-  education page. Its replit.com/education link still returns a 404. The
+  an education program for students and educators" and that "Eligible students
+  can also get discounted access through the education program", and leaves
+  amounts and eligibility to the education page (checked 2026-11-28). Its
+  replit.com/education link still returns a 404. The
   [student](https://replit.com/edu/students) and
   [educator](https://replit.com/edu/educators) pages return a shell to text
   readers and explicitly blocked an ordinary browser in this check. The
@@ -98,9 +109,11 @@ are responsible for reviewing it.
 
 ## Lower-risk starter configuration
 
-- The free Starter plan can publish one app without paying, but its link goes
-  down after 30 days, so treat it as a short demo.
-- Understand the credit cliff: agent work and deployment draw daily credits and
+- A new builder's 3-day Core trial needs a payment method, so read the plan and
+  billing terms before you start it. If you already have the free Starter
+  plan, it can publish one app without paying, but its link goes down after
+  30 days, so treat it as a short demo.
+- Understand the credit cliff: agent work and deployment draw credits and
   can bill pay-as-you-go, so costs are hard to predict — watch your balance.
 - Export your source through a Git remote so you are not locked in.
 - Replit says generated code must be reviewed for correctness, security, and

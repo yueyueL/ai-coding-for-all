@@ -77,8 +77,9 @@ used for its language claim.
 - **Spanish:** [UNESCO ED-004
   (map)](/landscape?q=UNESCO%20ED-004#landscape-entry-unesco-ed-004-digital-citizenship-ai) covers AI, algorithms, misinformation,
   rights, and digital citizenship in Latin American education. Enrollment is
-  open: the Spanish run began 12 October and ends 20 November 2026, and the
-  platform's course record ends enrollment on 9 November.
+  closed: the 2026 Spanish run stopped taking enrollments on 9 November and
+  ended on 20 November 2026, and UNESCO lists no later run yet (checked
+  2026-11-28).
 - **Portuguese (Brazil):** [Fundação Bradesco's AI catalog
   (map)](/landscape?q=Funda%C3%A7%C3%A3o%20Bradesco#landscape-entry-fundacao-bradesco-ai-catalog) lists 13 free online
   courses, but its learner account requires a Brazilian CPF, email, and mobile

@@ -17,11 +17,11 @@ access_account: free
 last_checked: "2026-08-07"
 ---
 
-Kaggle (owned by Google) is the best-known home of machine-learning
-competitions: build a model, submit predictions, and see your score on a
-public leaderboard. Alongside sponsored contests with prize money, it
-keeps permanent **Getting Started** competitions — the famous Titanic
-contest is officially described as "Start here! Predict survival on the
+Kaggle (owned by Google) hosts machine-learning competitions: build a
+model, submit predictions, and see your score on a public leaderboard.
+Alongside sponsored contests with prize money, it keeps permanent
+**Getting Started** competitions — the Titanic contest is officially
+described as "Start here! Predict survival on the
 Titanic and get familiar with ML basics."
 
 ## Why it's here

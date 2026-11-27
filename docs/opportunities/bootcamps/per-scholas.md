@@ -67,12 +67,11 @@ Submitting the eligibility form starts—not completes—admission. Candidates
 then receive a mandatory overview, course-specific academic or technical
 assessments, possible preparation work and a behavioral interview. Per
 Scholas selects learners after reviewing those results and available seats
-(checked 2026-10-22). Courses start in cohorts. The National Remote page lists
-the next Cybersecurity start on November 9, 2026 (apply by October 26, 2026)
-and the next IT and Cloud & DevOps starts on December 7, 2026 (apply by
-November 23, 2026). It prints no time zone
-([National Remote](https://www.perscholas.org/locations/national/), checked
-2026-10-22).
+(checked 2026-10-22). Courses start in cohorts, and the
+[National Remote](https://www.perscholas.org/locations/national/) page lists
+each course's next start and apply-by date, with no time zone. At our
+2026-11-28 check it listed one course, NextGen IT Support (AI-Powered),
+starting December 7, 2026 (apply by November 30, 2026).
 
 ## Important boundaries
 

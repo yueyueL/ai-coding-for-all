@@ -382,7 +382,7 @@ defeated many times. To see the first ingredient arrive in something you
 built, [ground one answer in checked evidence](tutorials/model-backed-apps/ground-one-answer-in-evidence.md)
 plants an injected instruction in its own source material, tests the filter
 that keeps it out of the prompt, and says what that test does not prove.
-The free, industry-standard reference is the
+A free reference for these risks is the
 [OWASP Top 10 for LLM Applications](learn/external-guides/owasp-llm-top-10.md) —
 read it before you ship.
 

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-google-antigravity",
+  "title": "Google Antigravity: the free plan's models now leave on November 30, 2026, and Gemini 4 Hydrogen stays",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read Antigravity's Models page, pricing page, Plans page and FAQ on 2026-11-28. The access sentence said the $0 Individual plan's Claude and GPT-OSS models leave on November 18, 2026, 'after which Gemini 3.8 Flash is the only model it lists'. Both facts changed. The Models page's 'Free & Google AI Plus' column now lists Gemini 4 Hydrogen, Gemini 3.8 Flash, Claude Sonnet 4.6 (thinking), Claude Opus 4.6 (thinking) and GPT-OSS-120b, marks the last four \"Will be removed on November 30, 2026.\", and says \"Gemini 4 Hydrogen is available on all plans and is the default model for Free, Google AI Plus, and standard Google AI Pro trial accounts.\" The pricing page lists the same five models for the $0 Individual plan with the same removal note, and the Plans page gives Free and Google AI Plus users \"Access to Gemini 4 Hydrogen (and Gemini 3.8 Flash until November 30, 2026)\". The FAQ still says \"Antigravity is unavailable to users under 18.\" and that an account \"must be associated with a country or territory where Antigravity is available\", so the first sentence is unchanged. Page prose (docs/tools/editors/google-antigravity.md) is edited by hand in the same change.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "google-antigravity",
+      "set": {
+        "access": "You must be at least 18, use a personal Google account in a country or territory that Antigravity's FAQ lists, and sign in. The generally available Individual plan is listed at $0/month with capacity-dependent weekly limits. Its default model is Gemini 4 Hydrogen; Gemini 3.8 Flash, the two Claude 4.6 models and GPT-OSS-120b are marked for removal on November 30, 2026, after which Gemini 4 Hydrogen is the only model it lists (checked 2026-11-28). Paid Google AI plans and purchased AI-credit overages are separate."
+      },
+      "expect": {
+        "access": "You must be at least 18, use a personal Google account in a country or territory that Antigravity's FAQ lists, and sign in. The generally available Individual plan is listed at $0/month with capacity-dependent weekly limits; its Claude and GPT-OSS models are marked for removal on November 18, 2026, after which Gemini 3.8 Flash is the only model it lists. Paid Google AI plans and purchased AI-credit overages are separate."
+      },
+      "evidence": {
+        "url": "https://antigravity.google/docs/models",
+        "checked": "2026-11-28",
+        "quote": "Gemini 4 Hydrogen is available on all plans and is the default model for Free, Google AI Plus, and standard Google AI Pro trial accounts. … Gemini 4 Argon, Gemini 3.8 Flash, GPT-OSS-120b, and Claude 4.6 models are leaving on November 30, 2026."
+      },
+      "reason": "The removal date moved from November 18 to November 30, 2026, Gemini 3.8 Flash is itself leaving, and the free plan's default and remaining model is Gemini 4 Hydrogen."
+    }
+  ]
+}
