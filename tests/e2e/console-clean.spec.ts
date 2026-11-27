@@ -74,3 +74,32 @@ for (const scheme of ['light', 'dark'] as const) {
     });
   }
 }
+
+// A reader whose browser speaks Estonian (2026-11-28). A sort in render that
+// used localeCompare followed the reader's language, and Estonian collation
+// puts "zh" before "ta": two languages tied on /made-by/openai came out in
+// one order from the server and the other in the browser, and React threw
+// #418 there and nowhere in an English browser. These pages sort names and
+// language counts while they render; scripts/test-learning-filter.mjs keeps
+// localeCompare out of src/.
+test('no console or page errors for a reader whose browser speaks Estonian', async ({browser}) => {
+  // Five pages, two of them the largest on the site, each held a second past
+  // hydration (a recoverable error is reported after the marker is stamped).
+  test.slow();
+  const context = await browser.newContext({locale: 'et-EE'});
+  const page = await context.newPage();
+  const problems: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') problems.push(`console: ${message.text()}`);
+  });
+  page.on('pageerror', (error) => {
+    problems.push(`pageerror: ${error.message}`);
+  });
+  for (const route of ['made-by', 'made-by/openai', 'made-by/microsoft', 'landscape', 'people']) {
+    await page.goto(route, {waitUntil: 'networkidle', timeout: 25_000});
+    await page.waitForSelector('html[data-has-hydrated="true"]', {state: 'attached', timeout: 15_000});
+    await page.waitForTimeout(1_000);
+  }
+  await context.close();
+  expect(problems, `pages logged errors in et-EE:\n${problems.slice(0, 6).join('\n')}`).toEqual([]);
+});

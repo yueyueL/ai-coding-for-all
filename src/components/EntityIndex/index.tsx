@@ -6,6 +6,7 @@ import Glyph from '@site/src/components/ToolPage/icons';
 import {COST_WORDS, OrgAvatar} from '@site/src/components/EntityPage';
 import {costClass} from '@site/src/components/CostLabel';
 import PageHeader, {PageFrame} from '@site/src/components/PageHeader';
+import {compareNamesForRender} from '@site/src/lib/landscapeFilter';
 import languageEndonyms from '@site/src/data/languageEndonyms.json';
 import languageLabels from '@site/src/data/languageLabels.json';
 import {recordedDateText} from '@site/plugins/lib/day-words';
@@ -94,7 +95,9 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 export default function EntityIndex({data}: {data: EntityIndexData}): ReactNode {
   // A to Z: the registry's order (OpenAI, Google, Microsoft … GitLab) read
   // as a ranking (refinement fix 10).
-  const sorted = [...data.entities].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  // compareNamesForRender, not localeCompare: the same order in Node and in
+  // every browser, so hydration keeps the server's list.
+  const sorted = [...data.entities].sort((a, b) => compareNamesForRender(a.name, b.name));
   return (
     <Layout
       title="Companies & organizations"

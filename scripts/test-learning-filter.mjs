@@ -936,6 +936,37 @@ const q = (patch) => ({...EMPTY_LEARNING_QUERY, ...patch});
     [],
     `compare a row against 'retired' through plugins/lib/row-state.js, not by hand: ${handTyped.join(', ')}`,
   );
+
+  // And no localeCompare in anything under src/. A sort there runs in Node on
+  // the server and again in the reader's browser during hydration, and
+  // localeCompare orders by each engine's own collation data and, without a
+  // locale argument, by the reader's language: Estonian collation puts "zh"
+  // before "ta", so a tie between two language counts on an organization page
+  // came out in one order from the server and another in an et-EE browser,
+  // and React reported a hydration error. Sort in code-unit order
+  // (compareNamesForRender for names). The build plugins render once, in
+  // Node, and are not scanned here.
+  const LOCALE_COMPARE = /\.localeCompare\(/;
+  for (const [line, flagged] of [
+    ['a[0].localeCompare(b[0])', true],
+    ["a.name.localeCompare(b.name, 'en')", true],
+    ['compareNamesForRender(a.name, b.name)', false],
+  ]) {
+    assert.equal(LOCALE_COMPARE.test(line), flagged, `LOCALE_COMPARE on ${line}`);
+  }
+  const rendered = scanned.filter((file) => file.startsWith(path.join(root, 'src') + path.sep));
+  assert.ok(
+    rendered.includes(path.join(root, 'src', 'components', 'EntityPage', 'index.tsx')),
+    'the src/ scan never reached src/components/EntityPage/index.tsx',
+  );
+  const collated = rendered
+    .filter((file) => LOCALE_COMPARE.test(stripComments(fs.readFileSync(file, 'utf8'))))
+    .map((file) => path.relative(root, file));
+  assert.deepEqual(
+    collated,
+    [],
+    `sort in code-unit order (compareNamesForRender for names), never with localeCompare, under src/: ${collated.join(', ')}`,
+  );
 }
 
 // --- the reason the page exists -------------------------------------------
