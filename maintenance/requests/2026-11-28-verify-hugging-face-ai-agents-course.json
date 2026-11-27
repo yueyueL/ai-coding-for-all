@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-hugging-face-ai-agents-course",
+  "title": "Hugging Face AI Agents Course: re-verified; still free with no certificate deadline, no free Inference Providers credit",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read on 2026-11-28 the page the hub page's front matter cites (the course's unit0 introduction), plus the onboarding page and the Inference Providers pricing page that the page's cost sentence cites. Nothing a reader acts on changed: the introduction still says \"This free course\", \"The certification process is completely free\" and \"There's no deadline for the certification process\", still issues two certificates (fundamentals for Unit 1; completion for Unit 1, one use-case assignment and the final challenge), still lists basic Python and basic LLM knowledge as prerequisites, and still needs a Hugging Face account \"to push and load models, agents, and create Spaces\"; the onboarding still shows running a model locally with Ollama by using LiteLLMModel instead of InferenceClientModel; the pricing page still lists Free Users' monthly credits as \"None\" (credits purchase required) and PRO Users' as $2.00. The language switcher still offers EN, ES, FR, KO, RU-RU, VI and ZH-CN, and the course repository's units folders still hold every unit in es, fr and zh-CN and only some in ko, ru-RU and vi. The page's one dated sentence ('(checked 2026-10-17)', on the pricing page) is re-dated by hand in the same change, and last_checked moves with verify.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "hugging-face-ai-agents-course",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://huggingface.co/learn/agents-course/unit0/introduction",
+        "https://huggingface.co/learn/agents-course/unit0/onboarding",
+        "https://huggingface.co/docs/inference-providers/pricing"
+      ],
+      "quotes": [
+        {
+          "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+          "quote": "There's no deadline for the certification process."
+        },
+        {
+          "url": "https://huggingface.co/learn/agents-course/unit0/onboarding",
+          "quote": "Running Models Locally with Ollama (In case you run into Credit limits)"
+        },
+        {
+          "url": "https://huggingface.co/docs/inference-providers/pricing",
+          "quote": "Free users can use Inference Providers by purchasing credits, or by upgrading to PRO"
+        }
+      ]
+    }
+  ]
+}

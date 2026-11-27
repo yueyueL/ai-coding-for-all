@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-jetbrains-student-pack",
+  "title": "JetBrains Student Pack: official documents are no longer an application route (since July 2024)",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Read on 2026-11-28 JetBrains' own licensing FAQ for free educational licences. The article on official documents says \"No, as of July 2024, it's no longer possible to apply for the JetBrains educational license using official documents.\" and lists only an institutional email address, ISIC/ITIC membership and GitHub (Authorize with GitHub). The article for students without an institutional email (updated 04 July 2024) lists \"Your ISIC/ITIC membership\" and \"Your GitHub account\" only. The site still told readers they can verify by uploading official proof of enrollment, and that this helps when a school has no institutional email: the access sentence and a page bullet. This request corrects the access sentence; the page prose (that bullet, and a commercial-use quotation, \"educational licenses can't be used for commercial work\", that appears neither in the Student Pack page's text nor in the licensing FAQ, now replaced by the licensing FAQ's \"free educational licenses are to be used strictly for non-commercial educational purposes\") is edited by hand in the same change. Not settled, for a person: the Student Pack page itself is a JavaScript shell to curl and WebFetch, so it could not be read as a rendered page. Its English text, in the message catalog the page loads, lists the requirements as \"University email address, ISIC/ITIC card, or GitHub Student Developer Pack.\", and its FAQ answer \"Yes, you may still apply using alternative methods, such as submitting official documents.\" is selected by the page's code only for visitors from CN, MO, HK, VE, RU, BY and XK (other visitors are told to submit their school's email domain to the SWOT repository). That regional exception is read from code, not stated in words, so it is not recorded here. last_checked is not moved by this request (see the separate request 2026-11-28-verify-jetbrains-student-pack).",
+  "operations": [
+    {
+      "op": "update",
+      "id": "jetbrains-student-pack",
+      "set": {
+        "access": "Apply via the student form linked from the Student Pack page and verify with a university email, an ISIC/ITIC card, or a GitHub Student Developer Pack account; JetBrains' licensing FAQ says official documents are no longer accepted as of July 2024. The license is free for non-commercial use, lasts a year, and can be renewed while you are still studying on a full-time educational program."
+      },
+      "expect": {
+        "access": "Apply via the student form linked from the Student Pack page and verify with a university email, an ISIC/ITIC card, a GitHub Student Developer Pack account, or uploaded official proof of enrollment. The license is free for non-commercial use, lasts a year, and can be renewed while you are still studying on a full-time educational program."
+      },
+      "evidence": {
+        "url": "https://sales.jetbrains.com/hc/en-gb/articles/19480141673106-Can-I-apply-for-a-free-individual-educational-license-using-official-documents-provided-by-my-school",
+        "checked": "2026-11-28",
+        "quote": "No, as of July 2024, it's no longer possible to apply for the JetBrains educational license using official documents."
+      },
+      "reason": "The access sentence offered uploaded official proof of enrollment as a fourth verification route; JetBrains' licensing FAQ says that route closed in July 2024 and names only email, ISIC/ITIC and GitHub."
+    }
+  ]
+}

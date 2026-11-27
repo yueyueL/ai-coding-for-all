@@ -15,14 +15,14 @@ access_region: "Available in more than 140 markets; commercial-region service av
 access_status: open
 access_account: application
 access_audience: [students]
-last_checked: "2026-08-29"
+last_checked: "2026-11-28"
 ---
 
 Azure for Students is Microsoft's verified higher-education subscription. It
 combines **$100 of Azure service credit for up to 12 months**, selected monthly
 free-service amounts and personal software-download benefits.
 
-Microsoft states **"No credit card required"** on the offer page, twice. If you
+Microsoft states **"No credit card required"** on the offer page. If you
 have no bank card, this is one of the few cloud entitlements you can still open.
 
 This is a metered cloud entitlement, not $100 in cash. Every service retains

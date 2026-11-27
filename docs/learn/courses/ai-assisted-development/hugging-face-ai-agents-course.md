@@ -13,7 +13,7 @@ format: mixed
 made_by: product-company
 tags: [intermediate, free, courses, tools, community, by-product-company]
 maturity: experimental
-last_checked: "2026-09-20"
+last_checked: "2026-11-28"
 ---
 
 The Hugging Face AI Agents Course teaches you to build AI agents — programs
@@ -45,7 +45,7 @@ learning alone.
   [pricing page](https://huggingface.co/docs/inference-providers/pricing)
   lists Free users' monthly credits as "None", so calls billed through
   Hugging Face need bought credits or PRO, which includes $2.00 a month
-  (checked 2026-10-17). Free workarounds exist: the course's onboarding shows
+  (checked 2026-11-28). Free workarounds exist: the course's onboarding shows
   how to run a model locally with [Ollama](tools/local-models/ollama.md) by
   swapping `InferenceClientModel` for `LiteLLMModel`, or you can use the free
   tier of an external API.

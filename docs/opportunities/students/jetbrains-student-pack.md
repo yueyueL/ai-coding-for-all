@@ -5,7 +5,7 @@ description: Ten JetBrains IDEs and free coding courses for verified students, r
 level: newcomer
 language: English (site localized in several other languages)
 cost: student
-access: Apply via the student form linked from the Student Pack page and verify with a university email, an ISIC/ITIC card, a GitHub Student Developer Pack account, or uploaded official proof of enrollment. The license is free for non-commercial use, lasts a year, and can be renewed while you are still studying on a full-time educational program.
+access: "Apply via the student form linked from the Student Pack page and verify with a university email, an ISIC/ITIC card, or a GitHub Student Developer Pack account; JetBrains' licensing FAQ says official documents are no longer accepted as of July 2024. The license is free for non-commercial use, lasts a year, and can be renewed while you are still studying on a full-time educational program."
 source: https://www.jetbrains.com/academy/student-pack/
 tags: [newcomer, student, tools, credits, interactive, by-product-company]
 maturity: established
@@ -41,11 +41,13 @@ setup — no prior experience needed.
 - Apply through the
   [JetBrains student form](https://www.jetbrains.com/shop/eform/students),
   linked from the Student Pack page.
-- Verify with a university email, an ISIC/ITIC card, a GitHub Student
-  Developer Pack account, or by uploading official proof of enrollment —
-  that last route helps if your school has no institutional email. JetBrains'
+- Verify with a university email, an ISIC/ITIC card, or a GitHub Student
+  Developer Pack account. JetBrains'
   [application FAQ](https://sales.jetbrains.com/hc/en-gb/articles/11558649766674-How-do-I-apply-for-a-free-educational-license)
-  spells out all four, including the "Authorize with GitHub option."
+  spells out all three, including the "Authorize with GitHub option." JetBrains
+  [no longer accepts official documents](https://sales.jetbrains.com/hc/en-gb/articles/19480141673106-Can-I-apply-for-a-free-individual-educational-license-using-official-documents-provided-by-my-school)
+  (since July 2024), so if your school has no institutional email, use an
+  ISIC/ITIC card or the GitHub route.
 - Renew once a year. Per the
   [renewal FAQ](https://sales.jetbrains.com/hc/en-gb/articles/11564534574994-How-can-I-renew-my-free-educational-license-for-another-year),
   "If you're still studying or teaching at a full-time educational program, you
@@ -56,7 +58,8 @@ setup — no prior experience needed.
 ## Good to know
 
 - The license is for non-commercial use only — JetBrains states plainly that
-  "educational licenses can't be used for commercial work."
+  free educational licenses "are to be used strictly for non-commercial
+  educational purposes."
 - **Renewal needs full-time status**, per the wording above, so a switch to
   part-time study is the moment to re-read the terms rather than assume.
 - After your student license expires there is a **"40% Graduation discount"**:

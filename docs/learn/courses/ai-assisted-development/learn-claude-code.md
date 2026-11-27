@@ -7,7 +7,7 @@ language: English, Chinese, and Japanese
 language_codes: [en, zh-Hans, ja]
 cost: free
 cost_source: "https://github.com/shareAI-lab/learn-claude-code/blob/main/LICENSE"
-access: "Read or clone the canonical root-level s01-s17 curriculum with no course account or card. Running examples requires Python dependencies plus a learner-supplied Anthropic API key and model budget; no subscription, API quota, hosted notebook, or compute is included. The docs, agents, and web paths retain an older twelve-lesson transition track whose numbering should not be mixed with the current course."
+access: "Read or clone the canonical root-level s01-s17 curriculum with no course account or card. Running examples requires Python dependencies plus a learner-supplied Anthropic API key and model budget; no subscription, API quota, hosted notebook, or compute is included. The docs and agents folders keep an older twelve-lesson transition track, and the hosted web app still shows an older twenty-session numbering; do not mix either numbering with the current course."
 source: "https://github.com/shareAI-lab/learn-claude-code"
 format: reading
 made_by: open-project
@@ -18,7 +18,7 @@ access_region_source: "https://github.com/shareAI-lab/learn-claude-code"
 access_status: open
 access_account: none
 access_account_source: "https://github.com/shareAI-lab/learn-claude-code"
-last_checked: "2026-09-24"
+last_checked: "2026-11-28"
 ---
 
 Learn Claude Code is a self-paced course on **harness engineering**: the code
@@ -32,14 +32,15 @@ you came for, start with
 Anthropic's own guide.
 
 The current course is the repository's root-level `s01` through `s17` track.
-Older links and the current web application can still lead to a twelve-lesson
-transition track under `docs/` and `agents/`. Both are public, but chapter
-numbers and implementations do not always correspond; start with the root
-folders and do not splice the two sequences together.
+Older links can still lead to a twelve-lesson transition track under `docs/`
+and `agents/`, and the hosted web app (learn.shareai.run) still shows an older
+twenty-session numbering. All are public, but chapter numbers and
+implementations do not always correspond; start with the root folders and do
+not splice the sequences together.
 
 ## Current seventeen-lesson path
 
-The canonical sequence, as the repository listed it on 2026-09-24:
+The canonical sequence, as the repository listed it on 2026-11-28:
 
 1. the agent loop and tool use (s01–s02);
 2. permissions and hooks (s03–s04);
@@ -79,9 +80,8 @@ provider charges.
 ## Teaching code, not a production runtime
 
 The repository explicitly simplifies or omits production mechanisms to keep the
-learning path visible. Its scope notes call out incomplete event-bus behavior,
-permission governance, session lifecycle, worktree handling, and MCP transport,
-OAuth, resource, and polling details.
+learning path visible. Its contribution guide calls the simplifications
+intentional, and the MCP lesson says it does not implement a real MCP transport.
 
 The permission lesson is especially important: its simple rule checks are
 illustrative and can be bypassed by command construction or indirect behavior.

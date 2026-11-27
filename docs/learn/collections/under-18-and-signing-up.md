@@ -7,7 +7,7 @@ level: newcomer
 language: English
 cost: free
 tags: [newcomer, free, guides, age-limits]
-last_checked: "2026-08-29"
+last_checked: "2026-11-28"
 ---
 
 This site tells you never to use a false age when a service asks. That
@@ -32,7 +32,7 @@ age band for people under 18 are in
 | CodePen (optional alternate; some networks only see a Cloudflare challenge) | "You need to be 18 or older to sign up for CodePen." Its terms add: "If you are 13 or over but under 18, have your legal guardian sign up for you" ([terms of service](https://blog.codepen.io/legal/terms-of-service/)) | Not allowed to hold your own account |
 | [GitHub and GitHub Pages](tools/hosting-deployment/github-pages.md) | "You must be age 13 or older," and GitHub adds that a country outside the United States may set an older minimum you are responsible for ([terms of service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)) | Allowed in most places |
 
-Checked 2026-07-25 and Gemini row corrected 2026-07-28; Playcode's age rule is in the age-band table below (checked 2026-08-29), and CodePen stays as an optional alternate:
+Every rule above held at our 2026-11-28 check (Gemini row corrected 2026-07-28); Playcode's age rule is in the age-band table below (checked 2026-08-29), and CodePen stays as an optional alternate:
 the 18+ EEA/Switzerland/UK figure this page used to give as a general floor is
 scoped in Google's own text to Gemini Apps *with a paid Google AI plan*, so a
 13–17-year-old there is not locked out of the free tier. Companies change these
