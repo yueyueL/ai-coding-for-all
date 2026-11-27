@@ -607,7 +607,7 @@ test.describe("the homepage's index", () => {
       );
       for (const [at, row] of rows.entries()) {
         expect(row.text).toBe(`${category.groups[at]!.label} ${row.count.toLocaleString('en-US')}`);
-        expect(row.href).toMatch(new RegExp(`/landscape\\?pillar=${category.key}&group=${row.key}$`));
+        expect(row.href).toMatch(new RegExp(`/landscape\\?pillar=${category.key}&group=${row.key}#${category.key}-${row.key}$`));
       }
       expect(rows.reduce((sum, row) => sum + row.count, 0), `${category.key}: the groups add up to the pillar on the Landscape`).toBe(size(category.subcategories));
     }

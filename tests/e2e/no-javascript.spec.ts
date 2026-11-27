@@ -109,6 +109,25 @@ test('the homepage cloud, index and recent names need no JavaScript', async ({pa
   await expect(page.locator('[data-hub-pulse] a[data-home-added]')).toHaveCount(5);
 });
 
+// Each homepage group row ends in its section's anchor, and the Landscape's
+// server HTML holds that section, so the page opens on the chosen group before
+// its script applies the filter. Without the anchor a phone showed the Tools
+// map from the top for up to 15 s first (review of 2026-11-27, ux-0).
+test('each homepage group row opens on its own Landscape section', async ({page}) => {
+  await page.goto('', {waitUntil: 'domcontentloaded'});
+  const hrefs = await page
+    .locator('[data-home-index] a[data-home-group][href*="/landscape?"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+  expect(hrefs.length).toBeGreaterThanOrEqual(12);
+  await page.goto('landscape', {waitUntil: 'domcontentloaded'});
+  for (const href of hrefs) {
+    const url = new URL(href, page.url());
+    const anchor = decodeURIComponent(url.hash.slice(1));
+    expect(anchor, `${href} ends in its section's anchor`).toBe(`${url.searchParams.get('pillar')}-${url.searchParams.get('group')}`);
+    await expect(page.locator(`[id="${anchor}"]`), `${href}: the section is in the server HTML`).toHaveCount(1);
+  }
+});
+
 // The landscape server-renders its whole catalogue so a no-JS reader gets the
 // evidence rather than an empty filter bar. If that ever regresses to a
 // client-only render, this is the assertion that notices.

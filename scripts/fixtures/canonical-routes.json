@@ -260,7 +260,7 @@
         "min": 8,
         "max": 24
       },
-      "role": "The index's group rows: each pillar's groups as data/landscape-source/manifest.json names and orders them, each opening the Landscape filtered to that group (/landscape?pillar=…&group=…, which shows exactly the printed number), and the four purposes /people filters by (/people?purpose=…). The labels are the catalogue's, so the row holds their shape and their mark (data-home-group), not their words; tests/e2e/site-frame.spec.ts holds each count to the Landscape's own."
+      "role": "The index's group rows: each pillar's groups as data/landscape-source/manifest.json names and orders them, each opening the Landscape filtered to that group (/landscape?pillar=…&group=…#<pillar>-<group>, which shows exactly the printed number; the anchor is the group's own section in the server HTML, so the page opens there before the filter applies), and the four purposes /people filters by (/people?purpose=…). The labels are the catalogue's, so the row holds their shape and their mark (data-home-group), not their words; tests/e2e/site-frame.spec.ts holds each count to the Landscape's own."
     },
     {
       "id": "index-featured",

@@ -552,7 +552,9 @@ function indexColumns(): IndexColumn[] {
           label: group.label,
           count: group.count,
           // The Landscape, filtered to this group: it shows exactly `count`.
-          to: `/landscape?pillar=${pillar.key}&group=${group.key}`,
+          // The anchor is the group's own section, which the server HTML
+          // already holds, so the page opens on it before the filter applies.
+          to: `/landscape?pillar=${pillar.key}&group=${group.key}#${pillar.key}-${group.key}`,
         })),
         foot: door.foot,
       };
