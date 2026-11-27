@@ -602,7 +602,10 @@ const reread = openWorkspace(root);
 const manifestSlugs = new Set(JSON.parse(fs.readFileSync(path.join(root, 'data/logos-manifest.json'), 'utf8')).items.map((item) => item.slug));
 const docsText = reread.model.pages.map((page) => page.source).join('\n');
 const fixtureText = fs.readdirSync(path.join(root, 'scripts/fixtures')).map((file) => fs.readFileSync(path.join(root, 'scripts/fixtures', file), 'utf8')).join('\n');
-const codeText = ['scripts', 'src', 'plugins', 'tests'].map((rel) => {
+// maintenance/sources.json names rows too (record, informs): a rename,
+// merge or removal of one is refused until it follows, so the rows it names
+// are left out of the picks below, like the rows code names.
+const codeText = ['scripts', 'src', 'plugins', 'tests', 'maintenance/sources.json'].map((rel) => {
   const full = path.join(root, rel);
   return fs.statSync(full).isDirectory() ? spawnSync('git', ['-C', root, 'grep', '-h', '-I', '-e', '', '--', rel], {encoding: 'utf8', maxBuffer: 128 * 1024 * 1024}).stdout : fs.readFileSync(full, 'utf8');
 }).join('\n');
