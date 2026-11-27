@@ -215,7 +215,7 @@ check the partner before planning around it. And it is aimed at adults who are
 | Singapore | [AI Apprenticeship Programme, AIAP (AI Singapore)](opportunities/bootcamps/index.md#shelf-entry-ai-singapore-ai-apprenticeship-programme) | Apprenticeships | Deadline 29 Nov 2026 |
 | Singapore | [AI Singapore AIxTech](opportunities/free-training/index.md#shelf-entry-ai-singapore-aixtech) | Funded programme | Open |
 | South Korea | [AI·SW Maestro (AI·SW마에스트로)](opportunities/free-training/index.md#shelf-entry-ai-sw-maestro) | Funded programme | Check |
-| South Korea | [AIFFEL (모두의연구소)](opportunities/bootcamps/index.md#shelf-entry-aiffel) | Bootcamp | Deadline 22 Nov 2026 |
+| South Korea | [AIFFEL (모두의연구소)](opportunities/bootcamps/index.md#shelf-entry-aiffel) | Bootcamp | Deadline 7 Dec 2026 |
 | South Korea | [K-Digital Training](opportunities/free-training/index.md#shelf-entry-korea-k-digital-training) | Funded programme | Open |
 | Sri Lanka | [DP Education Coding School (Sri Lanka)](learn/courses/career-and-regional/dp-education-coding-school-sri-lanka.md) | Open course or platform | Open — free Sinhala coding lessons, viewable from anywhere |
 | Taiwan | [AIS3 新型態資安暑期課程 (AIS3 summer school)](opportunities/free-training/index.md#shelf-entry-ais3-taiwan-summer-school) | Short school | Cohort |
@@ -339,7 +339,7 @@ for the cohort you want.
 | United States | [Ada Developers Academy](opportunities/bootcamps/index.md#shelf-entry-ada-developers-academy) | Bootcamp | Open |
 | United States | [Aspiritech Academy](opportunities/bootcamps/index.md#shelf-entry-aspiritech-academy) | Bootcamp for one group | Check |
 | United States | [auticon Training Institute](opportunities/bootcamps/index.md#shelf-entry-auticon-training-institute) | Bootcamp for one group | Check |
-| United States | [Code the Dream](opportunities/bootcamps/index.md#shelf-entry-code-the-dream) | Bootcamp | Cohort |
+| United States | [Code the Dream](opportunities/bootcamps/index.md#shelf-entry-code-the-dream) | Bootcamp | Deadline 21 Mar 2027 |
 | United States | [Emergent Works TECK](opportunities/bootcamps/index.md#shelf-entry-emergent-works-teck) | Bootcamp for one group | Open |
 | United States | [Justice Through Code](opportunities/bootcamps/index.md#shelf-entry-justice-through-code) | Bootcamp for one group | Check |
 | United States | [Merit America](opportunities/bootcamps/index.md#shelf-entry-merit-america) | Bootcamp | Open |

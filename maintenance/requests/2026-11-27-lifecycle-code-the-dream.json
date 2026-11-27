@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "id": "2026-11-27-lifecycle-code-the-dream",
+  "title": "Code the Dream: 21 March 2027 is the Summer 2027 application deadline, not a start date",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The apply page, read today through WebFetch (curl from this machine got a Cloudflare block page; the hub's own --fetch check read the page and confirmed the quote), lists the Summer 2027 class with \"Application Deadline\" March 21, 2027, \"Pre-work Deadline: April 4, 2027\", results on April 13 and \"Class Dates: May 12, 2027 – August 3, 2027\", so the row's date is the last day to apply and its status becomes a deadline. The note keeps the same dates, and the deadline fact already gives them; the Spring 2027 class closed for applications on November 1, 2026.",
+  "tasks": [
+    "cohort-is-deadline:code-the-dream"
+  ],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "code-the-dream",
+      "to": "deadline",
+      "date": "2027-03-21",
+      "note": "Classes run in rounds. Applications for the Summer 2027 class close on 21 March 2027, with pre-work due 4 April, results on 13 April and classes from 12 May to 3 August 2027; the Spring 2027 class closed for applications on 1 November 2026.",
+      "expect": {
+        "lifecycle": "cohort"
+      },
+      "evidence": {
+        "url": "https://codethedream.org/apply/",
+        "checked": "2026-11-27",
+        "quote": "Summer 2027 … Application Deadline … March 21, 2027"
+      }
+    }
+  ]
+}

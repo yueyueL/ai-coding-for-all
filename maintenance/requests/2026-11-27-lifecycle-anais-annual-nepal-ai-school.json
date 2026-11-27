@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "2026-11-27-lifecycle-anais-annual-nepal-ai-school",
+  "title": "Annual Nepal AI School: every listed 2026 application deadline has passed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The applications page, re-read today, lists no deadline still ahead: the Nepal-resident scholarship and general deadlines were extended only to 25 November 2026, and the international ones (10 October and 15 November 2026) passed earlier. Its banner still reads \"Applications for ANAIS 2026 are open!\", which contradicts those dates, so the row moves to 'check' with both quoted in the note for a person to judge (the Google Form it links asks for a Google sign-in and could not be read), and the deadline fact is re-tensed.",
+  "tasks": ["deadline-passed:anais-annual-nepal-ai-school"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "anais-annual-nepal-ai-school",
+      "to": "check",
+      "expect": {"lifecycle": "deadline"},
+      "note": "Every application deadline on the applications page has passed: the latest, for Nepal-resident scholarship and general applicants, was extended to 25 November 2026, and the international deadlines were 10 October and 15 November 2026. The page's banner still reads \"Applications for ANAIS 2026 are open!\" but gives no later date. The school runs 28 December 2026 to 7 January 2027 in Kathmandu.",
+      "evidence": {
+        "url": "https://anais.naamii.org.np/applications",
+        "checked": "2026-11-27",
+        "quote": "Applicants Residing in Nepal (Student Scholarship): … 25 November 2026 (Deadline extended)"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "anais-annual-nepal-ai-school",
+      "kind": "deadline",
+      "expect": "Nepal-resident student-scholarship and general applicants: extended to 25 November 2026. International student-scholarship (10 October 2026) and international general (15 November 2026) deadlines have passed; no closing time is published.",
+      "value": "All listed deadlines have passed: Nepal-resident student-scholarship and general applications were extended to 25 November 2026; the international student-scholarship (10 October 2026) and general (15 November 2026) deadlines came earlier. No later date is given.",
+      "evidence": {
+        "url": "https://anais.naamii.org.np/applications",
+        "checked": "2026-11-27",
+        "quote": "Non-Scholarship/ General Category for Applicants Residing in Nepal: … 25 November 2026 (Deadline extended)"
+      }
+    }
+  ]
+}

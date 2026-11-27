@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "2026-11-27-lifecycle-point-foundation-flagship-scholarship",
+  "title": "Point Foundation Flagship Scholarship: the 2027-28 application window has closed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The Flagship page, re-read today, now reads \"Application Closed: November 19, 5:00 p.m. PST\", the application portal still gives the Flagship deadline as Thursday, November 19, 2026, and neither page announces the next round. Per the verify playbook the passed window becomes 'check' with the date removed and a present-tense note; the facts still read correctly and are left as they are.",
+  "tasks": ["deadline-passed:point-foundation-flagship-scholarship"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "point-foundation-flagship-scholarship",
+      "to": "check",
+      "expect": {"lifecycle": "deadline"},
+      "note": "Applications for 2027–28 funding are closed. The Flagship page reads \"Application Closed: November 19, 5:00 p.m. PST\", and the application portal gives the deadline as Thursday, 19 November 2026 at 5 p.m. PT. The page says Point accepts Flagship applications only from September through late November; dates for the next round are not posted yet.",
+      "evidence": {
+        "url": "https://pointfoundation.org/scholarships/flagship",
+        "checked": "2026-11-27",
+        "quote": "Application Closed: November 19, 5:00 p.m. PST"
+      }
+    }
+  ]
+}

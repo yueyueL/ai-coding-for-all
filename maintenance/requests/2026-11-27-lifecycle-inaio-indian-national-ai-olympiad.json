@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "2026-11-27-lifecycle-inaio-indian-national-ai-olympiad",
+  "title": "INAIO 2027: Stage 1 registration has closed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The exam agency portal, re-read today, now reads \"INAIO 2027 Online Student Registration Has Closed\"; its last listed windows (students 28 October – 26 November 2026, schools and centres 9 October – 26 November 2026) have also passed, and no later round is announced. The passed window becomes 'check' with a present-tense note, and the deadline fact, which still named 22 November, is corrected to the portal's 26 November dates.",
+  "tasks": ["deadline-passed:inaio-indian-national-ai-olympiad"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "inaio-indian-national-ai-olympiad",
+      "to": "check",
+      "expect": {"lifecycle": "deadline"},
+      "note": "Registration for INAIO 2027 Stage 1 is closed. The exam agency portal reads \"INAIO 2027 Online Student Registration Has Closed\"; it lists student online registration as 28 October – 26 November 2026 and school and centre registration as 9 October – 26 November 2026. Stage 1 is an in-person test on Sunday 13 December 2026; the next cycle's dates are not posted.",
+      "evidence": {
+        "url": "https://manageexam.com/INAIO/",
+        "checked": "2026-11-27",
+        "quote": "INAIO 2027 Online Student Registration Has Closed"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "inaio-indian-national-ai-olympiad",
+      "kind": "deadline",
+      "expect": "The portal extends student online registration to 28 October – 22 November 2026 and school and centre registration to 9 October – 22 November 2026; the INAIO registration page still prints 21 October 2026 for schools. Stage 1 is on 13 December 2026.",
+      "value": "Registration is closed: the portal lists student online registration as 28 October – 26 November 2026 and school and centre registration as 9 October – 26 November 2026. The INAIO registration page still prints 21 October 2026 for schools. Stage 1 is on 13 December 2026.",
+      "evidence": {
+        "url": "https://manageexam.com/INAIO/",
+        "checked": "2026-11-27",
+        "quote": "School & Centre registration is open from 9th October 2026 to 26th November 2026. Students online registration starts 28th October 2026 to 26th November 2026."
+      }
+    }
+  ]
+}

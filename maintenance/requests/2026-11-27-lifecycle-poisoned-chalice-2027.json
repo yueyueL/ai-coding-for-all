@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "2026-11-27-lifecycle-poisoned-chalice-2027",
+  "title": "The Poisoned Chalice 2027: submissions now close 3 December 2026 AoE",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The competition site, read today, gives the submission deadline as 3 December 2026 Anywhere on Earth, one day earlier than the row's 4 December: the home page says \"Submissions close 3 Dec 2026 AoE\", the dates page lists \"3 Dec 2026 hard deadline\" for solution papers and reproduction packages, and the 17 November announcement asks for submissions \"by December 3rd\" (the row has no deadline fact to correct). The FAQ also says inclusion in the proceedings is the default and entails article processing charges unless a team opts out by email, which the row's free cost does not mention, so a cost note now says so.",
+  "tasks": [
+    "closing-soon:poisoned-chalice-2027"
+  ],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "poisoned-chalice-2027",
+      "to": "deadline",
+      "date": "2026-12-03",
+      "note": "Solution papers and reproduction packages are due through the submission portal by 3 December 2026, Anywhere on Earth (UTC-12); the organizers then run each package on a held-out test set and model until 14 December. Conference registration is not required to compete.",
+      "expect": {
+        "lifecycle": "deadline"
+      },
+      "evidence": {
+        "url": "https://poisoned-chalice.org/",
+        "checked": "2026-11-27",
+        "quote": "Submissions close 3 Dec 2026 AoE."
+      }
+    },
+    {
+      "op": "update",
+      "id": "poisoned-chalice-2027",
+      "set": {
+        "costNote": "No conference registration needed. Proceedings inclusion is the default and entails article processing charges; opt out by email in time."
+      },
+      "evidence": {
+        "url": "https://poisoned-chalice.org/faq",
+        "checked": "2026-11-27",
+        "quote": "Note that inclusion in the proceedings is the default and entails article processing charges — if you do not wish to be included, submit through the same form and notify the organizers by email in time."
+      },
+      "reason": "Entering is free, but the FAQ and the call for papers say proceedings inclusion is the default and carries article processing charges."
+    }
+  ]
+}

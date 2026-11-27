@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "2026-11-27-update-kiroween-2026",
+  "title": "Kiroween 2026: still closes 4 December; residents of Australia and Indonesia may now enter",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The hackathon page, read today, still says to submit by Friday, December 4, 2026 at 2:00 PM Pacific Time, and the rules still give the December 1 credit-request cutoff, the $100,000 prize table and the fees and taxes winners pay. The rules now begin \"*Updated November 16, 2026, to include residents of Australia\", and neither their exclusion list nor the page's \"Specific countries/territories excluded\" list names Australia or Indonesia any more, so both leave the row's excluded countries and its eligibility fact.",
+  "tasks": [
+    "closing-soon:kiroween-2026"
+  ],
+  "operations": [
+    {
+      "op": "update",
+      "id": "kiroween-2026",
+      "set": {
+        "access.excludedCountries": [
+          "Argentina",
+          "Belarus",
+          "Brazil",
+          "Cuba",
+          "Iran",
+          "Italy",
+          "North Korea",
+          "Philippines",
+          "Russia",
+          "Syria",
+          "United Arab Emirates"
+        ]
+      },
+      "expect": {
+        "access.excludedCountries": [
+          "Argentina",
+          "Australia",
+          "Belarus",
+          "Brazil",
+          "Cuba",
+          "Indonesia",
+          "Iran",
+          "Italy",
+          "North Korea",
+          "Philippines",
+          "Russia",
+          "Syria",
+          "United Arab Emirates"
+        ]
+      },
+      "evidence": {
+        "url": "https://kiroween.devpost.com/rules",
+        "checked": "2026-11-27",
+        "quote": "including, but not limited to the province of Quebec, Argentina, Brazil, Italy, Philippines, Russia, Cuba, Iran, North Korea, Syria, Belarus, the region of Crimea"
+      },
+      "reason": "The rules were updated on 16 November 2026 to include residents of Australia, and Indonesia is no longer in the exclusion list either."
+    },
+    {
+      "op": "fact",
+      "id": "kiroween-2026",
+      "kind": "eligibility",
+      "expect": "Individuals of legal age, teams of up to three, and organisations. Excluded: residents of Quebec, Argentina, Australia, Brazil, Indonesia, Italy, the Philippines, Russia, Cuba, Iran, North Korea, Syria, Belarus, Crimea, DNR, LNR, the UAE and other U.S.-sanctioned countries.",
+      "value": "Individuals of legal age, teams of up to three, and organisations. Excluded: residents of Quebec, Argentina, Brazil, Italy, the Philippines, Russia, Cuba, Iran, North Korea, Syria, Belarus, Crimea, DNR, LNR, the UAE and other U.S.-sanctioned countries.",
+      "evidence": {
+        "url": "https://kiroween.devpost.com/rules",
+        "checked": "2026-11-27",
+        "quote": "including, but not limited to the province of Quebec, Argentina, Brazil, Italy, Philippines, Russia, Cuba, Iran, North Korea, Syria, Belarus, the region of Crimea"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "kiroween-2026",
+      "checked": "2026-11-27",
+      "urls": [
+        "https://kiroween.devpost.com/",
+        "https://kiroween.devpost.com/rules"
+      ],
+      "quotes": [
+        {
+          "url": "https://kiroween.devpost.com/",
+          "quote": "You have until Friday, December 4, 2026 at 2:00 PM Pacific Time to submit."
+        },
+        {
+          "url": "https://kiroween.devpost.com/rules",
+          "quote": "Credit requests must be submitted by Tuesday, December 1, 2026 at 12:00 pm Pacific Time."
+        }
+      ]
+    }
+  ]
+}
