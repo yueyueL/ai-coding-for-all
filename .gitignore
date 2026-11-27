@@ -14,6 +14,9 @@
 # goes in the pull request, not in a commit.
 /receipt*.json
 /scratchpad
+# `hub set-aside` remembers on this machine the tasks a run could not settle
+# (and writes through a temporary beside it); never part of a commit.
+/maintenance/.set-aside.json*
 
 # Keep readable audit summaries; generated evidence stays local or in CI artifacts.
 /audits/*

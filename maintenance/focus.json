@@ -1,0 +1,18 @@
+{
+  "$comment": "The focus tier of the maintenance worklist (scripts/lib/maintenance-worklist.mjs): what this site is most about, AI-assisted software development. A row is in focus when it sits on one of `shelves`, or when it is a Learning row (`learning.pillar`) that carries one of `learning.topics` or `learning.skills`. topics: [\"ai-assisted-coding\"] is what /learning shows under \"I want to code with AI tools\"; the skills are left empty on purpose, because they are also given to general testing and code-review material. Within one priority a focus task comes first, except priority 1, whose deadlines keep their date order; stale evidence on a focus shelf is priority 2. Keys are shelf and vocabulary keys, never labels; scripts/test-maintenance-worklist.mjs refuses a key that does not exist.",
+  "shelves": [
+    "tools/general-assistants",
+    "tools/editor-assistants",
+    "tools/ai-native-editors",
+    "tools/terminal-desktop-agents",
+    "tools/remote-background-agents",
+    "tools/app-ui-builders",
+    "tools/code-review",
+    "tools/personal-bots"
+  ],
+  "learning": {
+    "pillar": "resources",
+    "topics": ["ai-assisted-coding"],
+    "skills": []
+  }
+}

@@ -263,8 +263,11 @@ check('the workflow checks each proposal without a write token, opens one draft 
   copy.git('remote', 'add', 'origin', origin);
   copy.git('fetch', '-q', 'origin');
   const local = openWorkspace(copy.root);
-  const offer = local.rows.get(row.id) && local.rows.get(row.id).item.kind === 'map-only' ? local.rows.get(row.id)
-    : [...local.rows.values()].find((r) => r.shelf.key === 'student-programmes' && r.item.kind === 'map-only' && r.item.facts?.some((f) => f.kind === 'benefit') && r.item.lifecycle !== 'retired');
+  // The rehearsal corrects a benefit fact: the task's row when it has one (a
+  // focus tool at the top of the worklist may have no facts at all).
+  const hasBenefit = (r) => r?.item.kind === 'map-only' && r.item.facts?.some((f) => f.kind === 'benefit');
+  const offer = hasBenefit(local.rows.get(row.id)) ? local.rows.get(row.id)
+    : [...local.rows.values()].find((r) => r.shelf.key === 'student-programmes' && hasBenefit(r) && r.item.lifecycle !== 'retired');
   const fact = offer.item.facts.find((f) => f.kind === 'benefit');
 
   // A forged external-link report (the kind a fork's run could upload): only
