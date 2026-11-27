@@ -93,7 +93,7 @@ Read the next section before you spend a day on an application.
 ## Related
 
 - [Fellowships, internships & mentoring overview](opportunities/fellowships-mentorships/index.md)
-- [How the hub handles currently closed programs](/docs/opportunities#when-an-opportunity-is-closed) —
+- [How we handle currently closed programs](/docs/opportunities#when-an-opportunity-is-closed) —
   where we track the next Fellows call once this window closes.
 - [Prepare an honest opportunity application](tutorials/share/prepare-an-honest-opportunity-application.md) —
   test the 40-hour schedule, work-authorization gate, evidence, and stage-specific

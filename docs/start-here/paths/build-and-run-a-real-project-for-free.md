@@ -1,7 +1,7 @@
 ---
 title: "Build and run a real project for free"
 sidebar_position: 8
-description: "The end-to-end zero-cost route from an idea to something other people can open — brief, build, data, publish, keep alive, operate — as one ordered list of hub entries."
+description: "The end-to-end zero-cost route from an idea to something other people can open — brief, build, data, publish, keep alive, operate — as one ordered list of our entries."
 level: newcomer
 language: English
 cost: free
@@ -15,7 +15,7 @@ that whole route, in order, at no cost — assembled from entries you can
 also reach by browsing. Each linked entry carries the dated limits; this
 page only puts them in sequence.
 
-**Three honest warnings before you start.** **The device:** steps 1–3,
+**Three warnings before you start.** **The device:** steps 1–3,
 and the first exercise of step 4 work on a phone. So does step 5,
 publishing, once you know that GitHub can create the file for you from a
 paste — the [phone route](./limited-device.md#phone-lane) writes that route

@@ -150,7 +150,7 @@ concrete version of that rule.
 
 ## Teaching sources
 
-This design is the hub's own synthesis of several public courses:
+This design is our own synthesis of several public courses:
 
 - CMU's [AI Tools for Software Development](https://ai-developer-tools.github.io/)
   moves one team project through requirements, development specifications,
@@ -170,7 +170,7 @@ This design is the hub's own synthesis of several public courses:
   which inspired the multiple valid exits above.
 
 These sources are teaching inspiration, not required tools or endorsements.
-The examples, structure, and wording in this handbook are original to the
-hub.
+The examples, structure, and wording in this handbook are original to this
+site.
 
 **Next:** Make the first artifact: [turn a real need into a project brief](../../tutorials/projects/write-a-project-brief.md).

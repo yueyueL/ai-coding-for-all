@@ -102,7 +102,7 @@ review. Inclusion records coverage and evidence, not a rating of the teaching.
 
 Try the course you chose for one hour. If its teaching does not fit, try the
 next course its route names, and [report a mismatch](help/report-a-problem.md).
-Hub [tutorials](tutorials/index.md), unlike external course entries, state when
+Our [tutorials](tutorials/index.md), unlike external course entries, state when
 their steps were walked end to end.
 
 ## Where these pages fit

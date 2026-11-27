@@ -1,7 +1,7 @@
 ---
 title: "AI coding tools: which one to start with"
 sidebar_position: 1
-description: Which AI coding tool to start with, by the job you have — where the work happens, the cheapest honest start, and how chat, editors, agents and app builders differ.
+description: Which AI coding tool to start with, by the job you have — where the work happens, the cheapest way to start, and how chat, editors, agents and app builders differ.
 ---
 
 import HashForward from '@site/src/components/HashForward';
@@ -37,9 +37,7 @@ describe → run → check loop used by every more powerful tool.
 
 ## Pick the job
 
-Each job opens the guide, or the part of a guide, that answers it.
-The thirteen guides on this page are the ones in this list and the three
-under it, for what comes next.
+Each job opens the guide that answers it.
 
 <JobChooser>
 
@@ -86,19 +84,19 @@ local-model, offline-reference and network checks in one order.
 
 ## How the ways of working differ
 
-The same model can sit behind several surfaces; what changes is what the tool can see,
-what it may change, and how much you check per step. The last-but-one column
-is the Handbook's [autonomy dial](handbook/understand/the-tool-landscape.md#one-dial-behind-the-categories).
-Structural, checked 2026-09-24; personal-bot row added 2026-10-18. Prices and
-limits live on the dated entries; each tool page quotes its kind's row.
+The same model can sit behind several kinds of tool. What changes is what the
+tool can see, what it can change, and how much you check at each step; the
+Handbook calls this the
+[autonomy dial](handbook/understand/the-tool-landscape.md#one-dial-behind-the-categories).
+Prices and limits are on each tool's page.
 
 <ToolKindsTable />
 
 An agent that runs a model on your own machine also needs the memory for it;
 [local models](./local-models/index.md) gives the sizes.
 
-Checking tools — review, tests, scanners — sit off the dial: they apply at
-every setting, and matter more the further right you turn it.
+Review, test and security tools apply whichever way you work, and matter more
+the more you let a tool change on its own.
 
 ## Browse everything
 
@@ -112,8 +110,8 @@ layer to the page that lists it.
 
 ## Evidence and important caveats
 
-**Tools is the software-work-surface shelf: software whose primary purpose is
-to help you build, evaluate, ship, or run work.** [Resources](learn/index.md)
+**This section covers software you use to build, test, ship or run your
+work.** [Resources](learn/index.md)
 is material to study, and [Opportunities](opportunities/index.md) is access or
 participation you qualify for, claim, or join — such as an API key, compute, or
 a student offer. Hosted notebook compute, such as Google Colab and Kaggle,

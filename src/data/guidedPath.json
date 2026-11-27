@@ -2,7 +2,7 @@
   "stages": [
     {
       "id": "safety",
-      "title": "Start safely and establish ground truth",
+      "title": "Start safely and check what AI tells you",
       "shortTitle": "Start safely",
       "items": [
         "start-here/safety-before-starting",
@@ -11,8 +11,8 @@
     },
     {
       "id": "change",
-      "title": "Change code and preserve a working version",
-      "shortTitle": "Change and preserve",
+      "title": "Change code and keep a working version",
+      "shortTitle": "Change and save",
       "items": [
         "tutorials/basics/change-code-you-didnt-write",
         "tutorials/basics/your-first-git-commit"
@@ -20,8 +20,8 @@
     },
     {
       "id": "verify",
-      "title": "Verify code and specify what should exist",
-      "shortTitle": "Verify and specify",
+      "title": "Check code and plan what to build",
+      "shortTitle": "Check and plan",
       "optional": true,
       "items": [
         "handbook/practice/verify-everything",
@@ -30,7 +30,7 @@
     },
     {
       "id": "build",
-      "title": "Build in slices and document the evidence",
+      "title": "Build step by step and write it up",
       "shortTitle": "Build and document",
       "items": [
         "tutorials/projects/build-a-study-session-tracker",
@@ -39,8 +39,8 @@
     },
     {
       "id": "share",
-      "title": "Observe use and audit what you can honestly claim",
-      "shortTitle": "Observe and audit",
+      "title": "Get feedback and review what you made",
+      "shortTitle": "Feedback and review",
       "items": [
         "tutorials/share/get-first-user-feedback",
         "start-here/paths/finish-your-path"
@@ -63,7 +63,7 @@
   },
   "contracts": {
     "start-here/safety-before-starting": {
-      "result": "A four-line safety and data-boundary note",
+      "result": "Your four safety rules, in your own words",
       "prerequisites": "None",
       "time": "10 minutes",
       "device": "Phone or computer",
@@ -75,7 +75,7 @@
       "nextDependency": "a decision, not a file. Item 2 does not read this note and re-teaches three of the four points on its own. What carries forward is that you have already decided what you will not paste — apply it in item 2 and every chat after it. Item 10 audits that you can still state all four."
     },
     "tutorials/first-steps/your-first-conversation-with-an-ai": {
-      "result": "A page you ran and changed plus a four-line checking record",
+      "result": "A web page you ran and changed, and a note on how you checked one AI answer",
       "prerequisites": "The safety note from item 1",
       "time": "30–40 minutes",
       "device": "Phone or computer browser",
@@ -87,7 +87,7 @@
       "nextDependency": "a skill, not a file. Item 3 prints its own small program, so you do not carry your page across. What carries forward is that you can now get a page onto a screen and check a claim against something other than the assistant's confidence — item 3 assumes both from its first step. Keep the four-line record: item 10 audits it as your Stage 1 evidence."
     },
     "tutorials/basics/change-code-you-didnt-write": {
-      "result": "One understood, bounded, and verified change to unfamiliar code",
+      "result": "One small change to code you didn't write, which you can explain and have checked",
       "prerequisites": "A way to run the item-2 page",
       "time": "30 minutes",
       "device": "Phone or computer browser",
@@ -99,7 +99,7 @@
       "nextDependency": "preserve both versions in item 4."
     },
     "tutorials/basics/your-first-git-commit": {
-      "result": "A recoverable history or dated before-and-after version pair",
+      "result": "A saved working version you can go back to, and a before-and-after comparison",
       "prerequisites": "The changed page from item 3",
       "time": "20–30 minutes",
       "device": "Browser/phone version-pair lane or computer Git lane",
@@ -111,7 +111,7 @@
       "nextDependency": "keep the versions. Item 7 is what really consumes them — it has you save a copy of each working slice and return to the last good one when a change goes wrong. If you take the Stage 3 branch, item 5 uses them once, for the diff-reading move."
     },
     "handbook/practice/verify-everything": {
-      "result": "A paper trace, invariant, diff review, and disproving test",
+      "result": "Your own checks on AI-written code, including a test that tries to break it",
       "prerequisites": "The before-and-after versions from item 4",
       "time": "35–45 minutes",
       "device": "Phone or computer",
@@ -123,7 +123,7 @@
       "nextDependency": "a habit, not a file. Item 6 does not read your trace or your invariant; it asks for observable acceptance criteria, and having written an invariant is what makes those criteria testable rather than aspirational. Item 10 is the only activity that reads this artifact directly."
     },
     "tutorials/projects/write-a-project-brief": {
-      "result": "A testable brief with an explicit no-model or bounded-model decision",
+      "result": "A one-page plan for a small project, including whether it needs AI at all",
       "prerequisites": "One real small problem; item 5's verification habit helps but is not required",
       "time": "35–60 minutes",
       "device": "Phone or computer",
@@ -135,7 +135,7 @@
       "nextDependency": "optional. Item 7 supplies a complete need, specification, and five acceptance criteria of its own, and explicitly recommends using them the first time through. If you wrote a brief, swap it in at item 7's section 2; if you did not, nothing downstream is missing. Item 9 accepts either your brief's criteria or item 7's five."
     },
     "tutorials/projects/build-a-study-session-tracker": {
-      "result": "A working project and evidence packet built in reviewable slices",
+      "result": "A small working project, built a piece at a time, with a record of what you checked",
       "prerequisites": "The item-6 brief or the supplied tracker specification",
       "time": "60–90 minutes",
       "device": "Phone/browser or computer",
@@ -147,7 +147,7 @@
       "nextDependency": "item 8 turns the packet into an explanation."
     },
     "tutorials/share/write-a-project-readme": {
-      "result": "A concise README that lets a stranger run and assess the project",
+      "result": "A README that lets someone else run your project and see what it cannot do yet",
       "prerequisites": "The item-7 project and evidence packet",
       "time": "40 minutes",
       "device": "Phone or computer",
@@ -159,7 +159,7 @@
       "nextDependency": "the project, not the README. Item 9 has a person use the running project and then writes its findings *into* the README's limits and next-work sections; it never reads the README first. Keep it open so you have somewhere to record what the session teaches you."
     },
     "tutorials/share/get-first-user-feedback": {
-      "result": "An observation-based feedback note and one bounded improvement",
+      "result": "Notes from watching one person use your project, and one change you make because of it",
       "prerequisites": "The item-8 README and runnable project",
       "time": "30–45 minutes",
       "device": "Phone or computer",
@@ -171,7 +171,7 @@
       "nextDependency": "bring the core artifacts from items 1–4 and 7–9 to item 10, plus any Stage 3 evidence you chose to make."
     },
     "start-here/paths/finish-your-path": {
-      "result": "One truthful index of core artifacts, plus optional branch evidence if taken, and your chosen next direction",
+      "result": "A list of everything you made on the path, and the direction you will take next",
       "prerequisites": "Core artifacts from items 1–4 and 7–9, plus any Stage 3 evidence you chose to make",
       "time": "10–20 minutes",
       "device": "Phone or computer",

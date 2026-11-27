@@ -1,7 +1,7 @@
 ---
 title: "Learn to build coding agents"
 sidebar_position: 16
-description: "One ordered route from using agents to building them — the hub's own labs first, then the free courses and references that take it as far as you want."
+description: "One ordered route from using agents to building them — our own labs first, then the free courses and references that take it as far as you want."
 level: intermediate
 language: English
 cost: free

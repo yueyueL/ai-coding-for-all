@@ -975,10 +975,10 @@ function ruleChecks() {
     );
     assert.equal(
       words.relationDetail({...mcp, tag: {strength: 'strong', kind: 'mixed', mix: ['used', 'taught']}, guides: 5}, label),
-      '155 entries are about both; 3 in 4 MCP & tool integration entries are also about AI agents; a mix, partly tools and references and partly courses and talks; 5 of the Hub’s guides explain both',
+      '155 entries are about both; 3 in 4 MCP & tool integration entries are also about AI agents; a mix, partly tools and references and partly courses and talks; 5 of our guides explain both',
     );
-    assert.equal(words.relationDetail({both: 1, share: {of: 'fx-mcp', about: 'fx-agents', phrase: 'all'}, tag: null, guides: 1}, label), '1 entry is about both; every MCP & tool integration entry is also about AI agents; 1 of the Hub’s guides explains both');
-    assert.equal(words.relationDetail({both: 0, share: {of: 'fx-mcp', about: 'fx-agents', phrase: 'none'}, tag: null, guides: 3}, label), 'no entry is about both; 3 of the Hub’s guides explain both');
+    assert.equal(words.relationDetail({both: 1, share: {of: 'fx-mcp', about: 'fx-agents', phrase: 'all'}, tag: null, guides: 1}, label), '1 entry is about both; every MCP & tool integration entry is also about AI agents; 1 of our guides explains both');
+    assert.equal(words.relationDetail({both: 0, share: {of: 'fx-mcp', about: 'fx-agents', phrase: 'none'}, tag: null, guides: 3}, label), 'no entry is about both; 3 of our guides explain both');
     assert.equal(words.mixWords(['funded', 'used', 'taught']), 'a mix, partly opportunities, partly tools and references and partly courses and talks');
     assert.equal(words.mixWords(['taught']), 'a mix, mostly courses and talks');
     assert.equal(words.kindWords({tag: {kind: 'funded'}}), 'mostly opportunities that fund or give access to both');
@@ -986,16 +986,16 @@ function ruleChecks() {
     const note = {a: 'fx-code', b: 'fx-sec', both: 43, guides: 5, security: 'fx-sec'};
     assert.equal(
       words.apartDetail(note, label, 'fx-code'),
-      'Security still matters for Coding with AI: 5 of the Hub’s guides explain both, though only 43 entries are tagged with both, because the Hub files security tools and courses under an area of their own, AI safety & security.',
+      'Security still matters for Coding with AI: 5 of our guides explain both, though only 43 entries are tagged with both, because we file security tools and courses under an area of their own, AI safety & security.',
     );
     assert.equal(words.apartDetail(note, label, null), words.apartDetail(note, label, 'fx-code'), 'a page about every area speaks for the side that is not security');
     assert.equal(
       words.apartDetail(note, label, 'fx-sec'),
-      'Coding with AI needs security too: 5 of the Hub’s guides explain both, though only 43 entries are tagged with both, because the Hub files security tools and courses here rather than under Coding with AI.',
+      'Coding with AI needs security too: 5 of our guides explain both, though only 43 entries are tagged with both, because we file security tools and courses here rather than under Coding with AI.',
     );
     assert.equal(
       words.apartDetail({...note, security: null}, label),
-      'Coding with AI and AI safety & security are explained together in 5 of the Hub’s guides, though only 43 entries are tagged with both.',
+      'Coding with AI and AI safety & security are explained together in 5 of our guides, though only 43 entries are tagged with both.',
     );
     for (const sentence of [words.relationDetail(mcp, label), words.apartDetail(note, label, 'fx-code'), words.mixWords(['used', 'taught'])]) {
       assert.deepEqual(words.plainLanguageProblems(sentence), [], sentence);

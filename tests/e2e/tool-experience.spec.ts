@@ -461,6 +461,18 @@ test('a reader sees similar tools beside every tab and chooses what to compare',
   const beside = page.locator('[data-tool-rail] [data-tool-beside]');
   await expect(beside).toBeVisible();
   await expect(beside.locator('li')).toHaveCount(3);
+  // A reason every tool shown shares is said once, under the heading, not on
+  // each row (first-visit review 2026-11-27, ux-9: "Paired with Claude Code by
+  // our editors" three times over crowded out the cost).
+  const generated = join(process.cwd(), '.docusaurus', 'tool-experiences', 'default');
+  const own = (JSON.parse(readFileSync(join(generated, 'manifest.json'), 'utf8')) as {module: string; href?: string | null}[])
+    .find((tool) => tool.href === '/docs/tools/terminal-agents/claude-code')!;
+  const shown = (JSON.parse(readFileSync(join(generated, own.module), 'utf8')) as {tools: {why?: {via?: string}}[]}).tools.slice(0, 3);
+  const said = beside.locator('[data-tool-beside-why]');
+  // An editors' pairing is worded by the page's own tool alone, whatever the
+  // track: three of them are one reason.
+  if (shown.every((tool) => tool.why?.via === 'explore')) await expect(said).toHaveText('Paired with Claude Code by our editors');
+  if (await said.count()) await expect(beside.getByText((await said.innerText()).trim(), {exact: true}), 'said once, not on each row').toHaveCount(1);
   await beside.locator('[data-tool-compare-all]').click();
   await expect(page.locator('#tool-related')).toBeVisible();
   // Compare takes the page's width: the rail steps out.

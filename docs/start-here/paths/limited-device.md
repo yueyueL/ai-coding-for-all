@@ -136,8 +136,8 @@ ordinary source files; none is presented here as a private offline AI editor.
 
 ## Where nothing fits yet
 
-Three questions people ask, where the honest answer is that we have not
-verified anything that fits.
+Three questions people ask, where the answer is that we have not verified
+anything that fits.
 
 ### Which AI editor works fully offline on Android?
 

@@ -30,7 +30,7 @@ those choices have different access and data boundaries.
 [Your first safe session with VS Code and Copilot Free](tutorials/setup/vscode-copilot-free-first-session.md)
 uses one tiny page, a read-only question and a suggestion you can check. Its
 stated time is **25–40 minutes on a computer** with a personal GitHub account.
-It remains **experimental**: the Hub records a macOS setup check, with account
+It remains **experimental**: we have recorded a macOS setup check, with account
 sign-in and full Windows/Linux walkthroughs still pending.
 
 For editing without AI, start with Microsoft's

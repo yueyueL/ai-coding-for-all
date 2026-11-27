@@ -1133,11 +1133,21 @@ export function ToolCompare({data}: {data: ToolExperienceData}): ReactNode {
 export function BesideIt({data}: {data: ToolExperienceData}): ReactNode {
   const tools = data.tools.slice(0, 3);
   if (!tools.length) return null;
+  // One reason shared by every tool shown is said once, under the heading:
+  // "Paired with Claude Code by our editors" three times over crowded out
+  // the cost (first-visit review 2026-11-27, ux-9).
+  const whys = tools.map((tool) => (tool.why ? whyText(tool.why, data.label) : null));
+  const shared = whys[0] && whys.every((why) => why === whys[0]) ? whys[0] : null;
   return (
     <section className={styles.railBlock} aria-labelledby="tool-beside" data-tool-beside="">
       <h2 id="tool-beside" className={styles.railTitle}>
         Beside {data.label}
       </h2>
+      {shared ? (
+        <p className={styles.besideWhy} data-tool-beside-why="">
+          {shared}
+        </p>
+      ) : null}
       <ul className={styles.beside}>
         {tools.map((tool) => (
           <li key={tool.id}>
@@ -1148,7 +1158,7 @@ export function BesideIt({data}: {data: ToolExperienceData}): ReactNode {
               </Link>
               <span className={styles.besideMeta}>
                 {tool.cost ? <CostLabel cost={tool.cost} /> : null}
-                {tool.why ? <span>{whyText(tool.why, data.label)}</span> : null}
+                {tool.why && !shared ? <span>{whyText(tool.why, data.label)}</span> : null}
               </span>
             </span>
           </li>

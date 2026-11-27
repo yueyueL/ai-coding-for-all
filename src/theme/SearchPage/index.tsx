@@ -581,6 +581,9 @@ function identityTier(
  *   4. Each destination has to be a page on this site that explains the
  *      concept in its own opening paragraph — not a catalogue shelf and not a
  *      product. `npm run check` refuses a route that has stopped existing.
+ *      A word for WHO is asking ("student") is admitted on the same terms: its
+ *      page is the guide written for that reader, which opens by saying what
+ *      the word can get them. (2026-11-28: "student" put that guide 65th.)
  *
  * This is not relevance scoring and must not become it. There is no weight
  * here to tune, nothing is learned, and adding a row is a source edit somebody
@@ -596,6 +599,8 @@ const CONCEPT_DESTINATIONS = new Map<string, string>([
   ['llms', '/docs/handbook/understand/how-ai-coding-models-actually-work'],
   ['eval', '/docs/skills/evaluating-ai-outputs'],
   ['evals', '/docs/skills/evaluating-ai-outputs'],
+  ['student', '/docs/opportunities/students'],
+  ['students', '/docs/opportunities/students'],
 ]);
 
 /** The route this query is asking to have explained, or null for every other query. */
@@ -1739,7 +1744,7 @@ function SearchPageContent(): ReactNode {
               </figure>
               <p className={styles.emptyHint}>
                 <Translate id="search.empty.try">Try</Translate>{' '}
-                {['Python', 'student', 'slow connection', 'what is MCP'].map((example, index) => (
+                {['Python', 'student offers', 'slow connection', 'what is MCP'].map((example, index) => (
                   <React.Fragment key={example}>
                     {index > 0 ? ', ' : ''}
                     <Link to={`/search?q=${encodeURIComponent(example)}`}>{example}</Link>

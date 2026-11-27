@@ -12,7 +12,7 @@ Choose this path if you already build and debug software. The goal is not to
 relearn programming through an AI interface. It is to make suitable work faster
 while preserving the controls that make engineering dependable.
 
-**Device:** development computer · **Hub content cost:** free ·
+**Device:** development computer · **Cost of this route:** free ·
 **Outcome:** a bounded AI-assisted change you reviewed and verified
 
 ## Follow these steps
@@ -74,9 +74,9 @@ you need real-provider trials, traces, or a regression gate.
 ## Continue on the full path
 
 [The full path](./the-full-path.md) shows where this workflow sits in
-the larger road. Enter at **optional Stage 3, Verify code and specify what
-should exist**, if you need to sharpen acceptance checks and scope. Enter at
-**Stage 4, Build in slices and document the evidence**, if you already
+the larger road. Enter at **optional Stage 3, Check code and plan what to
+build**, if you need to sharpen acceptance checks and scope. Enter at
+**Stage 4, Build step by step and write it up**, if you already
 have a testable brief. Or skip straight to the post-path
 [AI-assisted engineering](../../handbook/grow/learning-paths.md#ai-assisted-engineering)
 branch (steering an agent through a bounded

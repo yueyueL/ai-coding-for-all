@@ -10,7 +10,7 @@ tags: [newcomer, free, guides]
 
 This page is one realistic, complete evidence packet for the
 [study-session tracker project](./build-a-study-session-tracker.md), written by
-the hub as an exemplar. Yours will differ — differing is the point, because a
+us as an exemplar. Yours will differ — differing is the point, because a
 packet records what actually happened to *you*. Read it before or after doing
 the project; both work.
 

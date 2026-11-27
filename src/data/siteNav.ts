@@ -293,6 +293,9 @@ const column = (id: SubjectId): FooterColumn => ({title: subject(id).label, link
  * The footer: the header's subjects in the header's order, each column its
  * tab row under the tabs' long names. The last column closes the sitemap:
  * the two whole-field views, what changed, and the project's own pages.
+ * Titled "More" since 2026-11-28: "Explore & project" read as "build a
+ * project", or as a verb (first-visit review, ux-12). A seventh column
+ * would not fit one row at 1024px.
  */
 export const FOOTER_COLUMNS: readonly FooterColumn[] = [
   column('start'),
@@ -301,7 +304,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
   column('people'),
   column('opportunities'),
   {
-    title: 'Explore & project',
+    title: 'More',
     links: [
       named(tab('explore', 'field')),
       {label: subject('landscape').label, to: subject('landscape').to},

@@ -82,7 +82,7 @@ can stop after the lab and return to the references when you need them.
    [David Soria Parra](/people#person-david-soria-parra), who co-created the
    protocol, posts specification releases on X as they land. The
    [People page filtered to MCP](/people?topic=mcp-and-tools) lists everyone
-   else the Hub follows on it, security researchers included.
+   else we follow on it, security researchers included.
 4. **Install someone else's, carefully:** the job-shaped list below, and the
    caveats section at the foot of this page — a server's own description of
    its tools is text your model will act on.

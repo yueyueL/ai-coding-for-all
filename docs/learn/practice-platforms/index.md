@@ -83,7 +83,7 @@ they do not treat leaderboard position as learning evidence.
 
 The point of a practice platform is the reps, not the answer — so type the
 solution yourself. Use AI the way
-this hub teaches for study — a hint when you're
+this site teaches for study — a hint when you're
 truly stuck, an explanation of *why* an approach failed, or a review after
 you've solved it — never as the thing that produces the answer. The
 [studying-with-AI habit](skills/studying-with-ai.md) is the same across every

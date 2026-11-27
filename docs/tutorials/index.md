@@ -7,7 +7,7 @@ description: Free, hub-written walkthroughs with a visible result, expected evid
 import Link from '@docusaurus/Link';
 import SectionMap from '@site/src/components/SectionMap';
 
-Everything in this section is written by this hub, and every tutorial
+We wrote everything in this section, and every tutorial
 ends with something you can *see working* — a page on your screen, a
 commit in your history, a site at a real URL. Each one states its time,
 device, and cost up front and includes an "if this goes wrong" section,
@@ -153,7 +153,7 @@ live separately, in
 [How-to guides & code recipes](learn/external-guides/index.md) — those are
 source-checked but not written by us. Source checking confirms the published
 claims, not the guide's quality or end-to-end completion. Everything under
-*this* section is written and maintained by the hub.
+*this* section is written and maintained by us.
 
 **Established or experimental.** The metadata card names every lesson
 **Established** or **Experimental — testing incomplete**. An experimental

@@ -16,14 +16,14 @@ last_checked: "2026-08-13"
 
 Simon Willison's Weblog is a long-running personal blog, on the open web, by a
 co-creator of the Django web framework. It has posted since 2002 and now runs
-near-daily on exactly this hub's territory: new LLMs and how to evaluate them,
+near-daily on exactly the ground this site covers: new LLMs and how to evaluate them,
 coding agents and "agentic engineering", prompt-injection and coding-agent
 security, and open-source developer tooling.
 
 ## Why it's here
 
 The media section has newsletters and video channels but no practitioner blog
-for the agent era. This is a recurring source across the hub — substantial,
+for the agent era. This is a recurring source across this site — substantial,
 long-running, and genuinely free, with no paywall and no account to read. Its
 dated posts offer practitioner explanations and worked examples rather than a
 vendor curriculum.
@@ -60,8 +60,8 @@ vendor curriculum.
   and annotated prompts, but it is guidance under active revision rather than
   a completed course or verified walkthrough.
 - It is one person's opinionated, individual voice — a strength for candor, but
-  read it as informed commentary, not neutral documentation, and keep the
-  hub's [verify-everything habit](handbook/practice/verify-everything.md).
+  read it as informed commentary, not neutral documentation, and keep our
+  [verify-everything habit](handbook/practice/verify-everything.md).
 - Its coverage of coding-agent security (especially prompt injection) is a
   practical companion to
   [security basics for AI coding](handbook/practice/security-basics-for-ai-coding.md).

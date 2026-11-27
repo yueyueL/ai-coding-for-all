@@ -1,14 +1,14 @@
 ---
 title: Do I need to know how to code?
 sidebar_position: 5
-description: An honest answer for people with no technical background, plus realistic paths forward.
+description: For people with no technical background — whether you need to code first, and realistic ways to start.
 level: newcomer
 language: English
 cost: free
 tags: [newcomer, free, guides]
 ---
 
-The honest answer: no to start, and eventually yes if you want to go far.
+Short answer: no to start, and eventually yes if you want to go far.
 With an AI assistant you can build small, genuinely useful things before
 you can write a single line of code yourself — and building things is how
 most people end up learning to code without noticing.

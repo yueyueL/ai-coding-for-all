@@ -75,7 +75,8 @@ const section = renderSection(model);
 assert.ok(section.startsWith(START) && section.endsWith(END), 'the section carries its markers');
 assert.match(section, /\*\*8 entries\*\*, of which 8 tools \(catalogue updated 4 Mar 2026\)/);
 assert.match(section, /<summary><b>Tools<\/b> · 8 entries<\/summary>/);
-assert.match(section, /#### \[Work & play\]\(https:\/\/example\.org\/site\/landscape\?pillar=tools&group=work\) · 8 entries/);
+// A group's link ends in the group's own anchor, so the Landscape opens on it.
+assert.match(section, /#### \[Work & play\]\(https:\/\/example\.org\/site\/landscape\?pillar=tools&group=work#tools-work\) · 8 entries/);
 // A label's brackets cannot end its link; the link keeps the shelf's anchor.
 assert.match(section, /\*\*\[Chat \\\[assistants\\\]\]\(https:\/\/example\.org\/site\/landscape\?pillar=tools&group=work#tools-chat\)\*\* · 7 entries, 2 without a logo/);
 assert.match(section, /\*\*\[Single\]\([^)]+\)\*\* · 1 entry$/m, 'one entry, and no "without a logo" when every entry has one');

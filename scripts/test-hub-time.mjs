@@ -577,7 +577,7 @@ function fixtureAddedLandscape() {
     ics,
     'the same window writes the same bytes on every build',
   );
-  assert.match(projection.icsCalendar([{...window, lifecycle: 'cohort'}], site, 'x').replace(/\r\n /g, ''), /SUMMARY:Cohort date: /, 'a cohort date is not a closing');
+  assert.match(projection.icsCalendar([{...window, lifecycle: 'cohort'}], site, 'x').replace(/\r\n /g, ''), /SUMMARY:Next date: /, 'a cohort date is not a closing');
   assert.equal(projection.icsPath(window), 'closing-soon/fx-zebra.ics');
   assert.equal(projection.foldLine('a'.repeat(75)), 'a'.repeat(75));
   assert.equal(projection.foldLine('a'.repeat(76)), `${'a'.repeat(75)}\r\n a`);

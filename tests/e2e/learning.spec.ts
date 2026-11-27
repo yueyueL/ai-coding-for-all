@@ -1439,8 +1439,9 @@ test('a rung names courses and classes before docs and research, and says how ma
     expect(skipped.map((item) => item.id), `${level}: nothing earlier was cut`).toEqual([]);
     if (pool.length > ids.length) {
       // CHANGED 2026-10-31 (terms round): "featured entries and starting
-      // points" (it said "picks and starting points").
-      await expect(rung).toContainText(`${ids.length} of ${pool.length.toLocaleString('en-US')} featured entries and starting points`);
+      // points" (it said "picks and starting points"). CHANGED 2026-11-28
+      // (first-visit review, ux-1): "featured or suggested entries shown".
+      await expect(rung).toContainText(`${ids.length} of ${pool.length.toLocaleString('en-US')} featured or suggested entries shown`);
     }
   }
   // The real case the critique found: Intermediate opens on courses and classes, not on arXiv.

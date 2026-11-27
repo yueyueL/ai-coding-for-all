@@ -179,7 +179,7 @@ material in front of the model rather than into it
 or switch models. Tuning your own changes how a model *behaves* — its
 format, its tone, one task it keeps getting wrong — and it is a poor way to
 give it new facts, because retrieval does that and shows you the source. If
-the answer really is yes, the hub maps that layer as
+the answer really is yes, we map that layer as
 [model customization and post-training](/landscape#tools-model-customization-training),
 grouped by the job each tool does, from dataset tooling and fine-tuning
 frameworks to reinforcement-learning training and quantisation. Two

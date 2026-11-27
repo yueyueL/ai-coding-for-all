@@ -49,7 +49,7 @@
         "/docs/tools/hosting-deployment": ["static site hosting", "free deployment", "HTML publishing", "web page", "online publishing", "pay-free hosting"],
         "/docs/tools/local-models": ["desktop GUI", "8 GB memory", "graphical interface", "laptop notebook hardware", "run local LLM"],
         "/docs/tools/quality": ["security scanner", "code audit", "vulnerability analysis", "code scanning", "security code review"],
-        "/docs/tools/terminal-agents": ["command-line coding assistant", "shell agent"],
+        "/docs/tools/terminal-agents": ["command-line coding assistant", "shell agent", "free coding agent", "free AI coding agent"],
         "/docs/opportunities/competitions-hackathons": ["virtual coding event", "team challenge", "novice competition", "online event", "beginner entry"],
         "/docs/opportunities/funding-grants/hugging-face-community-gpu-grants": ["compute sponsorship", "open-source funding", "graphics processor award", "machine learning", "project support"],
         "/docs/opportunities/students": ["education cloud benefits", "academic credit", "hosted development"],
@@ -63,6 +63,12 @@
         "/docs/tutorials/operate/write-a-small-incident-note": ["postmortem", "outage write-up", "production incident document", "post-incident record", "small event report"],
         "/docs/tools/quality/accessibility-insights": ["disabled user audit", "web accessibility page", "assistive testing"],
         "/docs/start-here/is-using-ai-allowed-at-my-school": ["coursework", "academic integrity", "exam rules", "school policy", "code generator permission", "academic rules", "permit code"]
+      }
+    },
+    {
+      "note": "Added 2026-11-28 from a first-visit review of the live site on 2026-11-27 (ux-2): plain queries reached paid tools or machine-learning courses before the guides that answer them. On the served site \"learn python\" led with three machine-learning courses and did not return Python for Everybody, and \"free coding agent\" put Claude Code (Paid) third and the Coding agents guide nowhere in the first 200. Each phrase was checked against its page: Coding foundations is the free first-programming-course guide and names its Python routes; the Coding agents guide opens with a first agent session that needs no API key and no card. \"free coding agent\" and \"free AI coding agent\" are on /docs/tools/terminal-agents's existing line in the group above, because a route is listed once in this file.",
+      "routes": {
+        "/docs/learn/courses/coding-foundations": ["learn python", "learn to program", "first programming course"]
       }
     }
   ],

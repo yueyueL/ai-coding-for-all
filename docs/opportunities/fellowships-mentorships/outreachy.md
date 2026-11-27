@@ -28,7 +28,7 @@ the current amount).
 
 ## Why it's here
 
-Outreachy embodies what this hub is for: it doesn't just tolerate people
+Outreachy embodies what this site is for: it doesn't just tolerate people
 tech usually leaves out, it exists for them. Applying is free, no degree is
 required, and because it's remote it works from anywhere. For many interns
 it's a first paid role in software — and Outreachy alumni are found

@@ -35,7 +35,7 @@ Xcode is a separate route:
 ## Why it's here
 
 It installs into the editor you already have, and it has a free tier —
-so you can learn the workflow employers expect. This hub recommends it for
+so you can learn the workflow employers expect. We recommend it for
 beginners in VS Code who want suggestions and chat without paying.
 
 **If the Intermediate badge above made you hesitate, read this.** The level
@@ -91,7 +91,7 @@ first. If you do not have an editor yet, install
   setup page explains that verification approval and plan activation are
   separate steps and can take several days. Teachers and open-source
   maintainers remain on the separate Pro eligibility route.
-- **Teaching or maintaining open source?** Use the Hub's
+- **Teaching or maintaining open source?** Use our
   [GitHub Education for Teachers](opportunities/educators.md#shelf-entry-github-education-for-teachers)
   or [Copilot Pro for open-source maintainers](opportunities/memberships/index.md#shelf-entry-github-copilot-pro-open-source-maintainers)
   card for the relevant setup route. GitHub rechecks Pro eligibility monthly
@@ -114,7 +114,7 @@ first. If you do not have an editor yet, install
   and reset information; paid plans and optional extra usage differ, so review
   the live billing screen before enabling any spending.
 - Suggestions can be wrong or subtly buggy; always read what you accept. That
-  habit is itself a core skill this hub teaches.
+  habit is itself a core skill this site teaches.
 - **It also reviews pull requests.** Separately from the editor, Copilot
   can review a pull request on GitHub and comment on it. GitHub's code review
   page says this is "Available for all paid Copilot plans"; for Copilot Free

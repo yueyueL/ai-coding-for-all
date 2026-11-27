@@ -27,7 +27,7 @@ checklist.
 
 | If this is you | Start here | What you get |
 | --- | --- | --- |
-| "I only have a phone" | [Phone route](../../start-here/paths/limited-device.md) | The honest phone-only path, including what it cannot do |
+| "I only have a phone" | [Phone route](../../start-here/paths/limited-device.md) | The phone-only path, and what it cannot do |
 | "I need to stay at $0" | [Understand free tiers and billing limits](/docs/handbook/practice/what-ai-coding-costs#stay-free) | A durable procedure for allowances, trials, quotas, hard limits, and surprise-bill prevention |
 | "I can't verify a phone number" | [Compare chat sign-up routes](/docs/tools/chat-assistants) · [compare model API accounts](/docs/opportunities/model-apis) | Published account prerequisites, plus an explicit gap where no provider promise exists |
 | "My connection is slow, metered, or drops" | [Slow internet or a cheap device](./offline-and-low-bandwidth.md) | Tactics that work on weak hardware, plus things you can download once and use with little or no connection |
@@ -49,7 +49,7 @@ checklist.
 | "I maintain a public open-source project" | [What an open-source project can unlock](/docs/opportunities/open-source-maintainers) | One route to standing tool plans, project funding, mentored contributors, and open-source communities |
 | "I do research through a university or research institution" | [What academic affiliation can unlock](/opportunity-navigator/for/researchers) | Compute, credits, public model services, research grants, and funded academic routes |
 | "I want something to do, not another page to read" | [Choose a hands-on activity](./hands-on-activities.md) | One activity matched to your time, device, and intended result |
-| "I don't know whether my app needs a model" | [Design the AI boundary](skills/designing-ai-boundaries.md) · [browse the architecture topic](/docs/tags/architecture) | A baseline-first decision map plus hub lessons and source-checked external guidance |
+| "I don't know whether my app needs a model" | [Design the AI boundary](skills/designing-ai-boundaries.md) · [browse the architecture topic](/docs/tags/architecture) | A baseline-first decision map plus our lessons and source-checked external guidance |
 | "My project needs real-world data" | [Public data and APIs for projects](./public-data-and-apis-for-projects.md) | Verified official starting points, their keys and limits, the reuse traps, and a safe exercise you can run |
 | "I want to know what's free where I live" | [Filter training by country](/opportunity-navigator?need=learn) · [read the regional guide](./free-training-in-your-country.md) | Exact country matches plus global and unnamed multi-country routes kept honestly separate |
 | "I have a library card" | [Your library card is a free tier](opportunities/smart-budget/your-library-card-is-a-free-tier.md) | Paid training your public library may already cover |

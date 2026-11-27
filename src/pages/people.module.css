@@ -721,6 +721,35 @@
   scroll-margin-top: calc(var(--people-over) - 1rem);
 }
 
+/* The whole bar is the link back to the A–Z strip, drawn as the heading:
+   the letter in the heading's colour, and a quiet "A–Z ↑" at its end. */
+.letterLink {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hub-space-2);
+  margin: calc(var(--hub-space-1) * -1) 0;
+  padding: var(--hub-space-1) 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.letterLink:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.letterBack {
+  flex: none;
+  color: var(--hub-muted-text);
+  font-weight: var(--hub-weight-regular);
+}
+
+.letterLink:hover .letterBack {
+  color: var(--ifm-link-color);
+  text-decoration: underline;
+}
+
 .letter + .rows {
   border-top: 0;
 }

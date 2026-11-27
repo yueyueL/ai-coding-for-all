@@ -35,7 +35,9 @@ const DAY_WORDS: Record<DayKind, readonly [string, string]> = {
   'apply-by': ['Apply by', 'Closed'],
   starts: ['Starts', 'Started'],
   ends: ['Ends', 'Ended'],
-  cohort: ['Cohort date', 'Cohort date passed'],
+  // CHANGED 2026-11-28: "Cohort date" read as jargon on AWS re:Invent and
+  // others (first-visit review, ux-8).
+  cohort: ['Next date', 'Date passed'],
 };
 
 export function dayWordText(kind: DayKind, passed: boolean): string {

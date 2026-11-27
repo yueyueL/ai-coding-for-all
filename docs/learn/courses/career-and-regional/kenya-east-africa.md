@@ -17,7 +17,7 @@ last_checked: "2026-07-24"
 If you are in Kenya or East Africa, the search results for "learn to code"
 are a mix of genuinely free programs, closed or dormant ones, and paid
 bootcamps that dominate the ads. This is an honest map. It is a
-constraint-style guide, not a catalog entry: it links the hub's verified
+constraint-style guide, not a catalog entry: it links our verified
 entries where they exist and states plainly where a route is paid,
 closed, or not yet confirmable.
 
@@ -54,7 +54,7 @@ as free picks.
 ## Devices and data cost real money here
 
 The barrier is often not the course — it is the phone, the laptop, and the
-data bundle. The hub has guides for exactly this: use the
+data bundle. This site has guides for exactly this: use the
 [cost and free-tier guide](/docs/handbook/practice/what-ai-coding-costs#stay-free)
 to choose a $0 route and stretch its allowances without evading limits;
 if a phone is all you have, start with the

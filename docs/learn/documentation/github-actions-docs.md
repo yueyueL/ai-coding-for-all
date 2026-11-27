@@ -85,6 +85,6 @@ workflow with the wrong trigger or far more permission than the job needs.
 
 - Overview: [Official docs, standards & policy](learn/documentation/index.md)
 - The rest of the platform: [GitHub Docs](./github-docs.md)
-- Where the hub uses it: [keep your project alive](tutorials/share/keep-your-project-alive.md)
+- Where we use it: [keep your project alive](tutorials/share/keep-your-project-alive.md)
 - The habits behind reviewing YAML: [security habits](handbook/practice/security-basics-for-ai-coding.md#practice-the-six-reflexes)
 - Check it rather than trust it: [verify everything](handbook/practice/verify-everything.md)

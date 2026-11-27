@@ -201,7 +201,7 @@ const COHORT_WORDS: Record<NonNullable<DatedWindow['means']> | 'cohort', [string
   starts: ['Starts', 'Started'],
   'apply-by': ['Applications close', 'Applications closed'],
   ends: ['Ends', 'Ended'],
-  cohort: ['Cohort date', 'Cohort date passed'],
+  cohort: ['Next date', 'Date passed'],
 };
 
 /** Whether the row closes today on the reader's clock: the day the page
@@ -350,10 +350,24 @@ function WindowRow({
           <CostLabel cost={window.cost}>{COST_WORDS[window.cost] ?? window.cost}</CostLabel>
           {tool ? null : (
             <span className={who.stated ? undefined : styles.unstated} data-who-token="">
-              {who.words}
+              {/* A chip has no column header, so a missing answer names its
+                  question (review 2026-11-27, ux-8); a row whose record has
+                  the eligibility sentence points to it in Details, as the
+                  Navigator's rows do. */}
+              {who.stated
+                ? who.words
+                : window.region
+                  ? translate({id: 'closing.row.whoDetails', message: 'Who can apply: see details'})
+                  : translate({id: 'closing.row.whoUnstated', message: 'Who can apply: not stated'})}
             </span>
           )}
-          {tool || !window.where ? null : <span data-where-token="">{whereWords(window.where)}</span>}
+          {tool || !window.where ? null : (
+            <span data-where-token="">
+              {window.where.kind === 'terms'
+                ? translate({id: 'closing.row.whereTerms', message: 'Where: see terms'})
+                : whereWords(window.where)}
+            </span>
+          )}
           {window.checked ? (
             <span>
               Checked <time dateTime={window.checked}>{formatDay(window.checked)}</time>

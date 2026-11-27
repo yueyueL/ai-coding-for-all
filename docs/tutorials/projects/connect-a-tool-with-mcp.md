@@ -17,7 +17,7 @@ tags: [intermediate, free, guides]
 **Result:** a working MCP server you typed yourself — one tool, spoken
 over real JSON-RPC — plus the exact messages a tool sends it and the
 replies it sends back · **Time:** 45–60 minutes · **Device:** computer
-with Node.js installed — nothing on the hub installs it for you, so if
+with Node.js installed — nothing on this site installs it for you, so if
 `node --version` fails, start at
 [common setup problems](help/common-setup-problems.md#node-and-npm); the
 reading works on a
@@ -402,7 +402,7 @@ file locations move and an untested walkthrough would mislead you.
 Instead, use the official docs for whichever tool you run — search its
 documentation for "MCP" or "Model Context Protocol", find where it
 declares servers, and register `node /full/path/notes-server.js`. If you
-run Cursor or VS Code, the Hub's cards for
+run Cursor or VS Code, our cards for
 [Cursor Docs](/landscape?q=Cursor%20Docs#landscape-entry-cursor-docs) and
 [VS Code agents docs](/landscape?q=VS%20Code%20agents%20docs#landscape-entry-vs-code-agents-docs)
 link the official documentation, and both cover MCP servers. For a
@@ -470,7 +470,7 @@ holds.
 ## If something goes wrong
 
 - **`node: command not found`.** Node isn't installed or isn't on your
-  path. No tutorial on this hub installs it, so this is a real first-time
+  path. No tutorial on this site installs it, so this is a real first-time
   step and not something you skipped:
   [common setup problems](help/common-setup-problems.md#node-and-npm) is
   the route, and the [Help section](help/index.md) covers the rest of

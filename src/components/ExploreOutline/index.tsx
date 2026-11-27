@@ -236,7 +236,7 @@ function Method(): ReactNode {
         <ul className={styles.about}>
           <li>
             The word cloud connects existing topics, catalogue shelves, glossary concepts and named entries. It
-            follows the Hub&rsquo;s recorded placements, guide links and learning relationships; it does not infer a
+            follows our recorded placements, guide links and learning relationships; it does not infer a
             prerequisite or promise eligibility. The cloud offers a manageable set of connections, and the complete
             inventory stays on the Landscape. Word size marks a good place to start, chosen by us, not quality or
             popularity; the largest words sit in the middle so the cloud reads from its centre.

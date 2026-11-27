@@ -51,6 +51,6 @@ full-lifecycle shape is more durable than any single product lesson.
 - Guest and product sessions can age quickly. Use them to learn design
   patterns and questions, then confirm present-day features in official
   tool documentation.
-- Newer learners should first follow this hub's
+- Newer learners should first follow our
   [student path](start-here/paths/first-year-cs-student.md) or
   [development lifecycle](handbook/understand/the-ai-assisted-development-lifecycle.md).

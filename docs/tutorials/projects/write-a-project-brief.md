@@ -289,4 +289,4 @@ to [user stories](https://ai-developer-tools.github.io/assets/pdfs/05-user-stori
 and [development specifications](https://ai-developer-tools.github.io/assets/pdfs/06-development-specs.pdf).
 CMU asks learners to ground stories in discovery and evaluate the result; this
 page keeps that judgement loop while making the first task possible on a phone
-and without a team. The examples and wording are the hub's own.
+and without a team. The examples and wording are our own.

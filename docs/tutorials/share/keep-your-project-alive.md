@@ -186,7 +186,7 @@ back. You have now seen both states with your own eyes.
 ## 4. Read the deploy logs when it goes red
 
 A red check tells you *that* it broke; the host's logs tell you *why*.
-Every host the hub vets keeps a build-and-deploy log you can open in the
+Every host we vet keeps a build-and-deploy log you can open in the
 dashboard — that is the first place to look before you change any code:
 
 - [GitHub Pages](tools/hosting-deployment/github-pages.md) — the

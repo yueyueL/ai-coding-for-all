@@ -37,9 +37,9 @@ export default function LanguageNavigator(): ReactNode {
     <Layout
       title={translate({id: 'languageNav.meta.title.v2', message: 'Language Navigator'})}
       description={translate({
-        id: 'languageNav.meta.description.v2',
+        id: 'languageNav.meta.description.v3',
         message:
-          'Courses, lessons, communities and the people who teach coding and AI in your language, with an honest count of what we have found.',
+          'Courses, lessons, communities and the people who teach coding and AI in your language, and how many we have found.',
       })}>
       <main className={styles.main}>
         <PageFrame>
@@ -47,9 +47,9 @@ export default function LanguageNavigator(): ReactNode {
             className={chosen ? styles.headerChosen : undefined}
             title={<Translate id="languageNav.title.v2">Learn in your language</Translate>}
             lead={
-              <Translate id="languageNav.intro.v3">
+              <Translate id="languageNav.intro.v4">
                 Courses, lessons and communities about coding and AI in your language, the people who teach in it,
-                and an honest count of what we have found.
+                and how many we have found.
               </Translate>
             }
             meta={

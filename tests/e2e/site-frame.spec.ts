@@ -264,7 +264,7 @@ test.describe("the homepage's first screen", () => {
     await gotoHydrated(page, '');
     const form = page.getByRole('main').getByRole('search', {name: 'Search the site'});
     const tries = form.getByRole('link');
-    await expect(tries).toHaveText(['Python', 'student', 'slow connection', 'Cursor']);
+    await expect(tries).toHaveText(['Python', 'student offers', 'slow connection', 'Cursor']);
     await expect(tries.nth(2)).toHaveAttribute('href', /\/search\?q=slow%20connection$/);
     await tries.first().click();
     await expect(page).toHaveURL(/\/search\?q=Python$/);
@@ -607,7 +607,7 @@ test.describe("the homepage's index", () => {
       );
       for (const [at, row] of rows.entries()) {
         expect(row.text).toBe(`${category.groups[at]!.label} ${row.count.toLocaleString('en-US')}`);
-        expect(row.href).toMatch(new RegExp(`/landscape\\?pillar=${category.key}&group=${row.key}$`));
+        expect(row.href).toMatch(new RegExp(`/landscape\\?pillar=${category.key}&group=${row.key}#${category.key}-${row.key}$`));
       }
       expect(rows.reduce((sum, row) => sum + row.count, 0), `${category.key}: the groups add up to the pillar on the Landscape`).toBe(size(category.subcategories));
     }
@@ -1064,18 +1064,16 @@ test.describe('the 404 and the search page in the site frame', () => {
   });
 
   // The comic stood at the page's far edge, about 270px of white from the
-  // text it illustrates.
-  test('the 404’s comic stands beside the text column', async ({page}) => {
+  // text it illustrates, and then beside the text column. CHANGED 2026-11-28:
+  // no comic (its drawing did not fit a missing page; review ux-7), and the
+  // ways back in keep the reading width they had beside it.
+  test('the 404’s ways back in keep a reading width', async ({page}) => {
     await page.setViewportSize({width: 1440, height: 900});
     await page.goto('no-such-page-here');
-    const gap = await page.evaluate(() => {
-      const figure = document.querySelector('main figure')!.getBoundingClientRect();
-      const text = document.querySelector('main form[role="search"]')!.getBoundingClientRect();
-      return {gap: figure.left - text.right, top: Math.abs(figure.top - text.top)};
-    });
-    expect(gap.gap).toBeGreaterThanOrEqual(24);
-    expect(gap.gap).toBeLessThanOrEqual(64);
-    expect(gap.top, 'on the search form’s top edge').toBeLessThanOrEqual(1);
+    await expect(page.locator('main figure')).toHaveCount(0);
+    const width = await page.locator('main form[role="search"]').evaluate((form) => form.getBoundingClientRect().width);
+    expect(width).toBeGreaterThan(400);
+    expect(width).toBeLessThanOrEqual(720);
   });
 
   test('the search page carries the site name in its title', async ({page}) => {

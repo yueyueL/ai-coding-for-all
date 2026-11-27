@@ -57,5 +57,5 @@ observability.
   but smaller, and an English page does not mean every linked course is in
   English.
 - This is a course library, not one ordered curriculum. Pick one course that
-  matches your current project, then practice the idea in the hub's
+  matches your current project, then practice the idea in our
   [hands-on activity loop](learn/collections/hands-on-activities.md).

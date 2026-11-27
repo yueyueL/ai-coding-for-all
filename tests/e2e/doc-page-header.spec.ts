@@ -136,7 +136,7 @@ test.describe('on a phone', () => {
   // Since 2026-11-11 the footer is the header's six subjects (29 links): on a
   // phone the groups sit three across in the header's order, in rows whose
   // titles share a baseline (Start here · Tools · Learn, then People ·
-  // Opportunities, then Explore & project across the width), each link one
+  // Opportunities, then More across the width), each link one
   // 44px row. Two columns could not stay within the screen (15 rows of 44px
   // before any title: 956px at 390 in the first cut); the footer is still
   // under one phone screen, where FOOT-1 put it (it was 1,114px).
@@ -150,7 +150,7 @@ test.describe('on a phone', () => {
       const box = node.getBoundingClientRect();
       return {text: node.textContent!.trim(), left: Math.round(box.left), top: Math.round(box.top), height: box.height};
     }));
-    expect(titles.map((title) => title.text)).toEqual(['Start here', 'Tools', 'Learn', 'People', 'Opportunities', 'Explore & project']);
+    expect(titles.map((title) => title.text)).toEqual(['Start here', 'Tools', 'Learn', 'People', 'Opportunities', 'More']);
     expect(new Set(titles.map((title) => title.left)).size, 'three columns at 390').toBe(3);
     const rows = [titles.slice(0, 3), titles.slice(3, 5), titles.slice(5)];
     for (const row of rows) {

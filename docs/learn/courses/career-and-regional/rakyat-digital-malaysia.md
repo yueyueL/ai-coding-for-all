@@ -61,5 +61,5 @@ responsible use, and risk mitigation.
   courses and certifications through 2029. Oracle's destination is
   JavaScript-rendered, so confirm the account and country checks during signup.
 - This is AI literacy and tool direction, not a programming course. Pair it
-  with the hub's [free guided path](start-here/paths/the-full-path.md) to
+  with our [free guided path](start-here/paths/the-full-path.md) to
   build, inspect, test, and change real code.
