@@ -311,7 +311,7 @@ you expect to work after every settings change, because a rule that has never
 refused anything has never been shown to be in force. [Drill 4](#four-short-drills)
 below is the smallest version of that test.
 
-## Licenses and provenance, honestly
+## Licenses and provenance
 
 A license is the legal permission attached to code; provenance means knowing where code came from. AI models were trained on public code, and their output occasionally resembles existing licensed code — usually without telling you. For personal learning projects, the stakes are low. For a product or an employer, follow their policy, and treat long blocks that look copied with extra care. As of 2026, the legal questions here are unsettled: keep records of what the AI generated, and do not claim certainty no one has. The long version — including the license file your *own* repository needs before you publish it — is [whose code is it? Licensing and attribution](handbook/practice/whose-code-is-it-licensing-and-attribution.md).
 

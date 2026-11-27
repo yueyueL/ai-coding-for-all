@@ -38,7 +38,7 @@ with human judgment and defend what they accepted.
   is how we recommend using it, but do not expect a live semester or
   the newest tool coverage.
 - Activities assume you can already code, set up development tools, and
-  work in a team. Complete beginners should use this hub's
+  work in a team. Complete beginners should use our
   [development lifecycle](handbook/understand/the-ai-assisted-development-lifecycle.md)
   and [project tutorials](tutorials/projects/index.md) first.
 - Some slides use specific commercial tools. Learn the process—specify,

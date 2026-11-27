@@ -162,7 +162,7 @@ not include a Cursor subscription.
 ### Community and event routes
 
 These involve participation or selection, rather than a student discount code.
-The official pages were reopened on 2026-10-22; the linked Hub cards keep their
+The official pages were reopened on 2026-10-22; our linked cards keep their
 evidence and application details together.
 
 - **Attend an event:** [Cursor's community calendar](https://cursor.com/community)

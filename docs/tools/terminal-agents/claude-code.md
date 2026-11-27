@@ -36,9 +36,8 @@ app, and on the web.
   [official quickstart](https://code.claude.com/docs/en/quickstart), then use
   [Steer a coding agent through one small change](tutorials/projects/steer-a-coding-agent-through-a-small-change.md)
   to practice planning, diff review, and independent checks. Allow 45–75
-  minutes on a computer. That Hub tutorial is **experimental**: its
-  individual tool routes still need device walkthroughs, including Claude
-  Code; it is a method to follow, not a tested Claude Code setup guide.
+  minutes on a computer. That tutorial is **experimental**: it teaches a
+  method and has not yet been walked through step by step with Claude Code.
 - **New to code or working on a phone?** Start with
   [Change code you didn't write](tutorials/basics/change-code-you-didnt-write.md)
   instead: about 30 minutes, with a no-account route. Return when you can

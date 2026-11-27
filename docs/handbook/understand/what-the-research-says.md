@@ -1,7 +1,7 @@
 ---
 title: What the research actually says
 sidebar_position: 6
-description: The vetted evidence on AI-assisted development — speed, agents, quality, security, learning, and trust — with every claim linked to its source and honest gaps marked.
+description: The vetted evidence on AI-assisted development — speed, agents, quality, security, learning, and trust — with every claim linked to its source and gaps marked.
 level: newcomer
 language: English
 cost: free
@@ -10,7 +10,7 @@ last_checked: "2026-08-27"
 ---
 
 Does AI coding actually make people faster, or better, or worse? The
-honest answer is: the studies disagree, and the disagreements are
+short answer is: the studies disagree, and the disagreements are
 informative. This chapter reports what carefully-run studies found, with
 the exact citation for every claim. **Each claim was checked at its
 source; where the check date matters, it is shown beside the claim.**
@@ -41,7 +41,7 @@ quickest way to see what that one result cannot tell you before you repeat it.
   open-source and enterprise contexts." Note that this paper pools *two*
   outcomes, not one: the second is learning, it came out null, and it is
   reported in the learning section below rather than left out. Two
-  honest limits: its search window ends in 2025, so it covers
+  limits: its search window ends in 2025, so it covers
   completion- and chat-style assistance rather than agents, and it is a
   preprint with no stated journal venue. Read the rest of this section
   as the spread that average is hiding.
@@ -255,7 +255,7 @@ disputes this" actually looks like from the inside.
 - **What separates them is the whole lesson.** Different languages,
   different tasks, different assistants, different populations,
   different definitions of the bugs being counted. Neither study is
-  sloppy and neither refutes the other. The honest position today is
+  sloppy and neither refutes the other. The position today is
   that AI assistance *can* lead people to ship insecure code, and
   whether it does so in your setting is not something the literature can
   yet tell you — which is an argument for checking, not for relaxing.
@@ -387,8 +387,8 @@ this site teaches.
   **Then the finding that matters most for this site:** "Offering access
   to LLMs to students from low human development index countries
   increased their exam participation rate on average." The average effect
-  and the effect on the students this hub is built for point in opposite
-  directions. Two honest limits: the abstract gives no numeric effect
+  and the effect on the students this site is built for point in opposite
+  directions. Two limits: the abstract gives no numeric effect
   size, so none is quoted here, and the intervention was *advertising*
   access rather than requiring use — which is closer to how this site
   works than to a classroom mandate.

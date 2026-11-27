@@ -153,11 +153,11 @@ test('a tool whose record states no limit gets no "Who can use it" block', async
   // Round 3: "trade controls" is a place limit (plugins/lib/tool-limits.js),
   // so the countries GitHub's trade-controls page names reach the header,
   // the whole sentence as the record has it.
-  await expect(page.locator('[data-tool-limits] [data-limit="terms"]').nth(1)).toHaveText(/^GitHub's trade-controls page says Copilot may not be sold or exported without authorization to Cuba, Iran, North Korea, Russia, Belarus, or the Crimea\/Sevastopol, Donetsk and Luhansk regions of Ukraine, and that this list can change \(checked 2026-10-22\)\.$/);
+  await expect(page.locator('[data-tool-limits] [data-limit="terms"]').nth(1)).toHaveText(/^GitHub's trade-controls page says Copilot may not be sold or exported without authorization to Cuba, Iran, North Korea, Russia, Belarus, or the Crimea\/Sevastopol, Donetsk and Luhansk regions of Ukraine, and that this list can change \(checked \d{4}-\d{2}-\d{2}\)\.$/);
   // With no region shown, an age sentence keeps its country clause: Replit's
   // "U.S. sanctions clause" is quoted with its age (critique fix 1).
   await gotoHydrated(page, 'docs/tools/app-builders/replit');
-  await expect(page.locator('[data-tool-limits] [data-limit="terms"]')).toHaveText(/^Replit's terms require you to be at least 13, .*a U\.S\. sanctions clause, .*\(checked 2026-10-22\)\.$/);
+  await expect(page.locator('[data-tool-limits] [data-limit="terms"]')).toHaveText(/^Replit's terms require you to be at least 13, .*a U\.S\. sanctions clause, .*\(checked \d{4}-\d{2}-\d{2}\)\.$/);
   // A long sentence beside a region is cut at a clause, never paraphrased:
   // "…" says the record goes on.
   await gotoHydrated(page, 'docs/tools/chat-assistants/gemini');

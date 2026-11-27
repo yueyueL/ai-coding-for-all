@@ -32,7 +32,7 @@ MIT-licensed, and machine-translated into 50+ languages. The syllabus is
 squarely on the agent-era core — agentic frameworks and design patterns,
 agentic RAG, multi-agent systems, memory and context engineering,
 computer-use agents, the MCP / A2A / NLWeb protocols, and a closing lesson
-on securing agents — which is exactly the territory the rest of this hub
+on securing agents — which is exactly the territory the rest of this site
 teaches you to work in.
 
 ## Good to know

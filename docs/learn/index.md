@@ -124,7 +124,7 @@ have been established from an official page, and an unsettled cost says
 and provenance — not a teaching-quality ranking;
 [how we verify](start-here/how-we-verify.md) says what was checked.
 [Tools](tools/index.md) is software for building and running the work, and
-hub-written lessons live in the [Handbook](handbook/index.md). If a term
+our own lessons live in the [Handbook](handbook/index.md). If a term
 blocks the choice, the [glossary](start-here/glossary.md) defines it.
 
 <LearnHowWeChose limits={overview.limits} />

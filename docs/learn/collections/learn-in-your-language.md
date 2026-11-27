@@ -2,7 +2,7 @@
 title: "Learn AI coding in your language"
 sidebar_position: 4
 sidebar_label: "In your language"
-description: "Verified free learning routes in Spanish, Portuguese, Arabic, French, Chinese and many more languages, plus honest notes where complete local-language courses remain scarce."
+description: "Verified free learning routes in Spanish, Portuguese, Arabic, French, Chinese and many more languages, plus notes where complete local-language courses remain scarce."
 level: newcomer
 language: English (linking resources in many languages)
 cost: free
@@ -27,12 +27,12 @@ quality, sign-up gates, or what to do when your language has no full course.
 
 Say that plainly, because it decides how you should read the rest of this
 page. **This site is English only.** Use one of the three routes below rather
-than assuming the hub itself has a reviewed translation:
+than assuming this site has a reviewed translation:
 
 - **Translate the page in your browser.** Chrome, Edge, and Safari
   translate a whole page in two taps, and Firefox has an add-on. This
   covers every page here rather than the fraction we had reviewed.
-  Two honest caveats: machine translation garbles code and error
+  Two caveats: machine translation garbles code and error
   messages, so **read anything in a code box in the original English**;
   and it does not fix the page's language marking, so a screen reader may
   keep pronouncing translated text with English rules.
@@ -331,7 +331,7 @@ only map records with separate language evidence enter the picker. It still
 does not guess a Chinese script when Rakyat Digital does not say whether that
 edition is Simplified or Traditional.
 
-## Kiswahili — the honest state
+## Kiswahili — the current state
 
 **Short answer:** yes for complete introductory AI material:
 Microsoft publishes full machine-translated Kiswahili editions of two

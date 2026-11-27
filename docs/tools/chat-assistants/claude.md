@@ -106,7 +106,7 @@ whichever is higher" in its
 <summary>Educator, open-source, research and organization programs</summary>
 
 Check the program that matches your situation before buying an individual
-plan. Each Hub card keeps the official application, eligibility and latest
+plan. Each of our cards keeps the official application, eligibility and latest
 recorded evidence together.
 
 - **US K-12 educator:** [Claude for Teachers](opportunities/educators.md#shelf-entry-anthropic-claude-for-teachers)
