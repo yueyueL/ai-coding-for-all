@@ -114,6 +114,7 @@ these are open worldwide.
 | South Africa (and 1 more elsewhere) | [CodeYourFuture](opportunities/bootcamps/codeyourfuture.md) | Bootcamp for one group | Cohort |
 | South Africa (Cape Town) | [AWS Skills Center Cape Town](opportunities/free-training/aws-skills-center-cape-town.md) | Live classes | Open — virtual classes offered |
 | South Africa, Kenya, Nigeria | [Google Hustle Academy](opportunities/free-training/google-hustle-academy.md) | Funded programme | Open (2026 round) |
+| South Africa | [WeThinkCode_ software development academy (South Africa)](opportunities/bootcamps/index.md#shelf-entry-wethinkcode-software-development-academy) | Bootcamp | Open |
 | South Africa | [YES × Microsoft AI Skills Initiative](opportunities/free-training/index.md#shelf-entry-yes-microsoft-ai-skills-south-africa) | Funded programme | Open |
 | South Sudan | [DISK — digital skills programme (South Sudan)](opportunities/free-training/index.md#shelf-entry-disk-digital-skills-south-sudan) | Funded programme | Check |
 | Sudan | [Sudanese Learning Hub — Cisco Network Academy (Sadagaat)](opportunities/free-training/index.md#shelf-entry-sadagaat-sudanese-learning-hub-cisco) | Funded programme | Open |

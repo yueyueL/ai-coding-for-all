@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "id": "2026-11-28-add-innovateus-courses-for-public-professionals",
+  "title": "Add InnovateUS's free AI courses for public professionals (answers audience-gap:public-servants)",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Answers the worklist task audience-gap:public-servants. InnovateUS's own course page says it 'provides free, self-paced online courses designed specifically for public sector professionals' and that its goal 'is to help public servants use technology'. Its AI courses (Responsible AI for Public Professionals, Responsible AI for Public Organizations, AI for Public Sector Procurement, a course for public-sector lawyers) are a no-cost, self-paced first step into generative AI for people who work in government, need no technical background and give a certificate. Unlike Apolitical's Government AI Campus, membership is not vetted: one course says it is open to all interested in using AI to transform government work. Distinct from the existing public-servant rows (Apolitical, APS Academy, UNESCO-Oxford, ITU-UNESCO), which are other providers. The duplicate check returned NOT_FOUND.",
+  "tasks": ["audience-gap:public-servants"],
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "opportunities/sponsored-training",
+      "row": {
+        "kind": "map-only",
+        "id": "innovateus-courses-for-public-professionals",
+        "name": "InnovateUS courses for public professionals",
+        "homepage": "https://innovate-us.org/course",
+        "summary": "Free self-paced online courses for people in government on using generative AI responsibly, with certificates and no technical background needed.",
+        "cost": "free",
+        "costEvidence": {"url": "https://innovate-us.org/course", "checked": "2026-11-28"},
+        "lifecycle": "open",
+        "topics": ["llm-foundations", "prompt-engineering", "ai-safety-security"],
+        "access": {
+          "region": "Online and self-paced, designed for public sector professionals, with US-based governance. The pages name no country or employer check; one course is open to all interested in using AI in government work.",
+          "account": "free",
+          "audience": ["public-servants"],
+          "url": "https://innovate-us.org/course",
+          "checked": "2026-11-28"
+        },
+        "facts": [
+          {
+            "kind": "eligibility",
+            "value": "The courses are designed for public sector professionals. Responsible AI for Public Organizations says it is free, self-paced and open to all interested in using AI to transform government work.",
+            "url": "https://innovate-us.org/course",
+            "checked": "2026-11-28",
+            "quote": "Free, self-paced, and open to all interested in using AI to transform government work."
+          },
+          {
+            "kind": "benefit",
+            "value": "Free self-paced AI courses for government work, including Responsible AI for Public Professionals, Responsible AI for Public Organizations, AI for Public Sector Procurement and a two-part course for public-sector legal professionals.",
+            "url": "https://innovate-us.org/course",
+            "checked": "2026-11-28",
+            "quote": "InnovateUS provides free, self-paced online courses designed specifically for public sector professionals."
+          },
+          {
+            "kind": "commitment",
+            "value": "Responsible AI for Public Professionals has two parts of 35 and 32 minutes (using GenAI at work, then risks such as privacy, hallucinations and bias), with self-assessments, worksheets and a certificate of completion. No technical background is required.",
+            "url": "https://innovate-us.org/course/responsible-ai-for-public-professionals",
+            "checked": "2026-11-28",
+            "quote": "No technical background required"
+          },
+          {
+            "kind": "application",
+            "value": "Choose Start Learning on a course page and sign in on the InnovateUS course site. A team or agency can ask InnovateUS to offer the courses on its own learning management system or website.",
+            "url": "https://innovate-us.org/course/responsible-ai-for-public-professionals",
+            "checked": "2026-11-28",
+            "quote": "Want to offer these courses to your team on your learning management system or on a custom website? Partner with InnovateUS by contacting us at"
+          },
+          {
+            "kind": "region",
+            "value": "Online. InnovateUS is run by a team at The Governance Lab and governed by a coalition of public-sector learning and innovation leaders across the United States; the checked pages publish no country restriction.",
+            "url": "https://innovate-us.org/about",
+            "checked": "2026-11-28",
+            "quote": "Governed by a coalition of public sector learning and innovation leaders across the United States"
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "public-sector-and-business-training"
+      },
+      "evidence": [
+        {"url": "https://innovate-us.org/course", "quote": "InnovateUS provides free, self-paced online courses designed specifically for public sector professionals."},
+        {"url": "https://innovate-us.org/course", "quote": "Our goal is to help public servants use technology and new ways of working to improve how government serves people."},
+        {"url": "https://innovate-us.org/course", "quote": "Free, self-paced, and open to all interested in using AI to transform government work."},
+        {"url": "https://innovate-us.org/course", "quote": "This two-part course is designed for public sector legal professionals at all levels"},
+        {"url": "https://innovate-us.org/course/responsible-ai-for-public-professionals", "quote": "Course Length: 35 minutes"},
+        {"url": "https://innovate-us.org/course/responsible-ai-for-public-professionals", "quote": "Course Length: 32 minutes."},
+        {"url": "https://innovate-us.org/course/responsible-ai-for-public-professionals", "quote": "Certificate of completion"},
+        {"url": "https://innovate-us.org/course/responsible-ai-for-public-professionals", "quote": "No technical background required"},
+        {"url": "https://innovate-us.org/course/responsible-ai-for-public-professionals", "quote": "Want to offer these courses to your team on your learning management system or on a custom website? Partner with InnovateUS by contacting us at"},
+        {"url": "https://innovate-us.org/about", "quote": "Governed by a coalition of public sector learning and innovation leaders across the United States"},
+        {"url": "https://innovate-us.org/about", "quote": "InnovateUS is brought to you by a team at The Governance Lab."}
+      ]
+    }
+  ]
+}
