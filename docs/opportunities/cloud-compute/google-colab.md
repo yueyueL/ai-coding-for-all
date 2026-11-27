@@ -18,7 +18,7 @@ access_status: open
 access_account: free
 access_audience: [anyone]
 access_account_source: "https://colab.research.google.com/"
-last_checked: "2026-08-27"
+last_checked: "2026-11-28"
 ---
 
 Google Colab gives you Jupyter notebooks — interactive pages that mix code,

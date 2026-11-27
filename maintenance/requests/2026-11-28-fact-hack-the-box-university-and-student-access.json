@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-hack-the-box-university-and-student-access",
+  "title": "Hack The Box university and student access: routes unchanged; the Student plan price is no longer stated",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:hack-the-box-university-and-student-access"
+  ],
+  "rationale": "Re-read on 2026-11-28. The University Offerings article (dated June 19, 2026) still has institutions enroll through an HTB Free account and an Authorization Registration form signed by a verified faculty member, with a decision in 5 to 10 working days, a University Mini-Page and Hall of Fame, preferential Enterprise rates, and a separate student discount; no closing date. The Student Subscription article (October 14, 2026) still has students add an institutional email as a secondary address or ask support to validate the domain, and now also describes manual verification with proof of enrollment for students without an academic email. The Academy Subscriptions article still says the Student plan unlocks modules up to Tier II with named job paths, unlimited Pwnbox and CPE credits, for \"a student or professor at an Educational or Academic Institution\" including high/secondary schools, universities and trade schools. None of these pages, nor the Academy home page, states the Student plan's US$8 monthly price, so the eligibility fact drops the price instead of re-dating it (a person may confirm the price from a signed-in pricing page) and now cites the article that states who qualifies.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "hack-the-box-university-and-student-access",
+      "kind": "eligibility",
+      "expect": "University enrollment requires an HTB Free account and faculty-signed authorization. The US$8 monthly Academy Student plan covers students and professors at educational institutions, including secondary schools, universities and trade schools.",
+      "value": "University enrollment requires an HTB Free account and faculty-signed authorization. The discounted Academy Student plan is for students and professors at educational institutions, including secondary schools, universities and trade schools; the help pages state no price.",
+      "evidence": {
+        "url": "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions",
+        "checked": "2026-11-28",
+        "quote": "The Student Plan requires that you be a student or professor at an Educational or Academic Institution. This includes High School/Secondary School, University, Trade School, etc."
+      },
+      "reason": "The US$8 monthly price is no longer stated on any help page read; the eligibility wording is kept from the page that now states it."
+    },
+    {
+      "op": "verify",
+      "id": "hack-the-box-university-and-student-access",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://help.hackthebox.com/en/articles/5192347-university-offerings-on-htb-labs",
+        "https://help.hackthebox.com/en/articles/13465244-getting-the-student-subscription",
+        "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions"
+      ],
+      "quotes": [
+        {
+          "url": "https://help.hackthebox.com/en/articles/5192347-university-offerings-on-htb-labs",
+          "quote": "The review process for a University application typically takes between 5 and 10 working days."
+        },
+        {
+          "url": "https://help.hackthebox.com/en/articles/13465244-getting-the-student-subscription",
+          "quote": "Add your official institutional email address to your profile as a verified secondary email address."
+        },
+        {
+          "url": "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions",
+          "quote": "For example, the Silver Annual Plan, Silver Monthly, and the Student Plan unlock all training modules up to and including Tier 2."
+        }
+      ]
+    }
+  ]
+}

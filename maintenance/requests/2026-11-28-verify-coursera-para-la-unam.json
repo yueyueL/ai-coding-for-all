@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-coursera-para-la-unam",
+  "title": "Coursera para la UNAM: free certificates for the UNAM community; Coursera's terms re-read",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:coursera-para-la-unam"
+  ],
+  "rationale": "Re-read on 2026-11-28. The MOOC UNAM page still says UNAM students, professors and employees can access and certify for free in courses and specialized programs through Coursera para la UNAM (\"más de 4000 cursos\"), still sends people without a UNAM email to request one and the general public to Coursera.org, and gives no closing date. The Coursera program page still shows the UNAM-selected collections. Coursera's Terms of Use (effective January 1, 2026), the stale evidence for the region and commitment facts, still say Coursera may not deliver the Services to certain regions or countries, including for export-control reasons, carry the export-control and sanctions warranties, and say \"Coursera does not grant academic credit for the completion of Content Offerings.\" The privacy notice (last updated October 14, 2026) still answers.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "coursera-para-la-unam",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://mooc.unam.mx/#coursera",
+        "https://www.coursera.org/programs/mooc-unam-en-coursera-para-ti-uzeau",
+        "https://www.coursera.org/about/terms",
+        "https://www.coursera.org/about/privacy"
+      ],
+      "quotes": [
+        {
+          "url": "https://mooc.unam.mx/#coursera",
+          "quote": "Si eres estudiante, profesor o empleado de la UNAM, puedes acceder y certificar de manera gratuita en muchísimos cursos y programas especializados ofrecidos por universidades de prestigio alrededor del mundo a través del programa Coursera para la UNAM."
+        },
+        {
+          "url": "https://www.coursera.org/programs/mooc-unam-en-coursera-para-ti-uzeau",
+          "quote": "Collections selected by UNAM"
+        },
+        {
+          "url": "https://www.coursera.org/about/terms",
+          "quote": "Coursera does not grant academic credit for the completion of Content Offerings."
+        },
+        {
+          "url": "https://www.coursera.org/about/privacy",
+          "quote": "Coursera, Inc. is the data controller of the Personal Data"
+        }
+      ]
+    }
+  ]
+}

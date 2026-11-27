@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-nvidia-nim-free-tier",
+  "title": "NVIDIA NIM free tier: model pages still offer a free API endpoint on the OpenAI-compatible base URL",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:nvidia-nim-free-tier"
+  ],
+  "rationale": "Re-read on 2026-11-28. The Nemotron 3 Ultra model page is still readable without signing in, still says \"Start building with a free API endpoint\" beside a Generate API Key button and an OpenAI-client sample against https://integrate.api.nvidia.com/v1, lists \"Free Endpoint Available\", and its embedded terms still say models \"may be inaccurate, harmful, biased or indecent\" and that NVIDIA hosts third-party models. NVIDIA's NIM developer page still says \"Get free access to NIM API endpoints for unlimited prototyping, powered by DGX Cloud\" and that Developer Program membership enables the hosted NIM APIs. The NIM forum category still answers. The FAQ behind the lifecycle note was not re-dated, because the note itself carries its 11 November date. For a person: the forum's Access/Accounts threads show many users asking for manual account verification when SMS one-time codes do not arrive (for example from mainland China, Kazakhstan and Vietnam); the row does not mention phone verification, and these are user posts, not an NVIDIA statement of the requirement.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "nvidia-nim-free-tier",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b",
+        "https://developer.nvidia.com/nim",
+        "https://forums.developer.nvidia.com/c/ai-data-science/nvidia-nim/678"
+      ],
+      "quotes": [
+        {
+          "url": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b",
+          "quote": "Start building with a free API endpoint."
+        },
+        {
+          "url": "https://developer.nvidia.com/nim",
+          "quote": "Get free access to NIM API endpoints for unlimited prototyping, powered by DGX Cloud."
+        },
+        {
+          "url": "https://forums.developer.nvidia.com/c/ai-data-science/nvidia-nim/678",
+          "quote": "Discussions and Support for NVIDIA NIM on RTX GPUs."
+        }
+      ]
+    }
+  ]
+}

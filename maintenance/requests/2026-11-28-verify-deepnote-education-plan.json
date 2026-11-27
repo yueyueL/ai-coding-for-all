@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-deepnote-education-plan",
+  "title": "Deepnote Education Plan: re-verified on its overview, verification, FAQ and AI privacy docs",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the four Deepnote docs pages the row cites on 2026-11-28. The overview and FAQ still say the Education plan is 100% free for students, teachers and researchers who connect a school email, with most Team plan features except advanced computing machines, Scheduling and Deepnote AI, and unlimited Basic machine hours (up to 5GB RAM and 2vCPU) per member; other machines need a payment method; the plan is only for learning and teaching. The verification page still gives three routes (school email, GitHub Student Developer Pack, in-app), accepts accredited college, university or K-12 students and educators, says student IDs are not accepted, excludes personal-email accounts, and offers manual review (a couple of days) for MOOCs, NGOs and others without a school email. The AI data-privacy page still says processed content is not used for model training.",
+  "tasks": ["stale-evidence:deepnote-education-plan"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "deepnote-education-plan",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://deepnote.com/docs/edu-overview",
+        "https://deepnote.com/docs/edu-verification",
+        "https://deepnote.com/docs/education-faqs",
+        "https://deepnote.com/docs/ai-data-privacy"
+      ],
+      "quotes": [
+        {"url": "https://deepnote.com/docs/edu-overview", "quote": "Our Education plan is 100% free for students, teachers, and researchers who connect their accounts to school email addresses."},
+        {"url": "https://deepnote.com/docs/edu-verification", "quote": "You have a school email address (we don’t accept student IDs or other documentation for verification)."},
+        {"url": "https://deepnote.com/docs/education-faqs", "quote": "Each member of the education workspace gets an unlimited number of hours of the Basic machine (up to 5GB RAM and 2vCPU) for free."},
+        {"url": "https://deepnote.com/docs/ai-data-privacy", "quote": "The processed content is not used for model-training purposes"}
+      ]
+    }
+  ]
+}

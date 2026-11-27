@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-amd-developer-cloud",
+  "title": "AMD Developer Cloud: $100 member credit for 30 days, discretionary, unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The AMD Developer Cloud page, read today, still offers \"an initial $100 complimentary cloud credit to qualified developers who apply and join AMD AI Developer Program\", expiring \"thirty (30) days from the date of deposit\" unless the confirmation email says otherwise, allocated \"in its sole discretion\" by intended use, applying only to MI300X GPUs (not volumes, object storage or backups), with powered-off instances still billed and pay-as-you-go through third-party clouds. The 1x/8x configurations still show 192GB and 1536GB GPU memory. The claim article still lists Member Perks > Request Cloud Credits, the affiliation/job function/intended use/public profile form and 2-3 business days. The terms PDF, read through a local text extraction, still grants a personal, non-transferable, revocable right and still bars permanent residents of EAR Country Groups E:1 and E:2 and the listed China, Hong Kong and Macau activities; its text is compressed, so --fetch cannot confirm that quote and a reviewer should open the PDF.",
+  "tasks": ["stale-evidence:amd-developer-cloud"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "amd-developer-cloud",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+        "https://www.amd.com/content/dam/amd/en/documents/developer/cloud/developer-cloud-terms-of-use.pdf",
+        "https://www.amd.com/en/developer/resources/technical-articles/2026/how-to-claim-amd-cloud-credits.html"
+      ],
+      "quotes": [
+        {"url": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html", "quote": "AMD is offering an initial $100 complimentary cloud credit to qualified developers who apply and join AMD AI Developer Program."},
+        {"url": "https://www.amd.com/content/dam/amd/en/documents/developer/cloud/developer-cloud-terms-of-use.pdf", "quote": "allowing a permanent resident of EAR Country Groups E:1 (Iran, North Korea, Syria) or E:2 (Cuba) to access or use AMD Developer Cloud"},
+        {"url": "https://www.amd.com/en/developer/resources/technical-articles/2026/how-to-claim-amd-cloud-credits.html", "quote": "Step 4: Wait 2–3 business days for approval, after which credits will be issued and activation instructions sent via email."}
+      ]
+    }
+  ]
+}

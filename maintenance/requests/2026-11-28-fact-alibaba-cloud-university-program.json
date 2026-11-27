@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-alibaba-cloud-university-program",
+  "title": "Alibaba Cloud University Program: ¥300 voucher unchanged; selected products, daily limit",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The 云工开物 page, read today, still gives students who pass Alibaba Cloud student verification (associate to doctoral and in-service postgraduates, mainland China, Hong Kong, Macau and Taiwan) one ¥300 voucher every 12 months, valid one year from claiming, not combinable with discounts or other coupons and not transferable. Two corrections: the voucher covers \"阿里云部分公共云产品\", that is selected public cloud products, not most of them, and the offer box now says \"每日数量有限，先到先得\" (limited each day, first come, first served). The row had no audience; the page's own words make it students.",
+  "tasks": [
+    "stale-evidence:alibaba-cloud-university-program"
+  ],
+  "operations": [
+    {
+      "op": "update",
+      "id": "alibaba-cloud-university-program",
+      "set": {
+        "access.audience": [
+          "students"
+        ]
+      },
+      "evidence": {
+        "url": "https://university.aliyun.com/",
+        "checked": "2026-11-28",
+        "quote": "通过学生认证的高校学生，可领取300元云工开物学生专属优惠券。"
+      },
+      "reason": "The page offers the voucher only to students who pass student verification; the row recorded no audience."
+    },
+    {
+      "op": "fact",
+      "id": "alibaba-cloud-university-program",
+      "kind": "benefit",
+      "expect": "A 300 yuan no-minimum voucher valid for one year, usable on most Alibaba Cloud public cloud products (\"阿里云部分公共云产品\"), plus AI courses and hands-on experiments in the learning center.",
+      "value": "A ¥300 no-minimum voucher, one per student every 12 months and valid for one year from claiming, usable on selected Alibaba Cloud public cloud products (\"阿里云部分公共云产品\"), plus AI courses and hands-on experiments in the learning center.",
+      "evidence": {
+        "url": "https://university.aliyun.com/",
+        "checked": "2026-11-28",
+        "quote": "云工开物学生专属优惠券购买范围是阿里云部分公共云产品"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "alibaba-cloud-university-program",
+      "kind": "commitment",
+      "expect": "The voucher cannot be combined with product discounts or other promotions, and cannot be transferred or sold.",
+      "value": "The voucher cannot be combined with product discounts or other promotions, and cannot be transferred or sold. Vouchers are limited each day, first come, first served.",
+      "evidence": {
+        "url": "https://university.aliyun.com/",
+        "checked": "2026-11-28",
+        "quote": "每日数量有限，先到先得"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "alibaba-cloud-university-program",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://university.aliyun.com/"
+      ],
+      "quotes": [
+        {
+          "url": "https://university.aliyun.com/",
+          "quote": "高校学生通用权益面向所有中国高校学生开放，具体包括中国大陆及港澳台地区专科、本科、硕士、博士、在职研究生等高等教育学籍在内的在校学生人群。"
+        }
+      ]
+    }
+  ]
+}

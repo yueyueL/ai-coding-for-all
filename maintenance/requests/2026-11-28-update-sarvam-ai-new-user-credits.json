@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-sarvam-ai-new-user-credits",
+  "title": "Sarvam AI credits: still ₹100, now for verified users and never expiring; rate limits now vary by API and plan",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The pricing page (the old URL now redirects to /api/getting-started/pricing), read today, says \"Sarvam offers ₹100 worth of free credits for every verified user on signup\", usable across any API, and \"Credits are universal and never expire\"; the benefit fact quotes wording that is no longer on the page. Its plans are now Pay as you go, Pro (₹9,999 a month), Growth (₹49,999), Business (₹1,99,999) and Enterprise, and \"Rate limits vary significantly by API type and plan\" (for example Sarvam-105B: 60, 200 and 300 requests a minute on Pay as you go, Pro and Growth), so the commitment fact's single Starter/Pro/Business ceiling is out of date. Prices are still in Indian rupees with no country list, and the docs home still says \"Create a key and make your first call in a minute\".",
+  "tasks": ["stale-evidence:sarvam-ai-new-user-credits"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "sarvam-ai-new-user-credits",
+      "set": {"summary": "Indian model provider giving each verified new user ₹100 of non-expiring credits across its chat, speech, translation and document APIs."},
+      "expect": {"summary": "Indian model provider giving every new account ₹100 of credits across its chat, speech, translation and document APIs, with per-plan request-rate ceilings."},
+      "reason": "The pricing page now gives the ₹100 credit to every verified user and says credits never expire; rate limits now vary by API as well as plan."
+    },
+    {
+      "op": "fact",
+      "id": "sarvam-ai-new-user-credits",
+      "kind": "benefit",
+      "expect": "“Free Credits: Every new user receives ₹100 worth of free credits to explore all our APIs.” The documented API surface includes “Saaras v3” speech-to-text, “Bulbul v3” text-to-speech, “Sarvam-105B” chat, “Mayura” translation and “Sarvam Vision” document intelligence.",
+      "value": "Every verified user gets ₹100 of free credits on signup, usable across all Sarvam APIs and never expiring. The APIs include Saaras speech-to-text, Bulbul text-to-speech, Sarvam-105B chat, Mayura translation and Sarvam Vision document intelligence.",
+      "evidence": {
+        "url": "https://docs.sarvam.ai/api-reference-docs/pricing",
+        "checked": "2026-11-28",
+        "quote": "Sarvam offers ₹100 worth of free credits for every verified user on signup."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "sarvam-ai-new-user-credits",
+      "kind": "commitment",
+      "expect": "“Each plan includes account-level rate limits that apply across all APIs”: Starter “60 req/min”, Pro “200 req/min”, Business “1,000 req/min”, Enterprise “Custom”.",
+      "value": "Rate limits depend on the API and the plan (Pay as you go, Pro, Growth). For example, Sarvam-105B chat allows 60 requests a minute on Pay as you go, 200 on Pro and 300 on Growth.",
+      "evidence": {
+        "url": "https://docs.sarvam.ai/api-reference-docs/pricing",
+        "checked": "2026-11-28",
+        "quote": "Rate limits vary significantly by API type and plan."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "sarvam-ai-new-user-credits",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.sarvam.ai/api-reference-docs/pricing",
+        "https://docs.sarvam.ai/"
+      ],
+      "quotes": [
+        {"url": "https://docs.sarvam.ai/api-reference-docs/pricing", "quote": "All prices are in Indian Rupees (₹) and exclude GST."},
+        {"url": "https://docs.sarvam.ai/", "quote": "Create a key and make your first call in a minute."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-openai-student-collective-campus-leads",
+  "title": "OpenAI Student Collective Campus Leads: Fall 2026 windows closed by 31 August; future-cohort applications still accepted",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The Student Collective page, read today with a plain HTTP fetch (it no longer answers 403), now says \"Applications are open through August 31, 2026 for students in Japan, Korea, the United Kingdom, Germany, and France. Applications for the Fall 2026 cohort have closed in the United States, Canada, and India\", and that students where applications are closed \"can still submit an application to be considered for future cohorts as the program expands\". It no longer shows the 10 August date the deadline fact names. The eligibility (18+, undergraduate as of August 2026, graduating after December 2027, work authorization, no other ambassador role), the eight countries, the form (two videos of 60 seconds or less), the 4-6 hours a week from August 2026 to June 2027 and the benefits (ChatGPT subscription, Codex credits, event funding, a cash stipend each semester with no amount) still match.",
+  "tasks": ["stale-evidence:openai-student-collective-campus-leads"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "openai-student-collective-campus-leads",
+      "kind": "deadline",
+      "expect": "Applications closed 10 August 2026 at 11:59 p.m. Pacific Time; no later cycle is announced.",
+      "value": "Fall 2026 applications have closed in the United States, Canada and India; in Japan, Korea, the UK, Germany and France they were open through 31 August 2026. The form still takes applications for future cohorts; no date is announced.",
+      "evidence": {
+        "url": "https://openai.com/student-collective/",
+        "checked": "2026-11-28",
+        "quote": "Applications are open through August 31, 2026 for students in Japan, Korea, the United Kingdom, Germany, and France. Applications for the Fall 2026 cohort have closed in the United States, Canada, and India."
+      }
+    },
+    {
+      "op": "lifecycle",
+      "id": "openai-student-collective-campus-leads",
+      "to": "check",
+      "note": "The Fall 2026 application windows have closed; the last ran through 31 August 2026. The form still accepts applications for future cohorts, and no next cohort date is announced.",
+      "expect": {"lifecycle": "check"},
+      "evidence": {
+        "url": "https://openai.com/student-collective/",
+        "checked": "2026-11-28",
+        "quote": "you can still submit an application to be considered for future cohorts as the program expands."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "openai-student-collective-campus-leads",
+      "checked": "2026-11-28",
+      "urls": ["https://openai.com/student-collective/"],
+      "quotes": [
+        {"url": "https://openai.com/student-collective/", "quote": "You study in the United States, Canada, the United Kingdom, France, Germany, India, Japan, or South Korea and have work authorization in your country of study."}
+      ]
+    }
+  ]
+}

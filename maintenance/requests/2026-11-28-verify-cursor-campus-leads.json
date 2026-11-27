@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-cursor-campus-leads",
+  "title": "Cursor Campus Leads: still an interest list, applications open again in January",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The Campus Leads page, read today, still offers \"Join the interest list\" (linking the same Typeform, whose page is titled \"Join the Campus Lead Interest List\"), still says \"Applications will open again in January\" without naming the year, and still lists the same criteria (current university student, application and Code of Conduct, 5 hours a week), the fall and spring cohorts and the same benefits (San Francisco kick-off, one hackathon trip, event funding, private Slack, early features, swag, 6 months of Cursor Ultra). The lifecycle note is re-worded without its old \"Re-checked 2026-08-27\" date. The Typeform renders its form with JavaScript, so --fetch may report it as empty although a plain fetch returns its title; the community page linked from the row still answers.",
+  "tasks": ["stale-evidence:cursor-campus-leads"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "cursor-campus-leads",
+      "to": "check",
+      "note": "The Campus Leads page offers an interest list and says applications open again in January, without naming the year; no selection application is open.",
+      "expect": {"lifecycle": "check"},
+      "evidence": {
+        "url": "https://cursor.com/campus-leads",
+        "checked": "2026-11-28",
+        "quote": "Applications will open again in January."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "cursor-campus-leads",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://cursor.com/campus-leads",
+        "https://anysphere.typeform.com/to/x8Mr87nN",
+        "https://cursor.com/community"
+      ],
+      "quotes": [
+        {"url": "https://cursor.com/campus-leads", "quote": "The Campus Lead program runs twice a year in the fall and spring. All Campus Leads are eligible to participate in both cohorts. Expect a commitment of 5 hours per week."},
+        {"url": "https://anysphere.typeform.com/to/x8Mr87nN", "quote": "Join the Campus Lead Interest List"},
+        {"url": "https://cursor.com/community", "quote": "Explore Cursor meetups, cafes, hackathons, and workshops around the world."}
+      ]
+    }
+  ]
+}

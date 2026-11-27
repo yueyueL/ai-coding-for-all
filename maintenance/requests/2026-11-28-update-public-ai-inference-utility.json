@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-public-ai-inference-utility",
+  "title": "Public AI Inference Utility: free use is $2 of starter credit, then wallet top-ups; facts moved to the developer portal",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The developer portal, read today, says \"Every new user account receives $2 of free starter credit\", spent at per-token prices, and that after it \"You can add a payment method and top up your wallet\"; rate-limit tiers (Free 100, Plus 200 via OpenCollective, Pro 300, Enterprise 10,000 requests a minute) are separate from token billing. The summary's \"free at 100 requests a minute\" reads as unlimited free use, so it and the commitment fact are corrected. The GitHub blob pages the facts cited returned GitHub 503 errors on every try today, so the benefit, application and prerequisite facts now cite the same text on platform.publicai.co (plans, docs, models), the portal the row already links. The utility story still describes donated GPU time and advertising subsidies, and the repository still answers.",
+  "tasks": ["stale-evidence:public-ai-inference-utility"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "public-ai-inference-utility",
+      "set": {"summary": "Nonprofit OpenAI-compatible gateway to open-weight models such as Apertus, SEA-LION and Olmo; new accounts get $2 of free credit, then pay per token."},
+      "expect": {"summary": "Nonprofit OpenAI-compatible gateway to publicly funded open-weight models such as Apertus, SEA-LION and Olmo, free at 100 requests a minute."},
+      "reason": "The free tier is a request-rate limit; token use draws on $2 of starter credit and then on paid wallet top-ups."
+    },
+    {
+      "op": "fact",
+      "id": "public-ai-inference-utility",
+      "kind": "benefit",
+      "expect": "The gateway docs list four tiers by rate limit: Free at 100 requests/minute, \"Default when you create an API key\"; Plus at 200 via an OpenCollective contribution; Pro at 300 and Enterprise at 10,000 by email.",
+      "value": "Four rate-limit tiers: Free at 100 requests/minute, \"Default when you create an API key\"; Plus at 200 via an OpenCollective contribution; Pro at 300 and Enterprise at 10,000 by email. Tiers set request rates only; token use is billed separately.",
+      "evidence": {
+        "url": "https://platform.publicai.co/plans",
+        "checked": "2026-11-28",
+        "quote": "Free 100 requests/minute Default when you create an API key"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "public-ai-inference-utility",
+      "kind": "commitment",
+      "expect": "\"Free public access is supported by donated GPU time and advertising subsidies, while long-term stability is intended to be anchored by state and institutional contributions.\" Token use draws on wallet credits once starter credits run out.",
+      "value": "Each new account gets $2 of free starter credit, spent at the listed per-token prices; after that, add a payment method and top up the wallet. Rate limits and token billing are separate.",
+      "evidence": {
+        "url": "https://platform.publicai.co/plans",
+        "checked": "2026-11-28",
+        "quote": "You can add a payment method and top up your wallet to continue using models after your starter credit is used."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "public-ai-inference-utility",
+      "kind": "application",
+      "expect": "Sign up on the developer portal, create an API key, then POST to https://api.publicai.co/v1/chat/completions with an Authorization bearer token and a User-Agent header, which the docs require \"to prevent bot spamming\".",
+      "value": "Sign up on the developer portal and create an API key under Account, then POST to https://api.publicai.co/v1/chat/completions with an Authorization bearer token and a User-Agent header, which the docs require \"to prevent bot spamming\".",
+      "evidence": {
+        "url": "https://platform.publicai.co/docs",
+        "checked": "2026-11-28",
+        "quote": "User-Agent Header: Specify a User-Agent to prevent bot spamming"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "public-ai-inference-utility",
+      "kind": "prerequisite",
+      "expect": "One OpenAI-compatible surface fronts several inference partners; model IDs use the provider/model-name form, and GET /v1/models returns per-model pricing and context_length when available.",
+      "value": "One OpenAI-compatible API fronts several inference partners; model IDs use the provider/model-name form, and GET /v1/models returns pricing per million tokens and context_length when available.",
+      "evidence": {
+        "url": "https://platform.publicai.co/models",
+        "checked": "2026-11-28",
+        "quote": "The Public AI Gateway provides a unified, OpenAI-compatible API for open-source models from multiple inference partners."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "public-ai-inference-utility",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://publicai.co/stories/utility",
+        "https://platform.publicai.co/docs",
+        "https://github.com/forpublicai/platform.publicai.co"
+      ],
+      "quotes": [
+        {"url": "https://publicai.co/stories/utility", "quote": "Free public access is supported by donated GPU time and advertising subsidies, while long-term stability is intended to be anchored by state and institutional contributions."},
+        {"url": "https://platform.publicai.co/docs", "quote": "Every new user account receives $2 of free starter credit, used for API calls at the listed per-token prices."},
+        {"url": "https://github.com/forpublicai/platform.publicai.co", "quote": "The API gateway for the Public AI Inference Utility, based on Zuplo"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-scaleway-generative-apis-free-tier",
+  "title": "Scaleway Generative APIs free tier: current model names; the free tier still holds",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the Model-as-a-Service pricing page and the Generative APIs quickstart on 2026-11-28. The pricing page still says \"Try out new models with our free tier : 1 million tokens and 60 minutes of audio transcription.\" and \"You benefit from a free tier on the first 1,000,000 tokens. You'll be charged from token number 1,000,001.\", shows the serverless region as Paris and quotes prices in euros, with no country list. The Serverless catalogue changed: glm-5.2 is gone and glm-5.3 and deepseek-v4.1-flash-1017 are listed as chat-and-code models (deepseek-v4-flash-0731 remains; gpt-oss-120b is now listed for Chat), alongside embeddings, OCR and transcription, so the benefit fact names current models. The quickstart still answers (reviewed April 16, 2026). For the reviewer: the pricing page's HTML is about 8.5 MB, over the checker's 5 MiB cap, so plan --fetch reports its two quotes as unconfirmed; both were read in the full page returned by a plain fetch on 2026-11-28.",
+  "tasks": ["stale-evidence:scaleway-generative-apis-free-tier"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "scaleway-generative-apis-free-tier",
+      "kind": "benefit",
+      "expect": "The page offers: \"Try out new models with our free tier : 1 million tokens and 60 minutes of audio transcription.\" The Serverless catalogue lists chat-and-code models including glm-5.2, deepseek-v4-flash-0731 and gpt-oss-120b, plus embeddings and transcription.",
+      "value": "The page offers: \"Try out new models with our free tier : 1 million tokens and 60 minutes of audio transcription.\" The Serverless catalogue lists chat-and-code models including glm-5.3, deepseek-v4.1-flash-1017 and deepseek-v4-flash-0731, plus embeddings, OCR and transcription.",
+      "evidence": {
+        "url": "https://www.scaleway.com/en/pricing/model-as-a-service/",
+        "checked": "2026-11-28",
+        "quote": "glm-5.3 Chat and code €1.80 / million tokens"
+      },
+      "reason": "glm-5.2 is no longer in the Serverless catalogue; glm-5.3 and deepseek-v4.1-flash-1017 are."
+    },
+    {
+      "op": "verify",
+      "id": "scaleway-generative-apis-free-tier",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.scaleway.com/en/pricing/model-as-a-service/",
+        "https://www.scaleway.com/en/docs/generative-apis/quickstart/"
+      ],
+      "quotes": [
+        {"url": "https://www.scaleway.com/en/pricing/model-as-a-service/", "quote": "Prices before tax. You benefit from a free tier on the first 1,000,000 tokens. You'll be charged from token number 1,000,001."},
+        {"url": "https://www.scaleway.com/en/docs/generative-apis/quickstart/", "quote": "Scaleway Generative APIs provide programmatic access to AI models for generating new content, such as text and code."}
+      ]
+    }
+  ]
+}

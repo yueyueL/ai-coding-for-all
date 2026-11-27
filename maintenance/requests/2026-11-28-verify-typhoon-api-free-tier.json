@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-typhoon-api-free-tier",
+  "title": "Typhoon API free tier: still zero cost for light usage at 5 requests a second and 200 a minute",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:typhoon-api-free-tier"
+  ],
+  "rationale": "Re-read on 2026-11-28. The Typhoon documentation still lists \"Typhoon API (Free Tier)\" with an OpenAI-compatible API and \"Zero cost for light usage\", still gives 5 req/s and 200 req/m for its text models (typhoon-v2.5-30b-a3b-instruct and typhoon-v2.1-12b-instruct), still says to sign up on the Typhoon Playground to generate a free API key, names no country, institution or card condition, and still sends higher throughput to Typhoon API Pro on Together.ai. The Typhoon homepage still carries \"SCB DataX Co., Ltd.\" and calls Typhoon Thailand's frontier AI research lab.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "typhoon-api-free-tier",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.opentyphoon.ai/en/",
+        "https://opentyphoon.ai/"
+      ],
+      "quotes": [
+        {
+          "url": "https://docs.opentyphoon.ai/en/",
+          "quote": "Zero cost for light usage — ideal for startups and prototyping"
+        },
+        {
+          "url": "https://opentyphoon.ai/",
+          "quote": "SCB DataX Co., Ltd. All rights reserved."
+        }
+      ]
+    }
+  ]
+}

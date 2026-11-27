@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-infomaniak-ai-services-free-credits",
+  "title": "Infomaniak AI Services: 1M free credits are for one month and need a payment card; model list and rates updated",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The AI Services and prices pages, read today, still say \"Get 1M free credits, then pay as you go\" behind an OpenAI-compatible API, still run from Infomaniak's Swiss data centres and still say queries are neither recorded nor used for training. Both now answer the open payment question: \"When you finalise the creation of your account, we'll ask you to confirm your identity by registering a valid payment card\". Infomaniak's getting-started guide adds that \"One million free credits allow you to test the service without commitment for one month\" and that \"A credit card is required to start using the API\". The prices page no longer lists Nemotron; its LLMs are now Gemma 4 31B, Ministral 3 14B, Kimi-K2.6, Mistral Small 4, Qwen3.5-397B, Apertus 1.5 70B and Qwen3.8 27B, from CHF 0.20 input per million tokens to CHF 0.80 input / CHF 3.60 output, with one free embedding model. The row's documentation link (developer.infomaniak.com/docs/api) is a JavaScript portal that a plain fetch cannot read, so linksChecked is left for a person.",
+  "tasks": ["stale-evidence:infomaniak-ai-services-free-credits"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "infomaniak-ai-services-free-credits",
+      "set": {"summary": "Swiss-hosted OpenAI-compatible API for open-weight models with one million free credits for a month (card required), then pay-as-you-go."},
+      "expect": {"summary": "Swiss-hosted OpenAI-compatible API for open-weight models that opens with one million free credits before pay-as-you-go billing."},
+      "reason": "Infomaniak now states a one-month window for the free credits and a payment-card requirement at sign-up."
+    },
+    {
+      "op": "fact",
+      "id": "infomaniak-ai-services-free-credits",
+      "kind": "application",
+      "expect": "The published flow is: get your API key, select a model, then \"Get 1M free credits, then pay as you go\". The checked pages do not state whether a payment method is needed up front.",
+      "value": "Get an API key and pick a model; the 1M free credits come first, then pay as you go. Infomaniak asks you to register a valid payment card, as an identity check, when you finish creating the account.",
+      "evidence": {
+        "url": "https://www.infomaniak.com/en/hosting/ai-services",
+        "checked": "2026-11-28",
+        "quote": "When you finalise the creation of your account, we'll ask you to confirm your identity by registering a valid payment card, thereby reinforcing our anti-fraud measures."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "infomaniak-ai-services-free-credits",
+      "kind": "deadline",
+      "expect": null,
+      "value": "The 1M free credits are for testing the service for one month without commitment; after that, use is billed at the end of each month by consumption.",
+      "evidence": {
+        "url": "https://www.infomaniak.com/en/support/faq/2845/getting-started-guide-ai-services-sovereign-ai-services",
+        "checked": "2026-11-28",
+        "quote": "One million free credits allow you to test the service without commitment for one month."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "infomaniak-ai-services-free-credits",
+      "kind": "benefit",
+      "expect": "The prices page says \"Get started with 1M free credits\" and lists open models including Qwen3.5, Mistral Small, Gemma, Kimi-K2.6, Nemotron and swiss-ai/Apertus behind an OpenAI-compatible API.",
+      "value": "The prices page says \"Get started with 1M free credits\" and lists open models including Gemma 4, Ministral 3, Mistral Small 4, Kimi-K2.6, Qwen3.5, Qwen3.8 and swiss-ai/Apertus behind an OpenAI-compatible API.",
+      "evidence": {
+        "url": "https://www.infomaniak.com/en/hosting/ai-services/prices",
+        "checked": "2026-11-28",
+        "quote": "Get started with 1M free credits"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "infomaniak-ai-services-free-credits",
+      "kind": "commitment",
+      "expect": "After the credits, rates are per million tokens in Swiss francs, from CHF 0.05 input for Nemotron-3-Nano to CHF 0.80 input and CHF 3.60 output for Qwen3.5-397B. No recurring free allowance is published.",
+      "value": "After the credits, LLM rates per million tokens run from CHF 0.20 input (Gemma 4 31B, Mistral Small 4) to CHF 0.80 input and CHF 3.60 output (Qwen3.5-397B), billed monthly by use. One embedding model, All MiniLM L12 v2, is listed as free.",
+      "evidence": {
+        "url": "https://www.infomaniak.com/en/hosting/ai-services/prices",
+        "checked": "2026-11-28",
+        "quote": "Qwen/Qwen3.5-397B-A17B-FP8 Input token: CHF 0.80 / 1M tokens Output token: CHF 3.60 / 1M tokens"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "infomaniak-ai-services-free-credits",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.infomaniak.com/en/hosting/ai-services/prices",
+        "https://www.infomaniak.com/en/hosting/ai-services"
+      ],
+      "quotes": [
+        {"url": "https://www.infomaniak.com/en/hosting/ai-services/prices", "quote": "Pay only for what you use with no commitment period"},
+        {"url": "https://www.infomaniak.com/en/hosting/ai-services", "quote": "Our AI and GPU services are powered from the heart of Europe in our data centers located in Switzerland, with no dependence on foreign players."}
+      ]
+    }
+  ]
+}

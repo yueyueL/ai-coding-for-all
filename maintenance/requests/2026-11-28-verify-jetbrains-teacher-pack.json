@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-jetbrains-teacher-pack",
+  "title": "JetBrains Teacher Pack: re-verified on its landing page, classroom docs, agreements and data notice",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the five pages the row cites on 2026-11-28. The Teacher Pack page (readable as HTML) still offers free classroom and individual packs with all JetBrains IDEs and in-IDE course creation, other tools on request, and for classrooms central license management, network or cloud deployment, LTI 1.3 LMS integration, per-course AI control with BYOK and remote dev environments; individuals are teachers and IT staff at accredited institutions with programs longer than one year (official document, university email or ISIC card); classrooms are accredited schools, colleges and universities (paid training centers and bootcamps are not eligible); licenses last one year with an emailed renewal reminder. The classroom-licenses guide still calls classroom licenses free for accredited institutions, valid for at least a year and renewable at no cost. The educational agreement still limits use to non-commercial educational purposes for one (1) year, and the classroom agreement keeps its sanctions and export section. The data-collection notice link still answers (version 1.6, July 7, 2026).",
+  "tasks": ["stale-evidence:jetbrains-teacher-pack"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "jetbrains-teacher-pack",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.jetbrains.com/academy/teacher-pack/",
+        "https://www.jetbrains.com/help/classroom-licenses/intro.html",
+        "https://www.jetbrains.com/legal/docs/toolbox/license_educational/",
+        "https://www.jetbrains.com/legal/docs/toolbox/license_classroom/",
+        "https://www.jetbrains.com/legal/docs/terms/product_data_collection/"
+      ],
+      "quotes": [
+        {"url": "https://www.jetbrains.com/academy/teacher-pack/", "quote": "Teachers and IT staff at accredited educational institutions with programs longer than one year."},
+        {"url": "https://www.jetbrains.com/help/classroom-licenses/intro.html", "quote": "Classroom licenses are free licenses for accredited educational institutions, such as schools, colleges, and universities."},
+        {"url": "https://www.jetbrains.com/legal/docs/toolbox/license_educational/", "quote": "for non-commercial, educational purposes only (including conducting academic research or providing educational services) for a period of one (1) year"},
+        {"url": "https://www.jetbrains.com/legal/docs/toolbox/license_classroom/", "quote": "Customer must comply with all applicable laws and regulations with regard to economic sanctions, export controls"},
+        {"url": "https://www.jetbrains.com/legal/docs/terms/product_data_collection/", "quote": "In this Product Data Collection and Usage Notice, as part of our commitment to transparency, we describe what types of data (such as analytics) we collect"}
+      ]
+    }
+  ]
+}

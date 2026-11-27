@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-iflytek-spark-api-free-tier",
+  "title": "iFLYTEK Spark API: the HTTP documentation re-read; the product page could not be read",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:iflytek-spark-api-free-tier"
+  ],
+  "rationale": "Partial re-check on 2026-11-28. The Spark HTTP documentation, cited by the application and prerequisite facts, still says to claim the free quota on the product page and get the APIPassword from the console before calling (\"获取API有效密钥（APIPassword）后再调用\"), still lists Lite among the language models, and still says only Spark 4.0 Ultra and Max support Function Call (HTTP only); it also notes that Max packages went offline on 10 March 2026 and merged into Ultra. The X2-Flash documentation page still documents OpenAI- and Anthropic-compatible endpoints. Not re-read: the product page https://xinghuo.xfyun.cn/sparkapi, which carries the cost, the free Lite model, the 200,000/1,000,000-token X2 Flash starter packs, the commitment, the region and the access block, is a JavaScript app with no readable text (12 characters to a plain fetch), so those keep their dates and are left for a person to confirm in a browser.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "iflytek-spark-api-free-tier",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html"
+      ],
+      "quotes": [
+        {
+          "url": "https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html",
+          "quote": "如您需要申请使用，请点击前往产品页面 (opens new window)领取免费额度；同时需要去控制台 (opens new window)，获取API有效密钥（APIPassword）后再调用。"
+        }
+      ]
+    }
+  ]
+}

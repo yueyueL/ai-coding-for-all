@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-appwrite-education",
+  "title": "Appwrite Education: re-verified on its program page and privacy policy",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://appwrite.io/education and the privacy link https://appwrite.io/privacy on 2026-11-28. The program page still says the Education plan is only for students verified through the GitHub Student Developer Pack and lasts six months from the day you join (each account can join once; the Console reminds you five weeks before the end); it gives 2 projects with the same usage limits as Pro, minus email support; it covers no add-ons and may not be used for non-educational or commercial purposes; before the term ends you choose Free, Pro, or Start (for students in India and Nepal), and without a choice the organization is disabled until you pick one, with projects deleted only later under the standard retention process. The privacy policy still answers.",
+  "tasks": ["stale-evidence:appwrite-education"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "appwrite-education",
+      "checked": "2026-11-28",
+      "urls": ["https://appwrite.io/education", "https://appwrite.io/privacy"],
+      "quotes": [
+        {"url": "https://appwrite.io/education", "quote": "The Education plan is available only to students verified through the GitHub Student Developer Pack."},
+        {"url": "https://appwrite.io/privacy", "quote": "This privacy policy (“Privacy Policy”) governs how we, Appwrite Code Ltd."}
+      ]
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 ---
 title: AWS Free Tier
 sidebar_position: 17
-description: "AWS's six-month Free plan for new customers includes starter credits and requires a valid payment method; some account actions automatically upgrade it to paid billing."
+description: "AWS's six-month Free plan for new customers includes starter credits, and most sign-ups need no payment method; some account actions automatically upgrade it to paid billing."
 level: intermediate
 language: English and AWS-localized editions
 cost: free-tier
-access: "Eligible new customers choose the Free plan at account creation. It provides $100 in credits immediately and opportunities to earn up to $100 more, and closes after six months or when credits run out. A valid payment method is required."
+access: "Eligible new customers choose the Free plan at account creation. It provides $100 in credits immediately and opportunities to earn up to $100 more, and closes after six months or when credits run out. AWS says most new customers can sign up without a payment method, but it may ask for one to verify your identity."
 source: "https://aws.amazon.com/free/"
 tags: [intermediate, free-tier, credits, interactive, by-product-company]
 maturity: established

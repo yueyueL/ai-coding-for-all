@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-thaillm-public-playground-api-models",
+  "title": "ThaiLLM: still free with playground, API and downloads; sign-in is now Google only",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The NSTDA announcement, read today, still says \"The platform is currently free to the public at thaillm.or.th\" through a Playground, an API for developers and direct Model Downloads of the 8B and 30B models. The playground sign-in page now offers only \"Continue with Google\" (no Facebook), so the application fact is corrected; that page has under 400 characters of text, so --fetch may report it as empty although a plain fetch returns the quoted words. The Thai terms still forbid personal or sensitive personal data in inputs, let the provider remove data or suspend access, require written consent for commercial use of outputs and bar transferring the API token. The ThaiLLM site still presents the open-weight model of the BDI, NECTEC, VISTEC, AIEAT and AIAT collaboration with no applicant-country list or closing date.",
+  "tasks": ["stale-evidence:thaillm-public-playground-api-models"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "thaillm-public-playground-api-models",
+      "kind": "application",
+      "expect": "Sign in with Google or Facebook to use the hosted playground and developer API. The service terms make its API token non-transferable.",
+      "value": "Sign in with a Google account to use the hosted playground and developer API. The service terms make its API token non-transferable.",
+      "evidence": {
+        "url": "https://playground.thaillm.or.th/login/",
+        "checked": "2026-11-28",
+        "quote": "Continue with Google By sign in, you agree to the Terms and Conditions for the use of the ThaiLLM API Service."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "thaillm-public-playground-api-models",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.nstda.or.th/en/news/news-years-2026/thaillm.html",
+        "https://playground.thaillm.or.th/login/",
+        "https://playground.thaillm.or.th/terms/",
+        "https://www.thaillm.or.th/"
+      ],
+      "quotes": [
+        {"url": "https://www.nstda.or.th/en/news/news-years-2026/thaillm.html", "quote": "The platform is currently free to the public at thaillm.or.th"},
+        {"url": "https://playground.thaillm.or.th/login/", "quote": "To continue and start exploring your Thai-native AI experience."},
+        {"url": "https://playground.thaillm.or.th/terms/", "quote": "ข้อมูลนำเข้าต้องไม่ประกอบด้วยข้อมูลส่วนบุคคลหรือข้อมูลส่วนบุคคลที่มีความอ่อนไหว"},
+        {"url": "https://www.thaillm.or.th/", "quote": "An Open-Weight Thai Foundation Model by ThaiLLM Ecosystem"}
+      ]
+    }
+  ]
+}

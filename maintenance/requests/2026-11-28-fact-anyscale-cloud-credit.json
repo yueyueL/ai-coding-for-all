@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-anyscale-cloud-credit",
+  "title": "Anyscale Cloud $100 credit: still offered; the hosted-region claim now rests on the pricing page",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:anyscale-cloud-credit"
+  ],
+  "rationale": "Re-read on 2026-11-28. The pricing page still offers \"Get started with $100 credit\" with pay-as-you-go, usage-based billing and \"no monthly fixed fees\", and gives no closing date or credit expiry. The clouds documentation no longer says anything about regions, so the region fact and the access region, which cited it, now cite the pricing page, whose deployment table lists Hosted as \"Limited Regions\" and Bring Your Own Cloud as \"Any cloud or region and on-prem\" (\"Deploy inside your own cloud, or on-prem\"). The clouds page still supports the commitment fact: an Anyscale cloud hibernates after one week without activity, hosted scratch storage keeps data up to 90 days and hosted clouds may keep logs up to 2 years. The admin get-started page still has you enter and verify an email, set a password and create an organization, and says \"Organization owners are also responsible for providing a payment method.\" Not re-read: the registration page cited by the eligibility fact (console.anyscale.com) is a JavaScript app with no readable text, so the work-email condition is not re-confirmed and that fact keeps its date.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "anyscale-cloud-credit",
+      "kind": "region",
+      "expect": "Anyscale Hosted is available only in supported regions. Deploying Anyscale into another cloud, region, Kubernetes cluster or on-premises environment is a separate customer-owned-infrastructure route and incurs its own provider costs.",
+      "value": "The pricing page lists Anyscale Hosted deployment in limited regions. Bring Your Own Cloud deploys inside your own cloud, in any cloud or region, or on-premises: a separate route on infrastructure you run.",
+      "evidence": {
+        "url": "https://www.anyscale.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "Deployment Limited Regions Deploy on VMs Any cloud or region and on-prem"
+      },
+      "reason": "The clouds documentation it cited no longer mentions regions; the pricing page now carries the claim."
+    },
+    {
+      "op": "update",
+      "id": "anyscale-cloud-credit",
+      "set": {
+        "access.region": "Anyscale Hosted runs in limited regions. Bring Your Own Cloud deploys inside your own cloud, in any cloud or region, or on-premises: a separate route on infrastructure you run."
+      },
+      "expect": {
+        "access.region": "Anyscale Hosted is available only in supported regions. Deploying Anyscale into another cloud, region, Kubernetes cluster or on-premises environment is a separate customer-owned-infrastructure route and incurs its own provider costs."
+      },
+      "evidence": {
+        "url": "https://www.anyscale.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "Bring Your Own Cloud (BYOC) Ready for Ray production workloads. Deploy inside your own cloud, or on-prem."
+      },
+      "reason": "Same region claim, moved to the page that now states it."
+    },
+    {
+      "op": "verify",
+      "id": "anyscale-cloud-credit",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.anyscale.com/pricing",
+        "https://docs.anyscale.com/clouds",
+        "https://docs.anyscale.com/administration/get-started",
+        "https://www.anyscale.com/privacy-policy"
+      ],
+      "quotes": [
+        {
+          "url": "https://www.anyscale.com/pricing",
+          "quote": "Get started with $100 credit"
+        },
+        {
+          "url": "https://docs.anyscale.com/clouds",
+          "quote": "An Anyscale cloud hibernates after one week without activity such as the following:"
+        },
+        {
+          "url": "https://docs.anyscale.com/administration/get-started",
+          "quote": "Organization owners are also responsible for providing a payment method."
+        },
+        {
+          "url": "https://www.anyscale.com/privacy-policy",
+          "quote": "This Privacy Notice applies to personal information processed by us, including on our website available at https://www.anyscale.com/ and other online or offline offerings that link to this Privacy Notice."
+        }
+      ]
+    }
+  ]
+}

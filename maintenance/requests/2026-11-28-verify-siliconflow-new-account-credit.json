@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-siliconflow-new-account-credit",
+  "title": "SiliconFlow new-account credit: re-verified on its pricing page and quickstart",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://www.siliconflow.com/pricing and the English quickstart on 2026-11-28. The pricing FAQ still says there are no minimum commitments: \"You only pay for what you use, and you can start with $1 in free credits.\"; serverless pricing is still token-metered with \"convenient postpaid billing\", no model is priced at zero, and no expiry or country condition is published. The quickstart still says to create a SiliconFlow account, open the API Keys page and click \"Create API Key\", and names no phone or identity check. The mainland-China platform was not checked, as before.",
+  "tasks": ["stale-evidence:siliconflow-new-account-credit"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "siliconflow-new-account-credit",
+      "checked": "2026-11-28",
+      "urls": ["https://www.siliconflow.com/pricing", "https://docs.siliconflow.com/en/userguide/quickstart"],
+      "quotes": [
+        {"url": "https://www.siliconflow.com/pricing", "quote": "You only pay for what you use, and you can start with $1 in free credits."},
+        {"url": "https://docs.siliconflow.com/en/userguide/quickstart", "quote": "Go to the API Keys page, click “Create API Key,” and generate your API key."}
+      ]
+    }
+  ]
+}

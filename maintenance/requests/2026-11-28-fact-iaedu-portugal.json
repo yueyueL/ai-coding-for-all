@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-iaedu-portugal",
+  "title": "IAedu (Portugal): a free chat portal to Pro AI models; no API is documented",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://www.fccn.pt/areas-tecnologicas/conhecimento/iaedu/ on 2026-11-28, and the service site it links (https://iaedu.pt/pt and its \"Como utilizar\" page). The FCCN page still says IAedu \"Disponibiliza num único portal a versão Pro de múltiplos modelos de Inteligência Artificial de forma gratuita, através de autenticação federada individual\", is a pilot project (\"projeto piloto\"), uses federated authentication exclusive to the RCTS network, and is open to higher-education, R&D and R&D non-profit institutions that join through a membership form. The service site says joined RCTS institutions can give access to their staff, students, teachers and researchers, and that use is free but subject to a responsible-use policy. None of these pages mentions an API: they describe signing in with institutional credentials, choosing a model and starting a conversation. So the summary and the benefit fact no longer say \"an API\". For a person: without an API, the row may fit better on another shelf than Free model APIs & trial credit (track institution-model-services). Cost, eligibility and region still hold.",
+  "tasks": ["stale-evidence:iaedu-portugal"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "iaedu-portugal",
+      "set": {"summary": "Portuguese research-network chat portal giving people at joined institutions free access to the Pro versions of several AI models."},
+      "expect": {"summary": "Portuguese national education network platform offering professional-tier language models and an API to member institutions."},
+      "evidence": {
+        "url": "https://www.fccn.pt/areas-tecnologicas/conhecimento/iaedu/",
+        "checked": "2026-11-28",
+        "quote": "Disponibiliza num único portal a versão Pro de múltiplos modelos de Inteligência Artificial de forma gratuita, através de autenticação federada individual."
+      },
+      "reason": "The official pages describe a free chat portal to Pro models and mention no API."
+    },
+    {
+      "op": "fact",
+      "id": "iaedu-portugal",
+      "kind": "benefit",
+      "expect": "Professional-tier access to language models plus an API, provided through the national research and education network.",
+      "value": "Free access, by individual federated login, to the Pro versions of several AI models in one portal, a pilot run by FCT's digital services unit FCCN. The official pages describe a chat portal and mention no API.",
+      "evidence": {
+        "url": "https://www.fccn.pt/areas-tecnologicas/conhecimento/iaedu/",
+        "checked": "2026-11-28",
+        "quote": "Nasce, assim, o projeto piloto IAedu"
+      },
+      "reason": "Neither the FCCN page nor iaedu.pt mentions an API; the page calls the service a pilot."
+    },
+    {
+      "op": "verify",
+      "id": "iaedu-portugal",
+      "checked": "2026-11-28",
+      "urls": ["https://www.fccn.pt/areas-tecnologicas/conhecimento/iaedu/"],
+      "quotes": [
+        {"url": "https://www.fccn.pt/areas-tecnologicas/conhecimento/iaedu/", "quote": "Podem aderir ao serviço IAedu as instituições: Ensino Superior Investigação e Desenvolvimento"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-red-hat-developer-sandbox",
+  "title": "Red Hat Developer Sandbox: still free for 30 days with no card, phone validation required",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The Developer Sandbox FAQ, read today, still says the sandbox is \"a free, no-commitment trial environment\" on a shared, multi-tenant OpenShift cluster, is active for 30 days, needs no credit card but a Red Hat account and a validated phone number, deletes pods after 12 consecutive hours, shuts Linux VMs down after one hour, and explains exporting work before a trial ends. The landing page still lists trials of OpenShift AI, OpenShift Virtualization, Pipelines, Dev Spaces and Serverless (now also Ansible Automation Platform) with guided activities. No country list is published.",
+  "tasks": ["stale-evidence:red-hat-developer-sandbox"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "red-hat-developer-sandbox",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://developers.redhat.com/developer-sandbox/FAQ",
+        "https://developers.redhat.com/developer-sandbox"
+      ],
+      "quotes": [
+        {"url": "https://developers.redhat.com/developer-sandbox/FAQ", "quote": "A: It is free. There is no credit card required. All you need is a Red Hat account."},
+        {"url": "https://developers.redhat.com/developer-sandbox", "quote": "Red Hat OpenShift AI Red Hat OpenShift Virtualization Red Hat OpenShift Pipelines Red Hat OpenShift Dev Spaces Red Hat OpenShift Serverless"}
+      ]
+    }
+  ]
+}

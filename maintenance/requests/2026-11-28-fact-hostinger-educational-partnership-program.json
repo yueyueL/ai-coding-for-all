@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-hostinger-educational-partnership-program",
+  "title": "Hostinger Educational Partnership Program: still open; student products now named Hostinger AI Builder, not Horizons",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The program page, read today, still describes \"a collaboration designed specifically for educators, course creators, and educational institutions\" with a short application, review and approval, a partner account with tracking links, exclusive student coupon codes, a commission dashboard, ready-to-use materials and content support, and it still has localized versions for many markets with no country list. It no longer names Horizons: the student products it lists are web hosting, the AI Website Builder, \"Hostinger AI Builder, an AI-powered app builder\" and VPS hosting, offered to students at \"exclusive discounts\", so the commitment fact is reworded. The privacy policy linked from the row still answers.",
+  "tasks": ["stale-evidence:hostinger-educational-partnership-program"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "hostinger-educational-partnership-program",
+      "kind": "commitment",
+      "expect": "No application fee is published, but downstream hosting and Horizons access are discounted commercial products rather than universal free service.",
+      "value": "No application fee is published. Students get exclusive discounts on paid Hostinger products such as web hosting, the AI Website Builder and Hostinger AI Builder, not free service.",
+      "evidence": {
+        "url": "https://www.hostinger.com/educational-partnership",
+        "checked": "2026-11-28",
+        "quote": "A new income source for you and exclusive discounts for your students."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "hostinger-educational-partnership-program",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.hostinger.com/educational-partnership",
+        "https://www.hostinger.com/legal/privacy-policy"
+      ],
+      "quotes": [
+        {"url": "https://www.hostinger.com/educational-partnership", "quote": "The Hostinger Educational Partnership Program is a collaboration designed specifically for educators, course creators, and educational institutions."},
+        {"url": "https://www.hostinger.com/legal/privacy-policy", "quote": "At Hostinger, the privacy and security of our Users is of paramount importance."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-azure-for-students-starter",
+  "title": "Azure for Students Starter: offer terms, ages, free-tier services and country list unchanged",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:azure-for-students-starter"
+  ],
+  "rationale": "Re-read on 2026-11-28. The offer page still says Azure for Students Starter is available only to students, who affirm they are 13 or older in the United States or 16 or older elsewhere and verify academic status through their organization's email address (or Shibboleth); that it is not for MOOCs or professional trainings from for-profit organizations; that it covers the free tiers of App Services, Functions, Notification Hubs, MySQL in-app, Application Insights and Azure DevOps; that \"A credit card is not required\"; that the account starts with a 0 dollar spending limit and can be upgraded to Pay-As-You-Go; that use is for development and test (production must run on another subscription); and it still lists the countries/regions and billing currencies. The spending-limit documentation still explains that the limit disables services when reached and that upgrading to pay-as-you-go removes it. The student resources page and the privacy statement still answer.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "azure-for-students-starter",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0144p/",
+        "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/spending-limit",
+        "https://azure.microsoft.com/en-us/resources/students/",
+        "https://privacy.microsoft.com/en-us/privacystatement"
+      ],
+      "quotes": [
+        {
+          "url": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0144p/",
+          "quote": "You must affirm that you are age 13 or older if you reside in the United States and age 16 or older if you reside in a country other than the United States and verify your academic status through your organization’s email address"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/spending-limit",
+          "quote": "The spending limit in Azure prevents spending over your credit amount."
+        },
+        {
+          "url": "https://azure.microsoft.com/en-us/resources/students/",
+          "quote": "Gain skills to jump-start your career and make a positive impact on the world."
+        },
+        {
+          "url": "https://privacy.microsoft.com/en-us/privacystatement",
+          "quote": "Your privacy is important to Microsoft. This privacy statement explains the personal data we process, how we process it, and for what purposes."
+        }
+      ]
+    }
+  ]
+}

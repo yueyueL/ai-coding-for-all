@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-github-education-for-teachers",
+  "title": "GitHub Education for Teachers: requirements and benefits unchanged; Toolbox fact re-read",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:github-education-for-teachers"
+  ],
+  "rationale": "Re-read on 2026-11-28. The only stale evidence was the Teacher Toolbox page behind the prerequisite fact. The Toolbox page no longer says that teachers are not eligible for Student Developer Pack partner offers (neither does the teachers page nor the Student Pack page), so that clause is dropped rather than re-dated; the page now says the Toolbox is public and \"Verification only matters when a linked item itself is an Education benefit (for example Copilot Pro or the invitation-only teacher forum).\" Everything else still holds: the apply page still requires an educator, faculty member or researcher with a verifiable school-issued email, documents proving affiliation and a personal account; the about page still offers free GitHub Team and free Copilot Pro to verified teachers; the teachers page still lists Codio and Classroom 50 and asks for proof of academic employment from an institutional email; the Copilot page still says \"GitHub reevaluates your eligibility every month\"; and the privacy statement (effective April 27, 2026) still answers. Editorial fields are untouched.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "github-education-for-teachers",
+      "kind": "prerequisite",
+      "expect": "The benefit uses a personal GitHub account and continuing verified educator status. Teachers are not eligible for Student Developer Pack partner offers; third-party Toolbox resources retain separate accounts and terms.",
+      "value": "The benefit uses a personal GitHub account and continuing verified teacher status. The Toolbox itself is public; verification matters only for linked Education benefits such as Copilot Pro and the invitation-only teacher forum.",
+      "evidence": {
+        "url": "https://github.com/education/teachers/toolbox",
+        "checked": "2026-11-28",
+        "quote": "Verification only matters when a linked item itself is an Education benefit (for example Copilot Pro or the invitation-only teacher forum)."
+      },
+      "reason": "The Toolbox page it cites no longer says teachers are excluded from Student Developer Pack partner offers, and no page read today says so; the fact now carries only what the page states."
+    },
+    {
+      "op": "verify",
+      "id": "github-education-for-teachers",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.github.com/en/education/about-github-education/github-education-for-teachers/about-github-education-for-teachers",
+        "https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher",
+        "https://github.com/education/teachers",
+        "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers",
+        "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+      ],
+      "quotes": [
+        {
+          "url": "https://docs.github.com/en/education/about-github-education/github-education-for-teachers/about-github-education-for-teachers",
+          "quote": "A free subscription for GitHub Copilot Pro is available to verified teachers with GitHub Education."
+        },
+        {
+          "url": "https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher",
+          "quote": "Have a verifiable school-issued email address."
+        },
+        {
+          "url": "https://github.com/education/teachers",
+          "quote": "Please apply by submitting proof of academic employment, such as a faculty ID or employment verification letter, using your institutional email address through our GitHub Education for Teachers portal."
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers",
+          "quote": "GitHub reevaluates your eligibility every month."
+        },
+        {
+          "url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+          "quote": "Effective date: April 27, 2026"
+        }
+      ]
+    }
+  ]
+}

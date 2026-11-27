@@ -1,13 +1,14 @@
 ---
 title: Mistral (La Plateforme)
 sidebar_position: 3
-description: "A European model API with a free tier for text and code model access."
+description: "A European model API, paid per token from prepaid credits. Free mode lets new accounts try Vibe and Studio, but API keys need billing and pay-as-you-go."
 level: intermediate
 language: English (prompts work in many languages)
-cost: free-tier
-access: "Sign in at console.mistral.ai and create an API key — a free tier is the default. Usage and rate limits apply; a paid pay-as-you-go plan unlocks higher limits."
+cost: paid
+cost_source: "https://docs.mistral.ai/admin/billing-usage/usage-limits"
+access: "Sign in at console.mistral.ai. Free mode, the default for new accounts, includes a monthly budget for trying Vibe and Studio but no API access; creating API keys and calling the API need billing activation, pay-as-you-go and prepaid credits."
 source: "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key"
-tags: [intermediate, free-tier, credits, tools, ai-free-tier, reading, by-product-company]
+tags: [intermediate, paid, credits, tools, ai-free-tier, reading, by-product-company]
 maturity: established
 format: reading
 made_by: product-company

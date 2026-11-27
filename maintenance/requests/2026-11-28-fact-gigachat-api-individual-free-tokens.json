@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-gigachat-api-individual-free-tokens",
+  "title": "GigaChat API for individuals: 365M free tokens unchanged; paid token packages no longer sold",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The individual tariffs page (updated 24 November 2026), read today, still gives individuals 365,000,000 free text-generation tokens in freemium mode (250M Lite, 40M Pro, 25M Max, 50M GigaChat-3-Ultra, each valid 12 months) in a single thread. It now says new packages cannot be bought after 1 November 2026, existing packages run until they expire or run out, and work with GigaChat models is available on the cloud.ru platform, so the commitment fact's \"larger volumes require paid token packages\" is out of date. The quickstart (updated 19 November 2026) still has you register in the personal cabinet, create a GigaChat API project, use the freemium models and install the НУЦ Минцифры certificates. (The month word in the tariff sentence contains a stray NUL character in the page source, so the quote omits it with an ellipsis.)",
+  "tasks": ["stale-evidence:gigachat-api-individual-free-tokens"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "gigachat-api-individual-free-tokens",
+      "kind": "commitment",
+      "expect": "Free generation runs in a single thread and the allowance refreshes once every 12 months; larger volumes require paid token packages, priced from 1 February 2026.",
+      "value": "Free generation runs in a single thread and each allowance is valid for 12 months. Individuals cannot buy new token packages after 1 November 2026 (existing ones run until they expire); paid GigaChat models are offered on the cloud.ru platform.",
+      "evidence": {
+        "url": "https://developers.sber.ru/docs/ru/gigachat/tariffs/individual-tariffs",
+        "checked": "2026-11-28",
+        "quote": "Покупка новых пакетов после 1 … 2026 года недоступна."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "gigachat-api-individual-free-tokens",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://developers.sber.ru/docs/ru/gigachat/tariffs/individual-tariffs",
+        "https://developers.sber.ru/docs/ru/gigachat/individuals-quickstart"
+      ],
+      "quotes": [
+        {"url": "https://developers.sber.ru/docs/ru/gigachat/tariffs/individual-tariffs", "quote": "В рамках Freemium-режима пользователи получают 365 000 000 бесплатных токенов для генерации текста"},
+        {"url": "https://developers.sber.ru/docs/ru/gigachat/individuals-quickstart", "quote": "Для работы с GigaChat API установите сертификаты НУЦ Минцифры."}
+      ]
+    }
+  ]
+}

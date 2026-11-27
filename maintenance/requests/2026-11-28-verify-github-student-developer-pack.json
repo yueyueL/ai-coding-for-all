@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-github-student-developer-pack",
+  "title": "GitHub Student Developer Pack: re-verified on the pack page; Copilot Student still listed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://education.github.com/pack (the page's source) on 2026-11-28. It still lists \"Free GitHub Pro while you are a student\", \"Free Pro level access to Codespaces to use anywhere in your account\", partner offers, and \"GitHub Copilot Student is available to verified students. The plan includes unlimited code completions and an allowance of GitHub AI Credits, plus limited chat and agent usage with models available through auto model selection only.\" The access sentence's dated clause about Copilot Student is re-dated to today through update (the access front-matter field is page prose, and its \"(re-checked 2026-08-27)\" is the newest dated claim, which would otherwise make last_checked newer than the page's claims); nothing else in it changes. Also re-read the same day, not cited in the front matter: GitHub's \"Apply to GitHub Education as a student\" still requires enrollment in a degree- or diploma-granting program, proof of current status (school ID with current enrollment date, class schedule, transcript or enrollment letter), a personal account and age 13 or older, and it now notes that applicants from schools whose students recently verified by academic email must also use one. The education overview still gives verified students Copilot and up to 180 Codespaces core hours a month. For a person: the body's \"(re-checked 2026-08-27)\" and \"(checked 2026-08-04)\" sentences keep their older dates.",
+  "tasks": ["stale-evidence:github-student-developer-pack"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "github-student-developer-pack",
+      "set": {
+        "access": "Verify your student status with GitHub Education using an academic email address or documents that prove current enrollment (school ID with an enrollment date, class schedule, transcript, or an enrollment verification letter). You must be at least 13 and enrolled in a degree- or diploma-granting program. Verification is free. The pack page currently lists GitHub Copilot Student as available to verified students (re-checked 2026-11-28); education approval and Copilot plan activation remain separate steps."
+      },
+      "expect": {
+        "access": "Verify your student status with GitHub Education using an academic email address or documents that prove current enrollment (school ID with an enrollment date, class schedule, transcript, or an enrollment verification letter). You must be at least 13 and enrolled in a degree- or diploma-granting program. Verification is free. The pack page currently lists GitHub Copilot Student as available to verified students (re-checked 2026-08-27); education approval and Copilot plan activation remain separate steps."
+      },
+      "evidence": {
+        "url": "https://education.github.com/pack",
+        "checked": "2026-11-28",
+        "quote": "GitHub Copilot Student is available to verified students. The plan includes unlimited code completions and an allowance of GitHub AI Credits, plus limited chat and agent usage with models available through auto model selection only."
+      },
+      "reason": "Re-dates the access sentence's Copilot Student check, re-read on the pack page today; the sentence is otherwise unchanged."
+    },
+    {
+      "op": "verify",
+      "id": "github-student-developer-pack",
+      "checked": "2026-11-28",
+      "urls": ["https://education.github.com/pack"],
+      "quotes": [
+        {"url": "https://education.github.com/pack", "quote": "Free GitHub Pro while you are a student."}
+      ]
+    }
+  ]
+}

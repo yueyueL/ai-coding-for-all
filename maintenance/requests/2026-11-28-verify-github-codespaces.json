@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-github-codespaces",
+  "title": "GitHub Codespaces: free personal allowance and hard stop without a payment method, unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The Codespaces billing page, read today, still gives GitHub Free personal accounts 15 GB-month of storage and 120 hours of compute a month (GitHub Pro: 20 GB-month and 180 hours), now shown with an included-usage multiplier equal to the core count (2 for a 2-core machine), so the page's 120 core-hours, about 60 hours on two cores, still holds. It still says \"If your account does not have a valid payment method on file, usage is blocked once you use up your quota\", that included hours reset each billing cycle, and that organization and enterprise plans include no free quota. The terms of service still bar use in violation of export control or sanctions laws.",
+  "tasks": ["stale-evidence:github-codespaces"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "github-codespaces",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
+        "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
+      ],
+      "quotes": [
+        {"url": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces", "quote": "If your account does not have a valid payment method on file, usage is blocked once you use up your quota."},
+        {"url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service", "quote": "You may not use GitHub in violation of export control or sanctions laws of the United States or any other applicable jurisdiction."}
+      ]
+    }
+  ]
+}

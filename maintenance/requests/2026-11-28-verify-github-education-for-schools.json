@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-github-education-for-schools",
+  "title": "GitHub Campus Program for schools: re-verified on its docs, schools page and agreement",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the four pages the row cites on 2026-11-28. The Campus Program docs still offer GitHub Enterprise Cloud and Server free of charge to teaching-focused institutions that grant degrees, diplomas or certificates, with 50,000 Actions minutes and 50 GB Packages storage; the licence is free for one year and renews annually while the school operates within the agreement; it must be offered to all technical and academic departments, the school's logo is shared as a partner, and an employee with authority for the whole school signs. The schools page still excludes Enterprise Support, Advanced Security, Enterprise Managed Users and Copilot Business from the free self-serve solution, asks for a designated administrator, and says the agreement is signed by the CIO or CTO. The Educational Use Agreement still limits use to non-commercial academic use and forbids reselling or charging Qualified Users. The privacy statement link still answers (effective April 27, 2026).",
+  "tasks": ["stale-evidence:github-education-for-schools"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "github-education-for-schools",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.github.com/en/education/about-github-education/use-github-at-your-educational-institution/about-github-campus-program",
+        "https://github.com/education/schools",
+        "https://docs.github.com/en/site-policy/github-terms/github-educational-use-agreement",
+        "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+      ],
+      "quotes": [
+        {"url": "https://docs.github.com/en/education/about-github-education/use-github-at-your-educational-institution/about-github-campus-program", "quote": "The license is free for one year and will automatically renew annually."},
+        {"url": "https://github.com/education/schools", "quote": "Our free educational self-serve solution for schools doesn't include advanced features like Enterprise Support, Advanced Security, Enterprise Managed Users or Copilot Business."},
+        {"url": "https://docs.github.com/en/site-policy/github-terms/github-educational-use-agreement", "quote": "not to resell the GitHub Products, or to charge any service or other fee to Qualified Users in connection with their use of the GitHub Products under this Agreement"},
+        {"url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "quote": "Welcome to the GitHub Privacy Statement."}
+      ]
+    }
+  ]
+}

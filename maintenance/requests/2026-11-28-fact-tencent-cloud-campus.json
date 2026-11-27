@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-tencent-cloud-campus",
+  "title": "Tencent Cloud Campus: the training voucher is no longer listed; student-priced servers and free trials remain",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://cloud.tencent.com/act/campus on 2026-11-28. The page no longer lists the 300 yuan training-and-certification voucher or free certification exams that the benefit and commitment facts named (\"300\" appears only as \"300G\" of traffic). Still listed: student-priced lightweight servers (2核2G and 2核4G, 3, 6 or 12 months) or a CVM server, one per verified student (\"限购1台，完成学生认证可获在本页面优惠购买的资格\"); TDSQL-C MySQL databases (1, 6 or 12 months); a new student-priced Tencent Cloud BI personal edition; up to 6 months of free 云开发 after student verification; a monthly free calling quota for AI products (image tagging, face detection, OCR); and an online course center. Prices load dynamically (shown as \"- 元\"), so no amount is recorded. The benefit and commitment facts now say what the page says; eligibility and region still hold.",
+  "tasks": ["stale-evidence:tencent-cloud-campus"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "tencent-cloud-campus",
+      "kind": "benefit",
+      "expect": "A 300 yuan voucher for training and certification plus free access to cloud practitioner courses and certification exams; up to 6 months free cloud development after verification; and a monthly free calling quota for image tagging, face detection and OCR.",
+      "value": "After student verification: up to 6 months of free 云开发 (cloud development, personal edition), a monthly free calling quota for image tagging, face detection and OCR, and an online course center with cloud courses.",
+      "evidence": {
+        "url": "https://cloud.tencent.com/act/campus",
+        "checked": "2026-11-28",
+        "quote": "限购一台，完成学生认证可获得在本页面最长免费体验6个月 云开发 的资格"
+      },
+      "reason": "The campus page no longer lists the 300 yuan training voucher or free certification exams."
+    },
+    {
+      "op": "fact",
+      "id": "tencent-cloud-campus",
+      "kind": "commitment",
+      "expect": "The lightweight and CVM servers and the TDSQL-C MySQL database are sold at student rates for 3-month, 6-month or 1-year terms — you pay for these. Only the voucher, the cloud-development trial and the AI quotas are at no cost.",
+      "value": "Lightweight and CVM servers, TDSQL-C MySQL databases and Tencent Cloud BI are sold at student rates for fixed terms (3, 6 or 12 months for lightweight servers); you pay for these. Only the cloud-development trial and the AI quotas cost nothing.",
+      "evidence": {
+        "url": "https://cloud.tencent.com/act/campus",
+        "checked": "2026-11-28",
+        "quote": "轻量应用服务器2核2G 北京/上海/广州 带宽 / 流量 4M/每月 300G 系统盘 SSD 40G 时长 3月 6月 1年"
+      },
+      "reason": "The voucher is gone, a BI offer was added and the database terms are now 1, 6 or 12 months."
+    },
+    {
+      "op": "verify",
+      "id": "tencent-cloud-campus",
+      "checked": "2026-11-28",
+      "urls": ["https://cloud.tencent.com/act/campus"],
+      "quotes": [
+        {"url": "https://cloud.tencent.com/act/campus", "quote": "限购1台，完成学生认证可获在本页面优惠购买的资格"}
+      ]
+    }
+  ]
+}

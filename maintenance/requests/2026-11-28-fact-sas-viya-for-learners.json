@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-sas-viya-for-learners",
+  "title": "SAS Viya for Learners: still free with a university email; benefit now names SAS, Python and R",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The product page, read today, still offers \"free access to SAS Viya for students and educators\", still says \"To access this product, please sign in with your university email\" and \"For academic, noncommercial use only\", and its educator and student access links still carry the activation codes FASVFLVL and FASVFLVLST. It now describes the platform as supporting \"data preparation, visualization, statistical analysis, machine learning and model development, with options to work in SAS, Python and R\", with badges and certification opportunities, so the benefit fact is reworded to match.",
+  "tasks": ["stale-evidence:sas-viya-for-learners"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "sas-viya-for-learners",
+      "kind": "benefit",
+      "expect": "Cloud-based environment covering the analytics life cycle: data preparation, interactive visualization, predictive and descriptive modeling, and governed model deployment. Badges and a route to SAS certifications are included.",
+      "value": "Cloud-based data and AI platform covering data preparation, visualization, statistical analysis, machine learning and model development, working in SAS, Python or R. Badges and certification opportunities are included.",
+      "evidence": {
+        "url": "https://www.sas.com/en_us/software/viya-for-learners.html",
+        "checked": "2026-11-28",
+        "quote": "The cloud-based data and AI platform supports the analytics life cycle, including data preparation, visualization, statistical analysis, machine learning and model development, with options to work in SAS, Python and R."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "sas-viya-for-learners",
+      "checked": "2026-11-28",
+      "urls": ["https://www.sas.com/en_us/software/viya-for-learners.html"],
+      "quotes": [
+        {"url": "https://www.sas.com/en_us/software/viya-for-learners.html", "quote": "SAS Viya for Learners provides students and educators with free access to SAS Viya for academic, noncommercial use."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-lovable-for-students",
+  "title": "Lovable for Students: the discount is for university students aged 18 or older",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://lovable.dev/students on 2026-11-28. The FAQ now answers \"Who can get the student discount? University students who are 18 or older and have a student email address.\" and ends \"All students using Lovable must be 18 or older.\" The eligibility fact named no age and described accredited universities and colleges worldwide plus teachers with an academic email; it now gives the page's 18+ rule and its current teacher wording (\"Teachers welcome\", and a request form for class credits for university teachers). Still true: 50% off the Pro 100-credits plan ($25 to $12.50 a month) or $12.50 a month off other plans; valid for up to 12 months, then regular pricing, and lost for good on cancelling; only for users on the free plan; verify with the school email (personal addresses such as Gmail cannot be verified; an unrecognized school domain can request review); no card is needed to verify; no country list is published.",
+  "tasks": ["stale-evidence:lovable-for-students"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "lovable-for-students",
+      "kind": "eligibility",
+      "expect": "Currently enrolled students at accredited universities and colleges worldwide, and teachers at educational institutions using an academic email. The page also restricts it: \"This discount is only valid for users on the free plan\", so existing paying customers cannot apply it.",
+      "value": "University students who are 18 or older and have a student email address; all students using Lovable must be 18 or older. The page adds \"Teachers welcome\" and a class-credit request form for university teachers. Only users on the free plan can get the discount.",
+      "evidence": {
+        "url": "https://lovable.dev/students",
+        "checked": "2026-11-28",
+        "quote": "Who can get the student discount? University students who are 18 or older and have a student email address."
+      },
+      "reason": "The student page now sets an 18+ age rule and words eligibility as university students with a student email."
+    },
+    {
+      "op": "verify",
+      "id": "lovable-for-students",
+      "checked": "2026-11-28",
+      "urls": ["https://lovable.dev/students"],
+      "quotes": [
+        {"url": "https://lovable.dev/students", "quote": "Students receive 50% off on the Lovable Pro 100 credits monthly plan, or a discount of $12.50/month on all other plans."}
+      ]
+    }
+  ]
+}

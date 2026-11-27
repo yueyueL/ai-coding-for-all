@@ -6,7 +6,7 @@ level: intermediate
 language: English (prompts work in many languages)
 cost: paid
 cost_source: "https://docs.together.ai/docs/billing-credits"
-access: "Create an account at together.ai, buy a minimum of $5 of prepaid credit, and generate a key. Together's docs state it does not currently offer free trials and that platform access requires that minimum purchase; per-token prices are low, training on your data is opt-in, and it does not store inputs or outputs by default."
+access: "Create an account at together.ai, buy at least $15 of prepaid credit (the first purchase; later top-ups start at $5), and generate a key. Together's docs say it does not currently offer free trials and free credits do not count toward that minimum; training on your data is opt-in, and new organizations start with zero data retention."
 source: "https://together.ai"
 tags: [intermediate, paid, credits, tools, reading, by-product-company]
 maturity: established

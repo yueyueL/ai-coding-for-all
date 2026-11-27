@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-gladia-free-credits",
+  "title": "Gladia free credits: the 50€ now lasts one year and covers more hours",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://www.gladia.io/pricing on 2026-11-28. New accounts still get 50€ in free credits (\"Start with 50€ free\"), but the FAQ now says they are \"valid for one year\" and worth \"roughly 312 hours of async transcription on solaria-3, 185 hours on solaria-1, or 73 hours of real-time\" (the benefit fact said about 80 hours pre-recorded or 60 real-time, and the commitment fact gave no expiry). Both facts now say what the page says. Still true: one-time credit with no monthly reset; once used, you top up the prepaid wallet (or contact sales); the page does not say whether a card is needed at signup; no country list is published. Not in the row: Self-serve accounts are opted in to model training by default, with a free opt-out.",
+  "tasks": ["stale-evidence:gladia-free-credits"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "gladia-free-credits",
+      "kind": "benefit",
+      "expect": "The provider values the one-time credit at roughly 80 or more hours of pre-recorded transcription, or 60 or more hours of real-time transcription.",
+      "value": "New accounts get 50€ in free credits, which Gladia puts at roughly 312 hours of async transcription on Solaria-3, 185 hours on Solaria-1 or 73 hours of real-time transcription.",
+      "evidence": {
+        "url": "https://www.gladia.io/pricing",
+        "checked": "2026-11-28",
+        "quote": "New accounts get 50€ in free credits, valid for one year. That's roughly 312 hours of async transcription on solaria-3, 185 hours on solaria-1, or 73 hours of real-time."
+      },
+      "reason": "The pricing FAQ now values the 50€ credit at about 312, 185 or 73 hours."
+    },
+    {
+      "op": "fact",
+      "id": "gladia-free-credits",
+      "kind": "commitment",
+      "expect": "The credit is a one-time grant that does not reset monthly; once spent, use continues only by topping up or upgrading.",
+      "value": "The credit is a one-time grant, valid for one year, that does not reset monthly; once used, use continues only by topping up the prepaid credit wallet.",
+      "evidence": {
+        "url": "https://www.gladia.io/pricing",
+        "checked": "2026-11-28",
+        "quote": "New accounts get 50€ in free credits, valid for one year … Once used, top up to continue"
+      },
+      "reason": "The pricing FAQ now gives the free credits a one-year validity."
+    },
+    {
+      "op": "verify",
+      "id": "gladia-free-credits",
+      "checked": "2026-11-28",
+      "urls": ["https://www.gladia.io/pricing"],
+      "quotes": [
+        {"url": "https://www.gladia.io/pricing", "quote": "Simple, usage-based pricing. Start with 50€ free."}
+      ]
+    }
+  ]
+}

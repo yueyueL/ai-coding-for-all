@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-microsoft-student-ambassadors",
+  "title": "Microsoft Student Ambassadors: Azure for Students prerequisite and the program announcement re-verified",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the two readable pages the row cites on 2026-11-28. Microsoft Learn's \"What is Azure for Students?\" still requires students to affirm they are 18 or older, study full time at an accredited degree-granting two- or four-year institution, and verify through their institution's email address. The April 2026 announcement still says there is no application to join (select Get Started, complete the sign-up, do activities, hit milestones) and that onboarded Ambassadors get Microsoft 365 Copilot, Visual Studio Enterprise and $150 in monthly Azure credits. Not verified, for a person: https://mvp.microsoft.com/faq?section=student (cost, access, eligibility, application and region) and https://mvp.microsoft.com/studentambassadors/milestones (benefit, commitment, documentation link) return only a JavaScript shell to a plain fetch, so the 18+, Azure-for-Students, Microsoft-employee and country exclusions on the FAQ could not be read. The prerequisite fact's F-1 sentence is not on the Learn page (it presumably came from the FAQ).",
+  "tasks": ["stale-evidence:microsoft-student-ambassadors"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "microsoft-student-ambassadors",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/education-hub/about-azure-for-students",
+        "https://techcommunity.microsoft.com/blog/skills-hub-blog/a-new-chapter-for-the-microsoft-student-ambassadors-program-built-for-you/4508104"
+      ],
+      "quotes": [
+        {"url": "https://learn.microsoft.com/en-us/azure/education-hub/about-azure-for-students", "quote": "You must affirm that you're age 18 or older and attend an accredited, degree-granting, two-year or four-year educational institution where you're a full-time student. You must verify your academic status through your institution's email address."},
+        {"url": "https://techcommunity.microsoft.com/blog/skills-hub-blog/a-new-chapter-for-the-microsoft-student-ambassadors-program-built-for-you/4508104", "quote": "There’s no application required to join."}
+      ]
+    }
+  ]
+}

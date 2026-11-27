@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-yandex-cloud-initial-grant",
+  "title": "Yandex Cloud initial grant: still unavailable to new clients; old grant page is gone, facts re-based on current docs",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The trial-period page, read today, still says \"Currently, the trial period and introduction grant are unavailable for new clients\", and when offered the trial is one-time, for a business's first billing account paid by wire transfer, with the grant amount shown in the console and expiring when the trial ends. The usage-grant page that backed the cost, the 60-day term and the GPU/Postbox exclusions now returns 404 (as does the row's homepage, left for a person), and the billing quickstart no longer mentions a grant, a 60-day term or unavailable markets: it now sets payment by residence (RUB with Russian cards, KZT with non-Russian cards, USD with non-Russian cards elsewhere), checks cards with a small hold and warns that individual verification may decline activation. This request corrects the summary, application, commitment and region facts and the access line, sets the audience to organisations because Yandex calls the trial \"a one-time introductory offer for businesses\" paying by wire transfer, and re-dates the facts the trial-period page still supports. The cost evidence (checked 2026-09-23) still points at the 404 usage-grant page; a cost note cannot carry it on a free-tier row, so it is left for a person with the homepage.",
+  "tasks": [
+    "stale-evidence:yandex-cloud-initial-grant"
+  ],
+  "operations": [
+    {
+      "op": "update",
+      "id": "yandex-cloud-initial-grant",
+      "set": {
+        "summary": "One-time Yandex Cloud trial grant for a business's first billing account paid by wire transfer; currently unavailable to new clients."
+      },
+      "expect": {
+        "summary": "One-time 60-day first-account credit usable on Yandex Cloud services, including AI Studio APIs; amount varies by residence and payment method."
+      },
+      "evidence": {
+        "url": "https://docs.yandex.cloud/int/en/billing/concepts/trial-period.md",
+        "checked": "2026-11-28",
+        "quote": "Currently, the trial period and introduction grant are unavailable for new clients."
+      },
+      "reason": "The 60-day term and residence-based amount in the summary came from the usage-grant page, which now returns 404; the trial-period page is the current source."
+    },
+    {
+      "op": "fact",
+      "id": "yandex-cloud-initial-grant",
+      "kind": "commitment",
+      "expect": "The grant expires after 60 days; individual card grants exclude GPU clusters, Postbox, paid support plans and paid Marketplace products.",
+      "value": "When offered, unused grant stayed available after upgrading and expired automatically when the trial ended; Yandex gave no SLA during the trial and could add limits.",
+      "evidence": {
+        "url": "https://docs.yandex.cloud/int/en/billing/concepts/trial-period.md",
+        "checked": "2026-11-28",
+        "quote": "Also, the initial grant expires automatically once your trial period ends."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "yandex-cloud-initial-grant",
+      "kind": "region",
+      "expect": "Signup is unavailable in some unspecified markets, and currency and payment-method support depend on payer residence.",
+      "value": "Payers in Russia pay in RUB with Russian bank cards, in Kazakhstan in KZT with non-Russian cards, and elsewhere in USD with non-Russian cards.",
+      "evidence": {
+        "url": "https://docs.yandex.cloud/int/en/billing/quickstart/index.md",
+        "checked": "2026-11-28",
+        "quote": "Non-residents of Russia and Kazakhstan make payments in USD and can only use credit or debit cards issued by non-Russian banks."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "yandex-cloud-initial-grant",
+      "kind": "application",
+      "expect": "Create a Yandex account, organization and first billing account; individuals link a supported card, which may be verified, before the grant is credited.",
+      "value": "Create a Yandex ID and a billing account. Individuals link a Visa or MasterCard, checked with a small temporary hold, or top up manually; businesses can pay by wire transfer.",
+      "evidence": {
+        "url": "https://docs.yandex.cloud/int/en/billing/quickstart/index.md",
+        "checked": "2026-11-28",
+        "quote": "To make sure your bank card is valid, we will hold a small amount on your account."
+      }
+    },
+    {
+      "op": "update",
+      "id": "yandex-cloud-initial-grant",
+      "set": {
+        "access.audience": [
+          "organisations"
+        ]
+      },
+      "expect": {
+        "access.audience": [
+          "anyone"
+        ]
+      },
+      "evidence": {
+        "url": "https://docs.yandex.cloud/int/en/billing/concepts/trial-period.md",
+        "checked": "2026-11-28",
+        "quote": "The trial period is a one-time introductory offer for businesses."
+      },
+      "reason": "Yandex describes the trial and grant as a one-time offer for businesses paying by wire transfer, so 'anyone' is not the provider's audience."
+    },
+    {
+      "op": "update",
+      "id": "yandex-cloud-initial-grant",
+      "set": {
+        "access.region": "Payment currency and accepted cards depend on residence (RUB, KZT or USD); individuals pass a verification that may decline activation."
+      },
+      "expect": {
+        "access.region": "Signup is unavailable in some unspecified markets; a supported payment method and possible verification are required."
+      },
+      "evidence": {
+        "url": "https://docs.yandex.cloud/int/en/billing/quickstart/index.md",
+        "checked": "2026-11-28",
+        "quote": "Note that for individuals an established verification procedure applies, which may result in the account activation being declined."
+      },
+      "reason": "The billing quickstart no longer mentions unavailable markets; it sets currency and cards by residence and warns that individual verification may fail."
+    },
+    {
+      "op": "verify",
+      "id": "yandex-cloud-initial-grant",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.yandex.cloud/int/en/billing/concepts/trial-period.md",
+        "https://docs.yandex.cloud/int/en/overview/api.md"
+      ],
+      "quotes": [
+        {
+          "url": "https://docs.yandex.cloud/int/en/billing/concepts/trial-period.md",
+          "quote": "You can enable the trial period only when"
+        },
+        {
+          "url": "https://docs.yandex.cloud/int/en/overview/api.md",
+          "quote": "Yandex Cloud services offer APIs that you can use to create automated systems, plugins, and other applications for managing cloud resources."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-ocr-space-free-ocr-api",
+  "title": "OCR.space free OCR API: Engine 3 quota is now 1,000 a month, not 2,500",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The OCR API page, read today, still lists the Free plan at 25,000 requests a month with a 1 MB file limit and a 3-page PDF limit, and \"a rate limit of 500 requests per day per IP address\". Its Engine 3 quota is now \"Free plan: 1000 Engine 3 conversions in addition to the 25,000 for Engine 1/2\", so the summary's 2,500 is out of date; Engine 1 is now retired and its calls go to Engine 2. The free-key form still says \"All information except the email is optional\" and asks for no card.",
+  "tasks": ["stale-evidence:ocr-space-free-ocr-api"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "ocr-space-free-ocr-api",
+      "set": {"summary": "Hosted OCR API whose free key covers 25,000 requests a month plus 1,000 Engine 3 conversions, with a 1 MB file limit."},
+      "expect": {"summary": "Hosted OCR API whose free key covers 25,000 requests a month on Engine 1/2 plus 2,500 on Engine 3."},
+      "reason": "The OCR API page now gives the Free plan 1,000 Engine 3 conversions a month on top of the 25,000 requests."
+    },
+    {
+      "op": "fact",
+      "id": "ocr-space-free-ocr-api",
+      "kind": "benefit",
+      "expect": "The Free plan is documented at 25,000 requests per month with a 1 MB maximum file size.",
+      "value": "The Free plan is documented at 25,000 requests per month with a 1 MB file size limit and a 3-page PDF limit, plus 1,000 Engine 3 conversions a month.",
+      "evidence": {
+        "url": "https://ocr.space/OCRAPI",
+        "checked": "2026-11-28",
+        "quote": "Free plan: 1000 Engine 3 conversions in addition to the 25,000 for Engine 1/2"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "ocr-space-free-ocr-api",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://ocr.space/OCRAPI",
+        "https://ocr.space/ocrapi/freekey"
+      ],
+      "quotes": [
+        {"url": "https://ocr.space/OCRAPI", "quote": "The free OCR API plan has a rate limit of 500 requests per day per IP address to prevent accidental spamming."},
+        {"url": "https://ocr.space/ocrapi/freekey", "quote": "All information except the email is optional."}
+      ]
+    }
+  ]
+}

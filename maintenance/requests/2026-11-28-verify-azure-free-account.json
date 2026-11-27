@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-azure-free-account",
+  "title": "Azure free account: still $200 for 30 days, 12-month and always-free amounts, card and phone required",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The Azure account page, read today, still offers a \"$200 credit to use on Azure services within 30 days\", free monthly amounts of 20+ services for 12 months (new Azure customers only) and 65+ always-free services, says to move to pay-as-you-go to continue beyond 30 days or after the credit is used, and still asks for \"a phone number, a credit card or a debit card (non-prepaid), and a Microsoft account or a GitHub account\". It still lists 140 countries and regions and excludes US Government, Azure China and Azure Germany sovereign clouds. The offer terms still limit it to one free account per eligible customer and exclude Marketplace, support plans and separately licensed products; the spending-limit and avoid-charges pages still describe the default USD 200 spending limit, the 30-day expiry and non-rollover of monthly amounts. The free-services and community pages linked from the row still answer.",
+  "tasks": ["stale-evidence:azure-free-account"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "azure-free-account",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
+        "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0044p/",
+        "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/spending-limit",
+        "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/avoid-charges-free-account",
+        "https://azure.microsoft.com/en-us/pricing/free-services/",
+        "https://azure.microsoft.com/en-us/support/community/"
+      ],
+      "quotes": [
+        {"url": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account", "quote": "All you need is a phone number, a credit card or a debit card (non-prepaid), and a Microsoft account or a GitHub account."},
+        {"url": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0044p/", "quote": "This offer is limited to one Azure free account per eligible customer and cannot be combined with any other offer unless otherwise permitted by Microsoft."},
+        {"url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/spending-limit", "quote": "The spending limit in Azure prevents spending over your credit amount."},
+        {"url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/avoid-charges-free-account", "quote": "Your subscription and services are disabled when your credit runs out or expires at the end of 30 days."},
+        {"url": "https://azure.microsoft.com/en-us/pricing/free-services/", "quote": "Some are always free to all Azure customers, and some are free for 12 months to new customers only."},
+        {"url": "https://azure.microsoft.com/en-us/support/community/", "quote": "Join a global community of developers and IT professionals."}
+      ]
+    }
+  ]
+}

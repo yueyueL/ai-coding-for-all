@@ -18,7 +18,7 @@ access_status: open
 access_account: free
 access_audience: [anyone]
 access_account_source: "https://platform.claude.com/docs/en/about-claude/pricing"
-last_checked: "2026-08-10"
+last_checked: "2026-11-28"
 ---
 
 The Anthropic API provides managed access to Claude models and Claude Managed

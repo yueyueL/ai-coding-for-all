@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-chatgpt-for-teachers",
+  "title": "ChatGPT for Teachers: re-verified on its plan page and OpenAI's privacy policy",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://chatgpt.com/plans/k12-teachers/ and the privacy link https://openai.com/policies/privacy-policy/ on 2026-11-28. The plan page still says \"Free for U.S. K–12 educators through June 2028\", that pricing may change afterwards with advance notice, that the plan is not for students, that educators verify through SheerID and then create a workspace or invite colleagues in their district, and that districts can claim their domain with role-based access and SAML SSO. The privacy policy link still answers (Updated: July 30, 2026). The lifecycle note's June 2027 remark is about OpenAI's general pricing FAQ, which this request did not re-read.",
+  "tasks": ["stale-evidence:chatgpt-for-teachers"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "chatgpt-for-teachers",
+      "checked": "2026-11-28",
+      "urls": ["https://chatgpt.com/plans/k12-teachers/", "https://openai.com/policies/privacy-policy/"],
+      "quotes": [
+        {"url": "https://chatgpt.com/plans/k12-teachers/", "quote": "Free for U.S. K–12 educators through June 2028."},
+        {"url": "https://openai.com/policies/privacy-policy/", "quote": "This Privacy Policy describes our practices with respect to personal data that we collect from or about you, and how we use it when you use our website, applications, and services"}
+      ]
+    }
+  ]
+}

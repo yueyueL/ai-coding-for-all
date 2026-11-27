@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-blablador-fzj",
+  "title": "Blablador: the API guide now lists per-model request limits for users outside FZJ",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:blablador-fzj"
+  ],
+  "rationale": "Re-read the Blablador API access guide on 2026-11-28. It now publishes the request limits in force per model and user category (\"last verified November 2026\"): users not from FZJ (\"external\") get, for example, 60 requests per 60 s on alias-fast and 40 per 60 s on alias-code, with 429 responses and growing blocks for violations. The commitment fact said the guide publishes no quota, so it is corrected; it still states no price, so cost stays unknown. Everything else still holds: registration on Helmholtz Codebase with any EduGAIN account (such as a university account), a Personal Access Token as the API key (a legacy token with the read_user scope, or now also a fine-grained token), keys valid for at most a year, the OpenAI-compatible API at https://api.blablador.fz-juelich.de/v1/, the aliases alias-code, alias-fast, alias-large, alias-huge and alias-embeddings, and the user classes (external: users not from FZJ; internal: all users from FZJ; elevated) without an explicit open-to-all rule.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "blablador-fzj",
+      "kind": "commitment",
+      "expect": "Keys expire after at most a year and must be recreated. The checked guide publishes no price, quota or availability guarantee, so cost is unverified.",
+      "value": "Keys expire after at most a year and must be recreated. The guide lists per-model request limits (users outside FZJ get, for example, 60 requests a minute on alias-fast and 40 on alias-code) but no price or availability guarantee, so cost is unverified.",
+      "evidence": {
+        "url": "https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/",
+        "checked": "2026-11-28",
+        "quote": "The limits in force are listed below, in requests / window."
+      },
+      "reason": "The guide now publishes request limits per model and user category, so 'no quota' is no longer true."
+    },
+    {
+      "op": "verify",
+      "id": "blablador-fzj",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/"
+      ],
+      "quotes": [
+        {
+          "url": "https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/",
+          "quote": "If you don't have a GitLab account yet, go to Helmholtz Codebase's website and register for a new account. You can log in with any EduGAIN account, such as your university account."
+        }
+      ]
+    }
+  ]
+}

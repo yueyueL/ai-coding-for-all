@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-baidu-qianfan-new-user-model-quota",
+  "title": "Baidu Qianfan new-user quota: still one million tokens on 17 models for three months",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The new-user quota page (updated 2026-11-11), read today, still grants on first activation 1,000,000 (100万) tokens with a 3-month validity on each of the same 17 models, including Qwen3-Coder-30B-A3B-Instruct and Qwen3-Coder-480B-A35B-Instruct, and still says the quota offsets only preset-model online inference, not batch inference. The quickstart still requires registering a Baidu AI Cloud account and completing real-name authentication, and the English privacy terms still require a mobile phone number in the People's Republic of China and real-name details for relevant services.",
+  "tasks": ["stale-evidence:baidu-qianfan-new-user-model-quota"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "baidu-qianfan-new-user-model-quota",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg",
+        "https://cloud.baidu.com/doc/Agreements/s/Pjwvy27gm-en",
+        "https://cloud.baidu.com/doc/qianfan/s/1mh4su5jg"
+      ],
+      "quotes": [
+        {"url": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg", "quote": "新用户免费额度仅支持抵扣预置模型服务在线推理（调用）消耗的Tokens，不支持抵扣批量推理（调用）消耗的Tokens。"},
+        {"url": "https://cloud.baidu.com/doc/Agreements/s/Pjwvy27gm-en", "quote": "When registering or logging into a Baidu AI Cloud account or Baidu Universal Account, you need to provide us with your mobile phone number in the People's Republic of China."},
+        {"url": "https://cloud.baidu.com/doc/qianfan/s/1mh4su5jg", "quote": "要使用千帆ModelBuilder，首先需要注册成为百度智能云用户，并完成实名认证。"}
+      ]
+    }
+  ]
+}

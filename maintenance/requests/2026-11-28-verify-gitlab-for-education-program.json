@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-gitlab-for-education-program",
+  "title": "GitLab for Education: one-year Ultimate licences and 50,000 compute minutes, unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The join page, read today, still offers complimentary GitLab Ultimate licences with unlimited seats, a one-year duration with annual renewal and 50,000 compute minutes a month; still requires an accredited, nonprofit, credential-granting institution and a full-time faculty or staff applicant (no licences to students); still renews through the Customer Portal with Proxi.id employment verification; and still says GitLab, Inc. does not issue licences in China and that institutions enrolling under-13s may only use self-managed licences. The handbook still lists the same benefits, the Education agreement still limits use to instructional use and non-commercial academic research, the community-programs docs still describe Ultimate plus 50,000 minutes for instructional or non-commercial research use (and say community subscriptions get no included GitLab Credits), and the privacy statement still answers.",
+  "tasks": ["stale-evidence:gitlab-for-education-program"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "gitlab-for-education-program",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://about.gitlab.com/solutions/education/join/",
+        "https://handbook.gitlab.com/handbook/marketing/developer-relations/programs/education-program/",
+        "https://handbook.gitlab.com/handbook/legal/education-agreement/",
+        "https://docs.gitlab.com/subscriptions/community_programs/",
+        "https://about.gitlab.com/privacy/"
+      ],
+      "quotes": [
+        {"url": "https://about.gitlab.com/solutions/education/join/", "quote": "GitLab, Inc. does not issue licenses to institutions in China."},
+        {"url": "https://handbook.gitlab.com/handbook/marketing/developer-relations/programs/education-program/", "quote": "Unlimited seats of GitLab Ultimate (GitLab.com SaaS or self-managed) 1 year duration with annual renewal 50,000 compute minutes per month"},
+        {"url": "https://handbook.gitlab.com/handbook/legal/education-agreement/", "quote": "Member is not obligated to pay for use of the Software under the GitLab for Education Program."},
+        {"url": "https://docs.gitlab.com/subscriptions/community_programs/", "quote": "For qualifying non-profit educational institutions, the GitLab for Education Program provides GitLab Ultimate, plus 50,000 compute minutes per month."},
+        {"url": "https://about.gitlab.com/privacy/", "quote": "The privacy practices and standards detailed in this Privacy Statement apply to all data subjects globally, unless specifically noted otherwise."}
+      ]
+    }
+  ]
+}

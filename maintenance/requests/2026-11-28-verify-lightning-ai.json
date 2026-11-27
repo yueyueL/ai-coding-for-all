@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-lightning-ai",
+  "title": "Lightning AI: re-verified on its pricing page and platform docs",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the five pages the row cites on 2026-11-28. The pricing page still offers up to 50 free GPU hours (\"50*\", prices vary), \"Free hours plus up to 30 credits to start\" on the Free plan, one free active CPU Studio, a 4-hour session limit on A100, H100 and H200 for Free, and \"Start free. No credit card.\" The getting-started guide still says a work or university email verifies instantly and generic addresses may take longer. The students guide still gives every user one CPU Studio that is free for its first 4 hours and then billed until restarted, under the heading \"Why only 80 free hours?\". The billing FAQ still says free credits are promotional, non-transferable and do not accumulate, credits bill per second for machines not marked Free, and storage past the first 10 GB is billed. The documentation link still answers.",
+  "tasks": ["stale-evidence:lightning-ai"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "lightning-ai",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://lightning.ai/pricing",
+        "https://lightning.ai/docs/platform/overview/getting-started.md",
+        "https://lightning.ai/docs/platform/overview/setups/personal-use/students.md",
+        "https://lightning.ai/docs/platform/overview/faq/billing.md",
+        "https://lightning.ai/docs"
+      ],
+      "quotes": [
+        {"url": "https://lightning.ai/pricing", "quote": "Free hours plus up to 30 credits to start."},
+        {"url": "https://lightning.ai/docs/platform/overview/getting-started.md", "quote": "Tip: use your work or university email for instant verification. Generic email addresses may take longer to verify."},
+        {"url": "https://lightning.ai/docs/platform/overview/setups/personal-use/students.md", "quote": "The Studio will be free for the first 4 hours and then switch to billed. Restart the Studio to continue coding for free."},
+        {"url": "https://lightning.ai/docs/platform/overview/faq/billing.md", "quote": "Free credits are promotional, non-transferable, and do not accumulate."},
+        {"url": "https://lightning.ai/docs", "quote": "Develop, train and deploy on Lightning AI"}
+      ]
+    }
+  ]
+}

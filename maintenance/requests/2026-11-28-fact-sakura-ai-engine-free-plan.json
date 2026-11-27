@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-sakura-ai-engine-free-plan",
+  "title": "Sakura AI Engine: the Anthropic-compatible API now covers most models",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the product page and the setup manual on 2026-11-28. The product page now offers three OpenAI- and Anthropic-compatible APIs, and says of the Anthropic-compatible Messages API: \"Messages APIに対応した「Claude Code」などのツールから、「さくらのAI Engine」を直接利用できます。 ※ 一部のモデルを除きます。\" The benefit fact said only one preview model had an Anthropic-compatible API, so it now says what the page says. Still true: two plans (基盤モデル無償プラン and 従量課金プラン) whose free allowance resets monthly; free requests of gpt-oss-120b 3,000, multilingual-e5-large 10,000, whisper-large-v3-turbo 50 and VOICEVOX 50 a month; rate control after the free allowance on the free plan; a cap on free-plan sign-ups; a phone-verified member ID and a Sakura Cloud project with a registered credit card; processing entirely in Japan with zero data retention. The manual (updated 2026-11-11) now also says phone verification is mandatory and payment is by credit card only.",
+  "tasks": ["stale-evidence:sakura-ai-engine-free-plan"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "sakura-ai-engine-free-plan",
+      "kind": "benefit",
+      "expect": "さくらのAI Engine has a 基盤モデル無償プラン and a 従量課金プラン; both reset the free allowance monthly. Free requests differ per model: gpt-oss-120b 3,000/month, multilingual-e5-large 10,000/month, whisper-large-v3-turbo and VOICEVOX 50/month. One preview model has an Anthropic-compatible API.",
+      "value": "The 基盤モデル無償プラン and 従量課金プラン both reset their free allowance monthly. Free requests per model: gpt-oss-120b 3,000/month, multilingual-e5-large 10,000/month, whisper-large-v3-turbo and VOICEVOX 50/month. APIs are OpenAI- and Anthropic-compatible (the latter not for every model).",
+      "evidence": {
+        "url": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
+        "checked": "2026-11-28",
+        "quote": "Messages APIに対応した「Claude Code」などのツールから、「さくらのAI Engine」を直接利用できます。 ※ 一部のモデルを除きます。"
+      },
+      "reason": "The product page now offers an Anthropic-compatible Messages API for all but some models, not one preview model."
+    },
+    {
+      "op": "verify",
+      "id": "sakura-ai-engine-free-plan",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
+        "https://manual.sakura.ad.jp/cloud/ai-engine/02-howto.html"
+      ],
+      "quotes": [
+        {"url": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/", "quote": "「さくらのAI Engine」は「基盤モデル無償プラン」と「従量課金プラン」の2つで構成されています。 いずれのプランも翌月に無料枠が自動でリセットされます。"},
+        {"url": "https://manual.sakura.ad.jp/cloud/ai-engine/02-howto.html", "quote": "さくらのAI Engineのご利用にはクレジットカードによるお支払いのみとなりますため、クレジットカードの登録が必要です。"}
+      ]
+    }
+  ]
+}

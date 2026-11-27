@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-manning-academic-evaluation-copies",
+  "title": "Manning academic evaluation copies: policy unchanged; the request steps ask for any reachable email",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:manning-academic-evaluation-copies"
+  ],
+  "rationale": "Re-read Manning's academic page on 2026-11-28. The policy is unchanged: \"Educators in North America may request for academic evaluation up to two titles per course, per semester, at no charge\", as downloadable eBooks under Manning's eBook License, with two complimentary desk copies after formal adoption, all subject to the academic sales manager's approval, and 2-4 business days for processing. The request steps say to create an account \"using an email address you can access\" and to include a staff or department URL for verification; they do not ask for an institutional email, so the application fact is reworded to match the page.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "manning-academic-evaluation-copies",
+      "kind": "application",
+      "expect": "Create an account and submit the evaluation form with course details, institutional email and a verifiable staff or department page; review normally takes two to four business days.",
+      "value": "Create a Manning account with an email address you can access, then submit the Evaluation Copy Request Form with a staff or department URL for verification; processing takes two to four business days.",
+      "evidence": {
+        "url": "https://www.manning.com/academic",
+        "checked": "2026-11-28",
+        "quote": "Please fill out and submit an Evaluation Copy Request Form and include a staff or department URL for verification."
+      },
+      "reason": "The page asks for an account email you can access and a staff or department URL, not an institutional email."
+    },
+    {
+      "op": "verify",
+      "id": "manning-academic-evaluation-copies",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.manning.com/academic"
+      ],
+      "quotes": [
+        {
+          "url": "https://www.manning.com/academic",
+          "quote": "Educators in North America may request for academic evaluation up to two titles per course, per semester, at no charge."
+        }
+      ]
+    }
+  ]
+}

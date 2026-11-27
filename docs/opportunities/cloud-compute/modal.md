@@ -20,7 +20,7 @@ access_status: open
 access_account: free
 access_audience: [anyone]
 access_account_source: "https://modal.com/docs/guide/billing"
-last_checked: "2026-08-10"
+last_checked: "2026-11-28"
 ---
 
 Modal is a hosted serverless compute platform. You write Python, declare the
