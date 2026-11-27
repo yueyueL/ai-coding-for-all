@@ -331,8 +331,17 @@ function placeWords(region) {
     .replace(/\b(Latin|South|Central) America\b/g, '$1-Americas');
 }
 // A clause: a sentence, or the part after a semicolon, a colon or "but" — a
-// dot after a capital ("U.S.") is not a break.
-const CLAUSE_BREAK = /(?<![A-Z])\.(?=\s|$)|[;:](?=\s|$)|\s\bbut\b\s/;
+// dot after a capital ("U.S.") is not a break. Each break is marked, then the
+// text is split at the marks: a dot keeps the character before it, which a
+// lookbehind would have read instead, and this file reaches the browser,
+// where Safari before 16.4 refuses a whole file that holds one
+// (plugins/lib/day-words.js keeps the same rule).
+function clauses(region) {
+  return region
+    .replace(/(^|[^A-Z])\.(?=\s|$)/g, '$1\u0000')
+    .replace(/[;:](?=\s|$)|\s\bbut\b\s/g, '\u0000')
+    .split('\u0000');
+}
 
 /**
  * Whether a clause that names the country names it as an exception: an
@@ -382,7 +391,7 @@ function countryFit(access, country) {
   const listed = access.countries ?? [];
   if (listed.length > 0) return listed.some((name) => canonicalCountry(name) === key) ? 'names' : 'other';
   const region = placeWords(typeof access.region === 'string' ? access.region : '');
-  const naming = region.split(CLAUSE_BREAK).filter((clause) => regionProseNames(clause, folded));
+  const naming = clauses(region).filter((clause) => regionProseNames(clause, folded));
   if (naming.length > 0) return naming.some((clause) => namedAsException(clause, folded)) ? 'other' : 'names';
   if (EU_LIMIT.test(region) && !WIDER_THAN_NAMED.test(region.replace(EU_LIMIT, ''))) return EU_MEMBERS.has(key) ? 'names' : 'other';
   if (openToAnyone(access) || NO_COUNTRY_LIST.test(region) || SUPPORTED_PLACES.test(region) || WIDER_THAN_NAMED.test(region)) return 'unstated';
@@ -431,7 +440,7 @@ function whereToken(access) {
   // Serbia and Armenia"; "in the Americas, Europe, Asia, Australia and New
   // Zealand"), is not those places: read the sentence.
   const places = placeWords(region);
-  if (WIDER_THAN_NAMED.test(places) || BLOC_WORDS.test(places)) return {kind: 'terms'};
+  if (WIDER_THAN_NAMED.test(places) || BLOC_WORDS.test(joinSouthAfrica(places))) return {kind: 'terms'};
   const named = COUNTRY_NAMES.filter((name) => regionProseNames(places, foldRegion(name)));
   // A place named as an exception is not where the offer applies.
   if (named.length > 0 && named.length <= 3 && !SCOPE_EXCEPTIONS.test(region)) {
@@ -440,9 +449,17 @@ function whereToken(access) {
   return {kind: 'terms'};
 }
 
-/** Continents, blocs and areas a region can name beside a country. */
+/** Continents, blocs and areas a region can name beside a country. Test it on
+ * joinSouthAfrica(text): "South Africa" and "South African" name a country. */
 const BLOC_WORDS =
-  /\b(?:EU|European Union|Europe|European|EEA|(?<!South[ -])Africa|(?<!South[ -])African(?! Republic)|Asia|Asian|Americas|Latin-Americas|South-Americas|Central-Americas|North America|Middle East|MENA|Oceania|Pacific|Caribbean|Nordic|Balkans?|Scandinavia|Australasia|Commonwealth|ASEAN|Gulf)\b/i;
+  /\b(?:EU|European Union|Europe|European|EEA|Africa|African(?! Republic)|Asia|Asian|Americas|Latin-Americas|South-Americas|Central-Americas|North America|Middle East|MENA|Oceania|Pacific|Caribbean|Nordic|Balkans?|Scandinavia|Australasia|Commonwealth|ASEAN|Gulf)\b/i;
+/** "South Africa" and "South-African" glued with "_", so BLOC_WORDS finds no
+ * word boundary before "Africa" there and nothing else in the text changes.
+ * A lookbehind in BLOC_WORDS would say this in one pattern, and Safari before
+ * 16.4 refuses a whole file that holds one (see clauses above). */
+function joinSouthAfrica(text) {
+  return text.replace(/(South)[ -](?=Africa)/gi, '$1_');
+}
 
 /** The spelling a region uses for a country we label otherwise ("Türkiye"
  * beside our "Turkey"): the record's own word. */

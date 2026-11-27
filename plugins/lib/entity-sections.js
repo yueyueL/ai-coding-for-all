@@ -239,7 +239,7 @@ function whoCanApply(item, facts) {
   // none. Not when the region says it is open to all (openToAnyone, the
   // test "No status needed" uses) or a country list already says where.
   if (region && countries.length === 0 && audience.some((value) => value !== 'anyone') && !openToAnyone({region})) {
-    words.push(region.replace(/(?<![A-Z])\.$/, ''));
+    words.push(region.replace(/(^|[^A-Z])\.$/, '$1'));
   }
   return words;
 }

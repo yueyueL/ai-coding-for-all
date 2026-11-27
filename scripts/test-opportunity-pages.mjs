@@ -75,6 +75,12 @@ for (const [region, want] of [
   ['Regions where commercial Oracle Cloud Infrastructure is available; the US$300 credit is limited to select countries', {kind: 'terms'}],
   ["South Africa's national HPC centre; free for academic and public non-commercial public-interest use.", {kind: 'named', countries: ['South Africa']}],
   ['Students enrolled in an associate or bachelor’s programme in Türkiye, with an academic supervisor.', {kind: 'named', countries: ['Türkiye']}],
+  // "Africa" is a bloc; South Africa, in any case, and the Central African
+  // Republic are countries (BLOC_WORDS, rewritten without a lookbehind for
+  // Safari before 16.4).
+  ['Universities in south africa.', {kind: 'named', countries: ['South Africa']}],
+  ['Students in the Central African Republic.', {kind: 'named', countries: ['Central African Republic']}],
+  ['Students across Africa.', {kind: 'terms'}],
 ]) assert.deepEqual(whereToken(access({region})), want, region);
 // A payment card only where the record says; silence is not "no card".
 assert.equal(cardFact(['No credit card required: verified students get $100.']), 'not-required');
@@ -138,6 +144,13 @@ for (const [region, country, want] of [
   ['Worldwide for qualifying institutions, except China, where GitLab directs applicants to JiHu.', 'India', 'unstated'],
   ['Residents of Cuba, Iran and Syria are not eligible.', 'Iran', 'other'],
   ['Schools in the United States. International students living outside the US are not eligible.', 'United States', 'names'],
+  // A clause ends at a sentence, a semicolon, a colon or "but", never at a
+  // dot after a capital (the clause split, rewritten without a lookbehind
+  // for Safari before 16.4).
+  ['Not open to people in Washington D.C. or Canada.', 'Canada', 'other'],
+  ['Open to residents of Kenya. Not available in Canada.', 'Kenya', 'names'],
+  ['Residents of Kenya may apply but residents of Canada are not eligible.', 'Kenya', 'names'],
+  ['Residents of Kenya may apply but residents of Canada are not eligible.', 'Canada', 'other'],
 ]) assert.equal(fit({region}, country), want, `${country}: ${region}`);
 
 // Kind tables: every kind named is a kind; the track tables only for shelves
