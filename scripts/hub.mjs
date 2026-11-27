@@ -5,14 +5,15 @@
 //
 //   npm run hub -- help
 //   npm run hub -- model                          the content model: records, relationships, where ids are named
-//   npm run hub -- worklist [--area verify|connect|discover] [--kind K] [--json] [--limit N]
+//   npm run hub -- worklist [--area verify|connect|discover] [--kind K] [--json] [--limit N] [--set-aside F]
 //                                                 what is worth doing next, most urgent first. Priority 1 (passed
 //                                                 and closing dates, dead links) keeps its date order; within
 //                                                 priorities 2-4 a focus task (maintenance/focus.json: the shelves
 //                                                 central to AI-assisted development, and Learning rows on coding
 //                                                 with AI) comes first, and stale evidence on a focus shelf is
-//                                                 priority 2. --json marks each task "focus"
-//   npm run hub -- brief [<task key>] [--area A] [--next N] [--json]
+//                                                 priority 2. --json marks each task "focus" and lists the tasks
+//                                                 --set-aside kept out under "setAside", apart from "skipped" (--pending)
+//   npm run hub -- brief [<task key>] [--area A] [--next N] [--json] [--set-aside F]
 //                                                 everything one task needs, for whoever picks it up
 //   npm run hub -- find <id | name | URL>         who is this, and what points at it
 //   npm run hub -- duplicates --name "…" --url …  is this already here? PRESENT / POSSIBLE / NOT_FOUND
@@ -27,6 +28,21 @@
 //                                                 use the receipt's `body`: the request is then already applied)
 //   npm run hub -- review-coverage <date> [--write] [--check]  coverage and unresolved review cases
 //   ---- daily runs: any agent or person, any scheduler, no duplicated work ----
+//   npm run hub -- pending [--days N] [--out F]   the pull requests a run must not repeat, via gh: every open one from
+//                                                 this repository, plus any opened in the last N days (default 30,
+//                                                 at most 365) whatever its state; forks left out, one entry per
+//                                                 pull request ({number, url, body, headRefName, isCrossRepository,
+//                                                 state, createdAt}). Prints the JSON, or writes it to F for
+//                                                 --pending F. If gh is missing or fails: exit 1, nothing written
+//   npm run hub -- set-aside <task key> --reason page-blocked|no-clear-answer|tool-refused|left-for-a-person|unexpected-change|other
+//                    [--note "one sentence"] [--days N] [--file F]
+//                                                 a task this run could not settle: worklist and brief
+//                                                 --set-aside F leave it out for N days (default 14, at most 90),
+//                                                 then ask it again. Setting a key aside again replaces its entry
+//   npm run hub -- set-aside --list [--json] [--file F]    every entry: active until when, or over
+//   npm run hub -- set-aside --clear <task key> [--file F] bring a task back now (exit 1 if it had no entry)
+//                                                 F defaults to maintenance/.set-aside.json, which git ignores; an
+//                                                 entry dated in the future hides nothing
 //   npm run hub -- reproduce <request.json> --base <commit> --head <commit> [--fetch] [--today YYYY-MM-DD] [--json]
 //                                                 is a pull request exactly what its request produces? Rebuilds the
 //                                                 change on <base> with <base>'s own tool (a temporary worktree,
@@ -36,11 +52,12 @@
 //                                                 not confirmed (all of them without --fetch) and every changed
 //                                                 url, homepage, links or source field. Exit 0 only when
 //                                                 reproduced with none of those; 1 otherwise; 2 a usage error
-//   Also: --pending open-prs.json (worklist, duplicates, plan, apply) skips what an open pull request
-//   from this repository already proposes (gh pr list --state open --limit 300 --json
-//   number,url,body,headRefName,isCrossRepository --jq '[.[] | select(.isCrossRepository | not)]' > open-prs.json;
-//   an entry from a fork is ignored: anyone can open one);
-//   --today YYYY-MM-DD (brief, plan, describe, apply) judges as of that day, e.g. a historical example.
+//   Also: --pending F (worklist, brief, duplicates, plan, apply) skips what a pull request from this
+//   repository already proposes: npm run hub -- pending --out F writes it (a file saved by hand with gh pr list
+//   --state open --limit 300 --json number,url,body,headRefName,isCrossRepository works too; an entry from a
+//   fork is ignored: anyone can open one);
+//   --today YYYY-MM-DD (worklist, brief, pending, set-aside, plan, describe, apply) judges as of that day,
+//   e.g. a historical example.
 //
 // A change request is JSON (maintenance/change-request.schema.json; examples
 // in maintenance/examples/; operations add, update, fact, lifecycle, connect,
@@ -48,11 +65,11 @@
 // people and organizations). maintenance/README.md is the guide. This file
 // only parses arguments and prints; the rules live in
 // scripts/lib/change-requests/, the worklist in scripts/lib/maintenance-worklist.mjs,
-// and the daily-run commands in scripts/lib/maintenance-reproduce.mjs.
+// and the daily-run commands in scripts/lib/maintenance-{memory,reproduce}.mjs.
 //
 // EXIT CODES: 0 done (or nothing to do); 1 refused or rolled back — nothing
 // was written (reproduce: not reproduced, or something needs review
-// attention); 2 a usage error.
+// attention; pending: gh is missing or failed); 2 a usage error.
 
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
@@ -66,16 +83,35 @@ import {
   describe,
   identityFindings,
   identityVerdict,
+  localToday,
   OPERATIONS,
   openWorkspace,
   pendingFromBodies,
   plan,
   withQuoteResults,
 } from './lib/change-requests/index.mjs';
-import {shelfFields, skeleton, worklist} from './lib/maintenance-worklist.mjs';
+import {TASK_KINDS, shelfFields, skeleton, worklist} from './lib/maintenance-worklist.mjs';
 import {briefFor, renderBrief} from './lib/maintenance-brief.mjs';
 import {contentModel, renderContentModel} from './lib/content-model.mjs';
 import {reviewCoverage, renderReviewCoverage} from './lib/review-coverage.mjs';
+import {
+  DEFAULT_SET_ASIDE_FILE,
+  MemoryError,
+  PENDING_DEFAULT_DAYS,
+  PENDING_MAX_DAYS,
+  SET_ASIDE_DEFAULT_DAYS,
+  SET_ASIDE_MAX_DAYS,
+  SET_ASIDE_REASONS,
+  activeSetAside,
+  addSetAside,
+  clearSetAside,
+  collectPending,
+  isOpen,
+  readSetAside,
+  setAsideUntil,
+  taskKeyProblem,
+  writeSetAside,
+} from './lib/maintenance-memory.mjs';
 import {renderReproduce, reproduce} from './lib/maintenance-reproduce.mjs';
 
 // Large JSON goes to a pipe (`worklist --json | jq`); process.exit() would cut
@@ -150,12 +186,33 @@ function fixtureFetch() {
   return async (url) => (Object.hasOwn(pages, url) ? new Response(pages[url], {status: 200}) : new Response('not found', {status: 404}));
 }
 
+/** The --pending file's entries from this repository: a fork's pull request
+ * is anyone's, and its body never decides what is skipped. */
+function pendingEntries(file) {
+  const entries = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
+  if (!Array.isArray(entries)) throw new Error(`${file} is not a list of pull requests (npm run hub -- pending --out ${file} writes one)`);
+  return entries.filter((entry) => entry && typeof entry === 'object' && entry.isCrossRepository !== true);
+}
+
+const pendingFrom = (entries) => pendingFromBodies(entries.map((entry) => ({where: entry.url ?? `#${entry.number}`, body: entry.body})));
+
 function pendingOption(args) {
   const file = option(args, '--pending');
-  if (!file) return undefined;
-  const bodies = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
-  // A fork's pull request is anyone's: its body never decides what is skipped.
-  return pendingFromBodies(bodies.filter((entry) => entry?.isCrossRepository !== true).map((entry) => ({where: entry.url ?? `#${entry.number}`, body: entry.body})));
+  return file ? pendingFrom(pendingEntries(file)) : undefined;
+}
+
+/** The --set-aside file and its entries (none when the option is not given;
+ * a file that does not exist yet has none). */
+function setAsideOption(args) {
+  const file = option(args, '--set-aside');
+  if (!file) return {file: null, entries: []};
+  try {
+    return {file, entries: readSetAside(path.resolve(file)).entries};
+  } catch (error) {
+    if (!(error instanceof MemoryError)) throw error;
+    console.error(`hub: ${error.message}`);
+    process.exit(1);
+  }
 }
 
 /** --today, checked: a date that is not YYYY-MM-DD is a usage error. */
@@ -163,6 +220,19 @@ function dayOption(args) {
   const day = option(args, '--today');
   if (day !== null && !/^\d{4}-\d{2}-\d{2}$/.test(day)) usage('--today must be YYYY-MM-DD');
   return day;
+}
+
+function wholeNumber(args, name, fallback, max) {
+  const text = option(args, name, String(fallback));
+  if (!/^\d+$/.test(text) || Number(text) < 1 || Number(text) > max) usage(`${name} must be a whole number from 1 to ${max}`);
+  return Number(text);
+}
+
+function writeAtomic(file, text) {
+  fs.mkdirSync(path.dirname(file), {recursive: true});
+  const temporary = `${file}.tmp-${process.pid}`;
+  fs.writeFileSync(temporary, text);
+  fs.renameSync(temporary, file);
 }
 
 function printPlan(planned) {
@@ -241,6 +311,84 @@ async function main(args) {
     if (result.usage) usage(result.usage);
     console.log(args.includes('--json') ? JSON.stringify(result, null, 2) : renderReproduce(result));
     return exit(result.exit);
+  }
+
+  if (command === 'pending') {
+    const days = wholeNumber(args, '--days', PENDING_DEFAULT_DAYS, PENDING_MAX_DAYS);
+    const today = dayOption(args) ?? localToday();
+    const out = option(args, '--out');
+    let found;
+    try {
+      found = collectPending({days, today, gh: (ghArgs) => spawnSync('gh', ghArgs, {cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: childEnv()})});
+    } catch (error) {
+      if (!(error instanceof MemoryError)) throw error;
+      console.error(`hub: ${error.message}${out ? ` — ${out} was not written` : ''}`);
+      return exit(1);
+    }
+    const open = found.entries.filter(isOpen).length;
+    const text = `${JSON.stringify(found.entries, null, 2)}\n`;
+    if (out) writeAtomic(path.resolve(out), text);
+    else process.stdout.write(text);
+    console.error(`hub: ${found.entries.length} pull request(s) from this repository: ${open} open, ${found.entries.length - open} opened since ${found.since} and closed or merged${found.forks ? `; ${found.forks} from forks left out` : ''}${out ? ` — saved to ${out} (pass --pending ${out})` : ''}`);
+    return exit(0);
+  }
+
+  if (command === 'set-aside') {
+    const named = option(args, '--file');
+    const file = named ? path.resolve(named) : path.join(root, DEFAULT_SET_ASIDE_FILE);
+    const shown = named ?? DEFAULT_SET_ASIDE_FILE;
+    const today = dayOption(args) ?? localToday();
+    let doc;
+    try {
+      doc = readSetAside(file);
+    } catch (error) {
+      if (!(error instanceof MemoryError)) throw error;
+      console.error(`hub: ${error.message}`);
+      return exit(1);
+    }
+    if (args.includes('--list')) {
+      const active = activeSetAside(doc.entries, today);
+      const entries = doc.entries.map((entry) => {
+        const until = setAsideUntil(entry);
+        const state = !until ? 'invalid (hides nothing)' : active.has(entry?.key) ? `active until ${until}` : entry.on > today ? 'dated in the future (hides nothing)' : `over since ${until}`;
+        return {...entry, until, state};
+      });
+      if (args.includes('--json')) console.log(JSON.stringify({file: shown, today, entries}, null, 2));
+      else {
+        console.log(`set aside (${shown}, today ${today}): ${active.size} active of ${entries.length}`);
+        for (const entry of entries) console.log(`  ${entry.key} — ${entry.reason}, ${entry.state}${entry.note ? `: ${entry.note}` : ''}`);
+      }
+      return exit(0);
+    }
+    const clear = option(args, '--clear');
+    if (clear) {
+      const {doc: next, removed} = clearSetAside(doc, clear);
+      if (!removed) {
+        console.error(`hub: ${clear} has no entry in ${shown}; nothing was written`);
+        return exit(1);
+      }
+      writeSetAside(file, next);
+      console.log(`cleared ${clear} from ${shown}: worklist and brief --set-aside ${shown} list it again`);
+      return exit(0);
+    }
+    const key = args[1] && !args[1].startsWith('--') ? args[1] : null;
+    if (!key) usage('set-aside needs a task key (npm run hub -- worklist prints them), --list or --clear <task key>');
+    const problem = taskKeyProblem(key, TASK_KINDS);
+    if (problem) usage(problem);
+    const reason = option(args, '--reason');
+    if (!SET_ASIDE_REASONS.includes(reason)) usage(`set-aside needs --reason ${SET_ASIDE_REASONS.join(' | ')}`);
+    const days = wholeNumber(args, '--days', SET_ASIDE_DEFAULT_DAYS, SET_ASIDE_MAX_DAYS);
+    let next;
+    try {
+      next = addSetAside(doc, {key, reason, note: option(args, '--note'), days, today});
+    } catch (error) {
+      if (!(error instanceof MemoryError)) throw error;
+      usage(error.message);
+    }
+    writeSetAside(file, next);
+    const entry = next.entries.find((other) => other.key === key);
+    console.log(`set aside ${key} (${reason}) until ${setAsideUntil(entry)} in ${shown}: worklist and brief --set-aside ${shown} leave it out until then`);
+    return exit(0);
   }
 
   if (command === 'duplicates') {
@@ -357,12 +505,21 @@ async function main(args) {
     if (!['all', 'verify', 'connect', 'discover'].includes(area)) usage(`unknown area '${area}' (verify, connect, discover)`);
     const kind = option(args, '--kind');
     const today = option(args, '--today') ?? undefined;
-    const result = worklist(root, {area, today, pending: pendingOption(args)});
+    const pending = pendingOption(args);
+    const aside = setAsideOption(args);
+    const result = worklist(root, {area, today, pending, setAside: aside.entries});
     if (kind) result.tasks = result.tasks.filter((task) => task.kind === kind);
     if (command === 'brief') {
       const key = args[1] && !args[1].startsWith('--') ? args[1] : null;
       const chosen = key ? result.tasks.filter((task) => task.key === key) : result.tasks.slice(0, Number(option(args, '--next', '1')) || 1);
-      if (key && !chosen.length) usage(`no open task '${key}' (npm run hub -- worklist lists them)`);
+      if (key && !chosen.length) {
+        // Say why a task the worklist knows is out, so a run does not take
+        // "no open task" for "done".
+        const held = result.setAside.find((entry) => entry.key === key);
+        if (held) usage(`task '${key}' is set aside until ${held.until} (${held.reason}) in ${aside.file}; npm run hub -- set-aside --clear ${key} --file ${aside.file} brings it back`);
+        if (pending?.tasks.has(key)) usage(`task '${key}' is already proposed in ${pending.tasks.get(key)}`);
+        usage(`no open task '${key}' (npm run hub -- worklist lists them)`);
+      }
       const ws = openWorkspace(root);
       const briefs = chosen.map((task) => briefFor(root, ws, task, {today: result.today}));
       console.log(args.includes('--json') ? JSON.stringify(briefs, null, 2) : briefs.map((brief) => renderBrief(root, brief)).join('\n\n======\n\n'));
@@ -373,7 +530,7 @@ async function main(args) {
     if (args.includes('--json')) {
       console.log(JSON.stringify(shown, null, 2));
     } else {
-      console.log(`worklist (${area}${kind ? `, ${kind}` : ''}) — ${result.tasks.length} task(s)${shown.tasks.length < result.tasks.length ? `, first ${shown.tasks.length} shown` : ''}, today ${result.today}${result.skipped ? `; ${result.skipped} already in an open proposal` : ''}`);
+      console.log(`worklist (${area}${kind ? `, ${kind}` : ''}) — ${result.tasks.length} task(s)${shown.tasks.length < result.tasks.length ? `, first ${shown.tasks.length} shown` : ''}, today ${result.today}${result.skipped ? `; ${result.skipped} already proposed in a pull request` : ''}${result.setAside.length ? `; ${result.setAside.length} set aside` : ''}`);
       for (const [name, number] of Object.entries(result.counts)) console.log(`  ${name}: ${number}`);
       for (const task of shown.tasks.slice(0, 40)) console.log(`  [${task.priority}${task.focus ? ', focus' : ''}] ${task.key} — ${task.question}`);
       if (shown.tasks.length > 40) console.log(`  … ${shown.tasks.length - 40} more (--json for all)`);

@@ -30,6 +30,7 @@ import {addDays, CHANGE_REQUEST_VERSION, evidenceBlocks, localToday, openWorkspa
 import {ASSESSMENT_FIELDS, TOOL_KINDS} from './change-requests/intake.mjs';
 import {exploreSection as readExploreSection} from './change-requests/explore-sections.mjs';
 import {compareText} from './relationship-health.mjs';
+import {activeSetAside} from './maintenance-memory.mjs';
 
 const require = createRequire(import.meta.url);
 const {accountIdentity} = require('../../plugins/lib/url-identity.js');
@@ -85,6 +86,16 @@ function liveRows(model) {
   return model.rows.filter((row) => row.state === 'live');
 }
 
+// Every kind of task the worklist raises; a task's key is `<kind>:<id>`.
+// `hub set-aside` refuses a key whose kind is not here, so a typo cannot
+// hide nothing in silence.
+export const TASK_KINDS = Object.freeze([
+  'deadline-passed', 'date-passed', 'cohort-date-is-end', 'cohort-is-deadline', 'closing-soon', 'next-round',
+  'status-unsettled', 'stale-evidence', 'person-stale', 'watch-due', 'link-gone',
+  'about-missing', 'works-missing', 'about-by-name', 'about-unnamed', 'page-unlinked',
+  'learning-gap', 'audience-gap',
+]);
+
 export const FOCUS_FILE = 'maintenance/focus.json';
 
 /**
@@ -123,9 +134,9 @@ export function focusRowIds(model, focus) {
 }
 
 /** Every task in `area` ("all" for every area), highest priority first.
- * `pending` (pendingFromBodies) keeps tasks out; `focus` defaults to
- * maintenance/focus.json. */
-export function worklist(root, {area = 'all', today = null, limit = Infinity, pending, focus = readFocus(root)} = {}) {
+ * `pending` (pendingFromBodies) and `setAside` (the set-aside file's
+ * entries) keep tasks out; `focus` defaults to maintenance/focus.json. */
+export function worklist(root, {area = 'all', today = null, limit = Infinity, pending, setAside = [], focus = readFocus(root)} = {}) {
   const model = loadHubModel(root);
   const focusShelves = new Set(focus.shelves);
   const inFocus = focusRowIds(model, focus);
@@ -342,10 +353,15 @@ export function worklist(root, {area = 'all', today = null, limit = Infinity, pe
   }
 
   const skippedKeys = pending?.tasks ?? new Map();
+  const asideKeys = activeSetAside(setAside, today);
   const keyed = tasks.map((t) => ({key: `${t.kind}:${t.id ?? t.facts?.person ?? slug(t.name)}`, ...t, focus: Boolean(t.id && inFocus.has(t.id))}));
   const seen = new Set();
   const unique = keyed.filter((t) => !seen.has(t.key) && seen.add(t.key));
-  const open = unique.filter((t) => !skippedKeys.has(t.key));
+  const unclaimed = unique.filter((t) => !skippedKeys.has(t.key));
+  // Set aside only what no pull request already holds back: each task is
+  // counted once, under the first reason it is out.
+  const aside = unclaimed.filter((t) => asideKeys.has(t.key));
+  const open = unclaimed.filter((t) => !asideKeys.has(t.key));
   // Within one priority a focus task comes first, except priority 1: a
   // deadline is a deadline whatever the shelf, and those keep their date
   // order (AGENTS.md: the worklist puts deadlines first).
@@ -357,7 +373,8 @@ export function worklist(root, {area = 'all', today = null, limit = Infinity, pe
     today,
     area,
     counts,
-    skipped: unique.length - open.length,
+    skipped: unique.length - unclaimed.length,
+    setAside: aside.map((t) => asideKeys.get(t.key)).sort((a, b) => compareText(a.key, b.key)),
     total: open.length,
     tasks: open.slice(0, limit).map(({sortKey, ...rest}) => rest),
   };
