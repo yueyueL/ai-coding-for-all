@@ -1596,9 +1596,8 @@ export default function LearningPage(): React.ReactElement {
                   What to learn next, by topic
                 </Heading>
                 <p className={styles.journeyLead}>
-                  Pick a topic, then follow it up a level. Each level names at most three entries
-                  our editors feature or suggest as a starting point: never paid for, and not a
-                  ranking.
+                  Pick a topic, then move up one level at a time. Each level shows up to three
+                  entries we feature or suggest as a starting point.
                 </p>
               </div>
             </div>

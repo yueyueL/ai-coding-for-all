@@ -210,7 +210,7 @@ when Undo is clicked:
   update the displayed count
 ```
 
-If you get it working, you proved the Stage 2 change-and-preserve habit stuck. If you get
+If you get it working, you proved the Stage 2 change-and-save habit stuck. If you get
 stuck, write down the exact line where you stopped and *then* reopen the chat.
 That sentence is worth more than a pasted solution because it names the gap.
 This is the only place on the path that asks you to add behavior with the tool

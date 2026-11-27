@@ -101,7 +101,7 @@ needing a lost weekend. The schedule is not a deadline.
 
 ## Stage 1
 
-### Start safely and establish ground truth
+### Start safely and check what AI tells you
 
 <details className="guided-stage-details" open>
 <summary>What the two steps ask and leave you with</summary>
@@ -144,7 +144,7 @@ checking record names a real source of ground truth.
 
 ## Stage 2
 
-### Change code and preserve a working version
+### Change code and keep a working version
 
 <details className="guided-stage-details">
 <summary>What the two steps ask and leave you with</summary>
@@ -195,7 +195,7 @@ proficiency; record that distinction honestly.
 
 ## Stage 3
 
-### Verify code and specify what should exist
+### Check code and plan what to build
 
 <details className="guided-stage-details">
 <summary>What the two optional steps ask and leave you with</summary>
@@ -252,7 +252,7 @@ Stage 3 (optional): list whichever of the two you did, or write "skipped".
 
 ## Stage 4
 
-### Build in slices and document the evidence
+### Build step by step and write it up
 
 <details className="guided-stage-details">
 <summary>What the two steps ask and leave you with</summary>
@@ -303,7 +303,7 @@ failed check, and its README lets a stranger see both evidence and limits.
 
 ## Stage 5
 
-### Observe use and audit what you can honestly claim
+### Get feedback and review what you made
 
 <details className="guided-stage-details">
 <summary>What the two steps ask and leave you with</summary>

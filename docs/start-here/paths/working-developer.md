@@ -74,9 +74,9 @@ you need real-provider trials, traces, or a regression gate.
 ## Continue on the full path
 
 [The full path](./the-full-path.md) shows where this workflow sits in
-the larger road. Enter at **optional Stage 3, Verify code and specify what
-should exist**, if you need to sharpen acceptance checks and scope. Enter at
-**Stage 4, Build in slices and document the evidence**, if you already
+the larger road. Enter at **optional Stage 3, Check code and plan what to
+build**, if you need to sharpen acceptance checks and scope. Enter at
+**Stage 4, Build step by step and write it up**, if you already
 have a testable brief. Or skip straight to the post-path
 [AI-assisted engineering](../../handbook/grow/learning-paths.md#ai-assisted-engineering)
 branch (steering an agent through a bounded
