@@ -1,0 +1,2839 @@
+{
+  "$comment": "Where changes first show up: tools, releases, courses, prices, deadlines and opportunities. A source is never evidence: quote the provider's own page in a change request. maintenance/playbooks/monitor.md says how to use and change this list; maintenance/sources.schema.json is its shape; npm run validate:sources checks it.",
+  "version": 1,
+  "updated": "2026-11-28",
+  "sources": [
+    {
+      "id": "x-anthropicai",
+      "name": "Anthropic (@AnthropicAI)",
+      "url": "https://x.com/AnthropicAI",
+      "kind": "x-account",
+      "covers": [
+        "models",
+        "tools",
+        "opportunities",
+        "research"
+      ],
+      "use": "Model launches, pricing and policy changes, and programme announcements (education, fellowships, startup credits); confirm each on anthropic.com/news before citing.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.anthropic.com/",
+      "checked": "2026-11-28",
+      "record": "claude-model",
+      "informs": [
+        "claude",
+        "anthropic-api"
+      ],
+      "notes": "Catalogue organisation: anthropic-and-claude."
+    },
+    {
+      "id": "x-claudeai",
+      "name": "Claude (@claudeai)",
+      "url": "https://x.com/claudeai",
+      "kind": "x-account",
+      "covers": [
+        "tools",
+        "models",
+        "learning"
+      ],
+      "use": "Claude app, Claude Code and plan or usage-limit changes as they ship; confirm on the Claude Code changelog or the Claude release notes.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://claude.com/",
+      "checked": "2026-11-28",
+      "record": "claude-code",
+      "informs": [
+        "claude"
+      ]
+    },
+    {
+      "id": "x-openai",
+      "name": "OpenAI (@OpenAI)",
+      "url": "https://x.com/OpenAI",
+      "kind": "x-account",
+      "covers": [
+        "models",
+        "tools",
+        "opportunities",
+        "research"
+      ],
+      "use": "ChatGPT and model launches, plan changes and programmes such as education offers and grants; confirm on openai.com or the ChatGPT & Codex changelog.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://openai.com/",
+      "checked": "2026-11-28",
+      "record": "gpt-model",
+      "informs": [
+        "chatgpt"
+      ],
+      "notes": "Catalogue organisation: openai."
+    },
+    {
+      "id": "x-openaidevs",
+      "name": "OpenAI Developers (@OpenAIDevs)",
+      "url": "https://x.com/OpenAIDevs",
+      "kind": "x-account",
+      "covers": [
+        "tools",
+        "models",
+        "learning"
+      ],
+      "use": "Codex releases, API model availability and pricing, and developer events or build sessions; confirm on the ChatGPT & Codex changelog or the API changelog.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://developers.openai.com/",
+      "checked": "2026-11-28",
+      "record": "openai-codex",
+      "informs": [
+        "openai-api"
+      ]
+    },
+    {
+      "id": "x-googledeepmind",
+      "name": "Google DeepMind (@GoogleDeepMind)",
+      "url": "https://x.com/GoogleDeepMind",
+      "kind": "x-account",
+      "covers": [
+        "models",
+        "research"
+      ],
+      "use": "Gemini and Gemma model launches and research results; confirm availability and limits on the Gemini API release notes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://deepmind.google/",
+      "checked": "2026-11-28",
+      "record": "gemini-model",
+      "informs": [
+        "gemma-model"
+      ]
+    },
+    {
+      "id": "x-googleaidevs",
+      "name": "Google AI Developers (@googleaidevs)",
+      "url": "https://x.com/googleaidevs",
+      "kind": "x-account",
+      "covers": [
+        "tools",
+        "models",
+        "learning",
+        "opportunities"
+      ],
+      "use": "Gemini API, Gemini CLI, Google AI Studio and Jules changes, free-tier adjustments and developer competitions; confirm on the Gemini API release notes or the tool's own changelog.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/google-gemini",
+      "checked": "2026-11-28",
+      "record": "gemini-cli",
+      "informs": [
+        "google-ai-studio",
+        "google-antigravity"
+      ],
+      "notes": "ai.google.dev does not link the handle; the official google-gemini GitHub organisation profile does."
+    },
+    {
+      "id": "x-github",
+      "name": "GitHub (@github)",
+      "url": "https://x.com/github",
+      "kind": "x-account",
+      "covers": [
+        "tools",
+        "opportunities",
+        "community"
+      ],
+      "use": "Copilot plan, model and agent changes, and GitHub Education or Universe announcements; confirm on the GitHub Changelog.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/",
+      "checked": "2026-11-28",
+      "record": "github-copilot"
+    },
+    {
+      "id": "x-vscode",
+      "name": "Visual Studio Code (@code)",
+      "url": "https://x.com/code",
+      "kind": "x-account",
+      "covers": [
+        "tools"
+      ],
+      "use": "Agent mode, MCP and Copilot features as VS Code ships them; confirm on the VS Code release notes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://code.visualstudio.com/",
+      "checked": "2026-11-28",
+      "record": "vs-code"
+    },
+    {
+      "id": "x-cursor",
+      "name": "Cursor (@cursor_ai)",
+      "url": "https://x.com/cursor_ai",
+      "kind": "x-account",
+      "covers": [
+        "tools",
+        "opportunities"
+      ],
+      "use": "Cursor releases, pricing and plan changes and student offers; confirm on cursor.com/changelog, the pricing page or cursor.com/students.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://cursor.com/",
+      "checked": "2026-11-28",
+      "record": "cursor"
+    },
+    {
+      "id": "x-cognition",
+      "name": "Cognition (@cognition)",
+      "url": "https://x.com/cognition",
+      "kind": "x-account",
+      "covers": [
+        "tools"
+      ],
+      "use": "Devin and Devin Desktop (formerly Windsurf) launches, plan changes and free offers; confirm on the docs.devin.ai release notes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://cognition.ai/",
+      "checked": "2026-11-28",
+      "record": "devin",
+      "informs": [
+        "devin-desktop"
+      ]
+    },
+    {
+      "id": "x-huggingface",
+      "name": "Hugging Face (@huggingface)",
+      "url": "https://x.com/huggingface",
+      "kind": "x-account",
+      "covers": [
+        "models",
+        "learning",
+        "community"
+      ],
+      "use": "New open models, free courses on Hugging Face Learn, and community events or sprints; confirm on the model card, course page or blog post.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://huggingface.co/",
+      "checked": "2026-11-28",
+      "record": "hugging-face-hub",
+      "informs": [
+        "hugging-face-learn"
+      ]
+    },
+    {
+      "id": "x-mistralai",
+      "name": "Mistral AI (@mistralai)",
+      "url": "https://x.com/mistralai",
+      "kind": "x-account",
+      "covers": [
+        "models",
+        "tools",
+        "opportunities"
+      ],
+      "use": "Model releases (including the Codestral and Devstral coding models), Mistral's coding tools and free API tier changes; confirm on the docs.mistral.ai release notes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://mistral.ai/",
+      "checked": "2026-11-28",
+      "record": "mistral-model",
+      "informs": [
+        "mistral"
+      ],
+      "notes": "Cite https://docs.mistral.ai/resources/release-notes (loaded 2026-11-28) for model and pricing changes."
+    },
+    {
+      "id": "x-deepseek",
+      "name": "DeepSeek (@deepseek_ai)",
+      "url": "https://x.com/deepseek_ai",
+      "kind": "x-account",
+      "covers": [
+        "models"
+      ],
+      "use": "Model releases, model retirements and API price changes; confirm on the DeepSeek API documentation news page.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.deepseek.com/",
+      "checked": "2026-11-28",
+      "record": "deepseek-model",
+      "informs": [
+        "deepseek"
+      ],
+      "notes": "Cite https://api-docs.deepseek.com/updates/ (loaded 2026-11-28) for model and price changes."
+    },
+    {
+      "id": "x-qwen",
+      "name": "Qwen (@Alibaba_Qwen)",
+      "url": "https://x.com/Alibaba_Qwen",
+      "kind": "x-account",
+      "covers": [
+        "models",
+        "tools"
+      ],
+      "use": "Qwen model and Qwen Code releases; confirm on qwen.ai/research or the QwenLM GitHub releases.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/QwenLM",
+      "checked": "2026-11-28",
+      "record": "qwen-model",
+      "informs": [
+        "qwen-code"
+      ],
+      "notes": "qwen.ai renders client-side and exposes no link to the handle; the QwenLM GitHub organisation profile does."
+    },
+    {
+      "id": "x-kimi",
+      "name": "Kimi (@Kimi_Moonshot)",
+      "url": "https://x.com/Kimi_Moonshot",
+      "kind": "x-account",
+      "covers": [
+        "models",
+        "tools"
+      ],
+      "use": "Kimi model releases, coding-agent features and API pricing changes; confirm on the Kimi platform documentation (platform.kimi.ai).",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.moonshot.ai/",
+      "checked": "2026-11-28",
+      "record": "kimi-model",
+      "informs": [
+        "kimi"
+      ]
+    },
+    {
+      "id": "x-zai",
+      "name": "Z.ai (@Zai_org)",
+      "url": "https://x.com/Zai_org",
+      "kind": "x-account",
+      "covers": [
+        "models",
+        "tools",
+        "opportunities"
+      ],
+      "use": "GLM model releases and changes to Z.ai's coding plan and free models; confirm on the Z.ai release notes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://docs.z.ai/",
+      "checked": "2026-11-28",
+      "record": "glm-model",
+      "informs": [
+        "zcode",
+        "z-ai-open-platform-free-flash-models"
+      ],
+      "notes": "Cite https://docs.z.ai/release-notes/new-released (loaded 2026-11-28; it mentions the Coding Plan) for model and plan changes."
+    },
+    {
+      "id": "x-xai",
+      "name": "xAI (@xai)",
+      "url": "https://x.com/xai",
+      "kind": "x-account",
+      "covers": [
+        "models",
+        "tools"
+      ],
+      "use": "Grok model and Grok Build releases and API pricing; confirm on the docs.x.ai release notes, because x.ai answers plain fetchers with 403.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://docs.x.ai/",
+      "checked": "2026-11-28",
+      "record": "grok-model",
+      "informs": [
+        "grok"
+      ],
+      "notes": "docs.x.ai now titles itself \"SpaceXSI Docs\" and also links @grok. Cite https://docs.x.ai/developers/release-notes (loaded 2026-11-28) for model and pricing changes."
+    },
+    {
+      "id": "x-openrouter",
+      "name": "OpenRouter (@openrouter)",
+      "url": "https://x.com/openrouter",
+      "kind": "x-account",
+      "covers": [
+        "models",
+        "opportunities"
+      ],
+      "use": "New models on the gateway and time-limited free model variants; confirm on openrouter.ai/models before recording any free offer.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://openrouter.ai/",
+      "checked": "2026-11-28",
+      "record": "openrouter"
+    },
+    {
+      "id": "x-deeplearningai",
+      "name": "DeepLearning.AI (@DeepLearningAI)",
+      "url": "https://x.com/deeplearningai",
+      "kind": "x-account",
+      "covers": [
+        "learning"
+      ],
+      "use": "New short courses, often made with tool vendors, on coding agents, MCP and evals; confirm cost and access on the course page.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.deeplearning.ai/",
+      "checked": "2026-11-28",
+      "record": "deeplearning-ai-short-courses"
+    },
+    {
+      "id": "x-simonw",
+      "name": "Simon Willison (@simonw)",
+      "url": "https://x.com/simonw",
+      "kind": "x-account",
+      "covers": [
+        "tools",
+        "models",
+        "learning"
+      ],
+      "use": "Same-day notes on new model and coding-agent releases with links to the official posts; use as a lead and cite the linked provider page.",
+      "priority": 2,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://simonwillison.net/about/",
+      "checked": "2026-11-28",
+      "record": "person:simon-willison"
+    },
+    {
+      "id": "x-karpathy",
+      "name": "Andrej Karpathy (@karpathy)",
+      "url": "https://x.com/karpathy",
+      "kind": "x-account",
+      "covers": [
+        "learning",
+        "models"
+      ],
+      "use": "New educational releases (videos, repositories, courses) and framing of AI-assisted coding practice; cite the linked repository or page, not the post.",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://karpathy.ai/",
+      "checked": "2026-11-28",
+      "record": "person:andrej-karpathy"
+    },
+    {
+      "id": "x-swyx",
+      "name": "swyx (@swyx)",
+      "url": "https://x.com/swyx",
+      "kind": "x-account",
+      "covers": [
+        "tools",
+        "community",
+        "learning"
+      ],
+      "use": "AI engineering tool launches, AI Engineer conference talks and Latent Space episodes; treat every item as a lead to confirm on the maker's page.",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.swyx.io/",
+      "checked": "2026-11-28",
+      "record": "person:shawn-wang-swyx"
+    },
+    {
+      "id": "x-hamelhusain",
+      "name": "Hamel Husain (@HamelHusain)",
+      "url": "https://x.com/HamelHusain",
+      "kind": "x-account",
+      "covers": [
+        "learning",
+        "tools"
+      ],
+      "use": "Evals techniques, free talks and course announcements on testing AI applications; confirm cost and dates on the course page.",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://hamel.dev/",
+      "checked": "2026-11-28",
+      "record": "person:hamel-husain"
+    },
+    {
+      "id": "x-addyosmani",
+      "name": "Addy Osmani (@addyosmani)",
+      "url": "https://x.com/addyosmani",
+      "kind": "x-account",
+      "covers": [
+        "learning",
+        "tools"
+      ],
+      "use": "Practical write-ups and free essays or books on AI-assisted engineering workflows, and new Google developer tools; cite the linked article.",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://addyosmani.com/",
+      "checked": "2026-11-28",
+      "record": "person:addy-osmani"
+    },
+    {
+      "id": "x-akhaliq",
+      "name": "AK (@_akhaliq)",
+      "url": "https://x.com/_akhaliq",
+      "kind": "x-account",
+      "covers": [
+        "research",
+        "models"
+      ],
+      "use": "Trending papers, new open models and demos as they reach Hugging Face; cite the paper or the model card.",
+      "priority": 2,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://huggingface.co/akhaliq",
+      "checked": "2026-11-28",
+      "record": "person:ahsen-khaliq"
+    },
+    {
+      "id": "x-dotey",
+      "name": "宝玉 Baoyu (@dotey)",
+      "url": "https://x.com/dotey",
+      "kind": "x-account",
+      "covers": [
+        "learning",
+        "tools"
+      ],
+      "use": "Chinese translations of and commentary on AI coding guides, prompts and tool releases; leads for Chinese learning material, cited from the original source.",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "verifiedFrom": "https://baoyu.io/",
+      "checked": "2026-11-28",
+      "record": "person:bao-yu",
+      "informs": [
+        "baoyu-io"
+      ],
+      "notes": "His blog 宝玉的分享 is the row baoyu-io."
+    },
+    {
+      "id": "gh-claude-code-releases",
+      "name": "Claude Code releases (anthropics/claude-code)",
+      "url": "https://github.com/anthropics/claude-code/releases.atom",
+      "kind": "github-repo",
+      "covers": [
+        "tools"
+      ],
+      "use": "Every CLI release: new features, model defaults, deprecations and install-method changes.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/anthropics/claude-code",
+      "checked": "2026-11-28",
+      "record": "claude-code",
+      "notes": "The repository CHANGELOG.md and code.claude.com/docs/en/changelog carry the same entries in more detail."
+    },
+    {
+      "id": "gh-codex-releases",
+      "name": "Codex CLI releases (openai/codex)",
+      "url": "https://github.com/openai/codex/releases.atom",
+      "kind": "github-repo",
+      "covers": [
+        "tools"
+      ],
+      "use": "Codex CLI releases: new features, model defaults and install-method changes.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/openai/codex",
+      "checked": "2026-11-28",
+      "record": "openai-codex"
+    },
+    {
+      "id": "gh-gemini-cli-releases",
+      "name": "Gemini CLI releases (google-gemini/gemini-cli)",
+      "url": "https://github.com/google-gemini/gemini-cli/releases.atom",
+      "kind": "github-repo",
+      "covers": [
+        "tools"
+      ],
+      "use": "Gemini CLI stable, preview and nightly releases; read stable releases for feature and quota changes.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/google-gemini/gemini-cli",
+      "checked": "2026-11-28",
+      "record": "gemini-cli"
+    },
+    {
+      "id": "gh-copilot-cli-releases",
+      "name": "GitHub Copilot CLI releases (github/copilot-cli)",
+      "url": "https://github.com/github/copilot-cli/releases.atom",
+      "kind": "github-repo",
+      "covers": [
+        "tools"
+      ],
+      "use": "Copilot CLI releases: new agent features, supported models and plan requirements.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/github/copilot-cli",
+      "checked": "2026-11-28",
+      "record": "github-copilot-cli"
+    },
+    {
+      "id": "gh-cline-releases",
+      "name": "Cline releases (cline/cline)",
+      "url": "https://github.com/cline/cline/releases.atom",
+      "kind": "github-repo",
+      "covers": [
+        "tools"
+      ],
+      "use": "Cline extension, CLI and SDK releases and changes to supported providers.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/cline/cline",
+      "checked": "2026-11-28",
+      "record": "cline"
+    },
+    {
+      "id": "gh-opencode-releases",
+      "name": "OpenCode releases (anomalyco/opencode)",
+      "url": "https://github.com/anomalyco/opencode/releases.atom",
+      "kind": "github-repo",
+      "covers": [
+        "tools"
+      ],
+      "use": "OpenCode releases: new features and provider or model changes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/anomalyco/opencode",
+      "checked": "2026-11-28",
+      "record": "opencode",
+      "notes": "The repository moved from sst/opencode; the old URL redirects here."
+    },
+    {
+      "id": "gh-openhands-releases",
+      "name": "OpenHands releases (OpenHands/OpenHands)",
+      "url": "https://github.com/OpenHands/OpenHands/releases.atom",
+      "kind": "github-repo",
+      "covers": [
+        "tools"
+      ],
+      "use": "OpenHands agent, CLI and SDK releases.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/OpenHands/OpenHands",
+      "checked": "2026-11-28",
+      "record": "openhands"
+    },
+    {
+      "id": "gh-goose-releases",
+      "name": "goose releases (aaif-goose/goose)",
+      "url": "https://github.com/aaif-goose/goose/releases.atom",
+      "kind": "github-repo",
+      "covers": [
+        "tools"
+      ],
+      "use": "goose agent releases: new extensions and provider support.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/aaif-goose/goose",
+      "checked": "2026-11-28",
+      "record": "goose",
+      "notes": "The repository moved from block/goose to the aaif-goose organisation; the old URL redirects here."
+    },
+    {
+      "id": "gh-ollama-releases",
+      "name": "Ollama releases (ollama/ollama)",
+      "url": "https://github.com/ollama/ollama/releases.atom",
+      "kind": "github-repo",
+      "covers": [
+        "tools",
+        "models"
+      ],
+      "use": "New model support and runtime features for running models locally; also shows which open models are newly runnable.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/ollama/ollama",
+      "checked": "2026-11-28",
+      "record": "ollama"
+    },
+    {
+      "id": "gh-kilocode-releases",
+      "name": "Kilo Code releases (Kilo-Org/kilocode)",
+      "url": "https://github.com/Kilo-Org/kilocode/releases.atom",
+      "kind": "github-repo",
+      "covers": [
+        "tools"
+      ],
+      "use": "Kilo Code extension and CLI releases and provider or model changes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/Kilo-Org/kilocode",
+      "checked": "2026-11-28",
+      "record": "kilo"
+    },
+    {
+      "id": "gh-org-anthropics",
+      "name": "Anthropic on GitHub (anthropics)",
+      "url": "https://github.com/anthropics",
+      "kind": "github-org",
+      "covers": [
+        "tools",
+        "learning"
+      ],
+      "use": "New official repositories (SDKs, agent skills, cookbooks, courses) and archived ones; sort by last updated.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/anthropics",
+      "checked": "2026-11-28",
+      "notes": "Catalogue organisation: anthropic-and-claude."
+    },
+    {
+      "id": "gh-org-openai",
+      "name": "OpenAI on GitHub (openai)",
+      "url": "https://github.com/openai",
+      "kind": "github-org",
+      "covers": [
+        "tools",
+        "learning"
+      ],
+      "use": "New official repositories (agents SDKs, Codex plugins, cookbooks) and archived ones; sort by last updated.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/openai",
+      "checked": "2026-11-28",
+      "notes": "Catalogue organisation: openai."
+    },
+    {
+      "id": "gh-org-google-gemini",
+      "name": "Google Gemini on GitHub (google-gemini)",
+      "url": "https://github.com/google-gemini",
+      "kind": "github-org",
+      "covers": [
+        "tools",
+        "learning"
+      ],
+      "use": "New official repositories (CLI extensions, cookbooks, SDKs) and archived ones; sort by last updated.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/google-gemini",
+      "checked": "2026-11-28",
+      "informs": [
+        "gemini-cli",
+        "gemini-api-cookbook"
+      ]
+    },
+    {
+      "id": "gh-awesome-copilot",
+      "name": "Awesome GitHub Copilot (github/awesome-copilot)",
+      "url": "https://github.com/github/awesome-copilot",
+      "kind": "github-list",
+      "covers": [
+        "tools",
+        "learning"
+      ],
+      "use": "Official, community-contributed Copilot agents, instructions and skills; leads for guides, not catalogue rows by themselves.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/github/awesome-copilot",
+      "checked": "2026-11-28",
+      "record": "github-awesome-copilot"
+    },
+    {
+      "id": "gh-awesome-claude-code",
+      "name": "Awesome Claude Code (hesreallyhim/awesome-claude-code)",
+      "url": "https://github.com/hesreallyhim/awesome-claude-code",
+      "kind": "github-list",
+      "covers": [
+        "tools",
+        "learning"
+      ],
+      "use": "Newly listed Claude Code tools, plugins, skills and guides; verify each on its own repository or page before adding.",
+      "priority": 2,
+      "trust": "community",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/hesreallyhim/awesome-claude-code",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "gh-awesome-mcp-servers",
+      "name": "Awesome MCP Servers (punkpeye/awesome-mcp-servers)",
+      "url": "https://github.com/punkpeye/awesome-mcp-servers",
+      "kind": "github-list",
+      "covers": [
+        "tools"
+      ],
+      "use": "Newly listed MCP servers by category; prefer servers published by the service's own organisation.",
+      "priority": 3,
+      "trust": "community",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/punkpeye/awesome-mcp-servers",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "gh-awesome-free-llm-apis",
+      "name": "Awesome Free LLM APIs (mnfst/awesome-free-llm-apis)",
+      "url": "https://github.com/mnfst/awesome-free-llm-apis",
+      "kind": "github-list",
+      "covers": [
+        "opportunities",
+        "models"
+      ],
+      "use": "Free model API tiers and their limits; every free tier must be confirmed on the provider's own pricing or rate-limit page.",
+      "priority": 2,
+      "trust": "community",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/mnfst/awesome-free-llm-apis",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "gh-trending",
+      "name": "GitHub Trending",
+      "url": "https://github.com/trending",
+      "kind": "aggregator",
+      "covers": [
+        "tools"
+      ],
+      "use": "Fast-rising open-source agents and developer tools (daily and weekly views); judge maturity from docs and releases, never from stars.",
+      "priority": 2,
+      "trust": "aggregator",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/trending",
+      "checked": "2026-11-28",
+      "notes": "Language-specific views such as /trending/python?since=weekly narrow the noise."
+    },
+    {
+      "id": "mcp-registry",
+      "name": "Official MCP Registry",
+      "url": "https://registry.modelcontextprotocol.io/",
+      "kind": "aggregator",
+      "covers": [
+        "tools"
+      ],
+      "use": "Newly published MCP servers with their publisher namespace; a server from the service's own namespace is the strongest candidate.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://modelcontextprotocol.io/",
+      "checked": "2026-11-28",
+      "record": "official-mcp-registry"
+    },
+    {
+      "id": "claude-code-changelog",
+      "name": "Claude Code changelog",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "Version-by-version Claude Code changes: features, model defaults, plan requirements and deprecations.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://code.claude.com/docs/en/changelog",
+      "checked": "2026-11-28",
+      "record": "claude-code"
+    },
+    {
+      "id": "anthropic-news",
+      "name": "Anthropic newsroom",
+      "url": "https://www.anthropic.com/news",
+      "kind": "release-notes",
+      "covers": [
+        "models",
+        "tools",
+        "opportunities"
+      ],
+      "use": "Official announcements of models, pricing, education and startup programmes and research; the page to cite for Anthropic news.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.anthropic.com/news",
+      "checked": "2026-11-28",
+      "informs": [
+        "claude-model",
+        "claude",
+        "anthropic-ai-for-science-program"
+      ],
+      "notes": "Catalogue organisation: anthropic-and-claude."
+    },
+    {
+      "id": "claude-platform-release-notes",
+      "name": "Claude Developer Platform release notes",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "kind": "release-notes",
+      "covers": [
+        "models",
+        "tools"
+      ],
+      "use": "API model launches and retirements, new API features and pricing-relevant changes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://platform.claude.com/docs/en/release-notes/overview",
+      "checked": "2026-11-28",
+      "record": "anthropic-api",
+      "informs": [
+        "claude-model",
+        "claude-platform-docs"
+      ],
+      "notes": "docs.claude.com/en/release-notes/overview redirects here."
+    },
+    {
+      "id": "anthropic-engineering",
+      "name": "Anthropic Engineering blog",
+      "url": "https://www.anthropic.com/engineering",
+      "kind": "blog",
+      "covers": [
+        "learning",
+        "tools"
+      ],
+      "use": "Long-form guides on building agents and using Claude Code well; candidates for the guides and cookbooks shelf.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.anthropic.com/engineering",
+      "checked": "2026-11-28",
+      "record": "engineering-at-anthropic"
+    },
+    {
+      "id": "chatgpt-codex-changelog",
+      "name": "ChatGPT & Codex changelog (OpenAI)",
+      "url": "https://learn.chatgpt.com/docs/changelog",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "Codex app, CLI and cloud changes and ChatGPT plan features; the page to cite for Codex availability and limits.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://learn.chatgpt.com/docs/changelog",
+      "checked": "2026-11-28",
+      "record": "openai-codex",
+      "informs": [
+        "chatgpt"
+      ],
+      "notes": "developers.openai.com/codex/changelog redirects here; Codex docs live at https://learn.chatgpt.com/docs (loaded 2026-11-28)."
+    },
+    {
+      "id": "openai-api-changelog",
+      "name": "OpenAI API changelog",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "kind": "release-notes",
+      "covers": [
+        "models",
+        "tools"
+      ],
+      "use": "API model launches, deprecations and new endpoints; cite for model availability and API pricing changes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://developers.openai.com/api/docs/changelog",
+      "checked": "2026-11-28",
+      "record": "openai-api",
+      "informs": [
+        "gpt-model"
+      ],
+      "notes": "platform.openai.com/docs/changelog redirects here."
+    },
+    {
+      "id": "github-changelog",
+      "name": "GitHub Changelog",
+      "url": "https://github.blog/changelog/",
+      "kind": "release-notes",
+      "covers": [
+        "tools",
+        "opportunities"
+      ],
+      "use": "Copilot features, model availability, plan and premium-request changes, and GitHub Education updates.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.blog/changelog/",
+      "checked": "2026-11-28",
+      "record": "github-copilot",
+      "notes": "Official RSS at https://github.blog/changelog/feed/ and a Copilot-only view at https://github.blog/changelog/label/copilot/ (both loaded 2026-11-28)."
+    },
+    {
+      "id": "vscode-updates",
+      "name": "Visual Studio Code release notes",
+      "url": "https://code.visualstudio.com/updates",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "Each VS Code release: agent mode, MCP, chat and Copilot integration changes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://code.visualstudio.com/updates",
+      "checked": "2026-11-28",
+      "record": "vs-code",
+      "notes": "Redirects to the current version page (v1_148 on 2026-11-28)."
+    },
+    {
+      "id": "cursor-changelog",
+      "name": "Cursor changelog",
+      "url": "https://cursor.com/changelog",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "Cursor releases: agent features, models and plan or pricing changes.",
+      "priority": 1,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://cursor.com/changelog",
+      "checked": "2026-11-28",
+      "record": "cursor"
+    },
+    {
+      "id": "gemini-api-release-notes",
+      "name": "Gemini API release notes",
+      "url": "https://aistudio.google.com/docs/changelog",
+      "kind": "release-notes",
+      "covers": [
+        "models",
+        "tools"
+      ],
+      "use": "Gemini model launches, deprecations and free-tier or rate-limit changes; cite for Gemini API availability.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://aistudio.google.com/docs/changelog",
+      "checked": "2026-11-28",
+      "record": "google-ai-studio",
+      "informs": [
+        "gemini-model",
+        "gemini-api-docs"
+      ],
+      "notes": "ai.google.dev/gemini-api/docs/changelog redirects here."
+    },
+    {
+      "id": "antigravity-changelog",
+      "name": "Google Antigravity changelog",
+      "url": "https://antigravity.google/docs/changelog",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "Antigravity releases: agent features, supported models and plan or quota changes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://antigravity.google/docs/changelog",
+      "checked": "2026-11-28",
+      "record": "google-antigravity",
+      "notes": "antigravity.google/changelog redirects here; the official account @antigravity is linked from antigravity.google."
+    },
+    {
+      "id": "jetbrains-ai-blog",
+      "name": "JetBrains AI blog (RSS)",
+      "url": "https://blog.jetbrains.com/ai/feed/",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "Junie and JetBrains AI Assistant releases, plan and quota changes, and free offers for students or open source.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://blog.jetbrains.com/ai/feed/",
+      "checked": "2026-11-28",
+      "record": "jetbrains-ai",
+      "informs": [
+        "junie"
+      ],
+      "notes": "The HTML page https://blog.jetbrains.com/ai/ loaded on 2026-11-27 but answered 202 with an empty body (a bot challenge) on 2026-11-28; the RSS feed loads."
+    },
+    {
+      "id": "kiro-changelog",
+      "name": "Kiro changelog",
+      "url": "https://kiro.dev/changelog/",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "Kiro IDE and CLI releases and plan or credit changes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://kiro.dev/changelog/",
+      "checked": "2026-11-28",
+      "record": "kiro"
+    },
+    {
+      "id": "devin-release-notes",
+      "name": "Devin release notes",
+      "url": "https://docs.devin.ai/release-notes/overview",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "Devin cloud-agent releases and plan changes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://docs.devin.ai/release-notes/overview",
+      "checked": "2026-11-28",
+      "record": "devin",
+      "informs": [
+        "devin-desktop"
+      ],
+      "notes": "Devin Desktop (formerly Windsurf) has its own changelog at https://docs.devin.ai/desktop/changelog (windsurf.com/changelog redirects there)."
+    },
+    {
+      "id": "zed-releases",
+      "name": "Zed stable releases",
+      "url": "https://zed.dev/releases/stable",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "Zed editor releases: agent panel, edit prediction and external-agent support changes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://zed.dev/releases/stable",
+      "checked": "2026-11-28",
+      "record": "zed"
+    },
+    {
+      "id": "replit-updates",
+      "name": "Replit changelog",
+      "url": "https://docs.replit.com/updates",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "Weekly Replit Agent and platform changes, including plan and credit changes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://docs.replit.com/updates",
+      "checked": "2026-11-28",
+      "record": "replit",
+      "notes": "Redirects to the latest weekly entry."
+    },
+    {
+      "id": "lovable-changelog",
+      "name": "Lovable changelog",
+      "url": "https://docs.lovable.dev/changelog",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "Lovable releases and plan or credit changes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://docs.lovable.dev/changelog",
+      "checked": "2026-11-28",
+      "record": "lovable"
+    },
+    {
+      "id": "mcp-blog",
+      "name": "Model Context Protocol blog",
+      "url": "https://blog.modelcontextprotocol.io/",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "Specification releases, registry and governance news for MCP.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://blog.modelcontextprotocol.io/",
+      "checked": "2026-11-28",
+      "record": "model-context-protocol"
+    },
+    {
+      "id": "amp-chronicle",
+      "name": "Amp Chronicle (news)",
+      "url": "https://ampcode.com/chronicle",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "Amp agent releases and pricing or free-tier changes.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://ampcode.com/chronicle",
+      "checked": "2026-11-28",
+      "record": "amp",
+      "notes": "ampcode.com/news redirects here."
+    },
+    {
+      "id": "trae-changelog",
+      "name": "TRAE changelog",
+      "url": "https://docs.trae.ai/ide/changelog",
+      "kind": "release-notes",
+      "covers": [
+        "tools"
+      ],
+      "use": "TRAE IDE releases and plan changes; the China edition is at trae.cn.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en",
+        "zh"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://docs.trae.ai/ide/changelog",
+      "checked": "2026-11-28",
+      "record": "trae"
+    },
+    {
+      "id": "github-copilot-docs-hub",
+      "name": "GitHub Copilot documentation",
+      "url": "https://docs.github.com/en/copilot",
+      "kind": "docs",
+      "covers": [
+        "tools",
+        "opportunities"
+      ],
+      "use": "Plans, premium-request allowances and free access for students, teachers and open-source maintainers; cite for Copilot eligibility.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://docs.github.com/en/copilot",
+      "checked": "2026-11-28",
+      "record": "github-copilot-docs"
+    },
+    {
+      "id": "mcp-spec",
+      "name": "Model Context Protocol specification and docs",
+      "url": "https://modelcontextprotocol.io/",
+      "kind": "docs",
+      "covers": [
+        "tools"
+      ],
+      "use": "Current specification version and official SDK list; redirects to the dated current version.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://modelcontextprotocol.io/",
+      "checked": "2026-11-28",
+      "record": "model-context-protocol",
+      "notes": "Redirected to the 2026-07-28 version on 2026-11-28."
+    },
+    {
+      "id": "agents-md-site",
+      "name": "AGENTS.md",
+      "url": "https://agents.md/",
+      "kind": "docs",
+      "covers": [
+        "tools"
+      ],
+      "use": "Which coding agents read AGENTS.md and changes to the format.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://agents.md/",
+      "checked": "2026-11-28",
+      "record": "agents-md"
+    },
+    {
+      "id": "agent-skills",
+      "name": "Agent Skills specification",
+      "url": "https://agentskills.io/",
+      "kind": "docs",
+      "covers": [
+        "tools"
+      ],
+      "use": "The open Agent Skills format and the list of tools that support it.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://agentskills.io/",
+      "checked": "2026-11-28",
+      "record": "agent-skills-specification"
+    },
+    {
+      "id": "stanford-cs146s",
+      "name": "CS146S: The Modern Software Developer (Stanford)",
+      "url": "https://themodernsoftware.dev/",
+      "kind": "course-page",
+      "covers": [
+        "learning"
+      ],
+      "use": "Each term's syllabus, readings and public materials on AI-assisted software development.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://themodernsoftware.dev/",
+      "checked": "2026-11-28",
+      "record": "stanford-modern-software-developer"
+    },
+    {
+      "id": "berkeley-agentic-ai-mooc",
+      "name": "Agentic AI MOOC (UC Berkeley RDI)",
+      "url": "https://agenticai-learning.org/",
+      "kind": "course-page",
+      "covers": [
+        "learning",
+        "opportunities"
+      ],
+      "use": "A new edition of the free agents MOOC and its AgentX competition; the root redirects to the current edition.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://agenticai-learning.org/",
+      "checked": "2026-11-28",
+      "record": "berkeley-rdi-agentic-ai-mooc",
+      "notes": "Redirected to the Fall 2025 edition (/f25) on 2026-11-28; no 2026 edition was linked."
+    },
+    {
+      "id": "deeplearning-ai-courses",
+      "name": "DeepLearning.AI courses",
+      "url": "https://www.deeplearning.ai/courses/",
+      "kind": "course-catalogue",
+      "covers": [
+        "learning"
+      ],
+      "use": "New short courses on coding agents, MCP, evals and specific tools, many made with the tool's vendor; confirm cost per course.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.deeplearning.ai/courses/",
+      "checked": "2026-11-28",
+      "record": "deeplearning-ai-short-courses"
+    },
+    {
+      "id": "claude-academy",
+      "name": "Claude Academy (Anthropic)",
+      "url": "https://academy.claude.com/",
+      "kind": "course-catalogue",
+      "covers": [
+        "learning"
+      ],
+      "use": "New free Anthropic courses on Claude, Claude Code, the API and MCP.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://academy.claude.com/",
+      "checked": "2026-11-28",
+      "record": "anthropic-academy",
+      "notes": "anthropic.com/learn redirects here; course pages are also served from anthropic.skilljar.com."
+    },
+    {
+      "id": "openai-academy-catalogue",
+      "name": "OpenAI Academy",
+      "url": "https://academy.openai.com/",
+      "kind": "course-catalogue",
+      "covers": [
+        "learning"
+      ],
+      "use": "New free OpenAI courses, livestreams and events, including Codex and ChatGPT for developers and educators.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://academy.openai.com/",
+      "checked": "2026-11-28",
+      "record": "openai-academy"
+    },
+    {
+      "id": "huggingface-learn",
+      "name": "Hugging Face Learn",
+      "url": "https://huggingface.co/learn",
+      "kind": "course-catalogue",
+      "covers": [
+        "learning"
+      ],
+      "use": "New or updated free Hugging Face courses (agents, LLMs, MCP) and their certification rules.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://huggingface.co/learn",
+      "checked": "2026-11-28",
+      "record": "hugging-face-learn"
+    },
+    {
+      "id": "microsoft-learn-github",
+      "name": "Microsoft Learn: GitHub training",
+      "url": "https://learn.microsoft.com/en-us/training/github/",
+      "kind": "course-catalogue",
+      "covers": [
+        "learning"
+      ],
+      "use": "Free GitHub Copilot learning paths and the GitHub certifications they prepare for.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://learn.microsoft.com/en-us/training/github/",
+      "checked": "2026-11-28",
+      "informs": [
+        "microsoft-learn-github-copilot-fundamentals",
+        "microsoft-learn-get-started-ai-assisted-development"
+      ]
+    },
+    {
+      "id": "freecodecamp-news-blog",
+      "name": "freeCodeCamp news and courses",
+      "url": "https://www.freecodecamp.org/news/",
+      "kind": "blog",
+      "covers": [
+        "learning"
+      ],
+      "use": "Free full-length video courses and handbooks on AI coding tools and building with LLMs.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.freecodecamp.org/news/",
+      "checked": "2026-11-28",
+      "record": "freecodecamp-news",
+      "informs": [
+        "freecodecamp"
+      ]
+    },
+    {
+      "id": "simon-willison-weblog-feed",
+      "name": "Simon Willison's Weblog (Atom feed)",
+      "url": "https://simonwillison.net/atom/everything/",
+      "kind": "blog",
+      "covers": [
+        "tools",
+        "models",
+        "learning"
+      ],
+      "use": "Near-daily notes on model and coding-agent releases, with links to the provider's own announcement.",
+      "priority": 2,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://simonwillison.net/about/",
+      "checked": "2026-11-28",
+      "record": "simon-willison-weblog"
+    },
+    {
+      "id": "latent-space-podcast",
+      "name": "Latent Space (podcast and newsletter)",
+      "url": "https://www.latent.space/",
+      "kind": "podcast",
+      "covers": [
+        "tools",
+        "learning",
+        "community"
+      ],
+      "use": "Interviews with tool and lab builders and AI engineering trend pieces; leads for tools and talks.",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.swyx.io/",
+      "checked": "2026-11-28",
+      "record": "latent-space"
+    },
+    {
+      "id": "pragmatic-engineer",
+      "name": "The Pragmatic Engineer (newsletter)",
+      "url": "https://newsletter.pragmaticengineer.com/",
+      "kind": "newsletter",
+      "covers": [
+        "tools",
+        "research"
+      ],
+      "use": "Reporting and reader surveys on how teams use AI coding tools; leads for adoption evidence, which must come from the survey itself.",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://blog.pragmaticengineer.com/about/",
+      "checked": "2026-11-28",
+      "record": "the-pragmatic-engineer",
+      "notes": "The author's X handle @GergelyOrosz is linked from the verifiedFrom page."
+    },
+    {
+      "id": "the-batch-newsletter",
+      "name": "The Batch (DeepLearning.AI)",
+      "url": "https://www.deeplearning.ai/the-batch/",
+      "kind": "newsletter",
+      "covers": [
+        "models",
+        "learning"
+      ],
+      "use": "Weekly AI news digest with course announcements from DeepLearning.AI.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.deeplearning.ai/the-batch/",
+      "checked": "2026-11-28",
+      "record": "the-batch"
+    },
+    {
+      "id": "fowler-exploring-gen-ai",
+      "name": "Exploring Generative AI (martinfowler.com)",
+      "url": "https://martinfowler.com/articles/exploring-gen-ai.html",
+      "kind": "blog",
+      "covers": [
+        "learning",
+        "tools"
+      ],
+      "use": "Birgitta Böckeler's ongoing memo series on working with coding agents; candidates for guides.",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://martinfowler.com/articles/exploring-gen-ai.html",
+      "checked": "2026-11-28",
+      "record": "exploring-generative-ai-memos"
+    },
+    {
+      "id": "thoughtworks-radar",
+      "name": "Thoughtworks Technology Radar",
+      "url": "https://www.thoughtworks.com/radar",
+      "kind": "research-feed",
+      "covers": [
+        "tools",
+        "research"
+      ],
+      "use": "Twice-yearly practitioner assessments of AI coding tools and techniques; useful for comparisons, never for merit words.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.thoughtworks.com/radar",
+      "checked": "2026-11-28",
+      "record": "thoughtworks-technology-radar"
+    },
+    {
+      "id": "hacker-news-show",
+      "name": "Hacker News (Show HN)",
+      "url": "https://news.ycombinator.com/show",
+      "kind": "community",
+      "covers": [
+        "tools",
+        "community"
+      ],
+      "use": "Launches of new open-source AI coding tools and discussion of tool or pricing changes; every lead needs the maker's own page.",
+      "priority": 2,
+      "trust": "community",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://news.ycombinator.com/show",
+      "checked": "2026-11-28",
+      "record": "hacker-news",
+      "notes": "Feed: https://hnrss.org/show (a third-party feed service; its keyword feeds answered 502 on 2026-11-28)."
+    },
+    {
+      "id": "ai-engineer-events",
+      "name": "AI Engineer (conference and talks)",
+      "url": "https://www.ai.engineer/",
+      "kind": "community",
+      "covers": [
+        "community",
+        "learning"
+      ],
+      "use": "Conference dates, free recorded talks on agents and coding tools, and regional events.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.ai.engineer/",
+      "checked": "2026-11-28",
+      "record": "ai-engineer"
+    },
+    {
+      "id": "hf-daily-papers",
+      "name": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers",
+      "kind": "research-feed",
+      "covers": [
+        "research",
+        "models"
+      ],
+      "use": "Community-upvoted new papers, including coding-agent benchmarks and code models; cite the paper itself.",
+      "priority": 2,
+      "trust": "aggregator",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://huggingface.co/papers",
+      "checked": "2026-11-28",
+      "record": "hugging-face-daily-papers"
+    },
+    {
+      "id": "arxiv-cs-se-recent",
+      "name": "arXiv cs.SE (Software Engineering) new submissions",
+      "url": "https://arxiv.org/list/cs.SE/recent",
+      "kind": "research-feed",
+      "covers": [
+        "research"
+      ],
+      "use": "New studies of LLM coding assistants, agents and benchmarks for the research shelf; prefer peer-reviewed or replicated work.",
+      "priority": 3,
+      "trust": "aggregator",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://arxiv.org/list/cs.SE/recent",
+      "checked": "2026-11-28",
+      "record": "arxiv-cs-se",
+      "notes": "RSS: https://rss.arxiv.org/rss/cs.SE (empty on days without announcements)."
+    },
+    {
+      "id": "swe-bench-leaderboard",
+      "name": "SWE-bench leaderboards",
+      "url": "https://www.swebench.com/",
+      "kind": "research-feed",
+      "covers": [
+        "research",
+        "models"
+      ],
+      "use": "New benchmark variants and leaderboard methodology changes; quote scores only with the date and variant.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.swebench.com/",
+      "checked": "2026-11-28",
+      "record": "swe-bench"
+    },
+    {
+      "id": "metr",
+      "name": "METR research",
+      "url": "https://metr.org/",
+      "kind": "research-feed",
+      "covers": [
+        "research"
+      ],
+      "use": "Studies of AI coding productivity and agent task horizons; candidates for research evidence.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://metr.org/",
+      "checked": "2026-11-28",
+      "informs": [
+        "metr-time-horizons",
+        "metr-ai-usage-survey-2026",
+        "metr-uplift-update-2026"
+      ]
+    },
+    {
+      "id": "artificial-analysis-leaderboards",
+      "name": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/",
+      "kind": "aggregator",
+      "covers": [
+        "models"
+      ],
+      "use": "Independent model speed, price and benchmark comparisons; cite the provider's page for any price.",
+      "priority": 3,
+      "trust": "aggregator",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://artificialanalysis.ai/",
+      "checked": "2026-11-28",
+      "record": "artificial-analysis"
+    },
+    {
+      "id": "stackoverflow-survey",
+      "name": "Stack Overflow Developer Survey",
+      "url": "https://survey.stackoverflow.co/",
+      "kind": "research-feed",
+      "covers": [
+        "research",
+        "tools"
+      ],
+      "use": "Annual AI tool usage figures; the kind of sourced evidence an adoption record needs.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://survey.stackoverflow.co/",
+      "checked": "2026-11-28",
+      "record": "stackoverflow-2025-ai-survey"
+    },
+    {
+      "id": "github-octoverse-report",
+      "name": "GitHub Octoverse",
+      "url": "https://octoverse.github.com/",
+      "kind": "research-feed",
+      "covers": [
+        "research",
+        "tools"
+      ],
+      "use": "Annual GitHub figures on AI-assisted development and open-source AI projects; sourced adoption evidence.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://octoverse.github.com/",
+      "checked": "2026-11-28",
+      "record": "github-octoverse"
+    },
+    {
+      "id": "dora-research",
+      "name": "DORA research (Google Cloud)",
+      "url": "https://dora.dev/research/",
+      "kind": "research-feed",
+      "covers": [
+        "research"
+      ],
+      "use": "Annual State of AI-assisted Software Development findings; candidates for research evidence.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://dora.dev/research/",
+      "checked": "2026-11-28",
+      "record": "dora-2025-ai-assisted-development",
+      "informs": [
+        "dora-2026-roi-of-ai-assisted-development"
+      ]
+    },
+    {
+      "id": "github-education",
+      "name": "GitHub Education",
+      "url": "https://github.com/education",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "learning"
+      ],
+      "use": "Student Developer Pack partner offers, free Copilot for verified students and teachers, and GitHub Campus programmes.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/education",
+      "checked": "2026-11-28",
+      "record": "github-student-developer-pack",
+      "informs": [
+        "github-education-for-teachers",
+        "github-campus-experts",
+        "github-education-for-schools"
+      ],
+      "notes": "education.github.com redirects here; the Student Developer Pack page is education.github.com/pack."
+    },
+    {
+      "id": "cursor-students",
+      "name": "Cursor for Students",
+      "url": "https://cursor.com/students",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities"
+      ],
+      "use": "Whether a student offer is running, with its eligibility and verification rules and any end date.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://cursor.com/students",
+      "checked": "2026-11-28",
+      "informs": [
+        "cursor"
+      ],
+      "notes": "On 2026-11-28 the page FAQ answered \"Does Cursor offer discounts to students?\" with \"Anyone can get started with Cursor for free.\" No row covers a Cursor student offer (cursor-campus-leads is a separate programme); the tool row is cursor."
+    },
+    {
+      "id": "gemini-students",
+      "name": "Google AI Pro for students (Gemini)",
+      "url": "https://gemini.google/students/",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities"
+      ],
+      "use": "Free or discounted Google AI plans for students: eligible countries, age rules and sign-up deadline.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://gemini.google/students/",
+      "checked": "2026-11-28",
+      "record": "google-ai-student-offer"
+    },
+    {
+      "id": "openai-education",
+      "name": "OpenAI for Education",
+      "url": "https://openai.com/education/",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "learning"
+      ],
+      "use": "ChatGPT offers for students, teachers and institutions and their eligibility and end dates.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://openai.com/education/",
+      "checked": "2026-11-28",
+      "record": "chatgpt-for-teachers",
+      "informs": [
+        "chatgpt-back-to-school-2026",
+        "openai-codex-for-students",
+        "openai-student-collective-campus-leads"
+      ],
+      "notes": "Student promotions are announced at https://chatgpt.com/students (redirected to /college-students on 2026-11-28)."
+    },
+    {
+      "id": "claude-education",
+      "name": "Claude for Education",
+      "url": "https://claude.com/solutions/education",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "learning"
+      ],
+      "use": "Anthropic's student, educator and campus programmes and what each gives, by eligibility.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://claude.com/solutions/education",
+      "checked": "2026-11-28",
+      "record": "claude-campus-program",
+      "informs": [
+        "anthropic-claude-for-teachers"
+      ],
+      "notes": "anthropic.com/education redirects here."
+    },
+    {
+      "id": "gsoc",
+      "name": "Google Summer of Code",
+      "url": "https://summerofcode.withgoogle.com/",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities"
+      ],
+      "use": "Programme timeline (organisation and contributor application windows) and participating AI and developer-tool organisations.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://summerofcode.withgoogle.com/",
+      "checked": "2026-11-28",
+      "record": "google-summer-of-code"
+    },
+    {
+      "id": "outreachy-site",
+      "name": "Outreachy",
+      "url": "https://www.outreachy.org/",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities"
+      ],
+      "use": "Paid internship rounds, application windows and eligibility rules.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.outreachy.org/",
+      "checked": "2026-11-28",
+      "record": "outreachy"
+    },
+    {
+      "id": "lfx-mentorship",
+      "name": "LFX Mentorship (Linux Foundation)",
+      "url": "https://mentorship.linuxfoundation.org/",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities"
+      ],
+      "use": "Paid mentorship terms across Linux Foundation projects, including AI and agent projects.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://mentorship.linuxfoundation.org/",
+      "checked": "2026-11-28",
+      "record": "lfx-mentorship-linux-foundation",
+      "notes": "mentorship.lfx.linuxfoundation.org redirects here."
+    },
+    {
+      "id": "mlh-events",
+      "name": "Major League Hacking events",
+      "url": "https://www.mlh.com/seasons/2027/events",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "community"
+      ],
+      "use": "Upcoming student hackathons, AI-themed events and the MLH Fellowship; confirm dates on each event's own page.",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.mlh.com/seasons/2027/events",
+      "checked": "2026-11-28",
+      "record": "mlh-hackathons",
+      "informs": [
+        "mlh-fellowship"
+      ],
+      "notes": "mlh.io now redirects to mlh.com. The season number in the URL rolls over each summer; the home page links the current season."
+    },
+    {
+      "id": "devpost-hackathons",
+      "name": "Devpost hackathons",
+      "url": "https://devpost.com/hackathons",
+      "kind": "aggregator",
+      "covers": [
+        "opportunities"
+      ],
+      "use": "Open online AI hackathons with prizes and credits; discovery only, confirm rules and deadline on the organiser's page.",
+      "priority": 2,
+      "trust": "aggregator",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://devpost.com/hackathons",
+      "checked": "2026-11-28",
+      "record": "devpost"
+    },
+    {
+      "id": "kaggle-competitions-list",
+      "name": "Kaggle competitions",
+      "url": "https://www.kaggle.com/competitions",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "learning"
+      ],
+      "use": "AI and coding-agent competitions and Kaggle's free intensive courses run with Google; the page renders client-side.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.kaggle.com/competitions",
+      "checked": "2026-11-28",
+      "record": "kaggle-competitions",
+      "informs": [
+        "kaggle-5-day-ai-agents-intensive",
+        "kaggle-learn"
+      ]
+    },
+    {
+      "id": "nairr-pilot",
+      "name": "NAIRR Pilot",
+      "url": "https://nairrpilot.org/",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities"
+      ],
+      "use": "Calls for US researchers and educators to request compute, model API credits and platform access.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "United States",
+      "verifiedFrom": "https://nairrpilot.org/",
+      "checked": "2026-11-28",
+      "record": "nairr-pilot-allocations"
+    },
+    {
+      "id": "hack-club-site",
+      "name": "Hack Club",
+      "url": "https://hackclub.com/",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "community"
+      ],
+      "use": "Programmes, grants and hackathons for teenagers who build and ship projects.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://hackclub.com/",
+      "checked": "2026-11-28",
+      "record": "hack-club"
+    },
+    {
+      "id": "gh-org-datawhalechina",
+      "name": "Datawhale on GitHub (datawhalechina)",
+      "url": "https://github.com/datawhalechina",
+      "kind": "github-org",
+      "covers": [
+        "learning"
+      ],
+      "use": "New free Chinese open-source tutorials on LLMs, agents and AI coding, such as self-llm and happy-llm.",
+      "priority": 3,
+      "trust": "community",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "verifiedFrom": "https://github.com/datawhalechina",
+      "checked": "2026-11-28",
+      "record": "datawhale",
+      "notes": "datawhale.cn renders client-side; the GitHub organisation is readable."
+    },
+    {
+      "id": "modelscope",
+      "name": "ModelScope (魔搭社区)",
+      "url": "https://www.modelscope.cn/",
+      "kind": "community",
+      "covers": [
+        "models",
+        "learning",
+        "opportunities"
+      ],
+      "use": "Chinese open models, courses and competitions (see the 开发者实践 section); renders client-side.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "verifiedFrom": "https://www.modelscope.cn/",
+      "checked": "2026-11-28",
+      "record": "modelscope-model-and-dataset-hub"
+    },
+    {
+      "id": "qbitai",
+      "name": "量子位 QbitAI",
+      "url": "https://www.qbitai.com/",
+      "kind": "blog",
+      "covers": [
+        "models",
+        "tools"
+      ],
+      "use": "Chinese AI news, often first with Chinese model and coding-tool launches; confirm on the provider's page.",
+      "priority": 3,
+      "trust": "aggregator",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "verifiedFrom": "https://www.qbitai.com/",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "juejin-ai-coding",
+      "name": "掘金 AI编程 tag",
+      "url": "https://juejin.cn/tag/AI%E7%BC%96%E7%A8%8B",
+      "kind": "community",
+      "covers": [
+        "learning",
+        "tools"
+      ],
+      "use": "Chinese developer articles on AI coding tools (TRAE, Claude Code, Cursor, Lingma); leads for Chinese guides and tools.",
+      "priority": 3,
+      "trust": "community",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "verifiedFrom": "https://juejin.cn/tag/AI%E7%BC%96%E7%A8%8B",
+      "checked": "2026-11-28",
+      "record": "juejin"
+    },
+    {
+      "id": "tianchi",
+      "name": "阿里云天池 Tianchi competitions",
+      "url": "https://tianchi.aliyun.com/competition",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "learning"
+      ],
+      "use": "Chinese AI and LLM competitions with prizes, plus free learning tracks.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "verifiedFrom": "https://tianchi.aliyun.com/competition",
+      "checked": "2026-11-28",
+      "informs": [
+        "tianchi-notebook-lab"
+      ]
+    },
+    {
+      "id": "zenn-ai-driven-dev",
+      "name": "Zenn: AI駆動開発 topic",
+      "url": "https://zenn.dev/topics/ai%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA",
+      "kind": "community",
+      "covers": [
+        "learning",
+        "tools"
+      ],
+      "use": "Japanese developer articles and free books on AI-driven development; also see the claudecode and aiエージェント topics.",
+      "priority": 3,
+      "trust": "community",
+      "language": [
+        "ja"
+      ],
+      "region": "Japan",
+      "verifiedFrom": "https://zenn.dev/topics/ai%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA",
+      "checked": "2026-11-28",
+      "record": "zenn"
+    },
+    {
+      "id": "qiita-ai-driven-dev",
+      "name": "Qiita: AI駆動開発 tag",
+      "url": "https://qiita.com/tags/ai%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA",
+      "kind": "community",
+      "covers": [
+        "learning",
+        "tools"
+      ],
+      "use": "Japanese how-to articles on AI coding tools and agents; leads for Japanese guides.",
+      "priority": 3,
+      "trust": "community",
+      "language": [
+        "ja"
+      ],
+      "region": "Japan",
+      "verifiedFrom": "https://qiita.com/tags/ai%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA",
+      "checked": "2026-11-28",
+      "record": "qiita"
+    },
+    {
+      "id": "connpass-ai-events",
+      "name": "connpass: AI駆動開発 events",
+      "url": "https://connpass.com/search/?q=AI%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA",
+      "kind": "aggregator",
+      "covers": [
+        "community",
+        "opportunities"
+      ],
+      "use": "Japanese study groups, hackathons and meetups on AI coding; confirm on the organiser's page.",
+      "priority": 3,
+      "trust": "aggregator",
+      "language": [
+        "ja"
+      ],
+      "region": "Japan",
+      "verifiedFrom": "https://connpass.com/search/?q=AI%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA",
+      "checked": "2026-11-28",
+      "record": "connpass"
+    },
+    {
+      "id": "matsuo-lab-courses",
+      "name": "松尾研 Matsuo Lab open courses (University of Tokyo)",
+      "url": "https://weblab.t.u-tokyo.ac.jp/news/open_courses/",
+      "kind": "course-catalogue",
+      "covers": [
+        "learning"
+      ],
+      "use": "Application windows for the lab's public courses, including its large language model courses; confirm cost and eligibility per course.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "ja"
+      ],
+      "region": "Japan",
+      "verifiedFrom": "https://weblab.t.u-tokyo.ac.jp/news/open_courses/",
+      "checked": "2026-11-28",
+      "record": "utokyo-matsuo-lab-public-courses"
+    },
+    {
+      "id": "geeknews-rss",
+      "name": "GeekNews (긱뉴스)",
+      "url": "https://news.hada.io/rss/news",
+      "kind": "aggregator",
+      "covers": [
+        "tools",
+        "learning"
+      ],
+      "use": "Korean summaries of new developer and AI coding tools; leads for Korean coverage, confirmed on the maker's page.",
+      "priority": 3,
+      "trust": "community",
+      "language": [
+        "ko"
+      ],
+      "region": "South Korea",
+      "verifiedFrom": "https://news.hada.io/rss/news",
+      "checked": "2026-11-28",
+      "record": "geeknews",
+      "notes": "news.hada.io answers plain fetchers with 403; its RSS feed (redirects to feeds.feedburner.com/geeknews-feed) loads."
+    },
+    {
+      "id": "nptel",
+      "name": "NPTEL (IITs and IISc)",
+      "url": "https://nptel.ac.in/",
+      "kind": "course-catalogue",
+      "covers": [
+        "learning"
+      ],
+      "use": "Free IIT and IISc courses each semester, including AI and software engineering; certification exams cost extra.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "India",
+      "verifiedFrom": "https://nptel.ac.in/",
+      "checked": "2026-11-28",
+      "informs": [
+        "nptel-programming-with-generative-ai",
+        "nptel-introduction-to-large-language-models"
+      ]
+    },
+    {
+      "id": "indiaai",
+      "name": "IndiaAI (Government of India)",
+      "url": "https://indiaai.gov.in/",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "learning"
+      ],
+      "use": "IndiaAI Mission calls: compute access, fellowships, FutureSkills training and challenges.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "India",
+      "verifiedFrom": "https://indiaai.gov.in/",
+      "checked": "2026-11-28",
+      "informs": [
+        "indiaai-compute-capacity",
+        "indiaai-phd-fellowship",
+        "aikosh-indiaai",
+        "yuva-ai-for-all-guvi"
+      ]
+    },
+    {
+      "id": "unstop",
+      "name": "Unstop hackathons",
+      "url": "https://unstop.com/hackathons",
+      "kind": "aggregator",
+      "covers": [
+        "opportunities"
+      ],
+      "use": "Indian student hackathons and AI challenges; discovery only, confirm on the organiser's page.",
+      "priority": 3,
+      "trust": "aggregator",
+      "language": [
+        "en"
+      ],
+      "region": "India",
+      "verifiedFrom": "https://unstop.com/hackathons",
+      "checked": "2026-11-28",
+      "notes": "Needs cookies, so a browser."
+    },
+    {
+      "id": "ai-singapore",
+      "name": "AI Singapore",
+      "url": "https://aisingapore.org/",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "learning",
+        "models"
+      ],
+      "use": "Apprenticeship and learning programmes, PhD fellowships, research grant calls and SEA-LION model releases.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "Singapore",
+      "verifiedFrom": "https://aisingapore.org/",
+      "checked": "2026-11-28",
+      "informs": [
+        "ai-singapore-ai-apprenticeship-programme",
+        "ai-singapore-learnai",
+        "sea-lion-ai-singapore"
+      ]
+    },
+    {
+      "id": "digitalent",
+      "name": "Digital Talent Scholarship (Komdigi, Indonesia)",
+      "url": "https://digitalent.komdigi.go.id/",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "learning"
+      ],
+      "use": "New rounds of the government's free digital and AI training scholarships and their eligibility.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "id"
+      ],
+      "region": "Indonesia",
+      "verifiedFrom": "https://digitalent.komdigi.go.id/",
+      "checked": "2026-11-28",
+      "record": "digital-talent-scholarship-komdigi"
+    },
+    {
+      "id": "platzi-catalogue",
+      "name": "Platzi",
+      "url": "https://platzi.com/",
+      "kind": "course-catalogue",
+      "covers": [
+        "learning"
+      ],
+      "use": "New Spanish-language courses on AI coding tools; most need a subscription, so confirm cost per course.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "es"
+      ],
+      "region": "Latin America",
+      "verifiedFrom": "https://platzi.com/",
+      "checked": "2026-11-28",
+      "record": "platzi",
+      "notes": "Some subpages answer plain fetchers with 403."
+    },
+    {
+      "id": "alura-imersoes",
+      "name": "Imersões Alura",
+      "url": "https://www.alura.com.br/imersao",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "learning"
+      ],
+      "use": "Free multi-day Portuguese immersion events on AI and programming, with their sign-up dates.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "pt"
+      ],
+      "region": "Brazil",
+      "verifiedFrom": "https://www.alura.com.br/imersao",
+      "checked": "2026-11-28",
+      "record": "alura"
+    },
+    {
+      "id": "deep-learning-indaba",
+      "name": "Deep Learning Indaba",
+      "url": "https://deeplearningindaba.com/",
+      "kind": "community",
+      "covers": [
+        "community",
+        "opportunities"
+      ],
+      "use": "Annual Indaba dates and application calls, the mentorship programme and awards, and local IndabaX events.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "Africa",
+      "verifiedFrom": "https://deeplearningindaba.com/",
+      "checked": "2026-11-28",
+      "record": "deep-learning-indaba-2026-indabax"
+    },
+    {
+      "id": "zindi-competitions",
+      "name": "Zindi challenges",
+      "url": "https://zindi.world/competitions",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "learning"
+      ],
+      "use": "African-focused AI competitions with prizes, and learning challenges; renders client-side.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "Africa",
+      "verifiedFrom": "https://zindi.world/competitions",
+      "checked": "2026-11-28",
+      "record": "zindi",
+      "notes": "zindi.africa redirects to zindi.world."
+    },
+    {
+      "id": "opportunities-for-africans",
+      "name": "Opportunities for Africans",
+      "url": "https://www.opportunitiesforafricans.com/",
+      "kind": "aggregator",
+      "covers": [
+        "opportunities"
+      ],
+      "use": "Fellowships, scholarships, trainings and competitions open to Africans; discovery only, every item needs the organiser's page.",
+      "priority": 3,
+      "trust": "aggregator",
+      "language": [
+        "en"
+      ],
+      "region": "Africa",
+      "verifiedFrom": "https://www.opportunitiesforafricans.com/",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ki-campus",
+      "name": "KI-Campus",
+      "url": "https://ki-campus.org/",
+      "kind": "course-catalogue",
+      "covers": [
+        "learning"
+      ],
+      "use": "New free German-language AI courses, including generative and agentic AI.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "de",
+        "en"
+      ],
+      "region": "Germany",
+      "verifiedFrom": "https://ki-campus.org/",
+      "checked": "2026-11-28",
+      "record": "ai-campus-germany"
+    },
+    {
+      "id": "eurohpc-ai-factories",
+      "name": "EuroHPC AI Factories",
+      "url": "https://www.eurohpc-ju.europa.eu/ai-factories_en",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities"
+      ],
+      "use": "Access calls for European researchers, startups and SMEs to AI-optimised supercomputers.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "Europe",
+      "verifiedFrom": "https://www.eurohpc-ju.europa.eu/ai-factories_en",
+      "checked": "2026-11-28",
+      "record": "eurohpc-ai-factories-access",
+      "notes": "The general access page (access-our-supercomputers_en) answered plain fetchers with 403 on 2026-11-28."
+    },
+    {
+      "id": "edraak",
+      "name": "Edraak (إدراك)",
+      "url": "https://www.edraak.org/",
+      "kind": "course-catalogue",
+      "covers": [
+        "learning"
+      ],
+      "use": "Free Arabic-language courses, including programming and AI.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "ar"
+      ],
+      "region": "MENA",
+      "verifiedFrom": "https://www.edraak.org/",
+      "checked": "2026-11-28",
+      "record": "edraak-ai-for-employment",
+      "notes": "The record is the AI for Employment programme on Edraak; there is no platform-level row."
+    },
+    {
+      "id": "kaust-academy",
+      "name": "KAUST Academy",
+      "url": "https://academy.kaust.edu.sa/",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "learning"
+      ],
+      "use": "AI programmes for Saudi high-school and university students and professionals, with application windows.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "en",
+        "ar"
+      ],
+      "region": "Saudi Arabia",
+      "verifiedFrom": "https://academy.kaust.edu.sa/",
+      "checked": "2026-11-28",
+      "informs": [
+        "kaust-academy-ai-specialization",
+        "kaust-kasp-summer-ai-training-2026"
+      ]
+    },
+    {
+      "id": "kmooc-korea",
+      "name": "K-MOOC (한국형 온라인 공개강좌)",
+      "url": "https://www.kmooc.kr/",
+      "kind": "course-catalogue",
+      "covers": [
+        "learning"
+      ],
+      "use": "New free Korean university courses on 인공지능 (AI), 생성형 AI and programming, each with its enrolment window (수강신청기간); the home page lists course runs with their dates.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "ko"
+      ],
+      "region": "South Korea",
+      "verifiedFrom": "https://www.kmooc.kr/",
+      "checked": "2026-11-28",
+      "informs": [
+        "kmooc-konyang-generative-ai-api"
+      ],
+      "notes": "Probation since 2026-11-28. Its search pages render client-side; the home page is readable. There is no platform-level row; each course is its own row."
+    },
+    {
+      "id": "simplon-trainings",
+      "name": "Simplon.co trainings",
+      "url": "https://www.simplon.co/",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "learning"
+      ],
+      "use": "Free or funded French trainings in software development, data and AI (for example Développeur IA), with information sessions and intake dates; a free place depends on French funding schemes, so quote the programme page.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "fr"
+      ],
+      "region": "France",
+      "verifiedFrom": "https://www.simplon.co/",
+      "checked": "2026-11-28",
+      "record": "simplon-co",
+      "notes": "Probation since 2026-11-28."
+    },
+    {
+      "id": "dio-bootcamps",
+      "name": "DIO bootcamps",
+      "url": "https://www.dio.me/bootcamp",
+      "kind": "opportunity-source",
+      "covers": [
+        "learning",
+        "opportunities"
+      ],
+      "use": "Free partner bootcamps in Portuguese (\"Matricule-se grátis\"), many on AI agents and AI-assisted coding, each with its own enrolment window and sponsor terms; confirm on the bootcamp's own page.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "pt"
+      ],
+      "region": "Brazil",
+      "verifiedFrom": "https://www.dio.me/",
+      "checked": "2026-11-28",
+      "record": "dio-digital-innovation-one",
+      "notes": "Probation since 2026-11-28."
+    },
+    {
+      "id": "santander-open-academy-es",
+      "name": "Santander Open Academy (español)",
+      "url": "https://www.santanderopenacademy.com/es/index.html",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "learning"
+      ],
+      "use": "Scholarships, free online courses and live events with an \"Abierto hasta\" closing date, some on AI tools; check each call's own terms and countries.",
+      "priority": 3,
+      "trust": "official",
+      "language": [
+        "es"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.santanderopenacademy.com/es/index.html",
+      "checked": "2026-11-28",
+      "record": "santander-open-academy",
+      "notes": "Probation since 2026-11-28. The English version is https://www.santanderopenacademy.com/en/index.html (the row's homepage)."
+    },
+    {
+      "id": "yt-midudev",
+      "name": "midudev (YouTube)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8LeXCWOalN8SxlrPcG-PaQ",
+      "kind": "video-channel",
+      "covers": [
+        "tools",
+        "learning"
+      ],
+      "use": "Spanish-language videos on AI coding tools (Claude Code, open models, agents) and web development as they ship; a lead, so cite the provider's page.",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "es"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/midudev",
+      "checked": "2026-11-28",
+      "record": "midudev",
+      "notes": "Probation since 2026-11-28. The channel feed of youtube.com/@midudev (the RSS link on the channel page). His GitHub profile links the channel; midu.dev answered plain fetchers with 429 on 2026-11-28. Person: miguel-angel-duran."
+    }
+  ]
+}

@@ -3127,7 +3127,8 @@ Code changes and bug fixes follow the same path: a branch, a test that shows
 the problem, the fix, the checks, a pull request. The guide is
 [`maintenance/README.md`](maintenance/README.md); the rules every change must
 meet are [`maintenance/rules.md`](maintenance/rules.md); the playbooks for
-verifying, connecting, discovering, restructuring, fixing and reviewing are in
+verifying, connecting, discovering, restructuring, fixing and reviewing, and
+for the unattended daily routine and watching sources, are in
 [`maintenance/playbooks/`](maintenance/playbooks/).
 
 ## Conventions that are not obvious
