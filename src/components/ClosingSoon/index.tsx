@@ -351,8 +351,14 @@ function WindowRow({
           {tool ? null : (
             <span className={who.stated ? undefined : styles.unstated} data-who-token="">
               {/* A chip has no column header, so a missing answer names its
-                  question (review 2026-11-27, ux-8). */}
-              {who.stated ? who.words : translate({id: 'closing.row.whoUnstated', message: 'Who can apply: not stated'})}
+                  question (review 2026-11-27, ux-8); a row whose record has
+                  the eligibility sentence points to it in Details, as the
+                  Navigator's rows do. */}
+              {who.stated
+                ? who.words
+                : window.region
+                  ? translate({id: 'closing.row.whoDetails', message: 'Who can apply: see details'})
+                  : translate({id: 'closing.row.whoUnstated', message: 'Who can apply: not stated'})}
             </span>
           )}
           {tool || !window.where ? null : (
