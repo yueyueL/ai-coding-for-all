@@ -39,6 +39,7 @@ import {
   landscapeSearchFor,
   landscapeStateFromSearch,
   parseCompareParam,
+  resolveCompareIds,
   serializeCompareParam,
   featuredFromSearch,
   tileFaceName,
@@ -326,6 +327,8 @@ assert.equal(recovered.relatedUsed, true);
     inference: Object.keys(INFERENCE_TEXT),
     maker: MADE_BY_VALUES,
     section: (pillar, group) => readLandscapeSection(sectionCategories, pillar, group),
+    rows: new Set(['cursor', 'claude-code', 'zed', 'aider', 'windsurf']),
+    aliases: {'codeium-windsurf': 'windsurf'},
   };
   const read = (search, typed) => landscapeStateFromSearch(search, vocabulary, typed);
   const settled = (search) => landscapeSearchFor(search, read(search));
@@ -337,6 +340,7 @@ assert.equal(recovered.relatedUsed, true);
     ['cost=not-a-cost', ''],
     ['level=varies&maker=nobody&lifecycle=gone&topic=x', ''],
     ['compare=cursor,cursor', 'compare=cursor'],
+    ['compare=codeium-windsurf,not-a-row,claude-code', 'compare=windsurf%2Cclaude-code'],
     ['view=card&tile=64&q=agent', 'q=agent&atlas=directory'],
     ['atlas=start', 'featured=1'],
     ['pillar=resources&group=work-surfaces', 'pillar=resources'],
@@ -357,6 +361,17 @@ assert.equal(recovered.relatedUsed, true);
   assert.equal(read('', 'python').q, 'python', 'a search typed before hydration is read');
   assert.equal(read('', '   ').q, '', 'whitespace is not a search');
 
+  // ?compare= holds only ids the tray can draw: a retired id is forwarded to
+  // the row that replaced it, an unknown one dropped, before the cap of four.
+  const {rows, aliases} = vocabulary;
+  assert.deepEqual(resolveCompareIds('codeium-windsurf,not-a-row,claude-code', rows, aliases), ['windsurf', 'claude-code']);
+  assert.deepEqual(resolveCompareIds('codeium-windsurf,windsurf', rows, aliases), ['windsurf'], 'one row, once');
+  assert.deepEqual(resolveCompareIds('gone,cursor,zed,aider,claude-code,windsurf', rows, aliases), ['cursor', 'zed', 'aider', 'claude-code']);
+  assert.deepEqual(resolveCompareIds(' cursor , ,zed', rows), ['cursor', 'zed']);
+  assert.deepEqual(resolveCompareIds('cursor', rows, {cursor: 'zed'}), ['cursor'], 'an alias never shadows a live row');
+  assert.deepEqual(resolveCompareIds('constructor,__proto__,toString', rows, aliases), [], 'nothing inherited is an alias');
+  assert.deepEqual(resolveCompareIds(null, rows, aliases), []);
+  assert.deepEqual(resolveCompareIds('', rows, aliases), []);
 }
 
 const liveItems = [];

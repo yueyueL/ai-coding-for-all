@@ -634,7 +634,9 @@ const PILLAR_KEYS = (rawLandscape as {categories: {key: string}[]}).categories.m
   (category) => category.key,
 );
 // What an address is read against (landscapeStateFromSearch): the values each
-// control has. The section is read with the address's own hash, in the reader.
+// control has, and the rows ?compare= can name, with retired ids forwarded as
+// the #landscape-entry- handler forwards them. The section is read with the
+// address's own hash, in the reader.
 const LANDSCAPE_ADDRESS = {
   cost: [FREE_TO_START, ...Object.keys(COST_LABELS)],
   topic: Object.keys(TOPIC_LABELS),
@@ -645,6 +647,8 @@ const LANDSCAPE_ADDRESS = {
   deployment: Object.keys(DEPLOYMENT_LABELS),
   inference: Object.keys(INFERENCE_LABELS),
   maker: MADE_BY_VALUES,
+  rows: ROW_IDS,
+  aliases: ROW_ALIASES,
 };
 
 // The question a suggested starting point answers, per shelf and row: the shelf's own
@@ -3343,12 +3347,13 @@ export default function LandscapePage(): ReactNode {
       // and Forward then had nowhere to go. Claiming the arrived-at URL as
       // already-written makes the follow-up write a no-op replace.
       // An old address — ?view=card, ?tile=, ?atlas=start, ?state=reviewed,
-      // ?card=, ?adoption=widely-used, a value no control has, a repeated
-      // ?compare= id — is read as what it meant, and the write below
-      // rewrites it. What is claimed is exactly the address that write
-      // produces, so the rewrite is a replace: arriving by an old bookmark
-      // must not add a history step, or Back lands on the old address, which
-      // rewrites itself again, and the reader cannot leave the page.
+      // ?card=, ?adoption=widely-used, a value no control has, a retired,
+      // unknown or repeated ?compare= id — is read as what it meant, and the
+      // write below rewrites it. What is claimed is exactly the address that
+      // write produces, so the rewrite is a replace: arriving by an old
+      // bookmark must not add a history step, or Back lands on the old
+      // address, which rewrites itself again, and the reader cannot leave the
+      // page.
       const next = landscapeStateFromSearch(
         window.location.search,
         {

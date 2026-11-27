@@ -308,8 +308,8 @@ export function landscapeSearchFor(
 }
 
 /** What a /landscape address is read against: the values each control has,
- * and the section its ?pillar= and ?group= name (readLandscapeSection). The
- * page passes its own, so this stays pure. */
+ * the section its ?pillar= and ?group= name (readLandscapeSection), and the
+ * rows ?compare= can name. The page passes its own, so this stays pure. */
 export type LandscapeAddressVocabulary = {
   cost: readonly string[];
   topic: readonly string[];
@@ -321,6 +321,10 @@ export type LandscapeAddressVocabulary = {
   inference: readonly string[];
   maker: readonly string[];
   section: (pillar: string | null, group: string | null) => {pillar: string; group: string};
+  /** Every row id the map draws. */
+  rows: ReadonlySet<string>;
+  /** Retired ids, each with the row that replaced it (data/retired-ids.json). */
+  aliases: Readonly<Record<string, string>>;
 };
 
 /**
@@ -377,7 +381,7 @@ export function landscapeStateFromSearch(
     adoption: adoption === 'widely-used' || adoption === 'shortlist' ? 'shortlist' : 'all',
     featured: featuredFromSearch(search) ? '1' : '',
     atlas: atlasModeFromSearch(search),
-    compare: serializeCompareParam(parseCompareParam(params.get('compare'))),
+    compare: serializeCompareParam(resolveCompareIds(params.get('compare'), vocabulary.rows, vocabulary.aliases)),
   };
 }
 
@@ -737,6 +741,27 @@ export function parseCompareParam(raw: string | null | undefined): string[] {
 
 export function serializeCompareParam(ids: readonly string[]): string {
   return parseCompareParam(ids.join(',')).join(',');
+}
+
+/**
+ * The ids a ?compare= address puts in the tray: a retired id forwarded to the
+ * row that replaced it (as the #landscape-entry- handler forwards one), an id
+ * the map does not draw dropped, then deduplicated and capped like any
+ * selection. The tray lists only rows it can draw, and an id it cannot draw
+ * counted toward "N selected", the cap of four and the Compare button while
+ * the reader had no way to remove it but "Clear selection".
+ */
+export function resolveCompareIds(
+  raw: string | null | undefined,
+  rows: ReadonlySet<string>,
+  aliases: Readonly<Record<string, string>> = {},
+): string[] {
+  const ids = (raw ?? '')
+    .split(',')
+    .map((part) => part.trim())
+    .map((id) => (!rows.has(id) && Object.hasOwn(aliases, id) ? aliases[id] : id))
+    .filter((id) => rows.has(id));
+  return parseCompareParam(ids.join(','));
 }
 
 export const COMPARE_FIELDS = [
