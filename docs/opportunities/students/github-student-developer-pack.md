@@ -5,7 +5,7 @@ description: A free bundle of developer tools, cloud credits, and partner offers
 level: newcomer
 language: English
 cost: student
-access: "Verify your student status with GitHub Education using an academic email address or documents that prove current enrollment (school ID with an enrollment date, class schedule, transcript, or an enrollment verification letter). You must be at least 13 and enrolled in a degree- or diploma-granting program. Verification is free. The pack page currently lists GitHub Copilot Student as available to verified students (re-checked 2026-11-28); education approval and Copilot plan activation remain separate steps."
+access: "Verify your student status with GitHub Education using documents that prove current enrollment (school ID with an enrollment date, class schedule, transcript, or an enrollment verification letter); if recent applicants from your school verified with an academic email, you must also add and verify one before applying. You must be at least 13 and enrolled in a degree- or diploma-granting program. Verification is free. The pack page currently lists GitHub Copilot Student as available to verified students (re-checked 2026-11-28); education approval and Copilot plan activation remain separate steps."
 source: https://education.github.com/pack
 tags: [newcomer, student, credits, tools, by-product-company]
 maturity: established

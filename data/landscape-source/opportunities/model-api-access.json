@@ -535,19 +535,6 @@
     },
     {
       "kind": "hub",
-      "permalink": "/docs/opportunities/model-apis/mistral",
-      "links": {
-        "pricing": "https://mistral.ai/pricing/api",
-        "documentation": "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key"
-      },
-      "linksChecked": "2026-07-28",
-      "topics": [
-        "llm-foundations"
-      ],
-      "track": "provider-free-tiers"
-    },
-    {
-      "kind": "hub",
       "permalink": "/docs/opportunities/model-apis/openai-api",
       "links": {
         "documentation": "https://developers.openai.com/api/reference/overview",
@@ -1381,7 +1368,7 @@
         },
         {
           "kind": "prerequisite",
-          "value": "STEP 1「さくらインターネットの会員IDを作成 … ご登録には電話番号が必要です。（電話番号認証を行います）」STEP 2「「さくらのクラウド」をご利用いただく際にはクレジットカード登録が必要です。」 「さくらのAI Engineをご利用いただくにあたり、さくらインターネット 会員ID、さくらのクラウド プロジェクトが必要となります。」",
+          "value": "Step 1: create a Sakura Internet member ID, which needs a phone number for verification (「ご登録には電話番号が必要です。（電話番号認証を行います）」); step 2: create a Sakura Cloud project, which needs a registered credit card (「「さくらのクラウド」をご利用いただく際にはクレジットカード登録が必要です。」).",
           "url": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
           "checked": "2026-11-28"
         },
@@ -1389,6 +1376,12 @@
           "kind": "region",
           "value": "The checked Japanese product and manual pages publish no finite eligible-country list; the service describes itself as 「モデルの実行・通信を、すべて国内クラウドで完結」 (execution and traffic completed entirely inside Japan).",
           "url": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "application",
+          "value": "With a Sakura Internet member ID (phone verification is mandatory) and a Sakura Cloud project, accept the AI Engine terms in the control panel, choose a plan and issue an account token. AI Engine is paid by credit card only, so even the free plan requires a credit card.",
+          "url": "https://manual.sakura.ad.jp/cloud/ai-engine/02-howto.html",
           "checked": "2026-11-28"
         }
       ],
@@ -1902,7 +1895,7 @@
       "id": "mixedbread-starter-free-credits",
       "name": "Mixedbread Starter free credits",
       "homepage": "https://www.mixedbread.com/",
-      "summary": "Hosted search and reranking APIs over text, PDFs, tables, images and video, with a Starter tier of one-time credits and no card.",
+      "summary": "Hosted search and reranking APIs over text, images, PDFs, video and audio, with a Starter tier of $5 one-time credits and no card.",
       "cost": "free-tier",
       "added": "2026-08-16",
       "costEvidence": {
@@ -1954,7 +1947,7 @@
       "id": "gigachat-api-individual-free-tokens",
       "name": "GigaChat API free token allowance for individuals",
       "homepage": "https://developers.sber.ru/docs/ru/gigachat/individuals-quickstart",
-      "summary": "Sber's GigaChat API gives an individual account 365 million free text-generation tokens a year.",
+      "summary": "Sber's GigaChat API gives an individual account 365 million free text-generation tokens in freemium mode, each allowance valid for 12 months.",
       "cost": "freemium",
       "added": "2026-08-17",
       "costEvidence": {
@@ -1979,13 +1972,13 @@
       "facts": [
         {
           "kind": "benefit",
-          "value": "An individual account receives 365,000,000 free tokens per year: 250,000,000 on Lite models (GigaChat or GigaChat-2), 40,000,000 on Pro, 25,000,000 on Max and 50,000,000 on GigaChat-3-Ultra.",
+          "value": "An individual account receives 365,000,000 free tokens, each allowance valid for 12 months: 250,000,000 on Lite models (GigaChat or GigaChat-2), 40,000,000 on Pro, 25,000,000 on Max and 50,000,000 on GigaChat-3-Ultra.",
           "url": "https://developers.sber.ru/docs/ru/gigachat/tariffs/individual-tariffs",
           "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
-          "value": "Free generation runs in a single thread and each allowance is valid for 12 months. Individuals cannot buy new token packages after 1 November 2026 (existing ones run until they expire); paid GigaChat models are offered on the cloud.ru platform.",
+          "value": "Free generation runs in one thread; each allowance is valid for 12 months. Individuals cannot buy new token packages after 1 November 2026 (existing ones work until they expire or run out, whichever comes first). GigaChat models, prices and terms are on the cloud.ru platform.",
           "url": "https://developers.sber.ru/docs/ru/gigachat/tariffs/individual-tariffs",
           "checked": "2026-11-28"
         },
@@ -2100,7 +2093,7 @@
         },
         {
           "kind": "commitment",
-          "value": "The credit is a one-time grant, valid for one year, that does not reset monthly; once used, use continues only by topping up the prepaid credit wallet.",
+          "value": "The credit is a one-time grant, valid for one year, that does not reset monthly; once used, you top up the prepaid credit wallet to continue, or get in touch with Gladia for a demo. Moving to the Enterprise plan goes through Gladia's sales team.",
           "url": "https://www.gladia.io/pricing",
           "checked": "2026-11-28"
         },
@@ -2402,7 +2395,7 @@
     {
       "kind": "map-only",
       "id": "roboflow-public-plan",
-      "name": "Roboflow Public plan",
+      "name": "Roboflow Free Tier (formerly Roboflow Public plan)",
       "homepage": "https://roboflow.com/pricing",
       "summary": "Computer-vision platform whose $0 Free Tier needs no credit card and includes 10 monthly credits for training and hosted inference.",
       "cost": "free-tier",
@@ -2785,7 +2778,7 @@
           "checked": "2026-11-28"
         }
       ],
-      "track": "provider-free-tiers"
+      "track": "trial-credits"
     },
     {
       "kind": "map-only",
@@ -2901,6 +2894,19 @@
       ],
       "track": "gateways-and-routers",
       "madeBy": "nonprofit"
+    },
+    {
+      "kind": "hub",
+      "permalink": "/docs/opportunities/model-apis/mistral",
+      "links": {
+        "pricing": "https://mistral.ai/pricing/api",
+        "documentation": "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key"
+      },
+      "linksChecked": "2026-07-28",
+      "topics": [
+        "llm-foundations"
+      ],
+      "track": "prepaid-model-providers"
     }
   ],
   "overview": [

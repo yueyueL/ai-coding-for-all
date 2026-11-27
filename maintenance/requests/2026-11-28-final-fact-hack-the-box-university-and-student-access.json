@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "2026-11-28-final-fact-hack-the-box-university-and-student-access",
+  "title": "Hack The Box student access: add the route for students whose school issues no email",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Hack The Box's help article \"Getting the Student Subscription\" (dated October 14, 2026) on 2026-11-28. Besides the two email routes the application fact already names (add an institutional email as a verified secondary address; ask support to validate the domain), it has a section \"Activating the Student Plan for Students with No Academic Email\": such a student opens a support ticket with proof of current enrollment (a current student ID showing an expiration date or the current academic year, a registration or tuition receipt for the active term, or a signed enrollment letter on institutional letterhead). The fact named only the email routes, so a reader whose school issues no email saw no way to get the Student plan; now they see one. The first sentence was re-checked against the University Offerings article, read the same day (\"The review process for a University application typically takes between 5 and 10 working days.\"); only its wording is shorter, to keep the fact within the 280-character limit.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "hack-the-box-university-and-student-access",
+      "kind": "application",
+      "expect": "Institutions submit the University creation form and normally receive a decision within five to ten working days. Individuals verify an institutional email as a secondary account address or request manual domain validation through support.",
+      "value": "Institutions submit the University creation form; review normally takes five to ten working days. Individuals verify a school email as a secondary address or ask support to validate the domain. Students whose school issues no email send support proof of current enrollment.",
+      "evidence": {
+        "url": "https://help.hackthebox.com/en/articles/13465244-getting-the-student-subscription",
+        "checked": "2026-11-28",
+        "quote": "To verify your student status without an academic email address, you must open a ticket with our support team and provide valid proof of your current enrollment."
+      },
+      "reason": "The Student Subscription article now describes manual verification with proof of enrollment for students whose institution issues no academic email; the fact named only the two email routes."
+    }
+  ]
+}

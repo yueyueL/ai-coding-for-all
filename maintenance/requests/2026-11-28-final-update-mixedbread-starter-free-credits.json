@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "2026-11-28-final-update-mixedbread-starter-free-credits",
+  "title": "Mixedbread Starter: the summary lists the formats the homepage names",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://www.mixedbread.com/ and https://www.mixedbread.com/pricing on 2026-11-28. The homepage says \"Supports text, images, PDFs, video, and audio across 100+ languages.\" and does not name tables anywhere. The prerequisite fact already says this, but the summary still listed tables and left out audio, so the row contradicted itself. The summary now names the homepage's formats and the Starter credit amount from the pricing page (\"Starter is free and comes with $5 in one-time credits, no card required.\"), which the benefit fact already cites; the verify operation carries that quote so the check reads it, and moves no date.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "mixedbread-starter-free-credits",
+      "set": {
+        "summary": "Hosted search and reranking APIs over text, images, PDFs, video and audio, with a Starter tier of $5 one-time credits and no card."
+      },
+      "expect": {
+        "summary": "Hosted search and reranking APIs over text, PDFs, tables, images and video, with a Starter tier of one-time credits and no card."
+      },
+      "evidence": {
+        "url": "https://www.mixedbread.com/",
+        "checked": "2026-11-28",
+        "quote": "Supports text, images, PDFs, video, and audio across 100+ languages."
+      },
+      "reason": "The homepage lists audio and no longer names tables; the $5 comes from the pricing page the benefit fact cites."
+    },
+    {
+      "op": "verify",
+      "id": "mixedbread-starter-free-credits",
+      "checked": "2026-11-28",
+      "urls": ["https://www.mixedbread.com/pricing"],
+      "quotes": [
+        {"url": "https://www.mixedbread.com/pricing", "quote": "Starter is free and comes with $5 in one-time credits, no card required."}
+      ]
+    }
+  ]
+}

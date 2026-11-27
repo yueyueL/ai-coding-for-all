@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "2026-11-28-final-fact-gigachat-api-individual-free-tokens",
+  "title": "GigaChat API for individuals: free tokens are valid for 12 months, not a yearly grant",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the individual tariffs page (updated 24 November 2026) on 2026-11-28. In freemium mode an individual gets 365,000,000 free text-generation tokens (\"В рамках Freemium-режима пользователи получают 365 000 000 бесплатных токенов для генерации текста\"), each block with \"Срок действия 12 месяцев\"; the page says nothing about renewal. The summary's \"a year\" and the benefit's \"per year\" read as a yearly grant, so both now say each allowance is valid for 12 months. The commitment fact shortened \"до окончания срока действия или до исчерпания лимита — что наступит раньше\" to \"until they expire\"; it now says until they expire or run out, whichever comes first, and says what the page says about cloud.ru (\"Работа с моделями GigaChat доступна на платформе cloud.ru. Каталог моделей, цены и условия размещены на сайте платформы.\") instead of \"paid GigaChat models\". The single thread and the end of package sales after 1 November 2026 still hold.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "gigachat-api-individual-free-tokens",
+      "set": {
+        "summary": "Sber's GigaChat API gives an individual account 365 million free text-generation tokens in freemium mode, each allowance valid for 12 months."
+      },
+      "expect": {
+        "summary": "Sber's GigaChat API gives an individual account 365 million free text-generation tokens a year."
+      },
+      "evidence": {
+        "url": "https://developers.sber.ru/docs/ru/gigachat/tariffs/individual-tariffs",
+        "checked": "2026-11-28",
+        "quote": "В рамках Freemium-режима пользователи получают 365 000 000 бесплатных токенов для генерации текста"
+      },
+      "reason": "Each freemium allowance is valid for 12 months; the page does not say it renews every year."
+    },
+    {
+      "op": "fact",
+      "id": "gigachat-api-individual-free-tokens",
+      "kind": "benefit",
+      "expect": "An individual account receives 365,000,000 free tokens per year: 250,000,000 on Lite models (GigaChat or GigaChat-2), 40,000,000 on Pro, 25,000,000 on Max and 50,000,000 on GigaChat-3-Ultra.",
+      "value": "An individual account receives 365,000,000 free tokens, each allowance valid for 12 months: 250,000,000 on Lite models (GigaChat or GigaChat-2), 40,000,000 on Pro, 25,000,000 on Max and 50,000,000 on GigaChat-3-Ultra.",
+      "evidence": {
+        "url": "https://developers.sber.ru/docs/ru/gigachat/tariffs/individual-tariffs",
+        "checked": "2026-11-28",
+        "quote": "250 000 000 токенов для генерации текста моделями Lite 12 месяцев"
+      },
+      "reason": "The table gives each allowance a 12-month validity, not a yearly grant."
+    },
+    {
+      "op": "fact",
+      "id": "gigachat-api-individual-free-tokens",
+      "kind": "commitment",
+      "expect": "Free generation runs in a single thread and each allowance is valid for 12 months. Individuals cannot buy new token packages after 1 November 2026 (existing ones run until they expire); paid GigaChat models are offered on the cloud.ru platform.",
+      "value": "Free generation runs in one thread; each allowance is valid for 12 months. Individuals cannot buy new token packages after 1 November 2026 (existing ones work until they expire or run out, whichever comes first). GigaChat models, prices and terms are on the cloud.ru platform.",
+      "evidence": {
+        "url": "https://developers.sber.ru/docs/ru/gigachat/tariffs/individual-tariffs",
+        "checked": "2026-11-28",
+        "quote": "Действующие пакеты продолжат работать до окончания срока действия или до исчерпания лимита — что наступит раньше."
+      },
+      "reason": "Existing packages end at expiry or when the limit is used up, whichever comes first; the page points to cloud.ru for models, prices and terms."
+    }
+  ]
+}

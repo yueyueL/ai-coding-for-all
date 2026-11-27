@@ -1,0 +1,17 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-final-move-mistral",
+  "title": "Mistral: list its API with the prepaid providers, not the free tiers",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Mistral's Usage and limits page (https://docs.mistral.ai/admin/billing-usage/usage-limits) on 2026-11-28: \"Free mode includes a monthly usage budget for trying Vibe and Studio. It doesn't include API access. Creating API keys and using the API require billing activation and pay-as-you-go.\" Its Subscription page (https://docs.mistral.ai/admin/billing-usage/subscriptions) adds: \"Pay-as-you-go is prepaid, so your Organization needs credits before you enable it.\" The row's cost is already paid and its page already says so, but its track is still provider-free-tiers, so the card sits under \"Call a model today without paying\" and its head prints \"Provider free tiers\". A same-shelf move with a new track puts it in \"Pay-as-you-go providers with no standing free tier\", beside openai-api, anthropic-api, deepseek-api and together-ai. The shelf, the id, the page and the shelf overview do not change; no Explore binding names this shelf's tracks. A move carries no evidence block, so the quotes are here. In the same change, by hand: drop the ai-free-tier tag from docs/opportunities/model-apis/mistral.md and relabel its \"Stay at $0\" Related line.",
+  "operations": [
+    {
+      "op": "move",
+      "id": "mistral",
+      "to": "opportunities/model-api-access",
+      "track": "prepaid-model-providers",
+      "reason": "Mistral's Free mode has no API access; API keys need billing activation and prepaid pay-as-you-go credit (usage-limits page, checked 2026-11-28)."
+    }
+  ]
+}

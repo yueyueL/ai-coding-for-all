@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "2026-11-28-final-fact-anyscale-cloud-credit",
+  "title": "Anyscale Cloud credit: a work email is tied to the larger credit, not required to sign up",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read on 2026-11-28: the pricing page (\"Get started with $100 credit\"; its menu button reads \"$500 in Credits for KubeRay\"); the sign-in page its sign-up buttons open (https://authkit.anyscale.com/, server-rendered: the heading reads \"Use work email for up to\" and the page's stylesheet adds \" $500 free credits\", so readers see \"Use work email for up to $500 free credits\"; it also offers Continue with Google and Continue with GitHub); and the admin get-started docs (now served at https://docs.anyscale.com/admin/get-started), which say \"Enter your email address. Verify your email. Set a password to sign in.\" and \"Organization owners are also responsible for providing a payment method.\" No page makes a work email a condition of signing up or of the $100; the sign-in page ties it to the larger credit. The eligibility fact cited console.anyscale.com/register/v2, a JavaScript shell (still unreadable today), and now cites the readable sign-in page. The application and prerequisite facts drop \"work email\"; the prerequisite also drops service terms and GPU availability, which the docs page does not mention. The summary keeps $100 as the headline and reports the sign-in page's words. Not settled: whether the $500 belongs only to the KubeRay campaign; the row says which page says what. The derived label stays \"Card required\".",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "anyscale-cloud-credit",
+      "kind": "eligibility",
+      "expect": "The current registration page says to use a work email for $100 in free credits. It publishes no student, researcher, startup, institution, citizenship or competitive-selection requirement.",
+      "value": "The pricing page offers \"$100 credit\" to get started; its sign-up buttons open a sign-in page that reads \"Use work email for up to $500 free credits\". Neither page publishes a student, researcher, startup, institution, citizenship or competitive-selection requirement.",
+      "evidence": {
+        "url": "https://authkit.anyscale.com/",
+        "checked": "2026-11-28",
+        "quote": "Use work email for up to"
+      },
+      "reason": "The cited registration page is a JavaScript shell; the readable sign-in page ties a work email to up to $500, not to the $100. The amount comes from the page's stylesheet, so the quote stops before it."
+    },
+    {
+      "op": "fact",
+      "id": "anyscale-cloud-credit",
+      "kind": "application",
+      "expect": "A user verifies a work email, creates a password and creates or joins an organization. The organization owner is responsible for supplying billing information and a payment method during platform setup.",
+      "value": "A user enters and verifies an email address, sets a password and creates or joins an organization. The organization owner is responsible for supplying billing information and a payment method during platform setup.",
+      "evidence": {
+        "url": "https://docs.anyscale.com/administration/get-started",
+        "checked": "2026-11-28",
+        "quote": "Enter your email address. Verify your email. Set a password to sign in."
+      },
+      "reason": "The docs ask for an email address; they never say work email."
+    },
+    {
+      "op": "fact",
+      "id": "anyscale-cloud-credit",
+      "kind": "prerequisite",
+      "expect": "Requires a work email, accepted service terms, an Anyscale organization, billing setup, and a configured Hosted or customer-owned cloud. GPU availability can depend on the selected cloud or support enablement.",
+      "value": "Requires a verified email address, an Anyscale organization whose owner enters billing information and a payment method, and an Anyscale cloud: an Anyscale-hosted (serverless) cloud on request, or a self-hosted cloud you set up.",
+      "evidence": {
+        "url": "https://docs.anyscale.com/administration/get-started",
+        "checked": "2026-11-28",
+        "quote": "Create an Anyscale organization. Set up the Anyscale cloud. Enter billing information."
+      },
+      "reason": "The docs page does not require a work email and does not mention service terms or GPU availability; the fact keeps what it says."
+    },
+    {
+      "op": "update",
+      "id": "anyscale-cloud-credit",
+      "set": {
+        "summary": "US$100 signup credit to try usage-based hosted CPU and GPU workloads powered by Ray; the sign-in page says up to $500 with a work email."
+      },
+      "expect": {
+        "summary": "US$100 signup credit for a work-email Anyscale organization to try usage-based hosted CPU and GPU workloads powered by Ray."
+      },
+      "evidence": {
+        "url": "https://www.anyscale.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "Get started with $100 credit"
+      },
+      "reason": "The pricing page offers the $100 with no work-email condition; the sign-in page (cited by the eligibility fact) ties a work email to up to $500."
+    }
+  ]
+}

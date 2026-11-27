@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "2026-11-28-final-update-manning-academic-evaluation-copies",
+  "title": "Manning academic evaluation copies: the page does not say desk copies are print",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://www.manning.com/academic on 2026-11-28. Evaluation copies are ebooks (\"All Manning evaluation copies will be made available as downloadable eBooks.\"), and after formal adoption an educator emails Manning \"to request two complimentary desk copies\". The page gives no format for desk copies: the word \"print\" does not appear on it, and the linked request form (https://www.manning.com/academic-request) loads only with JavaScript, so it could not be read. The summary and the benefit fact said \"print\" desk copies, and the fact said \"up to two\" where the page says \"two\". Both now say what the page says, so a reader does not expect printed books the page does not promise.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "manning-academic-evaluation-copies",
+      "set": {
+        "summary": "Approval-based no-charge ebook evaluation copies for North American educators, plus two complimentary desk copies after formal course adoption."
+      },
+      "expect": {
+        "summary": "Approval-based no-charge ebook evaluation copies for North American educators, plus complimentary print desk copies after formal course adoption."
+      },
+      "evidence": {
+        "url": "https://www.manning.com/academic",
+        "checked": "2026-11-28",
+        "quote": "If a book is formally adopted for a course, please send an email … to request two complimentary desk copies."
+      },
+      "reason": "The page does not say the desk copies are print."
+    },
+    {
+      "op": "fact",
+      "id": "manning-academic-evaluation-copies",
+      "kind": "benefit",
+      "expect": "Up to two downloadable ebook evaluation titles per course and semester; after formal adoption, up to two complimentary print desk copies, subject to approval.",
+      "value": "Up to two downloadable ebook evaluation titles per course and semester; after formal adoption, two complimentary desk copies requested by email, subject to approval.",
+      "evidence": {
+        "url": "https://www.manning.com/academic",
+        "checked": "2026-11-28",
+        "quote": "If a book is formally adopted for a course, please send an email … to request two complimentary desk copies."
+      },
+      "reason": "The page does not say the desk copies are print, and it says two, not up to two."
+    }
+  ]
+}

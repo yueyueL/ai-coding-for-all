@@ -640,7 +640,7 @@
       "id": "anyscale-cloud-credit",
       "name": "Anyscale Cloud $100 credit",
       "homepage": "https://www.anyscale.com/pricing",
-      "summary": "US$100 signup credit for a work-email Anyscale organization to try usage-based hosted CPU and GPU workloads powered by Ray.",
+      "summary": "US$100 signup credit to try usage-based hosted CPU and GPU workloads powered by Ray; the sign-in page says up to $500 with a work email.",
       "cost": "free-tier",
       "added": "2026-08-09",
       "costEvidence": {
@@ -675,13 +675,13 @@
       "facts": [
         {
           "kind": "eligibility",
-          "value": "The current registration page says to use a work email for $100 in free credits. It publishes no student, researcher, startup, institution, citizenship or competitive-selection requirement.",
-          "url": "https://console.anyscale.com/register/v2?render_flow=ray",
-          "checked": "2026-08-09"
+          "value": "The pricing page offers \"$100 credit\" to get started; its sign-up buttons open a sign-in page that reads \"Use work email for up to $500 free credits\". Neither page publishes a student, researcher, startup, institution, citizenship or competitive-selection requirement.",
+          "url": "https://authkit.anyscale.com/",
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
-          "value": "A user verifies a work email, creates a password and creates or joins an organization. The organization owner is responsible for supplying billing information and a payment method during platform setup.",
+          "value": "A user enters and verifies an email address, sets a password and creates or joins an organization. The organization owner is responsible for supplying billing information and a payment method during platform setup.",
           "url": "https://docs.anyscale.com/administration/get-started",
           "checked": "2026-11-28"
         },
@@ -699,7 +699,7 @@
         },
         {
           "kind": "prerequisite",
-          "value": "Requires a work email, accepted service terms, an Anyscale organization, billing setup, and a configured Hosted or customer-owned cloud. GPU availability can depend on the selected cloud or support enablement.",
+          "value": "Requires a verified email address, an Anyscale organization whose owner enters billing information and a payment method, and an Anyscale cloud: an Anyscale-hosted (serverless) cloud on request, or a self-hosted cloud you set up.",
           "url": "https://docs.anyscale.com/administration/get-started",
           "checked": "2026-11-28"
         },

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "2026-11-28-final-fact-gladia-free-credits",
+  "title": "Gladia free credits: once used, top up or get in touch with Gladia",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://www.gladia.io/pricing on 2026-11-28. The FAQ says \"New accounts get 50€ in free credits, valid for one year. … Once used, top up to continue, or get in touch for a demo.\" and, under changing plans, \"To move to Enterprise, or to change an existing contract, contact our sales team.\" The commitment fact said use continues \"only by topping up the prepaid credit wallet\", which leaves out the second route the page names and the Enterprise route. It now gives both. The one-year validity and the one-time grant still hold; the derived card label does not change.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "gladia-free-credits",
+      "kind": "commitment",
+      "expect": "The credit is a one-time grant, valid for one year, that does not reset monthly; once used, use continues only by topping up the prepaid credit wallet.",
+      "value": "The credit is a one-time grant, valid for one year, that does not reset monthly; once used, you top up the prepaid credit wallet to continue, or get in touch with Gladia for a demo. Moving to the Enterprise plan goes through Gladia's sales team.",
+      "evidence": {
+        "url": "https://www.gladia.io/pricing",
+        "checked": "2026-11-28",
+        "quote": "Once used, top up to continue, or get in touch for a demo"
+      },
+      "reason": "The page names two routes after the credit is used, not only a top-up, and sends Enterprise moves to its sales team."
+    }
+  ]
+}

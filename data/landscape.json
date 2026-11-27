@@ -45011,9 +45011,9 @@
               "facts": [
                 {
                   "kind": "eligibility",
-                  "value": "A Modal workspace on Starter or another plan; Starter includes $30 monthly compute credits, 3 seats, 100 containers and 10-GPU concurrency.",
+                  "value": "A Modal workspace on Starter or another plan; Starter includes $30 monthly compute credits, 3 seats, 250 containers and 10-GPU concurrency.",
                   "url": "https://modal.com/pricing",
-                  "checked": "2026-11-11"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
@@ -55792,10 +55792,10 @@
               "cost": "free",
               "added": "2026-08-05",
               "costEvidence": {
-                "url": "https://github.com/anthropics/courses/tree/master/anthropic_api_fundamentals",
-                "checked": "2026-08-27"
+                "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+                "checked": "2026-11-28"
               },
-              "costNote": "Free to read; running the notebooks needs an Anthropic API key, billed per token after a small starter credit.",
+              "costNote": "Free to read; running the notebooks needs an Anthropic API key, billed per token after free test credits for new users.",
               "topics": [
                 "llm-foundations",
                 "prompt-engineering"
@@ -57297,10 +57297,10 @@
               "cost": "free",
               "added": "2026-08-08",
               "costEvidence": {
-                "url": "https://ghuntley.com/agent/",
-                "checked": "2026-08-08"
+                "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+                "checked": "2026-11-28"
               },
-              "costNote": "Free to read; the examples call Claude with an Anthropic API key, billed per token after a small starter credit.",
+              "costNote": "Free to read; the examples call Claude with an Anthropic API key, billed per token after free test credits for new users.",
               "links": {
                 "repository": "https://github.com/ghuntley/how-to-build-a-coding-agent"
               },
@@ -72826,10 +72826,10 @@
               "summary": "Anthropic's free developer course on the Claude Platform: a first API call, model choice, the agent loop, tool use, skills, MCP and Managed Agents.",
               "cost": "free",
               "costEvidence": {
-                "url": "https://academy.claude.com/",
-                "checked": "2026-10-22"
+                "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+                "checked": "2026-11-28"
               },
-              "costNote": "The course is free; its code demos need a Claude Console account and API key, billed per token after a small starter credit.",
+              "costNote": "The course is free; its code demos need a Claude Console account and API key, billed per token after free test credits for new users.",
               "added": "2026-10-22",
               "lifecycle": "open",
               "topics": [
@@ -72872,9 +72872,9 @@
                 },
                 {
                   "kind": "application",
-                  "value": "Start from the course page; signing in only saves progress. The page notes that new Console accounts get \"a small amount of free credit to test the API\", after which credit is added under Settings > Billing.",
+                  "value": "Start from the course page; signing in only saves progress. The page says to check for credit on the Console's Billing page before the first API call and to add credit there if there is none.",
                   "url": "https://academy.claude.com/courses/claude-platform-101",
-                  "checked": "2026-10-22"
+                  "checked": "2026-11-28"
                 }
               ],
               "sharesDomainWith": [
@@ -184635,19 +184635,6 @@
             },
             {
               "kind": "hub",
-              "permalink": "/docs/opportunities/model-apis/mistral",
-              "links": {
-                "pricing": "https://mistral.ai/pricing/api",
-                "documentation": "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key"
-              },
-              "linksChecked": "2026-07-28",
-              "topics": [
-                "llm-foundations"
-              ],
-              "track": "provider-free-tiers"
-            },
-            {
-              "kind": "hub",
               "permalink": "/docs/opportunities/model-apis/openai-api",
               "links": {
                 "documentation": "https://developers.openai.com/api/reference/overview",
@@ -185481,7 +185468,7 @@
                 },
                 {
                   "kind": "prerequisite",
-                  "value": "STEP 1「さくらインターネットの会員IDを作成 … ご登録には電話番号が必要です。（電話番号認証を行います）」STEP 2「「さくらのクラウド」をご利用いただく際にはクレジットカード登録が必要です。」 「さくらのAI Engineをご利用いただくにあたり、さくらインターネット 会員ID、さくらのクラウド プロジェクトが必要となります。」",
+                  "value": "Step 1: create a Sakura Internet member ID, which needs a phone number for verification (「ご登録には電話番号が必要です。（電話番号認証を行います）」); step 2: create a Sakura Cloud project, which needs a registered credit card (「「さくらのクラウド」をご利用いただく際にはクレジットカード登録が必要です。」).",
                   "url": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
                   "checked": "2026-11-28"
                 },
@@ -185489,6 +185476,12 @@
                   "kind": "region",
                   "value": "The checked Japanese product and manual pages publish no finite eligible-country list; the service describes itself as 「モデルの実行・通信を、すべて国内クラウドで完結」 (execution and traffic completed entirely inside Japan).",
                   "url": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
+                  "checked": "2026-11-28"
+                },
+                {
+                  "kind": "application",
+                  "value": "With a Sakura Internet member ID (phone verification is mandatory) and a Sakura Cloud project, accept the AI Engine terms in the control panel, choose a plan and issue an account token. AI Engine is paid by credit card only, so even the free plan requires a credit card.",
+                  "url": "https://manual.sakura.ad.jp/cloud/ai-engine/02-howto.html",
                   "checked": "2026-11-28"
                 }
               ],
@@ -186002,7 +185995,7 @@
               "id": "mixedbread-starter-free-credits",
               "name": "Mixedbread Starter free credits",
               "homepage": "https://www.mixedbread.com/",
-              "summary": "Hosted search and reranking APIs over text, PDFs, tables, images and video, with a Starter tier of one-time credits and no card.",
+              "summary": "Hosted search and reranking APIs over text, images, PDFs, video and audio, with a Starter tier of $5 one-time credits and no card.",
               "cost": "free-tier",
               "added": "2026-08-16",
               "costEvidence": {
@@ -186054,7 +186047,7 @@
               "id": "gigachat-api-individual-free-tokens",
               "name": "GigaChat API free token allowance for individuals",
               "homepage": "https://developers.sber.ru/docs/ru/gigachat/individuals-quickstart",
-              "summary": "Sber's GigaChat API gives an individual account 365 million free text-generation tokens a year.",
+              "summary": "Sber's GigaChat API gives an individual account 365 million free text-generation tokens in freemium mode, each allowance valid for 12 months.",
               "cost": "freemium",
               "added": "2026-08-17",
               "costEvidence": {
@@ -186079,13 +186072,13 @@
               "facts": [
                 {
                   "kind": "benefit",
-                  "value": "An individual account receives 365,000,000 free tokens per year: 250,000,000 on Lite models (GigaChat or GigaChat-2), 40,000,000 on Pro, 25,000,000 on Max and 50,000,000 on GigaChat-3-Ultra.",
+                  "value": "An individual account receives 365,000,000 free tokens, each allowance valid for 12 months: 250,000,000 on Lite models (GigaChat or GigaChat-2), 40,000,000 on Pro, 25,000,000 on Max and 50,000,000 on GigaChat-3-Ultra.",
                   "url": "https://developers.sber.ru/docs/ru/gigachat/tariffs/individual-tariffs",
                   "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
-                  "value": "Free generation runs in a single thread and each allowance is valid for 12 months. Individuals cannot buy new token packages after 1 November 2026 (existing ones run until they expire); paid GigaChat models are offered on the cloud.ru platform.",
+                  "value": "Free generation runs in one thread; each allowance is valid for 12 months. Individuals cannot buy new token packages after 1 November 2026 (existing ones work until they expire or run out, whichever comes first). GigaChat models, prices and terms are on the cloud.ru platform.",
                   "url": "https://developers.sber.ru/docs/ru/gigachat/tariffs/individual-tariffs",
                   "checked": "2026-11-28"
                 },
@@ -186200,7 +186193,7 @@
                 },
                 {
                   "kind": "commitment",
-                  "value": "The credit is a one-time grant, valid for one year, that does not reset monthly; once used, use continues only by topping up the prepaid credit wallet.",
+                  "value": "The credit is a one-time grant, valid for one year, that does not reset monthly; once used, you top up the prepaid credit wallet to continue, or get in touch with Gladia for a demo. Moving to the Enterprise plan goes through Gladia's sales team.",
                   "url": "https://www.gladia.io/pricing",
                   "checked": "2026-11-28"
                 },
@@ -186502,7 +186495,7 @@
             {
               "kind": "map-only",
               "id": "roboflow-public-plan",
-              "name": "Roboflow Public plan",
+              "name": "Roboflow Free Tier (formerly Roboflow Public plan)",
               "homepage": "https://roboflow.com/pricing",
               "summary": "Computer-vision platform whose $0 Free Tier needs no credit card and includes 10 monthly credits for training and hosted inference.",
               "cost": "free-tier",
@@ -186885,7 +186878,7 @@
                   "checked": "2026-11-28"
                 }
               ],
-              "track": "provider-free-tiers"
+              "track": "trial-credits"
             },
             {
               "kind": "map-only",
@@ -187001,6 +186994,19 @@
               ],
               "track": "gateways-and-routers",
               "madeBy": "nonprofit"
+            },
+            {
+              "kind": "hub",
+              "permalink": "/docs/opportunities/model-apis/mistral",
+              "links": {
+                "pricing": "https://mistral.ai/pricing/api",
+                "documentation": "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key"
+              },
+              "linksChecked": "2026-07-28",
+              "topics": [
+                "llm-foundations"
+              ],
+              "track": "prepaid-model-providers"
             }
           ],
           "overview": [
@@ -187663,7 +187669,7 @@
               "id": "anyscale-cloud-credit",
               "name": "Anyscale Cloud $100 credit",
               "homepage": "https://www.anyscale.com/pricing",
-              "summary": "US$100 signup credit for a work-email Anyscale organization to try usage-based hosted CPU and GPU workloads powered by Ray.",
+              "summary": "US$100 signup credit to try usage-based hosted CPU and GPU workloads powered by Ray; the sign-in page says up to $500 with a work email.",
               "cost": "free-tier",
               "added": "2026-08-09",
               "costEvidence": {
@@ -187698,13 +187704,13 @@
               "facts": [
                 {
                   "kind": "eligibility",
-                  "value": "The current registration page says to use a work email for $100 in free credits. It publishes no student, researcher, startup, institution, citizenship or competitive-selection requirement.",
-                  "url": "https://console.anyscale.com/register/v2?render_flow=ray",
-                  "checked": "2026-08-09"
+                  "value": "The pricing page offers \"$100 credit\" to get started; its sign-up buttons open a sign-in page that reads \"Use work email for up to $500 free credits\". Neither page publishes a student, researcher, startup, institution, citizenship or competitive-selection requirement.",
+                  "url": "https://authkit.anyscale.com/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
-                  "value": "A user verifies a work email, creates a password and creates or joins an organization. The organization owner is responsible for supplying billing information and a payment method during platform setup.",
+                  "value": "A user enters and verifies an email address, sets a password and creates or joins an organization. The organization owner is responsible for supplying billing information and a payment method during platform setup.",
                   "url": "https://docs.anyscale.com/administration/get-started",
                   "checked": "2026-11-28"
                 },
@@ -187722,7 +187728,7 @@
                 },
                 {
                   "kind": "prerequisite",
-                  "value": "Requires a work email, accepted service terms, an Anyscale organization, billing setup, and a configured Hosted or customer-owned cloud. GPU availability can depend on the selected cloud or support enablement.",
+                  "value": "Requires a verified email address, an Anyscale organization whose owner enters billing information and a payment method, and an Anyscale cloud: an Anyscale-hosted (serverless) cloud on request, or a self-hosted cloud you set up.",
                   "url": "https://docs.anyscale.com/administration/get-started",
                   "checked": "2026-11-28"
                 },
@@ -194650,7 +194656,7 @@
                 },
                 {
                   "kind": "application",
-                  "value": "Institutions submit the University creation form and normally receive a decision within five to ten working days. Individuals verify an institutional email as a secondary account address or request manual domain validation through support.",
+                  "value": "Institutions submit the University creation form; review normally takes five to ten working days. Individuals verify a school email as a secondary address or ask support to validate the domain. Students whose school issues no email send support proof of current enrollment.",
                   "url": "https://help.hackthebox.com/en/articles/13465244-getting-the-student-subscription",
                   "checked": "2026-11-28"
                 },
@@ -194910,7 +194916,7 @@
               "name": "Qualcomm Academy 5G University Program",
               "homepage": "https://academy.qualcomm.com/course-catalog/5G-University-Program",
               "summary": "Free 5G courses, a certification exam and recruiter alerts for students at universities that have signed the Qualcomm Academy University Agreement.",
-              "cost": "free-tier",
+              "cost": "free",
               "added": "2026-08-08",
               "costEvidence": {
                 "url": "https://academy.qualcomm.com/course-catalog/5G-University-Program",
@@ -194955,7 +194961,7 @@
                 },
                 {
                   "kind": "commitment",
-                  "value": "Training is online and self-paced. The optional $29 exam is online, has a 40-minute limit after launch, must be completed within one year of purchase and provides a certificate after a passing result.",
+                  "value": "Training is online and self-paced. The optional certification exam is online, has a 40-minute limit after launch, must be completed within one year of purchase and provides a certificate after a passing result.",
                   "url": "https://academy.qualcomm.com/course-catalog/5G-Introductory-Certification",
                   "checked": "2026-11-28"
                 },
@@ -195923,7 +195929,7 @@
               "name": "Alibaba Cloud University Program (阿里云高校计划)",
               "nameLanguage": "zh-Hans",
               "homepage": "https://university.aliyun.com/",
-              "summary": "Alibaba Cloud's 云工开物 programme for students at Chinese higher-education institutions, with a ¥300 no-threshold coupon after identity verification.",
+              "summary": "Alibaba Cloud's 云工开物 programme for students at Chinese higher-education institutions, with a ¥300 voucher every 12 months after student verification.",
               "cost": "student",
               "added": "2026-08-17",
               "costEvidence": {
@@ -195960,7 +195966,7 @@
                 },
                 {
                   "kind": "benefit",
-                  "value": "A ¥300 no-minimum voucher, one per student every 12 months and valid for one year from claiming, usable on selected Alibaba Cloud public cloud products (\"阿里云部分公共云产品\"), plus AI courses and hands-on experiments in the learning center.",
+                  "value": "A ¥300 voucher, one per student every 12 months and valid for one year from claiming, usable on selected Alibaba Cloud public cloud products (\"阿里云部分公共云产品\"), plus AI courses and hands-on experiments in the learning center.",
                   "url": "https://university.aliyun.com/",
                   "checked": "2026-11-28"
                 },
@@ -195999,7 +196005,10 @@
               ],
               "lifecycle": "open",
               "access": {
-                "region": "Tencent Cloud's domestic Chinese campus offer; student authentication is required.",
+                "region": "Students at mainland Chinese higher-education institutions who pass Tencent Cloud student verification, which currently accepts only mainland residents with a second-generation ID card (not Hong Kong, Macau, Taiwan or foreign users).",
+                "countries": [
+                  "China"
+                ],
                 "account": "application",
                 "audience": [
                   "students"
@@ -196010,13 +196019,13 @@
               "facts": [
                 {
                   "kind": "eligibility",
-                  "value": "Students must complete student authentication (\"完成学生认证\"). Most items are limited to one per verified student (\"限购1台\").",
+                  "value": "Students at mainland Chinese higher-education institutions who pass Tencent Cloud student verification, which is currently only available to mainland residents with a second-generation ID card (not Hong Kong, Macau, Taiwan or foreign users). Most items: one per student (\"限购1台\").",
                   "url": "https://cloud.tencent.com/act/campus",
                   "checked": "2026-11-28"
                 },
                 {
                   "kind": "benefit",
-                  "value": "After student verification: up to 6 months of free 云开发 (cloud development, personal edition), a monthly free calling quota for image tagging, face detection and OCR, and an online course center with cloud courses.",
+                  "value": "After student verification: student-rate purchases of one of three servers, a TDSQL-C MySQL database and Tencent Cloud BI, and up to 6 months of free 云开发 (cloud development). Separately: monthly free AI quotas (image tagging, face detection, OCR) and an online course center.",
                   "url": "https://cloud.tencent.com/act/campus",
                   "checked": "2026-11-28"
                 },
@@ -198161,7 +198170,7 @@
                 },
                 {
                   "kind": "commitment",
-                  "value": "No application fee is published. Students get exclusive discounts on paid Hostinger products such as web hosting, the AI Website Builder and Hostinger AI Builder, not free service.",
+                  "value": "No application fee is published. Students of approved partners get exclusive coupon-code discounts, not free service; the page does not say which Hostinger products the codes cover.",
                   "url": "https://www.hostinger.com/educational-partnership",
                   "checked": "2026-11-28"
                 },
@@ -198358,7 +198367,7 @@
               "id": "manning-academic-evaluation-copies",
               "name": "Manning Academic Evaluation Copies",
               "homepage": "https://www.manning.com/academic",
-              "summary": "Approval-based no-charge ebook evaluation copies for North American educators, plus complimentary print desk copies after formal course adoption.",
+              "summary": "Approval-based no-charge ebook evaluation copies for North American educators, plus two complimentary desk copies after formal course adoption.",
               "cost": "free",
               "added": "2026-08-06",
               "costEvidence": {
@@ -198394,7 +198403,7 @@
                 },
                 {
                   "kind": "benefit",
-                  "value": "Up to two downloadable ebook evaluation titles per course and semester; after formal adoption, up to two complimentary print desk copies, subject to approval.",
+                  "value": "Up to two downloadable ebook evaluation titles per course and semester; after formal adoption, two complimentary desk copies requested by email, subject to approval.",
                   "url": "https://www.manning.com/academic",
                   "checked": "2026-11-28"
                 },

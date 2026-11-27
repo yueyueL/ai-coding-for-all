@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "2026-11-28-final-fact-sakura-ai-engine-free-plan",
+  "title": "Sakura AI Engine: even the free plan requires a registered credit card",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the setup manual (https://manual.sakura.ad.jp/cloud/ai-engine/02-howto.html, updated 2026-11-11) and the product page on 2026-11-28. The manual says \"さくらのAI Engineのご利用にはクレジットカードによるお支払いのみとなりますため、クレジットカードの登録が必要です。\" (AI Engine is paid by credit card only, so a card must be registered), that phone verification is mandatory before use, and that a Sakura Internet member ID and a Sakura Cloud project are needed; sign-up then means accepting the AI Engine terms, choosing a plan and issuing an account token. The row recorded the card only in its prerequisite fact, which the offer views do not read, so a reader saw \"Free account\" beside \"Whether a payment card is needed is not stated here.\" A new application fact, citing the manual, says even the free plan requires a credit card, so the row shows \"Card required\". The prerequisite fact cites the product page but quoted a sentence (\"さくらのAI Engineをご利用いただくにあたり、…\") that is only on the manual; it now carries only the product page's two steps, in English with the page's own words.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "sakura-ai-engine-free-plan",
+      "kind": "application",
+      "expect": null,
+      "value": "With a Sakura Internet member ID (phone verification is mandatory) and a Sakura Cloud project, accept the AI Engine terms in the control panel, choose a plan and issue an account token. AI Engine is paid by credit card only, so even the free plan requires a credit card.",
+      "evidence": {
+        "url": "https://manual.sakura.ad.jp/cloud/ai-engine/02-howto.html",
+        "checked": "2026-11-28",
+        "quote": "さくらのAI Engineのご利用にはクレジットカードによるお支払いのみとなりますため、クレジットカードの登録が必要です。"
+      },
+      "reason": "The card requirement sat only in the prerequisite fact, which the offer views do not read; the row said nothing about a card next to \"Free account\"."
+    },
+    {
+      "op": "fact",
+      "id": "sakura-ai-engine-free-plan",
+      "kind": "prerequisite",
+      "expect": "STEP 1「さくらインターネットの会員IDを作成 … ご登録には電話番号が必要です。（電話番号認証を行います）」STEP 2「「さくらのクラウド」をご利用いただく際にはクレジットカード登録が必要です。」 「さくらのAI Engineをご利用いただくにあたり、さくらインターネット 会員ID、さくらのクラウド プロジェクトが必要となります。」",
+      "value": "Step 1: create a Sakura Internet member ID, which needs a phone number for verification (「ご登録には電話番号が必要です。（電話番号認証を行います）」); step 2: create a Sakura Cloud project, which needs a registered credit card (「「さくらのクラウド」をご利用いただく際にはクレジットカード登録が必要です。」).",
+      "evidence": {
+        "url": "https://ai.sakura.ad.jp/sakura-ai/ai-engine/",
+        "checked": "2026-11-28",
+        "quote": "「さくらのクラウド」をご利用いただく際にはクレジットカード登録が必要です。"
+      },
+      "reason": "Its third quote is on the manual, not on the product page this fact cites; the manual's sentence now backs the application fact."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-final-update-public-ai-inference-utility",
+  "title": "Public AI Inference Utility: a one-off $2 starter credit, so it belongs with trial credits",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the developer portal's Plans & Rate Limits page (https://platform.publicai.co/plans) on 2026-11-28. Its \"Free\" tier is only a request rate (\"100 requests/minute\", \"Default when you create an API key\"), and \"Rate limits and token usage billing are separate\": \"Token usage is billed against wallet credits on the Billing page\". \"Every new user account receives $2 of free starter credit\", and after it \"You can add a payment method and top up your wallet to continue using models\". The models page (https://platform.publicai.co/models) prices every listed model per million tokens, from $0.10 / $0.20 to $0.82 / $2.92; none is free. So the only no-cost use is a one-off credit. The row's summary and facts already say this, but its track is provider-free-tiers, which files it under \"Call a model today without paying\" (\"A standing free tier with rate limits\"). trial-credits (\"One-off credit, then billing\") is where Sarvam and Infomaniak, also one-off credit then billing, already sit. track has no dated evidence block, so the quote travels with this request. In the same change, by hand: the collection page docs/learn/collections/models-in-your-language.md still calls it \"free at 100 requests a minute with an API key\".",
+  "operations": [
+    {
+      "op": "update",
+      "id": "public-ai-inference-utility",
+      "set": {"track": "trial-credits"},
+      "expect": {"track": "provider-free-tiers"},
+      "evidence": {
+        "url": "https://platform.publicai.co/plans",
+        "checked": "2026-11-28",
+        "quote": "Every new user account receives $2 of free starter credit."
+      },
+      "reason": "The Free tier is only a request-rate limit; tokens are billed from wallet credit after a one-off $2 starter credit."
+    }
+  ]
+}

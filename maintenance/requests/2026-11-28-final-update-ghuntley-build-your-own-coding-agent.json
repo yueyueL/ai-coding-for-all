@@ -1,0 +1,26 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-final-update-ghuntley-build-your-own-coding-agent",
+  "title": "Build Your Own Coding Agent: the Anthropic API credit is free test credit of no published size",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Anthropic's pricing page (https://platform.claude.com/docs/en/about-claude/pricing) on 2026-11-28. Its FAQ answers \"Are there free tiers or trials?\" with \"New users receive free credits to test the API.\" It gives no amount and does not call the credit small. The costNote said \"after a small starter credit\"; it now says only what the page says, matching the Anthropic API page on this site. The workshop's own pages do not describe Anthropic's credit, so the pricing page is the source: this update re-points costEvidence from https://ghuntley.com/agent/ (checked 2026-08-08) to that page. The cost stays free (the workshop is free to read).",
+  "operations": [
+    {
+      "op": "update",
+      "id": "ghuntley-build-your-own-coding-agent",
+      "set": {
+        "costNote": "Free to read; the examples call Claude with an Anthropic API key, billed per token after free test credits for new users."
+      },
+      "expect": {
+        "costNote": "Free to read; the examples call Claude with an Anthropic API key, billed per token after a small starter credit."
+      },
+      "evidence": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checked": "2026-11-28",
+        "quote": "New users receive free credits to test the API."
+      },
+      "reason": "Anthropic's pricing FAQ says new users receive free credits to test the API and gives no amount; \"small\" is not in the source."
+    }
+  ]
+}

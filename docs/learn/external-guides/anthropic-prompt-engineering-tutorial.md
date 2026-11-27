@@ -5,8 +5,9 @@ description: "Anthropic's official hands-on Claude prompting course — free to 
 level: newcomer
 language: English
 cost: free
-cost_note: "Free to read; the exercises need an Anthropic API key, billed per token after a small, unpublished starter credit."
-access: "All 9 chapters and the answer key are free to read on GitHub with no account. Running the interactive exercises needs an Anthropic API key from console.anthropic.com. Anthropic says new users receive a small amount of free API credits but publishes no amount or short expiry; verify the issued terms rather than relying on third-party figures."
+cost_note: "Free to read; the exercises need an Anthropic API key, billed per token after free test credits for new users (amount not published)."
+cost_source: "https://platform.claude.com/docs/en/about-claude/pricing"
+access: "All 9 chapters and the answer key are free to read on GitHub with no account. Running the interactive exercises needs an Anthropic API key from console.anthropic.com. Anthropic's pricing FAQ says new users receive free credits to test the API but gives no amount or expiry; verify the issued terms rather than relying on third-party figures."
 source: https://github.com/anthropics/prompt-eng-interactive-tutorial
 tags: [newcomer, free, prompting, guides, interactive, by-product-company]
 format: interactive

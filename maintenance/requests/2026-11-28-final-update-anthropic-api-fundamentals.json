@@ -1,0 +1,26 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-final-update-anthropic-api-fundamentals",
+  "title": "Anthropic API Fundamentals: the new-user API credit is free test credit of no published size",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Anthropic's pricing page (https://platform.claude.com/docs/en/about-claude/pricing) on 2026-11-28. Its FAQ answers \"Are there free tiers or trials?\" with \"New users receive free credits to test the API.\" It gives no amount and does not call the credit small. The costNote said \"after a small starter credit\"; it now says only what the page says. The Anthropic API page on this site was corrected the same way earlier today. The course repository's README does not mention credits, so the pricing page is the source: this update re-points costEvidence from the course repository (checked 2026-08-27) to that page. The cost stays free (the notebooks are free to read).",
+  "operations": [
+    {
+      "op": "update",
+      "id": "anthropic-api-fundamentals",
+      "set": {
+        "costNote": "Free to read; running the notebooks needs an Anthropic API key, billed per token after free test credits for new users."
+      },
+      "expect": {
+        "costNote": "Free to read; running the notebooks needs an Anthropic API key, billed per token after a small starter credit."
+      },
+      "evidence": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checked": "2026-11-28",
+        "quote": "New users receive free credits to test the API."
+      },
+      "reason": "Anthropic's pricing FAQ says new users receive free credits to test the API and gives no amount; \"small\" is not in the source."
+    }
+  ]
+}
