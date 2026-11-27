@@ -12,6 +12,9 @@
 
 import {inert} from './change-requests/describe.mjs';
 import {activeSetAside, isOpen, proposalsFrom} from './maintenance-memory.mjs';
+// Code-point order, never the machine's locale: the same files give the same
+// bytes everywhere.
+import {compareText} from './relationship-health.mjs';
 
 // Passed and closing dates: a reader acts on them within days.
 export const TIME_SENSITIVE = Object.freeze(['deadline-passed', 'closing-soon', 'date-passed']);
@@ -64,8 +67,8 @@ export async function buildReport({list, focusFile = null, pending = null, setAs
       focus: list.tasks.filter((task) => task.focus).length,
       focusFile,
       areas: Object.fromEntries(Object.entries(areas)
-        .sort(([a], [b]) => (AREA_ORDER.indexOf(a) - AREA_ORDER.indexOf(b)) || a.localeCompare(b))
-        .map(([name, area]) => [name, {total: area.total, kinds: Object.fromEntries(Object.entries(area.kinds).sort(([a, x], [b, y]) => y - x || a.localeCompare(b)))}])),
+        .sort(([a], [b]) => (AREA_ORDER.indexOf(a) - AREA_ORDER.indexOf(b)) || compareText(a, b))
+        .map(([name, area]) => [name, {total: area.total, kinds: Object.fromEntries(Object.entries(area.kinds).sort(([a, x], [b, y]) => y - x || compareText(a, b)))}])),
     },
     timeSensitive: list.tasks.filter((task) => TIME_SENSITIVE.includes(task.kind))
       .map((task) => ({key: task.key, kind: task.kind, priority: task.priority, question: task.question})),
@@ -81,7 +84,7 @@ export async function buildReport({list, focusFile = null, pending = null, setAs
       file: setAside.file,
       entries: [...activeSetAside(setAside.entries, list.today).values()]
         .map((entry) => ({...entry, inWorklist: matched.has(entry.key)}))
-        .sort((a, b) => a.key.localeCompare(b.key)),
+        .sort((a, b) => compareText(a.key, b.key)),
     };
   }
   if (site) report.site = await siteStatus(site, {fetchImpl, mainSha});

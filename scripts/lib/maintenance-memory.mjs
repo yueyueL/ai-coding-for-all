@@ -23,6 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {addDays, pendingFromBodies} from './change-requests/core.mjs';
+import {compareText} from './relationship-health.mjs';
 
 // ---------------------------------------------------------------------------
 // Pending pull requests
@@ -181,7 +182,7 @@ export function addSetAside(doc, {key, reason, note = null, days = SET_ASIDE_DEF
   if (text !== null && text.length > NOTE_MAX) throw new MemoryError(`--note must be at most ${NOTE_MAX} characters: one sentence for the next run and the report`);
   const entry = {key, reason, on: today, days, ...(text ? {note: text} : {})};
   const kept = doc.entries.filter((other) => other?.key !== key && (setAsideUntil(other) ?? '') >= today);
-  return {version: 1, entries: [...kept, entry].sort((a, b) => String(a.key).localeCompare(String(b.key)))};
+  return {version: 1, entries: [...kept, entry].sort((a, b) => compareText(a.key, b.key))};
 }
 
 export function clearSetAside(doc, key) {
