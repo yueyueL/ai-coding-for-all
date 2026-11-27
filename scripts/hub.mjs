@@ -21,6 +21,16 @@
 //   npm run hub -- describe <request.json> [--fetch]  the pull request body, before apply (after apply,
 //                                                 use the receipt's `body`: the request is then already applied)
 //   npm run hub -- review-coverage <date> [--write] [--check]  coverage and unresolved review cases
+//   ---- daily runs: any agent or person, any scheduler, no duplicated work ----
+//   npm run hub -- reproduce <request.json> --base <commit> --head <commit> [--fetch] [--today YYYY-MM-DD] [--json]
+//                                                 is a pull request exactly what its request produces? Rebuilds the
+//                                                 change on <base> with <base>'s own tool (a temporary worktree,
+//                                                 removed afterwards; apply --today defaults to the request id's
+//                                                 date) and compares the tree with <head>'s: REPRODUCED or
+//                                                 DIFFERENT (with git diff --stat), plus every flag, every quote
+//                                                 not confirmed (all of them without --fetch) and every changed
+//                                                 url, homepage, links or source field. Exit 0 only when
+//                                                 reproduced with none of those; 1 otherwise; 2 a usage error
 //   Also: --pending open-prs.json (worklist, duplicates, plan, apply) skips what an open pull request
 //   from this repository already proposes (gh pr list --state open --limit 300 --json
 //   number,url,body,headRefName,isCrossRepository --jq '[.[] | select(.isCrossRepository | not)]' > open-prs.json;
@@ -32,10 +42,12 @@
 // disconnect, verify, watch, rename, move, merge, remove — on rows, and on
 // people and organizations). maintenance/README.md is the guide. This file
 // only parses arguments and prints; the rules live in
-// scripts/lib/change-requests/ and the worklist in scripts/lib/maintenance-worklist.mjs.
+// scripts/lib/change-requests/, the worklist in scripts/lib/maintenance-worklist.mjs,
+// and the daily-run commands in scripts/lib/maintenance-reproduce.mjs.
 //
 // EXIT CODES: 0 done (or nothing to do); 1 refused or rolled back — nothing
-// was written; 2 a usage error.
+// was written (reproduce: not reproduced, or something needs review
+// attention); 2 a usage error.
 
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
@@ -59,6 +71,7 @@ import {shelfFields, skeleton, worklist} from './lib/maintenance-worklist.mjs';
 import {briefFor, renderBrief} from './lib/maintenance-brief.mjs';
 import {contentModel, renderContentModel} from './lib/content-model.mjs';
 import {reviewCoverage, renderReviewCoverage} from './lib/review-coverage.mjs';
+import {renderReproduce, reproduce} from './lib/maintenance-reproduce.mjs';
 
 // Large JSON goes to a pipe (`worklist --json | jq`); process.exit() would cut
 // it at the pipe buffer, so commands set the exit code and return.
@@ -140,6 +153,13 @@ function pendingOption(args) {
   return pendingFromBodies(bodies.filter((entry) => entry?.isCrossRepository !== true).map((entry) => ({where: entry.url ?? `#${entry.number}`, body: entry.body})));
 }
 
+/** --today, checked: a date that is not YYYY-MM-DD is a usage error. */
+function dayOption(args) {
+  const day = option(args, '--today');
+  if (day !== null && !/^\d{4}-\d{2}-\d{2}$/.test(day)) usage('--today must be YYYY-MM-DD');
+  return day;
+}
+
 function printPlan(planned) {
   const {request} = planned;
   console.log(`${request.id} — ${request.title}`);
@@ -201,6 +221,21 @@ async function main(args) {
     if (args.includes('--write')) fs.writeFileSync(path.join(root, 'audits', `${date}-landscape-coverage.md`), report);
     console.log(args.includes('--json') ? JSON.stringify(result, null, 2) : report);
     return exit((args.includes('--check') && !result.complete) || (args.includes('--check-sources') && result.priority.pending.length > 0) ? 1 : 0);
+  }
+
+  if (command === 'reproduce') {
+    const file = args[1] && !args[1].startsWith('--') ? args[1] : null;
+    if (!file) usage('reproduce needs the change-request file');
+    const base = option(args, '--base');
+    const head = option(args, '--head');
+    if (!base || !head) usage('reproduce needs --base <commit> and --head <commit>');
+    const result = reproduce({
+      root, requestFile: file, base, head, fetch: args.includes('--fetch'), today: dayOption(args),
+      log: (line) => console.error(`hub reproduce: ${line}`),
+    });
+    if (result.usage) usage(result.usage);
+    console.log(args.includes('--json') ? JSON.stringify(result, null, 2) : renderReproduce(result));
+    return exit(result.exit);
   }
 
   if (command === 'duplicates') {
