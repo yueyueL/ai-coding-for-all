@@ -344,7 +344,7 @@ const KIND_LABELS: Record<string, string> = {
   tutorial: 'Hands-on tutorial', guide: 'Our guide', person: 'Person', organization: 'Organization',
 };
 /** A word's text among the words on show: its label, then its kind when another word on show has the
- * same label ("Cursor · Organization"), or what it is when the kind is shared too ("Prompting · Hub
+ * same label ("Cursor · Organization"), or what it is when the kind is shared too ("Prompting · Our
  * guide"), or nothing more when neither tells it apart. The word in the middle of a re-centred cloud
  * keeps its label alone. */
 export function wordText(id: string, shown: string[], centre?: string): string {
