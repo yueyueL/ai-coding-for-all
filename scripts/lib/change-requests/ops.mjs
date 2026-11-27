@@ -589,6 +589,17 @@ export function retireExtras(row, ws, out) {
   }
 }
 
+/** Whether an ISO instant falls on calendar day `day` somewhere on Earth,
+ * from 00:00 at UTC+14 to midnight at UTC-12. A deadline dated in the
+ * provider's own zone keeps its instant though UTC has moved on: 23:59
+ * Pacific on 2026-07-26 is 2026-07-27T06:59:00Z. */
+function instantFallsOnDay(instant, day) {
+  const at = Date.parse(String(instant));
+  const midnight = Date.parse(`${day}T00:00:00Z`);
+  if (Number.isNaN(at) || Number.isNaN(midnight)) return false;
+  return at >= midnight - 14 * 3_600_000 && at < midnight + 36 * 3_600_000;
+}
+
 export function lifecycleHub(op, row, evidence, ws, ctx, out) {
   const page = ws.pageOf(row);
   const fm = page.fm;
@@ -602,7 +613,14 @@ export function lifecycleHub(op, row, evidence, ws, ctx, out) {
   const sameStatus = fm.access_status === op.to;
   const current = typeof fm.access_deadline === 'string' ? fm.access_deadline : null;
   const sameWhen = deadline ? current?.slice(0, 10) === deadline : current === when;
-  if (sameStatus && sameWhen && (op.access === undefined || op.access === fm.access)) {
+  // access_deadline_utc is the exact instant beside that line, and no
+  // operation writes it. One that does not fall on the deadline's day in any
+  // time zone is an earlier round's, and with no date it describes nothing:
+  // NLnet kept "2026-11-03T11:00:00Z" beside 2027-01-03, so the freshness
+  // report called an open window passed, and re-applying the date was a
+  // no-op that could not repair it (2026-11-28).
+  const staleUtc = Boolean(fm.access_deadline_utc) && !(deadline && instantFallsOnDay(fm.access_deadline_utc, deadline));
+  if (sameStatus && sameWhen && !staleUtc && (op.access === undefined || op.access === fm.access)) {
     out.status = 'already';
     return;
   }
@@ -619,7 +637,10 @@ export function lifecycleHub(op, row, evidence, ws, ctx, out) {
     if ((fm.access_deadline_source ?? null) !== wantedSource) {
       text = setFrontMatter(text, 'access_deadline_source', wantedSource, {after: 'access_deadline'});
     }
-    if (!deadline && fm.access_deadline_utc) text = setFrontMatter(text, 'access_deadline_utc', null);
+  }
+  if (staleUtc) {
+    text = setFrontMatter(text, 'access_deadline_utc', null);
+    out.changes.push({file: page.rel, target: row.id, field: 'front matter access_deadline_utc', from: fm.access_deadline_utc, to: undefined});
   }
   if (typeof op.access === 'string') {
     text = setFrontMatter(text, 'access', op.access);
