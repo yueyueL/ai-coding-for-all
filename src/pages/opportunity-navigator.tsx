@@ -148,8 +148,8 @@ function Doors({region, profile}: {region: string; profile: ReactNode}): ReactNo
                 </Link>
                 <span className={own.doorCount}>
                   {audience.key === 'anyone' ? (
-                    <Translate id="oppNav.doors.countAnyone" values={{count: door.count}}>
-                      {'{count} need no status'}
+                    <Translate id="oppNav.doors.countAnyone.v2" values={{count: door.count}}>
+                      {'{count} offers, no status needed'}
                     </Translate>
                   ) : (
                     <Translate id="oppNav.doors.count" values={{count: door.count}}>
@@ -284,11 +284,15 @@ function ClosingSoonStrip({today}: {today: string | null}): ReactNode {
                     {left !== null ? (
                       <span className={closing ? own.soonLeft : undefined}>
                         {closing ? (
+                          // The strip's own capitalised pair: each row starts
+                          // with its day word, like "Starts in 3 days" beside
+                          // it (parts.tsx keeps the lower-case pair for use
+                          // mid-sentence).
                           left === 0 ? (
-                            <Translate id="oppNav.deadline.closesToday">closes today</Translate>
+                            <Translate id="oppNav.soon.closesToday">Closes today</Translate>
                           ) : (
-                            <Translate id="oppNav.deadline.closesIn" values={{when: relativeDayWords(left)}}>
-                              {'closes {when}'}
+                            <Translate id="oppNav.soon.closesIn" values={{when: relativeDayWords(left)}}>
+                              {'Closes {when}'}
                             </Translate>
                           )
                         ) : (
@@ -299,7 +303,9 @@ function ClosingSoonStrip({today}: {today: string | null}): ReactNode {
                       </span>
                     ) : null}
                     <span aria-hidden="true"> · </span>
-                    <span className={who.stated ? undefined : own.soonUnstated}>{who.words}</span>
+                    <span className={who.stated ? undefined : own.soonUnstated}>
+                      {who.stated ? who.words : translate({id: 'oppNav.soon.whoUnstated', message: 'Who can apply: not stated'})}
+                    </span>
                   </span>
                 </span>
               </li>

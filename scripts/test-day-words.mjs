@@ -26,7 +26,8 @@ assert.deepEqual(
     ['Apply by', 'Closed'],
     ['Starts', 'Started'],
     ['Ends', 'Ended'],
-    ['Cohort date', 'Cohort date passed'],
+    // CHANGED 2026-11-28 (first-visit review, ux-8): it said "Cohort date".
+    ['Next date', 'Date passed'],
   ],
 );
 
@@ -74,8 +75,8 @@ const read = (note, lifecycleDate, passedAtBuild = false) => ({
 {
   // A note that names the day but not what it is: a cohort date, no more.
   const note = 'In person in Las Vegas, 30 November – 4 December 2026.';
-  assert.equal(cohortChipText(cohortDay(read(note, '2026-11-30'), null), null), 'Cohort date 30 Nov 2026');
-  assert.equal(cohortChipText(cohortDay(read(note, '2026-11-30', true), null), null), 'Cohort date passed 30 Nov 2026');
+  assert.equal(cohortChipText(cohortDay(read(note, '2026-11-30'), null), null), 'Next date 30 Nov 2026');
+  assert.equal(cohortChipText(cohortDay(read(note, '2026-11-30', true), null), null), 'Date passed 30 Nov 2026');
 }
 
 // Nothing to say: not a cohort, or a cohort without a day (it keeps "Starts

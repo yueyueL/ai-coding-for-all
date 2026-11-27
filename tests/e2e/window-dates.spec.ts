@@ -221,8 +221,8 @@ test.describe('the Opportunity Navigator', () => {
     for (const row of own) {
       if (row.deadline) {
         // A cohort's date in its note's word ("Apply by 4 Dec", "Starts 12
-        // Oct", "Cohort date 9 Nov"), never "Starts" by default (review 2).
-        expect(row.when, 'a dated row says its date in words').toMatch(new RegExp(`^(Closes|Apply by|Starts|Ends|Cohort date) ${dayWords(row.deadline, false)}|^(Closed|Started|Ended|Cohort date passed) ${dayWords(row.deadline, true)}`));
+        // Oct", "Next date 9 Nov"), never "Starts" by default (review 2).
+        expect(row.when, 'a dated row says its date in words').toMatch(new RegExp(`^(Closes|Apply by|Starts|Ends|Next date) ${dayWords(row.deadline, false)}|^(Closed|Started|Ended|Date passed) ${dayWords(row.deadline, true)}`));
         expect(row.time, 'with its date machine-readable').toBe(row.deadline);
       }
       const permalink = row.href.replace(/^\/ai-coding-for-all/, '');

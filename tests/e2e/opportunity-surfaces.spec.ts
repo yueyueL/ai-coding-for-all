@@ -33,7 +33,9 @@ test.describe('the Opportunity Navigator starts from who you are', () => {
     for (const door of await doors.all()) {
       const key = (await door.getAttribute('data-door'))!;
       await expect(door.locator('a').first()).toHaveAttribute('href', new RegExp(`/opportunity-navigator/for/${key}$`));
-      await expect(door).toContainText(/\d+ (offers|need no status)/);
+      // CHANGED 2026-11-28: the anyone door said "118 need no status"; it
+      // says "118 offers, no status needed", like the chip (review ux-8).
+      await expect(door).toContainText(key === 'anyone' ? /\d+ offers, no status needed/ : /\d+ offers/);
       // What is inside, by name: never a count by kind ("Tool plans 28 ·").
       const names = (await door.locator('p').last().innerText()).trim();
       expect(names, `${key} names offers`).toMatch(/\S.+(and \d+ more)?$/);
