@@ -17,7 +17,6 @@ access_status: deadline
 access_account: application
 access_audience: [anyone]
 access_deadline: "2027-01-03"
-access_deadline_utc: "2026-11-03T11:00:00Z"
 last_checked: "2026-11-11"
 ---
 
