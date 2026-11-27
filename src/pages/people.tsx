@@ -1388,14 +1388,27 @@ export default function PeoplePage(): React.ReactElement {
                     const id = `people-letter-${group.letter === OTHER_LETTER ? 'other' : group.letter}`;
                     return (
                       <section key={group.letter} className={styles.letterGroup} aria-labelledby={id}>
+                        {/* The pinned letter is a link back to the A–Z strip,
+                            so one tap from deep in the list reaches every
+                            letter (first-visit review 2026-11-27, ux-11). */}
                         <h4 id={id} className={styles.letter}>
-                          {group.letter === OTHER_LETTER ? (
-                            <>
-                              # <span className={styles.letterNote}>names without a Latin spelling</span>
-                            </>
-                          ) : (
-                            group.letter
-                          )}
+                          <a
+                            href="#people-everyone"
+                            className={styles.letterLink}
+                            aria-label={`${group.letter === OTHER_LETTER ? '#' : group.letter}: back to the A–Z letters`}>
+                            <span>
+                              {group.letter === OTHER_LETTER ? (
+                                <>
+                                  # <span className={styles.letterNote}>names without a Latin spelling</span>
+                                </>
+                              ) : (
+                                group.letter
+                              )}
+                            </span>
+                            <span className={styles.letterBack} aria-hidden="true">
+                              A–Z ↑
+                            </span>
+                          </a>
                         </h4>
                         <ul className={styles.rows} data-faces-list="">
                           {group.people.map((person) => (

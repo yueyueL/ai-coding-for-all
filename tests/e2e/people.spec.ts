@@ -784,6 +784,25 @@ test.describe('a row', () => {
     }
   });
 
+  // The strip does not stay pinned, the letters do: each pinned letter is a
+  // link back to the strip, so one tap from deep in the list reaches every
+  // letter (first-visit review 2026-11-27, ux-11: at J, about 60,000px down a
+  // phone, S was a long scroll either way).
+  test('a pinned letter goes back to the A–Z strip', async ({page}) => {
+    await page.setViewportSize({width: 390, height: 844});
+    await gotoHydrated(page, 'people?start=everyone');
+    await settled(page);
+    const strip = page.locator('nav[aria-label="Jump to a letter"]');
+    await strip.locator('a[href="#people-letter-M"]').click();
+    await expect(strip).not.toBeInViewport();
+    const back = page.getByRole('link', {name: 'M: back to the A–Z letters', exact: true});
+    await expect(back).toHaveAttribute('href', '#people-everyone');
+    await back.click();
+    await expect(strip).toBeInViewport();
+    await strip.locator('a[href="#people-letter-S"]').click();
+    await expect(page.locator('#people-letter-S')).toBeInViewport();
+  });
+
   test('a Similar link lands even when a filter hides its target', async ({page}) => {
     await page.setViewportSize({width: 1440, height: 900});
     await gotoHydrated(page, 'people?topic=ai-agents');
