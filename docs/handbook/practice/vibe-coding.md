@@ -1,7 +1,7 @@
 ---
 title: "Vibe coding: what it is, when it works, when it bites"
 sidebar_position: 1
-description: An honest look at building software by describing what you want and trusting the AI — where that works brilliantly, and where it fails.
+description: Building software by describing what you want and trusting the AI — where that works, and where it fails.
 level: newcomer
 language: English
 cost: free

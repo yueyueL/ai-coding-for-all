@@ -27,7 +27,7 @@ checklist.
 
 | If this is you | Start here | What you get |
 | --- | --- | --- |
-| "I only have a phone" | [Phone route](../../start-here/paths/limited-device.md) | The honest phone-only path, including what it cannot do |
+| "I only have a phone" | [Phone route](../../start-here/paths/limited-device.md) | The phone-only path, and what it cannot do |
 | "I need to stay at $0" | [Understand free tiers and billing limits](/docs/handbook/practice/what-ai-coding-costs#stay-free) | A durable procedure for allowances, trials, quotas, hard limits, and surprise-bill prevention |
 | "I can't verify a phone number" | [Compare chat sign-up routes](/docs/tools/chat-assistants) · [compare model API accounts](/docs/opportunities/model-apis) | Published account prerequisites, plus an explicit gap where no provider promise exists |
 | "My connection is slow, metered, or drops" | [Slow internet or a cheap device](./offline-and-low-bandwidth.md) | Tactics that work on weak hardware, plus things you can download once and use with little or no connection |

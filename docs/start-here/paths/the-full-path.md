@@ -42,7 +42,7 @@ The path is not a degree, credential, job guarantee, production-security
 course, or complete computer-science curriculum. It is one full first loop,
 with something to show at every step: decide what is safe, ask an AI, change
 code, keep a working version, verify it, plan a project, build it, document
-it, get feedback, and check what you can honestly claim.
+it, get feedback, and review what you made.
 
 ## Complete beginner start
 
