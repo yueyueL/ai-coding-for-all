@@ -5,7 +5,7 @@ description: AI coding assistant built into current VS Code releases, with a Fre
 level: intermediate
 language: English (works with prompts in many languages)
 cost: freemium
-access: "In a current VS Code release, choose Use AI Features and sign in with a personal GitHub account; Copilot Free needs no subscription or payment method. Older editor releases and non-VS-Code editors may require the verified GitHub Copilot extension. Verified students can use the separate Copilot Student plan via GitHub Education — the Student Developer Pack page lists it as available again (re-checked 2026-10-22). Verified teachers and eligible open-source maintainers use a separate Pro route. A GitHub account needs you to be 13 or older, or older where local law says so. GitHub's trade-controls page says Copilot may not be sold or exported without authorization to Cuba, Iran, North Korea, Russia, Belarus, or the Crimea/Sevastopol, Donetsk and Luhansk regions of Ukraine, and that this list can change (checked 2026-10-22)."
+access: "In a current VS Code release, choose Use AI Features and sign in with a personal GitHub account; Copilot Free needs no subscription or payment method. Older editor releases and non-VS-Code editors may require the verified GitHub Copilot extension. Verified students can use the separate Copilot Student plan via GitHub Education — the Student Developer Pack page lists it as available again (re-checked 2026-11-28). Verified teachers and eligible open-source maintainers use a separate Pro route. A GitHub account needs you to be 13 or older, or older where local law says so. GitHub's trade-controls page says Copilot may not be sold or exported without authorization to Cuba, Iran, North Korea, Russia, Belarus, or the Crimea/Sevastopol, Donetsk and Luhansk regions of Ukraine, and that this list can change (checked 2026-11-28)."
 source: "https://github.com/features/copilot"
 tags: [intermediate, freemium, tools, ai-free-tier, interactive, by-product-company]
 format: interactive
@@ -16,7 +16,7 @@ access_account_source: "https://github.com/features/copilot/plans"
 access_region: "GitHub-supported jurisdictions subject to U.S. export and trade controls"
 access_region_source: "https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls"
 access_status: open
-last_checked: "2026-10-22"
+last_checked: "2026-11-28"
 ---
 
 GitHub Copilot is an AI coding assistant that lives inside your code editor.
@@ -27,7 +27,7 @@ versions may use a separate extension. For Xcode it is a separate app,
 [GitHub Copilot for Xcode](https://github.com/github/CopilotForXcode)
 (MIT-licensed; macOS 13 or later, Xcode 14 or later and a GitHub account),
 with completions, chat, code review and Agent Mode with MCP tools (its
-README, read on 2026-10-22). Whether Copilot Free's allowance applies the
+README, read on 2026-11-28). Whether Copilot Free's allowance applies the
 same way there is not stated on GitHub's plan pages. Apple's own assistant in
 Xcode is a separate route:
 [Xcode coding intelligence](/landscape?q=Xcode%20coding%20intelligence#landscape-entry-xcode-coding-intelligence).
@@ -57,7 +57,7 @@ first. If you do not have an editor yet, install
    After verification, GitHub documents a separate Copilot Student plan. When
    we re-read the
    [Student Developer Pack](opportunities/students/github-student-developer-pack.md)
-   page on **2026-10-22**, it listed Copilot Student as available to verified
+   page on **2026-11-28**, it listed Copilot Student as available to verified
    students (the earlier pause banner was gone). Education approval and plan
    activation remain separate steps; use Copilot Free meanwhile if Student has
    not activated yet, and do not purchase a paid plan solely because activation
@@ -70,7 +70,7 @@ first. If you do not have an editor yet, install
   lists up to 2,000 code completions per month plus an allowance of GitHub AI
   Credits for limited chat and agent use. It no longer states the old fixed
   “50 chat requests” allowance. No subscription or payment method is required
-  (checked 2026-10-22).
+  (checked 2026-11-28).
 - **Data on the free and individual plans:** since April 24, 2026,
   GitHub says interactions on Free, Pro, Pro+, and Max may be used to train and
   improve AI models unless the user disables **Allow GitHub to use my data for
@@ -78,7 +78,7 @@ first. If you do not have an editor yet, install
   excluded from that training policy.
 - Cheapest paid step: Pro is listed at $10 USD per month on GitHub's
   [plans page](https://github.com/features/copilot/plans), with higher
-  individual tiers above it (checked 2026-10-22). Verify live pricing before
+  individual tiers above it (checked 2026-11-28). Verify live pricing before
   paying.
 - **The student route is documented and currently listed as available.** There
   is a separate "GitHub Copilot Student" plan for verified students rather than
@@ -86,7 +86,7 @@ first. If you do not have an editor yet, install
   allowance of GitHub AI Credits, plus limited chat and agent usage" — more
   completions than Free, but chat and agent work is still capped. The
   [Student Developer Pack](opportunities/students/github-student-developer-pack.md)
-  page, re-checked **2026-10-22**, lists the plan as available to verified
+  page, re-checked **2026-11-28**, lists the plan as available to verified
   students. Prefer that pack entry for live offer wording. GitHub's student
   setup page explains that verification approval and plan activation are
   separate steps and can take several days. Teachers and open-source
@@ -97,7 +97,7 @@ first. If you do not have an editor yet, install
   card for the relevant setup route. GitHub rechecks Pro eligibility monthly
   and publishes no numeric threshold for a qualifying popular repository
   ([official instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers),
-  checked 2026-10-22).
+  checked 2026-11-28).
 - **Account and country limits:** Copilot Free is only for individual
   developers who do not get Copilot through an organization or enterprise. A
   GitHub account needs you to be 13 or older, or older where local law says so
@@ -106,7 +106,7 @@ first. If you do not have an editor yet, install
   says Copilot may not be sold or exported without authorization to Cuba,
   Iran, North Korea, Russia, Belarus, or the Crimea/Sevastopol, Donetsk and
   Luhansk regions of Ukraine, and that this list can change (checked
-  2026-10-22).
+  2026-11-28).
 
 ## Good to know
 
@@ -119,12 +119,12 @@ first. If you do not have an editor yet, install
   can review a pull request on GitHub and comment on it. GitHub's code review
   page says this is "Available for all paid Copilot plans"; for Copilot Free
   the [plans table](https://docs.github.com/en/copilot/get-started/plans)
-  lists only "Review selection" in VS Code (checked 2026-10-22). GitHub's own
+  lists only "Review selection" in VS Code (checked 2026-11-28). GitHub's own
   limit applies: it "is not guaranteed to spot all problems or issues in
   a pull request" and its feedback should be supplemented with a human
   review ([About GitHub Copilot code
   review](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review),
-  checked 2026-10-22). What to do with those comments is
+  checked 2026-11-28). What to do with those comments is
   [AI in code review](skills/ai-assisted-code-review.md).
 - **Accessibility:** GitHub publishes a
   [Copilot-with-a-screen-reader guide](https://accessibility.github.com/documentation/guide/github-copilot-vsc/)
@@ -142,7 +142,7 @@ first. If you do not have an editor yet, install
   [German](https://docs.github.com/de/copilot). Each translated page says
   part of it may be machine- or AI-translated, and some headings, links and
   example prompts stay in English, so check a confusing step against the
-  English page (checked 2026-10-16).
+  English page (checked 2026-11-28).
 - Business and Enterprise interactions are excluded from model training.
   People on individual plans should check the training-data setting and opt
   out when appropriate.
@@ -157,16 +157,18 @@ first. If you do not have an editor yet, install
   you.
 - Never paste API keys, passwords, or private data into chat.
 - **Open a repository you did not write in Restricted Mode.** VS Code's
-  security page says Restricted mode disables agents in that workspace, which
-  is the free, built-in answer to a hostile `AGENTS.md`.
-- **Keep agent approvals on.** Risky terminal commands ask first by default, but common read-only commands
-  run without asking, and since version 1.108 so do npm scripts listed in your
-  `package.json`; turn off `chat.tools.terminal.enableAutoApprove` to be asked
-  for every command; the
-  **Allow all** permission level, **Autopilot**, and the
-  `chat.tools.global.autoApprove` setting all remove that. Source:
-  [Copilot security in VS Code](https://code.visualstudio.com/docs/agents/run/security)
-  (checked 2026-09-23).
+  [Workspace Trust page](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust)
+  says opening a workspace in restricted mode disables agents in that
+  workspace, which is the free, built-in answer to a hostile `AGENTS.md`.
+- **Keep agent approvals on.** With **Manual** permissions, Copilot asks before
+  actions that are not already approved, but it can run a read-only or
+  sandboxed command without asking. Turning off
+  `chat.tools.terminal.enableAutoApprove` stops command rules and saved
+  approvals; it does not force a prompt for those commands. The **Allow all**
+  permission level and the `chat.tools.global.autoApprove` setting skip
+  ordinary confirmations; **Autopilot** only tells the agent to keep working.
+  Source: [approvals in VS Code](https://code.visualstudio.com/docs/agents/run/approvals)
+  (checked 2026-11-28).
 
 ## Related
 
@@ -175,7 +177,7 @@ first. If you do not have an editor yet, install
   — GitHub's four-track workshop on one sample app's issue backlog; the
   cloud-agent track needs Copilot Student or a paid plan, not Copilot Free
   ([plans table](https://docs.github.com/en/copilot/get-started/plans),
-  checked 2026-10-22) (map)
+  checked 2026-11-28) (map)
 - Category overview: [Editors & IDE assistants](tools/editors/index.md)
 - Habit to build: [Verify everything](handbook/practice/verify-everything.md)
 - Skill: [Prompting and context](skills/prompting-and-context.md)

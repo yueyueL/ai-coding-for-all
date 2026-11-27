@@ -894,10 +894,10 @@
         "ai-assisted-coding"
       ],
       "lifecycle": "check",
-      "lifecycleNote": "The product remains available, but the public changelog and Marketplace version list trail the audit date and editor support differs by feature.",
+      "lifecycleNote": "sweep.dev and its docs no longer load: the domain does not resolve. The JetBrains Marketplace still lists version 1.29.3 (February 5, 2026) as the latest, for IDE builds up to 2025.3; its release cadence is unclear.",
       "lifecycleEvidence": {
-        "url": "https://plugins.jetbrains.com/plugin/26860-sweep-ai-autocomplete--coding-agent",
-        "checked": "2026-08-12"
+        "url": "https://plugins.jetbrains.com/api/plugins/26860/updates?size=1",
+        "checked": "2026-11-28"
       },
       "openness": "proprietary",
       "deployment": "hybrid",
@@ -938,7 +938,7 @@
       "kind": "map-only",
       "id": "tabby",
       "name": "Tabby",
-      "homepage": "https://www.tabbyml.com/",
+      "homepage": "https://tabby.tabbyml.com/docs/welcome/",
       "summary": "Apache-licensed self-hosted coding assistant with IDE extensions, local or remote model routes, team access controls and paid editions.",
       "cost": "freemium",
       "added": "2026-07-28",
@@ -946,17 +946,21 @@
         "url": "https://www.tabbyml.com/pricing",
         "checked": "2026-08-12"
       },
-      "lifecycle": "open",
+      "lifecycle": "check",
+      "lifecycleNote": "TabbyML's website now offers an agent-improvement service and no longer presents Tabby. Tabby's docs still describe the free Community license; the last release is v0.32.0 (January 25, 2026), and the repository has had no push since June 30, 2026.",
+      "lifecycleEvidence": {
+        "url": "https://github.com/TabbyML/tabby/commits/main",
+        "checked": "2026-11-28"
+      },
       "openness": "open-source",
       "license": "Apache-2.0",
       "deployment": "self-hosted",
       "inferenceLocation": "your-choice",
       "links": {
         "documentation": "https://tabby.tabbyml.com/docs/",
-        "pricing": "https://www.tabbyml.com/pricing",
         "repository": "https://github.com/TabbyML/tabby"
       },
-      "linksChecked": "2026-08-12",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-assisted-coding",
         "devops-deployment"
@@ -968,9 +972,9 @@
       "facts": [
         {
           "kind": "eligibility",
-          "value": "Community edition is free for a small self-hosted team; paid Team and Enterprise routes add capacity and controls.",
+          "value": "The Community license is free for anyone to self-host; paid Team and Enterprise licenses add features.",
           "url": "https://tabby.tabbyml.com/docs/administration/license/",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
@@ -980,9 +984,9 @@
         },
         {
           "kind": "benefit",
-          "value": "Tabby provides code completion and chat with central model, repository and user-group administration.",
-          "url": "https://www.tabbyml.com/",
-          "checked": "2026-08-12"
+          "value": "Tabby lets a team run its own LLM-powered code completion server, with IDE extensions, chat and central administration of models, repositories and users.",
+          "url": "https://tabby.tabbyml.com/docs/welcome/",
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",

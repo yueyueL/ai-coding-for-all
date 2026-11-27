@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-conductor",
+  "title": "Conductor: shutdown reversed; row no longer describes a closing product",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Conductor's changelog, its announcement page and its docs on 2026-11-28. The 0.93.0 changelog entry (\"Conductor is joining Meta\", 4 November 2026) now ends \"Update: Conductor isn't shutting down.\", linking the 0.94.2 entry \"Conductor is back\" (13 November 2026: \"Conductor isn't shutting down. It's back, and we're building again.\"; that page is too short for the quote checker, so the 0.93.0 entry is cited). Releases continue: the changelog index lists 0.95.0 to 0.101.0 between 16 and 25 November 2026. The announcement page now says \"Plans have changed! We'll still be developing Conductor.\", although an older sentence there still says Conductor Cloud \"will shut down over the next few weeks\"; the Cloud FAQ and the changelog entries after 20 November describe cloud workspaces as current. The homepage links a sign-up page again, and the install docs describe the Mac download. The row's summary, check note, costNote and three facts still described the shutdown, so they change. Price: www.conductor.build/pricing now answers 308 to the homepage and no page publishes a price; the Cloud FAQ says \"Cloud workspaces are available to users on Pro, Teams, or Enterprise plans\" and, asked about an additional fee, \"Not right now, but we plan to introduce usage-based pricing for cloud compute in the future.\" So cost moves from free (a shutdown-period claim) to unknown, with a costNote. The lifecycle stays check because no price is published and Conductor's future product under Meta is not described. The deadline fact (cloud shutdown on 20 November; local fixes until early 2027) is removed. The application, prerequisite and commitment facts are unchanged.",
+  "tasks": ["stale-evidence:conductor"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "conductor",
+      "to": "check",
+      "note": "Conductor joined Meta in November 2026, then reversed its planned shutdown on November 13: it keeps shipping updates (0.101.0 on November 25, 2026). No price is published; the pricing page now redirects to the homepage.",
+      "expect": {"lifecycle": "check"},
+      "evidence": {
+        "url": "https://www.conductor.build/changelog/0.93.0-conductor-is-joining-meta",
+        "checked": "2026-11-28",
+        "quote": "Update: Conductor isn't shutting down."
+      }
+    },
+    {
+      "op": "update",
+      "id": "conductor",
+      "set": {
+        "summary": "Mac app that runs Claude Code, Codex, Cursor and OpenCode agents in parallel, each in its own workspace; Pro, Team and Enterprise plans add cloud workspaces."
+      },
+      "expect": {
+        "summary": "Mac workspace for running coding agents in parallel. Closed to new users since November 4, 2026; the local app is maintained until early 2027."
+      },
+      "evidence": {
+        "url": "https://www.conductor.build/docs",
+        "checked": "2026-11-28",
+        "quote": "Conductor lets you run Claude Code, Codex, Cursor, and OpenCode in parallel."
+      },
+      "reason": "The summary described the reversed shutdown."
+    },
+    {
+      "op": "update",
+      "id": "conductor",
+      "set": {
+        "cost": "unknown",
+        "costNote": "No price is published: the pricing page now redirects to the homepage. The docs say cloud workspaces need a Pro, Team or Enterprise plan and cost no additional fee for now; Team plans are invite-only."
+      },
+      "expect": {
+        "cost": "free",
+        "costNote": "Existing users only: no new sign-ups, downloads or paid upgrades since November 4, 2026. Existing Pro users keep Pro features at no charge."
+      },
+      "evidence": {
+        "url": "https://www.conductor.build/docs/cloud/faq",
+        "checked": "2026-11-28",
+        "quote": "Cloud workspaces are available to users on Pro, Teams, or Enterprise plans."
+      },
+      "reason": "The free cost and its note described the shutdown period; no current price is published."
+    },
+    {
+      "op": "fact",
+      "id": "conductor",
+      "kind": "eligibility",
+      "expect": "Only existing users: new users can no longer sign up for Conductor or download the app. It runs on a Mac.",
+      "value": "Conductor runs on macOS only; it is not available for Windows or Linux yet. You need GitHub and at least one supported coding-agent provider.",
+      "evidence": {
+        "url": "https://www.conductor.build/docs/installation",
+        "checked": "2026-11-28",
+        "quote": "Conductor is not available for Windows or Linux yet."
+      },
+      "reason": "New users can download and sign up again."
+    },
+    {
+      "op": "fact",
+      "id": "conductor",
+      "kind": "benefit",
+      "expect": "Existing users can keep running parallel local agents. Cloud workspaces become read-only on November 13 and are deleted from November 20, 2026; transfer them to local or export the data first.",
+      "value": "Each agent works in its own workspace, branch and terminal on your Mac. Pro, Team and Enterprise plans add cloud workspaces, where agents keep working after you close the app.",
+      "evidence": {
+        "url": "https://www.conductor.build/docs/cloud/faq",
+        "checked": "2026-11-28",
+        "quote": "Your agent runs in the cloud, so it can continue working if you close the Conductor app."
+      },
+      "reason": "Cloud workspaces were not shut down; the docs describe them as current."
+    },
+    {
+      "op": "fact",
+      "id": "conductor",
+      "kind": "deadline",
+      "expect": "Conductor Cloud shuts down on November 20, 2026 and its user data is then deleted. The local app receives new models and critical bug fixes until early 2027; no exact end date is published.",
+      "value": null,
+      "evidence": {
+        "url": "https://www.conductor.build/changelog/0.93.0-conductor-is-joining-meta",
+        "checked": "2026-11-28",
+        "quote": "Update: Conductor isn't shutting down."
+      },
+      "reason": "Conductor reversed the shutdown on November 13, 2026, so the November 20 cloud shutdown and the early-2027 end of local updates no longer apply."
+    }
+  ]
+}

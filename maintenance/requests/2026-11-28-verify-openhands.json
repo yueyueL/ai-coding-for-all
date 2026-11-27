@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-openhands",
+  "title": "OpenHands: re-verified; pricing shows no hosted plan, Docker isolation docs changed, beta label gone",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read on 2026-11-28 every page the OpenHands page's front matter cites (the repository, the pricing page, the OpenHands Cloud setup page) and the pages its dated sentences cite (releases, SDK security architecture, the Docker conversation-isolation guide, the arXiv preprint), plus the docs introduction and quick start, the self-hosting guide and the privacy policy. The pricing page lists only Open Source (free to self-host, bring your own LLM key), Teams ($500 a month, 10 users, self-hosted, 30-day trial, 5,000 sessions a month) and custom self-hosted Enterprise: no hosted Individual plan and no hosted free tier. The docs introduction still calls OpenHands Cloud 'the free hosted version of OpenHands' for a single user with a conversation limit and no number, so the page now states both and a person decides which governs. The README no longer labels Agent Canvas beta. The Docker isolation guide changed: OH_CONVERSATION_RUNTIME=docker now runs each whole conversation in a hardened container that bind-mounts the host workspace read-write, replacing the old OH_EXECUTION_RUNTIME tool container. The Featured sentence said 'its Agent Canvas is beta, and a hosted free tier exists'; it now says only what the pricing page supports. The page prose (the Individual Cloud row, the Docker paragraph, the beta and incubator sentences) is corrected by hand and its dated sentences re-dated in the same change; recommendedFor and landmarkReviewed are unchanged. The access sentence was already updated today by 2026-11-28-update-openhands.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "openhands",
+      "set": {
+        "landmark": "MIT coding agent you run yourself, locally or in Docker, with no account or fee; you bring your own model key."
+      },
+      "expect": {
+        "landmark": "MIT coding agent you run yourself, locally or in Docker, with no account; its Agent Canvas is beta, and a hosted free tier exists."
+      },
+      "evidence": {
+        "url": "https://www.openhands.dev/pricing",
+        "checked": "2026-11-28",
+        "quote": "Open source and free to self-host … Bring your own LLM key"
+      },
+      "reason": "The Featured sentence claimed a beta label the repository no longer shows and a hosted free tier the pricing page does not list; the new sentence keeps only what the pricing page states."
+    },
+    {
+      "op": "verify",
+      "id": "openhands",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/OpenHands/OpenHands",
+        "https://www.openhands.dev/pricing",
+        "https://docs.openhands.dev/openhands/usage/cloud/openhands-cloud",
+        "https://docs.openhands.dev/sdk/arch/security",
+        "https://docs.openhands.dev/openhands/usage/agent-canvas/backend-setup/docker-execution",
+        "https://arxiv.org/abs/2605.18583",
+        "https://docs.openhands.dev/overview/introduction"
+      ],
+      "quotes": [
+        {
+          "url": "https://github.com/OpenHands/OpenHands",
+          "quote": "This runs the agent-server directly on the machine you're installing on — the agent will have full access to your filesystem! Prerequisites: Node.js 24 or later, uv"
+        },
+        {
+          "url": "https://www.openhands.dev/pricing",
+          "quote": "Teams $500/month 10 users included (+$50/mo per seat) … The Teams plan is capped at 5,000 sessions per month."
+        },
+        {
+          "url": "https://docs.openhands.dev/openhands/usage/cloud/openhands-cloud",
+          "quote": "You’ll be prompted to connect with your GitHub, GitLab or Bitbucket account"
+        },
+        {
+          "url": "https://docs.openhands.dev/sdk/arch/security",
+          "quote": "LLM Generation: The LLM generates tool calls with security_risk as part of the arguments"
+        },
+        {
+          "url": "https://docs.openhands.dev/openhands/usage/agent-canvas/backend-setup/docker-execution",
+          "quote": "The /workspace mount gives tools in the container read and write access to that host directory."
+        },
+        {
+          "url": "https://arxiv.org/abs/2605.18583",
+          "quote": "a permissive cluster (Claude Code, Codex CLI, Gemini CLI) runs at 5.4-27.7% while the ask-to-continue framework (OpenHands) sits at 0.2-4.5%"
+        },
+        {
+          "url": "https://docs.openhands.dev/overview/introduction",
+          "quote": "OpenHands Cloud is the free hosted version of OpenHands. It runs the same application as OpenHands Enterprise, with Agent Canvas, for a single user."
+        }
+      ]
+    }
+  ]
+}

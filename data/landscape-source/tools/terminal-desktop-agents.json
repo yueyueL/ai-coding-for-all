@@ -2220,19 +2220,19 @@
       "id": "conductor",
       "name": "Conductor",
       "homepage": "https://www.conductor.build/",
-      "summary": "Mac workspace for running coding agents in parallel. Closed to new users since November 4, 2026; the local app is maintained until early 2027.",
-      "cost": "free",
+      "summary": "Mac app that runs Claude Code, Codex, Cursor and OpenCode agents in parallel, each in its own workspace; Pro, Team and Enterprise plans add cloud workspaces.",
+      "cost": "unknown",
       "added": "2026-07-31",
       "costEvidence": {
-        "url": "https://www.conductor.build/announcement",
-        "checked": "2026-11-11"
+        "url": "https://www.conductor.build/docs/cloud/faq",
+        "checked": "2026-11-28"
       },
-      "costNote": "Existing users only: no new sign-ups, downloads or paid upgrades since November 4, 2026. Existing Pro users keep Pro features at no charge.",
+      "costNote": "No price is published: the pricing page now redirects to the homepage. The docs say cloud workspaces need a Pro, Team or Enterprise plan and cost no additional fee for now; Team plans are invite-only.",
       "lifecycle": "check",
-      "lifecycleNote": "New users can no longer sign up or download the app (since November 4, 2026, when Conductor announced it is joining Meta). Conductor Cloud is read-only from November 13 and shuts down on November 20, 2026. The local Mac app keeps working for existing users, with new models and critical bug fixes until early 2027.",
+      "lifecycleNote": "Conductor joined Meta in November 2026, then reversed its planned shutdown on November 13: it keeps shipping updates (0.101.0 on November 25, 2026). No price is published; the pricing page now redirects to the homepage.",
       "lifecycleEvidence": {
-        "url": "https://www.conductor.build/announcement",
-        "checked": "2026-11-11"
+        "url": "https://www.conductor.build/changelog/0.93.0-conductor-is-joining-meta",
+        "checked": "2026-11-28"
       },
       "openness": "proprietary",
       "deployment": "hybrid",
@@ -2255,9 +2255,9 @@
       "facts": [
         {
           "kind": "eligibility",
-          "value": "Only existing users: new users can no longer sign up for Conductor or download the app. It runs on a Mac.",
-          "url": "https://www.conductor.build/announcement",
-          "checked": "2026-11-11"
+          "value": "Conductor runs on macOS only; it is not available for Windows or Linux yet. You need GitHub and at least one supported coding-agent provider.",
+          "url": "https://www.conductor.build/docs/installation",
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
@@ -2267,9 +2267,9 @@
         },
         {
           "kind": "benefit",
-          "value": "Existing users can keep running parallel local agents. Cloud workspaces become read-only on November 13 and are deleted from November 20, 2026; transfer them to local or export the data first.",
-          "url": "https://www.conductor.build/announcement",
-          "checked": "2026-11-11"
+          "value": "Each agent works in its own workspace, branch and terminal on your Mac. Pro, Team and Enterprise plans add cloud workspaces, where agents keep working after you close the app.",
+          "url": "https://www.conductor.build/docs/cloud/faq",
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
@@ -2282,12 +2282,6 @@
           "value": "Local sessions keep source on the device or selected provider path; cloud sessions store code, chat and logs on Conductor infrastructure.",
           "url": "https://www.conductor.build/docs/reference/privacy",
           "checked": "2026-08-12"
-        },
-        {
-          "kind": "deadline",
-          "value": "Conductor Cloud shuts down on November 20, 2026 and its user data is then deleted. The local app receives new models and critical bug fixes until early 2027; no exact end date is published.",
-          "url": "https://www.conductor.build/announcement",
-          "checked": "2026-11-11"
         }
       ],
       "track": "multi-agent-workspaces"

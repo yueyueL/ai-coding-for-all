@@ -1882,10 +1882,10 @@
                 "ai-assisted-coding"
               ],
               "lifecycle": "check",
-              "lifecycleNote": "The product remains available, but the public changelog and Marketplace version list trail the audit date and editor support differs by feature.",
+              "lifecycleNote": "sweep.dev and its docs no longer load: the domain does not resolve. The JetBrains Marketplace still lists version 1.29.3 (February 5, 2026) as the latest, for IDE builds up to 2025.3; its release cadence is unclear.",
               "lifecycleEvidence": {
-                "url": "https://plugins.jetbrains.com/plugin/26860-sweep-ai-autocomplete--coding-agent",
-                "checked": "2026-08-12"
+                "url": "https://plugins.jetbrains.com/api/plugins/26860/updates?size=1",
+                "checked": "2026-11-28"
               },
               "openness": "proprietary",
               "deployment": "hybrid",
@@ -1926,7 +1926,7 @@
               "kind": "map-only",
               "id": "tabby",
               "name": "Tabby",
-              "homepage": "https://www.tabbyml.com/",
+              "homepage": "https://tabby.tabbyml.com/docs/welcome/",
               "summary": "Apache-licensed self-hosted coding assistant with IDE extensions, local or remote model routes, team access controls and paid editions.",
               "cost": "freemium",
               "added": "2026-07-28",
@@ -1934,17 +1934,21 @@
                 "url": "https://www.tabbyml.com/pricing",
                 "checked": "2026-08-12"
               },
-              "lifecycle": "open",
+              "lifecycle": "check",
+              "lifecycleNote": "TabbyML's website now offers an agent-improvement service and no longer presents Tabby. Tabby's docs still describe the free Community license; the last release is v0.32.0 (January 25, 2026), and the repository has had no push since June 30, 2026.",
+              "lifecycleEvidence": {
+                "url": "https://github.com/TabbyML/tabby/commits/main",
+                "checked": "2026-11-28"
+              },
               "openness": "open-source",
               "license": "Apache-2.0",
               "deployment": "self-hosted",
               "inferenceLocation": "your-choice",
               "links": {
                 "documentation": "https://tabby.tabbyml.com/docs/",
-                "pricing": "https://www.tabbyml.com/pricing",
                 "repository": "https://github.com/TabbyML/tabby"
               },
-              "linksChecked": "2026-08-12",
+              "linksChecked": "2026-11-28",
               "topics": [
                 "ai-assisted-coding",
                 "devops-deployment"
@@ -1956,9 +1960,9 @@
               "facts": [
                 {
                   "kind": "eligibility",
-                  "value": "Community edition is free for a small self-hosted team; paid Team and Enterprise routes add capacity and controls.",
+                  "value": "The Community license is free for anyone to self-host; paid Team and Enterprise licenses add features.",
                   "url": "https://tabby.tabbyml.com/docs/administration/license/",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
@@ -1968,9 +1972,9 @@
                 },
                 {
                   "kind": "benefit",
-                  "value": "Tabby provides code completion and chat with central model, repository and user-group administration.",
-                  "url": "https://www.tabbyml.com/",
-                  "checked": "2026-08-12"
+                  "value": "Tabby lets a team run its own LLM-powered code completion server, with IDE extensions, chat and central administration of models, repositories and users.",
+                  "url": "https://tabby.tabbyml.com/docs/welcome/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
@@ -5619,19 +5623,19 @@
               "id": "conductor",
               "name": "Conductor",
               "homepage": "https://www.conductor.build/",
-              "summary": "Mac workspace for running coding agents in parallel. Closed to new users since November 4, 2026; the local app is maintained until early 2027.",
-              "cost": "free",
+              "summary": "Mac app that runs Claude Code, Codex, Cursor and OpenCode agents in parallel, each in its own workspace; Pro, Team and Enterprise plans add cloud workspaces.",
+              "cost": "unknown",
               "added": "2026-07-31",
               "costEvidence": {
-                "url": "https://www.conductor.build/announcement",
-                "checked": "2026-11-11"
+                "url": "https://www.conductor.build/docs/cloud/faq",
+                "checked": "2026-11-28"
               },
-              "costNote": "Existing users only: no new sign-ups, downloads or paid upgrades since November 4, 2026. Existing Pro users keep Pro features at no charge.",
+              "costNote": "No price is published: the pricing page now redirects to the homepage. The docs say cloud workspaces need a Pro, Team or Enterprise plan and cost no additional fee for now; Team plans are invite-only.",
               "lifecycle": "check",
-              "lifecycleNote": "New users can no longer sign up or download the app (since November 4, 2026, when Conductor announced it is joining Meta). Conductor Cloud is read-only from November 13 and shuts down on November 20, 2026. The local Mac app keeps working for existing users, with new models and critical bug fixes until early 2027.",
+              "lifecycleNote": "Conductor joined Meta in November 2026, then reversed its planned shutdown on November 13: it keeps shipping updates (0.101.0 on November 25, 2026). No price is published; the pricing page now redirects to the homepage.",
               "lifecycleEvidence": {
-                "url": "https://www.conductor.build/announcement",
-                "checked": "2026-11-11"
+                "url": "https://www.conductor.build/changelog/0.93.0-conductor-is-joining-meta",
+                "checked": "2026-11-28"
               },
               "openness": "proprietary",
               "deployment": "hybrid",
@@ -5654,9 +5658,9 @@
               "facts": [
                 {
                   "kind": "eligibility",
-                  "value": "Only existing users: new users can no longer sign up for Conductor or download the app. It runs on a Mac.",
-                  "url": "https://www.conductor.build/announcement",
-                  "checked": "2026-11-11"
+                  "value": "Conductor runs on macOS only; it is not available for Windows or Linux yet. You need GitHub and at least one supported coding-agent provider.",
+                  "url": "https://www.conductor.build/docs/installation",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
@@ -5666,9 +5670,9 @@
                 },
                 {
                   "kind": "benefit",
-                  "value": "Existing users can keep running parallel local agents. Cloud workspaces become read-only on November 13 and are deleted from November 20, 2026; transfer them to local or export the data first.",
-                  "url": "https://www.conductor.build/announcement",
-                  "checked": "2026-11-11"
+                  "value": "Each agent works in its own workspace, branch and terminal on your Mac. Pro, Team and Enterprise plans add cloud workspaces, where agents keep working after you close the app.",
+                  "url": "https://www.conductor.build/docs/cloud/faq",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
@@ -5681,12 +5685,6 @@
                   "value": "Local sessions keep source on the device or selected provider path; cloud sessions store code, chat and logs on Conductor infrastructure.",
                   "url": "https://www.conductor.build/docs/reference/privacy",
                   "checked": "2026-08-12"
-                },
-                {
-                  "kind": "deadline",
-                  "value": "Conductor Cloud shuts down on November 20, 2026 and its user data is then deleted. The local app receives new models and critical bug fixes until early 2027; no exact end date is published.",
-                  "url": "https://www.conductor.build/announcement",
-                  "checked": "2026-11-11"
                 }
               ],
               "track": "multi-agent-workspaces"
@@ -6913,10 +6911,7 @@
                   "track": [
                     "cloud-agent-workspaces"
                   ]
-                },
-                "starts": [
-                  "jules"
-                ]
+                }
               },
               {
                 "key": "operate",
@@ -6958,10 +6953,7 @@
               ],
               "deployment": "hosted",
               "inferenceLocation": "vendor-cloud",
-              "track": "cloud-agent-workspaces",
-              "landmark": "Google's cloud coding agent: the no-cost plan runs 15 tasks a day, 3 at once, on a GitHub repo or none; 18+ and English only.",
-              "recommendedFor": "Trying a background agent on small GitHub tasks before paying for one",
-              "landmarkReviewed": "2026-09-24"
+              "track": "cloud-agent-workspaces"
             },
             {
               "kind": "map-only",
@@ -7037,12 +7029,12 @@
               "id": "blackbox-ai",
               "name": "BLACKBOX AI",
               "homepage": "https://www.blackbox.ai/",
-              "summary": "Proprietary coding-agent platform spanning web, IDE, terminal and API surfaces, with paid plans and product-specific model allowances.",
+              "summary": "Enterprise AI infrastructure platform whose per-token contracts include an API, a CLI and cloud coding agents, arranged through its sales team.",
               "cost": "paid",
               "added": "2026-07-28",
               "costEvidence": {
                 "url": "https://www.blackbox.ai/pricing",
-                "checked": "2026-08-12"
+                "checked": "2026-11-28"
               },
               "links": {
                 "documentation": "https://docs.blackbox.ai/",
@@ -7056,22 +7048,27 @@
               "skills": [
                 "designing-ai-boundaries"
               ],
-              "lifecycle": "open",
+              "lifecycle": "check",
+              "lifecycleNote": "Blackbox's site now sells enterprise secure-AI infrastructure. Its cloud coding agents (the Agents API and Remote Agent sandboxes) and its CLI come with an Enterprise contract that starts with its sales team; no self-serve plan is listed.",
+              "lifecycleEvidence": {
+                "url": "https://www.blackbox.ai/pricing",
+                "checked": "2026-11-28"
+              },
               "openness": "proprietary",
               "deployment": "hybrid",
               "inferenceLocation": "your-choice",
               "facts": [
                 {
                   "kind": "prerequisite",
-                  "value": "Current public access begins with paid Pro plans; displayed introductory discounts are promotional.",
+                  "value": "Access starts with Blackbox's sales team: usage is metered per token against an annual committed spend set in an Enterprise contract, with no self-serve signup.",
                   "url": "https://www.blackbox.ai/pricing",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "benefit",
-                  "value": "Plans combine coding agents, chat models and IDE or terminal access with plan-specific usage allowances.",
+                  "value": "One committed balance covers Enterprise Inference, the Blackbox Router, the API, the CLI and the Agents API for cloud coding agents, metered per token.",
                   "url": "https://www.blackbox.ai/pricing",
-                  "checked": "2026-08-12"
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
@@ -7177,7 +7174,7 @@
               "kind": "map-only",
               "id": "factory",
               "name": "Factory Droid",
-              "homepage": "https://factory.ai/",
+              "homepage": "https://factory.com/",
               "summary": "Hosted and hybrid coding agent for desktop, CLI and SDK, with a free bring-your-own-inference plan and paid individual and organization plans.",
               "cost": "freemium",
               "added": "2026-07-28",
@@ -7193,10 +7190,10 @@
                 "map-only:factory-for-science"
               ],
               "links": {
-                "documentation": "https://docs.factory.ai/",
-                "pricing": "https://docs.factory.ai/pricing",
-                "security": "https://factory.ai/security",
-                "privacy": "https://factory.ai/privacy-policy",
+                "documentation": "https://docs.factory.com/",
+                "pricing": "https://docs.factory.com/pricing",
+                "security": "https://factory.com/security",
+                "privacy": "https://factory.com/privacy-policy",
                 "status": "https://status.factory.ai/"
               },
               "linksChecked": "2026-11-28",
@@ -7471,8 +7468,12 @@
               "openness": "proprietary",
               "deployment": "hosted",
               "inferenceLocation": "vendor-cloud",
-              "lifecycle": "open",
-              "lifecycleNote": "The ClickUp Codegen agent and integration pages are live; exact inclusion, quotas and the relationship between the free integration claim and Brain plans remain unclear.",
+              "lifecycle": "check",
+              "lifecycleNote": "ClickUp's Codegen agent page now opens ClickUp Cloud Agents, which turn a ClickUp task into a pull request and do not name Codegen; ClickUp's Codegen integration page still describes the @codegen agent.",
+              "lifecycleEvidence": {
+                "url": "https://clickup.com/brain/agents/codegen",
+                "checked": "2026-11-28"
+              },
               "links": {
                 "pricing": "https://clickup.com/brain/pricing",
                 "documentation": "https://clickup.com/brain/agents/codegen",
@@ -7855,7 +7856,7 @@
             {
               "kind": "hub",
               "permalink": "/docs/tools/terminal-agents/openhands",
-              "landmark": "MIT coding agent you run yourself, locally or in Docker, with no account; its Agent Canvas is beta, and a hosted free tier exists.",
+              "landmark": "MIT coding agent you run yourself, locally or in Docker, with no account or fee; you bring your own model key.",
               "links": {
                 "documentation": "https://docs.openhands.dev/overview/quickstart",
                 "repository": "https://github.com/OpenHands/OpenHands",
@@ -9025,9 +9026,9 @@
             {
               "kind": "map-only",
               "id": "hostinger-horizons",
-              "name": "Hostinger Horizons",
-              "homepage": "https://www.hostinger.com/horizons",
-              "summary": "Hosted AI web-app builder with managed backend, authentication, integrations, deployment, code export and plan-metered prompt credits.",
+              "name": "Hostinger AI Builder (formerly Hostinger Horizons)",
+              "homepage": "https://www.hostinger.com/ai-builder",
+              "summary": "Hosted AI builder for websites and web apps, with chat-based and drag-and-drop modes, an integrated backend, Hostinger hosting and code export.",
               "cost": "freemium",
               "added": "2026-07-28",
               "costEvidence": {
@@ -9035,11 +9036,11 @@
                 "checked": "2026-08-12"
               },
               "links": {
-                "documentation": "https://www.hostinger.com/support/collections/11587877-hostinger-horizons",
-                "pricing": "https://www.hostinger.com/horizons/pricing",
+                "documentation": "https://www.hostinger.com/support/ai-builder/",
+                "pricing": "https://www.hostinger.com/ai-builder/pricing",
                 "privacy": "https://www.hostinger.com/legal/privacy-policy"
               },
-              "linksChecked": "2026-08-12",
+              "linksChecked": "2026-11-28",
               "topics": [
                 "ai-assisted-coding",
                 "web-development",
@@ -9059,33 +9060,33 @@
               "facts": [
                 {
                   "kind": "eligibility",
-                  "value": "A Hostinger account and compatible hosting are needed for ongoing creation and publication; the limited trial does not include live hosting.",
-                  "url": "https://www.hostinger.com/support/hostinger-horizons-hosting-requirements/",
-                  "checked": "2026-08-12"
+                  "value": "Creating, publishing or exporting a project needs an active Web, Cloud or Agency hosting plan, which includes AI Builder; VPS hosting is not compatible.",
+                  "url": "https://www.hostinger.com/support/hostinger-ai-builder-hosting-requirements/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
-                  "value": "Start a Horizons project, describe the app, iterate within the plan credit allowance and publish through Hostinger hosting.",
-                  "url": "https://www.hostinger.com/horizons",
-                  "checked": "2026-08-12"
+                  "value": "Describe a website or web app in chat (Agentic mode) or edit it with drag and drop (Manual mode), then publish it on a Hostinger hosting plan; both modes can be tried free with no card.",
+                  "url": "https://www.hostinger.com/ai-builder",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "benefit",
-                  "value": "The managed workflow can generate full-stack pages, authentication, databases and integrations and can export source code.",
-                  "url": "https://www.hostinger.com/horizons",
-                  "checked": "2026-08-12"
+                  "value": "Builds websites and web apps with an integrated backend for data, user accounts, files and email, and connects services such as Stripe and Google AdSense.",
+                  "url": "https://www.hostinger.com/ai-builder",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
-                  "value": "Horizons and hosting are separate entitlements; editing stops when Horizons expires and hosting lapse can affect the deployed app or data.",
-                  "url": "https://www.hostinger.com/support/hostinger-horizons-hosting-requirements/",
-                  "checked": "2026-08-12"
+                  "value": "AI Builder comes with the hosting plan: a project goes offline as soon as the plan expires, and its data is deleted if the plan is canceled, refunded or not renewed in time.",
+                  "url": "https://www.hostinger.com/support/hostinger-ai-builder-hosting-requirements/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
-                  "value": "Exported source can be hosted elsewhere but cannot be re-imported into Horizons for continued editing.",
-                  "url": "https://www.hostinger.com/support/hostinger-horizons-hosting-requirements/",
-                  "checked": "2026-08-12"
+                  "value": "Downloading the code needs a paid plan and works in Agentic mode; a project started in Manual mode must switch to Agentic mode first.",
+                  "url": "https://www.hostinger.com/ai-builder/pricing",
+                  "checked": "2026-11-28"
                 }
               ],
               "track": "hosted-app-builders"
@@ -15925,7 +15926,12 @@
                 "ai-assisted-coding",
                 "software-engineering-practice"
               ],
-              "lifecycle": "open",
+              "lifecycle": "check",
+              "lifecycleNote": "Bito's pricing page lists AI code review plans from Team ($12 a seat a month billed annually, $15 monthly) to custom Enterprise, with a 14-day free trial of Professional and no Free plan. Its billing documentation still describes a Free Plan with pull-request summaries.",
+              "lifecycleEvidence": {
+                "url": "https://bito.ai/pricing/",
+                "checked": "2026-11-28"
+              },
               "openness": "proprietary",
               "deployment": "hosted",
               "inferenceLocation": "vendor-cloud",

@@ -109,8 +109,10 @@ ChatGPT Plus or higher plan signs in to [OpenAI Codex CLI](./openai-codex.md)
 (Free and Go list Codex only in the desktop app), a Copilot
 plan runs [GitHub Copilot CLI](./github-copilot-cli.md), and a paid Claude
 plan runs [Claude Code](./claude-code.md). To hand work to a remote service
-instead, [Jules](./jules.md) is one cloud agent with a guide here; it returns
-a diff, branch or pull request. Whether a free plan counts, and what it
+instead, [GitHub Copilot cloud agent](#shelf-entry-copilot-cloud-agent) takes
+an issue and returns a pull request, and [OpenHands](./openhands.md) is an
+agent you can run on infrastructure you operate; [Jules](./jules.md) is
+read-only and winds down on December 31, 2026. Whether a free plan counts, and what it
 allows, is on each entry's dated account gate — check it before you install
 any of them.
 

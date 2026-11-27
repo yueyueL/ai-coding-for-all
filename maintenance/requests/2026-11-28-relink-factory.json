@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "2026-11-28-relink-factory",
+  "title": "Factory Droid: homepage and links move from factory.ai to factory.com",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read on 2026-11-28. Every factory.ai and docs.factory.ai address the row cites now answers 308 (permanent) to the same path on factory.com or docs.factory.com: factory.ai/ to factory.com/, docs.factory.ai/ to docs.factory.com/, docs.factory.ai/pricing to docs.factory.com/pricing (which goes on to /pricing/individuals), factory.ai/security and factory.ai/privacy-policy to factory.com. Factory's privacy policy (last update 26 October 2026) names the new address: \"Visit our website at factory.com, or any website of ours that links to this privacy notice.\" So the homepage and the documentation, pricing, security and privacy links move to factory.com. status.factory.ai has not moved (status.factory.com does not resolve), so the status link stays. Facts and the cost source keep their factory.ai addresses, which redirect, and were re-read earlier today by 2026-11-28-update-factory. The factory-for-science row already uses factory.com/science, so the existing shared-domain declaration now matches both homepages.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "factory",
+      "set": {
+        "homepage": "https://factory.com/",
+        "links.documentation": "https://docs.factory.com/",
+        "links.pricing": "https://docs.factory.com/pricing",
+        "links.security": "https://factory.com/security",
+        "links.privacy": "https://factory.com/privacy-policy"
+      },
+      "expect": {
+        "homepage": "https://factory.ai/",
+        "links.documentation": "https://docs.factory.ai/",
+        "links.pricing": "https://docs.factory.ai/pricing",
+        "links.security": "https://factory.ai/security",
+        "links.privacy": "https://factory.ai/privacy-policy"
+      },
+      "evidence": {
+        "url": "https://factory.com/privacy-policy",
+        "checked": "2026-11-28",
+        "quote": "Visit our website at factory.com"
+      },
+      "reason": "Factory moved its site and docs from factory.ai to factory.com; the old addresses redirect permanently."
+    }
+  ]
+}

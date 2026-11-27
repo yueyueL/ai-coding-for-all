@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-codegen",
+  "title": "Codegen: ClickUp's Codegen agent page now opens ClickUp Cloud Agents",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read ClickUp's pages on 2026-11-28. The row's homepage, clickup.com/brain/agents/codegen (and clickup.com/agents/codegen), now answers 301 to clickup.com/brain/cloud-agents, a page titled \"Cloud Agents\" that says \"Assign work in ClickUp. Cloud Agents read the task, run in the cloud, and return a pull request in-thread.\" and does not name Codegen. ClickUp's integration page (clickup.com/integrations/codegen) still says \"Use @codegen without leaving ClickUp\", and clickup.com/signup-codegen says \"CodeGen is now part of ClickUp\". ClickUp's acquisition post (23 December 2025) says \"the Codegen service will be officially deprecated on January 16, 2026\"; that was the standalone codegen.com service, before this row (a ClickUp-hosted agent) was added. No ClickUp page says that Codegen was renamed Cloud Agents, so this request does not rename the row or move its homepage: it replaces the open-row note (which said the Codegen agent page is live) with a check note saying what a reader finds. ClickUp's pricing page names neither Codegen nor Cloud Agents, so cost stays unknown with its note. The ClickUp help article on Codegen agents answered 403 and was not read.",
+  "tasks": ["stale-evidence:codegen"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "codegen",
+      "to": "check",
+      "note": "ClickUp's Codegen agent page now opens ClickUp Cloud Agents, which turn a ClickUp task into a pull request and do not name Codegen; ClickUp's Codegen integration page still describes the @codegen agent.",
+      "expect": {"lifecycle": "open"},
+      "evidence": {
+        "url": "https://clickup.com/brain/agents/codegen",
+        "checked": "2026-11-28",
+        "quote": "Cloud Agents read the task, run in the cloud, and return a pull request in-thread."
+      }
+    }
+  ]
+}

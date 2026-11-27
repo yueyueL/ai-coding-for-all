@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-sweep-ai",
+  "title": "Sweep AI: website and docs no longer load; last plugin release February 2026",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Checked on 2026-11-28. sweep.dev, www.sweep.dev and docs.sweep.dev do not resolve (the domain still has NS1 name servers and an active registration, but no address records), so the homepage, pricing, privacy and docs pages the row cites could not be read; cost, facts and links are left as they are. The JetBrains Marketplace listing page is a JavaScript shell to a plain fetch, so the evidence is the Marketplace's own API for the same plugin (id 26860): its newest update is version 1.29.3, created 1770323424000 (5 February 2026, UTC), with \"sinceUntil\":\"241.0 — 253.*\", that is IDE builds up to 2025.3; the vendor record still names https://sweep.dev. No shutdown notice was found, so the row is not retired: the check note now says what a reader finds, in the terms rules.md uses for a quiet project (release cadence is unclear), which withholds it from previews.",
+  "tasks": ["stale-evidence:sweep-ai", "status-unsettled:sweep-ai"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "sweep-ai",
+      "to": "check",
+      "note": "sweep.dev and its docs no longer load: the domain does not resolve. The JetBrains Marketplace still lists version 1.29.3 (February 5, 2026) as the latest, for IDE builds up to 2025.3; its release cadence is unclear.",
+      "expect": {"lifecycle": "check"},
+      "evidence": {
+        "url": "https://plugins.jetbrains.com/api/plugins/26860/updates?size=1",
+        "checked": "2026-11-28",
+        "quote": "\"version\":\"1.29.3\""
+      }
+    }
+  ]
+}

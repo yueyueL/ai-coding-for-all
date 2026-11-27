@@ -27,10 +27,7 @@
           "track": [
             "cloud-agent-workspaces"
           ]
-        },
-        "starts": [
-          "jules"
-        ]
+        }
       },
       {
         "key": "operate",
@@ -72,10 +69,7 @@
       ],
       "deployment": "hosted",
       "inferenceLocation": "vendor-cloud",
-      "track": "cloud-agent-workspaces",
-      "landmark": "Google's cloud coding agent: the no-cost plan runs 15 tasks a day, 3 at once, on a GitHub repo or none; 18+ and English only.",
-      "recommendedFor": "Trying a background agent on small GitHub tasks before paying for one",
-      "landmarkReviewed": "2026-09-24"
+      "track": "cloud-agent-workspaces"
     },
     {
       "kind": "map-only",
@@ -151,12 +145,12 @@
       "id": "blackbox-ai",
       "name": "BLACKBOX AI",
       "homepage": "https://www.blackbox.ai/",
-      "summary": "Proprietary coding-agent platform spanning web, IDE, terminal and API surfaces, with paid plans and product-specific model allowances.",
+      "summary": "Enterprise AI infrastructure platform whose per-token contracts include an API, a CLI and cloud coding agents, arranged through its sales team.",
       "cost": "paid",
       "added": "2026-07-28",
       "costEvidence": {
         "url": "https://www.blackbox.ai/pricing",
-        "checked": "2026-08-12"
+        "checked": "2026-11-28"
       },
       "links": {
         "documentation": "https://docs.blackbox.ai/",
@@ -170,22 +164,27 @@
       "skills": [
         "designing-ai-boundaries"
       ],
-      "lifecycle": "open",
+      "lifecycle": "check",
+      "lifecycleNote": "Blackbox's site now sells enterprise secure-AI infrastructure. Its cloud coding agents (the Agents API and Remote Agent sandboxes) and its CLI come with an Enterprise contract that starts with its sales team; no self-serve plan is listed.",
+      "lifecycleEvidence": {
+        "url": "https://www.blackbox.ai/pricing",
+        "checked": "2026-11-28"
+      },
       "openness": "proprietary",
       "deployment": "hybrid",
       "inferenceLocation": "your-choice",
       "facts": [
         {
           "kind": "prerequisite",
-          "value": "Current public access begins with paid Pro plans; displayed introductory discounts are promotional.",
+          "value": "Access starts with Blackbox's sales team: usage is metered per token against an annual committed spend set in an Enterprise contract, with no self-serve signup.",
           "url": "https://www.blackbox.ai/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
-          "value": "Plans combine coding agents, chat models and IDE or terminal access with plan-specific usage allowances.",
+          "value": "One committed balance covers Enterprise Inference, the Blackbox Router, the API, the CLI and the Agents API for cloud coding agents, metered per token.",
           "url": "https://www.blackbox.ai/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
@@ -291,7 +290,7 @@
       "kind": "map-only",
       "id": "factory",
       "name": "Factory Droid",
-      "homepage": "https://factory.ai/",
+      "homepage": "https://factory.com/",
       "summary": "Hosted and hybrid coding agent for desktop, CLI and SDK, with a free bring-your-own-inference plan and paid individual and organization plans.",
       "cost": "freemium",
       "added": "2026-07-28",
@@ -307,10 +306,10 @@
         "map-only:factory-for-science"
       ],
       "links": {
-        "documentation": "https://docs.factory.ai/",
-        "pricing": "https://docs.factory.ai/pricing",
-        "security": "https://factory.ai/security",
-        "privacy": "https://factory.ai/privacy-policy",
+        "documentation": "https://docs.factory.com/",
+        "pricing": "https://docs.factory.com/pricing",
+        "security": "https://factory.com/security",
+        "privacy": "https://factory.com/privacy-policy",
         "status": "https://status.factory.ai/"
       },
       "linksChecked": "2026-11-28",
@@ -585,8 +584,12 @@
       "openness": "proprietary",
       "deployment": "hosted",
       "inferenceLocation": "vendor-cloud",
-      "lifecycle": "open",
-      "lifecycleNote": "The ClickUp Codegen agent and integration pages are live; exact inclusion, quotas and the relationship between the free integration claim and Brain plans remain unclear.",
+      "lifecycle": "check",
+      "lifecycleNote": "ClickUp's Codegen agent page now opens ClickUp Cloud Agents, which turn a ClickUp task into a pull request and do not name Codegen; ClickUp's Codegen integration page still describes the @codegen agent.",
+      "lifecycleEvidence": {
+        "url": "https://clickup.com/brain/agents/codegen",
+        "checked": "2026-11-28"
+      },
       "links": {
         "pricing": "https://clickup.com/brain/pricing",
         "documentation": "https://clickup.com/brain/agents/codegen",
@@ -969,7 +972,7 @@
     {
       "kind": "hub",
       "permalink": "/docs/tools/terminal-agents/openhands",
-      "landmark": "MIT coding agent you run yourself, locally or in Docker, with no account; its Agent Canvas is beta, and a hosted free tier exists.",
+      "landmark": "MIT coding agent you run yourself, locally or in Docker, with no account or fee; you bring your own model key.",
       "links": {
         "documentation": "https://docs.openhands.dev/overview/quickstart",
         "repository": "https://github.com/OpenHands/OpenHands",

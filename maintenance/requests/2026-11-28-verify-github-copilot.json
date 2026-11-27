@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-github-copilot",
+  "title": "GitHub Copilot: re-verified plans, Student plan, trade controls; VS Code approval guidance corrected",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read on 2026-11-28 every page the GitHub Copilot page's front matter cites (github.com/features/copilot, the Copilot plans page, GitHub's trade-controls page) and the pages its dated sentences cite: the Copilot plans documentation, the Student Developer Pack, the Copilot for Xcode README, the teacher and maintainer setup page, the code review page, the eight translated Copilot docs, GitHub's Terms of Service and VS Code's approvals and Workspace Trust pages. Unchanged: Free is $0 with 2,000 completions a month and no card, verified students get Copilot Student, Pro is $10 a month with Pro+ at $39 and Max at $100 above it, Copilot in the cloud is not in Free, code review is for paid plans (Free only 'Review selection' in VS Code), eligibility for free Pro is re-evaluated monthly, the trade-controls list is the same and accounts need age 13+. Changed: VS Code's security page no longer carries the terminal auto-approve details the page quoted (version 1.108, npm scripts, enableAutoApprove asking for every command, Autopilot as a permission); the approvals page now says the runtime can approve read-only or sandboxed commands, that turning off chat.tools.terminal.enableAutoApprove does not force a prompt for them, and that Autopilot is a mode, not a permission level. The page prose is corrected by hand and its dated sentences re-dated; the access sentence's two dates are re-stamped with update.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "github-copilot",
+      "set": {
+        "access": "In a current VS Code release, choose Use AI Features and sign in with a personal GitHub account; Copilot Free needs no subscription or payment method. Older editor releases and non-VS-Code editors may require the verified GitHub Copilot extension. Verified students can use the separate Copilot Student plan via GitHub Education — the Student Developer Pack page lists it as available again (re-checked 2026-11-28). Verified teachers and eligible open-source maintainers use a separate Pro route. A GitHub account needs you to be 13 or older, or older where local law says so. GitHub's trade-controls page says Copilot may not be sold or exported without authorization to Cuba, Iran, North Korea, Russia, Belarus, or the Crimea/Sevastopol, Donetsk and Luhansk regions of Ukraine, and that this list can change (checked 2026-11-28)."
+      },
+      "expect": {
+        "access": "In a current VS Code release, choose Use AI Features and sign in with a personal GitHub account; Copilot Free needs no subscription or payment method. Older editor releases and non-VS-Code editors may require the verified GitHub Copilot extension. Verified students can use the separate Copilot Student plan via GitHub Education — the Student Developer Pack page lists it as available again (re-checked 2026-10-22). Verified teachers and eligible open-source maintainers use a separate Pro route. A GitHub account needs you to be 13 or older, or older where local law says so. GitHub's trade-controls page says Copilot may not be sold or exported without authorization to Cuba, Iran, North Korea, Russia, Belarus, or the Crimea/Sevastopol, Donetsk and Luhansk regions of Ukraine, and that this list can change (checked 2026-10-22)."
+      },
+      "evidence": {
+        "url": "https://education.github.com/pack",
+        "checked": "2026-11-28",
+        "quote": "GitHub Copilot Student is available to verified students."
+      },
+      "reason": "Re-dates the access sentence: the Student Developer Pack still lists Copilot Student for verified students, and the trade-controls list is unchanged."
+    },
+    {
+      "op": "verify",
+      "id": "github-copilot",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/features/copilot",
+        "https://github.com/features/copilot/plans",
+        "https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls",
+        "https://docs.github.com/en/copilot/get-started/plans",
+        "https://education.github.com/pack",
+        "https://github.com/github/CopilotForXcode",
+        "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers",
+        "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review",
+        "https://code.visualstudio.com/docs/agents/run/approvals",
+        "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust"
+      ],
+      "quotes": [
+        {
+          "url": "https://github.com/features/copilot",
+          "quote": "Review pull requests Combine Copilot code review with team feedback and checks."
+        },
+        {
+          "url": "https://github.com/features/copilot/plans",
+          "quote": "2,000 completions per month … No credit card required. Verified students have access to the GitHub Copilot Student plan."
+        },
+        {
+          "url": "https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls",
+          "quote": "These destinations currently include Cuba, Iran, North Korea, Russia, Belarus, and the following regions of Ukraine: Crimea/Sevastopol and the separatist areas of Donetsk and Luhansk. This list is subject to change."
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/get-started/plans",
+          "quote": "Copilot Free users can continue to use Copilot Chat on GitHub.com and GitHub Mobile, and can upgrade to a paid plan to access Copilot in the cloud."
+        },
+        {
+          "url": "https://education.github.com/pack",
+          "quote": "The plan includes unlimited code completions and an allowance of GitHub AI Credits, plus limited chat and agent usage"
+        },
+        {
+          "url": "https://github.com/github/CopilotForXcode",
+          "quote": "Requirements macOS 13+ Xcode 14+ A GitHub account"
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers",
+          "quote": "GitHub reevaluates your eligibility every month."
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review",
+          "quote": "Copilot is not guaranteed to spot all problems or issues in a pull request."
+        },
+        {
+          "url": "https://code.visualstudio.com/docs/agents/run/approvals",
+          "quote": "Runtime approval: The runtime can approve a read-only or sandboxed command without checking terminal rules."
+        },
+        {
+          "url": "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust",
+          "quote": "Opening a workspace in restricted mode disables agents in that workspace."
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@ access_account: free
 access_region: "Countries and territories listed in the JetBrains AI Service Territory schedule"
 access_region_source: "https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/"
 access_status: open
-last_checked: "2026-10-22"
+last_checked: "2026-11-28"
 ---
 
 JetBrains AI brings AI features natively into JetBrains IDEs (IntelliJ IDEA,
@@ -35,15 +35,15 @@ that free tier is tiny; the local half is the part that lasts.
 
 1. Update to a recent JetBrains IDE — with an IntelliJ IDEA Ultimate or
    PyCharm Pro subscription if you want the free AI tier in those two, because
-   JetBrains states "the AI Free plan is not available in IntelliJ IDEA without
-   an Ultimate subscription, PyCharm without a Pro subscription, and Android
-   Studio."
+   JetBrains states "The AI Free license tier is not available in Community
+   Editions of PyCharm and IntelliJ IDEA, as well as in PyCharm Unified when
+   used for free", and it is not available in Android Studio either.
 2. Install the AI Assistant plugin from the AI Chat icon in the right sidebar
    (JetBrains says it is "not bundled with JetBrains IDEs"), then sign in with
-   a JetBrains account. The AI Free tier is available, and "A 30-day AI Pro
-   trial is available when you first activate JetBrains AI." Starting the
+   a JetBrains account. The AI Free tier is available, and JetBrains offers "a
+   limited trial that includes 30 days of AI Pro usage". Starting the
    trial means you "link a payment card" to your JetBrains Account; if you buy
-   nothing, you move to AI Free when it ends (checked 2026-10-22).
+   nothing, you move to AI Free when it ends (checked 2026-11-28).
 
 ## Free and affordable access
 
@@ -55,32 +55,37 @@ that free tier is tiny; the local half is the part that lasts.
   [licensing docs](https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html)
   say "Since July 13, 2026, the JetBrains AI service is no longer available in
   China," and that you "can still use AI Assistant there with your own API
-  keys or third-party and local models" (checked 2026-10-22).
+  keys or third-party and local models" (checked 2026-11-28).
 
-- AI Free, per JetBrains' own FAQ, is "Unlimited code completion", "Unlimited
-  use of your own local models, connected via Ollama, LM Studio, or another
-  OpenAI-compatible server", and "A limited cloud quota for third-party models".
+- Code completion and local models do not draw on AI Free's cloud quota.
+  JetBrains' AI page lists "Unlimited code completion and next edit
+  suggestions via JetBrains AI" with "Zero AI credit usage", and its licensing
+  docs say AI credits "are consumed when you use AI features that rely on
+  cloud models". Local models connect through Ollama or LM Studio, or any
+  OpenAI-compatible endpoint
+  ([custom-models docs](https://www.jetbrains.com/help/ai-assistant/use-custom-models.html)).
 - **How limited that cloud quota is, in a number:** the licensing documentation
   states "3 AI credits per 30-days" for AI Free. That is the whole monthly cloud
   allowance for chat and agent work inside AI Assistant, so plan on the
   local-model route being the part you actually live in there.
 - **Junie Lite is a separate free agent route.** Since October 2, 2026, every
   JetBrains account, free ones included, can run the Junie agent on Junie Lite,
-  currently a Qwen 3.6 27B model hosted by JetBrains, with no card and no
-  published quota. It works in JetBrains Air and in Junie CLI, where a free
-  JetBrains account is enough, but not inside AI Assistant. JetBrains'
-  announcement says the offer is valid until December 31, 2026, while its docs
-  call Lite a standing tier that does not expire
+  which its docs say currently runs on OpenAI GPT-6 Luna (the announcement
+  named Qwen 3.6 27B, and JetBrains may change the model without notice), with
+  no card and no published quota. It works in JetBrains Air and in Junie CLI,
+  where a free JetBrains account is enough, but not inside AI Assistant. The
+  docs call Lite a standing tier that does not expire, yet the same page says
+  it "is available until 31 December 2026", the date the announcement gives
   ([Junie Lite docs](https://junie.jetbrains.com/docs/junie-lite.html), checked
-  2026-10-22).
+  2026-11-28).
 - Cheapest paid step for individuals: AI Pro at $10/month or $100/year; AI
   Ultimate is $30/month or $300/year
   ([JetBrains AI store](https://www.jetbrains.com/store/ai/), checked
-  2026-10-22). AI Pro is also included in paid All Products Pack and
+  2026-11-28). AI Pro is also included in paid All Products Pack and
   dotUltimate subscriptions, but not in the free ones for students, teachers
   and classrooms. If you run out mid-month on a trial or paid plan, JetBrains
   says "you can purchase more to continue using AI features"; AI Free cannot
-  buy extra credits (checked 2026-10-22).
+  buy extra credits (checked 2026-11-28).
 - Local models are supported, so you can reduce cloud cost for privacy or budget.
 
 ## Good to know
@@ -91,14 +96,15 @@ that free tier is tiny; the local half is the part that lasts.
   models and keeps them for one year. Turn it off in Settings | Appearance &
   Behavior | System Settings | Data Sharing. Source: [data
   sharing](https://www.jetbrains.com/legal/docs/terms/product_data_collection/)
-  (checked 2026-10-22).
+  (checked 2026-11-28).
 - It is only useful inside JetBrains IDEs, so this is an ecosystem-lock-in choice.
-- **The free tier is not a free IDE.** JetBrains says AI Free is "available to
-  all users with active JetBrains IDE licenses", including educational,
-  classroom and open-source ones, but it is unavailable in Android Studio and
-  in IntelliJ IDEA or PyCharm without an Ultimate or Pro subscription (checked
-  2026-10-22). Without such a license, an extension in a free editor is the
-  cheaper route. Students are the exception: the
+- **The free tier is not a free IDE.** JetBrains' licensing docs say AI Free
+  is not available in Android Studio, in the Community Editions of IntelliJ
+  IDEA and PyCharm, or in PyCharm Unified when used for free, and that it is
+  not automatically included in any IDE trial license (checked 2026-11-28).
+  Without a paid or
+  complimentary IDE license, an extension in a free editor is the cheaper
+  route. Students are the exception: the
   [JetBrains Student Pack](opportunities/students/jetbrains-student-pack.md)
   gives the full IntelliJ IDEA and PyCharm free for non-commercial use while
   you study. Its AI part is a JetBrains AI Pro trial, after which the AI Free
@@ -107,8 +113,8 @@ that free tier is tiny; the local half is the part that lasts.
   evaluation rather than a workflow.
 - The agent can make changes across files — review its edits before accepting.
 - The marketing pages do not spell the quota out. The figures above come from
-  JetBrains' own AI licensing documentation and its official AI FAQ — that is
-  where to check them, rather than the product page.
+  JetBrains' own AI licensing and subscription documentation — that is where
+  to check them, rather than the product page.
 
 ## Lower-risk starter configuration
 

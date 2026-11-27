@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-blackbox-ai",
+  "title": "BLACKBOX AI: enterprise contracts through sales replace the public Pro plans",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read blackbox.ai and its pricing page on 2026-11-28. The site now sells \"Secure AI infrastructure, from training to inference\": security agents for GPU machines, dedicated GPU compute, agent-run training and encrypted inference. The pricing page (\"Priced per token, committed once.\") lists a single Enterprise plan with an annual committed spend, and its FAQ says \"How does an engagement start? With a conversation, not a signup.\" and \"When do I have to talk to sales? From the start. The commit is the contract.\" Coding features remain inside that contract: the plan table lists \"Core surfaces: API, CLI\", \"Agents API: cloud coding agents\" and \"Remote Agent: cloud sandboxes\". So the prerequisite fact (\"public access begins with paid Pro plans\") and the benefit fact (plan allowances with IDE or terminal access) no longer hold, and the summary's paid plans and IDE surface are gone; cost stays paid and its source is re-read. The lifecycle moves to check with a note, because no individual or self-serve route is listed. Not changed, for a person: docs.blackbox.ai now redirects to a page that says \"The page you're looking for can't be found\", so the documentation link and the privacy-based commitment fact were not re-sourced; whether the row still belongs on this shelf, or in the catalogue, is an editorial call.",
+  "tasks": ["stale-evidence:blackbox-ai"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "blackbox-ai",
+      "to": "check",
+      "note": "Blackbox's site now sells enterprise secure-AI infrastructure. Its cloud coding agents (the Agents API and Remote Agent sandboxes) and its CLI come with an Enterprise contract that starts with its sales team; no self-serve plan is listed.",
+      "expect": {"lifecycle": "open"},
+      "evidence": {
+        "url": "https://www.blackbox.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "How does an engagement start? With a conversation, not a signup."
+      }
+    },
+    {
+      "op": "update",
+      "id": "blackbox-ai",
+      "set": {
+        "summary": "Enterprise AI infrastructure platform whose per-token contracts include an API, a CLI and cloud coding agents, arranged through its sales team."
+      },
+      "expect": {
+        "summary": "Proprietary coding-agent platform spanning web, IDE, terminal and API surfaces, with paid plans and product-specific model allowances."
+      },
+      "evidence": {
+        "url": "https://www.blackbox.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Agents API: cloud coding agents"
+      },
+      "reason": "The paid plans and IDE surface the summary named are no longer offered."
+    },
+    {
+      "op": "fact",
+      "id": "blackbox-ai",
+      "kind": "prerequisite",
+      "expect": "Current public access begins with paid Pro plans; displayed introductory discounts are promotional.",
+      "value": "Access starts with Blackbox's sales team: usage is metered per token against an annual committed spend set in an Enterprise contract, with no self-serve signup.",
+      "evidence": {
+        "url": "https://www.blackbox.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "When do I have to talk to sales? From the start. The commit is the contract."
+      },
+      "reason": "The pricing page no longer lists Pro plans."
+    },
+    {
+      "op": "fact",
+      "id": "blackbox-ai",
+      "kind": "benefit",
+      "expect": "Plans combine coding agents, chat models and IDE or terminal access with plan-specific usage allowances.",
+      "value": "One committed balance covers Enterprise Inference, the Blackbox Router, the API, the CLI and the Agents API for cloud coding agents, metered per token.",
+      "evidence": {
+        "url": "https://www.blackbox.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Every surface uses the same balance: Enterprise Inference, the Blackbox Router, the API, the CLI, and the Agents API."
+      },
+      "reason": "Plan-specific allowances were replaced by one per-token committed balance."
+    },
+    {
+      "op": "verify",
+      "id": "blackbox-ai",
+      "checked": "2026-11-28",
+      "urls": ["https://www.blackbox.ai/pricing"],
+      "quotes": [
+        {"url": "https://www.blackbox.ai/pricing", "quote": "Priced per token, committed once."}
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ description: Apache-2.0 multi-provider coding agent for terminal, headless, IDE,
 level: intermediate
 language: English (documentation is available in several languages)
 cost: free
-access: "The Qwen Code framework is free and needs no Qwen account to install or use with a local compatible model. Hosted inference is separate: the Qwen OAuth free tier ended on 2026-04-15, so use a local endpoint, Alibaba Model Studio, or another provider and apply that provider's account, region, quota, billing, and data terms."
+access: "The Qwen Code framework is free and needs no Qwen account to install or use with a local compatible model. Hosted inference is separate: the free Qwen OAuth allowance ended on 2026-04-15, and Qwen OAuth now needs an active Plus or Pro subscription from chat.qwen.ai. Otherwise use a local endpoint, QwenCloud, Alibaba Model Studio or another provider, and apply that provider's account, region, quota, billing, and data terms."
 source: "https://github.com/QwenLM/qwen-code"
 tags: [intermediate, free, tools, interactive, by-product-company]
 maturity: established
@@ -16,7 +16,7 @@ access_account_source: "https://qwenlm.github.io/qwen-code-docs/en/users/support
 access_region: "Open-source CLI with no local country gate; QwenCloud, Alibaba Cloud ModelStudio, Vertex AI, and BYOK endpoints follow each provider’s regional terms"
 access_region_source: "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/"
 access_status: open
-last_checked: "2026-10-22"
+last_checked: "2026-11-28"
 ---
 
 Qwen Code is an Apache-2.0, multi-provider coding-agent framework maintained by
@@ -38,14 +38,16 @@ used locally without first opening a Qwen account.
 
 Two corrections matter:
 
-- the former Qwen OAuth free hosted tier was discontinued on **April 15,
-  2026**, and the option is no longer selectable (checked 2026-10-22); and
+- the former free Qwen OAuth allowance was discontinued on **April 15,
+  2026**; Qwen OAuth now signs in as "Qwen Account with Subscription", which
+  needs an active Plus or Pro subscription from chat.qwen.ai (checked
+  2026-11-28); and
 - the current documentation identifies classifier-driven **Auto Mode** as the
   out-of-box approval default, so a fresh session is not necessarily waiting
   for manual approval before every action.
 
-[v0.26.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.26.0) was the
-latest stable release (checked 2026-10-22). The v0.21.8 release notes, from
+[v0.28.7](https://github.com/QwenLM/qwen-code/releases/tag/v0.28.7) was the
+latest stable release (checked 2026-11-28). The v0.21.8 release notes, from
 August 2026, included a fix for explicitly distrusted workspaces
 incorrectly inheriting trust from a parent directory. This is an actively and
 rapidly changing agent; check releases and update or pin deliberately.
@@ -73,14 +75,14 @@ distribution.
 | Route | What is included | Account and payment boundary |
 | --- | --- | --- |
 | Public framework plus local model | Apache-2.0 client and local execution; no per-token fee from Qwen Code | No Qwen account. You supply the compatible model server, hardware, electricity, storage and connectivity. |
-| Qwen OAuth | Former hosted sign-in route | Discontinued on April 15, 2026. Cached tokens are temporary and new requests are rejected. |
-| Alibaba Model Studio Qwen-Coder quota | For new users in the Singapore region, one million tokens per [Qwen-Coder model](https://www.alibabacloud.com/help/en/model-studio/qwen-coder), valid 90 days from activation, model release or approval, whichever is later, under the [free-quota rules](https://www.alibabacloud.com/help/en/model-studio/new-free-quota) (checked 2026-10-22) | Requires a Model Studio account with completed account information and a general API key; Coding Plan and Token Plan keys do not use this quota. Free Quota Only is off by default; turn it on to prevent paid overage. |
-| Alibaba Cloud Coding Plan Pro | Fixed-fee coding-model access: [currently](https://www.alibabacloud.com/help/en/model-studio/coding-plan) USD 50/month, 6,000 requests per five hours, 45,000/week and 90,000/month (checked 2026-10-22) | Paid, limited-availability and non-refundable. Slots restock daily first-come. Use the plan-specific key and endpoint; a general Model Studio key can incur pay-as-you-go charges. |
+| Qwen Account with Subscription (Qwen OAuth) | Qwen Code and Agent through a Qwen subscription, with no API key to configure | Needs a Qwen account with an active Plus or Pro subscription from chat.qwen.ai; usage follows that plan. The legacy free Qwen OAuth allowance was discontinued on April 15, 2026. |
+| Alibaba Model Studio Qwen-Coder quota | For new users in the Singapore region, one million tokens per [Qwen-Coder model](https://www.alibabacloud.com/help/en/model-studio/qwen-coder), valid 90 days from activation, model release or approval, whichever is later, under the [free-quota rules](https://www.alibabacloud.com/help/en/model-studio/new-free-quota) (checked 2026-11-28) | Requires a Model Studio account with completed account information and a general API key; Coding Plan and Token Plan keys do not use this quota. Free Quota Only is off by default; turn it on to prevent paid overage. |
+| Alibaba Cloud Coding Plan Pro | Fixed-fee coding-model access: [currently](https://www.alibabacloud.com/help/en/model-studio/coding-plan) USD 50/month, 6,000 requests per five hours, 45,000/week and 90,000/month (checked 2026-11-28) | Paid, limited-availability and non-refundable. Slots restock daily first-come. Use the plan-specific key and endpoint; a general Model Studio key can incur pay-as-you-go charges. |
 | Other hosted or custom provider | The provider's model, quota and service | Requires whatever account, key, region, payment method, card and legal eligibility that provider sets. |
 
 The Model Studio quota and Coding Plan are Alibaba Cloud provider offers. They
-are not restored Qwen OAuth access and are not benefits guaranteed by the
-Qwen Code licence. A single agent request can result in several model calls,
+are not the former free Qwen OAuth allowance and are not benefits guaranteed
+by the Qwen Code licence. A single agent request can result in several model calls,
 so a request quota is not the same as a prompt count.
 
 The framework publishes no complete global country or age list. Public source

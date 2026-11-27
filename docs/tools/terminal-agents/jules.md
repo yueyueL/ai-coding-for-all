@@ -1,13 +1,13 @@
 ---
 title: Jules
 sidebar_position: 8
-description: "Google's cloud coding agent for web, CLI, and API workflows, with a no-cost 15-task daily plan and paid higher-limit options."
+description: "Google's cloud coding agent, read-only after November 11, 2026 and winding down on December 31, 2026; existing users can export their Jules data before then."
 level: intermediate
 language: English
 language_codes: [en]
 cost: free-tier
 cost_source: "https://jules.google/docs/faq/"
-access: "You must be at least 18, sign in with an eligible Google account, accept the privacy notice, and use officially supported English. The no-cost plan provides 15 tasks per rolling 24 hours with 3 concurrent (checked 2026-10-22). GitHub access is needed for repository tasks but not repoless sessions; country, account, capacity, and organization rules can still affect access."
+access: "Google's Jules Turndown post says Jules turned read-only after November 11, 2026 and winds down on December 31, 2026 (checked 2026-11-28), so no plan starts new tasks. Until then, existing users can install Jules Tools, sign in with their Google account and export settings, environment variables, scheduled tasks, connected repositories, memories, setup scripts and sessions to a local folder; code, branches and pull requests stay in GitHub."
 source: "https://jules.google/"
 tags: [intermediate, free-tier, tools, ai-free-tier, interactive, by-product-company]
 format: interactive
@@ -15,7 +15,9 @@ made_by: product-company
 maturity: established
 access_region: "No complete public country list is published for the no-cost plan; Google account eligibility, paid-plan availability, capacity, organization policy, and local law can affect access."
 access_region_source: "https://support.google.com/googleone/answer/14534406"
-access_status: open
+access_status: closing
+access_deadline: "2026-12-31"
+access_deadline_source: "https://jules.google/docs/changelog/2026-10-29"
 access_account: free
 access_account_source: "https://jules.google/docs"
 last_checked: "2026-10-22"
@@ -25,26 +27,33 @@ Jules is Google's hosted coding agent. It can work asynchronously on a GitHub
 repository or start a repoless session, prepare a plan, run commands and tests
 in a cloud environment, and return a diff, files, a branch, or a pull request.
 
+**Jules is closing.** In its changelog post
+[Jules Turndown](https://jules.google/docs/changelog/2026-10-29) (October 29,
+2026), Google says "Jules will wind down on December 31, 2026" and that Jules
+is read-only after November 11, 2026 (checked 2026-11-28). It no longer takes
+new tasks. If you used Jules, export your data before it closes
+([Before Jules closes](#before-jules-closes)). For a cloud agent that still
+takes new work, see
+[GitHub Copilot cloud agent](/landscape?q=GitHub%20Copilot%20cloud%20agent#landscape-entry-copilot-cloud-agent),
+or [OpenHands](./openhands.md) to run an agent on infrastructure you operate.
+
 The web app, the alpha REST API, and the `@google/jules` command-line tool are
 interfaces to the same Jules service and account limits. They are not three
 separate agents or three separate free offers.
 
 ## Why it's here
 
-Google's current FAQ explicitly confirms a plan available **without cost**.
-That corrects the previous uncertainty on this page after the word “free”
-disappeared from the marketing page.
-
-The no-cost plan currently provides **15 tasks per rolling 24 hours** and
-**3 concurrent tasks**. That is enough to learn the asynchronous workflow on
-small, bounded changes without first purchasing a Google AI subscription.
-
-It is still hosted agent execution. Jules receives task context, runs code in
-Google-managed infrastructure, and can publish changes to GitHub. Use a
-practice repository or a repoless session before granting access to important
-code.
+Jules was listed as a no-cost way to learn the asynchronous cloud-agent
+workflow. Google's FAQ still describes a plan available **without cost**, and
+its limits page still gives it **15 tasks per rolling 24 hours** and
+**3 concurrent tasks** (checked 2026-11-28). But Jules turned read-only after
+November 11, 2026, so no plan starts new tasks. This page stays until Jules
+winds down on December 31, 2026, for readers who need to export their work.
 
 ## Access, plans, and payment
+
+Jules turned read-only after November 11, 2026, so none of the plans below
+starts new tasks. They are kept here as a record of what Google documents.
 
 To use Jules, you must:
 
@@ -54,7 +63,7 @@ To use Jules, you must:
 - use English for officially supported interaction; and
 - authorize the Jules GitHub App if a task needs an existing repository.
 
-Current plan limits are (checked 2026-10-22):
+Google's limits page lists these plans (checked 2026-11-28):
 
 | Plan | Tasks per rolling 24 hours | Concurrent tasks | Access route |
 | --- | ---: | ---: | --- |
@@ -75,8 +84,8 @@ price, billing, family, and payment-method rules. Google's
 AI Pro at US$19.99/month and Google AI Ultra from US$99.99/month; prices differ
 by country (checked 2026-10-22). Google's
 [student offer](/docs/opportunities/students#shelf-entry-google-ai-student-offer)
-can include a free year of Google AI Pro in the U.S., which brings Jules in
-Pro; the limits page lists no Jules tier for Google AI Plus, the 12-month
+can include a free year of Google AI Pro in the U.S., which included Jules
+in Pro until Jules turned read-only; the limits page lists no Jules tier for Google AI Plus, the 12-month
 student trial offered outside the U.S.
 Limits and features can change, and Google says capacity is not guaranteed.
 
@@ -193,16 +202,20 @@ the Jules Tools package, or the product documentation. Apply the actual licence
 of each dependency and component rather than treating public access as an
 open-source grant.
 
-## Lower-risk first task
+## Before Jules closes
 
-1. Start repoless or authorize one disposable practice repository.
-2. Remove secrets and inspect the repository's setup scripts and dependencies.
-3. Ask for one bounded change with explicit files, tests, and exclusions.
-4. Keep plan approval on; for the API, set `requirePlanApproval` to `true`.
-5. Review the plan, activity, commands, complete diff, test output, licences,
-   and any external effects before exporting work.
-6. Publish to a branch, require ordinary review, and revoke unused repository,
-   API, integration, and environment credentials afterward.
+Jules no longer takes new tasks. Google's post says you can export
+"everything Jules knows about your work into a local folder": account
+settings, environment variables, scheduled tasks, connected repositories,
+memories, setup scripts, and every session. The export uses Jules Tools and a
+Google sign-in. Your code, branches, and pull requests are already in GitHub
+and stay there.
+
+The export saves your environment variable values in `env-variables.json`, so
+keep the folder private and out of your repositories. If you used Jules with
+GitHub, connect your GitHub account before you export, or the export has no
+repository data. After the export, revoke the Jules GitHub App and any API,
+integration, and environment credentials you no longer need.
 
 ## Learning and community
 

@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-jules",
+  "title": "Jules: read-only and closing on December 31, 2026; drop Featured, its starting point and its recommendation",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Google's changelog post 'Jules Turndown' (October 29, 2026), read on 2026-11-28 at its own address, says Jules winds down on December 31, 2026 and turned read-only after November 11, 2026. The site still presented Jules as open, Featured, recommended for 'trying a background agent on small GitHub tasks', and as the suggested starting point for the cloud-workspace question. This sets the hub row to 'closing' on 2026-12-31 with a new access sentence, rewrites the page description, removes Featured (landmark, recommendedFor, landmarkReviewed) and removes Jules from the 'workspace' question's starts without choosing a replacement (a person picks one, if any). The Opportunity Navigator pick has no operation: a person removes \"jules\" from needs.tools in data/navigator-picks.json (line 5) in the same commit, or test-navigator-projection fails because the pick is no longer Featured. Jules's FAQ, limits page and homepage still list the plans unchanged; the post is the provider's own notice. Page prose (docs/tools/terminal-agents/jules.md and three pages that recommended Jules) is edited by hand in the same change.",
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "jules",
+      "to": "closing",
+      "date": "2026-12-31",
+      "note": "Jules is read-only: Google says it turned Jules read-only after November 11, 2026 and that Jules winds down on December 31, 2026. It takes no new tasks; existing users can export their Jules data with Jules Tools before then, and code, branches and pull requests stay in GitHub.",
+      "access": "Google's Jules Turndown post says Jules turned read-only after November 11, 2026 and winds down on December 31, 2026 (checked 2026-11-28), so no plan starts new tasks. Until then, existing users can install Jules Tools, sign in with their Google account and export settings, environment variables, scheduled tasks, connected repositories, memories, setup scripts and sessions to a local folder; code, branches and pull requests stay in GitHub.",
+      "expect": {
+        "lifecycle": "open"
+      },
+      "evidence": {
+        "url": "https://jules.google/docs/changelog/2026-10-29",
+        "checked": "2026-11-28",
+        "quote": "Jules will wind down on December 31, 2026. You have until November 11, 2026 to continue finishing up sessions. After November 11, 2026, we will be turning Jules to read-only until the end of the year. … You can now export everything Jules knows about your work into a local folder … Your code, branches, and pull requests already live in GitHub, so they stay where they are."
+      }
+    },
+    {
+      "op": "update",
+      "id": "jules",
+      "set": {
+        "description": "Google's cloud coding agent, read-only after November 11, 2026 and winding down on December 31, 2026; existing users can export their Jules data before then."
+      },
+      "unset": [
+        "landmark",
+        "recommendedFor",
+        "landmarkReviewed"
+      ],
+      "expect": {
+        "description": "Google's cloud coding agent for web, CLI, and API workflows, with a no-cost 15-task daily plan and paid higher-limit options.",
+        "landmark": "Google's cloud coding agent: the no-cost plan runs 15 tasks a day, 3 at once, on a GitHub repo or none; 18+ and English only.",
+        "recommendedFor": "Trying a background agent on small GitHub tasks before paying for one",
+        "landmarkReviewed": "2026-09-24"
+      },
+      "evidence": {
+        "url": "https://jules.google/docs/changelog/2026-10-29",
+        "checked": "2026-11-28",
+        "quote": "Jules will wind down on December 31, 2026. … After November 11, 2026, we will be turning Jules to read-only until the end of the year."
+      },
+      "reason": "Featured and 'Recommended for: trying a background agent on small GitHub tasks before paying for one' recommend a product that no longer takes new tasks; the description still advertised a no-cost 15-task daily plan."
+    },
+    {
+      "op": "update",
+      "shelf": "tools/remote-background-agents",
+      "set": {
+        "intents": {
+          "restLabel": "Other cloud agents",
+          "groups": [
+            {
+              "key": "issue",
+              "question": "Assign an issue in the code host or tracker you already use",
+              "hint": "Agents that pick up an issue or task from GitHub, Jira, ClickUp or a similar tool, work in an isolated runner and open a pull request for you to review.",
+              "match": {
+                "track": [
+                  "issue-to-pr-agents"
+                ]
+              },
+              "starts": [
+                "copilot-cloud-agent",
+                "github-agentic-workflows-gh-aw"
+              ]
+            },
+            {
+              "key": "workspace",
+              "question": "Give a task to an agent that works in its own cloud workspace",
+              "hint": "Describe a task in a hosted service that operates a separate repository workspace; review plan access, source permissions and usage limits.",
+              "match": {
+                "track": [
+                  "cloud-agent-workspaces"
+                ]
+              }
+            },
+            {
+              "key": "operate",
+              "question": "Operate your own background-agent infrastructure",
+              "match": {
+                "track": [
+                  "self-operated-agent-infrastructure"
+                ]
+              },
+              "starts": [
+                "openhands",
+                "coder"
+              ],
+              "hint": "Deploy the control plane and workspaces yourself. Model access, cloud/sandbox capacity, credentials and maintenance are operator responsibilities."
+            }
+          ]
+        }
+      },
+      "expect": {
+        "intents": {
+          "restLabel": "Other cloud agents",
+          "groups": [
+            {
+              "key": "issue",
+              "question": "Assign an issue in the code host or tracker you already use",
+              "hint": "Agents that pick up an issue or task from GitHub, Jira, ClickUp or a similar tool, work in an isolated runner and open a pull request for you to review.",
+              "match": {
+                "track": [
+                  "issue-to-pr-agents"
+                ]
+              },
+              "starts": [
+                "copilot-cloud-agent",
+                "github-agentic-workflows-gh-aw"
+              ]
+            },
+            {
+              "key": "workspace",
+              "question": "Give a task to an agent that works in its own cloud workspace",
+              "hint": "Describe a task in a hosted service that operates a separate repository workspace; review plan access, source permissions and usage limits.",
+              "match": {
+                "track": [
+                  "cloud-agent-workspaces"
+                ]
+              },
+              "starts": [
+                "jules"
+              ]
+            },
+            {
+              "key": "operate",
+              "question": "Operate your own background-agent infrastructure",
+              "match": {
+                "track": [
+                  "self-operated-agent-infrastructure"
+                ]
+              },
+              "starts": [
+                "openhands",
+                "coder"
+              ],
+              "hint": "Deploy the control plane and workspaces yourself. Model access, cloud/sandbox capacity, credentials and maintenance are operator responsibilities."
+            }
+          ]
+        }
+      },
+      "reason": "Jules was the only suggested starting point for 'Give a task to an agent that works in its own cloud workspace', and it has been read-only since November 11, 2026, so it cannot be started. The question keeps its rows; no replacement is chosen here, because a starting point is a person's editorial choice.",
+      "evidence": {
+        "url": "https://jules.google/docs/changelog/2026-10-29",
+        "checked": "2026-11-28",
+        "quote": "After November 11, 2026, we will be turning Jules to read-only until the end of the year."
+      }
+    }
+  ]
+}

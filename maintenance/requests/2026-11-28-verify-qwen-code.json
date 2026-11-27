@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-qwen-code",
+  "title": "Qwen Code: Qwen OAuth is back as a paid Plus/Pro sign-in; v0.28.7; provider quotas re-verified",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read on 2026-11-28 every page the Qwen Code page's front matter cites (the repository, the terms-and-privacy page, the authentication guide) and the pages its dated sentences cite (releases, Alibaba Model Studio's Qwen-Coder and new-user free-quota pages, the Coding Plan page), plus the approval-mode and sandbox docs. Changed: the authentication guide again offers Qwen OAuth, now 'Qwen Account with Subscription', which needs an active Plus or Pro subscription from chat.qwen.ai; the terms page says it 'is separate from the legacy free Qwen OAuth allowance, which was discontinued on 2026-04-15'. The page said the option was 'no longer selectable', and its table row said new requests are rejected; both are corrected by hand, and the access sentence is updated here. The latest stable release is now v0.28.7 (was v0.26.0). Unchanged: 1 million free tokens per Qwen-Coder model for new Singapore-region users for 90 days; Coding Plan Pro at USD 50/month with 6,000/5h, 45,000/week, 90,000/month, limited first-come slots, non-refundable; five approval modes; Seatbelt permissive-open default; telemetry excludes code, prompts and responses. Dated sentences are re-dated in the same change.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "qwen-code",
+      "set": {
+        "access": "The Qwen Code framework is free and needs no Qwen account to install or use with a local compatible model. Hosted inference is separate: the free Qwen OAuth allowance ended on 2026-04-15, and Qwen OAuth now needs an active Plus or Pro subscription from chat.qwen.ai. Otherwise use a local endpoint, QwenCloud, Alibaba Model Studio or another provider, and apply that provider's account, region, quota, billing, and data terms."
+      },
+      "expect": {
+        "access": "The Qwen Code framework is free and needs no Qwen account to install or use with a local compatible model. Hosted inference is separate: the Qwen OAuth free tier ended on 2026-04-15, so use a local endpoint, Alibaba Model Studio, or another provider and apply that provider's account, region, quota, billing, and data terms."
+      },
+      "evidence": {
+        "url": "https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/",
+        "checked": "2026-11-28",
+        "quote": "Qwen Account with Subscription is separate from the legacy free Qwen OAuth allowance, which was discontinued on 2026-04-15."
+      },
+      "reason": "Qwen OAuth is selectable again as a paid subscription sign-in; the access sentence named only the ended free tier."
+    },
+    {
+      "op": "verify",
+      "id": "qwen-code",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/QwenLM/qwen-code",
+        "https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/",
+        "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/",
+        "https://www.alibabacloud.com/help/en/model-studio/qwen-coder",
+        "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+        "https://www.alibabacloud.com/help/en/model-studio/coding-plan",
+        "https://qwenlm.github.io/qwen-code-docs/en/users/features/approval-mode/",
+        "https://qwenlm.github.io/qwen-code-docs/en/users/features/sandbox/"
+      ],
+      "quotes": [
+        {
+          "url": "https://github.com/QwenLM/qwen-code",
+          "quote": "Starting from Qwen Code v0.1, we stopped syncing with upstream and began independent development"
+        },
+        {
+          "url": "https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/",
+          "quote": "Qwen Code itself does not use your prompts, code, or responses for model training."
+        },
+        {
+          "url": "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/",
+          "quote": "Requirements: a Qwen account with an active Plus or Pro subscription from chat.qwen.ai and internet access."
+        },
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-coder",
+          "quote": "Qwen-Coder models each provide 1 million Token new user Free Quota."
+        },
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+          "quote": "Note that Token Plan or Coding Plan dedicated API keys do not consume free quota"
+        },
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/coding-plan",
+          "quote": "6,000 requests every 5 hours 45,000 requests per week 90,000 requests per month"
+        },
+        {
+          "url": "https://qwenlm.github.io/qwen-code-docs/en/users/features/approval-mode/",
+          "quote": "Qwen Code offers five distinct permission modes"
+        },
+        {
+          "url": "https://qwenlm.github.io/qwen-code-docs/en/users/features/sandbox/",
+          "quote": "restricts writes outside the project directory, but allows most other operations and outbound network access"
+        }
+      ]
+    }
+  ]
+}

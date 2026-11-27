@@ -49,7 +49,7 @@ under it, for what comes next.
 | Help inside the editor you already use | [Editors & IDE assistants](./editors/index.md) | Your editor; the model usually in the provider's cloud | GitHub Copilot Free in VS Code, with no payment method |
 | An editor rebuilt around AI | [Editors & IDE assistants](./editors/index.md#choose-by-how-much-control-to-hand-over) | A separate desktop editor | A free plan with monthly limits, or an open-source editor on your own key |
 | Hand a task to an agent on your computer | [Coding agents](./terminal-agents/index.md) | Your terminal or a desktop app | OpenCode's free models, or any open-source agent on a local model |
-| Hand an issue to a cloud agent | [Coding agents](./terminal-agents/index.md#or-hand-it-to-a-cloud-agent) | The provider's sandbox; a pull request comes back | Jules's no-cost plan: 15 tasks per rolling 24 hours, 18+ |
+| Hand an issue to a cloud agent | [Coding agents](./terminal-agents/index.md#or-hand-it-to-a-cloud-agent) | The provider's sandbox; a pull request comes back | GitHub Copilot cloud agent on Copilot Student (free for verified students) or Copilot Pro (US$10 a month); not in Copilot Free |
 | Build an app by describing it | [App builders](./app-builders/index.md) | The builder's cloud, which also hosts the app | A free plan's credits; export the source early |
 | Keep the model on your own laptop | [Local & open-weight](./local-models/index.md) | Your machine | Free software; the laptop's memory is the limit |
 | A first review of a pull request | [Review, test & secure](./quality/index.md) | Your code host, through a review service | CodeRabbit's bounded free use, and its public-repository benefit |
