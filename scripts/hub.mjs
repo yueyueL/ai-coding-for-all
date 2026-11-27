@@ -6,7 +6,12 @@
 //   npm run hub -- help
 //   npm run hub -- model                          the content model: records, relationships, where ids are named
 //   npm run hub -- worklist [--area verify|connect|discover] [--kind K] [--json] [--limit N]
-//                                                 what is worth doing next
+//                                                 what is worth doing next, most urgent first. Priority 1 (passed
+//                                                 and closing dates, dead links) keeps its date order; within
+//                                                 priorities 2-4 a focus task (maintenance/focus.json: the shelves
+//                                                 central to AI-assisted development, and Learning rows on coding
+//                                                 with AI) comes first, and stale evidence on a focus shelf is
+//                                                 priority 2. --json marks each task "focus"
 //   npm run hub -- brief [<task key>] [--area A] [--next N] [--json]
 //                                                 everything one task needs, for whoever picks it up
 //   npm run hub -- find <id | name | URL>         who is this, and what points at it
@@ -370,7 +375,7 @@ async function main(args) {
     } else {
       console.log(`worklist (${area}${kind ? `, ${kind}` : ''}) — ${result.tasks.length} task(s)${shown.tasks.length < result.tasks.length ? `, first ${shown.tasks.length} shown` : ''}, today ${result.today}${result.skipped ? `; ${result.skipped} already in an open proposal` : ''}`);
       for (const [name, number] of Object.entries(result.counts)) console.log(`  ${name}: ${number}`);
-      for (const task of shown.tasks.slice(0, 40)) console.log(`  [${task.priority}] ${task.key} — ${task.question}`);
+      for (const task of shown.tasks.slice(0, 40)) console.log(`  [${task.priority}${task.focus ? ', focus' : ''}] ${task.key} — ${task.question}`);
       if (shown.tasks.length > 40) console.log(`  … ${shown.tasks.length - 40} more (--json for all)`);
       console.log('  npm run hub -- brief <task key> prints everything one task needs');
     }
