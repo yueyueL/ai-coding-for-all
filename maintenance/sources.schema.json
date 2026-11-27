@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yueyuel.github.io/ai-coding-for-all/maintenance/sources.schema.json",
+  "title": "Monitoring sources",
+  "description": "The places maintenance agents watch for changes (maintenance/sources.json). A source is a lead, never evidence: a change quotes the provider's own page in a change request. scripts/validate-sources.mjs enforces this schema and the rules it cannot say: unique ids and urls, real dates no later than tomorrow, an X handle verified from a page off X, and every record or informs id naming a live row (or person:<id>, a person). maintenance/playbooks/monitor.md says how to use and change the list.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "updated", "sources"],
+  "properties": {
+    "$comment": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "updated": {
+      "type": "string",
+      "description": "The day the list was last edited (YYYY-MM-DD).",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "url", "kind", "covers", "use", "priority", "trust", "language", "region", "checked"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Lower-case kebab-case. Never a row id or a person id: a rename, merge or removal of a record is refused while a file still names it.",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "url": {
+          "type": "string",
+          "description": "The page or feed to read. https only.",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 300
+        },
+        "kind": {
+          "enum": [
+            "x-account",
+            "github-repo",
+            "github-org",
+            "github-list",
+            "release-notes",
+            "blog",
+            "docs",
+            "course-page",
+            "course-catalogue",
+            "newsletter",
+            "podcast",
+            "video-channel",
+            "research-feed",
+            "community",
+            "aggregator",
+            "opportunity-source"
+          ]
+        },
+        "covers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["tools", "models", "learning", "opportunities", "research", "community"]
+          }
+        },
+        "use": {
+          "type": "string",
+          "description": "What to look for, and where to confirm it when the source is not the page to cite.",
+          "minLength": 20,
+          "maxLength": 400
+        },
+        "priority": {
+          "description": "1: every run (daily). 2: weekly. 3: monthly, or when a task needs it.",
+          "enum": [1, 2, 3]
+        },
+        "trust": {
+          "description": "official: the provider's own channel. person, community, aggregator: leads only.",
+          "enum": ["official", "person", "community", "aggregator"]
+        },
+        "language": {
+          "type": "array",
+          "description": "ISO 639-1 codes of the languages the source is written in.",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          }
+        },
+        "region": {
+          "description": "Who the source mostly serves. A new region is added here in the same reviewed change.",
+          "enum": [
+            "global",
+            "Africa",
+            "Brazil",
+            "China",
+            "Europe",
+            "France",
+            "Germany",
+            "India",
+            "Indonesia",
+            "Japan",
+            "Latin America",
+            "MENA",
+            "Saudi Arabia",
+            "Singapore",
+            "South Korea",
+            "United States"
+          ]
+        },
+        "verifiedFrom": {
+          "type": "string",
+          "description": "The official page (or, for a person, their own page) that links this channel. Required for an X account and for a person's channel.",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 300
+        },
+        "checked": {
+          "type": "string",
+          "description": "The day the url (and verifiedFrom) last loaded and was confirmed (YYYY-MM-DD).",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "record": {
+          "type": "string",
+          "description": "The row this source is, or is the main evidence for; person:<id> for a person.",
+          "pattern": "^(?:person:)?[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "informs": {
+          "type": "array",
+          "description": "Other rows a change here may affect.",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 600
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "x-account"
+              }
+            }
+          },
+          "then": {
+            "required": ["verifiedFrom"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "trust": {
+                "const": "person"
+              }
+            }
+          },
+          "then": {
+            "required": ["verifiedFrom"]
+          }
+        }
+      ]
+    }
+  }
+}
