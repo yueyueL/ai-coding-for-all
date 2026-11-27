@@ -426,6 +426,44 @@ check('a later operation in the same request reads the hub page as the earlier o
   assert.ok(planned.files.find((f) => f.rel === windowPage.rel).after.includes(`access_deadline: ${JSON.stringify(second)}`));
 });
 
+check('a lifecycle drops a UTC instant that is not on its deadline day, and keeps one that is', () => {
+  // NLnet's page kept access_deadline_utc "2026-11-03T11:00:00Z" beside
+  // access_deadline 2027-01-03, and re-applying that date changed nothing
+  // (2026-11-28). The page is set up in memory; nothing is written.
+  const day = (offset) => new Date(Date.parse(`${today}T00:00:00Z`) + offset * 86_400_000).toISOString().slice(0, 10);
+  const next = day(40);
+  const lifecycleFrom = (front, date) => {
+    const scratchWs = openWorkspace(root);
+    const page = scratchWs.pageOf(scratchWs.rows.get(hubWindow.id));
+    let text = scratchWs.pageText(page);
+    for (const [key, value] of Object.entries(front)) text = setFrontMatter(text, key, value);
+    scratchWs.setPageText(page, text);
+    const planned = plan({version: 1, id: 'test-hub-utc', title: 'Hub page deadline instant', actor: {kind: 'human', name: 'test'}, operations: [
+      {op: 'lifecycle', id: hubWindow.id, to: 'deadline', date, note: 'The call page lists the next deadline for proposals.', evidence: evidence(page.fm.source)},
+    ]}, root, {today, workspace: scratchWs});
+    assert.ok(planned.ok, planned.errors.join('\n'));
+    const after = planned.files.find((f) => f.rel === page.rel)?.after ?? '';
+    return {status: planned.outcomes[0].status, after, fields: planned.outcomes[0].changes.map((change) => change.field)};
+  };
+  const stale = `${day(-25)}T11:00:00Z`;
+  const moved = lifecycleFrom({access_status: 'deadline', access_deadline: day(20), access_deadline_utc: stale}, next);
+  assert.equal(moved.status, 'apply');
+  assert.match(moved.after, new RegExp(`^access_deadline: "?${next}"?$`, 'm'));
+  assert.doesNotMatch(moved.after, /^access_deadline_utc:/m, 'a new date drops the old round\'s instant');
+  const same = lifecycleFrom({access_status: 'deadline', access_deadline: next, access_deadline_utc: stale}, next);
+  assert.equal(same.status, 'apply', 'the date is already right, but the instant beside it is not: not "already"');
+  assert.doesNotMatch(same.after, /^access_deadline_utc:/m);
+  assert.ok(same.fields.includes('front matter access_deadline_utc'), 'the plan lists the removal');
+  // 23:59 Pacific on the deadline day is the next day in UTC, and still that deadline.
+  const pacific = `${day(41)}T06:59:00Z`;
+  const kept = lifecycleFrom({access_status: 'deadline', access_deadline: next, access_deadline_utc: pacific}, next);
+  assert.equal(kept.status, 'already');
+  assert.match(kept.after, new RegExp(`^access_deadline_utc: "?${pacific}"?$`, 'm'));
+  const opened = lifecycleFrom({access_status: 'check', access_deadline: 'Between rounds: the next call is not announced yet.', access_deadline_utc: `${next}T11:00:00Z`}, next);
+  assert.equal(opened.status, 'apply');
+  assert.match(opened.after, new RegExp(`^access_deadline_utc: "?${next}T11:00:00Z"?$`, 'm'), 'an instant on the new deadline day stays');
+});
+
 check('a row reopened to open drops its lifecycleEvidence, which only backs a non-open claim', () => {
   const closed = [...reopened.rows.values()].find((row) => row.item.kind === 'map-only' && live(row) && row.item.lifecycle === 'check' && row.item.lifecycleEvidence);
   assert.ok(closed, 'no map-only row in check with lifecycleEvidence to reopen');

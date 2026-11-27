@@ -45,6 +45,7 @@ const {AUDIENCES, AUDIENCE_GUIDES, audienceRows, doorFor, guideLabel, HOME_QUEST
 const {NEED_VALUES} = require('./lib/navigator-need');
 const {frontMatterField} = require('./lib/explore-activities');
 const {newestChange} = require('./lib/dated-windows');
+const {addDays} = require('./lib/window-dates');
 
 function readJsonIfPresent(file) {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
@@ -192,8 +193,12 @@ function deadlineDay(access) {
 /**
  * Everything this plugin writes, from the files on disk. Exported for
  * scripts/test-opportunity-pages.mjs, which checks it against the records.
+ * `statesAnywhereOnEarth` is scripts/lib/deadline-clock.mjs's own test, as
+ * time-pages reads it, so the Navigator and /closing-soon give the same
+ * windows an extra day.
  */
-function buildOpportunityData(siteDir, generatedFilesDir, connections = readConnections(siteDir, generatedFilesDir)) {
+async function buildOpportunityData(siteDir, generatedFilesDir, connections = readConnections(siteDir, generatedFilesDir)) {
+  const {statesAnywhereOnEarth} = await import(path.join(siteDir, 'scripts', 'lib', 'deadline-clock.mjs'));
   const generated = readGenerated(generatedFilesDir);
   const {offers, shelves} = projectOffers({
     rows: generated.rows,
@@ -202,6 +207,7 @@ function buildOpportunityData(siteDir, generatedFilesDir, connections = readConn
     toolGuides: connections.toolGuides,
     organizations: connections.organizations,
     frontMatter: connections.frontMatter,
+    anywhereOnEarth: statesAnywhereOnEarth,
   });
   // The catalogue's own day (as Closing soon's): a row dated before it is
   // passed before any reader's clock is known (review 2, 2026-11-12).
@@ -212,7 +218,9 @@ function buildOpportunityData(siteDir, generatedFilesDir, connections = readConn
   });
   for (const offer of offers) {
     const day = deadlineDay(offer.access);
-    if (updated && day && day < updated) offer.datePassed = true;
+    // An Anywhere-on-Earth deadline is open until the day after its date.
+    const last = day && offer.aoe && ['deadline', 'closing'].includes(offer.access.status) ? addDays(day, 1) : day;
+    if (updated && day && last < updated) offer.datePassed = true;
   }
   const anyone = audienceRows(offers, 'anyone').length;
   const audiences = ROUTES.map((route) => {
@@ -238,7 +246,7 @@ function buildOpportunityData(siteDir, generatedFilesDir, connections = readConn
     // reader's clock picks the next three after mount.
     windows: offers
       .filter((offer) => deadlineDay(offer.access) !== null && ['deadline', 'closing', 'cohort'].includes(offer.access.status))
-      .map((offer) => ({id: offer.id, title: offer.title, permalink: offer.permalink, date: deadlineDay(offer.access), cost: offer.cost, status: offer.access.status, ...(offer.dateMeans ? {means: offer.dateMeans} : {}), audience: offer.access.audience}))
+      .map((offer) => ({id: offer.id, title: offer.title, permalink: offer.permalink, date: deadlineDay(offer.access), cost: offer.cost, status: offer.access.status, ...(offer.dateMeans ? {means: offer.dateMeans} : {}), ...(offer.aoe ? {aoe: true} : {}), audience: offer.access.audience}))
       .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.title.localeCompare(b.title, 'en'))),
     catalogue: offers.map(slimOffer),
     kinds: KINDS,
@@ -314,7 +322,7 @@ function opportunityPagesPlugin(context) {
       ];
     },
     async allContentLoaded({actions}) {
-      const data = buildOpportunityData(context.siteDir, context.generatedFilesDir);
+      const data = await buildOpportunityData(context.siteDir, context.generatedFilesDir);
       const counts = {};
       for (const {route, rows, guides, needs, anyone} of data.audiences) {
         counts[route.key] = rows.length;

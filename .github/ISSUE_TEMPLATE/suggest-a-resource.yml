@@ -50,10 +50,11 @@ body:
   - type: input
     id: checked
     attributes:
-      label: Date you checked the rendered pages, and from which country
+      label: Date you checked (and, optionally, your country)
+      description: When you read the rendered pages. Your country is optional; this issue is public beside your GitHub account.
       placeholder: 2026-07-25, Peru
     validations:
-      required: true
+      required: false
   - type: checkboxes
     id: barriers
     attributes:

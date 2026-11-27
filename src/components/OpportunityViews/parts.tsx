@@ -25,13 +25,14 @@ import EntryName from '@site/src/components/EntryName';
 import Icon from '@site/src/components/Icon';
 import {isRecommendationCandidate} from '@site/plugins/lib/navigator-need';
 import {isGeneralTool} from '@site/plugins/lib/opportunity-audiences';
-import {daysUntil, formatDay, recordedDateText, relativeDayWords} from '@site/plugins/lib/window-dates';
+import {addDays, daysUntil, formatDay, recordedDateText, relativeDayWords} from '@site/plugins/lib/window-dates';
 import {glyphForShelf} from '@site/src/lib/entryGlyph';
 import {dayIsPast, dayWordText} from '@site/src/lib/dayWords';
 import {
   HOW_WE_CHOOSE,
   accountWords,
   audienceWords,
+  closesOnItsDay,
   deadlineDay,
   fitFor,
   hostOf,
@@ -81,11 +82,13 @@ export function DayWord({kind, passed}: {kind: DayKind; passed: boolean}): React
 /** "Deadline 3 Nov 2026 — closes in 4 days", on the reader's clock after
  * mount; a cohort's day in its own word ("Apply by 4 Dec 2026 — closes in 3
  * weeks", "Starts 12 Jan 2027 — in 2 months"); the status words when there
- * is no date. */
-export function WhenText({access, means, today}: {access: OfferAccess; means?: DateMeans; today: string | null}): ReactNode {
+ * is no date. A deadline its evidence dates Anywhere on Earth (`aoe`) is
+ * counted to the day after its date and says so, as /closing-soon does. */
+export function WhenText({access, means, today, aoe = false}: {access: OfferAccess; means?: DateMeans; today: string | null; aoe?: boolean}): ReactNode {
   const day = deadlineDay(access);
   if (day) {
-    const left = today ? daysUntil(today, day) : null;
+    const anywhereOnEarth = aoe && closesOnItsDay(access);
+    const left = today ? daysUntil(today, anywhereOnEarth ? addDays(day, 1) : day) : null;
     const kind = dayKind(access.status, means);
     const closing = kind === 'closes' || kind === 'apply-by';
     return (
@@ -96,6 +99,12 @@ export function WhenText({access, means, today}: {access: OfferAccess; means?: D
           <DayWord kind={kind} passed={false} />
         )}{' '}
         <time dateTime={day}>{recordedDateText(day)}</time>
+        {anywhereOnEarth ? (
+          <>
+            {' · '}
+            <Translate id="oppNav.when.anywhereOnEarth">Anywhere on Earth time</Translate>
+          </>
+        ) : null}
         {left !== null && left >= 0 ? (
           <strong>
             {' — '}
@@ -192,14 +201,16 @@ export function whereWords(where: WhereToken): string {
 /** The When token: a date when the record has one, else the status words.
  * The countdown is the reader's clock, after mount; before it, a day already
  * before the catalogue's last update reads as passed, with its year, rather
- * than "Closes 25 Oct" (review 2). */
-export function WhenCell({access, means, today, passedAtBuild = false}: {access: OfferAccess; means?: DateMeans; today: string | null; passedAtBuild?: boolean}): ReactNode {
+ * than "Closes 25 Oct" (review 2). An Anywhere-on-Earth deadline (`aoe`)
+ * runs to the day after its date, as on /closing-soon. */
+export function WhenCell({access, means, today, passedAtBuild = false, aoe = false}: {access: OfferAccess; means?: DateMeans; today: string | null; passedAtBuild?: boolean; aoe?: boolean}): ReactNode {
   const day = deadlineDay(access);
   if (day) {
-    const left = today ? daysUntil(today, day) : null;
+    const last = aoe && closesOnItsDay(access) ? addDays(day, 1) : day;
+    const left = today ? daysUntil(today, last) : null;
     const kind = dayKind(access.status, means);
     const closing = kind === 'closes' || kind === 'apply-by';
-    const passed = dayIsPast(day, today, passedAtBuild);
+    const passed = dayIsPast(last, today, passedAtBuild);
     return (
       <span className={clsx(styles.cellWhen, left !== null && left >= 0 && left <= 14 && closing && styles.soon)} data-deadline={day} data-day-kind={kind}>
         <span className={styles.cellMain}>
@@ -213,6 +224,12 @@ export function WhenCell({access, means, today, passedAtBuild = false}: {access:
             ) : (
               relativeDayWords(left)
             )}
+            {last !== day ? (
+              <>
+                {' · '}
+                <Translate id="oppNav.when.anywhereOnEarth">Anywhere on Earth time</Translate>
+              </>
+            ) : null}
           </span>
         ) : null}
       </span>
@@ -276,7 +293,7 @@ export function MetaCells({offer, today, region = '', start = false}: {offer: Of
         <span className={styles.cellLabel}>
           <Translate id="oppNav.cell.when">When</Translate>
         </span>
-        <WhenCell access={offer.access} means={offer.dateMeans} today={today} passedAtBuild={offer.datePassed} />
+        <WhenCell access={offer.access} means={offer.dateMeans} today={today} passedAtBuild={offer.datePassed} aoe={offer.aoe === true} />
       </span>
     </div>
   );
@@ -636,7 +653,7 @@ export function Receipt({offer, today, region = ''}: {offer: Offer; today: strin
           <Translate id="oppNav.receipt.when">When</Translate>
         </dt>
         <dd>
-          <WhenText access={offer.access} means={offer.dateMeans} today={today} />
+          <WhenText access={offer.access} means={offer.dateMeans} today={today} aoe={offer.aoe === true} />
           {deadlineWords ? (
             <>
               {'. '}

@@ -27,6 +27,7 @@ import {
 } from '../src/data/opportunityFilters.ts';
 import {firstInStatedOrder, inStatedOrder, languagePicks, rankLanguageMatches} from '../src/data/recommendations.ts';
 import {datePassed, readerToday} from '../src/lib/datePassed.ts';
+import {STATUS_VALUES, deadlineDay, matchesStatus} from '../src/components/OpportunityViews/status.ts';
 import {readSearchParams} from '../src/lib/searchParams.ts';
 import {readAllowedQueryValue, updateQueryString} from '../src/data/navigatorUrlState.ts';
 import {createRequire} from 'node:module';
@@ -1036,10 +1037,85 @@ for (const [item, today, want] of [
   [{lifecycle: 'cohort', lifecycleDate: '2026-01-01'}, '2026-09-23', false],
   [{lifecycle: 'deadline', lifecycleDate: '2026-01-01'}, null, false],
   [{lifecycle: 'deadline', lifecycleDate: null}, '2026-09-23', false],
+  // Anywhere on Earth, in the record's own words: one more day, as on
+  // /closing-soon. An entry page passes its access_deadline words and region
+  // (ResourceMeta), so the day alone is not all it reads.
+  [{lifecycle: 'deadline', lifecycleDate: '2026-09-22', lifecycleNote: '2026-09-22 23:59 AoE'}, '2026-09-23', false],
+  [{lifecycle: 'deadline', lifecycleDate: '2026-09-22', lifecycleNote: '2026-09-22 23:59 AoE'}, '2026-09-24', true],
+  [{lifecycle: 'deadline', lifecycleDate: '2026-09-22', lifecycleNote: '2026-09-22', access: {region: 'Worldwide; deadlines are Anywhere on Earth'}}, '2026-09-23', false],
+  [{lifecycle: 'deadline', lifecycleDate: '2026-09-22', lifecycleNote: '2026-09-22 23:59 CET', access: {region: 'Worldwide'}}, '2026-09-23', true],
 ]) {
   assert.equal(datePassed(item, today), want, `datePassed(${JSON.stringify(item)}, ${today})`);
 }
 assert.equal(readerToday(new Date('2026-09-23T23:30:00Z')), '2026-09-23', 'the reader date is ISO and UTC');
+
+// "When can you start?" (matchesStatus): what each answer lists, for every
+// kind of row, before the reader's clock is known (null) and on the day
+// before, the day of and the day after a row's date. This pins the behaviour
+// as it is on 2026-11-28; no test named it before. One open question for the
+// owner: "Wait for a cohort" also lists deadline rows whose day has not
+// passed, and undated ones. If it should list cohorts only, its column below
+// changes on purpose.
+{
+  const DAY = '2026-12-03';
+  const TODAYS = [null, '2026-12-02', DAY, '2026-12-04'];
+  const access = (status, deadline = null) => ({region: '', countries: [], audience: [], status, account: null, deadline});
+  const rows = {
+    open: access('open'),
+    check: access('check'),
+    'cohort, undated': access('cohort'),
+    'cohort, dated': access('cohort', DAY),
+    'deadline, undated': access('deadline'),
+    'deadline, dated': access('deadline', DAY),
+    // A hub page's access_deadline: the day first, the record's words after.
+    'deadline, dated with words': access('deadline', `${DAY} 17:00 UTC — the second round's registration`),
+    'closing, dated': access('closing', DAY),
+  };
+  // Per filter, per row: the answer for each `today` in TODAYS.
+  const T = true;
+  const F = false;
+  const want = {
+    any: {open: [T, T, T, T], check: [T, T, T, T], 'cohort, undated': [T, T, T, T], 'cohort, dated': [T, T, T, T],
+      'deadline, undated': [T, T, T, T], 'deadline, dated': [T, T, T, T], 'deadline, dated with words': [T, T, T, T], 'closing, dated': [T, T, T, T]},
+    'start-now': {open: [T, T, T, T], check: [F, F, F, F], 'cohort, undated': [F, F, F, F], 'cohort, dated': [F, F, F, F],
+      'deadline, undated': [F, F, F, F], 'deadline, dated': [F, F, F, F], 'deadline, dated with words': [F, F, F, F], 'closing, dated': [F, F, F, F]},
+    // "Apply by a deadline": a published day still ahead (today included).
+    'apply-now': {open: [F, F, F, F], check: [F, F, F, F], 'cohort, undated': [F, F, F, F], 'cohort, dated': [T, T, T, F],
+      'deadline, undated': [F, F, F, F], 'deadline, dated': [T, T, T, F], 'deadline, dated with words': [T, T, T, F], 'closing, dated': [T, T, T, F]},
+    // "Wait for a cohort": every cohort, and deadline rows not yet passed.
+    cohort: {open: [F, F, F, F], check: [F, F, F, F], 'cohort, undated': [T, T, T, T], 'cohort, dated': [T, T, T, T],
+      'deadline, undated': [T, T, T, T], 'deadline, dated': [T, T, T, F], 'deadline, dated with words': [T, T, T, F], 'closing, dated': [F, F, F, F]},
+  };
+  assert.deepEqual(Object.keys(want), [...STATUS_VALUES], 'every answer the select offers is in the table');
+  for (const [filter, byRow] of Object.entries(want)) {
+    assert.deepEqual(Object.keys(byRow), Object.keys(rows), `${filter}: every kind of row`);
+    for (const [name, answers] of Object.entries(byRow)) {
+      TODAYS.forEach((today, index) => {
+        assert.equal(matchesStatus(rows[name], filter, today), answers[index], `matchesStatus(${name}, ${filter}, ${today})`);
+      });
+    }
+  }
+  assert.equal(deadlineDay(rows['deadline, dated with words']), DAY, 'the day a recorded deadline begins with');
+  assert.equal(deadlineDay(access('deadline', 'Between rounds: no date yet')), null, 'words with no day');
+}
+
+// Anywhere on Earth (review 2026-11-28): /closing-soon kept such a window
+// open a day past its date while "Apply by a deadline" dropped it. The
+// row's `aoe` (plugins/lib/opportunity-offers.js, by the same test) now gives
+// a deadline or a closing that day here too; a cohort's day may be its start
+// and gets no grace on either page.
+{
+  const dated = (status) => ({region: '', countries: [], audience: [], status, account: null, deadline: '2026-12-03'});
+  assert.equal(matchesStatus(dated('deadline'), 'apply-now', '2026-12-04', true), true, 'the day after an AoE date it is still open');
+  assert.equal(matchesStatus(dated('deadline'), 'apply-now', '2026-12-04'), false, 'without AoE it closed on its date');
+  assert.equal(matchesStatus(dated('deadline'), 'apply-now', '2026-12-05', true), false, 'two days after, closed either way');
+  assert.equal(matchesStatus(dated('deadline'), 'apply-now', '2026-12-03', true), true, 'and on its date');
+  assert.equal(matchesStatus(dated('deadline'), 'cohort', '2026-12-04', true), true, '"Wait for a cohort" keeps it as long');
+  assert.equal(matchesStatus(dated('deadline'), 'cohort', '2026-12-05', true), false);
+  assert.equal(matchesStatus(dated('closing'), 'apply-now', '2026-12-04', true), true, 'a closing service too');
+  assert.equal(matchesStatus(dated('cohort'), 'apply-now', '2026-12-04', true), false, 'a cohort day gets no grace');
+  assert.equal(matchesStatus(dated('open'), 'start-now', '2026-12-04', true), true, 'an open row is unchanged');
+}
 
 // The navbar search appends ?_highlight=… to a URL that already has ?q=, so
 // every suggestion for a person or directory row opened on an empty filter

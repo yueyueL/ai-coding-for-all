@@ -279,7 +279,7 @@ if (!fs.existsSync(generated)) {
   console.log('opportunity pages: fixtures passed; no .docusaurus build output, record checks skipped');
   process.exit(0);
 }
-const data = plugin.buildOpportunityData(root, path.join(root, '.docusaurus'));
+const data = await plugin.buildOpportunityData(root, path.join(root, '.docusaurus'));
 const navigatorRows = JSON.parse(fs.readFileSync(generated, 'utf8'));
 const factsById = JSON.parse(fs.readFileSync(path.join(root, '.docusaurus', 'materials-index', 'default', 'landscape-facts.json'), 'utf8'));
 const classified = navigatorRows.filter(isClassified);
@@ -315,6 +315,29 @@ for (const o of data.offers) {
   if (!o.permalink.includes('#') && row.source) assert.equal(o.official, row.source, `${o.id}: an authored page's official link is its source`);
 }
 assert(fromFacts > 1000, 'most open-row words carry their source and checked day');
+
+// Anywhere on Earth (2026-11-28): /closing-soon gave such a window one more
+// day while the Navigator called it closed. Both now read the same test
+// (scripts/lib/deadline-clock.mjs) on the same records; /closing-soon's
+// windows are built here as time-pages builds them.
+{
+  const {statesAnywhereOnEarth} = await import(path.join(root, 'scripts', 'lib', 'deadline-clock.mjs'));
+  const {datedWindows} = require(path.join(root, 'plugins/lib/dated-windows.js'));
+  const materials = path.join(root, '.docusaurus', 'materials-index', 'default');
+  const closingSoon = new Map(datedWindows({
+    landscape: JSON.parse(fs.readFileSync(path.join(materials, 'landscape.json'), 'utf8')),
+    sectionPages: JSON.parse(fs.readFileSync(path.join(materials, 'shelf-section-pages.json'), 'utf8')),
+    facts: factsById,
+    anywhereOnEarth: statesAnywhereOnEarth,
+  }).map((window) => [window.id, Boolean(window.aoe)]));
+  const dated = data.offers.filter((o) => closingSoon.has(o.id));
+  assert(dated.length > 10, 'most dated offers are /closing-soon windows too');
+  for (const o of dated) assert.equal(Boolean(o.aoe), closingSoon.get(o.id), `${o.id}: the Navigator and /closing-soon agree on Anywhere on Earth`);
+  for (const o of data.offers) if (o.aoe) assert(/^\s*\d{4}-\d{2}-\d{2}/.test(o.access.deadline ?? ''), `${o.id}: only a dated window carries aoe`);
+  for (const window of data.front.windows) {
+    assert.equal(Boolean(window.aoe), Boolean(data.offers.find((o) => o.id === window.id)?.aoe), `${window.id}: the landing's window keeps the offer's aoe`);
+  }
+}
 
 // Every track of a who-you-are shelf is placed by a person, not a fallback.
 for (const [shelf, table] of Object.entries(KIND_FOR_TRACK)) {

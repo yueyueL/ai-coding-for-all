@@ -14,6 +14,7 @@ import {matchesNeed, rankOpportunityMatches, type NeedFilter} from '@site/src/da
 import {countryFit, defersToProviderList, foldRegion, resolveCountry} from '@site/plugins/lib/access-countries';
 import type {MaterialEntry} from '@site/src/data/materials';
 import {compareNamesForRender} from '@site/src/lib/landscapeFilter';
+import {STATUS_VALUES, closesOnItsDay, deadlineDay, matchesStatus, type StatusFilter} from './status';
 
 export interface Fact {
   text: string;
@@ -74,6 +75,10 @@ export interface Offer {
   /** Its day is before the catalogue's last update: passed whatever the
    * reader's clock says, so the server-rendered row need not say "Closes". */
   datePassed?: true;
+  /** Its own evidence dates its window Anywhere on Earth (scripts/lib/
+   * deadline-clock.mjs): a deadline or a closing stays open one day past its
+   * date, as on /closing-soon. */
+  aoe?: true;
   /** A student offer the record calls free, or a discount (studentKind). */
   studentKind?: 'free' | 'discount';
   /** `who` is the page's access sentence (how to get it), not eligibility. */
@@ -176,8 +181,8 @@ export function kindLabel(kind: Kind): string {
 
 /* --------------------------------------------------------------- refining */
 
-export type StatusFilter = 'any' | 'start-now' | 'apply-now' | 'cohort';
-export const STATUS_VALUES: readonly StatusFilter[] = ['any', 'start-now', 'apply-now', 'cohort'];
+// The answers to "When can you start?" are ./status's, beside the rule.
+export {STATUS_VALUES, type StatusFilter};
 
 export interface Refine {
   /** The reader's words for a country, as typed. */
@@ -193,30 +198,10 @@ export interface Refine {
 
 export const NO_REFINE: Refine = {region: '', status: 'any', noApplication: false, need: 'any', showExcluded: false};
 
-/** The first YYYY-MM-DD of a recorded deadline. */
-export function deadlineDay(access: OfferAccess): string | null {
-  const match = /^\s*(\d{4}-\d{2}-\d{2})/.exec(typeof access.deadline === 'string' ? access.deadline : '');
-  return match ? match[1]! : null;
-}
-
-/**
- * "When can you start?", the Navigator's rule since 2026-09-23: "apply now"
- * promises a published deadline still ahead, so an undated row is listed
- * under the other answers; a fixed deadline the reader's clock says is over
- * is no longer a window. `today` is null until mount (the build reads no
- * clock), which skips only the date comparison.
- */
-export function matchesStatus(access: OfferAccess, filter: StatusFilter, today: string | null): boolean {
-  if (filter === 'any') return true;
-  if (filter === 'start-now') return access.status === 'open';
-  const applicationShaped = access.status === 'cohort' || access.status === 'deadline' || access.status === 'closing';
-  const when = deadlineDay(access);
-  if (filter === 'apply-now') {
-    return applicationShaped && when !== null && (today === null || when >= today);
-  }
-  if (access.status === 'cohort') return true;
-  return access.status === 'deadline' && !(today !== null && when !== null && when < today);
-}
+// A row's recorded day and "When can you start?" (matchesStatus) live in
+// ./status, which Node can run: scripts/test-opportunity-filters.mjs tests
+// every answer against every kind of row there.
+export {closesOnItsDay, deadlineDay, matchesStatus};
 
 /** The reader's country as one of the canonical names, or '' when the field
  * is empty or holds something that is not a country ("Colom", "Zzzland"):
@@ -261,7 +246,7 @@ export function refineRows(rows: readonly Offer[], refine: Refine, today: string
   const country = chosenCountry(refine);
   return rows.filter((offer) => {
     if (!matchesNeed(offer as unknown as MaterialEntry, refine.need)) return false;
-    if (!matchesStatus(offer.access, refine.status, today)) return false;
+    if (!matchesStatus(offer.access, refine.status, today, offer.aoe === true)) return false;
     if (refine.noApplication && !(offer.access.account === 'none' || offer.access.account === 'free')) return false;
     if (country === '' || refine.showExcluded) return true;
     return fitFor(offer, country) !== 'other';

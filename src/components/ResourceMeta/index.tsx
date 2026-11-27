@@ -332,7 +332,13 @@ export function useEntryFacts({
   // "2026-10-05 — ONE AI for Business registration …": the day, and the
   // record's own words after it.
   const {date: deadlineDay, rest: deadlineWords} = splitRecordedDate(accessDeadline);
-  const deadlinePassed = datePassed({lifecycle: accessStatus, lifecycleDate: deadlineDay}, today);
+  // The recorded words and the region go with the day, so a deadline the
+  // page dates Anywhere on Earth gets datePassed's extra day, as on
+  // /closing-soon; the bare day alone could never say so.
+  const deadlinePassed = datePassed(
+    {lifecycle: accessStatus, lifecycleDate: deadlineDay, lifecycleNote: accessDeadline, access: {region: accessRegion}},
+    today,
+  );
 
   // A hub-written page (no `source`: Handbook, Skills, Tutorials, Start here,
   // Help) is the Hub's own free English text, so "Cost: Free" and "Language:

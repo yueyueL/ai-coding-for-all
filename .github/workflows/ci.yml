@@ -68,3 +68,29 @@ jobs:
           node scripts/audit-stale-deadlines.mjs 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Validate, typecheck, build, and inspect output
         run: npm run check
+
+  hub-reproduce:
+    name: Hub reproduce tests
+    runs-on: ubuntu-latest
+    # agent-pr-check.yml trusts `hub reproduce` to say whether an agent's pull
+    # request is exactly what its change request produces. Its test runs a
+    # real apply per case (about 90 seconds), so it stays out of `npm run
+    # check` and runs here, beside the build: a false "reproduces" or a missed
+    # hand edit fails this job instead of passing unseen.
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: npm ci
+      - name: Reproduce honest, hand-edited and refused changes
+        run: npm run test:hub-reproduce
