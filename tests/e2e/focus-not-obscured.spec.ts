@@ -10,7 +10,10 @@ import {gotoHydrated} from './helpers';
 // behind the bar. Of 70 stops from 30% down the live pages: at 720×450, a
 // laptop at 200% zoom, 2 on the handbook, 5 on the fellowships shelf, 2 on
 // Claude Code's page and 14 on /people; 3 on the Landscape at 390. A focused
-// control now keeps the bar's room above it (src/css/custom.css).
+// control now keeps the bar's room above it, a scroll-margin-top keyed on the
+// page's own wrapper: src/pages/landscape.module.css, people.module.css,
+// src/components/ToolPage/styles.module.css and
+// src/theme/DocItem/Content/styles.module.css.
 const PAGES = [
   {path: 'docs/handbook', width: 720, height: 450},
   {path: 'docs/opportunities/fellowships-mentorships', width: 720, height: 450},
@@ -92,5 +95,30 @@ for (const {path, width, height, control} of BARS) {
     }, control);
     expect(moved.focused, `${control} took focus`).toBe(true);
     expect(moved.by, `focusing ${control} scrolled the page`).toBeLessThanOrEqual(16);
+  });
+}
+
+// A stuck A–Z letter on /people is a bar's own control too: its link ("B:
+// back to the A–Z letters") sits on the letter's sticky line, under the list
+// header. With the page's 5rem, Tab onto it after a jump with the A–Z strip
+// scrolled the list 46px (34px under 997px), and the previous letter slid in
+// above it (final review, 2026-11-28).
+for (const {width, height} of [
+  {width: 1440, height: 900},
+  {width: 720, height: 450},
+]) {
+  test(`${width}px /people: Tab onto a stuck letter's own link leaves the list where it is`, async ({page}) => {
+    await page.setViewportSize({width, height});
+    await gotoHydrated(page, 'people');
+    const jump = page.locator('nav[aria-label="Jump to a letter"] a:nth-child(2)');
+    const href = (await jump.getAttribute('href'))!;
+    expect(href, 'a letter link').toMatch(/^#people-letter-/);
+    await jump.click();
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    const before = await page.evaluate(() => window.scrollY);
+    await page.keyboard.press('Tab');
+    await expect(page.locator(`${href} a`)).toBeFocused();
+    const after = await page.evaluate(() => window.scrollY);
+    expect(Math.round(Math.abs(after - before)), `Tab onto ${href}'s link scrolled the list`).toBeLessThanOrEqual(16);
   });
 }

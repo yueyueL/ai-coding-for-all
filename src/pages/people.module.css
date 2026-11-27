@@ -351,6 +351,26 @@
   position: static;
 }
 
+/* WCAG 2.4.11, Focus Not Obscured (accessibility review, 2026-11-28). The
+   list's header (the rail's bar under 997px) sticks under the navbar with a
+   letter under it, but the page's scroll padding clears only the navbar, so
+   Shift+Tab scrolled the previous control behind them (14 of 70 stops at
+   720x450). A control on the page that takes focus keeps their room above
+   it; the header's, the rail's and a letter's own controls and tabindex=-1
+   targets keep none. A stuck letter's link ("B: back to the A–Z letters")
+   sits on the letter's sticky line: with the room, Tab onto it after a jump
+   from the A–Z strip scrolled the list 46px (34px under 997px). As the
+   page's scroll padding, which the review proposed, the room covered the
+   header's search too: focusing it while the header was stuck scrolled the
+   page 886px. Keyed on this page's <main>, which never changes, and not on
+   html:has(the header): that made Chrome restyle all ~33,000 elements of
+   the page when it hydrated and at every row opened after a focus (final
+   review, 2026-11-28; see landscape.module.css and
+   scripts/validate-build.mjs). */
+.main :focus:not([tabindex='-1'], .listHead *, .rail *, .letter *) {
+  scroll-margin-top: 5rem;
+}
+
 .listName {
   display: flex;
   flex: 1 1 12rem;

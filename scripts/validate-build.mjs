@@ -5,6 +5,7 @@ import {gzipSync} from 'node:zlib';
 import {isDeepStrictEqual} from 'node:util';
 import {auditSearchBodyProvenance} from './lib/search-body-provenance.mjs';
 import {searchTransferAdvisory} from './lib/search-transfer-advisory.mjs';
+import {wholeDocumentRestyleSelectors} from './lib/whole-document-restyle.mjs';
 
 const require = createRequire(import.meta.url);
 const lunr = require('lunr');
@@ -3727,6 +3728,45 @@ function walkDocFiles(directory) {
         'built css has no local-search keyboard shortcut contrast override (see src/css/custom.css)',
       );
     }
+  }
+}
+
+// No rule may make Chrome restyle the whole document. A subject with no
+// class, id, attribute or tag (`main :focus`, `:focus:not(...)`, `*`) behind
+// a :has() or [data-has-hydrated] on <html> or <body> did: four such rules
+// restyled all ~58,000 elements of /landscape after hydration and at every
+// tile opened after a focus (final review, 2026-11-28). The rules now key on
+// each page's own wrapper class (src/pages/landscape.module.css says how).
+// Read in the BUILT css, which is what Chrome receives, after the minifier
+// has rewritten :not(a, b) and inlined the CSS modules' :global() parts.
+{
+  // Controls, run every time: what must be reported and what must not, so a
+  // reader that stopped seeing selectors cannot pass the build as clean.
+  for (const [selector, reported] of [
+    ['html:has([data-x]) main :focus:not([tabindex="-1"])', true],
+    ['html[data-has-hydrated=true] *', true],
+    ['body:has(.x) :is(.y,:hover)', true],
+    ['body:has([data-pillar-nav]) .theme-doc-sidebar-container [class*=sidebarViewport]', false],
+    ['html:not([data-has-hydrated=true]) .tileWrap:has(.tileDetails[open]) .card', false],
+    ['html[data-theme=dark] :focus', false],
+    ['.main :focus:not([tabindex="-1"])', false],
+  ]) {
+    if (wholeDocumentRestyleSelectors(`@media (max-width:996px){${selector}{color:red}}`).found.length !== (reported ? 1 : 0)) {
+      errors.push(`validate-build self-check: the whole-document restyle check ${reported ? 'missed' : 'reported'} \`${selector}\``);
+    }
+  }
+  const css = builtCssSource();
+  if (css) {
+    const {found, read} = wholeDocumentRestyleSelectors(css);
+    if (read < 1000) {
+      errors.push(`built css: the whole-document restyle check read only ${read} selectors — the stylesheet's format changed under it`);
+    }
+    for (const selector of found) {
+      errors.push(
+        `built css: \`${selector}\` hangs a subject with no class, id, attribute or tag on a :has() or [data-has-hydrated] on <html>/<body>, so Chrome restyles the whole document whenever that state changes — key the rule on the page's own wrapper class (see src/pages/landscape.module.css)`,
+      );
+    }
+    notes.push(`whole-document restyle: ${read} built selectors checked, ${found.length} reported`);
   }
 }
 

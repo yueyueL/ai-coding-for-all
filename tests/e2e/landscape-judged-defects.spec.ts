@@ -384,14 +384,15 @@ for (const [width, height] of [
 
   // LOW, and a WCAG 2.4.11 failure: with the compare tray open, Tab landed on
   // tiles entirely behind it (24 of 60 focus stops at 390, 5 at 1440). While
-  // the tray is shown the page's scroll padding is its height.
+  // the tray is shown a focused tile keeps the tray's height below it
+  // (src/lib/useStickyFootPadding.ts, since 2026-11-28 as scroll-margin-bottom).
   test(`${width}px: with the compare tray open, no tile Tab reaches is behind the tray`, async ({page}) => {
     await page.setViewportSize({width, height});
     await gotoHydrated(page, 'landscape?compare=cursor,zed');
     const tray = page.locator('[data-compare-tray]');
     await expect(tray).toBeVisible();
     await expect
-      .poll(() => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0))
+      .poll(() => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--foot-bar-room')) || 0))
       .toBeGreaterThan(0);
     await page.locator('main details[data-landscape-id] > summary').first().focus();
     const hidden: string[] = [];
