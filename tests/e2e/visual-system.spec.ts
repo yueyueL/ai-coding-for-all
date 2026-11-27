@@ -469,8 +469,11 @@ test('an install command in an entry header is set as code, not wrapped in backt
 });
 
 // The empty search page and the 404 had no picture and little to say; both
-// now carry a comic from 768px, and a phone downloads neither.
-test('the empty search page and the 404 show a comic from 768px, and a phone downloads neither', async ({page}) => {
+// carried a comic from 768px, and a phone downloads neither. CHANGED
+// 2026-11-28: the 404's comic is gone (a wall of code from "When you don't
+// understand the code" did not fit a missing page; review ux-7), so the 404
+// draws and downloads none at any width.
+test('the empty search page shows a comic from 768px, a phone downloads none, and the 404 draws none', async ({page}) => {
   const fetched: string[] = [];
   page.on('request', (request) => {
     if (request.url().includes('/img/figures/')) fetched.push(request.url());
@@ -497,8 +500,11 @@ test('the empty search page and the 404 show a comic from 768px, and a phone dow
   await gotoHydrated(page, 'search');
   await expect(page.locator('[data-search-empty]')).toBeVisible();
   await loaded('what-is-ai--describe-check');
-  await page.goto('no-such-page-here');
-  await loaded('dont-understand--ask-for-the-map');
+  fetched.length = 0;
+  await page.goto('no-such-page-here', {waitUntil: 'networkidle'});
+  await expect(page.getByRole('heading', {level: 1})).toBeVisible();
+  await expect(page.locator('main figure, main img[data-comic]')).toHaveCount(0);
+  expect(fetched, 'the 404 downloaded a comic').toEqual([]);
 });
 
 // A reader who arrives with a query never sees the empty state, not even for

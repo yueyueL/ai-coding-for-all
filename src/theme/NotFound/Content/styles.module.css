@@ -1,7 +1,6 @@
 /* The 404 in the site's frame: the shared header (PageHeader), then the ways
-   back in at a reading width with the comic standing beside them from 768px
-   (2026-11-11: it stood at the page's far edge, about 270px of white from
-   the text it illustrates). */
+   back in at a reading width. (A comic stood beside them from 768px until
+   2026-11-28; its drawing did not fit a missing page.) */
 
 .main {
   padding-bottom: var(--hub-space-7);
@@ -87,28 +86,9 @@
   }
 }
 
-/* The comic, in the shared frame (.hub-comic-frame, custom.css), beside the
-   ways back in from 768px; below 768px it is not drawn (and
-   src/components/Comic does not download it). */
-.comic {
-  display: none;
-}
-
+/* The same reading width the column had beside the comic. */
 @media (min-width: 768px) {
   .body {
-    grid-template-columns: minmax(0, 720px) 228px;
-    gap: var(--hub-space-7);
-  }
-
-  .comic {
-    display: block;
-  }
-
-  /* The panel without the lettered caption box under it (the caption is the
-     figcaption): 760 x 812 of the 760 x 950 drawing. */
-  figure.comic img {
-    height: auto;
-    aspect-ratio: 760 / 812;
-    object-position: 50% 0;
+    grid-template-columns: minmax(0, 720px);
   }
 }

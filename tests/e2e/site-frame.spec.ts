@@ -1064,18 +1064,16 @@ test.describe('the 404 and the search page in the site frame', () => {
   });
 
   // The comic stood at the page's far edge, about 270px of white from the
-  // text it illustrates.
-  test('the 404’s comic stands beside the text column', async ({page}) => {
+  // text it illustrates, and then beside the text column. CHANGED 2026-11-28:
+  // no comic (its drawing did not fit a missing page; review ux-7), and the
+  // ways back in keep the reading width they had beside it.
+  test('the 404’s ways back in keep a reading width', async ({page}) => {
     await page.setViewportSize({width: 1440, height: 900});
     await page.goto('no-such-page-here');
-    const gap = await page.evaluate(() => {
-      const figure = document.querySelector('main figure')!.getBoundingClientRect();
-      const text = document.querySelector('main form[role="search"]')!.getBoundingClientRect();
-      return {gap: figure.left - text.right, top: Math.abs(figure.top - text.top)};
-    });
-    expect(gap.gap).toBeGreaterThanOrEqual(24);
-    expect(gap.gap).toBeLessThanOrEqual(64);
-    expect(gap.top, 'on the search form’s top edge').toBeLessThanOrEqual(1);
+    await expect(page.locator('main figure')).toHaveCount(0);
+    const width = await page.locator('main form[role="search"]').evaluate((form) => form.getBoundingClientRect().width);
+    expect(width).toBeGreaterThan(400);
+    expect(width).toBeLessThanOrEqual(720);
   });
 
   test('the search page carries the site name in its title', async ({page}) => {
