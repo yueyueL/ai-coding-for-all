@@ -14,7 +14,8 @@
 //
 // Records are chosen from the live data by their shape, not by id. About 90
 // seconds: every reproduction runs the real `apply`, generators and
-// validators included, so it is not part of `npm run check`.
+// validators included, so it is not part of `npm run check`; CI runs it in
+// its own job ("Hub reproduce tests" in .github/workflows/ci.yml).
 //
 //   node scripts/test-hub-reproduce.mjs
 
