@@ -3,6 +3,7 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import explorePages from './plugins/explore-pages.js';
 import {mapShowHeadScript} from './src/lib/mapShow';
+import {slashHopClearScript} from './src/lib/slashHop';
 import {remarkToolExperience} from './plugins/lib/tool-experience';
 import redirectsData from './data/redirects.json';
 import {FOOTER_COLUMNS, SUBJECTS, litRegex} from './src/data/siteNav';
@@ -83,7 +84,13 @@ const config: Config = {
   // anywhere and reach a map by client-side navigation, which keeps <html>'s
   // attributes. About 230 characters; src/lib/mapShow.ts writes it from the
   // same constants the switch uses, and scripts/test-map-show.mjs runs it.
-  headTags: [{tagName: 'script', attributes: {}, innerHTML: mapShowHeadScript()}],
+  // The second line forgets the 404 page's remembered trailing-slash hop once
+  // a page loads at an address without one, so a reader who opens /docs/tools/
+  // again in the same tab is sent on again (src/lib/slashHop.ts).
+  headTags: [
+    {tagName: 'script', attributes: {}, innerHTML: mapShowHeadScript()},
+    {tagName: 'script', attributes: {}, innerHTML: slashHopClearScript()},
+  ],
 
   onBrokenLinks: 'throw',
   // Homepage and footer deep-link into doc headings (e.g. the student path

@@ -23,6 +23,20 @@ test('a page address with a trailing slash lands on the page, without the slash'
   await expect(page.locator('h1')).toHaveText('AI coding tools: which one to start with');
 });
 
+// The hop is remembered only until a page loads at an address without the
+// slash (src/lib/slashHop.ts). Remembered for good, a second visit to the
+// same address in the tab stayed on the 404 page until the router swapped the
+// page in under the slashed address (review, 2026-11-28).
+test('opening the same slashed page address again in the same tab lands on the page each time', async ({page}) => {
+  await answerLikePages(page, /\/docs\/tools\/$/);
+  for (let visit = 1; visit <= 3; visit += 1) {
+    if (visit === 3) await page.goto('learning');
+    await page.goto('docs/tools/', {waitUntil: 'commit'});
+    await expect(page, `visit ${visit}`).toHaveURL(/\/docs\/tools$/);
+    await expect(page.locator('h1')).toHaveText('AI coding tools: which one to start with');
+  }
+});
+
 test('a missing address with a trailing slash is answered once more without it, and stops there', async ({page}) => {
   await answerLikePages(page, /\/no-such-page\/?$/);
   await page.goto('no-such-page/', {waitUntil: 'commit'});
