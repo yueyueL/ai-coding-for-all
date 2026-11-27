@@ -206,7 +206,15 @@ const pendingFrom = (entries) => pendingFromBodies(entries.map((entry) => ({wher
 
 function pendingOption(args) {
   const file = option(args, '--pending');
-  return file ? pendingFrom(pendingEntries(file)) : undefined;
+  if (!file) return undefined;
+  try {
+    return pendingFrom(pendingEntries(file));
+  } catch (error) {
+    // One line, not a stack trace: the run that forgot `hub pending` needs to
+    // know which file and how to write it.
+    console.error(`hub: --pending ${file}: ${error.code === 'ENOENT' ? 'no such file' : error.message} (npm run hub -- pending --out ${file} writes it)`);
+    process.exit(2);
+  }
 }
 
 /** The --set-aside file and its entries (none when the option is not given;

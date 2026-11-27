@@ -253,6 +253,18 @@ check('brief names why a known task is out: set aside, or already proposed', () 
   assert.match(proposed.err, new RegExp(`task '${proposedKey}' is already proposed in https://github\\.com/example/hub/pull/31`));
 });
 
+check('a missing or malformed --pending file is a one-line usage error, never a stack trace', () => {
+  const missing = hub(['worklist', '--area', 'verify', '--json', '--pending', path.join(scratch, 'no-such-pending.json')]);
+  assert.equal(missing.status, 2);
+  assert.match(missing.err, /^hub: --pending .*no-such-pending\.json: no such file \(npm run hub -- pending --out /);
+  assert.doesNotMatch(missing.err, /\bat \w|node:internal/);
+  const bad = path.join(scratch, 'not-a-list.json');
+  fs.writeFileSync(bad, '{"number": 1}');
+  const malformed = hub(['worklist', '--area', 'verify', '--json', '--pending', bad]);
+  assert.equal(malformed.status, 2);
+  assert.match(malformed.err, /is not a list of pull requests/);
+});
+
 check('TASK_KINDS lists every kind the worklist raises, so set-aside can refuse a typo', () => {
   assert.deepEqual([...new Set(plain.tasks.map((task) => task.kind))].filter((kind) => !TASK_KINDS.includes(kind)), []);
 });
