@@ -1,0 +1,29 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-update-jules-age",
+  "title": "Jules: keep the age rule in its access sentence",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The closing notice replaced Jules' access sentence and dropped its age rule, which the page still states; Google's usage-limits page gives it.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "jules",
+      "set": {
+        "access": "Google's Jules Turndown post says Jules turned read-only after November 11, 2026 and winds down on December 31, 2026 (checked 2026-11-28), so no plan starts new tasks. Until then, existing users can install Jules Tools, sign in with their Google account and export settings, environment variables, scheduled tasks, connected repositories, memories, setup scripts and sessions to a local folder; code, branches and pull requests stay in GitHub. Using Jules requires being 18 or older (\"To use Jules, you must be 18 years of age or older.\", checked 2026-11-28)."
+      },
+      "expect": {
+        "access": "Google's Jules Turndown post says Jules turned read-only after November 11, 2026 and winds down on December 31, 2026 (checked 2026-11-28), so no plan starts new tasks. Until then, existing users can install Jules Tools, sign in with their Google account and export settings, environment variables, scheduled tasks, connected repositories, memories, setup scripts and sessions to a local folder; code, branches and pull requests stay in GitHub."
+      },
+      "evidence": {
+        "url": "https://jules.google/docs/usage-limits/",
+        "checked": "2026-11-28",
+        "quote": "To use Jules, you must be 18 years of age or older."
+      },
+      "reason": "The page lists be at least 18 among the requirements; the record's access must carry the same limit so Who can use it shows it."
+    }
+  ]
+}

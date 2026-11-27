@@ -7,7 +7,7 @@ language: English
 language_codes: [en]
 cost: free-tier
 cost_source: "https://jules.google/docs/faq/"
-access: "Google's Jules Turndown post says Jules turned read-only after November 11, 2026 and winds down on December 31, 2026 (checked 2026-11-28), so no plan starts new tasks. Until then, existing users can install Jules Tools, sign in with their Google account and export settings, environment variables, scheduled tasks, connected repositories, memories, setup scripts and sessions to a local folder; code, branches and pull requests stay in GitHub."
+access: "Google's Jules Turndown post says Jules turned read-only after November 11, 2026 and winds down on December 31, 2026 (checked 2026-11-28), so no plan starts new tasks. Until then, existing users can install Jules Tools, sign in with their Google account and export settings, environment variables, scheduled tasks, connected repositories, memories, setup scripts and sessions to a local folder; code, branches and pull requests stay in GitHub. Using Jules requires being 18 or older (\"To use Jules, you must be 18 years of age or older.\", checked 2026-11-28)."
 source: "https://jules.google/"
 tags: [intermediate, free-tier, tools, ai-free-tier, interactive, by-product-company]
 format: interactive
