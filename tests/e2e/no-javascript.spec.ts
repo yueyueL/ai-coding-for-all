@@ -81,7 +81,7 @@ test('the homepage doors and search work without JavaScript', async ({page}) => 
   const form = page.locator('form[role="search"]');
   await expect(form).toHaveAttribute('method', 'get');
   await expect(form).toHaveAttribute('action', /\/search$/);
-  await expect(form.locator('a')).toHaveText(['Python', 'student', 'slow connection', 'Cursor']);
+  await expect(form.locator('a')).toHaveText(['Python', 'student offers', 'slow connection', 'Cursor']);
   // CHANGED 2026-11-11: the index's four columns, the Landscape and Explore,
   // where there were three map cards.
   for (const map of ['tools', 'learning', 'opportunities', 'people', 'landscape', 'explore']) {

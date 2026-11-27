@@ -264,7 +264,7 @@ test.describe("the homepage's first screen", () => {
     await gotoHydrated(page, '');
     const form = page.getByRole('main').getByRole('search', {name: 'Search the site'});
     const tries = form.getByRole('link');
-    await expect(tries).toHaveText(['Python', 'student', 'slow connection', 'Cursor']);
+    await expect(tries).toHaveText(['Python', 'student offers', 'slow connection', 'Cursor']);
     await expect(tries.nth(2)).toHaveAttribute('href', /\/search\?q=slow%20connection$/);
     await tries.first().click();
     await expect(page).toHaveURL(/\/search\?q=Python$/);

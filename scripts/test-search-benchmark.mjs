@@ -276,8 +276,33 @@ const FIXED_BLIND4_HOLDOUT_SHA256 =
 // The `rows` part itself stays (plugins/scalable-search.js reads and checks
 // it; this digest includes it only when it is non-empty, so an empty one
 // leaves the digest as it was).
+//
+// CHANGED 2026-11-28 (aliases, from a first-visit review of the live site,
+// ux-2). Plain queries reached paid tools or machine-learning courses before
+// the guides that answer them: "learn python" led with three machine-learning
+// courses and never returned a beginner Python course, and "free coding
+// agent" put Claude Code (Paid) third and the Coding agents guide outside
+// the first 200. Added "learn python", "learn to program" and "first
+// programming course" to /docs/learn/courses/coding-foundations (a new group
+// at the end of `docs`), and "free coding agent" and "free AI coding agent"
+// to /docs/tools/terminal-agents's existing line (a route is listed once).
+// Each is one to four concept words checked against its page, and none
+// copies a corpus query (validateAliasIndependence).
+// Evidence: this benchmark's whole output, run with --simulate on one built
+// index (2026-11-27) before and after, differs in one ranking line besides
+// this gate's complaints: the non-gating Blind2 query "Let me try one AI
+// coding task before I sign up for a course" moved from 15th to 16th of 23,
+// outside the top ten either way. The fixed benchmark (49/50, 50/50), the
+// development paraphrases (35/35, 35/35), Blind1, Blind3, Blind4 and both
+// ablations are byte-for-byte identical. On the same index, simulated: "free
+// coding agent" and "free AI coding agent" put the Coding agents guide 1st
+// (absent before); "learn to program" puts Coding foundations 6th and "learn
+// python" 8th (both absent before). These review queries are development
+// data, not a holdout, and no new blind holdout has been run: the owner
+// decides whether that is required before merging. To withdraw, delete the
+// group and the two phrases and restore 'd8b5518d…de1167'.
 const FIXED_SEMANTIC_MAP_SHA256 =
-  'd8b5518dedbe9efedf9702e7dd56fb83902d8eba2ca8b55b6d3973bd15de1167';
+  '03a37f6b892b855b3b48dd799c8680d22e92c33f5f91f164f9fb11ece555ce83';
 const FIXED_RELAXED_SEARCH_ALGORITHM_SHA256 =
   // Reviewed migration, 2026-09-07: exact catalogue names may outrank fuzzy
   // prose only when every extra query word is a bounded entity qualifier (for
@@ -478,7 +503,25 @@ const FIXED_RELAXED_SEARCH_ALGORITHM_SHA256 =
   // Mirrors production's helper; synthetic controls fence generic one-term
   // names, two-term coincidences in a larger question, and AI-only credit.
   // No aliases, existing corpora, expectations or thresholds were changed.
-  '47b677adaaceb8e2d804a5fe40624043c9b29564db48da2949fe9d09bace7184';
+  //
+  // Reviewed migration, 2026-11-28 — an audience word in CONCEPT_DESTINATIONS.
+  // A first-visit review found that "student", one of the homepage's own
+  // example searches, opened on single-provider offers (Cloudflare for
+  // Students, v0, Morph…) and put the guide "What can student status
+  // unlock?" 65th of 166 on the served site: identityTier places every
+  // /docs/opportunities/ page, the guide included, below catalogue cards
+  // whose names carry the word. Two rows, 'student' and 'students' ->
+  // /docs/opportunities/students, under the same four fences (fence 4 now
+  // admits a word for who is asking, when its page is the guide written for
+  // that reader). Two words never reach the map, so "student offers" is
+  // unchanged (the guide 5th). Evidence: the whole benchmark output, run with
+  // --simulate on one built index before and after, is byte-for-byte
+  // identical apart from the alias change recorded beside
+  // FIXED_SEMANTIC_MAP_SHA256 (no corpus asks a bare audience word). On that
+  // index "student" and "students" now put the guide 1st. New controls: the
+  // replica's audience-row order in validateFusionControls, and a check on
+  // the built index beside the Grok checks.
+  '4440e488d764355189b5d69ccfa21b15c250482342fb2e985e9ff13dd0ad35e6';
 
 const projectRoot = process.cwd();
 const searchPageFile = path.join(
@@ -1459,6 +1502,22 @@ function validateFusionControls() {
     ),
     ['/docs/tools/mcp-servers', '/explore/mcp-and-tools', '/landscape?q=Playwright MCP'],
   );
+  // The audience row (2026-11-28): a bare "student" asks what student status
+  // gets you, so the guide written for students goes first, and the offers
+  // named for students follow in the order identityTier gives them.
+  assertOrder(
+    'a bare audience word puts the guide written for that reader first',
+    rankIdentityFirstUrls(
+      ['/docs/opportunities/an-offer-for-students', '/landscape?q=v0 for Students', '/docs/opportunities/students'],
+      ['student'],
+      new Map([
+        ['/docs/opportunities/an-offer-for-students', 'An offer for Students'],
+        ['/landscape?q=v0 for Students', 'v0 for Students'],
+        ['/docs/opportunities/students', 'What can student status unlock?'],
+      ]),
+    ),
+    ['/docs/opportunities/students', '/landscape?q=v0 for Students', '/docs/opportunities/an-offer-for-students'],
+  );
 }
 
 /**
@@ -1478,6 +1537,8 @@ const CONCEPT_DESTINATIONS = new Map([
   ['llms', '/docs/handbook/understand/how-ai-coding-models-actually-work'],
   ['eval', '/docs/skills/evaluating-ai-outputs'],
   ['evals', '/docs/skills/evaluating-ai-outputs'],
+  ['student', '/docs/opportunities/students'],
+  ['students', '/docs/opportunities/students'],
 ]);
 
 function conceptDestinationFor(tokens) {
@@ -1912,6 +1973,18 @@ if (!fs.existsSync(fixtureFile)) {
       fail(
         `production search must keep Grok (assistant) first for the plain name "grok"; got ${
           plainGrokPages[0] ?? 'no result'
+        }`,
+      );
+    }
+    // Since 2026-11-28, the concept map's audience row: a bare "student"
+    // opens on the guide written for students. Before, it opened on
+    // single-provider offers with Student in their names and put the guide
+    // 65th of 166 on the served site.
+    const studentPages = productionPageResults(rawPartitions, 'student');
+    if (!isConceptDestination(studentPages[0] ?? '', '/docs/opportunities/students')) {
+      fail(
+        `production search must put the student guide first for "student"; got ${
+          studentPages[0] ?? 'no result'
         }`,
       );
     }
