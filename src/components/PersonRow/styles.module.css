@@ -753,6 +753,17 @@
     min-height: 44px;
   }
 
+  /* Where the link shows beside the name (35rem up), the name's line is as
+     tall as it, so the line under the name starts below the link instead of
+     under it (accessibility review, 2026-11-28: the link covered the top of
+     that line on 248 of the first 300 rows at 768px). The head's top padding
+     is the rest of the 44px. */
+  @container person-row (width >= 35rem) {
+    .who {
+      min-height: calc(44px - var(--hub-space-2));
+    }
+  }
+
   .retry {
     min-height: 44px;
   }

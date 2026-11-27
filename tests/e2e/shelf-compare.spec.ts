@@ -17,9 +17,13 @@ const FELLOWSHIPS = 'docs/opportunities/fellowships-mentorships';
 
 async function selectEntries(page: Page, count: number) {
   // Groups are folded by default; open every fold that is not an entry row.
+  // CHANGED 2026-11-28: nor the page's own menus, the phone's "On this page"
+  // and "Ask an AI", which open over the rows at 390px.
   await page.evaluate(() => {
     document.querySelectorAll('details').forEach((element) => {
-      if (!element.hasAttribute('data-landscape-id')) element.open = true;
+      if (element.hasAttribute('data-landscape-id')) return;
+      if (element.matches('.theme-doc-toc-mobile, .copy-page-actions')) return;
+      element.open = true;
     });
   });
   // CHANGED 2026-11-11 (whole-site round): a shelf page opens one entry at
@@ -163,6 +167,59 @@ test('the compare dialog keeps and returns keyboard focus', async ({page}) => {
     await page.evaluate(() => getComputedStyle(document.body).overflow),
   ).not.toBe('hidden');
 });
+
+// WCAG 2.4.11, Focus Not Obscured (accessibility review, 2026-11-28): once an
+// entry is selected the compare bar sticks to the foot of the screen, and Tab
+// scrolled each next row to the bottom edge, behind it (on the live shelf, 15
+// of the rows Tab reached at 1440, 19 at 390). /landscape's tray has the same
+// guard (landscape-judged-defects.spec.ts); both use
+// src/lib/useStickyFootPadding.ts. The bar's own buttons sit in that padding:
+// focusing one, by Tab or as focus comes back from the comparison, scrolled
+// the page about 400px until src/css/custom.css turned the padding off while
+// focus is in the bar.
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+] as const) {
+  test(`${width}px: with the compare bar shown, no row Tab reaches is behind it`, async ({page}) => {
+    await page.setViewportSize({width, height});
+    await gotoHydrated(page, FELLOWSHIPS);
+    await selectEntries(page, 2);
+    await expect(page.locator('[data-compare-bar]')).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0))
+      .toBeGreaterThan(0);
+    await page.locator('details[data-landscape-id]').nth(1).locator('> summary').focus();
+    const hidden: string[] = [];
+    let rows = 0;
+    for (let press = 0; press < 60; press += 1) {
+      await page.keyboard.press('Tab');
+      const stop = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement;
+        if (!el.matches('details[data-landscape-id] > summary')) return null;
+        const box = el.getBoundingClientRect();
+        const bar = document.querySelector('[data-compare-bar]')!.getBoundingClientRect();
+        return {id: el.parentElement!.getAttribute('data-landscape-id')!, under: box.bottom - bar.top};
+      });
+      if (!stop) continue;
+      rows += 1;
+      if (stop.under > 0.5) hidden.push(`${stop.id} (${Math.round(stop.under)}px under the bar)`);
+    }
+    expect(rows, 'Tab reached no rows').toBeGreaterThan(20);
+    expect(hidden, 'a focused row behind the compare bar').toEqual([]);
+
+    // With the bar stuck under rows that go on below it, its own button.
+    await page.locator('details[data-landscape-id]').nth(30).evaluate((row) => row.scrollIntoView({block: 'center'}));
+    const moved = await page.evaluate(() => {
+      const button = document.querySelector<HTMLElement>('[data-compare-bar] button:not(:disabled)')!;
+      const before = window.scrollY;
+      button.focus();
+      return {focused: document.activeElement === button, by: Math.round(Math.abs(window.scrollY - before))};
+    });
+    expect(moved.focused, 'the bar\'s button took focus').toBe(true);
+    expect(moved.by, 'focusing the bar\'s own button scrolled the page').toBeLessThanOrEqual(1);
+  });
+}
 
 // 2026-11-11 (tools): a Tools shelf compares tools in tool words, through the
 // tool page's row builder (src/lib/toolCompareRows.ts): where it runs and
