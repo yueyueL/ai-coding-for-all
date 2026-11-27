@@ -22,8 +22,7 @@ last_checked: "2026-08-08"
 ---
 
 Together AI is a cloud that serves a broad catalog of **open-weight** models
-through a pay-per-token API, plus fine-tuning and rentable GPU capacity. It
-is a good route when you specifically want open models behind one API.
+through a pay-per-token API, plus fine-tuning and rentable GPU capacity.
 
 ## Why it's here
 
@@ -51,11 +50,12 @@ an API key (checked 2026-11-28).
   2026-11-28).
 - What you buy does keep: "prepaid balance credits in your Together AI
   account do not currently have an expiration date."
-- Pay-per-token prices are low, with smaller models cheapest — at our
-  2026-07-25 check an open 20B model listed at "$0.05" input and "$0.20"
-  output per million tokens, a 70B model at "$1.04" both ways. There are
-  also per-GPU-hour options for fine-tuning and dedicated capacity. Verify
-  on the [pricing page](https://www.together.ai/pricing).
+- Serverless API prices are per million tokens and differ by model. The
+  [pricing page](https://www.together.ai/pricing) lists gpt-oss-120B at $0.15
+  input and $0.60 output per million tokens (checked 2026-11-28). Dedicated
+  inference and GPU clusters are priced per GPU per hour, and fine-tuning per
+  million tokens processed. Prices change, so check the page before you
+  budget.
 - The [Startup Accelerator](https://www.together.ai/startup-accelerator) is a
   rolling, selection-based application for AI-native startups. Its Build,
   Scale, and Grow tiers are defined by capital raised (up to $5 million,
@@ -73,14 +73,19 @@ an API key (checked 2026-11-28).
 
 ## Good to know
 
-- **By default it neither trains on nor stores your requests.** Together's
+- **Training is opt-in, and new organizations start with zero data
+  retention.** Together's
   [privacy and security docs](https://docs.together.ai/docs/privacy-and-security)
-  state that "Data sharing for training other models is **opt-in and not
-  enabled by default**" and that "Together does not store inputs or outputs
-  by default, i.e. it supports zero data retention (ZDR)" — with temporary
-  caching for performance unless you configure otherwise.
-- Rate limits are dynamic and scale with paid usage, so free/low-usage
-  throughput is not predictable.
+  say "Data sharing for training other models is opt-in and not enabled by
+  default" and "New organizations start with zero data retention (ZDR)
+  enabled." If an admin turns prompt storage on, Together stores prompts and
+  model responses and "may use them for product improvements" (checked
+  2026-11-28).
+- Serverless throughput is not guaranteed. Together's
+  [rate-limits page](https://docs.together.ai/docs/serverless/rate-limits)
+  says "Rate limiting may occasionally occur with high request volumes or
+  large bursts of traffic" and sends readers who need guarantees to
+  provisioned throughput (checked 2026-11-28).
 - Treat your API key like a password — see
   [security basics](handbook/practice/security-basics-for-ai-coding.md).
 

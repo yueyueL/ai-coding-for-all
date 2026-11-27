@@ -117,7 +117,7 @@ Retention differs by product and plan:
 - Volume and image files persist until the user deletes them.
 - Function and Server memory snapshots are retained for 30 days after
   creation and Sandbox memory snapshots for 7 days; Sandbox filesystem and
-  directory snapshots are retained for 30 days (filesystem snapshots are
+  directory snapshots are retained for 30 days after creation (both
   configurable).
 - App, Function and container metadata can remain for the lifetime of the
   account.

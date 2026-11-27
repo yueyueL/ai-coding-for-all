@@ -39,7 +39,10 @@ developers use, without spending anything.
 - Apply with proof that you're currently enrolled. GitHub's docs accept "A
   picture of your school ID with current enrollment date," "Your class
   schedule," "Your transcript," or "An affiliation or enrollment verification
-  letter" — an academic email address is simply the fastest route.
+  letter." GitHub also requires an academic email when recent applicants
+  from your school verified with one; if your application asks for it, add
+  and verify the address on your GitHub account before applying
+  (checked 2026-11-28).
 - Once approved, open the GitHub Education portal to see and claim the offers
   available to your account.
 
@@ -68,7 +71,7 @@ developers use, without spending anything.
   a school webpage or a letter on school letterhead, explaining the policy.
   Then reapply for GitHub Education." That route matters for students at
   institutions that issue no student mail at all.
-- **Codespaces is the sturdier benefit:** the same education docs say verified
+- **Codespaces hours:** the same education docs say verified
   students get Codespaces "up to 180 core hours per month" on their personal
   accounts — see [GitHub Codespaces](opportunities/cloud-compute/github-codespaces.md).
 - GitHub's eligibility rules, verbatim: you must be "At least 13 years old" and

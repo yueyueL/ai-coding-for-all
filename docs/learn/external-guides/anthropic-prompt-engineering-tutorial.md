@@ -34,9 +34,10 @@ account, so it is usable even with zero budget.
   repository. No account or payment needed.
 - **Hands-on exercises:** create an Anthropic Console account at
   console.anthropic.com and get an API key. Anthropic's public pricing FAQ says
-  new users receive a small amount of free credits, but does not publish the
-  amount, verification method, or a 14-day expiry. Promotional credits expire
-  when stated at issue or after one year when no time is specified.
+  "New users receive free credits to test the API" (checked 2026-11-28), but
+  does not publish the amount, verification method, or a 14-day expiry.
+  Promotional credits expire when stated at issue or after one year when no
+  time is specified.
   The notebooks were written against a small older model whose API name
   reached retirement in April 2026 — swap in a current small model's
   name where the notebook sets the model, and the exercises run;

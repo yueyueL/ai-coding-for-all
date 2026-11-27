@@ -2190,7 +2190,7 @@ Nothing here is ranked: logos are in A–Z order by name. Entries without a logo
 <a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/"><img src="static/logos/ovhcloud-ai-endpoints-free-trial.svg" height="20" alt="OVHcloud AI Endpoints"></a>
 <a href="https://pollinations.ai/"><img src="static/logos/pollinations-ai-free-api.png" height="20" alt="Pollinations.AI"></a>
 <a href="https://publicai.co/"><img src="static/logos/public-ai-inference-utility.png" height="20" alt="Public AI Inference Utility"></a>
-<a href="https://roboflow.com/pricing"><img src="static/logos/roboflow-public-plan.png" height="20" alt="Roboflow Public plan"></a>
+<a href="https://roboflow.com/pricing"><img src="static/logos/roboflow-public-plan.png" height="20" alt="Roboflow Free Tier (formerly Roboflow Public plan)"></a>
 <a href="https://sambanova.ai/products/sambacloud"><img src="static/logos/sambanova-academy.png" height="20" alt="SambaCloud"></a>
 <a href="https://www.sarvam.ai/"><img src="static/logos/sarvam-ai-new-user-credits.png" height="20" alt="Sarvam AI new-user API credits"></a>
 <a href="https://www.scaleway.com/en/generative-apis/"><img src="static/logos/scaleway-generative-apis-free-tier.svg" height="20" alt="Scaleway Generative APIs free tier"></a>

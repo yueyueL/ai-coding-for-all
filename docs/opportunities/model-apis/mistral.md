@@ -8,7 +8,7 @@ cost: paid
 cost_source: "https://docs.mistral.ai/admin/billing-usage/usage-limits"
 access: "Sign in at console.mistral.ai. Free mode, the default for new accounts, includes a monthly budget for trying Vibe and Studio but no API access; creating API keys and calling the API need billing activation, pay-as-you-go and prepaid credits."
 source: "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key"
-tags: [intermediate, paid, credits, tools, ai-free-tier, reading, by-product-company]
+tags: [intermediate, paid, credits, tools, reading, by-product-company]
 maturity: established
 format: reading
 made_by: product-company
@@ -73,5 +73,5 @@ API require billing activation and pay-as-you-go" (checked 2026-11-28).
 ## Related
 
 - Overview: [Free model APIs & trial credit](opportunities/model-apis/index.md)
-- Stay at $0: [free-tier and billing strategy](/docs/handbook/practice/what-ai-coding-costs#stay-free)
+- Free-tier alternatives first: [Google AI Studio](opportunities/model-apis/google-ai-studio.md) · [Groq](opportunities/model-apis/groq.md)
 - Safety: [security basics for AI coding](handbook/practice/security-basics-for-ai-coding.md)
