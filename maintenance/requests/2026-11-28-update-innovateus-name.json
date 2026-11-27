@@ -1,0 +1,22 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-update-innovateus-name",
+  "title": "Name InnovateUS's courses the way its page does: for public servants",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "A shorter, plainer name in the site's 'what (publisher)' form; InnovateUS says its goal is to help public servants.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "innovateus-courses-for-public-professionals",
+      "set": {"name": "Free AI courses for public servants (InnovateUS)"},
+      "expect": {"name": "InnovateUS courses for public professionals"},
+      "evidence": {
+        "url": "https://innovate-us.org/course",
+        "checked": "2026-11-28",
+        "quote": "Our goal is to help public servants use technology and new ways of working to improve how government serves people."
+      },
+      "reason": "The page's own words; the name also reads naturally where the homepage lists new entries."
+    }
+  ]
+}
