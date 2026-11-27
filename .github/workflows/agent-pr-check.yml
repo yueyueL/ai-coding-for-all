@@ -1,0 +1,150 @@
+name: Agent pull request check
+
+# Is an agent's pull request exactly what its change request produces? An
+# unattended agent (agent-proposals.yml, or any agent that follows AGENTS.md
+# and pushes agent/<id>) commits the files `hub apply` wrote and the request
+# itself as maintenance/requests/<id>.json. This job rebuilds the change from
+# that request alone, on the commit the branch started from and with that
+# commit's own tool (`npm run hub -- reproduce --fetch`), and fails unless the
+# result is the pull request's tree, byte for byte, with nothing for review
+# attention: no flag (a price, a new record, an identity change…), no quote
+# its page does not confirm, no changed link, homepage or source. A failure
+# says where to read closely; it is not a verdict on the facts, and a person
+# still reviews and merges every pull request.
+#
+# Pull requests from agent/ branches only. No secrets and a read-only token,
+# and nothing from the pull request runs: the workspace is the BASE commit,
+# the head is checked out into its own directory only to copy its commits,
+# that directory is removed before any tool starts, and the head's tree and
+# request file are then read as data. Not a required check: whether to
+# require it is the owner's setting (Settings → Rules).
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-pr-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    name: Reproduce the change from its request
+    if: startsWith(github.head_ref, 'agent/')
+    runs-on: ubuntu-latest
+    # One apply with its generators and validators, after a cold npm ci.
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      # The base commit, never the pull request's merge commit: these scripts
+      # are the trusted tool. Full history, to find where the branch started.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      # No npm cache: a cache this job saved could be restored by others.
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      # validate:content reads one package's language list. --ignore-scripts:
+      # no install script runs.
+      - name: Install (no scripts)
+        run: npm ci --ignore-scripts
+      # The head as data: checked out into its own directory with no stored
+      # credentials (refs/pull/<n>/head works for a fork's pull request too).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
+          path: pull-request-head
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Copy the head's commits, then remove its files
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          git fetch --quiet --no-tags ./pull-request-head '+HEAD:refs/remotes/pull-request/head'
+          rm -rf pull-request-head
+          if [ "$(git rev-parse refs/remotes/pull-request/head)" != "$HEAD_SHA" ]; then
+            echo "the pull request's head moved past $HEAD_SHA while this ran; the newer push is checked by its own run" >&2
+            exit 1
+          fi
+      # Exactly one new request, and nothing outside the canonical and
+      # generated directories and that request: what the agent-proposals
+      # workflow allows, judged on the whole diff since the branch started.
+      - id: request
+        name: Find the change request and check the changed paths
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -u
+          if ! base=$(git merge-base "$BASE_SHA" "$HEAD_SHA"); then
+            echo "refused: the head shares no history with main" >&2; exit 1
+          fi
+          # Plain command substitutions, so a failing git stops the step
+          # (a process substitution would hide it and list nothing).
+          added=$(git diff --name-only --no-renames --diff-filter=A "$base" "$HEAD_SHA" -- 'maintenance/requests/*.json')
+          listing=$(git diff --name-only --no-renames "$base" "$HEAD_SHA")
+          requests=()
+          while IFS= read -r file; do [ -z "$file" ] || requests+=("$file"); done <<< "$added"
+          if [ "${#requests[@]}" -ne 1 ]; then
+            echo "refused: expected exactly one new maintenance/requests/<id>.json, found ${#requests[@]}" >&2; exit 1
+          fi
+          request="${requests[0]}"
+          id="${request#maintenance/requests/}"
+          id="${id%.json}"
+          case "$id" in
+            ''|*[!a-z0-9-]*) echo "refused: $request is not maintenance/requests/<id>.json with a request id" >&2; exit 1 ;;
+          esac
+          # A path git had to quote (unusual characters) fails the pattern too.
+          allowed='^(data|docs|src/data)/[A-Za-z0-9._/-]+$'
+          changed=0
+          while IFS= read -r file; do
+            [ -n "$file" ] || continue
+            changed=$((changed + 1))
+            [ "$file" = "$request" ] && continue
+            if [[ ! "$file" =~ $allowed ]] || [[ "$file" == *..* ]]; then
+              echo "refused: the pull request changes $file, outside data/, docs/, src/data/ and $request" >&2; exit 1
+            fi
+          done <<< "$listing"
+          echo "$changed changed path(s), all allowed; request $request; the branch started at $base"
+          {
+            echo "base=$base"
+            echo "request=$request"
+          } >> "$GITHUB_OUTPUT"
+      # The request is the head's file, read by the base's tool. The output
+      # holds request text (quotes, values), so no line of it runs as a
+      # workflow command.
+      - name: Reproduce the change and compare it with the head
+        env:
+          BASE: ${{ steps.request.outputs.base }}
+          REQUEST: ${{ steps.request.outputs.request }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          git show "$HEAD_SHA:$REQUEST" > "$RUNNER_TEMP/request.json"
+          token=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+          echo "::stop-commands::$token"
+          status=0
+          node scripts/hub.mjs reproduce "$RUNNER_TEMP/request.json" --base "$BASE" --head "$HEAD_SHA" --fetch 2>&1 | tee reproduce.txt || status=$?
+          echo "::$token::"
+          exit "$status"
+      # Indented, not fenced: no line of the output can close the block.
+      - name: Summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## Agent pull request check'
+            echo
+            if [ -f reproduce.txt ]; then tr -d '\r' < reproduce.txt | sed 's/^/    /'; else echo 'The reproduction did not run (see the steps above).'; fi
+          } >> "$GITHUB_STEP_SUMMARY"
