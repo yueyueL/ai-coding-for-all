@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-code-for-nepal-data-fellowship-2026",
+  "title": "Code for Nepal Data Fellowship 2026: the fellowship page returns 404",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. https://codefornepal.org/fellowship2026/ (the homepage and every source) returns 404; codefornepal.org/fellowship2027/ also returns 404. Code for Nepal's homepage (200) has no fellowship link; the older /fellowship/ (2021 Hawkins Fellowship) and /data-fellowship/ (Data Fellowship 2022) pages still load. The 2026 round's rolling deadline (30 August 2026) has passed and no newer round is announced, so the row stays check, with a note that says what a reader finds today.",
+  "tasks": [
+    "next-round:code-for-nepal-data-fellowship-2026",
+    "stale-evidence:code-for-nepal-data-fellowship-2026"
+  ],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "code-for-nepal-data-fellowship-2026",
+      "to": "check",
+      "note": "The 2026 fellowship page returned 404 on 2026-11-28. Its rolling deadline of 30 August 2026 has passed, and Code for Nepal's homepage links no newer fellowship.",
+      "expect": {
+        "lifecycle": "check"
+      },
+      "evidence": {
+        "url": "https://codefornepal.org/fellowship2026/",
+        "checked": "2026-11-28"
+      }
+    }
+  ]
+}

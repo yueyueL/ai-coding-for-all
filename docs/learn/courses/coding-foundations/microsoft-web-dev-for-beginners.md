@@ -82,8 +82,9 @@ connection, so it is not the low-bandwidth route.
   chat-assistant project, is built end to end on GitHub Models, which GitHub
   retired on 2026-07-30. Its quick start still says to visit the GitHub Models
   Playground for a token, and its code points at
-  `https://models.github.ai/inference`, which now answers 410. Checked
-  2026-09-18. Everything before it is unaffected — this is the last lesson of
+  `https://models.github.ai/inference`, an inference API that GitHub's
+  documentation says is no longer available. Checked 2026-11-28. Everything
+  before it is unaffected — this is the last lesson of
   twenty-six, and the rest of the curriculum does not depend on it. Substitute
   any provider you already have a key for, or finish at lesson 25.
 - **No certificate, no instructor, no grading.** These are published materials for

@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-bentoml",
+  "title": "BentoML: the documentation site no longer resolves and BentoCloud is being phased out; point the row at GitHub",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. docs.bentoml.com (the homepage, documentation and privacy links and all three fact sources) is NXDOMAIN at bentoml.com's own Cloudflare name servers, www.bentoml.com is NXDOMAIN, and bentoml.com and cloud.bentoml.com have no address record. The GitHub repository https://github.com/bentoml/BentoML answers 200: not archived, Apache-2.0, latest release v1.4.40 (2026-10-23), last push 2026-11-17. Its README links the Modular forum as the community (\"Join our forum!\"). On that forum, on 16 October 2026, BentoML answered a question about the project's status: \"BentoML OSS is not on its last leg\" and \"we're phasing out BentoCloud and building a light-weight OSS deployment tool\" (https://forum.modular.com/t/bentoml-oss-status/3569). So: the homepage moves to the GitHub repository; the dead documentation and privacy links are removed and the forum is added as the community link; the summary stops offering managed BentoCloud; cost moves from freemium to free, because the paid managed service has no reachable site and is being phased out while the framework is Apache-2.0 (costEvidence stays the GitHub repository, re-read today); the three facts are re-sourced to the README; and the lifecycle moves to check with a note in the provider's words (the note names no dormancy, so the row stays in previews). Left for the owner: BentoML holds a slot in the Local runtimes overview; with its documentation site gone and its managed cloud being phased out, the owner may want to review that slot.",
+  "tasks": [
+    "stale-evidence:bentoml"
+  ],
+  "operations": [
+    {
+      "op": "update",
+      "id": "bentoml",
+      "set": {
+        "homepage": "https://github.com/bentoml/BentoML",
+        "links.community": "https://forum.modular.com/c/bento/31"
+      },
+      "unset": [
+        "links.documentation",
+        "links.privacy"
+      ],
+      "expect": {
+        "homepage": "https://docs.bentoml.com/en/latest/",
+        "links.documentation": "https://docs.bentoml.com/en/latest/",
+        "links.privacy": "https://docs.bentoml.com/en/latest/reference/bentoml/cli.html"
+      },
+      "evidence": {
+        "url": "https://github.com/bentoml/BentoML",
+        "checked": "2026-11-28",
+        "quote": "BentoML is a Python library for building online serving systems optimized for AI apps and model inference."
+      },
+      "reason": "docs.bentoml.com and www.bentoml.com do not resolve and bentoml.com has no address record; the GitHub README is the documentation that remains, and it names the Modular forum as the community."
+    },
+    {
+      "op": "update",
+      "id": "bentoml",
+      "set": {
+        "summary": "Apache-2.0 Python framework for packaging and serving model APIs locally, in containers or on infrastructure you run; its hosted BentoCloud is being phased out."
+      },
+      "expect": {
+        "summary": "Apache-2.0 Python framework for packaging and serving model APIs locally, in containers, on managed BentoCloud or in a customer cloud."
+      },
+      "evidence": {
+        "url": "https://forum.modular.com/t/bentoml-oss-status/3569",
+        "checked": "2026-11-28",
+        "quote": "we're phasing out BentoCloud and building a light-weight OSS deployment tool"
+      },
+      "reason": "The summary offered managed BentoCloud, which BentoML says it is phasing out."
+    },
+    {
+      "op": "update",
+      "id": "bentoml",
+      "set": {
+        "cost": "free"
+      },
+      "expect": {
+        "cost": "freemium"
+      },
+      "evidence": {
+        "url": "https://github.com/bentoml/BentoML",
+        "checked": "2026-11-28",
+        "quote": "Apache License 2.0"
+      },
+      "reason": "The paid tier was managed BentoCloud, whose site no longer resolves and which is being phased out; the framework itself is Apache-2.0."
+    },
+    {
+      "op": "fact",
+      "id": "bentoml",
+      "kind": "benefit",
+      "expect": "BentoML defines model-backed API services that can run locally or in container and cloud deployments.",
+      "value": "BentoML turns a model inference script into a REST API server that runs locally, then packages it as a Docker image to deploy with Docker or Kubernetes.",
+      "evidence": {
+        "url": "https://github.com/bentoml/BentoML",
+        "checked": "2026-11-28",
+        "quote": "Turn any model inference script into a REST API server with just a few lines of code and standard Python type hints."
+      },
+      "reason": "The fact cited docs.bentoml.com, which no longer resolves."
+    },
+    {
+      "op": "fact",
+      "id": "bentoml",
+      "kind": "prerequisite",
+      "expect": "Users provide models, licences, hardware or cloud infrastructure and production authentication and monitoring.",
+      "value": "BentoML needs Python 3.9 or later; you bring the models and the machines, containers or Kubernetes cluster that run them.",
+      "evidence": {
+        "url": "https://github.com/bentoml/BentoML",
+        "checked": "2026-11-28",
+        "quote": "Requires Python≥3.9"
+      },
+      "reason": "The fact cited docs.bentoml.com, which no longer resolves."
+    },
+    {
+      "op": "fact",
+      "id": "bentoml",
+      "kind": "commitment",
+      "expect": "CLI telemetry can be disabled, while inference logging and hosted data movement depend on deployment configuration.",
+      "value": "The framework sends anonymous usage data about BentoML's internal API calls by default; the --do-not-track option or BENTOML_DO_NOT_TRACK=True turns it off.",
+      "evidence": {
+        "url": "https://github.com/bentoml/BentoML",
+        "checked": "2026-11-28",
+        "quote": "You can opt-out of usage tracking by the --do-not-track CLI option"
+      },
+      "reason": "The fact cited the CLI reference on docs.bentoml.com, which no longer resolves."
+    },
+    {
+      "op": "lifecycle",
+      "id": "bentoml",
+      "to": "check",
+      "note": "BentoML's documentation site and bentoml.com did not resolve on 2026-11-28; the GitHub README has the install steps. On 16 October 2026 BentoML said on its forum that it is phasing out BentoCloud and building a lightweight open-source deployment tool.",
+      "expect": {
+        "lifecycle": "open"
+      },
+      "evidence": {
+        "url": "https://forum.modular.com/t/bentoml-oss-status/3569",
+        "checked": "2026-11-28",
+        "quote": "we're phasing out BentoCloud and building a light-weight OSS deployment tool"
+      }
+    }
+  ]
+}

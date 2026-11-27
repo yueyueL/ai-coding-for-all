@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-baseten-ai-startup-program",
+  "title": "Baseten for Startups: the program page moved to /talk-to-us/startup-program/",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. https://www.baseten.co/startup-program/ (the homepage, cost and access source, and three fact sources) returns 404. Baseten's program page is now https://www.baseten.co/talk-to-us/startup-program/ (200, heading \"Join Baseten for Startups\"): \"If you are accepted into the program, you will get direct access to Baseten's platform and free credits. Up to $25,000 for Dedicated Deployments or Training and up to $2,500 for Model APIs.\" It links the legal disclaimers page, which still answers 200 and still says what the commitment and prerequisite facts say (credits expire after 6 months; the 31-day paid-plan rule; the list of excluded organizations; discretionary acceptance). The new page no longer states the old Seed-to-Series-A, under-five-years and no-previous-credits criteria, and its form is Baseten's generic \"Talk to us\" form, so the eligibility fact now says what the page says. The homepage moves to the new page; the access block is re-sourced to it (access.region keeps its meaning, reworded, because the access block is re-stamped only when a value changes); and the eligibility, application and benefit facts are re-sourced. Not changed, for a person: costEvidence still names the old URL (no operation re-points it without changing cost).",
+  "tasks": [
+    "stale-evidence:baseten-ai-startup-program"
+  ],
+  "operations": [
+    {
+      "op": "update",
+      "id": "baseten-ai-startup-program",
+      "set": {
+        "homepage": "https://www.baseten.co/talk-to-us/startup-program/",
+        "access.region": "The program page publishes no country eligibility list."
+      },
+      "expect": {
+        "homepage": "https://www.baseten.co/startup-program/",
+        "access.region": "No country eligibility list is published."
+      },
+      "evidence": {
+        "url": "https://www.baseten.co/talk-to-us/startup-program/",
+        "checked": "2026-11-28",
+        "quote": "Join Baseten for Startups"
+      },
+      "reason": "The old program URL returns 404; Baseten now publishes the program at /talk-to-us/startup-program/."
+    },
+    {
+      "op": "fact",
+      "id": "baseten-ai-startup-program",
+      "kind": "eligibility",
+      "expect": "Be an AI-first, venture-funded startup at Seed through Series A, founded less than five years ago, and never previously awarded Baseten credits.",
+      "value": "Startups deploying open-source, fine-tuned or custom models can apply; the program page lists no funding-stage, company-age or prior-credit criteria.",
+      "evidence": {
+        "url": "https://www.baseten.co/talk-to-us/startup-program/",
+        "checked": "2026-11-28",
+        "quote": "Baseten for Startups was created to help you accelerate your AI journey and seamlessly deploy open-source, fine-tuned, or custom models into production."
+      },
+      "reason": "The old page with the stage and age criteria returns 404; the new page does not state them."
+    },
+    {
+      "op": "fact",
+      "id": "baseten-ai-startup-program",
+      "kind": "application",
+      "expect": "Submit the program application for discretionary review by Baseten.",
+      "value": "Apply through the form on the Baseten for Startups page.",
+      "evidence": {
+        "url": "https://www.baseten.co/talk-to-us/startup-program/",
+        "checked": "2026-11-28",
+        "quote": "Apply today and stay focused on building products while we handle the complexities of infrastructure and model deployment."
+      },
+      "reason": "Re-sourced from the old page, which returns 404."
+    },
+    {
+      "op": "fact",
+      "id": "baseten-ai-startup-program",
+      "kind": "benefit",
+      "expect": "Accepted startups can receive up to $25,000 for Dedicated Inference or Training and up to $2,500 for Model APIs, plus support and member events.",
+      "value": "Accepted startups get direct access to Baseten's platform and free credits: up to $25,000 for Dedicated Deployments or Training and up to $2,500 for Model APIs.",
+      "evidence": {
+        "url": "https://www.baseten.co/talk-to-us/startup-program/",
+        "checked": "2026-11-28",
+        "quote": "Up to $25,000 for Dedicated Deployments or Training and up to $2,500 for Model APIs."
+      },
+      "reason": "Re-sourced from the old page, which returns 404; the new page names Dedicated Deployments and no longer mentions member events."
+    }
+  ]
+}

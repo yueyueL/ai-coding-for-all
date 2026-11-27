@@ -39,8 +39,8 @@ the large translations and images.
   reasonably capable machine, or you can create a Microsoft Foundry Models
   resource, which requires an Azure account and its current billing setup.
 - The README's original hands-on route ran on GitHub Models,
-  and the repository now carries the notice itself: "GitHub Models is
-  retiring at the end of July 2026 - use Microsoft Foundry Models
+  and the repository now carries the notice itself: "GitHub Models was
+  retired at the end of July 2026 - use Microsoft Foundry Models
   instead." See
   [Free model APIs & trial credit](opportunities/model-apis/index.md) for the
   routes that are still open. The course points to Microsoft Foundry Models,

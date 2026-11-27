@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-kosovo-zck-usaid-tech-digital-school",
+  "title": "Tech Digital School scholarships (Kosovo): the platform that posted the call no longer resolves",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. zck-kpz-platform.rks-gov.net (the homepage, cost source and every fact source) is NXDOMAIN at the rks-gov.net name servers and at 1.1.1.1 and 8.8.8.8, while rks-gov.net itself resolves. No other rks-gov.net host for the Office for Community Affairs platform was found, and Tech Digital School's own site (digitalschool.tech, 200) now presents an AI learning product and lists no scholarship call. Nobody says the programme ended, so the row stays check, with a note that says what a reader finds today.",
+  "tasks": [
+    "next-round:kosovo-zck-usaid-tech-digital-school",
+    "stale-evidence:kosovo-zck-usaid-tech-digital-school"
+  ],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "kosovo-zck-usaid-tech-digital-school",
+      "to": "check",
+      "note": "The 22 July 2024 call, for training that began that August and October, is the last one found. The Office for Community Affairs platform that posted it, zck-kpz-platform.rks-gov.net, did not resolve on 2026-11-28.",
+      "expect": {
+        "lifecycle": "check"
+      },
+      "evidence": {
+        "url": "https://zck-kpz-platform.rks-gov.net/en/notification-free-training-for-acquiring-it-skills/",
+        "checked": "2026-11-28"
+      }
+    }
+  ]
+}

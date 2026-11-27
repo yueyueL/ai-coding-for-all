@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-lmu-dl4nlp-deep-learning-for-nlp",
+  "title": "LMU DL4NLP: the course site moved from slds-lmu.github.io to tdslt-lmu.github.io",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. https://slds-lmu.github.io/dl4nlp/ and its exercises page return 404. GitHub's API answers \"Moved Permanently\" for slds-lmu/lecture_dl4nlp, and github.com/slds-lmu/lecture_dl4nlp now redirects to https://github.com/tdslt-lmu/lecture_dl4nlp (not archived, CC-BY-4.0, last push 2026-11-25). The organization tdslt-lmu (\"Working Group for Text Data and Statistical Language Technologies, Department of Statistics, LMU Munich\") also holds the website repository tdslt-lmu/dl4nlp, whose homepage is https://tdslt-lmu.github.io/dl4nlp/; that page answers 200 with the same course (\"This website offers two open and free introductory courses ...\"), all 22 chapters, and an exercises page. A chapter's slide PDF opens without an account (slides-31-intro-trafo.pdf, 200), and the first exercise notebook opens on raw.githubusercontent.com (200). So the homepage and repository link move to the new addresses, and the four facts that cited the old site are re-sourced to the new one. Each fact's text is refreshed from the new page, because the fact operation re-points a fact only when its text changes: the chapter list now names reasoning and agents and mechanistic interpretability, and the exercises page now links five DL4NLP 1 notebooks instead of listing plain text. Not changed, for a person: costEvidence still names the old site (no operation re-points it without changing cost), and sharesDomainWith still names the three LMU rows on slds-lmu.github.io, a declaration that is now unnecessary but harmless.",
+  "tasks": [
+    "stale-evidence:lmu-dl4nlp-deep-learning-for-nlp"
+  ],
+  "operations": [
+    {
+      "op": "update",
+      "id": "lmu-dl4nlp-deep-learning-for-nlp",
+      "set": {
+        "homepage": "https://tdslt-lmu.github.io/dl4nlp/",
+        "links.repository": "https://github.com/tdslt-lmu/lecture_dl4nlp"
+      },
+      "expect": {
+        "homepage": "https://slds-lmu.github.io/dl4nlp/",
+        "links.repository": "https://github.com/slds-lmu/lecture_dl4nlp"
+      },
+      "evidence": {
+        "url": "https://tdslt-lmu.github.io/dl4nlp/",
+        "checked": "2026-11-28",
+        "quote": "This website offers two open and free introductory courses on deep learning algorithms and popular architectures for contemporary Natural Language Processing (NLP)."
+      },
+      "reason": "The LMU group's GitHub organization moved from slds-lmu to tdslt-lmu; the old site returns 404 and the course is now at tdslt-lmu.github.io/dl4nlp/."
+    },
+    {
+      "op": "fact",
+      "id": "lmu-dl4nlp-deep-learning-for-nlp",
+      "kind": "eligibility",
+      "expect": "The site calls these two open and free introductory courses on deep learning for NLP, stating a goal of enabling graduate-level students to follow and critically reflect on ongoing research in the field.",
+      "value": "The site offers two open and free introductory courses on deep learning for NLP, aiming to help graduate-level students follow ongoing research in the field and reflect on it critically.",
+      "evidence": {
+        "url": "https://tdslt-lmu.github.io/dl4nlp/",
+        "checked": "2026-11-28",
+        "quote": "enable graduate-level students to comprehend the different streamlines of ongoing research in the field and also to critically reflect on them"
+      },
+      "reason": "Re-sourced from the old site, which returns 404."
+    },
+    {
+      "op": "fact",
+      "id": "lmu-dl4nlp-deep-learning-for-nlp",
+      "kind": "commitment",
+      "expect": "Twenty-two chapters are split across DL4NLP 1 (00-10: deep learning basics, transformer, BERT, GPT, decoding, LLMs, RLHF, training) and DL4NLP 2 (11-21: tokenization, inference, pre-training, fine-tuning, post-training, reasoning, evaluation, alignment).",
+      "value": "Twenty-two chapters: DL4NLP 1 (00-10: ML and deep-learning basics, transformer, BERT, GPT, decoding, LLMs, RLHF, training) and DL4NLP 2 (11-21: tokenization, inference, pre-training, fine-tuning, post-training, reasoning and agents, evaluation, interpretability, alignment).",
+      "evidence": {
+        "url": "https://tdslt-lmu.github.io/dl4nlp/",
+        "checked": "2026-11-28",
+        "quote": "Chapter 20: Mechanistic Interpretability"
+      },
+      "reason": "Re-sourced from the old site, which returns 404; the chapter list now includes reasoning and agents and mechanistic interpretability."
+    },
+    {
+      "op": "fact",
+      "id": "lmu-dl4nlp-deep-learning-for-nlp",
+      "kind": "application",
+      "expect": "Chapter pages and their slide PDFs open without an account. The site says the course can be taken as a graduate-level Master's course at LMU Munich and the University of Vienna and points to each university's Moodle for details; Moodle is not public.",
+      "value": "Chapter pages and their slide PDFs open without an account. The course can be taken as a graduate-level Master's course at LMU Munich and the University of Vienna, with details on each university's Moodle, which is not public.",
+      "evidence": {
+        "url": "https://tdslt-lmu.github.io/dl4nlp/",
+        "checked": "2026-11-28",
+        "quote": "The course can be taken as a graduate-level course for Master’s level students, both at the University of Munich (LMU) and at the University of Vienna."
+      },
+      "reason": "Re-sourced from the old site, which returns 404."
+    },
+    {
+      "op": "fact",
+      "id": "lmu-dl4nlp-deep-learning-for-nlp",
+      "kind": "benefit",
+      "expect": "Slides are developed in a public GitHub repository licensed CC BY 4.0. The exercises page lists ten exercise chapters as plain text, without download links, so only the slide material is retrievable from the site today.",
+      "value": "The exercises page links five DL4NLP 1 exercise notebooks on GitHub, from an RNN and a Transformer built from scratch to fine-tuning BERT and T5 and prompting Qwen3; DL4NLP 2 exercises are still to be added.",
+      "evidence": {
+        "url": "https://tdslt-lmu.github.io/dl4nlp/exercises/",
+        "checked": "2026-11-28",
+        "quote": "Building the Vaswani et al. (2017) “Vanilla” Transformer from scratch"
+      },
+      "reason": "The old exercises page returns 404; the new one links notebooks instead of listing plain text."
+    }
+  ]
+}

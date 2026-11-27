@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-unicamp-desenvolvimento-software-ia-generativa",
+  "title": "Unicamp IC generative-AI software course: the course page returns 404 and the extension list no longer includes it",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. The course page https://ic.unicamp.br/extensao/cursos/desenvolvimento-de-software-apoiado-por-ia-generativa/ returns 404. The Institute of Computing's extension-course list, https://ic.unicamp.br/extensao/cursos/ (200), now lists Sistemas Inteligentes com Agentes Autônomos usando Grandes Modelos de Linguagem, Mineração de Dados Complexos, Engenharia de Software, Redes de Computadores, Nuvens e Virtualização de Redes, Internet das Coisas and Introdução à Inteligência Artificial – Uma Abordagem Prática, and not this course. Unicamp does not say the course ended, so the row stays check, with a note that says what a reader finds today; the evidence is the course list (a missing entry cannot be quoted).",
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "unicamp-desenvolvimento-software-ia-generativa",
+      "to": "check",
+      "note": "The course page returned 404 on 2026-11-28, and the Institute of Computing's list of extension courses no longer includes it. The last listed edition ran 10 January to 10 February 2026.",
+      "expect": {
+        "lifecycle": "check"
+      },
+      "evidence": {
+        "url": "https://ic.unicamp.br/extensao/cursos/",
+        "checked": "2026-11-28"
+      }
+    }
+  ]
+}

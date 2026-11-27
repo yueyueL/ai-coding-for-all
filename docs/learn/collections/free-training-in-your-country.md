@@ -178,7 +178,7 @@ check the partner before planning around it. And it is aimed at adults who are
 | Bangladesh | [IsDB-BISEW IT Scholarship Programme](opportunities/bootcamps/index.md#shelf-entry-isdb-bisew-it-scholarship-programme) | Bootcamp | Deadline 15 Dec 2026 |
 | Brunei | [AITI Digital Upskilling Training Programme (Brunei)](opportunities/free-training/index.md#shelf-entry-aiti-digital-upskilling-brunei) | Funded programme | Open |
 | Cambodia | [MoEYS: AI programming with Scratch (Cambodia)](learn/courses/career-and-regional/moeys-khmer-scratch-ai.md) | Open course or platform | Open — free 45-hour Khmer Scratch-and-AI course; account and learner-role prerequisites |
-| Fiji | [TSLS Micro Qualification Grants (Fiji)](opportunities/free-training/index.md#shelf-entry-tsls-micro-qualification-grants-fiji) | Help paying for a course | Open |
+| Fiji | [TSLS Micro Qualification Grants (Fiji)](opportunities/free-training/index.md#shelf-entry-tsls-micro-qualification-grants-fiji) | Help paying for a course | Check |
 | India | [Bharat AI Initiative by HCL GUVI and OpenAI](opportunities/free-training/index.md#shelf-entry-bharat-ai-initiative-hcl-guvi-openai) | Funded programme | Check |
 | India | [ICT Academy Learnathon 2026](opportunities/free-training/index.md#shelf-entry-ict-academy-learnathon-2026) | Funded programme | Check |
 | India | [NavGurukul School of Programming](opportunities/bootcamps/index.md#shelf-entry-navgurukul-school-of-programming) | Bootcamp for one group | Open |

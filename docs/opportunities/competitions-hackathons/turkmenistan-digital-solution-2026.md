@@ -6,8 +6,8 @@ level: intermediate
 language: "Turkmen and Russian"
 cost: unknown
 cost_source: "https://mincom.gov.tm/ru/duzgunnama/"
-access: "Applications for Digital Solution 2026 closed on 1 October 2026, the date in the Ministry's rules, and the Ministry form page now returns a page-not-found (404) error (re-read 2026-10-16). Results are due during the Türkmentel 2026 exhibition and conference in Ashgabat; the Ministry's winners page lists winners for 2020–2025 and none for 2026 yet. No 2027 edition is announced. When a call is open, entrants complete the Ministry form with applicant or team, contact, category, project and passport information, then meet the original-project, source-code and live-demonstration rules; no application fee is published."
-source: "https://mincom.gov.tm/ru/duzgunnama/"
+access: "Applications for Digital Solution 2026 closed on 1 October 2026. The Ministry's Sanly Çözgüt 2026 results page lists the top 10 projects ranked by average jury score, while its earlier rules and winners pages now return page-not-found (404) errors (checked 2026-11-28). No 2027 edition is announced. When a call is open, entrants complete the Ministry form with applicant or team, contact, category, project and passport information, then meet the original-project, source-code and live-demonstration rules; no application fee is published."
+source: "https://s.telecom.tm/"
 tags: [intermediate, unknown, community, careers, by-government]
 maturity: experimental
 format: mixed

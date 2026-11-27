@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-turkmenistan-digital-solution-2026",
+  "title": "Digital Solution 2026 (Turkmenistan): the Ministry's rules page is gone; the competition now lives on s.telecom.tm",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. The Ministry of Communications rebuilt its site: https://mincom.gov.tm/ (200) and /ru/ (200) load, but the rules page https://mincom.gov.tm/ru/duzgunnama/ (the page's source, cost, region and account source, and the documentation link) and the winners page https://mincom.gov.tm/ru/sanly-results/ return 404. The Ministry's Russian homepage carries a banner \"Информация о конкурсе «Sanly çözgüt — 2026»\" that links to http://s.telecom.tm, which redirects to https://s.telecom.tm/ (200): \"Sanly Çözgüt: bäsleşigiň netijeleri\" (the competition's results), \"Sanly Çözgüt - 2026 Türkmenistanyň Aragatnaşyk ministrligi\", a top-10 list (\"Iň gowy 10 taslama\") ranked by average jury score (\"Eminleriň ortaça bahasy boýunça reýting\"), and project counts per category (51 under \"Emeli aň\", artificial intelligence). So the source moves to s.telecom.tm, the dead documentation link is removed, and the page's access sentence no longer says that the rules page gives the date or that the winners page lists no 2026 winners. Left for a person: the page body still says \"the Ministry's rules still give that date\", still says results are due at Türkmentel 2026, and still lists \"Ministry rules\" and \"Ministry winners page\" under Official sources checked; those are page prose (a hand edit). cost_source, access_region_source and access_account_source still name the rules URL: they move only when their values change, and the rules page that supported them can no longer be read.",
+  "tasks": [
+    "next-round:turkmenistan-digital-solution-2026"
+  ],
+  "operations": [
+    {
+      "op": "update",
+      "id": "turkmenistan-digital-solution-2026",
+      "set": {
+        "source": "https://s.telecom.tm/"
+      },
+      "unset": [
+        "links.documentation"
+      ],
+      "expect": {
+        "source": "https://mincom.gov.tm/ru/duzgunnama/",
+        "links.documentation": "https://mincom.gov.tm/ru/duzgunnama/"
+      },
+      "evidence": {
+        "url": "https://mincom.gov.tm/ru/",
+        "checked": "2026-11-28",
+        "quote": "Информация о конкурсе «Sanly çözgüt — 2026»"
+      },
+      "reason": "The Ministry's rules page returns 404 after its site was rebuilt; the Ministry's homepage now links the competition to s.telecom.tm."
+    },
+    {
+      "op": "update",
+      "id": "turkmenistan-digital-solution-2026",
+      "set": {
+        "access": "Applications for Digital Solution 2026 closed on 1 October 2026. The Ministry's Sanly Çözgüt 2026 results page lists the top 10 projects ranked by average jury score, while its earlier rules and winners pages now return page-not-found (404) errors (checked 2026-11-28). No 2027 edition is announced. When a call is open, entrants complete the Ministry form with applicant or team, contact, category, project and passport information, then meet the original-project, source-code and live-demonstration rules; no application fee is published."
+      },
+      "expect": {
+        "access": "Applications for Digital Solution 2026 closed on 1 October 2026, the date in the Ministry's rules, and the Ministry form page now returns a page-not-found (404) error (re-read 2026-10-16). Results are due during the Türkmentel 2026 exhibition and conference in Ashgabat; the Ministry's winners page lists winners for 2020–2025 and none for 2026 yet. No 2027 edition is announced. When a call is open, entrants complete the Ministry form with applicant or team, contact, category, project and passport information, then meet the original-project, source-code and live-demonstration rules; no application fee is published."
+      },
+      "evidence": {
+        "url": "https://s.telecom.tm/",
+        "checked": "2026-11-28",
+        "quote": "Eminleriň ortaça bahasy boýunça reýting"
+      },
+      "reason": "The access sentence cited the rules page and said the winners page listed no 2026 winners; both pages are gone and a results page is live."
+    }
+  ]
+}

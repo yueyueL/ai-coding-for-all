@@ -32549,24 +32549,28 @@
               "kind": "map-only",
               "id": "bentoml",
               "name": "BentoML",
-              "homepage": "https://docs.bentoml.com/en/latest/",
-              "summary": "Apache-2.0 Python framework for packaging and serving model APIs locally, in containers, on managed BentoCloud or in a customer cloud.",
-              "cost": "freemium",
+              "homepage": "https://github.com/bentoml/BentoML",
+              "summary": "Apache-2.0 Python framework for packaging and serving model APIs locally, in containers or on infrastructure you run; its hosted BentoCloud is being phased out.",
+              "cost": "free",
               "added": "2026-07-29",
               "costEvidence": {
                 "url": "https://github.com/bentoml/BentoML",
-                "checked": "2026-08-12"
+                "checked": "2026-11-28"
               },
               "links": {
-                "documentation": "https://docs.bentoml.com/en/latest/",
                 "repository": "https://github.com/bentoml/BentoML",
-                "privacy": "https://docs.bentoml.com/en/latest/reference/bentoml/cli.html"
+                "community": "https://forum.modular.com/c/bento/31"
               },
               "topics": [
                 "devops-deployment",
                 "machine-learning"
               ],
-              "lifecycle": "open",
+              "lifecycle": "check",
+              "lifecycleNote": "BentoML's documentation site and bentoml.com did not resolve on 2026-11-28; the GitHub README has the install steps. On 16 October 2026 BentoML said on its forum that it is phasing out BentoCloud and building a lightweight open-source deployment tool.",
+              "lifecycleEvidence": {
+                "url": "https://forum.modular.com/t/bentoml-oss-status/3569",
+                "checked": "2026-11-28"
+              },
               "openness": "open-source",
               "license": "Apache-2.0",
               "deployment": "hybrid",
@@ -32574,24 +32578,24 @@
               "facts": [
                 {
                   "kind": "benefit",
-                  "value": "BentoML defines model-backed API services that can run locally or in container and cloud deployments.",
-                  "url": "https://docs.bentoml.com/en/latest/build-with-bentoml/services.html",
-                  "checked": "2026-08-12"
+                  "value": "BentoML turns a model inference script into a REST API server that runs locally, then packages it as a Docker image to deploy with Docker or Kubernetes.",
+                  "url": "https://github.com/bentoml/BentoML",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "prerequisite",
-                  "value": "Users provide models, licences, hardware or cloud infrastructure and production authentication and monitoring.",
-                  "url": "https://docs.bentoml.com/en/latest/",
-                  "checked": "2026-08-12"
+                  "value": "BentoML needs Python 3.9 or later; you bring the models and the machines, containers or Kubernetes cluster that run them.",
+                  "url": "https://github.com/bentoml/BentoML",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
-                  "value": "CLI telemetry can be disabled, while inference logging and hosted data movement depend on deployment configuration.",
-                  "url": "https://docs.bentoml.com/en/latest/reference/bentoml/cli.html",
-                  "checked": "2026-08-12"
+                  "value": "The framework sends anonymous usage data about BentoML's internal API calls by default; the --do-not-track option or BENTOML_DO_NOT_TRACK=True turns it off.",
+                  "url": "https://github.com/bentoml/BentoML",
+                  "checked": "2026-11-28"
                 }
               ],
-              "linksChecked": "2026-08-12",
+              "linksChecked": "2026-11-28",
               "track": "serving-engines"
             },
             {
@@ -33775,7 +33779,7 @@
               "kind": "map-only",
               "id": "foundry-local",
               "name": "Foundry Local",
-              "homepage": "https://github.com/microsoft/Foundry-Local",
+              "homepage": "https://www.foundrylocal.ai/",
               "summary": "Microsoft runtime and SDKs for downloading and running supported AI models on-device through a local service and OpenAI-compatible endpoint.",
               "cost": "free",
               "added": "2026-09-16",
@@ -33783,15 +33787,21 @@
                 "url": "https://github.com/microsoft/Foundry-Local",
                 "checked": "2026-09-16"
               },
-              "lifecycle": "open",
+              "lifecycle": "check",
+              "lifecycleNote": "Microsoft's GitHub repository for Foundry Local returned 404 on 2026-11-28, and the official site's GitHub, samples and releases links lead there. The SDK is still offered through pip install foundry-local-sdk, with documentation on Microsoft Learn.",
+              "lifecycleEvidence": {
+                "url": "https://www.foundrylocal.ai/",
+                "checked": "2026-11-28"
+              },
               "openness": "open-source",
               "license": "MIT",
               "deployment": "local",
               "inferenceLocation": "on-device",
               "links": {
-                "repository": "https://github.com/microsoft/Foundry-Local"
+                "repository": "https://github.com/microsoft/Foundry-Local",
+                "documentation": "https://learn.microsoft.com/en-us/azure/foundry-local/"
               },
-              "linksChecked": "2026-09-16",
+              "linksChecked": "2026-11-28",
               "topics": [
                 "llm-foundations",
                 "devops-deployment",
@@ -33800,9 +33810,9 @@
               "facts": [
                 {
                   "kind": "prerequisite",
-                  "value": "Model availability and acceleration depend on the supported operating system, hardware backend and the licence attached to each downloaded model.",
-                  "url": "https://github.com/microsoft/Foundry-Local",
-                  "checked": "2026-09-16"
+                  "value": "Foundry Local runs on Windows, macOS on Apple silicon and Linux; it uses a GPU or NPU when one is available and falls back to CPU, and each downloaded model comes with its own license terms.",
+                  "url": "https://learn.microsoft.com/en-us/azure/foundry-local/what-is-foundry-local",
+                  "checked": "2026-11-28"
                 }
               ],
               "track": "local-model-runners",
@@ -74964,10 +74974,10 @@
                   "checked": "2026-10-22"
                 }
               ],
-              "lifecycleNote": "The last listed edition ran 10 January to 10 February 2026; on 22 October 2026 no later edition was listed.",
+              "lifecycleNote": "The course page returned 404 on 2026-11-28, and the Institute of Computing's list of extension courses no longer includes it. The last listed edition ran 10 January to 10 February 2026.",
               "lifecycleEvidence": {
-                "url": "https://ic.unicamp.br/extensao/cursos/desenvolvimento-de-software-apoiado-por-ia-generativa/",
-                "checked": "2026-10-22"
+                "url": "https://ic.unicamp.br/extensao/cursos/",
+                "checked": "2026-11-28"
               }
             },
             {
@@ -90883,10 +90893,10 @@
               "deployment": "hosted",
               "inferenceLocation": "vendor-cloud",
               "lifecycle": "check",
-              "lifecycleNote": "AI Foundations is public; Enterprise Foundations redirects to enterprise login. Intro to Replit and Advanced Vibes remain marked coming soon.",
+              "lifecycleNote": "learn.replit.com and its lesson pages returned 404 on 2026-11-28, and replit.com/learn redirects there.",
               "lifecycleEvidence": {
                 "url": "https://learn.replit.com/",
-                "checked": "2026-10-28"
+                "checked": "2026-11-28"
               },
               "links": {
                 "documentation": "https://learn.replit.com/docs/ai-foundations/lesson-1",
@@ -90904,9 +90914,6 @@
               "skills": [
                 "prompting-and-context",
                 "evaluating-ai-outputs"
-              ],
-              "about": [
-                "replit"
               ],
               "facts": [
                 {
@@ -109294,7 +109301,7 @@
               "kind": "map-only",
               "id": "lmu-dl4nlp-deep-learning-for-nlp",
               "name": "Deep Learning for Natural Language Processing (DL4NLP), LMU Munich",
-              "homepage": "https://slds-lmu.github.io/dl4nlp/",
+              "homepage": "https://tdslt-lmu.github.io/dl4nlp/",
               "summary": "LMU Munich course site covering transformers, BERT, GPT, LLM training, post-training, reasoning and evaluation across 22 chapters.",
               "cost": "free",
               "added": "2026-08-15",
@@ -109308,9 +109315,9 @@
                 "map-only:lmu-munich-introduction-to-machine-learning"
               ],
               "links": {
-                "repository": "https://github.com/slds-lmu/lecture_dl4nlp"
+                "repository": "https://github.com/tdslt-lmu/lecture_dl4nlp"
               },
-              "linksChecked": "2026-08-15",
+              "linksChecked": "2026-11-28",
               "topics": [
                 "llm-foundations",
                 "machine-learning",
@@ -109321,27 +109328,27 @@
               "facts": [
                 {
                   "kind": "eligibility",
-                  "value": "The site calls these two open and free introductory courses on deep learning for NLP, stating a goal of enabling graduate-level students to follow and critically reflect on ongoing research in the field.",
-                  "url": "https://slds-lmu.github.io/dl4nlp/",
-                  "checked": "2026-08-15"
+                  "value": "The site offers two open and free introductory courses on deep learning for NLP, aiming to help graduate-level students follow ongoing research in the field and reflect on it critically.",
+                  "url": "https://tdslt-lmu.github.io/dl4nlp/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
-                  "value": "Twenty-two chapters are split across DL4NLP 1 (00-10: deep learning basics, transformer, BERT, GPT, decoding, LLMs, RLHF, training) and DL4NLP 2 (11-21: tokenization, inference, pre-training, fine-tuning, post-training, reasoning, evaluation, alignment).",
-                  "url": "https://slds-lmu.github.io/dl4nlp/",
-                  "checked": "2026-08-15"
+                  "value": "Twenty-two chapters: DL4NLP 1 (00-10: ML and deep-learning basics, transformer, BERT, GPT, decoding, LLMs, RLHF, training) and DL4NLP 2 (11-21: tokenization, inference, pre-training, fine-tuning, post-training, reasoning and agents, evaluation, interpretability, alignment).",
+                  "url": "https://tdslt-lmu.github.io/dl4nlp/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
-                  "value": "Chapter pages and their slide PDFs open without an account. The site says the course can be taken as a graduate-level Master's course at LMU Munich and the University of Vienna and points to each university's Moodle for details; Moodle is not public.",
-                  "url": "https://slds-lmu.github.io/dl4nlp/",
-                  "checked": "2026-08-15"
+                  "value": "Chapter pages and their slide PDFs open without an account. The course can be taken as a graduate-level Master's course at LMU Munich and the University of Vienna, with details on each university's Moodle, which is not public.",
+                  "url": "https://tdslt-lmu.github.io/dl4nlp/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "benefit",
-                  "value": "Slides are developed in a public GitHub repository licensed CC BY 4.0. The exercises page lists ten exercise chapters as plain text, without download links, so only the slide material is retrievable from the site today.",
-                  "url": "https://slds-lmu.github.io/dl4nlp/exercises/",
-                  "checked": "2026-08-15"
+                  "value": "The exercises page links five DL4NLP 1 exercise notebooks on GitHub, from an RNN and a Transformer built from scratch to fine-tuning BERT and T5 and prompting Qwen3; DL4NLP 2 exercises are still to be added.",
+                  "url": "https://tdslt-lmu.github.io/dl4nlp/exercises/",
+                  "checked": "2026-11-28"
                 }
               ],
               "track": "lectures-and-assignments",
@@ -110064,6 +110071,12 @@
               "costEvidence": {
                 "url": "https://web.eecs.umich.edu/~justincj/teaching/eecs498/WI2022/",
                 "checked": "2026-08-14"
+              },
+              "lifecycle": "check",
+              "lifecycleNote": "This Winter 2022 course archive on web.eecs.umich.edu, including its schedule, syllabus and slide PDFs, returned 404 on 2026-11-28.",
+              "lifecycleEvidence": {
+                "url": "https://web.eecs.umich.edu/~justincj/teaching/eecs498/WI2022/",
+                "checked": "2026-11-28"
               },
               "links": {
                 "documentation": "https://web.eecs.umich.edu/~justincj/teaching/eecs498/WI2022/syllabus.html"
@@ -112282,7 +112295,7 @@
               "kind": "map-only",
               "id": "nus-cs6101-large-language-models-2310",
               "name": "NUS CS6101 Large Language Models",
-              "homepage": "https://www.comp.nus.edu.sg/~kanmy/wing/event/cs6101-llm/",
+              "homepage": "https://wing.comp.nus.edu.sg/event/cs6101-llm/",
               "summary": "NUS WING CS6101 AY2023/24 lab on large language models, with a public YouTube lecture playlist and slide links.",
               "cost": "free",
               "added": "2026-08-14",
@@ -112312,27 +112325,27 @@
                 },
                 {
                   "kind": "eligibility",
-                  "value": "Described as a public course: class participants nominate themselves, present materials and lead discussion. Event page lists NUS SR2/SR3 and online.",
-                  "url": "https://www.comp.nus.edu.sg/~kanmy/wing/event/cs6101-llm/",
-                  "checked": "2026-10-22"
+                  "value": "WING ran it as a public course: class participants nominated themselves, presented the materials and led the discussion. The event page lists NUS SR2/SR3 and online.",
+                  "url": "https://wing.comp.nus.edu.sg/event/cs6101-llm/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
-                  "value": "The event page lists 14 Friday reading sessions, 16:00–18:00, plus project consultation on alternate Thursdays, 13:00–15:00.",
-                  "url": "https://www.comp.nus.edu.sg/~kanmy/wing/event/cs6101-llm/",
-                  "checked": "2026-10-22"
+                  "value": "The event page lists 14 Friday reading sessions, 16:00-18:00, plus project consultations on alternate Thursdays, 13:00-15:00, building on LLM course materials from Stanford, Princeton and ETH.",
+                  "url": "https://wing.comp.nus.edu.sg/event/cs6101-llm/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "deadline",
-                  "value": "AY2023/24 Semester I historical offering. The event page dates it 6 August 2023; treat the slides and videos as a past edition.",
-                  "url": "https://www.comp.nus.edu.sg/~kanmy/wing/event/cs6101-llm/",
-                  "checked": "2026-11-11"
+                  "value": "AY2023/24 Semester I offering, dated 6 August 2023 on the event page; the slides and videos are from that past edition.",
+                  "url": "https://wing.comp.nus.edu.sg/event/cs6101-llm/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "region",
-                  "value": "English. Meetings listed at NUS SR2/SR3, 13 Computing Drive, Singapore 117417, and online. Recorded lectures are on YouTube.",
-                  "url": "https://www.comp.nus.edu.sg/~kanmy/wing/event/cs6101-llm/",
-                  "checked": "2026-10-22"
+                  "value": "English. The event page lists meetings at NUS SR2/SR3, 13 Computing Drive, Singapore 117417, and online; recorded lectures are on YouTube.",
+                  "url": "https://wing.comp.nus.edu.sg/event/cs6101-llm/",
+                  "checked": "2026-11-28"
                 }
               ],
               "track": "lectures-and-assignments",
@@ -112342,7 +112355,7 @@
               "kind": "map-only",
               "id": "nus-cs6101-retrieval-augmented-generation-t2510",
               "name": "NUS CS6101 Retrieval Augmented Generation",
-              "homepage": "https://www.comp.nus.edu.sg/~kanmy/wing/event/cs6101-rag/",
+              "homepage": "https://wing.comp.nus.edu.sg/event/cs6101-rag/",
               "summary": "NUS WING CS6101 AY2025/26 lab on retrieval-augmented generation, with public lecture slides and YouTube videos.",
               "cost": "free",
               "added": "2026-08-14",
@@ -112372,27 +112385,27 @@
                 },
                 {
                   "kind": "eligibility",
-                  "value": "Described as a public course run as a group seminar: participants nominate themselves, present the materials and lead the discussion. The recorded sessions are public on YouTube.",
-                  "url": "https://www.comp.nus.edu.sg/~kanmy/wing/event/cs6101-rag/",
-                  "checked": "2026-11-11"
+                  "value": "WING runs it as a public course in a group-seminar format: participants nominate themselves, present the materials and lead the discussion, and the recorded sessions are public on YouTube.",
+                  "url": "https://wing.comp.nus.edu.sg/event/cs6101-rag/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
-                  "value": "A Semester I group seminar on retrieval-augmented generation, with participants presenting each session; the event page links the YouTube playlist of recorded sessions.",
-                  "url": "https://www.comp.nus.edu.sg/~kanmy/wing/event/cs6101-rag/",
-                  "checked": "2026-11-11"
+                  "value": "A Semester I group seminar on retrieval-augmented generation in which participants present each session; the event page links the slides and the YouTube playlist of recorded sessions.",
+                  "url": "https://wing.comp.nus.edu.sg/event/cs6101-rag/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "deadline",
-                  "value": "AY2025/26 Semester I offering; the event page dates it 7 August 2025. Treat the posted slides and videos as a past edition.",
-                  "url": "https://www.comp.nus.edu.sg/~kanmy/wing/event/cs6101-rag/",
-                  "checked": "2026-11-11"
+                  "value": "AY2025/26 Semester I offering, dated 7 August 2025 on the event page; the posted slides and videos are from that past edition.",
+                  "url": "https://wing.comp.nus.edu.sg/event/cs6101-rag/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "region",
-                  "value": "English. The event page lists the location as online, with recordings on YouTube. Joint with Haitao Yu (University of Tsukuba).",
-                  "url": "https://www.comp.nus.edu.sg/~kanmy/wing/event/cs6101-rag/",
-                  "checked": "2026-11-11"
+                  "value": "English. The event page lists the location as online, with recordings on YouTube; the course is a joint venture with Prof. Haitao Yu of the University of Tsukuba.",
+                  "url": "https://wing.comp.nus.edu.sg/event/cs6101-rag/",
+                  "checked": "2026-11-28"
                 }
               ],
               "track": "lectures-only",
@@ -186778,7 +186791,12 @@
                 "url": "https://farasa.qcri.org/",
                 "checked": "2026-08-31"
               },
-              "lifecycle": "open",
+              "lifecycle": "check",
+              "lifecycleNote": "farasa.qcri.org, the site for registering and getting an API key, had no address record on 2026-11-28, and farasa-api.qcri.org, the API host in QCRI's code samples, does not resolve. QCRI's research page says Farasa has been commercialized.",
+              "lifecycleEvidence": {
+                "url": "https://www.hbku.edu.qa/en/qcri/research-area/arabic-language-technologies",
+                "checked": "2026-11-28"
+              },
               "topics": [
                 "machine-learning"
               ],
@@ -203657,7 +203675,7 @@
               "kind": "map-only",
               "id": "baseten-ai-startup-program",
               "name": "Baseten AI Startup Program",
-              "homepage": "https://www.baseten.co/startup-program/",
+              "homepage": "https://www.baseten.co/talk-to-us/startup-program/",
               "summary": "Application-based credits and support for early-stage startups whose core products use AI, covering Baseten inference, training and model APIs.",
               "cost": "free",
               "added": "2026-08-15",
@@ -203677,32 +203695,32 @@
                 "devops-deployment"
               ],
               "access": {
-                "region": "No country eligibility list is published.",
+                "region": "The program page publishes no country eligibility list.",
                 "account": "application",
                 "audience": [
                   "startups"
                 ],
-                "url": "https://www.baseten.co/startup-program/",
-                "checked": "2026-08-15"
+                "url": "https://www.baseten.co/talk-to-us/startup-program/",
+                "checked": "2026-11-28"
               },
               "facts": [
                 {
                   "kind": "eligibility",
-                  "value": "Be an AI-first, venture-funded startup at Seed through Series A, founded less than five years ago, and never previously awarded Baseten credits.",
-                  "url": "https://www.baseten.co/startup-program/",
-                  "checked": "2026-08-15"
+                  "value": "Startups deploying open-source, fine-tuned or custom models can apply; the program page lists no funding-stage, company-age or prior-credit criteria.",
+                  "url": "https://www.baseten.co/talk-to-us/startup-program/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "application",
-                  "value": "Submit the program application for discretionary review by Baseten.",
-                  "url": "https://www.baseten.co/startup-program/",
-                  "checked": "2026-08-15"
+                  "value": "Apply through the form on the Baseten for Startups page.",
+                  "url": "https://www.baseten.co/talk-to-us/startup-program/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "benefit",
-                  "value": "Accepted startups can receive up to $25,000 for Dedicated Inference or Training and up to $2,500 for Model APIs, plus support and member events.",
-                  "url": "https://www.baseten.co/startup-program/",
-                  "checked": "2026-08-15"
+                  "value": "Accepted startups get direct access to Baseten's platform and free credits: up to $25,000 for Dedicated Deployments or Training and up to $2,500 for Model APIs.",
+                  "url": "https://www.baseten.co/talk-to-us/startup-program/",
+                  "checked": "2026-11-28"
                 },
                 {
                   "kind": "commitment",
@@ -215070,8 +215088,12 @@
                 "url": "https://tsls.com.fj/micro-qualification-competency-based-training-grant-scheme/",
                 "checked": "2026-08-27"
               },
-              "lifecycle": "open",
-              "lifecycleNote": "Standing government grant scheme; individual course availability and award rounds depend on the program listed on apply.tsls.com.fj.",
+              "lifecycle": "check",
+              "lifecycleNote": "The scheme's page on tsls.com.fj returned 'Page not found' (404) on 2026-11-28, and the Grants menu on TSLS's site now lists only the Apprenticeship Scheme.",
+              "lifecycleEvidence": {
+                "url": "https://tsls.com.fj/micro-qualification-competency-based-training-grant-scheme/",
+                "checked": "2026-11-28"
+              },
               "links": {
                 "documentation": "https://tsls.com.fj/know-how-to-apply/"
               },
@@ -215467,10 +215489,10 @@
                 "checked": "2026-08-27"
               },
               "lifecycle": "check",
-              "lifecycleNote": "The notification is dated 22/07/2024 and describes two-month training beginning that August and October. No later call has been posted, so treat the programme as real and the current intake as unconfirmed.",
+              "lifecycleNote": "The 22 July 2024 call, for training that began that August and October, is the last one found. The Office for Community Affairs platform that posted it, zck-kpz-platform.rks-gov.net, did not resolve on 2026-11-28.",
               "lifecycleEvidence": {
                 "url": "https://zck-kpz-platform.rks-gov.net/en/notification-free-training-for-acquiring-it-skills/",
-                "checked": "2026-09-10"
+                "checked": "2026-11-28"
               },
               "topics": [
                 "programming-foundations",
@@ -222853,10 +222875,10 @@
                 "checked": "2026-08-19"
               },
               "lifecycle": "check",
-              "lifecycleNote": "The organisation and DeafLearn LMS pages describe standing training. The latest named bootcamp is Power BI Cohort 12, last updated 30 September 2025, with a Register form still linked. Confirm the next cohort before treating that form as the current intake.",
+              "lifecycleNote": "deafintech.org, the site for the organization's trainings, its Power BI cohorts and the DeafLearn LMS, did not resolve on 2026-11-28, so no current intake can be confirmed.",
               "lifecycleEvidence": {
-                "url": "https://deafintech.org/cohort-12/",
-                "checked": "2026-08-19"
+                "url": "https://deafintech.org/",
+                "checked": "2026-11-28"
               },
               "topics": [
                 "coding-with-a-disability",
@@ -236771,10 +236793,10 @@
                 "checked": "2026-08-13"
               },
               "lifecycle": "check",
-              "lifecycleNote": "Re-checked 2026-08-31: the fellowship page still shows Deadline to Apply: Rolling till August 30th, 2026, which has now passed, and announces no next cohort.",
+              "lifecycleNote": "The 2026 fellowship page returned 404 on 2026-11-28. Its rolling deadline of 30 August 2026 has passed, and Code for Nepal's homepage links no newer fellowship.",
               "lifecycleEvidence": {
                 "url": "https://codefornepal.org/fellowship2026/",
-                "checked": "2026-08-31"
+                "checked": "2026-11-28"
               },
               "access": {
                 "region": "Open to Nepalis inside or outside Nepal; nationality, not residence, controls eligibility, and no other nationality is listed.",
@@ -242339,10 +242361,6 @@
             {
               "kind": "hub",
               "permalink": "/docs/opportunities/competitions-hackathons/turkmenistan-digital-solution-2026",
-              "links": {
-                "documentation": "https://mincom.gov.tm/ru/duzgunnama/"
-              },
-              "linksChecked": "2026-10-16",
               "topics": [
                 "machine-learning",
                 "programming-foundations",
@@ -247992,6 +248010,12 @@
               "costEvidence": {
                 "url": "https://abilitysummit.event.microsoft.com/faq",
                 "checked": "2026-08-27"
+              },
+              "lifecycle": "check",
+              "lifecycleNote": "The summit's site, abilitysummit.event.microsoft.com, did not resolve on 2026-11-28, and Microsoft's own aka.ms/AbilitySummit link still points to it.",
+              "lifecycleEvidence": {
+                "url": "https://abilitysummit.event.microsoft.com/",
+                "checked": "2026-11-28"
               },
               "topics": [
                 "building-accessible-software"

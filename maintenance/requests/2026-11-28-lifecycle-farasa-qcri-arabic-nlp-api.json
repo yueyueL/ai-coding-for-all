@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-farasa-qcri-arabic-nlp-api",
+  "title": "Farasa: the registration and API hosts no longer resolve",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. farasa.qcri.org (the homepage, cost source, access source and both fact sources) has no address record: QCRI's authoritative Azure DNS answers NOERROR with no A record, and 1.1.1.1 and 8.8.8.8 agree. QCRI's ALT group still has an older Farasa page, https://alt.qcri.org/farasa/ (200, \"Copyright © 2020\"), which says \"Farasa toolkit is available as a RESTful API\", but every code sample there calls farasa-api.qcri.org, which is NXDOMAIN, and its how-to page sends registration to qatsdemo.cloudapp.net, which resolves to 0.0.0.0. QCRI's Arabic Language Technologies page on hbku.edu.qa (www.qcri.org redirects to hbku.edu.qa/en/qcri) says Farasa \"has been commercialized\". That is not a statement that the free research API ended, so the row is not retired: the lifecycle moves from open to check with a dated note. For a person: whether to point the homepage at alt.qcri.org/farasa/ (a live official page whose API samples no longer work), or to remove the row, is the owner's call.",
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "farasa-qcri-arabic-nlp-api",
+      "to": "check",
+      "note": "farasa.qcri.org, the site for registering and getting an API key, had no address record on 2026-11-28, and farasa-api.qcri.org, the API host in QCRI's code samples, does not resolve. QCRI's research page says Farasa has been commercialized.",
+      "expect": {
+        "lifecycle": "open"
+      },
+      "evidence": {
+        "url": "https://www.hbku.edu.qa/en/qcri/research-area/arabic-language-technologies",
+        "checked": "2026-11-28",
+        "quote": "the following technologies have been commercialized: TweetMogaz (Tweet analysis platform), Farasa (the Arabic NLP toolkit) and QATS"
+      }
+    }
+  ]
+}
