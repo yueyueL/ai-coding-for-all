@@ -15,8 +15,10 @@
 //   - unique ids, and unique urls (case, "www." and a trailing slash aside);
 //   - every date real, and no later than tomorrow (one day of slack: a page
 //     read today in Asia is "tomorrow" to a UTC runner);
-//   - an X account's url is https://x.com/<handle>, and the page that
-//     verifies it is not on X;
+//   - an X account's url is https://x.com/<handle>, its access is "x", and
+//     the page that verifies it (required for an official account) is not
+//     on X; no feed is on X;
+//   - probation is the probationSince date, never a "Probation since" note;
 //   - every `record` and `informs` id names a live row in
 //     data/landscape-source/ (a `record` may be person:<id>, a person in
 //     data/people.json); a removed id names its successor when it has one;
@@ -237,12 +239,24 @@ export function validateSources({doc, schema, catalogue, today}) {
       if (urls.has(key)) say(index, `has the url of ${label(urls.get(key))} (${source.url})`);
       else urls.set(key, index);
     }
-    const checked = dateProblem(source.checked, today);
-    if (checked) say(index, `checked ${checked}`);
+    for (const field of ['checked', 'probationSince', 'lastPost', 'lastUseful']) {
+      const problem = dateProblem(source[field], today);
+      if (problem) say(index, `${field} ${problem}`);
+    }
+    // One place says a source is on trial: the field, which the monthly
+    // upkeep can sort by. The old "Probation since" note would say it twice.
+    if (typeof source.notes === 'string' && /probation since/i.test(source.notes)) {
+      say(index, 'says "Probation since" in notes: put the date in probationSince instead');
+    }
     if (source.kind === 'x-account') {
       if (typeof source.url === 'string' && !/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(source.url)) say(index, `an X account's url is https://x.com/<handle>, not ${source.url}`);
       if (typeof source.verifiedFrom === 'string' && onX(source.verifiedFrom)) say(index, `verifiedFrom must be an official page off X that links the handle, not ${source.verifiedFrom}`);
+      // Only an agent with X access reads x.com; one without it must know to skip.
+      if (source.access !== 'x') say(index, `an X account's access is "x" (only an agent with X access can read it), not ${JSON.stringify(source.access ?? 'open')}`);
     }
+    // A feed is a way to read a source without a login: never a page on X,
+    // and never a service that gets round a login wall.
+    if (typeof source.feed === 'string' && onX(source.feed)) say(index, `feed must not be on X (${source.feed}): an X account has no open feed`);
     // An id the schema already refuses (its pattern) is not looked up again.
     const record = RECORD_ID.test(String(source.record)) ? idProblem(source.record, catalogue, {person: true}) : null;
     if (record) say(index, `record ${record}`);
@@ -257,6 +271,8 @@ export function validateSources({doc, schema, catalogue, today}) {
   const summary = {
     sources: sources.length,
     priority: [1, 2, 3].map((priority) => count((source) => source?.priority === priority)),
+    discovery: count((source) => source?.role === 'discovery'),
+    probation: count((source) => typeof source?.probationSince === 'string'),
     withRecord: count((source) => typeof source?.record === 'string'),
     notEnglish: count((source) => Array.isArray(source?.language) && !source.language.includes('en')),
   };
@@ -301,7 +317,7 @@ function main(args) {
     process.exitCode = 1;
     return;
   }
-  console.log(`validate-sources: ${summary.sources} sources valid (priority 1/2/3: ${summary.priority.join('/')}; ${summary.withRecord} with a record; ${summary.notEnglish} not in English)`);
+  console.log(`validate-sources: ${summary.sources} sources valid (priority 1/2/3: ${summary.priority.join('/')}; ${summary.discovery} for discovery, ${summary.probation} on probation; ${summary.withRecord} with a record; ${summary.notEnglish} not in English)`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));

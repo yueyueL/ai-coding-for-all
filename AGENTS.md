@@ -23,7 +23,7 @@ AI Coding for All (<https://yueyuel.github.io/ai-coding-for-all/>) is a static D
 | Fix a bug, a broken page or a failing check | a code change with a test | [`fix`](maintenance/playbooks/fix.md) |
 | Review someone's pull request | read, re-run, report | [`review`](maintenance/playbooks/review.md) |
 | Run the daily maintenance unattended | coordinator, maintainer, reviewer, reporter | [`daily-routine`](maintenance/playbooks/daily-routine.md) |
-| Watch for changes; add or retire a source | leads, verified on the provider's page | [`monitor`](maintenance/playbooks/monitor.md) |
+| Find new tools, offers and courses early; evaluate, add or retire a monitoring source | leads from people, forums and lists, verified on the provider's page | [`monitor`](maintenance/playbooks/monitor.md) |
 
 ## Changing content: always through a change request
 

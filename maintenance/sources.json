@@ -1,5 +1,5 @@
 {
-  "$comment": "Where changes first show up: tools, releases, courses, prices, deadlines and opportunities. A source is never evidence: quote the provider's own page in a change request. maintenance/playbooks/monitor.md says how to use and change this list; maintenance/sources.schema.json is its shape; npm run validate:sources checks it.",
+  "$comment": "Where new things and changes first show up: tools and repositories, free plans and student offers, API credits, early access, courses, prices, deadlines and opportunities. Internal research intelligence for maintenance agents, never shown on the site. Discovery value (role, priority) is separate from authority (trust): a person can be a priority 1 discovery source. A source is never evidence: quote the provider's own page in a change request. maintenance/playbooks/monitor.md says how to use, evaluate and change this list; maintenance/sources.schema.json is its shape; npm run validate:sources checks it; npm run sources:activity finds quiet and dead sources.",
   "version": 1,
   "updated": "2026-11-28",
   "sources": [
@@ -15,8 +15,10 @@
         "research"
       ],
       "use": "Model launches, pricing and policy changes, and programme announcements (education, fellowships, startup credits); confirm each on anthropic.com/news before citing.",
-      "priority": 1,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -41,8 +43,10 @@
         "learning"
       ],
       "use": "Claude app, Claude Code and plan or usage-limit changes as they ship; confirm on the Claude Code changelog or the Claude release notes.",
+      "role": "discovery",
       "priority": 1,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -66,8 +70,10 @@
         "research"
       ],
       "use": "ChatGPT and model launches, plan changes and programmes such as education offers and grants; confirm on openai.com or the ChatGPT & Codex changelog.",
-      "priority": 1,
+      "role": "discovery",
+      "priority": 2,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -91,8 +97,10 @@
         "learning"
       ],
       "use": "Codex releases, API model availability and pricing, and developer events or build sessions; confirm on the ChatGPT & Codex changelog or the API changelog.",
+      "role": "discovery",
       "priority": 1,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -114,8 +122,10 @@
         "research"
       ],
       "use": "Gemini and Gemma model launches and research results; confirm availability and limits on the Gemini API release notes.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -139,8 +149,10 @@
         "opportunities"
       ],
       "use": "Gemini API, Gemini CLI, Google AI Studio and Jules changes, free-tier adjustments and developer competitions; confirm on the Gemini API release notes or the tool's own changelog.",
-      "priority": 1,
+      "role": "discovery",
+      "priority": 2,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -165,8 +177,10 @@
         "community"
       ],
       "use": "Copilot plan, model and agent changes, and GitHub Education or Universe announcements; confirm on the GitHub Changelog.",
-      "priority": 1,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -184,8 +198,10 @@
         "tools"
       ],
       "use": "Agent mode, MCP and Copilot features as VS Code ships them; confirm on the VS Code release notes.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -204,8 +220,10 @@
         "opportunities"
       ],
       "use": "Cursor releases, pricing and plan changes and student offers; confirm on cursor.com/changelog, the pricing page or cursor.com/students.",
-      "priority": 1,
+      "role": "discovery",
+      "priority": 2,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -223,8 +241,10 @@
         "tools"
       ],
       "use": "Devin and Devin Desktop (formerly Windsurf) launches, plan changes and free offers; confirm on the docs.devin.ai release notes.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -247,8 +267,10 @@
         "community"
       ],
       "use": "New open models, free courses on Hugging Face Learn, and community events or sprints; confirm on the model card, course page or blog post.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -271,8 +293,10 @@
         "opportunities"
       ],
       "use": "Model releases (including the Codestral and Devstral coding models), Mistral's coding tools and free API tier changes; confirm on the docs.mistral.ai release notes.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -294,8 +318,10 @@
         "models"
       ],
       "use": "Model releases, model retirements and API price changes; confirm on the DeepSeek API documentation news page.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -318,8 +344,10 @@
         "tools"
       ],
       "use": "Qwen model and Qwen Code releases; confirm on qwen.ai/research or the QwenLM GitHub releases.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -342,8 +370,10 @@
         "tools"
       ],
       "use": "Kimi model releases, coding-agent features and API pricing changes; confirm on the Kimi platform documentation (platform.kimi.ai).",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -366,8 +396,10 @@
         "opportunities"
       ],
       "use": "GLM model releases and changes to Z.ai's coding plan and free models; confirm on the Z.ai release notes.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -391,8 +423,10 @@
         "tools"
       ],
       "use": "Grok model and Grok Build releases and API pricing; confirm on the docs.x.ai release notes, because x.ai answers plain fetchers with 403.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -415,8 +449,10 @@
         "opportunities"
       ],
       "use": "New models on the gateway and time-limited free model variants; confirm on openrouter.ai/models before recording any free offer.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -434,8 +470,10 @@
         "learning"
       ],
       "use": "New short courses, often made with tool vendors, on coding agents, MCP and evals; confirm cost and access on the course page.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -455,8 +493,10 @@
         "learning"
       ],
       "use": "Same-day notes on new model and coding-agent releases with links to the official posts; use as a lead and cite the linked provider page.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "person",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -475,8 +515,10 @@
         "models"
       ],
       "use": "New educational releases (videos, repositories, courses) and framing of AI-assisted coding practice; cite the linked repository or page, not the post.",
+      "role": "discovery",
       "priority": 3,
       "trust": "person",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -484,27 +526,6 @@
       "verifiedFrom": "https://karpathy.ai/",
       "checked": "2026-11-28",
       "record": "person:andrej-karpathy"
-    },
-    {
-      "id": "x-swyx",
-      "name": "swyx (@swyx)",
-      "url": "https://x.com/swyx",
-      "kind": "x-account",
-      "covers": [
-        "tools",
-        "community",
-        "learning"
-      ],
-      "use": "AI engineering tool launches, AI Engineer conference talks and Latent Space episodes; treat every item as a lead to confirm on the maker's page.",
-      "priority": 3,
-      "trust": "person",
-      "language": [
-        "en"
-      ],
-      "region": "global",
-      "verifiedFrom": "https://www.swyx.io/",
-      "checked": "2026-11-28",
-      "record": "person:shawn-wang-swyx"
     },
     {
       "id": "x-hamelhusain",
@@ -516,8 +537,11 @@
         "tools"
       ],
       "use": "Evals techniques, free talks and course announcements on testing AI applications; confirm cost and dates on the course page.",
+      "role": "discovery",
       "priority": 3,
       "trust": "person",
+      "access": "x",
+      "feed": "https://hamel.dev/index.xml",
       "language": [
         "en"
       ],
@@ -536,8 +560,11 @@
         "tools"
       ],
       "use": "Practical write-ups and free essays or books on AI-assisted engineering workflows, and new Google developer tools; cite the linked article.",
+      "role": "discovery",
       "priority": 3,
       "trust": "person",
+      "access": "x",
+      "feed": "https://addyo.substack.com/feed",
       "language": [
         "en"
       ],
@@ -556,8 +583,10 @@
         "models"
       ],
       "use": "Trending papers, new open models and demos as they reach Hugging Face; cite the paper or the model card.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "person",
+      "access": "x",
       "language": [
         "en"
       ],
@@ -576,8 +605,11 @@
         "tools"
       ],
       "use": "Chinese translations of and commentary on AI coding guides, prompts and tool releases; leads for Chinese learning material, cited from the original source.",
+      "role": "discovery",
       "priority": 3,
       "trust": "person",
+      "access": "x",
+      "feed": "https://baoyu.io/feed.xml",
       "language": [
         "zh"
       ],
@@ -599,6 +631,7 @@
         "tools"
       ],
       "use": "Every CLI release: new features, model defaults, deprecations and install-method changes.",
+      "role": "discovery",
       "priority": 1,
       "trust": "official",
       "language": [
@@ -619,7 +652,8 @@
         "tools"
       ],
       "use": "Codex CLI releases: new features, model defaults and install-method changes.",
-      "priority": 1,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -638,6 +672,7 @@
         "tools"
       ],
       "use": "Gemini CLI stable, preview and nightly releases; read stable releases for feature and quota changes.",
+      "role": "discovery",
       "priority": 1,
       "trust": "official",
       "language": [
@@ -657,6 +692,7 @@
         "tools"
       ],
       "use": "Copilot CLI releases: new agent features, supported models and plan requirements.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -676,6 +712,7 @@
         "tools"
       ],
       "use": "Cline extension, CLI and SDK releases and changes to supported providers.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -695,6 +732,7 @@
         "tools"
       ],
       "use": "OpenCode releases: new features and provider or model changes.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -715,7 +753,8 @@
         "tools"
       ],
       "use": "OpenHands agent, CLI and SDK releases.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -734,7 +773,8 @@
         "tools"
       ],
       "use": "goose agent releases: new extensions and provider support.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -755,7 +795,8 @@
         "models"
       ],
       "use": "New model support and runtime features for running models locally; also shows which open models are newly runnable.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -774,6 +815,7 @@
         "tools"
       ],
       "use": "Kilo Code extension and CLI releases and provider or model changes.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -794,6 +836,7 @@
         "learning"
       ],
       "use": "New official repositories (SDKs, agent skills, cookbooks, courses) and archived ones; sort by last updated.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -814,6 +857,7 @@
         "learning"
       ],
       "use": "New official repositories (agents SDKs, Codex plugins, cookbooks) and archived ones; sort by last updated.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -834,6 +878,7 @@
         "learning"
       ],
       "use": "New official repositories (CLI extensions, cookbooks, SDKs) and archived ones; sort by last updated.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -857,6 +902,7 @@
         "learning"
       ],
       "use": "Official, community-contributed Copilot agents, instructions and skills; leads for guides, not catalogue rows by themselves.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -877,6 +923,7 @@
         "learning"
       ],
       "use": "Newly listed Claude Code tools, plugins, skills and guides; verify each on its own repository or page before adding.",
+      "role": "discovery",
       "priority": 2,
       "trust": "community",
       "language": [
@@ -895,6 +942,7 @@
         "tools"
       ],
       "use": "Newly listed MCP servers by category; prefer servers published by the service's own organisation.",
+      "role": "discovery",
       "priority": 3,
       "trust": "community",
       "language": [
@@ -914,6 +962,7 @@
         "models"
       ],
       "use": "Free model API tiers and their limits; every free tier must be confirmed on the provider's own pricing or rate-limit page.",
+      "role": "discovery",
       "priority": 2,
       "trust": "community",
       "language": [
@@ -932,8 +981,10 @@
         "tools"
       ],
       "use": "Fast-rising open-source agents and developer tools (daily and weekly views); judge maturity from docs and releases, never from stars.",
+      "role": "discovery",
       "priority": 2,
       "trust": "aggregator",
+      "feed": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
       "language": [
         "en"
       ],
@@ -951,6 +1002,7 @@
         "tools"
       ],
       "use": "Newly published MCP servers with their publisher namespace; a server from the service's own namespace is the strongest candidate.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -970,7 +1022,8 @@
         "tools"
       ],
       "use": "Version-by-version Claude Code changes: features, model defaults, plan requirements and deprecations.",
-      "priority": 1,
+      "role": "confirmation",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -991,6 +1044,7 @@
         "opportunities"
       ],
       "use": "Official announcements of models, pricing, education and startup programmes and research; the page to cite for Anthropic news.",
+      "role": "discovery",
       "priority": 1,
       "trust": "official",
       "language": [
@@ -1016,7 +1070,8 @@
         "tools"
       ],
       "use": "API model launches and retirements, new API features and pricing-relevant changes.",
-      "priority": 2,
+      "role": "confirmation",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -1041,6 +1096,7 @@
         "tools"
       ],
       "use": "Long-form guides on building agents and using Claude Code well; candidates for the guides and cookbooks shelf.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1060,6 +1116,7 @@
         "tools"
       ],
       "use": "Codex app, CLI and cloud changes and ChatGPT plan features; the page to cite for Codex availability and limits.",
+      "role": "discovery",
       "priority": 1,
       "trust": "official",
       "language": [
@@ -1084,7 +1141,8 @@
         "tools"
       ],
       "use": "API model launches, deprecations and new endpoints; cite for model availability and API pricing changes.",
-      "priority": 2,
+      "role": "confirmation",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -1108,6 +1166,7 @@
         "opportunities"
       ],
       "use": "Copilot features, model availability, plan and premium-request changes, and GitHub Education updates.",
+      "role": "discovery",
       "priority": 1,
       "trust": "official",
       "language": [
@@ -1128,7 +1187,8 @@
         "tools"
       ],
       "use": "Each VS Code release: agent mode, MCP, chat and Copilot integration changes.",
-      "priority": 2,
+      "role": "confirmation",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -1148,6 +1208,7 @@
         "tools"
       ],
       "use": "Cursor releases: agent features, models and plan or pricing changes.",
+      "role": "discovery",
       "priority": 1,
       "trust": "official",
       "language": [
@@ -1168,7 +1229,8 @@
         "tools"
       ],
       "use": "Gemini model launches, deprecations and free-tier or rate-limit changes; cite for Gemini API availability.",
-      "priority": 2,
+      "role": "confirmation",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -1192,6 +1254,7 @@
         "tools"
       ],
       "use": "Antigravity releases: agent features, supported models and plan or quota changes.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -1212,6 +1275,7 @@
         "tools"
       ],
       "use": "Junie and JetBrains AI Assistant releases, plan and quota changes, and free offers for students or open source.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -1235,6 +1299,7 @@
         "tools"
       ],
       "use": "Kiro IDE and CLI releases and plan or credit changes.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -1254,7 +1319,8 @@
         "tools"
       ],
       "use": "Devin cloud-agent releases and plan changes.",
-      "priority": 2,
+      "role": "confirmation",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -1277,7 +1343,8 @@
         "tools"
       ],
       "use": "Zed editor releases: agent panel, edit prediction and external-agent support changes.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -1296,7 +1363,8 @@
         "tools"
       ],
       "use": "Weekly Replit Agent and platform changes, including plan and credit changes.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -1316,7 +1384,8 @@
         "tools"
       ],
       "use": "Lovable releases and plan or credit changes.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -1335,7 +1404,8 @@
         "tools"
       ],
       "use": "Specification releases, registry and governance news for MCP.",
-      "priority": 2,
+      "role": "confirmation",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -1354,6 +1424,7 @@
         "tools"
       ],
       "use": "Amp agent releases and pricing or free-tier changes.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1374,6 +1445,7 @@
         "tools"
       ],
       "use": "TRAE IDE releases and plan changes; the China edition is at trae.cn.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1395,6 +1467,7 @@
         "opportunities"
       ],
       "use": "Plans, premium-request allowances and free access for students, teachers and open-source maintainers; cite for Copilot eligibility.",
+      "role": "confirmation",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1414,6 +1487,7 @@
         "tools"
       ],
       "use": "Current specification version and official SDK list; redirects to the dated current version.",
+      "role": "confirmation",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1434,6 +1508,7 @@
         "tools"
       ],
       "use": "Which coding agents read AGENTS.md and changes to the format.",
+      "role": "confirmation",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1453,6 +1528,7 @@
         "tools"
       ],
       "use": "The open Agent Skills format and the list of tools that support it.",
+      "role": "confirmation",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1472,6 +1548,7 @@
         "learning"
       ],
       "use": "Each term's syllabus, readings and public materials on AI-assisted software development.",
+      "role": "confirmation",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1492,6 +1569,7 @@
         "opportunities"
       ],
       "use": "A new edition of the free agents MOOC and its AgentX competition; the root redirects to the current edition.",
+      "role": "confirmation",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1512,6 +1590,7 @@
         "learning"
       ],
       "use": "New short courses on coding agents, MCP, evals and specific tools, many made with the tool's vendor; confirm cost per course.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -1531,6 +1610,7 @@
         "learning"
       ],
       "use": "New free Anthropic courses on Claude, Claude Code, the API and MCP.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -1551,6 +1631,7 @@
         "learning"
       ],
       "use": "New free OpenAI courses, livestreams and events, including Codex and ChatGPT for developers and educators.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -1570,6 +1651,7 @@
         "learning"
       ],
       "use": "New or updated free Hugging Face courses (agents, LLMs, MCP) and their certification rules.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1589,6 +1671,7 @@
         "learning"
       ],
       "use": "Free GitHub Copilot learning paths and the GitHub certifications they prepare for.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1611,6 +1694,7 @@
         "learning"
       ],
       "use": "Free full-length video courses and handbooks on AI coding tools and building with LLMs.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1635,6 +1719,7 @@
         "learning"
       ],
       "use": "Near-daily notes on model and coding-agent releases, with links to the provider's own announcement.",
+      "role": "discovery",
       "priority": 2,
       "trust": "person",
       "language": [
@@ -1656,8 +1741,10 @@
         "community"
       ],
       "use": "Interviews with tool and lab builders and AI engineering trend pieces; leads for tools and talks.",
+      "role": "discovery",
       "priority": 3,
       "trust": "person",
+      "feed": "https://www.latent.space/feed",
       "language": [
         "en"
       ],
@@ -1676,6 +1763,7 @@
         "research"
       ],
       "use": "Reporting and reader surveys on how teams use AI coding tools; leads for adoption evidence, which must come from the survey itself.",
+      "role": "discovery",
       "priority": 3,
       "trust": "person",
       "language": [
@@ -1688,26 +1776,6 @@
       "notes": "The author's X handle @GergelyOrosz is linked from the verifiedFrom page."
     },
     {
-      "id": "the-batch-newsletter",
-      "name": "The Batch (DeepLearning.AI)",
-      "url": "https://www.deeplearning.ai/the-batch/",
-      "kind": "newsletter",
-      "covers": [
-        "models",
-        "learning"
-      ],
-      "use": "Weekly AI news digest with course announcements from DeepLearning.AI.",
-      "priority": 3,
-      "trust": "official",
-      "language": [
-        "en"
-      ],
-      "region": "global",
-      "verifiedFrom": "https://www.deeplearning.ai/the-batch/",
-      "checked": "2026-11-28",
-      "record": "the-batch"
-    },
-    {
       "id": "fowler-exploring-gen-ai",
       "name": "Exploring Generative AI (martinfowler.com)",
       "url": "https://martinfowler.com/articles/exploring-gen-ai.html",
@@ -1717,6 +1785,7 @@
         "tools"
       ],
       "use": "Birgitta Böckeler's ongoing memo series on working with coding agents; candidates for guides.",
+      "role": "discovery",
       "priority": 3,
       "trust": "person",
       "language": [
@@ -1737,6 +1806,7 @@
         "research"
       ],
       "use": "Twice-yearly practitioner assessments of AI coding tools and techniques; useful for comparisons, never for merit words.",
+      "role": "confirmation",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1756,8 +1826,9 @@
         "tools",
         "community"
       ],
-      "use": "Launches of new open-source AI coding tools and discussion of tool or pricing changes; every lead needs the maker's own page.",
-      "priority": 2,
+      "use": "Launches of new open-source AI coding tools and discussion of tool or pricing changes; every lead needs the maker's own page. The filtered feed is hn-show-ai-coding; read this page by hand.",
+      "role": "discovery",
+      "priority": 3,
       "trust": "community",
       "language": [
         "en"
@@ -1778,6 +1849,7 @@
         "learning"
       ],
       "use": "Conference dates, free recorded talks on agents and coding tools, and regional events.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1798,7 +1870,8 @@
         "models"
       ],
       "use": "Community-upvoted new papers, including coding-agent benchmarks and code models; cite the paper itself.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "aggregator",
       "language": [
         "en"
@@ -1817,6 +1890,7 @@
         "research"
       ],
       "use": "New studies of LLM coding assistants, agents and benchmarks for the research shelf; prefer peer-reviewed or replicated work.",
+      "role": "discovery",
       "priority": 3,
       "trust": "aggregator",
       "language": [
@@ -1838,6 +1912,7 @@
         "models"
       ],
       "use": "New benchmark variants and leaderboard methodology changes; quote scores only with the date and variant.",
+      "role": "confirmation",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1857,6 +1932,7 @@
         "research"
       ],
       "use": "Studies of AI coding productivity and agent task horizons; candidates for research evidence.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1880,6 +1956,7 @@
         "models"
       ],
       "use": "Independent model speed, price and benchmark comparisons; cite the provider's page for any price.",
+      "role": "confirmation",
       "priority": 3,
       "trust": "aggregator",
       "language": [
@@ -1900,6 +1977,7 @@
         "tools"
       ],
       "use": "Annual AI tool usage figures; the kind of sourced evidence an adoption record needs.",
+      "role": "confirmation",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1920,6 +1998,7 @@
         "tools"
       ],
       "use": "Annual GitHub figures on AI-assisted development and open-source AI projects; sourced adoption evidence.",
+      "role": "confirmation",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1939,6 +2018,7 @@
         "research"
       ],
       "use": "Annual State of AI-assisted Software Development findings; candidates for research evidence.",
+      "role": "confirmation",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -1962,7 +2042,8 @@
         "learning"
       ],
       "use": "Student Developer Pack partner offers, free Copilot for verified students and teachers, and GitHub Campus programmes.",
-      "priority": 2,
+      "role": "confirmation",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -1987,7 +2068,8 @@
         "opportunities"
       ],
       "use": "Whether a student offer is running, with its eligibility and verification rules and any end date.",
-      "priority": 2,
+      "role": "confirmation",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -2009,7 +2091,8 @@
         "opportunities"
       ],
       "use": "Free or discounted Google AI plans for students: eligible countries, age rules and sign-up deadline.",
-      "priority": 2,
+      "role": "confirmation",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -2029,7 +2112,8 @@
         "learning"
       ],
       "use": "ChatGPT offers for students, teachers and institutions and their eligibility and end dates.",
-      "priority": 2,
+      "role": "confirmation",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -2055,6 +2139,7 @@
         "learning"
       ],
       "use": "Anthropic's student, educator and campus programmes and what each gives, by eligibility.",
+      "role": "confirmation",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2078,7 +2163,8 @@
         "opportunities"
       ],
       "use": "Programme timeline (organisation and contributor application windows) and participating AI and developer-tool organisations.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -2097,7 +2183,8 @@
         "opportunities"
       ],
       "use": "Paid internship rounds, application windows and eligibility rules.",
-      "priority": 2,
+      "role": "discovery",
+      "priority": 3,
       "trust": "official",
       "language": [
         "en"
@@ -2116,6 +2203,7 @@
         "opportunities"
       ],
       "use": "Paid mentorship terms across Linux Foundation projects, including AI and agent projects.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2137,6 +2225,7 @@
         "community"
       ],
       "use": "Upcoming student hackathons, AI-themed events and the MLH Fellowship; confirm dates on each event's own page.",
+      "role": "discovery",
       "priority": 2,
       "trust": "official",
       "language": [
@@ -2160,15 +2249,18 @@
         "opportunities"
       ],
       "use": "Open online AI hackathons with prizes and credits; discovery only, confirm rules and deadline on the organiser's page.",
+      "role": "discovery",
       "priority": 2,
       "trust": "aggregator",
+      "feed": "https://devpost.com/api/hackathons?status[]=open&themes[]=Machine%20Learning%2FAI",
       "language": [
         "en"
       ],
       "region": "global",
       "verifiedFrom": "https://devpost.com/hackathons",
       "checked": "2026-11-28",
-      "record": "devpost"
+      "record": "devpost",
+      "notes": "The feed (Devpost’s open API, open AI hackathons) has no item dates: new hackathons are the ones not seen before."
     },
     {
       "id": "kaggle-competitions-list",
@@ -2180,6 +2272,7 @@
         "learning"
       ],
       "use": "AI and coding-agent competitions and Kaggle's free intensive courses run with Google; the page renders client-side.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2203,6 +2296,7 @@
         "opportunities"
       ],
       "use": "Calls for US researchers and educators to request compute, model API credits and platform access.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2223,6 +2317,7 @@
         "community"
       ],
       "use": "Programmes, grants and hackathons for teenagers who build and ship projects.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2242,6 +2337,7 @@
         "learning"
       ],
       "use": "New free Chinese open-source tutorials on LLMs, agents and AI coding, such as self-llm and happy-llm.",
+      "role": "discovery",
       "priority": 3,
       "trust": "community",
       "language": [
@@ -2264,6 +2360,7 @@
         "opportunities"
       ],
       "use": "Chinese open models, courses and competitions (see the 开发者实践 section); renders client-side.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2284,6 +2381,7 @@
         "tools"
       ],
       "use": "Chinese AI news, often first with Chinese model and coding-tool launches; confirm on the provider's page.",
+      "role": "discovery",
       "priority": 3,
       "trust": "aggregator",
       "language": [
@@ -2303,6 +2401,7 @@
         "tools"
       ],
       "use": "Chinese developer articles on AI coding tools (TRAE, Claude Code, Cursor, Lingma); leads for Chinese guides and tools.",
+      "role": "discovery",
       "priority": 3,
       "trust": "community",
       "language": [
@@ -2323,6 +2422,7 @@
         "learning"
       ],
       "use": "Chinese AI and LLM competitions with prizes, plus free learning tracks.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2345,6 +2445,7 @@
         "tools"
       ],
       "use": "Japanese developer articles and free books on AI-driven development; also see the claudecode and aiエージェント topics.",
+      "role": "discovery",
       "priority": 3,
       "trust": "community",
       "language": [
@@ -2365,6 +2466,7 @@
         "tools"
       ],
       "use": "Japanese how-to articles on AI coding tools and agents; leads for Japanese guides.",
+      "role": "discovery",
       "priority": 3,
       "trust": "community",
       "language": [
@@ -2385,6 +2487,7 @@
         "opportunities"
       ],
       "use": "Japanese study groups, hackathons and meetups on AI coding; confirm on the organiser's page.",
+      "role": "discovery",
       "priority": 3,
       "trust": "aggregator",
       "language": [
@@ -2404,6 +2507,7 @@
         "learning"
       ],
       "use": "Application windows for the lab's public courses, including its large language model courses; confirm cost and eligibility per course.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2424,6 +2528,7 @@
         "learning"
       ],
       "use": "Korean summaries of new developer and AI coding tools; leads for Korean coverage, confirmed on the maker's page.",
+      "role": "discovery",
       "priority": 3,
       "trust": "community",
       "language": [
@@ -2444,6 +2549,7 @@
         "learning"
       ],
       "use": "Free IIT and IISc courses each semester, including AI and software engineering; certification exams cost extra.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2467,6 +2573,7 @@
         "learning"
       ],
       "use": "IndiaAI Mission calls: compute access, fellowships, FutureSkills training and challenges.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2491,6 +2598,7 @@
         "opportunities"
       ],
       "use": "Indian student hackathons and AI challenges; discovery only, confirm on the organiser's page.",
+      "role": "discovery",
       "priority": 3,
       "trust": "aggregator",
       "language": [
@@ -2512,6 +2620,7 @@
         "models"
       ],
       "use": "Apprenticeship and learning programmes, PhD fellowships, research grant calls and SEA-LION model releases.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2536,6 +2645,7 @@
         "learning"
       ],
       "use": "New rounds of the government's free digital and AI training scholarships and their eligibility.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2555,6 +2665,7 @@
         "learning"
       ],
       "use": "New Spanish-language courses on AI coding tools; most need a subscription, so confirm cost per course.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2576,6 +2687,7 @@
         "learning"
       ],
       "use": "Free multi-day Portuguese immersion events on AI and programming, with their sign-up dates.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2596,6 +2708,7 @@
         "opportunities"
       ],
       "use": "Annual Indaba dates and application calls, the mentorship programme and awards, and local IndabaX events.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2616,6 +2729,7 @@
         "learning"
       ],
       "use": "African-focused AI competitions with prizes, and learning challenges; renders client-side.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2636,6 +2750,7 @@
         "opportunities"
       ],
       "use": "Fellowships, scholarships, trainings and competitions open to Africans; discovery only, every item needs the organiser's page.",
+      "role": "discovery",
       "priority": 3,
       "trust": "aggregator",
       "language": [
@@ -2654,6 +2769,7 @@
         "learning"
       ],
       "use": "New free German-language AI courses, including generative and agentic AI.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2674,6 +2790,7 @@
         "opportunities"
       ],
       "use": "Access calls for European researchers, startups and SMEs to AI-optimised supercomputers.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2694,6 +2811,7 @@
         "learning"
       ],
       "use": "Free Arabic-language courses, including programming and AI.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2715,6 +2833,7 @@
         "learning"
       ],
       "use": "AI programmes for Saudi high-school and university students and professionals, with application windows.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2738,6 +2857,7 @@
         "learning"
       ],
       "use": "New free Korean university courses on 인공지능 (AI), 생성형 AI and programming, each with its enrolment window (수강신청기간); the home page lists course runs with their dates.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2746,10 +2866,11 @@
       "region": "South Korea",
       "verifiedFrom": "https://www.kmooc.kr/",
       "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
       "informs": [
         "kmooc-konyang-generative-ai-api"
       ],
-      "notes": "Probation since 2026-11-28. Its search pages render client-side; the home page is readable. There is no platform-level row; each course is its own row."
+      "notes": "Its search pages render client-side; the home page is readable. There is no platform-level row; each course is its own row."
     },
     {
       "id": "simplon-trainings",
@@ -2761,6 +2882,7 @@
         "learning"
       ],
       "use": "Free or funded French trainings in software development, data and AI (for example Développeur IA), with information sessions and intake dates; a free place depends on French funding schemes, so quote the programme page.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2769,8 +2891,8 @@
       "region": "France",
       "verifiedFrom": "https://www.simplon.co/",
       "checked": "2026-11-28",
-      "record": "simplon-co",
-      "notes": "Probation since 2026-11-28."
+      "probationSince": "2026-11-28",
+      "record": "simplon-co"
     },
     {
       "id": "dio-bootcamps",
@@ -2782,6 +2904,7 @@
         "opportunities"
       ],
       "use": "Free partner bootcamps in Portuguese (\"Matricule-se grátis\"), many on AI agents and AI-assisted coding, each with its own enrolment window and sponsor terms; confirm on the bootcamp's own page.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2790,8 +2913,8 @@
       "region": "Brazil",
       "verifiedFrom": "https://www.dio.me/",
       "checked": "2026-11-28",
-      "record": "dio-digital-innovation-one",
-      "notes": "Probation since 2026-11-28."
+      "probationSince": "2026-11-28",
+      "record": "dio-digital-innovation-one"
     },
     {
       "id": "santander-open-academy-es",
@@ -2803,6 +2926,7 @@
         "learning"
       ],
       "use": "Scholarships, free online courses and live events with an \"Abierto hasta\" closing date, some on AI tools; check each call's own terms and countries.",
+      "role": "discovery",
       "priority": 3,
       "trust": "official",
       "language": [
@@ -2811,8 +2935,9 @@
       "region": "global",
       "verifiedFrom": "https://www.santanderopenacademy.com/es/index.html",
       "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
       "record": "santander-open-academy",
-      "notes": "Probation since 2026-11-28. The English version is https://www.santanderopenacademy.com/en/index.html (the row's homepage)."
+      "notes": "The English version is https://www.santanderopenacademy.com/en/index.html (the row's homepage)."
     },
     {
       "id": "yt-midudev",
@@ -2824,6 +2949,7 @@
         "learning"
       ],
       "use": "Spanish-language videos on AI coding tools (Claude Code, open models, agents) and web development as they ship; a lead, so cite the provider's page.",
+      "role": "discovery",
       "priority": 3,
       "trust": "person",
       "language": [
@@ -2832,8 +2958,843 @@
       "region": "global",
       "verifiedFrom": "https://github.com/midudev",
       "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
       "record": "midudev",
-      "notes": "Probation since 2026-11-28. The channel feed of youtube.com/@midudev (the RSS link on the channel page). His GitHub profile links the channel; midu.dev answered plain fetchers with 429 on 2026-11-28. Person: miguel-angel-duran."
+      "notes": "The channel feed of youtube.com/@midudev (the RSS link on the channel page). His GitHub profile links the channel; midu.dev answered plain fetchers with 429 on 2026-11-28. Person: miguel-angel-duran."
+    },
+    {
+      "id": "x-studentoffershq",
+      "name": "Student Offers (@StudentOffersHQ)",
+      "url": "https://x.com/StudentOffersHQ",
+      "kind": "x-account",
+      "covers": [
+        "opportunities",
+        "tools"
+      ],
+      "use": "Free API credits, free plan months, student plans and hackathon credits, often within days of launch; many are open to everyone. X-capable agents read posts newer than the last run; others poll the open offers API (a higher id is a new listing). Confirm amount, card requirement, dates and eligibility on the provider's page; skip referral links and LLM relay 'routers'.",
+      "role": "discovery",
+      "priority": 1,
+      "trust": "aggregator",
+      "access": "x",
+      "feed": "https://www.studentoffers.co/api/offers",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.studentoffers.co/contact",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "daily",
+      "evaluation": "Checked 2026-11-28: studentoffers.co/contact links the handle. X's own profile page showed 11-27 ChatGPT Business 1-month trial, 11-26 $1.5M compute/API-credit hackathon (Dec 1-10), 11-23 Mistral Vibe Pro free month (Europe), 11-23 OpenAI researcher credits; 11-01 Kiro hackathon credits. Thunder Compute and TinyFish student credits have no catalogue row. ~9 of 591 site links carry referral codes.",
+      "notes": "Its feed (the site’s open offer API) has no dates: new listings are the ids above the last one seen. Skip its third-party API relay listings and referral or redirect claim links: only the provider’s own page counts."
+    },
+    {
+      "id": "site-free-llm-intel",
+      "name": "free-llm-intel quota-change feed (rockbenben)",
+      "url": "https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml",
+      "kind": "aggregator",
+      "covers": [
+        "opportunities",
+        "tools",
+        "models"
+      ],
+      "use": "Daily before/after changes to free tiers, sign-up credits and limited-time offers on the official pricing pages of about 86 AI APIs and coding tools (Qoder, Trae, Mistral, OpenAI, Qwen, SiliconFlow, Morph). Each item names the official page: open and quote that page, never the feed. Machine translation can make a wording change read like a real one.",
+      "role": "discovery",
+      "priority": 1,
+      "trust": "person",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "verifiedFrom": "https://github.com/rockbenben/free-llm-intel",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "daily",
+      "evaluation": "Feed read 2026-11-28: 81 items 09-27 to 11-27, near daily. 11-27 Qiniu Conatus free period extended to 12-31; 11-22 Trae international Free tier; 11-21 Mistral Vibe plans dropped bundled API credits; 11-20 Qoder ended daily free credits for Free users. Qoder, Trae, Morph and Mistral are catalogue rows, so items are direct verify leads. The repo README links the feed."
+    },
+    {
+      "id": "hn-show-ai-coding",
+      "name": "Show HN: AI coding launches (HN Search API)",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&query=agent%20MCP%20Claude%20Codex%20Cursor%20LLM%20coding%20AI&optionalWords=agent%20MCP%20Claude%20Codex%20Cursor%20LLM%20coding%20AI&restrictSearchableAttributes=title&typoTolerance=false&numericFilters=points%3E20",
+      "kind": "community",
+      "covers": [
+        "tools",
+        "community",
+        "learning"
+      ],
+      "use": "New open-source coding agents, skills, MCP servers and agent tooling posted by their makers, usually before newsletters. Read hits newer than the last run. The same API with tags=story and points>50 (exact URL in the PR notes) catches plan and usage-limit news and links top Reddit threads. Quote the repository or product page; check licence, price and access there.",
+      "role": "discovery",
+      "priority": 1,
+      "trust": "community",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://news.ycombinator.com/",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-25",
+      "cadence": "daily",
+      "evaluation": "Queried 2026-11-28: 63 Show HN hits over 20 points since mid-October (~1.5 a day), mostly agent tools. GoogleChrome/modern-web-guidance (11-10, 449 points) reached HelloGitHub 17 days later and has no catalogue row; nor do Stroq (11-05), Omnara (10-21) or Agav (11-17). hnrss.org keyword feeds answered 502; this API answered every time. HN's front page links hn.algolia.com.",
+      "notes": "A second query, for plan, price and usage-limit news (stories over 50 points): https://hn.algolia.com/api/v1/search_by_date?tags=story&query=Claude%20Codex%20Cursor%20Copilot%20MCP%20Gemini%20GPT%20coding&optionalWords=Claude%20Codex%20Cursor%20Copilot%20MCP%20Gemini%20GPT%20coding&restrictSearchableAttributes=title&typoTolerance=false&numericFilters=points%3E50 . typoTolerance=false matters: without it MCP matches map."
+    },
+    {
+      "id": "blog-testingcatalog",
+      "name": "TestingCatalog (AI product leaks and launches)",
+      "url": "https://www.testingcatalog.com/rss/",
+      "kind": "blog",
+      "covers": [
+        "tools",
+        "models",
+        "opportunities"
+      ],
+      "use": "Features found in testing before launch, quota resets and plan or usage changes for Claude, ChatGPT/Codex, Gemini/Antigravity and Grok, often days before the vendor posts. Read items newer than the last run; X-capable agents can also read @testingcatalog's daily brief. Leaks and A/B tests are rumours until the vendor's own page states them.",
+      "role": "discovery",
+      "priority": 1,
+      "trust": "aggregator",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "daily",
+      "evaluation": "RSS read 2026-11-28: 100 items since 10-07 (~2 a day), nearly all AI products. 11-27 Antigravity agent creation and Bundles in testing; 11-25 Antigravity Neon quota stretched; 11-25 Opus 5.6 A/B test. Its X briefs of 11-26/27 reported the Antigravity Thanksgiving quota reset and a GPT-6.2 billing fix with banked usage. The site links x.com/testingcatalog. Rumour-heavy by design."
+    },
+    {
+      "id": "site-lanmao-ai",
+      "name": "懒猫 AI / Lanmao AI free-credits index",
+      "url": "https://lanmao.ai/feed/en.json",
+      "kind": "aggregator",
+      "covers": [
+        "opportunities",
+        "tools"
+      ],
+      "use": "Changelog of newly added free tiers, sign-up credits and student perks for AI APIs and coding tools, each with addedDate, lastVerified, deadline and region (Chinese: /feed/zh.json). Read changelog entries newer than the last run. Never follow its /go/ redirect links (some carry referral codes, flagged hasRef): open the vendor's own pricing page by name and quote that.",
+      "role": "discovery",
+      "priority": 1,
+      "trust": "aggregator",
+      "language": [
+        "zh",
+        "en"
+      ],
+      "region": "China",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "daily",
+      "evaluation": "Feed generated 2026-11-28: 386 entries, 287 changelog items (84 in November). 11-26 Builder.io Free plan agent credits; 11-22 Netlify free agent-runner credits; 11-20 Kiro students 1,000 credits a month (row kiro-for-students). cto.new, Inception Mercury and AtomCode free plans have no catalogue match. 7 of 386 links flagged referral; says it is an independent index. Mostly built in October."
+    },
+    {
+      "id": "list-free-llm-api-provider",
+      "name": "FREE-LLM-API-Provider (CYBIRD-D)",
+      "url": "https://github.com/CYBIRD-D/FREE-LLM-API-Provider",
+      "kind": "github-list",
+      "covers": [
+        "opportunities",
+        "models"
+      ],
+      "use": "Free LLM API tiers and one-time trial credits with rate limits, including Chinese platforms the English lists miss; READMEs in en, zh-CN, ja and pt-BR. Read the commit feed weekly and diff only the free sections (it also lists paid prices). Confirm every tier, limit and credit on the provider's pricing or docs page; note when a mainland phone number or real-name check is required.",
+      "role": "discovery",
+      "priority": 2,
+      "trust": "community",
+      "feed": "https://github.com/CYBIRD-D/FREE-LLM-API-Provider/commits/main.atom",
+      "language": [
+        "en",
+        "zh",
+        "ja",
+        "pt"
+      ],
+      "region": "global",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-17",
+      "cadence": "weekly",
+      "evaluation": "Commit feed read 2026-11-28: 20 commits 11-07 to 11-17 (prices synced across four READMEs 11-17; Index-Translate free listing localised 11-13). Drops claims it cannot source. Keeps trial credits, which mnfst/awesome-free-llm-apis (already listed) excludes; cheahjs/free-llm-api-resources now returns 404. Single maintainer."
+    },
+    {
+      "id": "site-dev-challenges",
+      "name": "DEV Challenges (dev.to online hackathons)",
+      "url": "https://dev.to/challenges",
+      "kind": "opportunity-source",
+      "covers": [
+        "opportunities",
+        "community",
+        "tools"
+      ],
+      "use": "Free online hackathons and writing challenges run by DEV, often sponsored by AI and developer-tool vendors (Gemma, GitHub Copilot CLI, Notion MCP, Hermes Agent, Kaggle), with cash prizes and 1-4 week windows. The DEV Team feed announces launches and winners. Take dates, prizes, rules and country limits from each challenge's own page; add the recurring programme, not every round.",
+      "role": "discovery",
+      "priority": 2,
+      "trust": "official",
+      "feed": "https://dev.to/feed/devteam",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://dev.to/challenges",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "weekly",
+      "evaluation": "Page and feed read 2026-11-28: active Monthly MLH x DEV Writing Challenge; the 2026 archive includes Gemma 4, Hermes Agent, OpenClaw, Notion MCP, GitHub Copilot CLI, Algolia Agent Studio and Kaggle Benchmarking challenges; the feed announced Hacktoberfest Open-Source AI winners on 11-13. The catalogue has DEV only as the forum row dev-community; no challenge is listed."
+    },
+    {
+      "id": "site-openrouter-free-models",
+      "name": "OpenRouter models API (free variants)",
+      "url": "https://openrouter.ai/api/v1/models",
+      "kind": "aggregator",
+      "covers": [
+        "opportunities",
+        "models"
+      ],
+      "use": "Open JSON of every model on OpenRouter with its creation date and price. Keep ids ending ':free' (or zero prompt and completion price) and diff against the last run: new free variants are often time-limited. Quote openrouter.ai/models or the model's page for the offer and its limits; free variants can vanish without notice.",
+      "role": "discovery",
+      "priority": 2,
+      "trust": "official",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://openrouter.ai/",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-10",
+      "cadence": "weekly",
+      "evaluation": "API read 2026-11-28: 476 models, 13 free. Newest free variants: Baidu ERNIE 5.5 Flash preview (created 11-10), Liquid LFM 3 1.7B (11-06), Particle-1 (10-28), Recursive Flint (10-21), Nemotron 3.5 Super VL (10-15). Gives every agent the free-model news x-openrouter posts on X; the row openrouter sits on the model-api-access shelf."
+    },
+    {
+      "id": "x-btibor91",
+      "name": "Tibor Blaho (@btibor91)",
+      "url": "https://x.com/btibor91",
+      "kind": "x-account",
+      "covers": [
+        "tools",
+        "opportunities",
+        "models"
+      ],
+      "use": "Unreleased features, promos and plan changes found in ChatGPT, Claude and Gemini apps and web code, often before any announcement (e.g. Lenovo PCs adding ChatGPT Business credits). Needs an X-capable agent; there is no off-X feed. Every find is a rumour until the vendor's page or help article states it.",
+      "role": "discovery",
+      "priority": 1,
+      "trust": "person",
+      "access": "x",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/btibor91",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "daily",
+      "evaluation": "github.com/btibor91 links x.com/btibor91 (2026-11-28). X's own profile page showed 4 posts on 11-27, including an OpenAI-Lenovo promo adding $100 of ChatGPT Business credits (no catalogue match). 14.1K posts. He builds AIPRM, a ChatGPT/Claude extension, so skip self-promotion. Suggested record person:tibor-blaho."
+    },
+    {
+      "id": "x-tom-doerr",
+      "name": "Tom Dörr (@tom_doerr)",
+      "url": "https://x.com/tom_doerr",
+      "kind": "x-account",
+      "covers": [
+        "tools"
+      ],
+      "use": "Several posts a day, each a newly found GitHub repository: Claude Code and Codex skills, MCP servers, code-graph and agent tools. Needs an X-capable agent (his archive feed is 33 MB; do not poll it). Read the repository itself (README, licence, activity) before considering a row; a post is a pointer, not a review.",
+      "role": "discovery",
+      "priority": 2,
+      "trust": "person",
+      "access": "x",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/tom-doerr",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "daily",
+      "evaluation": "github.com/tom-doerr links twitter.com/tom_doerr. X's own profile page 2026-11-28 showed posts on 11-26/27: Council of High Intelligence (debates inside Claude Code, Codex, Gemini CLI; no catalogue match), Ix code graph for agents, an 8 KB binary-analysis skill. His bio says DMs from paying subscribers get priority, so picks are not independent. High volume, some off-topic."
+    },
+    {
+      "id": "list-awesome-cli-coding-agents",
+      "name": "Awesome CLI Coding Agents (bradAGI)",
+      "url": "https://github.com/bradAGI/awesome-cli-coding-agents",
+      "kind": "github-list",
+      "covers": [
+        "tools"
+      ],
+      "use": "New terminal coding agents and the harnesses, session managers and orchestrators around them. Read the commit feed weekly and diff the README; ignore the weekly star-refresh commits and the star order. Each new entry is a lead: confirm licence, price and provider on the tool's own repository or site.",
+      "role": "discovery",
+      "priority": 2,
+      "trust": "community",
+      "feed": "https://github.com/bradAGI/awesome-cli-coding-agents/commits.atom",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-23",
+      "cadence": "weekly",
+      "evaluation": "Commit feed read 2026-11-28: 11-20 'Add 27 entries, prune 11 dead links'; 10-17 'Add 76 entries from the open PR queue'; weekly star refreshes to 11-23. The maintainer reviews PRs and prunes dead repos. Researchers matched only ~95 of ~500 linked tools to catalogue rows; Oh My OpenAgent and jcode have none. echoVic's copy is stale."
+    },
+    {
+      "id": "list-awesome-ai-driven-development",
+      "name": "Awesome AI-Driven Development (eltociear)",
+      "url": "https://github.com/eltociear/awesome-AI-driven-development",
+      "kind": "github-list",
+      "covers": [
+        "tools",
+        "learning",
+        "community"
+      ],
+      "use": "New AI code editors, CLI agents, orchestrators, MCP servers, skills and learning resources, with a Japanese README and Japanese event notices (AI-Driven Development Summit on connpass). Read the commit feed weekly. Many entries are added by their own authors, so confirm each tool or event on its own page.",
+      "role": "discovery",
+      "priority": 2,
+      "trust": "community",
+      "feed": "https://github.com/eltociear/awesome-AI-driven-development/commits.atom",
+      "language": [
+        "en",
+        "ja"
+      ],
+      "region": "global",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "several-weekly",
+      "evaluation": "Commit feed read 2026-11-28: 20 commits 11-04 to 11-27, e.g. Codeman (11-27, no catalogue match), Alook and Mel (11-25), Keybrum (11-19), each mirrored into README_JA; 612 tools in 17 sections. Breadth over selectivity and no pruning audit seen, so keep it on probation."
+    },
+    {
+      "id": "forum-v2ex-vibecoding",
+      "name": "V2EX 🤖Vibe Coding node",
+      "url": "https://www.v2ex.com/feed/vibecoding.xml",
+      "kind": "community",
+      "covers": [
+        "tools",
+        "models",
+        "community"
+      ],
+      "use": "Chinese developers on AI coding: new Chinese models and coding plans (GLM, DeepSeek, Kimi), quota and price changes, multi-agent workflows. Companion feeds /feed/agent.xml and /feed/create.xml (indie tool launches). Leads only: confirm on the provider's page. Never poll the claude, openai, deals or free nodes (account resale, KYC evasion, referral codes); skip relay (中转站) threads.",
+      "role": "discovery",
+      "priority": 2,
+      "trust": "community",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "daily",
+      "evaluation": "Feed read 2026-11-28: 50 topics 09-18 to 11-27, nearly all AI coding (11-27 Gemini directing Codex; 11-24 GLM-5.4 timeouts; 11-26 ChatGPT-to-Gemini switch). The create node carried DeepSeek Harness plugins 11-27/28 (row deepseek-harness). Command Code, compared in the agent node 11-20, has no catalogue match. The agent node also has relay-site requests."
+    },
+    {
+      "id": "site-hatena-claude-code",
+      "name": "Hatena Bookmark: Claude Code tag, 50+ users",
+      "url": "https://b.hatena.ne.jp/q/Claude%20Code?target=tag&sort=recent&users=50&mode=rss",
+      "kind": "aggregator",
+      "covers": [
+        "learning",
+        "tools",
+        "community"
+      ],
+      "use": "Japanese articles, slides and repositories on AI coding that at least 50 Hatena users bookmarked (Zenn, Qiita, note, Speaker Deck, company blogs): tutorials, workflows, new tools and time-limited course sales. A second query on AI駆動開発 or Codex widens it. Confirm each claim on the author's or provider's own page.",
+      "role": "discovery",
+      "priority": 2,
+      "trust": "community",
+      "language": [
+        "ja"
+      ],
+      "region": "Japan",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-26",
+      "cadence": "several-weekly",
+      "evaluation": "RSS read 2026-11-28: 40 items, about 4 a week lately. 11-21 fkubota/understand-mode, a Claude Code skill with no catalogue match; 11-24 Udemy Black Friday AI-coding course list; 11-22 Docker Sandboxes for Claude Code; 11-19 NTT Data's Claude Code + Codex harness. Reaches beyond the Zenn and Qiita topic pages already listed."
+    },
+    {
+      "id": "newsletter-alexey-on-data",
+      "name": "Alexey On Data (Alexey Grigorev, DataTalks.Club)",
+      "url": "https://aishippingblog.com/feed",
+      "kind": "newsletter",
+      "covers": [
+        "learning",
+        "opportunities",
+        "tools"
+      ],
+      "use": "Announces new free DataTalks.Club Zoomcamps and cohorts with start dates and partner credits (e.g. GPU credits), plus agentic-engineering notes. The DataTalksClub YouTube feed (channel_id UCDvErgK0j5ur3aLgn6U-LqQ) posts course launches. Confirm dates, cost, credits and eligibility on the course's own page; his Buildcamp is paid.",
+      "role": "discovery",
+      "priority": 2,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://alexeygrigorev.com/",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "weekly",
+      "evaluation": "Feed read 2026-11-28: 20 posts 08-03 to 11-27; alexeygrigorev.com links aishippingblog.com. 11-13 'A Free Course on Generative Media Starts on Monday' (Production AI Agents for Generative Media, with Nebius GPU credits): hub find matches nothing, a concrete gap. 10-20 Trends in Agentic Engineering. Suggested record person:alexey-grigorev."
+    },
+    {
+      "id": "newsletter-augmented-coding-weekly",
+      "name": "Augmented Coding Weekly (Colin Eberhardt)",
+      "url": "https://augmentedcoding.dev/feed.xml",
+      "kind": "newsletter",
+      "covers": [
+        "tools",
+        "learning",
+        "research"
+      ],
+      "use": "Weekly, hype-free digest of AI-augmented software development: independent write-ups, security studies of AI-built apps, new agent tools and techniques, mostly from small blogs rather than vendors. Each link is a lead; confirm tool, price or programme facts on the provider's page.",
+      "role": "discovery",
+      "priority": 2,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/ColinEberhardt/ai-dev-tools-weekly",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "weekly",
+      "evaluation": "Feed read 2026-11-28: 70 issues, every Friday since 2025-07-18 (#70 on 11-27). Colin Eberhardt's repo links the site and the site credits him. #69 (11-20) linked a study of 159,041 Lovable projects exposing emails, context for the lovable row that no changelog carries. Commentary-heavy, few opportunities."
+    },
+    {
+      "id": "newsletter-ai-coding-daily",
+      "name": "AI Coding Daily (Povilas Korop)",
+      "url": "https://aicodingdaily.substack.com/feed",
+      "kind": "newsletter",
+      "covers": [
+        "tools",
+        "models",
+        "learning"
+      ],
+      "use": "Free weekly issue (Wednesdays) of hands-on tests: new coding models, agent features and what $20 or $100 Claude or Codex plans really allow. Leads for plan, price and model rows; his measurements are not evidence, so confirm limits and prices on the provider's page. Deeper posts are paid; read the free issue.",
+      "role": "discovery",
+      "priority": 2,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-25",
+      "cadence": "weekly",
+      "evaluation": "Feed read 2026-11-28: weekly since 07-15, newest 11-25 (Neon, Inkling 2 Mini, MAI Code 2 tested). 11-04 measured Claude and Codex $20/$100 plan usage; 11-11 covered Matt Pocock's skills repo, which the catalogue holds only inside a person record. The About page states the free weekly cadence. Writes from a Laravel background."
+    },
+    {
+      "id": "yt-aicodeking",
+      "name": "AICodeKing (YouTube)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0m81bQuthaQZmFbXEY9QSw",
+      "kind": "video-channel",
+      "covers": [
+        "tools",
+        "models",
+        "opportunities"
+      ],
+      "use": "Daily first looks at new free or cheap coding models, open-source agent tools and plan changes, often within days of release. Skim titles weekly. Titles are clickbait and some videos carry sponsor segments or affiliate links; ignore those. Confirm availability, price and free-tier terms on the provider's own page.",
+      "role": "discovery",
+      "priority": 2,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "daily",
+      "evaluation": "Feed read 2026-11-28: one video a day 11-13 to 11-27. 11-20 Tencent Hy4 'fully free' (no catalogue match); 11-23 GLM-5.4 early-access review; 11-26 T3 Code reading Claude/Codex login files, a lead for row t3-code a day before Melvynx. 2 of 15 descriptions mention sponsors or affiliates. Anonymous: the channel page, which carries this channel id, is the only owner page."
+    },
+    {
+      "id": "newsletter-hellogithub",
+      "name": "HelloGitHub 月刊 (HelloGitHub monthly)",
+      "url": "https://hellogithub.com/rss",
+      "kind": "newsletter",
+      "covers": [
+        "tools",
+        "learning"
+      ],
+      "use": "Monthly Chinese digest (around the 28th) of about 40 reviewed open-source projects; recent issues have a Skills section and many Claude Code and Codex agent tools. Read each new issue and confirm every project on its repository. Too slow for time-limited offers; ignore sponsor slots.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "community",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "verifiedFrom": "https://github.com/521xueweihan/HelloGitHub",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "monthly",
+      "evaluation": "RSS read 2026-11-28: monthly issues, #128 on 11-27 (41 projects, among them Vercel's agent-desktop, a Rust worktree manager for parallel Claude Code/Codex, a quota widget and OceanBase's shared agent memory). agent-desktop has no catalogue match. The digest is itself row hellogithub-monthly. It trailed Show HN by 17 days on modern-web-guidance."
+    },
+    {
+      "id": "list-dev-event",
+      "name": "Dev-Event 개발자 행사 (brave-people)",
+      "url": "https://github.com/brave-people/Dev-Event",
+      "kind": "github-list",
+      "covers": [
+        "opportunities",
+        "learning",
+        "community"
+      ],
+      "use": "Korean developer events by month, tagged 무료 (free), AI, 대회 (contest or hackathon) and 교육 (training): free government-funded AI courses (SeSAC), hackathons and meetups. Filter on 무료 plus 교육 or 대회; most are in-person in Seoul and many conferences are paid. Confirm dates and eligibility on each organiser's page.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "community",
+      "feed": "https://github.com/brave-people/Dev-Event/commits/master.atom",
+      "language": [
+        "ko"
+      ],
+      "region": "South Korea",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-26",
+      "cadence": "several-weekly",
+      "evaluation": "Commit feed read 2026-11-28: events added 11-21, 11-23 (three) and 11-26 (three), with outside contributors (#798, #800); the README holds Nov 2026 to Jan 2027 sections. It lists free SeSAC AI courses beyond the single SeSAC row the catalogue has (sesac-gangnam-vibe-coding-developer)."
+    },
+    {
+      "id": "x-hqmank",
+      "name": "Kai Wang / AI Kai (@hqmank)",
+      "url": "https://x.com/hqmank",
+      "kind": "x-account",
+      "covers": [
+        "tools",
+        "opportunities",
+        "learning"
+      ],
+      "use": "Daily notes from a developer who builds with Codex, Claude Code, Cursor and new models: subscription and plan changes (e.g. Pi accepting Google AI subscriptions), free model access tips and new open-source agent tooling. Agents without X read his blog feed. His bio advertises promo codes: skip any referral link and confirm offers on the vendor's page.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "person",
+      "access": "x",
+      "feed": "https://hqman.me/rss.xml",
+      "language": [
+        "en",
+        "zh"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://hqman.me/",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-28",
+      "cadence": "daily",
+      "evaluation": "hqman.me links x.com/hqmank. X's own profile page 2026-11-28: posts 11-27/28 on Pi adding Google AI Ultra sign-in (no API bill) and shadcn/Vercel's open-source UI SDK for agents. Blog feed: 65 posts since 05-21, e.g. 09-15 'Free Muse Spark 1.3 in Cline', 11-20 MinerU local OCR. One retweet promoted a lead-gen API, so watch for paid posts."
+    },
+    {
+      "id": "x-shao-meng",
+      "name": "meng shao (@shao__meng)",
+      "url": "https://x.com/shao__meng",
+      "kind": "x-account",
+      "covers": [
+        "learning",
+        "tools"
+      ],
+      "use": "Chinese digests of agent-engineering and AI coding material (university courses, engineering talks, MCP and harness essays) with links to the originals, often within a day. Leads for learning rows and Chinese explanations; needs an X-capable agent. Cite the original course or article, never the digest.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "person",
+      "access": "x",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "verifiedFrom": "https://github.com/shaom",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-28",
+      "cadence": "daily",
+      "evaluation": "github.com/shaom links x.com/shao__meng. X's own profile page 2026-11-28 showed posts 11-27/28 on Stanford CS329Z's fireside chat, Google's production-agents roadmap and Philipp Schmid's MCP essay. On 09-03 he posted CS329Z 'Engineering AI Agents' the day after its announcement; the catalogue now has it (stanford-cs329z-engineering-ai-agents). Some posts are personal."
+    },
+    {
+      "id": "blog-classmethod-claude-code",
+      "name": "DevelopersIO: Claude Code tag (Classmethod)",
+      "url": "https://dev.classmethod.jp/tags/claude-code/feed/",
+      "kind": "blog",
+      "covers": [
+        "tools",
+        "learning"
+      ],
+      "use": "Japanese hands-on write-ups of each Claude Code release within a day, plus practical guides to new MCP servers and agent workflows. The value is the Japanese guides and integrations; cite the official changelog for release facts. Codex and Kiro tag feeds were not checked.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "community",
+      "language": [
+        "ja"
+      ],
+      "region": "Japan",
+      "verifiedFrom": "https://classmethod.jp/",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-25",
+      "cadence": "several-weekly",
+      "evaluation": "Tag feed read 2026-11-28: 36 items 10-29 to 11-25. 11-24 connecting Claude Code to CrowdStrike's hosted MCP server (no catalogue match); 11-24 handing tasks from Claude Code to Codex with Beads during an outage (row beads); one summary per release v2.1.326-332. Corporate blog of an AWS partner; the site-wide feed is mostly AWS."
+    },
+    {
+      "id": "yt-matt-pocock",
+      "name": "Matt Pocock (YouTube)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCswG6FSbgZjbWtdf_hMLaow",
+      "kind": "video-channel",
+      "covers": [
+        "learning",
+        "tools"
+      ],
+      "use": "Weekly practical videos on agent skills and Claude Code workflows built around his open mattpocock/skills repo, multi-repo agent setups and live builds with tool makers. Leads for learning and skill rows; he sells courses (AI Hero), so confirm what is free on the repo or course page. Many uploads are shorts.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-18",
+      "cadence": "weekly",
+      "evaluation": "Feed read 2026-11-28: 15 uploads 10-13 to 11-18: shipping a 21,000-line feature with mattpocock/skills (11-18), live with the makers of the Pi harness (11-17), the 'Home Repo' multi-repo setup (11-12). The skills repo has no tool row. The channel page carries this id; his GitHub links aihero.dev, not the channel. Suggested record person:matt-pocock."
+    },
+    {
+      "id": "yt-cole-medin",
+      "name": "Cole Medin (YouTube)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMwVTLZIRRUyyVrkjDpn4pA",
+      "kind": "video-channel",
+      "covers": [
+        "learning",
+        "tools"
+      ],
+      "use": "Several videos a week on running coding agents in practice: securing agents, Claude Code skills he gives away, 'software factory' workflows and model guides. Leads for learning rows and free skills; he runs a paid community (Dynamous), so confirm what is free on the repository or page.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://github.com/coleam00",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-26",
+      "cadence": "several-weekly",
+      "evaluation": "Feed read 2026-11-28: 15 uploads 10-31 to 11-26: locking down a coding agent against attacks (11-23), a free Claude Code video-editing skill (11-19), a Fable 5.2 guide (11-12). github.com/coleam00 links youtube.com/@ColeMedin. Suggested record person:cole-medin. Overlaps Matt Pocock: keep whichever yields leads."
+    },
+    {
+      "id": "tg-webreactiva",
+      "name": "Web Reactiva · Programa con IA (Telegram)",
+      "url": "https://t.me/s/webreactiva",
+      "kind": "social-account",
+      "covers": [
+        "tools",
+        "learning"
+      ],
+      "use": "A Spanish post every evening on a practical AI coding tool, skill or workflow (Claude Code, Codex, Kiro, OpenCode, MCP, agent memory) linking a hands-on guide on webreactiva.com; a Sunday newsletter adds picked resources. Leads for Spanish learning material and new tools; confirm each tool on its own repository or site. No blog RSS: the public Telegram preview is the feed.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "es"
+      ],
+      "region": "global",
+      "verifiedFrom": "https://www.webreactiva.com/newsletter",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "daily",
+      "evaluation": "Telegram preview read 2026-11-28: one post a day 11-19 to 11-27: 11-20 shadcn/improve skill, 11-23 GBrain open agent memory, 11-24 AWS Emulator skill for Claude Code, Kiro or Cursor; GBrain has no catalogue match. The newsletter page links t.me/webreactiva. Run by one developer-educator who also sells training."
+    },
+    {
+      "id": "blog-xiaohu-ai",
+      "name": "小互 XiaoHu.AI 解读站",
+      "url": "https://xiaohu.ai/rss.xml",
+      "kind": "blog",
+      "covers": [
+        "tools",
+        "models",
+        "learning"
+      ],
+      "use": "Several Chinese explainers a day on new AI products and models; about a third concern coding agents, MCP and developer APIs, often with free-quota details and how-to steps (e.g. Google Workspace MCP's free daily calls). Skip the video, voice and image items. Quote the vendor's own page for every quota, price or date.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-28",
+      "cadence": "daily",
+      "evaluation": "RSS read 2026-11-28: 693 items, about 6 a day. Of the newest 45, roughly 13 were coding or developer-API items: 11-25 Workspace MCP and gwscli with 5,000 free calls a day (no catalogue match); 11-24 Vercel Board for Claude Code and Codex; 11-21 a free Colab machine for Google AI subscribers. Broad AI coverage keeps it at p3."
+    },
+    {
+      "id": "newsletter-tw93-weekly",
+      "name": "潮流周刊 (Tw93 weekly)",
+      "url": "https://weekly.tw93.fun/rss.xml",
+      "kind": "newsletter",
+      "covers": [
+        "tools",
+        "opportunities",
+        "learning"
+      ],
+      "use": "Monday weekly by an indie developer (Pake, Mole). Its tools section picks AI coding clients, agent workflows and current AI plan offers he has tried, and warns off grey-market account resellers. About half of each issue is personal; read the tools section. Confirm every tool and offer on the provider's page.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "verifiedFrom": "https://github.com/tw93",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-23",
+      "cadence": "weekly",
+      "evaluation": "RSS read 2026-11-28: an issue every Monday, #286-291 (10-19 to 11-23). Per the researcher, #291 picked T3 Code (row t3-code) and flagged Google's Black Friday AI plan offer while warning against resold accounts. github.com/tw93 links the site. No first-discovery example yet: drop at the end of probation if none appears."
+    },
+    {
+      "id": "blog-yozm-it",
+      "name": "요즘IT (Yozm IT, Wishket)",
+      "url": "https://yozm.wishket.com/magazine/feed/",
+      "kind": "blog",
+      "covers": [
+        "learning",
+        "tools",
+        "opportunities"
+      ],
+      "use": "Korean practitioner articles on AI coding workflows (Claude Code, Codex, harnesses, running many sessions), tool trials and occasional hackathon calls. Feed items carry no dates: track the article id. Published by a freelancing platform, so some posts promote its own events. Confirm tools and programme dates on the organiser's page.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "community",
+      "language": [
+        "ko"
+      ],
+      "region": "South Korea",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "daily",
+      "evaluation": "Feed read 2026-11-28: articles 4029-4065; over half of the 30 titles are AI-coding practice (10 parallel AI coding sessions, 98 scheduled jobs handed to Claude Code, the Doop canvas with Codex, how far to trust an AI's 'done'). Article 4044 announced the Forwardthon FDE hackathon. Adds Korean practice writing beyond GeekNews."
+    },
+    {
+      "id": "site-human-coders-news",
+      "name": "Human Coders News",
+      "url": "https://news.humancoders.com/items/feed",
+      "kind": "aggregator",
+      "covers": [
+        "tools",
+        "learning"
+      ],
+      "use": "French developer link aggregator; about 40% of recent links are AI coding tutorials and new agent tools (Claude Code sub-agents, MCP servers, repos that run agents in parallel). Authors submit their own links. Treat each as a lead and confirm on the tool's repository or vendor page.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "community",
+      "language": [
+        "fr"
+      ],
+      "region": "France",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "several-weekly",
+      "evaluation": "Feed read 2026-11-28: 20 items 11-19 to 11-27: a French guide to parallel Claude Code sub-agents (11-27); Blame, a repo running several code agents with live previews (11-26, no catalogue match); 'half my 2026 MCP server code is already obsolete' (11-26). Fills the French gap monitor.md records. One blog supplies many items."
+    },
+    {
+      "id": "yt-melvynx",
+      "name": "Melvynx (YouTube, French)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5HDIVwuqoIuKKw-WbQ4CvA",
+      "kind": "video-channel",
+      "covers": [
+        "tools",
+        "learning"
+      ],
+      "use": "Daily French videos and shorts on Claude, Claude Code and other AI coding tools: new features, free alternatives and security incidents. French-language leads; titles are clickbait and descriptions promote his paid training, so confirm every feature, price or incident on the vendor's page or repository.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "fr"
+      ],
+      "region": "France",
+      "verifiedFrom": "https://github.com/Melvynx",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-27",
+      "cadence": "daily",
+      "evaluation": "Feed read 2026-11-28: 15 uploads 11-24 to 11-27: T3 Code reading Claude and Codex login files (11-27, row t3-code), three free alternatives to paid AI tools (11-27), Claude installing artifacts as apps (11-26). github.com/Melvynx links youtube.com/@melvynxdev, whose page carries this id. Suggested record person:melvyn-malherbe."
+    },
+    {
+      "id": "yt-campusx",
+      "name": "CampusX (YouTube, Hindi)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCWi3hpnq_Pe03nGxuS7isg",
+      "kind": "video-channel",
+      "covers": [
+        "learning"
+      ],
+      "use": "Free Hindi-language playlists on building AI agents (currently a Google ADK series on tools, MCP and structured output), next to paid course launches. Leads for the Hindi learning gap monitor.md records; confirm on the playlist that it is free. It teaches agent frameworks more than AI-assisted coding.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "person",
+      "language": [
+        "hi",
+        "en"
+      ],
+      "region": "India",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-23",
+      "cadence": "several-weekly",
+      "evaluation": "Feed read 2026-11-28: Google ADK series on 10-31, 11-06, 11-09, 11-13 (ADK + MCP), 11-18 and 11-23; 11-03 launched six paid courses. hub find 'Google ADK' matched nothing. Titles are English; the narration language was not checked. Its site links no channel, so the channel page (which carries this id) is the owner page."
+    },
+    {
+      "id": "site-producthunt-devtools",
+      "name": "Product Hunt: Developer Tools feed",
+      "url": "https://www.producthunt.com/feed?category=developer-tools",
+      "kind": "aggregator",
+      "covers": [
+        "tools",
+        "opportunities"
+      ],
+      "use": "Daily launches of commercial developer tools, now mostly AI coding agents and agent infrastructure, sometimes with launch-day free tiers or trials. Complements Show HN, which skews open source. Launches are makers' marketing ranked by upvotes: confirm plan, price and free-tier terms on the product's own pricing page.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "aggregator",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-26",
+      "cadence": "daily",
+      "evaluation": "Atom feed read 2026-11-28: 50 entries 10-23 to 11-26, about two thirds on AI, agents or coding. 11-26 Contral, a coding agent that teaches as it works (no catalogue match); 11-24 gpyou. Topic pages answer plain fetchers with 403; the feed loads. Many launches are short-lived."
+    },
+    {
+      "id": "list-awesome-agent-skills",
+      "name": "Awesome Agent Skills (VoltAgent)",
+      "url": "https://github.com/VoltAgent/awesome-agent-skills",
+      "kind": "github-list",
+      "covers": [
+        "tools"
+      ],
+      "use": "Agent skills published by tool and platform teams, plus community skills, for Claude Code, Codex and other agents. Read the commit feed monthly for new official skills and retirements; ignore community SEO and marketing skills. Confirm each skill on the publisher's own repository.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "community",
+      "feed": "https://github.com/VoltAgent/awesome-agent-skills/commits.atom",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-15",
+      "cadence": "weekly",
+      "evaluation": "Commit feed read 2026-11-28: a batch of merges on 11-15 (removing a retired OpenAI entry, adding Momentic and Assay skills). About 1,280 entries, kept by an agent-framework company, so read diffs only. Adds vendor-published skills beyond awesome-claude-code and the Agent Skills spec site already listed."
     }
   ]
 }

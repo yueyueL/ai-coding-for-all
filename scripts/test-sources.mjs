@@ -22,6 +22,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {copyRepository} from './lib/repo-copy.mjs';
 import {SCHEMA_FILE, SOURCES_FILE, schemaProblems, urlKey, validateSources} from './validate-sources.mjs';
+import {isFeed, newestDate, readTarget} from './sources-activity.mjs';
 
 const projectRoot = path.join(import.meta.dirname, '..');
 const schema = JSON.parse(fs.readFileSync(path.join(projectRoot, SCHEMA_FILE), 'utf8'));
@@ -37,9 +38,14 @@ const check = (name, fn) => {
 check('the registry in the repository is valid, and the command says what it read', () => {
   const result = spawnSync(process.execPath, [path.join(projectRoot, 'scripts', 'validate-sources.mjs')], {cwd: projectRoot, encoding: 'utf8'});
   assert.equal(result.status, 0, `${result.stdout}${result.stderr}`);
-  assert.match(result.stdout, /^validate-sources: \d+ sources valid \(priority 1\/2\/3: \d+\/\d+\/\d+; \d+ with a record; \d+ not in English\)$/m);
+  assert.match(result.stdout, /^validate-sources: \d+ sources valid \(priority 1\/2\/3: \d+\/\d+\/\d+; \d+ for discovery, \d+ on probation; \d+ with a record; \d+ not in English\)$/m);
   const doc = JSON.parse(fs.readFileSync(path.join(projectRoot, SOURCES_FILE), 'utf8'));
   assert.ok(doc.sources.some((source) => source.priority === 1), 'some sources are read every run');
+  // The registry is for discovery first (owner, 2026-11-28): at least half
+  // of it, and unofficial sources among the ones read every run.
+  const discovery = doc.sources.filter((source) => source.role === 'discovery');
+  assert.ok(discovery.length * 2 >= doc.sources.length, `${discovery.length} of ${doc.sources.length} sources are for discovery; keep at least half`);
+  assert.ok(doc.sources.some((source) => source.priority === 1 && source.trust !== 'official'), 'an unofficial source can be read every run');
 });
 
 check('npm run check runs the validator and this test', () => {
@@ -62,18 +68,25 @@ const valid = () => ({
   sources: [
     {
       id: 'x-example', name: 'Example (@example)', url: 'https://x.com/example', kind: 'x-account', covers: ['tools'],
-      use: 'Releases and plan changes; confirm on the changelog.', priority: 1, trust: 'official', language: ['en'], region: 'global',
-      verifiedFrom: 'https://example.org/', checked: today, record: 'example-tool',
+      use: 'Releases and plan changes; confirm on the changelog.', role: 'discovery', priority: 1, trust: 'official', access: 'x',
+      language: ['en'], region: 'global', verifiedFrom: 'https://example.org/', checked: today, record: 'example-tool',
     },
     {
       id: 'example-changelog', name: 'Example changelog', url: 'https://example.org/changelog', kind: 'release-notes', covers: ['tools'],
-      use: 'Every release, with its date; the page to cite.', priority: 2, trust: 'official', language: ['en', 'fr'], region: 'France',
-      checked: today, record: 'example-tool', informs: ['example-course'], notes: 'Probation since 2026-11-28.',
+      use: 'Every release, with its date; the page to cite.', role: 'confirmation', priority: 2, trust: 'official', language: ['en', 'fr'],
+      region: 'France', checked: today, record: 'example-tool', informs: ['example-course'], probationSince: today,
     },
     {
       id: 'ada-videos', name: 'Ada (videos)', url: 'https://videos.example.net/feed?channel=ada', kind: 'video-channel', covers: ['learning'],
-      use: 'Short lessons on coding with AI tools; a lead, so cite the provider.', priority: 3, trust: 'person', language: ['es'], region: 'global',
-      verifiedFrom: 'https://ada.example.net/', checked: today, record: 'person:ada-example',
+      use: 'Short lessons on coding with AI tools; a lead, so cite the provider.', role: 'discovery', priority: 3, trust: 'person',
+      language: ['es'], region: 'global', verifiedFrom: 'https://ada.example.net/', checked: today, record: 'person:ada-example',
+      feed: 'https://videos.example.net/rss?channel=ada', lastPost: '2026-11-20', cadence: 'weekly', lastUseful: '2026-11-01',
+      evaluation: 'Read 2026-11-28: weekly lessons; one surfaced a free course before its maker announced it.',
+    },
+    {
+      id: 'x-curator', name: 'A curator (@curator)', url: 'https://x.com/curator', kind: 'x-account', covers: ['opportunities'],
+      use: 'Student offers and free credits, often first; confirm each on the provider\'s page.', role: 'discovery', priority: 1,
+      trust: 'person', access: 'x', language: ['en'], region: 'global', checked: today, probationSince: today,
     },
   ],
 });
@@ -116,12 +129,30 @@ check('every field is known, required fields are there, and urls are https', () 
   refuses((doc) => { doc.version = 2; }, /^version: must be 1$/);
 });
 
-check('an X account and a person\'s channel need verifiedFrom; an X url is x.com/<handle>, verified from a page off X', () => {
-  refuses((doc) => { delete doc.sources[0].verifiedFrom; }, /^sources\[0\] \(x-example\): is missing verifiedFrom \(required when kind is "x-account"\)$/);
-  refuses((doc) => { delete doc.sources[2].verifiedFrom; }, /^sources\[2\] \(ada-videos\): is missing verifiedFrom \(required when trust is "person"\)$/);
+check('an official X account needs verifiedFrom off X; an X url is x.com/<handle> and its access is "x"; no feed is on X', () => {
+  refuses((doc) => { delete doc.sources[0].verifiedFrom; }, /^sources\[0\] \(x-example\): is missing verifiedFrom \(required when kind is "x-account" and trust is "official"\)$/);
   refuses((doc) => { doc.sources[0].url = 'https://twitter.com/example'; }, /an X account's url is https:\/\/x\.com\/<handle>, not https:\/\/twitter\.com\/example$/);
   refuses((doc) => { doc.sources[0].verifiedFrom = 'https://x.com/example'; }, /verifiedFrom must be an official page off X that links the handle/);
+  refuses((doc) => { delete doc.sources[3].access; }, /^sources\[3\] \(x-curator\): an X account's access is "x" .*not "open"$/);
+  refuses((doc) => { doc.sources[2].feed = 'https://x.com/ada'; }, /feed must not be on X/);
   assert.deepEqual(problemsOf((doc) => { delete doc.sources[1].verifiedFrom; }), [], 'an official changelog needs no verifying page');
+  // Discovery value is not authority: a person's channel, or an unofficial X
+  // curator, is a lead whose claims are confirmed elsewhere, so it needs no
+  // verifying page (owner, 2026-11-28).
+  assert.deepEqual(problemsOf((doc) => { delete doc.sources[2].verifiedFrom; }), [], 'a person\'s discovery channel needs no verifying page');
+  assert.deepEqual(problemsOf(() => {}).filter((problem) => problem.includes('x-curator')), [], 'an unofficial X curator read every run is valid');
+});
+
+check('every source says what it is for; probation, last post and last useful lead are dates; cadence and access are closed lists', () => {
+  refuses((doc) => { delete doc.sources[1].role; }, /^sources\[1\] \(example-changelog\): is missing role$/);
+  refuses((doc) => { doc.sources[1].role = 'evidence'; }, /\.role: "evidence" is not one of "discovery", "confirmation"$/);
+  refuses((doc) => { doc.sources[2].access = 'browser'; }, /\.access: "browser" is not one of /);
+  refuses((doc) => { doc.sources[2].cadence = 'hourly'; }, /\.cadence: "hourly" is not one of /);
+  refuses((doc) => { doc.sources[2].lastPost = '2026-12-05'; }, /lastPost 2026-12-05 is in the future/);
+  refuses((doc) => { doc.sources[2].lastUseful = '2026-02-30'; }, /lastUseful 2026-02-30 is not a real date$/);
+  refuses((doc) => { doc.sources[1].probationSince = 'last week'; }, /\.probationSince: "last week" does not match /);
+  refuses((doc) => { doc.sources[2].evaluation = 'ok'; }, /\.evaluation: must be at least 20 characters$/);
+  refuses((doc) => { doc.sources[1].notes = 'Probation since 2026-11-28.'; }, /says "Probation since" in notes: put the date in probationSince instead$/);
 });
 
 check('dates are real and no later than tomorrow', () => {
@@ -173,6 +204,32 @@ check('the command exits 1 with one line per problem, and 2 on a usage error', (
   }
 });
 
+// ---- the activity reader (scripts/sources-activity.mjs), without the network ------------
+
+check('the activity reader finds the newest date in RSS, Atom, JSON and HTML, and ignores dates after tomorrow', () => {
+  const now = new Date('2026-11-28T12:00:00Z');
+  assert.equal(newestDate('<rss><item><pubDate>Tue, 25 Nov 2026 09:00:00 GMT</pubDate></item><item><pubDate>Mon, 03 Nov 2026 09:00:00 GMT</pubDate></item></rss>', now), '2026-11-25');
+  assert.equal(newestDate('<feed><entry><updated>2026-11-27T10:00:00Z</updated></entry><entry><published>2026-10-01T10:00:00Z</published></entry></feed>', now), '2026-11-27');
+  assert.equal(newestDate('{"feed":[{"post":{"indexedAt":"2026-11-26T08:00:00.000Z"}}]}', now), '2026-11-26');
+  assert.equal(newestDate('<div class="tgme_widget_message"><time datetime="2026-11-24T18:31:00+00:00" class="time">18:31</time></div>', now), '2026-11-24');
+  assert.equal(newestDate('<updated>2027-03-01T00:00:00Z</updated><updated>2026-11-20T00:00:00Z</updated>', now), '2026-11-20', 'a date after tomorrow is ignored');
+  assert.equal(newestDate('<p>no dates here</p>', now), null);
+  assert.equal(newestDate('{"offers":[{"addedDate":"2026-11-27","deadline":"2027-06-30"}]}', now), '2026-11-27', 'an offer list\'s added date counts; its future deadline does not');
+  assert.equal(newestDate('{"data":[{"id":"a","created":1794787200},{"id":"b","created":1790000000}]}', now), '2026-11-16', 'Unix seconds');
+  assert.equal(newestDate('<relative-time datetime="2026-11-21T10:00:00Z">Nov 21</relative-time>', now), '2026-11-21', 'GitHub writes commit dates as relative-time');
+  // Only a feed can show that a source went quiet; a page may quote old dates.
+  assert.ok(isFeed('<?xml version="1.0"?><rss version="2.0">'));
+  assert.ok(isFeed('{"feed":[]}'));
+  assert.ok(!isFeed('<!doctype html><html><body><time datetime="2021-01-01">old</time>'));
+  // A GitHub list is read from its commit feed, never its README page.
+  assert.equal(readTarget({kind: 'github-list', url: 'https://github.com/owner/awesome-thing'}), 'https://github.com/owner/awesome-thing/commits.atom');
+  assert.equal(readTarget({kind: 'github-list', url: 'https://github.com/owner/awesome-thing', feed: 'https://example.org/feed.xml'}), 'https://example.org/feed.xml');
+  assert.equal(readTarget({kind: 'blog', url: 'https://example.org/'}), 'https://example.org/');
+  const scripts = JSON.parse(fs.readFileSync(path.join(projectRoot, 'package.json'), 'utf8')).scripts;
+  assert.equal(scripts['sources:activity'], 'node scripts/sources-activity.mjs');
+  assert.doesNotMatch(scripts.check, /sources:activity/, 'it needs the network, so npm run check does not run it');
+});
+
 // ---- a rename of a row a source names ---------------------------------------------------
 
 check('a rename of a row a source names is refused until maintenance/sources.json names the new id', () => {
@@ -204,4 +261,4 @@ check('a rename of a row a source names is refused until maintenance/sources.jso
   }
 });
 
-console.log(`Monitoring registry tests passed (${passed}): the registry is valid; ids, urls, enums, X accounts, people, dates, record and informs ids, source ids apart from row ids, unsupported schema keywords, the command's exits, and a rename refused until the registry follows.`);
+console.log(`Monitoring registry tests passed (${passed}): the registry is valid and at least half discovery; ids, urls, enums, roles, X accounts and feeds, people, dates, probation, record and informs ids, source ids apart from row ids, unsupported schema keywords, the command's exits, a rename refused until the registry follows, and the activity reader's dates.`);
