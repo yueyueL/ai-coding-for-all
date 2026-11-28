@@ -3795,6 +3795,79 @@
       "lastPost": "2026-11-15",
       "cadence": "weekly",
       "evaluation": "Commit feed read 2026-11-28: a batch of merges on 11-15 (removing a retired OpenAI entry, adding Momentic and Assay skills). About 1,280 entries, kept by an agent-framework company, so read diffs only. Adds vendor-published skills beyond awesome-claude-code and the Agent Skills spec site already listed."
+    },
+    {
+      "id": "x-jackluos3lpo",
+      "name": "jackluos (@jackluos3lpo)",
+      "url": "https://x.com/jackluos3lpo",
+      "kind": "x-account",
+      "covers": [
+        "opportunities",
+        "tools"
+      ],
+      "use": "Chinese posts on limited-time AI offers (coding-agent credits, Google AI and ChatGPT plan deals) and a daily 今日羊毛 freebies digest. Needs an X-capable agent. Skip region-pricing and sign-up workarounds. Confirm every offer and who may claim it on the vendor's own page.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "person",
+      "access": "x",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-25",
+      "cadence": "several-weekly",
+      "evaluation": "Checked 2026-11-28: Ordinary web search only (no X pages, no mirrors). Dates are decoded from status ids. 2026-11-19 (id 2123362035790712917): how to claim the Poke x Devin promotion (a free Devin Max month plus Bot credits). The promotion was real and ended 11-23 (aipromonow, dev.to), and Devin is already a catalogue row (devin). 2026-11-25: a 今日羊毛 daily digest of Black Friday deals (ChatGPT Business discount through an F6S code, Gemini and Google AI Pro annual plan at half price). I saw it onl"
+    },
+    {
+      "id": "x-shenghouxuyao",
+      "name": "诺诺 (@shenghouxuyao)",
+      "url": "https://x.com/shenghouxuyao",
+      "kind": "x-account",
+      "covers": [
+        "tools",
+        "opportunities"
+      ],
+      "use": "Chinese posts on small AI coding add-ons (such as Antigravity session plugins) and free model quotas for developers in China (Qiniu Conatus). Needs an X-capable agent. Read the repository or the provider's page, and skip 'AI gateway' relays that pool accounts.",
+      "role": "discovery",
+      "priority": 3,
+      "trust": "person",
+      "access": "x",
+      "language": [
+        "zh"
+      ],
+      "region": "China",
+      "checked": "2026-11-28",
+      "probationSince": "2026-11-28",
+      "lastPost": "2026-11-22",
+      "cadence": "several-weekly",
+      "evaluation": "Checked 2026-11-28: Ordinary web search, with dates decoded from status ids. 2026-11-15 (2121951511278199295): Antigravity History, a plugin to browse, search and export Antigravity chat sessions. 2026-11-15 (2122036409574043779): Antigravity Storage Manager (session backup and restore, Google Drive sync). 2026-11-22 (2124409806182400022): Qiniu's Conatus free model gives 100M tokens a day after real-name verification, through an OpenAI-compatible API that works with Codex and Claude Code. Qiniu"
+    },
+    {
+      "id": "openai-news",
+      "name": "OpenAI News (official RSS)",
+      "url": "https://openai.com/news/",
+      "kind": "blog",
+      "covers": [
+        "models",
+        "tools",
+        "opportunities",
+        "learning"
+      ],
+      "use": "Read only new items: model and product launches (GPT-6.x, Codex, API features), education and access programmes, and Codex engineering posts. Skip /business/customer-stories/ and /business/learn/ items. It is OpenAI's own page, so it can be quoted for OpenAI's own facts. It could instead become x-openai's `feed`.",
+      "role": "discovery",
+      "priority": 2,
+      "trust": "official",
+      "feed": "https://openai.com/news/rss.xml",
+      "language": [
+        "en"
+      ],
+      "region": "global",
+      "checked": "2026-11-28",
+      "lastPost": "2026-11-24",
+      "cadence": "daily",
+      "evaluation": "Checked 2026-11-28: Fetched 2026-11-28 with curl: HTTP 200 with the plain 'Mozilla/5.0' agent, text/xml, 870 KB, 1,430 items going back to 2015-12-11. openai.com/news/ answers 200 and declares the feed with <link rel=alternate type=application/rss+xml title='OpenAI News'>. 239 items since 2026-08-30, 17 of them customer stories or business webinars by URL path. Dated items: 2026-11-24 'GPT-6 models demonstrate intrinsic protein-design capabilities'; 2026-11-18 'Inside the Codex sandbox' (Enginee"
     }
   ]
 }

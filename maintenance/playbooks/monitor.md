@@ -77,6 +77,8 @@ Judge what it actually posts, never its fame or follower count. Read its recent 
 5. **No red flags.** No referral or affiliate farming, paid placement, SEO or AI-generated round-ups, engagement bait, crypto or airdrop farming, leaked keys, account sharing, piracy, or ToS-breaking "free" mirrors.
 6. **Privacy.** Only the public channels of people who publish in the field, professionally or as curators. Record only the name or handle they publish under.
 
+Without X access, an X account can still be judged from ordinary web search and the person's own off-X pages. A post's date is in its status id, found in a search result's URL: milliseconds since 1970 = (id >> 22) + 1288834974657. Never use a third-party X viewer, mirror or indexer, even when another assistant cites one: they get round X's login wall.
+
 Record the answers in the entry: `lastPost`, `cadence`, and `evaluation` (what you read that day, with dated examples). `verifiedFrom` is required only for an official X account: an impersonator could fake the provider's announcements. A person's or curator's channel needs none, because nothing it says is published unconfirmed. Give it when the person has their own page that links the channel.
 
 ## Finding new sources
@@ -115,7 +117,7 @@ Scout a little every week, from where the good leads came from:
 
 ## Gaps and lessons (2026-11-28)
 
-On 2026-11-28 the list was rebalanced toward discovery: 34 people, curators, forums, lists and newsletters joined on probation, from about 90 candidates judged on their recent posts. 33 of its 167 sources are in other languages only, among them Chinese, Japanese, Korean, French, Spanish and Hindi ones.
+On 2026-11-28 the list was rebalanced toward discovery: 36 people, curators, forums, lists and newsletters joined on probation, from about 100 candidates judged on their recent posts. 35 of its 170 sources are in other languages only, among them Chinese, Japanese, Korean, French, Spanish and Hindi ones.
 
 **Still thin.** Try these again at the monthly upkeep, and add one on probation when it passes.
 
@@ -131,9 +133,12 @@ On 2026-11-28 the list was rebalanced toward discovery: 34 people, curators, for
 - **hnrss.org keyword feeds:** they answered 502. Use the Hacker News Search (Algolia) API, as `hn-show-ai-coding` does.
 - **Free-API "welfare" forums and the deal and free boards of developer forums:** they answer 403 to fetchers, or are dominated by unofficial API relays, account resale, shared accounts and referral codes. A forum's AI coding board can pass when its own board does not, as V2EX's `vibecoding` node does.
 - **Perk directories and lists that sell placement,** or whose updates are written by an LLM pipeline.
+- **Aggregators fed by walled forums:** a radar that collects through a challenge solver or logged-in scraping inherits the forums' exclusion, however open its own feed is.
+- **Accounts that sell AI accounts or subscriptions, or teach getting round an offer's eligibility checks** (bought verification codes, masked location): their posts are not neutral leads.
 - **General tech newsletters and accounts** where AI coding is under one item in ten, however well known.
 
 **Next to try:**
+- X accounts suggested on 2026-11-28 that need an agent with X access to judge (no dated post was findable without X): @fanfankp and @pytzl. @GitHub_Daily is borderline (about one post in five fits); add it if a third or more of its recent posts are on AI coding;
 - the Discourse forums of AI coding tools (their RSS);
 - Mastodon hashtag RSS;
 - Habr's AI hubs (this would need a new region);
