@@ -2,10 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://yueyuel.github.io/ai-coding-for-all/maintenance/sources.schema.json",
   "title": "Monitoring sources",
-  "description": "The places maintenance agents watch, to find changes and new things early (maintenance/sources.json). Internal research intelligence, never shown on the site. A source is a lead, never evidence: a change quotes the provider's own page in a change request. Discovery value (role, priority) is separate from authority (trust): an unofficial person can be a priority 1 discovery source. scripts/validate-sources.mjs enforces this schema and the rules it cannot say: unique ids and urls, real dates no later than tomorrow, an official X handle verified from a page off X, and every record or informs id naming a live row (or person:<id>, a person). maintenance/playbooks/monitor.md says how to use, evaluate and change the list.",
+  "description": "The places maintenance agents watch, to find changes and new things early (maintenance/sources.json). Internal research intelligence, never shown on the site. A source is a lead, never evidence: a change quotes the provider's own page in a change request. Discovery value (role, priority) is separate from authority (trust): an unofficial person can be a priority 1 discovery source. Broad discovery, strict verification: a source is judged over time on its verified finds, and individual posts are filtered rather than whole sources excluded. scripts/validate-sources.mjs enforces this schema and the rules it cannot say: unique ids and urls, real dates no later than tomorrow, an official X handle verified from a page off X, and every record or informs id naming a live row (or person:<id>, a person). maintenance/playbooks/monitor.md says how to use, evaluate and change the list.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "updated", "sources"],
+  "required": [
+    "version",
+    "updated",
+    "sources"
+  ],
   "properties": {
     "$comment": {
       "type": "string"
@@ -34,7 +38,20 @@
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "url", "kind", "covers", "use", "role", "priority", "trust", "language", "region", "checked"],
+      "required": [
+        "id",
+        "name",
+        "url",
+        "kind",
+        "covers",
+        "use",
+        "role",
+        "priority",
+        "trust",
+        "language",
+        "region",
+        "checked"
+      ],
       "properties": {
         "id": {
           "type": "string",
@@ -80,7 +97,14 @@
           "minItems": 1,
           "uniqueItems": true,
           "items": {
-            "enum": ["tools", "models", "learning", "opportunities", "research", "community"]
+            "enum": [
+              "tools",
+              "models",
+              "learning",
+              "opportunities",
+              "research",
+              "community"
+            ]
           }
         },
         "use": {
@@ -91,19 +115,35 @@
         },
         "role": {
           "description": "discovery: read on its cadence to find new things early (a person, a curator, a forum, a list, a changelog where releases first appear). confirmation: the provider's own page, read to confirm and cite a fact when a task needs it.",
-          "enum": ["discovery", "confirmation"]
+          "enum": [
+            "discovery",
+            "confirmation"
+          ]
         },
         "priority": {
           "description": "How often to read it, from its discovery value. 1: every run (daily). 2: weekly. 3: monthly, or when a task needs it.",
-          "enum": [1, 2, 3]
+          "enum": [
+            1,
+            2,
+            3
+          ]
         },
         "trust": {
           "description": "Authority, not value. official: the provider's own channel. person, community, aggregator: leads only, whatever their priority.",
-          "enum": ["official", "person", "community", "aggregator"]
+          "enum": [
+            "official",
+            "person",
+            "community",
+            "aggregator"
+          ]
         },
         "access": {
-          "description": "How an agent reads it. open (the default): a plain fetch or feed works. x: only an agent with X access can read it (never sign in for this; an agent without it skips the source and says so). login: it needs a login, so read it only through its feed, or skip it.",
-          "enum": ["open", "x", "login"]
+          "description": "How an agent reads it. open (the default): a plain fetch or feed works. x: read on X itself, through X's own publicly accessible pages or an agent's authorised native X access and search; an agent that can do neither reads the feed, if any, or skips the source and says so. Never sign in for this, use a third-party X viewer, or get round an access restriction. login: it needs a login, so read it only through its feed, or skip it.",
+          "enum": [
+            "open",
+            "x",
+            "login"
+          ]
         },
         "feed": {
           "type": "string",
@@ -156,9 +196,17 @@
           "$ref": "#/$defs/date",
           "description": "The day the url (and verifiedFrom) last loaded and was confirmed (YYYY-MM-DD)."
         },
-        "probationSince": {
+        "status": {
+          "description": "active (the default): read on its cadence. probation: on trial since statusSince, read at least weekly so the trial yields evidence, then promoted or removed. candidate: promising but not yet evaluated, typically an account only an agent with X access can judge; not read on a cadence until it is evaluated.",
+          "enum": [
+            "active",
+            "probation",
+            "candidate"
+          ]
+        },
+        "statusSince": {
           "$ref": "#/$defs/date",
-          "description": "Added on trial that day. It is promoted (the field removed) or removed after 4 to 8 weeks (maintenance/playbooks/monitor.md)."
+          "description": "The day the source entered its current status. Required for probation and candidate."
         },
         "lastPost": {
           "$ref": "#/$defs/date",
@@ -166,11 +214,22 @@
         },
         "cadence": {
           "description": "How often it posts, as observed when it was last checked.",
-          "enum": ["daily", "several-weekly", "weekly", "monthly", "irregular", "unknown"]
+          "enum": [
+            "daily",
+            "several-weekly",
+            "weekly",
+            "monthly",
+            "irregular",
+            "unknown"
+          ]
         },
         "lastUseful": {
           "$ref": "#/$defs/date",
           "description": "The last day a lead from it became an accepted change, or a reported lead a person acted on."
+        },
+        "finds": {
+          "type": "integer",
+          "description": "Unique, relevant discoveries credited to this source that were then confirmed on the provider's own page (a catalogue change, or a lead a person acted on). The weekly upkeep adds to it from the reports; sources are judged on it over time."
         },
         "evaluation": {
           "type": "string",
@@ -212,7 +271,43 @@
             }
           },
           "then": {
-            "required": ["verifiedFrom"]
+            "required": [
+              "verifiedFrom"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "probation"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "statusSince"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "candidate"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "statusSince"
+            ]
           }
         }
       ]

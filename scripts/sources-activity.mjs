@@ -11,9 +11,10 @@
 // upkeep (monitor.md) acts on the list; this script never edits the registry.
 //
 // A source with access "x" or "login" is read through its open `feed` (a
-// person's newsletter or blog) when it has one, and skipped otherwise: only
-// an agent with X access reads X, and nobody signs in or uses a service that
-// gets round a login wall for this.
+// person's newsletter or blog) when it has one, and skipped otherwise. This
+// script never polls X: agents read X accounts themselves, on X's own public
+// pages or with authorised native X access. Nobody signs in or uses a service
+// that gets round an access restriction for this.
 // It is not part of `npm run check`: it needs the network, and its answer
 // changes daily.
 //
@@ -121,7 +122,7 @@ async function main(args) {
       // An X or login-only source is read through its open feed when it has
       // one (a person's newsletter or blog), and skipped otherwise.
       if ((source.access === 'x' || source.access === 'login') && !source.feed) {
-        rows.push({id: source.id, state: 'skipped', note: source.access === 'x' ? 'needs an agent with X access' : 'needs a login'});
+        rows.push({id: source.id, state: 'skipped', note: source.access === 'x' ? 'an X account: read it on X (agents do, this script does not)' : 'needs a login'});
         continue;
       }
       const target = readTarget(source);

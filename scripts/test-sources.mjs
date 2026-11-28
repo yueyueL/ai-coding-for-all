@@ -38,7 +38,7 @@ const check = (name, fn) => {
 check('the registry in the repository is valid, and the command says what it read', () => {
   const result = spawnSync(process.execPath, [path.join(projectRoot, 'scripts', 'validate-sources.mjs')], {cwd: projectRoot, encoding: 'utf8'});
   assert.equal(result.status, 0, `${result.stdout}${result.stderr}`);
-  assert.match(result.stdout, /^validate-sources: \d+ sources valid \(priority 1\/2\/3: \d+\/\d+\/\d+; \d+ for discovery, \d+ on probation; \d+ with a record; \d+ not in English\)$/m);
+  assert.match(result.stdout, /^validate-sources: \d+ sources valid \(priority 1\/2\/3: \d+\/\d+\/\d+; \d+ for discovery; \d+ on probation, \d+ candidates; \d+ with a record; \d+ not in English\)$/m);
   const doc = JSON.parse(fs.readFileSync(path.join(projectRoot, SOURCES_FILE), 'utf8'));
   assert.ok(doc.sources.some((source) => source.priority === 1), 'some sources are read every run');
   // The registry is for discovery first (owner, 2026-11-28): at least half
@@ -74,7 +74,7 @@ const valid = () => ({
     {
       id: 'example-changelog', name: 'Example changelog', url: 'https://example.org/changelog', kind: 'release-notes', covers: ['tools'],
       use: 'Every release, with its date; the page to cite.', role: 'confirmation', priority: 2, trust: 'official', language: ['en', 'fr'],
-      region: 'France', checked: today, record: 'example-tool', informs: ['example-course'], probationSince: today,
+      region: 'France', checked: today, status: 'probation', statusSince: today, record: 'example-tool', informs: ['example-course'],
     },
     {
       id: 'ada-videos', name: 'Ada (videos)', url: 'https://videos.example.net/feed?channel=ada', kind: 'video-channel', covers: ['learning'],
@@ -86,7 +86,7 @@ const valid = () => ({
     {
       id: 'x-curator', name: 'A curator (@curator)', url: 'https://x.com/curator', kind: 'x-account', covers: ['opportunities'],
       use: 'Student offers and free credits, often first; confirm each on the provider\'s page.', role: 'discovery', priority: 1,
-      trust: 'person', access: 'x', language: ['en'], region: 'global', checked: today, probationSince: today,
+      trust: 'person', access: 'x', language: ['en'], region: 'global', checked: today, status: 'candidate', statusSince: today,
     },
   ],
 });
@@ -143,16 +143,22 @@ check('an official X account needs verifiedFrom off X; an X url is x.com/<handle
   assert.deepEqual(problemsOf(() => {}).filter((problem) => problem.includes('x-curator')), [], 'an unofficial X curator read every run is valid');
 });
 
-check('every source says what it is for; probation, last post and last useful lead are dates; cadence and access are closed lists', () => {
+check('every source says what it is for; status, last post and last useful lead are dates; finds is a count; cadence and access are closed lists', () => {
   refuses((doc) => { delete doc.sources[1].role; }, /^sources\[1\] \(example-changelog\): is missing role$/);
   refuses((doc) => { doc.sources[1].role = 'evidence'; }, /\.role: "evidence" is not one of "discovery", "confirmation"$/);
   refuses((doc) => { doc.sources[2].access = 'browser'; }, /\.access: "browser" is not one of /);
   refuses((doc) => { doc.sources[2].cadence = 'hourly'; }, /\.cadence: "hourly" is not one of /);
   refuses((doc) => { doc.sources[2].lastPost = '2026-12-05'; }, /lastPost 2026-12-05 is in the future/);
   refuses((doc) => { doc.sources[2].lastUseful = '2026-02-30'; }, /lastUseful 2026-02-30 is not a real date$/);
-  refuses((doc) => { doc.sources[1].probationSince = 'last week'; }, /\.probationSince: "last week" does not match /);
+  refuses((doc) => { doc.sources[1].statusSince = 'last week'; }, /\.statusSince: "last week" does not match /);
+  refuses((doc) => { delete doc.sources[1].statusSince; }, /is missing statusSince \(required when status is "probation"\)$/);
+  refuses((doc) => { delete doc.sources[3].statusSince; }, /is missing statusSince \(required when status is "candidate"\)$/);
+  refuses((doc) => { doc.sources[1].status = 'trial'; }, /\.status: "trial" is not one of "active", "probation", "candidate"$/);
+  refuses((doc) => { doc.sources[2].finds = 2.5; }, /\.finds: must be a integer, not number$/);
+  refuses((doc) => { doc.sources[2].finds = -1; }, /finds is a count of verified discoveries, never -1$/);
+  assert.deepEqual(problemsOf((doc) => { doc.sources[2].finds = 3; delete doc.sources[1].status; delete doc.sources[1].statusSince; }), [], 'an active source needs no status date');
   refuses((doc) => { doc.sources[2].evaluation = 'ok'; }, /\.evaluation: must be at least 20 characters$/);
-  refuses((doc) => { doc.sources[1].notes = 'Probation since 2026-11-28.'; }, /says "Probation since" in notes: put the date in probationSince instead$/);
+  refuses((doc) => { doc.sources[1].notes = 'Probation since 2026-11-28.'; }, /says "Probation since" in notes: use status "probation" and statusSince instead$/);
 });
 
 check('dates are real and no later than tomorrow', () => {

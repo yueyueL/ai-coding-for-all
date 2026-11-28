@@ -96,7 +96,7 @@ git branch -D agent/<id>
 git clean -fd
 ```
 
-**Monitor.** Each run also reads the priority 1 sources and that day's share of priority 2 ([monitor.md](monitor.md)). Most are discovery sources run by people and communities, so every lead is confirmed on the provider's own page. An agent without X access skips the `access: "x"` sources and says so. A lead about a row with an open task moves that task to the front. Any other lead goes in the report, with the id of the source it came from.
+**Monitor.** Each run also reads the priority 1 sources and that day's share of priority 2 ([monitor.md](monitor.md)). Most are discovery sources run by people and communities: skip their unsafe or off-topic posts, and confirm every lead on the provider's own page. Read `access: "x"` sources on X's own public pages or with authorised native X access; an agent that can do neither skips them and says so. Candidates are not read on a cadence. A lead about a row with an open task moves that task to the front. Any other lead goes in the report, with the id of the source it came from.
 
 ### Reviewer: every open agent pull request
 
@@ -196,7 +196,7 @@ Once a week, in its own clone, the routine looks for up to five useful things th
 
 The list goes in the report. Discovery never changes the repository, pushes or opens a pull request. A person decides what to add, and the change follows [discover.md](discover.md).
 
-The same day, the routine may open the one weekly sources upkeep pull request from a `sources/<date>` branch ([monitor.md](monitor.md#weekly-sources-upkeep)): quiet or dead sources out, `lastUseful` from the week's reports, probation settled, and up to five new sources it scouted. It changes only `maintenance/sources.json`. CI checks it with `npm run check`, and a person reviews and merges it.
+The same day, the routine may open the one weekly sources upkeep pull request from a `sources/<date>` branch ([monitor.md](monitor.md#weekly-sources-upkeep)): quiet or dead sources out, `finds` and `lastUseful` credited from the week's reports, candidates evaluated, probation settled, and new sources it scouted. It changes only `maintenance/sources.json`. CI checks it with `npm run check`, and a person reviews and merges it.
 
 ## Starting out
 

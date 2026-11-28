@@ -18,7 +18,9 @@
 //   - an X account's url is https://x.com/<handle>, its access is "x", and
 //     the page that verifies it (required for an official account) is not
 //     on X; no feed is on X;
-//   - probation is the probationSince date, never a "Probation since" note;
+//   - status and its statusSince date say whether a source is active, on
+//     probation or a candidate, never a "Probation since" note; finds is a
+//     count, never negative;
 //   - every `record` and `informs` id names a live row in
 //     data/landscape-source/ (a `record` may be person:<id>, a person in
 //     data/people.json); a removed id names its successor when it has one;
@@ -239,15 +241,16 @@ export function validateSources({doc, schema, catalogue, today}) {
       if (urls.has(key)) say(index, `has the url of ${label(urls.get(key))} (${source.url})`);
       else urls.set(key, index);
     }
-    for (const field of ['checked', 'probationSince', 'lastPost', 'lastUseful']) {
+    for (const field of ['checked', 'statusSince', 'lastPost', 'lastUseful']) {
       const problem = dateProblem(source[field], today);
       if (problem) say(index, `${field} ${problem}`);
     }
-    // One place says a source is on trial: the field, which the monthly
-    // upkeep can sort by. The old "Probation since" note would say it twice.
+    // One place says a source is on trial: status and statusSince, which the
+    // weekly upkeep sorts by. The old "Probation since" note would say it twice.
     if (typeof source.notes === 'string' && /probation since/i.test(source.notes)) {
-      say(index, 'says "Probation since" in notes: put the date in probationSince instead');
+      say(index, 'says "Probation since" in notes: use status "probation" and statusSince instead');
     }
+    if (Number.isInteger(source.finds) && source.finds < 0) say(index, `finds is a count of verified discoveries, never ${source.finds}`);
     if (source.kind === 'x-account') {
       if (typeof source.url === 'string' && !/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(source.url)) say(index, `an X account's url is https://x.com/<handle>, not ${source.url}`);
       if (typeof source.verifiedFrom === 'string' && onX(source.verifiedFrom)) say(index, `verifiedFrom must be an official page off X that links the handle, not ${source.verifiedFrom}`);
@@ -272,7 +275,8 @@ export function validateSources({doc, schema, catalogue, today}) {
     sources: sources.length,
     priority: [1, 2, 3].map((priority) => count((source) => source?.priority === priority)),
     discovery: count((source) => source?.role === 'discovery'),
-    probation: count((source) => typeof source?.probationSince === 'string'),
+    probation: count((source) => source?.status === 'probation'),
+    candidates: count((source) => source?.status === 'candidate'),
     withRecord: count((source) => typeof source?.record === 'string'),
     notEnglish: count((source) => Array.isArray(source?.language) && !source.language.includes('en')),
   };
@@ -317,7 +321,7 @@ function main(args) {
     process.exitCode = 1;
     return;
   }
-  console.log(`validate-sources: ${summary.sources} sources valid (priority 1/2/3: ${summary.priority.join('/')}; ${summary.discovery} for discovery, ${summary.probation} on probation; ${summary.withRecord} with a record; ${summary.notEnglish} not in English)`);
+  console.log(`validate-sources: ${summary.sources} sources valid (priority 1/2/3: ${summary.priority.join('/')}; ${summary.discovery} for discovery; ${summary.probation} on probation, ${summary.candidates} candidates; ${summary.withRecord} with a record; ${summary.notEnglish} not in English)`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
