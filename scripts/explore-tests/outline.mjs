@@ -579,7 +579,7 @@ export default async function outlineChecks({check, assert, model, input, explor
         assert.ok(ids.has(key), `/explore#${key} lands`);
         assert.match(main, new RegExp(`<a[^>]*href=["']?#${key}["'\\s][^>]*data-node=["']?${key}["'\\s>]`), `${key}: the map links its dossier`);
         const article = main.slice(main.search(new RegExp(`<article[^>]*id=["']?${key}["'\\s>]`)));
-        assert.match(article.slice(0, article.indexOf('</article>')), new RegExp(`href=["']?/ai-coding-for-all/explore/${key}["'\\s>]`), `${key}: its dossier opens its guide`);
+        assert.match(article.slice(0, article.indexOf('</article>')), new RegExp(`href=["']?/explore/${key}["'\\s>]`), `${key}: its dossier opens its guide`);
       }
       for (const zone of model.zones) assert.ok(ids.has(`zone-${zone.key}`), `#zone-${zone.key} lands`);
       for (const id of ['ways-in', 'how-this-page-is-made', 'start-from-where-you-are', 'how-the-areas-connect', 'field-guides']) assert.ok(ids.has(id), `#${id} lands`);

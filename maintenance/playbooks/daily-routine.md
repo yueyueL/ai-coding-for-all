@@ -127,7 +127,7 @@ gh pr list --state open --limit 300 --json number,title,url,headRefName,headRefO
 Add these to what the coordinator and the reviewer found:
 
 ```bash
-npm run hub -- report --pending "$STATE/pending.json" --set-aside "$STATE/set-aside.json" --site https://yueyuel.github.io/ai-coding-for-all/build-info.json
+npm run hub -- report --pending "$STATE/pending.json" --set-aside "$STATE/set-aside.json" --site https://aicodingforall.org/build-info.json
 gh pr list --state merged --search "merged:>=<yesterday's date>" --json number,title
 gh run list --workflow deploy.yml --limit 3 --json status,conclusion,headSha,url
 ```

@@ -45,12 +45,9 @@ function readSitemapRoutes(buildRoot) {
   // hangs off it. Deriving the base path this way keeps this file from
   // hard-coding a value that lives in docusaurus.config.ts, which this script
   // must never depend on for correctness.
-  let basePath = pathnames.reduce((shortest, current) =>
+  const basePath = pathnames.reduce((shortest, current) =>
     current.length < shortest.length ? current : shortest,
-  );
-  if (basePath.length > 1 && basePath.endsWith('/')) {
-    basePath = basePath.slice(0, -1);
-  }
+  ).replace(/\/$/, '');
   return {basePath, pathnames};
 }
 
@@ -192,6 +189,13 @@ export function loadSite(buildRoot) {
   const fileCache = new Map();
   const linkCache = new Map();
 
+  function routeForHref(href) {
+    if (!href || href.startsWith('//')) return null;
+    return href === basePath || href.startsWith(`${basePath}/`)
+      ? normalizeRoute(href.slice(basePath.length))
+      : null;
+  }
+
   function fileFor(route) {
     const key = normalizeRoute(route);
     if (!fileCache.has(key)) {
@@ -227,11 +231,8 @@ export function loadSite(buildRoot) {
     const toInternal = (entries) => {
       const seen = new Map();
       for (const {href, atRest} of entries) {
-        if (!href.startsWith(basePath)) {
-          continue;
-        }
-        const target = normalizeRoute(href.slice(basePath.length) || '/');
-        if (!known.has(target)) {
+        const target = routeForHref(href);
+        if (target === null || !known.has(target)) {
           continue;
         }
         // A route reached at rest anywhere on the page counts as at rest.
@@ -291,7 +292,7 @@ export function loadSite(buildRoot) {
   }
 
   return {
-    basePath,
+    routeForHref,
     buildRoot,
     routes,
     nonTagRoutes,

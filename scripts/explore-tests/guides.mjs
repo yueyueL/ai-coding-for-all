@@ -348,7 +348,6 @@ export default async function guidesChecks({check, assert, model, explore, modul
   if (useBuild) {
     check('built: each route page carries one line back to exactly the guides that name it, and no other doc page carries one', () => {
       const buildDir = path.join(root, 'build');
-      const base = '/ai-coding-for-all/';
       const expected = new Map();
       for (const [key, to] of Object.entries(input.vocab.topicRoutes)) {
         const page = String(to).split('#')[0];
@@ -370,7 +369,7 @@ export default async function guidesChecks({check, assert, model, explore, modul
         }
         assert.equal(lines.length, 1, `${doc.permalink}: one line back`);
         const hrefs = [...lines[0].matchAll(/href=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g)].map((m) => m[1] ?? m[2] ?? m[3]);
-        assert.deepEqual(hrefs, owners.map((key) => `${base.replace(/\/$/, '')}${areaGuidePath(key)}`), `${doc.permalink}: links its guides`);
+        assert.deepEqual(hrefs, owners.map(areaGuidePath), `${doc.permalink}: links its guides`);
         assert.match(lines[0], /See the whole area on one page:/);
         routePages += 1;
       }

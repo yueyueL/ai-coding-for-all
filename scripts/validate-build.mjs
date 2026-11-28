@@ -24,6 +24,7 @@ const {
 
 const projectRoot = process.cwd();
 const buildRoot = path.join(projectRoot, 'build');
+const SITE_ORIGIN = 'https://aicodingforall.org';
 const errors = [];
 
 // Only what sits inside <main>. The navbar and footer link the maps, /docs/tools,
@@ -694,7 +695,7 @@ const HEAVY_ROUTE_CHUNKS = new Map([
 // to the data and dropped by the plugin, or a link that resolves to nothing,
 // fails the build rather than a reader.
 {
-  const baseUrl = '/ai-coding-for-all/';
+  const baseUrl = '/';
   const appendixPath = 'people/evidence/index.html';
   const roster = JSON.parse(
     fs.readFileSync(path.join(projectRoot, 'data', 'people.json'), 'utf8'),
@@ -921,11 +922,11 @@ const HEAVY_ROUTE_CHUNKS = new Map([
         for (const href of hrefs) {
           worksLinks += 1;
           const url = new URL(href, 'https://hub.invalid');
-          if (!url.pathname.startsWith(baseUrl)) {
-            deadWorks.push(`${person.id}: ${href} (outside ${baseUrl})`);
+          if (url.origin !== 'https://hub.invalid') {
+            deadWorks.push(`${person.id}: ${href} (outside the site)`);
             continue;
           }
-          const file = builtFileFor(url.pathname.slice(baseUrl.length));
+          const file = builtFileFor(url.pathname);
           const fragment = url.hash ? decodeURIComponent(url.hash.slice(1)) : '';
           if (!file) {
             deadWorks.push(`${person.id}: ${href} (no built page)`);
@@ -1086,10 +1087,10 @@ const sitemapFile = path.join(buildRoot, 'sitemap.xml');
 if (!fs.existsSync(sitemapFile)) {
   errors.push('sitemap.xml: expected production sitemap is missing');
 } else {
-  const sitemapUrls = countMatches(
-    fs.readFileSync(sitemapFile, 'utf8'),
-    /<url>/g,
-  );
+  const sitemapUrls = [...fs.readFileSync(sitemapFile, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((match) => new URL(match[1]));
+  const wrongOrigin = sitemapUrls.find((url) => url.origin !== SITE_ORIGIN);
+  if (wrongOrigin) errors.push(`sitemap.xml: expected URLs on ${SITE_ORIGIN}, found ${wrongOrigin.href}`);
   // Raised 2026-08-05 (486 -> 487) for the net sitemap effect of the eight
   // independently verified canonical opportunity pages added by the global
   // audit. The documentation/surface ratchet in validate-governance carries
@@ -1312,11 +1313,7 @@ if (!fs.existsSync(sitemapFile)) {
   // the last built sitemap). Each address forwards (data/redirects.json). The
   // ceiling follows the count down: the freed slots are not banked.
   const SITEMAP_BASE_CEILING = 536;
-  const sitemapPaths = [...fs.readFileSync(sitemapFile, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => {
-    const pathname = new URL(match[1]).pathname;
-    const siteBase = '/ai-coding-for-all';
-    return pathname.startsWith(siteBase) ? pathname.slice(siteBase.length) || '/' : pathname;
-  });
+  const sitemapPaths = sitemapUrls.map((url) => url.pathname);
   const explorePages = require('../plugins/explore-pages.js');
   const manifestFile = path.join(projectRoot, '.docusaurus', 'explore-pages', 'default', explorePages.ROUTES_MANIFEST);
   const exploreSitemap = explorePages.sitemapExploreProblems({
@@ -1361,12 +1358,12 @@ if (!fs.existsSync(sitemapFile)) {
     `${SITEMAP_BASE_CEILING} + ${exploreSitemap.exploreRoutes.length} registered /explore routes` +
     ` + ${timeSitemap.routes.length} registered time-pages routes` +
     ` + ${opportunitySitemap.routes.length} registered opportunity-pages routes`;
-  if (sitemapUrls > SITEMAP_ROUTE_CEILING) {
+  if (sitemapUrls.length > SITEMAP_ROUTE_CEILING) {
     errors.push(
-      `sitemap.xml: ${sitemapUrls} learner URLs exceed the ${SITEMAP_ROUTE_CEILING}-route ceiling (${ceilingWords})`,
+      `sitemap.xml: ${sitemapUrls.length} learner URLs exceed the ${SITEMAP_ROUTE_CEILING}-route ceiling (${ceilingWords})`,
     );
   } else {
-    notes.push(`sitemap contains ${sitemapUrls}/${SITEMAP_ROUTE_CEILING} learner URLs (${ceilingWords})`);
+    notes.push(`sitemap contains ${sitemapUrls.length}/${SITEMAP_ROUTE_CEILING} learner URLs (${ceilingWords})`);
   }
 }
 
@@ -2182,23 +2179,14 @@ expect(
         `landscape: incomplete card provenance — ${missingProvenance.length} card(s) missing a labelled row: ${missingProvenance.slice(0, 5).join(', ')}`,
       );
     }
-    // Logo srcs must carry the site baseUrl. The first deploy shipped bare
-    // /logos/... paths: files 200 at /ai-coding-for-all/logos/, every
-    // <img> 404 at /logos/ — and the local smoke test missed it because it
-    // counted rendered elements, not loaded ones. This pin executes the
-    // lesson.
-    if (/src="?\/logos\//.test(landscapeSource)) {
-      errors.push(
-        'landscape: logo <img> src without the site baseUrl — use useBaseUrl, bare /logos/ 404s on GitHub Pages',
-      );
-    }
-    const prefixedLogos = countMatches(
+    // Logos are served from /logos/ at the domain root.
+    const rootLogos = countMatches(
       landscapeSource,
-      /src="?\/ai-coding-for-all\/logos\//g,
+      /src=["']?\/logos\//g,
     );
-    if (prefixedLogos < 100) {
+    if (rootLogos < 100) {
       errors.push(
-        `landscape: only ${prefixedLogos} baseUrl-prefixed logo srcs rendered — expected hundreds; the logo pipeline broke`,
+        `landscape: only ${rootLogos} logo srcs under /logos/ — expected hundreds`,
       );
     }
     // Every tile renders exactly one mark in its summary. The adjacent
@@ -2514,15 +2502,15 @@ function entryEvidenceReachesTheReader(html, sourceUrl) {
 for (const localePrefix of ['', 'sw/', 'zh-Hans/']) {
   expectRedirect(
     `${localePrefix}docs/start-here/index.html`,
-    '/ai-coding-for-all/',
+    '/',
   );
   expectRedirect(
     `${localePrefix}docs/start-here/choose-your-first-ai-coding-tool/index.html`,
-    '/ai-coding-for-all/docs/tools',
+    '/docs/tools',
   );
   expectRedirect(
     `${localePrefix}docs/learn/collections/best-free-for-complete-beginners/index.html`,
-    '/ai-coding-for-all/',
+    '/',
   );
 }
 
@@ -4623,8 +4611,7 @@ if (globalSearchIndex) {
   );
   const titleMatch = configSource.match(/title:\s*'([^']+)'/);
   const siteTitle = titleMatch ? titleMatch[1] : 'AI Coding for All';
-  const origin = 'https://yueyuel.github.io';
-  const baseUrl = '/ai-coding-for-all';
+  const siteRoot = `${SITE_ORIGIN}/`;
 
   if (llmsTxt) {
     if (!llmsTxt.startsWith(`# ${siteTitle}\n`)) {
@@ -4657,10 +4644,10 @@ if (globalSearchIndex) {
     }
     const siteLinks = listItems
       .map((match) => match[1])
-      .filter((href) => href.startsWith(`${origin}${baseUrl}`));
+      .filter((href) => href.startsWith(siteRoot));
     if (siteLinks.length === 0) {
       errors.push(
-        'llms.txt: expected absolute site URLs (origin + baseUrl), found none',
+        `llms.txt: expected absolute site URLs under ${siteRoot}, found none`,
       );
     }
     const missingTargets = [];
@@ -4673,8 +4660,7 @@ if (globalSearchIndex) {
         continue;
       }
       const rel = href
-        .slice(`${origin}${baseUrl}`.length)
-        .replace(/^\//, '')
+        .slice(siteRoot.length)
         .replace(/\/+$/, '');
       const htmlFile = rel
         ? path.join(buildRoot, `${rel}.html`)

@@ -42,7 +42,7 @@ Much advice online assumes fast wifi and a new machine. These do not:
   things most worth saving.
 - **Take this whole site with you.** Every guide here is published as one
   plain-text file of about 3 MB at
-  [llms-full.txt](https://yueyuel.github.io/ai-coding-for-all/llms-full.txt)
+  [llms-full.txt](https://aicodingforall.org/llms-full.txt)
   — save it while you are on wifi and read it offline in any text editor.
   Guides appear in full; catalogue-only entries appear as a name, one line,
   and the official link, with the full dated evidence on the live site.

@@ -15,8 +15,7 @@ const {chromium} = await import(
   path.join(process.cwd(), 'node_modules/@playwright/test/index.mjs')
 );
 const fixture = require('./fixtures/search-multilingual-holdout.json');
-const base =
-  process.argv[2] ?? 'http://127.0.0.1:4174/ai-coding-for-all';
+const base = (process.argv[2] ?? 'http://127.0.0.1:4174').replace(/\/+$/, '');
 
 const browser = await chromium.launch();
 const page = await browser.newPage();

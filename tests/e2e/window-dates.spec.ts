@@ -225,7 +225,7 @@ test.describe('the Opportunity Navigator', () => {
         expect(row.when, 'a dated row says its date in words').toMatch(new RegExp(`^(Closes|Apply by|Starts|Ends|Next date) ${dayWords(row.deadline, false)}|^(Closed|Started|Ended|Date passed) ${dayWords(row.deadline, true)}`));
         expect(row.time, 'with its date machine-readable').toBe(row.deadline);
       }
-      const permalink = row.href.replace(/^\/ai-coding-for-all/, '');
+      const permalink = row.href;
       const record = byPermalink.get(permalink);
       expect(record, `row ${permalink} is a generated entry`).toBeTruthy();
       if (record!.access?.region) {
@@ -243,7 +243,7 @@ test.describe('the Opportunity Navigator', () => {
     // starting points" since 2026-10-31).
     const starts = page.locator('[data-starts] [data-start]');
     const hrefs = await starts.evaluateAll((items) =>
-      items.map((item) => (item.querySelector('h3 a[href]')?.getAttribute('href') ?? '').replace(/^\/ai-coding-for-all/, '')));
+      items.map((item) => item.querySelector('h3 a[href]')?.getAttribute('href') ?? ''));
     expect(hrefs.length).toBeGreaterThan(0);
     expect(hrefs[0], 'a coding tool you use, not a plan or a sandbox').toMatch(/^\/docs\/tools\//);
     for (const href of hrefs) expect(assistive.has(href), `the start ${href} is not built for one way of working`).toBe(false);

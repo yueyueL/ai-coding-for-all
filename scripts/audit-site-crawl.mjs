@@ -24,9 +24,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BASE_PATH = '/ai-coding-for-all';
 const ORIGIN = 'http://127.0.0.1:4174';
-const BASE = `${ORIGIN}${BASE_PATH}/`;
 
 const args = process.argv.slice(2);
 const argOf = (flag, fallback) => {

@@ -485,7 +485,7 @@ test('the Resources sidebar labels its guides; Tools has no such group', async (
   expect(guideLinks.length).toBeGreaterThan(2);
   const shelfPaths = new Set(Object.values(sectionPages));
   for (const href of guideLinks) {
-    const pathname = href.replace(/^\/ai-coding-for-all/, '').replace(/\/$/, '');
+    const pathname = href.replace(/\/$/, '');
     expect(shelfPaths.has(pathname), `${pathname} is a shelf page filed under the guides`).toBe(false);
   }
   // The label is a caption, not a control.

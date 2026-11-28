@@ -58,7 +58,7 @@ test('a missing address with a trailing slash is answered once more without it, 
 // Fetch domain, which sees each hop. It counts the documents the tab commits.
 async function answerFolderLikePages(page: Page, folder: string): Promise<() => number> {
   const body = readFileSync(join(process.cwd(), 'build', '404.html')).toString('base64');
-  const bare = `/ai-coding-for-all/${folder}`;
+  const bare = `/${folder}`;
   const cdp = await page.context().newCDPSession(page);
   let commits = 0;
   cdp.on('Page.frameNavigated', ({frame}) => {
@@ -130,7 +130,7 @@ for (const {start, guard, init} of CASES) {
       .catch(() => undefined);
     await page.waitForTimeout(1_000);
     expect(commits(), 'documents the tab committed: the page, and at most one hop').toBeLessThanOrEqual(2);
-    await expect(page).toHaveURL(/\/ai-coding-for-all\/docs\/$/);
+    await expect(page).toHaveURL('/docs/');
     await expect(page.locator('h1')).toHaveText(/can.t find that page/i);
   });
 }

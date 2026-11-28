@@ -80,11 +80,10 @@ jobs:
           retention-days: 1
           overwrite: true
       # No actions/configure-pages step: Pages is enabled once by hand before
-      # the first deploy (Settings → Pages → Build and deployment → Source:
-      # GitHub Actions), and the action's `enablement: true` would otherwise
-      # force `pages: write` onto the job that runs the toolchain. baseUrl
-      # comes from docusaurus.config.ts, not from that action. If Pages is
-      # ever disabled, the Deploy job fails until it is enabled there again.
+      # the first deploy (Settings → Pages → Source: GitHub Actions; Custom
+      # domain: aicodingforall.org). The root baseUrl comes from Docusaurus.
+      # GitHub uses the configured domain at publish time. The build job
+      # needs only repository read access.
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
@@ -336,10 +335,6 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    outputs:
-      # Published so the smoke job below tests the URL Pages actually returned,
-      # rather than a copy of the site URL written down in two places.
-      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
@@ -368,5 +363,5 @@ jobs:
       # those exact bytes before deployment. This final join asserts the SHA this
       # workflow built is the SHA the public site now reports, and that the
       # three maps still resolve and still carry their data.
-      - name: Smoke-test the published site
-        run: node scripts/smoke-deployment.mjs --base='${{ needs.deploy.outputs.page_url }}'
+      - name: Smoke-test the published HTTPS site
+        run: node scripts/smoke-deployment.mjs

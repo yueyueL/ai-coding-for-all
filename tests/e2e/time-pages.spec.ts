@@ -575,7 +575,7 @@ test.describe('the homepage strip', () => {
     const first = items.first();
     await expect(first).toContainText(left(expected[0]!) === 0 ? 'closes today' : 'closes ');
     const href = await first.getByRole('link').first().getAttribute('href');
-    expect(href, 'its card here, not the provider').toMatch(/^\/ai-coding-for-all\/docs\//);
+    expect(href, 'its card here, not the provider').toMatch(/^\/docs\//);
   });
 
   test('without JavaScript it says what the data alone can say', async ({browser}) => {

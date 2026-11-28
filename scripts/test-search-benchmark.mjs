@@ -1367,7 +1367,7 @@ function rankFusedPages(
 }
 
 function validateFusionControls() {
-  const catalog = (name) => `/ai-coding-for-all/landscape?q=${encodeURIComponent(name)}`;
+  const catalog = (name) => `/landscape?q=${encodeURIComponent(name)}`;
   for (const [title, terms, expected] of [
     ['Cedar Research Credits', ['research', 'credits', 'nonprofits'], true],
     ['Cedar Credits', ['research', 'credits', 'nonprofits'], false],
