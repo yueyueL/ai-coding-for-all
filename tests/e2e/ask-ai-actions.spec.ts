@@ -45,7 +45,7 @@ test('copies a usable prompt including actual page content, and separately copie
   await menu.getByRole('button', {name: /Copy a prompt with this page/}).click();
   await expect(menu.getByRole('status')).toHaveText('Prompt copied. Open a chat and paste it.');
   const prompt = await page.evaluate(() => navigator.clipboard.readText());
-  expect(prompt).toContain('https://yueyuel.github.io/ai-coding-for-all/docs/tools/app-builders/lovable');
+  expect(prompt).toContain('https://aicodingforall.org/docs/tools/app-builders/lovable');
   expect(prompt).toContain(`Here is the page text:\n\n${markdown}`);
   await menu.getByRole('button', {name: /Copy the page text/}).click();
   await expect(menu.getByRole('status')).toHaveText('Copied the page text.');

@@ -23,13 +23,14 @@
 // curl, because a smoke check that needs a browser is one that gets skipped.
 //
 // Usage:
-//   node scripts/smoke-deployment.mjs --base=https://host/path --sha=<sha>
-//   node scripts/smoke-deployment.mjs --base=http://127.0.0.1:4000/x  (local)
+//   node scripts/smoke-deployment.mjs --sha=<sha>  (public HTTPS site)
+//   node scripts/smoke-deployment.mjs --base=http://127.0.0.1:4000  (local)
 // --sha defaults to GITHUB_SHA, then to git HEAD; pass --sha=skip to check
 // only the routes (useful against a local build whose SHA is uninteresting).
 
 import {execFileSync} from 'node:child_process';
 
+const SITE_ORIGIN = 'https://aicodingforall.org';
 const args = new Map(
   process.argv.slice(2).map((a) => {
     const i = a.indexOf('=');
@@ -37,9 +38,9 @@ const args = new Map(
   }),
 );
 
-const base = (args.get('base') ?? '').replace(/\/$/, '');
+const base = (args.get('base') ?? SITE_ORIGIN).replace(/\/+$/, '');
 if (!base) {
-  console.error('smoke: --base=<url> is required');
+  console.error('smoke: --base needs a URL');
   process.exit(2);
 }
 
@@ -67,6 +68,9 @@ const notes = [];
 async function get(pathname) {
   const url = `${base}${pathname}`;
   const response = await fetch(url, {redirect: 'follow'});
+  if (base === SITE_ORIGIN && new URL(response.url).origin !== SITE_ORIGIN) {
+    throw new Error(`request redirected to ${response.url}`);
+  }
   const body = await response.text();
   return {url, status: response.status, body};
 }
@@ -84,11 +88,13 @@ async function waitForRevision() {
   const short = wantSha.slice(0, 7);
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     let info = null;
+    let saw = 'no readable build-info.json';
     try {
       const res = await get('/build-info.json');
       if (res.status === 200) info = JSON.parse(res.body);
-    } catch {
-      // Network hiccup or a half-published file; treated the same as a miss.
+      else saw = `HTTP ${res.status} at /build-info.json`;
+    } catch (error) {
+      saw = error.cause?.message ?? error.message;
     }
     if (info && (info.sha === wantSha || info.shortSha === short)) {
       notes.push(
@@ -96,7 +102,7 @@ async function waitForRevision() {
       );
       return true;
     }
-    const saw = info ? `${info.shortSha} built ${info.builtAt}` : 'no readable build-info.json';
+    if (info) saw = `${info.shortSha} built ${info.builtAt}`;
     if (attempt === attempts) {
       failures.push(
         `identity: after ${attempts} attempts the live site still reports ${saw}, ` +

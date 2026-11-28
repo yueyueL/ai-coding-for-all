@@ -11,7 +11,7 @@ import net from 'node:net';
 
 const PORT = Number(process.env.MULTILINGUAL_HOLDOUT_PORT ?? 4188);
 const DIR = process.env.GZIP_SERVE_DIR ?? 'build';
-const BASE = `http://127.0.0.1:${PORT}/ai-coding-for-all`;
+const BASE = `http://127.0.0.1:${PORT}`;
 
 if (!fs.existsSync(`${DIR}/search-index.json`)) {
   console.error(
@@ -68,9 +68,7 @@ const assertPortFree = async () => {
 const assertServingOurBuild = async () => {
   const local = fs.readFileSync(`${DIR}/search-index.json`);
   const probe = local.subarray(0, 96).toString('utf8');
-  const response = await fetch(
-    `http://127.0.0.1:${PORT}/ai-coding-for-all/search-index.json`,
-  );
+  const response = await fetch(`${BASE}/search-index.json`);
   const served = (await response.text()).slice(0, 96);
   if (served !== probe) {
     console.error(

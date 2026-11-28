@@ -85,13 +85,13 @@ if (!main) {
 // Internal, route-bearing anchors only. Same-page fragment links (the skip
 // link) and external links are not routes and are not the subject here.
 const rendered = anchors(main)
-  .filter((anchor) => anchor.href && anchor.href.startsWith(site.basePath))
   .map((anchor) => ({
-    href: normalizeRoute(anchor.href.slice(site.basePath.length) || '/'),
+    href: site.routeForHref(anchor.href),
     // A logo or a face is named by its aria-label.
     text: anchor.text || anchor.label,
     attrs: anchor.attrs,
-  }));
+  }))
+  .filter((anchor) => anchor.href !== null);
 
 const rows = Array.isArray(fixture.rows) ? fixture.rows : [];
 if (rows.length === 0) {

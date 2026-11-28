@@ -29,7 +29,7 @@ import {defineConfig} from '@playwright/test';
 // worktrees can run browser tests on one machine at the same time (each
 // against its own build/) instead of one silently testing the other's bytes.
 const PORT = Number(process.env.E2E_PORT ?? 4173);
-const BASE_URL = `http://127.0.0.1:${PORT}/ai-coding-for-all/`;
+const BASE_URL = `http://127.0.0.1:${PORT}/`;
 
 export default defineConfig({
   testDir: './tests/e2e',

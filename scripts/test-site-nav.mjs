@@ -23,7 +23,7 @@ import {
 } from '../src/data/siteNav.ts';
 
 const root = process.cwd();
-const BASE = '/ai-coding-for-all/';
+const BASE = '/';
 let passed = 0;
 function check(name, run) {
   run();

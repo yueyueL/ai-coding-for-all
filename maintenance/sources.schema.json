@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://yueyuel.github.io/ai-coding-for-all/maintenance/sources.schema.json",
+  "$id": "https://aicodingforall.org/maintenance/sources.schema.json",
   "title": "Monitoring sources",
   "description": "The places maintenance agents watch, to find changes and new things early (maintenance/sources.json). Internal research intelligence, never shown on the site. A source is a lead, never evidence: a change quotes the provider's own page in a change request. Discovery value (role, priority) is separate from authority (trust): an unofficial person can be a priority 1 discovery source. Broad discovery, strict verification: a source is judged over time on its verified finds, and individual posts are filtered rather than whole sources excluded. scripts/validate-sources.mjs enforces this schema and the rules it cannot say: unique ids and urls, real dates no later than tomorrow, an official X handle verified from a page off X, and every record or informs id naming a live row (or person:<id>, a person). maintenance/playbooks/monitor.md says how to use, evaluate and change the list.",
   "type": "object",

@@ -8,7 +8,7 @@ and cannot offer.
 
 A documentation site — Markdown content built by Docusaurus and published
 as static pages at
-<https://yueyuel.github.io/ai-coding-for-all/>. There is no
+<https://aicodingforall.org/>. There is no
 application server of ours, no database, and no reader accounts; the
 site's configuration declares no analytics or tracking plugin. That shape
 limits what a vulnerability here can be, and it is worth knowing before

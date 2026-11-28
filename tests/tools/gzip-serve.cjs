@@ -10,7 +10,6 @@ const zlib = require('zlib');
 // Overridable so a gate can serve an isolated build directory on a spare port
 // instead of racing the 4174 instance a measurement session may already hold.
 const ROOT = path.resolve(__dirname, '../../', process.env.GZIP_SERVE_DIR ?? 'build');
-const BASE = '/ai-coding-for-all';
 const PORT = Number(process.env.GZIP_SERVE_PORT ?? 4174);
 
 const TYPES = {
@@ -31,9 +30,7 @@ const COMPRESS = new Set(['.html', '.js', '.css', '.json', '.svg', '.xml', '.txt
 const cache = new Map();
 
 function resolve(urlPath) {
-  let p = decodeURIComponent(urlPath.split('?')[0].split('#')[0]);
-  if (p.startsWith(BASE)) p = p.slice(BASE.length);
-  if (!p.startsWith('/')) p = '/' + p;
+  const p = decodeURIComponent(urlPath.split('?')[0].split('#')[0]);
   const candidates = [p, p + '.html', path.join(p, 'index.html')];
   for (const c of candidates) {
     const abs = path.join(ROOT, c);

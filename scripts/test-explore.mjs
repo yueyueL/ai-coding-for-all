@@ -1601,10 +1601,10 @@ async function pluginChecks(model, input) {
     sitemap: {since: '2026-09-29', routes: 2, reason: 'Two fixture area routes, argued here for the test.'},
   };
   const {created, added, actions} = fakeActions();
-  const result = await explorePages.registerViews({views: [areaView], model, input, actions, baseUrl: '/ai-coding-for-all/'});
+  const result = await explorePages.registerViews({views: [areaView], model, input, actions, baseUrl: '/'});
   check('plugin: a view becomes modules and routes, with exploreLinks resolved against this build', () => {
     assert.equal(added.length, 2);
-    assert.equal(added[0].path, `/ai-coding-for-all/explore/${model.topicKeys[0]}`);
+    assert.equal(added[0].path, `/explore/${model.topicKeys[0]}`);
     assert.equal(added[0].exact, true);
     assert.equal(added[0].modules.data, `@generated/explore-pages/default/explore-fixture-${model.topicKeys[0]}.json`);
     const data = JSON.parse(created[0].content);
@@ -1620,7 +1620,7 @@ async function pluginChecks(model, input) {
     assert.ok(!/^explore-[a-z0-9-]+\.json$/.test(explorePages.ROUTES_MANIFEST), 'no view module can be named like the manifest');
   });
   const second = fakeActions();
-  await explorePages.registerViews({views: [areaView], model, input, actions: second.actions, baseUrl: '/ai-coding-for-all/'});
+  await explorePages.registerViews({views: [areaView], model, input, actions: second.actions, baseUrl: '/'});
   check('plugin: module JSON is byte-identical across two runs', () => {
     assert.deepEqual(second.created, created);
   });
@@ -2432,7 +2432,7 @@ async function realDataChecks({model, input, generated}) {
     check('anchors: checked in the built HTML', () => assert.ok(htmlChecked > 300, `only ${htmlChecked} anchors reached the built pages`));
     check('sitemap: the built /explore URLs are exactly the routes the views registered', () => {
       const sitemap = fs.readFileSync(path.join(buildDir, 'sitemap.xml'), 'utf8');
-      const sitemapPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname.replace(/^\/ai-coding-for-all/, '') || '/');
+      const sitemapPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
       const manifestFile = path.join(root, '.docusaurus', 'explore-pages', 'default', explorePages.ROUTES_MANIFEST);
       const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : null;
       const result = explorePages.sitemapExploreProblems({views: explorePages.VIEWS, manifest, sitemapPaths});
@@ -2647,7 +2647,7 @@ async function buildViewModules(views, model, input) {
     views,
     model,
     input,
-    baseUrl: '/ai-coding-for-all/',
+    baseUrl: '/',
     actions: {
       createData: async (name, content) => {
         created[name] = content;
@@ -2816,7 +2816,7 @@ async function viewChecks({model, input, generated, useBuild}) {
           const number = tag.match(/data-explore-count=["']?(\d+)/);
           if (!number) continue;
           const raw = tag.match(/\shref=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/);
-          const href = (raw?.[1] ?? raw?.[2] ?? raw?.[3] ?? '').replace(/&amp;/g, '&').replace(/^\/ai-coding-for-all(?=\/)/, '');
+          const href = (raw?.[1] ?? raw?.[2] ?? raw?.[3] ?? '').replace(/&amp;/g, '&');
           const shown = count({href, count: Number(number[1])}, {html: true});
           checked += 1;
           if (shown.error) wrong.push(`${path.relative(root, file)}: ${href} — ${shown.error}`);

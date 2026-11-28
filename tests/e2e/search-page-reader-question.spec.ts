@@ -31,7 +31,7 @@ for (const [name, engine] of [['Chromium', chromium], ['WebKit', webkit]] as con
         } else {
           await expect(bridge).toHaveText('Search descriptions in the Landscape');
           const destination = new URL((await bridge.getAttribute('href'))!, page.url());
-          expect(destination.pathname).toBe('/ai-coding-for-all/landscape');
+          expect(destination.pathname).toBe('/landscape');
           expect(destination.searchParams.get('q')).toBe(question);
         }
         expect(await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth))).toBeLessThanOrEqual(width);
