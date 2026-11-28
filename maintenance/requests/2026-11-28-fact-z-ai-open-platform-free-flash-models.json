@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-z-ai-open-platform-free-flash-models",
+  "title": "Z.AI free Flash models: still free; the quick start now says \"Standard API Key\"",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Z.AI's pricing and quick-start docs on 2026-11-28. The pricing page (all prices in USD, no country list) still lists GLM-4.7-Flash and GLM-4.5-Flash as Free for Input, Cached Input, Cached Input Storage and Output, and GLM-4.6V-Flash as Free on the vision table; GLM-4.7 is still $0.6 input and $2.2 output per 1M tokens, with cached-input storage \"Limited-time Free\" on the paid models. The quick start's first step now reads \"Create a Standard API Key in the API Keys management page.\" where the application fact quoted \"Create an API Key\", so the quoted fact now matches the page.",
+  "tasks": ["stale-evidence:z-ai-open-platform-free-flash-models"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "z-ai-open-platform-free-flash-models",
+      "kind": "application",
+      "expect": "“Access Z.AI Open Platform , Register or Login. Access Billing Page to top up if needed. Create an API Key in the API Keys management page. Copy your API Key for use.”",
+      "value": "“Access Z.AI Open Platform , Register or Login. Access Billing Page to top up if needed. Create a Standard API Key in the API Keys management page. Copy your API Key for use.”",
+      "evidence": {
+        "url": "https://docs.z.ai/guides/overview/quick-start",
+        "checked": "2026-11-28",
+        "quote": "Access Z.AI Open Platform , Register or Login. Access Billing Page to top up if needed. Create a Standard API Key in the API Keys management page. Copy your API Key for use."
+      },
+      "reason": "The quick start's wording changed to \"Create a Standard API Key\"; the fact quotes it."
+    },
+    {
+      "op": "verify",
+      "id": "z-ai-open-platform-free-flash-models",
+      "checked": "2026-11-28",
+      "urls": ["https://docs.z.ai/guides/overview/pricing", "https://docs.z.ai/guides/overview/quick-start"],
+      "quotes": [
+        {"url": "https://docs.z.ai/guides/overview/pricing", "quote": "GLM-4.7-Flash Free Free Free Free GLM-4.5-Flash Free Free Free Free"},
+        {"url": "https://docs.z.ai/guides/overview/quick-start", "quote": "Access Z.AI Open Platform , Register or Login."}
+      ]
+    }
+  ]
+}

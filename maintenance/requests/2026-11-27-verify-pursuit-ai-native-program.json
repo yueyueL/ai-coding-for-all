@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "2026-11-27-verify-pursuit-ai-native-program",
+  "title": "Pursuit AI-Native Program: Winter 2027 applications still close 4 December 2026",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The program page, read today, still lists \"Application Deadline: December 4, 2026\" and \"Launch Date: January 9, 2027\" for the Winter 2027 cohort, with the same eligibility, Good Job Agreement terms (15% of gross income for 36 months once earning $85,000), schedule and Long Island City location. Of the info sessions the application fact says \"remain\", only Tuesday, December 1 at 5:00 PM is still ahead, so that fact now names only it.",
+  "tasks": [
+    "closing-soon:pursuit-ai-native-program"
+  ],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "pursuit-ai-native-program",
+      "kind": "application",
+      "expect": "Create an account on Pursuit's platform, attend an in-person info session, submit the online application, then a hands-on workshop if invited, before an admissions decision. Info sessions remain on 22 and 29 October at 6 p.m. and 3 November, 17 November and 1 December at 5 p.m.",
+      "value": "Create an account on Pursuit's platform, attend an in-person info session, submit the online application, then a hands-on workshop if invited, before an admissions decision. The last info session listed is Tuesday 1 December 2026 at 5 p.m.; sign up by starting an application.",
+      "evidence": {
+        "url": "https://www.pursuit.org/ai-native-program",
+        "checked": "2026-11-27",
+        "quote": "Tue, Dec 1 at 5:00 PM Start your application to sign up for an info-session."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "pursuit-ai-native-program",
+      "checked": "2026-11-27",
+      "urls": [
+        "https://www.pursuit.org/ai-native-program"
+      ],
+      "quotes": [
+        {
+          "url": "https://www.pursuit.org/ai-native-program",
+          "quote": "Application Deadline: December 4, 2026"
+        }
+      ]
+    }
+  ]
+}

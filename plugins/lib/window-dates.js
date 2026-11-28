@@ -93,7 +93,7 @@ function relativeDayWords(days) {
     const months = Math.floor(n / 30.44);
     span = `${months} months`;
   } else {
-    const years = Math.floor(n / 365.25);
+    const years = Math.floor(n / 365);
     span = years === 1 ? 'a year' : `${years} years`;
   }
   return days > 0 ? `in ${span}` : `${span} ago`;

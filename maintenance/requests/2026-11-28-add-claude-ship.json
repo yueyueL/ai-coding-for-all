@@ -1,0 +1,168 @@
+{
+  "$schema": "../../../../maintenance/change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-add-claude-ship",
+  "title": "Add Claude Ship (Anthropic)",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Anthropic launched Claude Ship on 2026-11-23: hosted agents that review GitHub pull requests (Code Review, generally available), push fixes for failing checks and review feedback (PR Steward, beta) and approve what a team's policy file allows (Claude Approvals, beta). Teams comparing review bots on the Code review shelf will meet it next to CodeRabbit, Greptile and Cubic, and nothing in the catalogue names it: the Claude Code page does not mention code review, and the Claude Code GitHub Actions row is the run-it-in-your-own-CI route. The row states plainly that it needs a Claude Team or Enterprise organization, is billed on tokens and works only with GitHub; the individual route (/code-review in Claude Code, any plan) is named in a fact.",
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "tools/code-review",
+      "row": {
+        "kind": "map-only",
+        "id": "claude-ship",
+        "name": "Claude Ship (Anthropic)",
+        "homepage": "https://claude.com/product/claude-ship",
+        "summary": "Anthropic's GitHub pull-request agents for Claude Team and Enterprise: Code Review finds issues, PR Steward fixes checks, Approvals applies your policy.",
+        "cost": "paid",
+        "costEvidence": {
+          "url": "https://code.claude.com/docs/en/claude-ship",
+          "checked": "2026-11-28"
+        },
+        "lifecycle": "open",
+        "openness": "proprietary",
+        "deployment": "hosted",
+        "inferenceLocation": "vendor-cloud",
+        "links": {
+          "documentation": "https://code.claude.com/docs/en/claude-ship",
+          "pricing": "https://claude.com/pricing"
+        },
+        "linksChecked": "2026-11-28",
+        "topics": [
+          "software-engineering-practice",
+          "ai-assisted-coding"
+        ],
+        "skills": [
+          "ai-assisted-code-review"
+        ],
+        "facts": [
+          {
+            "kind": "eligibility",
+            "value": "Only organizations on Claude Team or Enterprise plans with GitHub repositories; not available with Zero Data Retention, the HIPAA configuration or customer-managed keys. One developer can instead run /code-review in Claude Code on any plan.",
+            "url": "https://code.claude.com/docs/en/claude-ship",
+            "checked": "2026-11-28",
+            "quote": "Claude Ship is for organizations on Team and Enterprise plans."
+          },
+          {
+            "kind": "benefit",
+            "value": "Code Review comments on logic errors, security vulnerabilities and broken edge cases; PR Steward works on review feedback and failing checks; Claude Approvals checks pull requests against an approval policy the team writes.",
+            "url": "https://code.claude.com/docs/en/claude-ship",
+            "checked": "2026-11-28",
+            "quote": "Claude Ship is a set of agents that help get your team’s GitHub pull requests ready to merge"
+          },
+          {
+            "kind": "commitment",
+            "value": "Each agent is billed on tokens through the organization's usage credits, separately from the plan's included usage. Code Review is generally available; PR Steward and Claude Approvals are in public beta.",
+            "url": "https://code.claude.com/docs/en/claude-ship",
+            "checked": "2026-11-28",
+            "quote": "Each agent is billed on token usage through your organization’s usage credits, separately from your plan’s included usage."
+          },
+          {
+            "kind": "application",
+            "value": "An Owner installs the Claude GitHub App and turns the agents on per repository, choosing a review level and spend limit. Developers run /ship in Claude Code to push a change, open the pull request and get it reviewed.",
+            "url": "https://claude.com/resources/articles/introducing-claude-ship",
+            "checked": "2026-11-28",
+            "quote": "Developers can try Claude Ship on their own pull requests with the new /ship command in Claude Code."
+          },
+          {
+            "kind": "prerequisite",
+            "value": "Reviews run in a managed environment on Anthropic's infrastructure, not in self-hosted environments. A review by itself does not approve or block a pull request; that depends on the repository's Approvals policy.",
+            "url": "https://code.claude.com/docs/en/code-review",
+            "checked": "2026-11-28",
+            "quote": "Reviews don’t run in self-hosted environments"
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "hosted-review-agents",
+        "madeBy": "product-company"
+      },
+      "assessment": {
+        "kind": "product",
+        "useCase": "Engineering teams on a Claude Team or Enterprise plan who want hosted review, fixing and policy-based approval of GitHub pull requests, including pull requests opened by coding agents. An Owner installs the Claude GitHub App and enables Code Review, PR Steward and Approvals per repository; developers run /ship from Claude Code.",
+        "support": "Anthropic announced it on 2026-11-23 and documents each agent in Claude Code Docs (Claude Ship, Code Review, PR Steward, Claude Approvals, costs and setup). Code Review is generally available; PR Steward and Claude Approvals are public betas, so their behaviour may change. Unsettled: actual token cost per repository depends on pull-request volume and review level, and there is no free route for the hosted service.",
+        "distinction": "coderabbit, greptile and cubic are hosted review services from independent vendors, some with free tiers for individuals or public repositories; claude-code-github-actions runs Claude in your own CI with your own key. Claude Ship is Anthropic's managed service tied to a Claude organization, and beyond review it adds an agent that pushes fixes for failing checks and review feedback, and a repository policy file that can approve routine changes.",
+        "inclusion": "A new review-and-merge product from a major model provider that teams choosing a review bot will compare. Limits: a Team or Enterprise plan is required, usage is billed on tokens, it works only with GitHub, and two of its three agents are in beta; an individual can run /code-review inside Claude Code on any plan instead. This does not select Featured or a starting point.",
+        "comparedWith": [
+          "coderabbit",
+          "greptile",
+          "cubic",
+          "claude-code-github-actions"
+        ],
+        "evidence": [
+          {
+            "url": "https://claude.com/resources/articles/introducing-claude-ship",
+            "checked": "2026-11-28",
+            "quote": "Claude Ship is available on Claude Team and Enterprise plans for repositories on GitHub."
+          },
+          {
+            "url": "https://claude.com/resources/articles/introducing-claude-ship",
+            "checked": "2026-11-28",
+            "quote": "Code Review is generally available, and PR Steward and Claude Approvals are in beta."
+          },
+          {
+            "url": "https://code.claude.com/docs/en/claude-ship",
+            "checked": "2026-11-28",
+            "quote": "Code Review is generally available. PR Steward and Claude Approvals are in public beta."
+          },
+          {
+            "url": "https://code.claude.com/docs/en/code-review",
+            "checked": "2026-11-28",
+            "quote": "By itself, a review doesn’t approve or block the pull request."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://code.claude.com/docs/en/claude-ship",
+          "quote": "The agents aren’t available to organizations with Zero Data Retention enabled, the HIPAA configuration applied, or customer-managed encryption keys."
+        },
+        {
+          "url": "https://code.claude.com/docs/en/claude-ship",
+          "quote": "PR Steward: works on review feedback and failing checks"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/claude-ship",
+          "quote": "Claude Approvals: checks pull requests against an approval policy that you write"
+        },
+        {
+          "url": "https://claude.com/resources/articles/introducing-claude-ship",
+          "quote": "Claude Ship usage is billed on tokens, so turning it on can add to an organization’s costs."
+        },
+        {
+          "url": "https://claude.com/resources/articles/introducing-claude-ship",
+          "quote": "Admins choose the review level (Quick, Standard, or Deep), choose when reviews run, and configure spend limits."
+        },
+        {
+          "url": "https://code.claude.com/docs/en/code-review",
+          "quote": "A review runs on Anthropic infrastructure in four stages"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/code-review",
+          "quote": "/code-review You run the command on your branch Your Claude Code session Anyone, on any plan"
+        },
+        {
+          "url": "https://claude.com/product/claude-ship",
+          "quote": "Claude can now review pull requests, handle fixes, and apply your team’s approval policy."
+        }
+      ],
+      "notDuplicateOf": [
+        {
+          "id": "claude",
+          "reason": "The Claude chat assistant; Claude Ship is a separate pull-request service for Team and Enterprise organizations."
+        },
+        {
+          "id": "claude-code",
+          "reason": "Same site; Claude Code is the coding agent, and Claude Ship is the hosted service that reviews, fixes and approves pull requests (started from Claude Code with /ship)."
+        },
+        {
+          "id": "claude-code-github-actions",
+          "reason": "Runs Claude Code in your own GitHub Actions with your own key; Claude Ship runs on Anthropic's infrastructure for a Claude organization."
+        }
+      ]
+    }
+  ]
+}

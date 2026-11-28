@@ -3,6 +3,7 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import explorePages from './plugins/explore-pages.js';
 import {mapShowHeadScript} from './src/lib/mapShow';
+import {slashHopClearScript} from './src/lib/slashHop';
 import {remarkToolExperience} from './plugins/lib/tool-experience';
 import redirectsData from './data/redirects.json';
 import {FOOTER_COLUMNS, SUBJECTS, litRegex} from './src/data/siteNav';
@@ -83,7 +84,13 @@ const config: Config = {
   // anywhere and reach a map by client-side navigation, which keeps <html>'s
   // attributes. About 230 characters; src/lib/mapShow.ts writes it from the
   // same constants the switch uses, and scripts/test-map-show.mjs runs it.
-  headTags: [{tagName: 'script', attributes: {}, innerHTML: mapShowHeadScript()}],
+  // The second line forgets the 404 page's remembered trailing-slash hop once
+  // a page loads at an address without one, so a reader who opens /docs/tools/
+  // again in the same tab is sent on again (src/lib/slashHop.ts).
+  headTags: [
+    {tagName: 'script', attributes: {}, innerHTML: mapShowHeadScript()},
+    {tagName: 'script', attributes: {}, innerHTML: slashHopClearScript()},
+  ],
 
   onBrokenLinks: 'throw',
   // Homepage and footer deep-link into doc headings (e.g. the student path
@@ -430,7 +437,9 @@ const config: Config = {
       // footer links: on a phone any link added to the last group costs a
       // 44px row and took the footer past one screen (850px at 390,
       // measured 2026-11-19); in this line it costs at most one 20px line.
-      copyright: `<p class="hub-footer-purpose">AI Coding for All is a free, source-checked guide to learning to build software with AI. Nobody can pay to be listed or featured.</p><p class="hub-footer-legal">Copyright © ${new Date().getFullYear()} AI Coding for All contributors. Code: MIT. Content: CC BY 4.0. Built with Docusaurus.${PUBLIC_REPO ? ` <a href="${REPO_URL}">Source code on GitHub</a>.` : ''}</p>`,
+      // "Privacy" goes to the section saying what the site keeps in the
+      // browser and what its host receives (review 2026-11-28).
+      copyright: `<p class="hub-footer-purpose">AI Coding for All is a free, source-checked guide to learning to build software with AI. Nobody can pay to be listed or featured.</p><p class="hub-footer-legal">Copyright © ${new Date().getFullYear()} AI Coding for All contributors. Code: MIT. Content: CC BY 4.0. Built with Docusaurus.${PUBLIC_REPO ? ` <a href="${REPO_URL}">Source code on GitHub</a>.` : ''} <a href="${BASE_URL}docs/start-here/how-to-use-this-site#privacy">Privacy</a>.</p>`,
     },
     prism: {
       theme: prismThemes.github,

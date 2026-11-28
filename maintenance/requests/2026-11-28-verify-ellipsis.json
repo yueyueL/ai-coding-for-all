@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-ellipsis",
+  "title": "Ellipsis: usage-based pricing and agent docs still match",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Ellipsis's pricing page, docs home and homepage on 2026-11-28. Pricing is still usage-based: tokens at cost plus a 10% platform fee, with metered CPU and memory and no per-seat fees, which is what the commitment fact says. The homepage still says new organizations get a free $100 credit with no card required. The docs still cover agents, isolated environments, budgets, permissions, model choice and GitHub, Slack, Linear and Sentry integrations, so the benefit and prerequisite facts hold.",
+  "tasks": ["stale-evidence:ellipsis"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "ellipsis",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.ellipsis.dev/pricing",
+        "https://www.ellipsis.dev/docs"
+      ],
+      "quotes": [
+        {"url": "https://www.ellipsis.dev/pricing", "quote": "Agents cost tokens + 10%. No per-seat or idle fees."},
+        {"url": "https://www.ellipsis.dev/docs", "quote": "Budgets Cap spend per session, agent, and account"}
+      ]
+    }
+  ]
+}

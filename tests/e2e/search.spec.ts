@@ -453,8 +453,10 @@ test('a page found by its other name is not called a similar spelling; a near-mi
 // An empty search ends in places to browse, never in another search box:
 // on 2026-11-11 通义 → "Search the Landscape" → "search the whole site" → 通义.
 // A query in a script our pages are not written in offers its language first.
+// The query must find nothing: it was 豆包 until Doubao was added on
+// 2026-11-28; 烤鸭 ("roast duck") appears nowhere in the built site.
 test('a search that finds nothing offers places to browse, its language first, and no second search', async ({page}) => {
-  await gotoHydrated(page, `search?q=${encodeURIComponent('豆包')}`);
+  await gotoHydrated(page, `search?q=${encodeURIComponent('烤鸭')}`);
   const deadEnd = page.locator('[data-search-dead-end]');
   await expect(deadEnd).toBeVisible({timeout: 15_000});
   await expect(deadEnd.locator('[data-search-language-home]')).toHaveText('Learning resources in Chinese');

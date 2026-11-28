@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-hugging-face-classrooms",
+  "title": "Hugging Face Classrooms: still free to create, with no verification step on the page",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:hugging-face-classrooms"
+  ],
+  "rationale": "Re-read the Classrooms page on 2026-11-28. It still offers \"Create a classroom for free\", says Hugging Face for Classrooms \"provides free resources, teaching materials and support for students and teachers\", lets students upload datasets, models and demos and share them within the classroom workspace with admin/read/write access controls, and still states no institutional verification, application or country limit. Every fact, the cost and the access block cite this one page.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "hugging-face-classrooms",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://huggingface.co/classrooms"
+      ],
+      "quotes": [
+        {
+          "url": "https://huggingface.co/classrooms",
+          "quote": "Hugging Face for Classrooms provides free resources, teaching materials and support for students and teachers"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-mixedbread-starter-free-credits",
+  "title": "Mixedbread Starter: still $5 one-time credits with no card; now 3 stores and separate query and upload limits",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:mixedbread-starter-free-credits"
+  ],
+  "rationale": "Re-read on 2026-11-28. The pricing page still lists Starter as free with \"$5 one-time credits\" and \"No card required\", says \"When the credits are used up, upgrade to Scale to keep going\" (Scale is $20 a month), and publishes no country restriction. Its limits changed: Starter now includes 3 stores (the fact said 10) and 100 queries and 6,000 upload requests per minute, with 3 workspace users and community Slack support. The homepage now says it \"Supports text, images, PDFs, video, and audio across 100+ languages\" and is used from the Python or TypeScript SDK, an MCP server, a CLI or skills; it no longer names tables. The benefit and prerequisite facts are reworded to match; cost, access and the commitment fact still hold.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "mixedbread-starter-free-credits",
+      "kind": "benefit",
+      "expect": "The pricing page lists a Starter tier with \"$5 one-time credits\" and \"No card required\", covering 3 workspace users, 10 stores, 100 requests per minute and community Slack support.",
+      "value": "The pricing page lists a Starter tier with \"$5 one-time credits\" and \"No card required\", covering 3 workspace users, 3 stores, 100 queries and 6,000 upload requests per minute, and community Slack support.",
+      "evidence": {
+        "url": "https://www.mixedbread.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "Starter is free and comes with $5 in one-time credits, no card required. It includes 3 workspace users, 3 stores, 100 queries and 6,000 upload requests per minute."
+      },
+      "reason": "Starter now includes 3 stores, not 10, and lists separate query and upload rate limits."
+    },
+    {
+      "op": "fact",
+      "id": "mixedbread-starter-free-credits",
+      "kind": "prerequisite",
+      "expect": "The product indexes text, PDFs, tables, images and video across 100+ languages and is driven from a dashboard, Python and TypeScript SDKs, a CLI and Model Context Protocol integration.",
+      "value": "The product indexes text, images, PDFs, video and audio across 100+ languages and is driven from a dashboard, Python and TypeScript SDKs, a CLI and an MCP server.",
+      "evidence": {
+        "url": "https://www.mixedbread.com/",
+        "checked": "2026-11-28",
+        "quote": "Supports text, images, PDFs, video, and audio across 100+ languages."
+      },
+      "reason": "The homepage now lists audio and no longer names tables."
+    },
+    {
+      "op": "verify",
+      "id": "mixedbread-starter-free-credits",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.mixedbread.com/pricing"
+      ],
+      "quotes": [
+        {
+          "url": "https://www.mixedbread.com/pricing",
+          "quote": "When the credits are used up, upgrade to Scale to keep going."
+        }
+      ]
+    }
+  ]
+}

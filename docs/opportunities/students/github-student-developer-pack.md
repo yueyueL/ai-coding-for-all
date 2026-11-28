@@ -5,7 +5,7 @@ description: A free bundle of developer tools, cloud credits, and partner offers
 level: newcomer
 language: English
 cost: student
-access: Verify your student status with GitHub Education using an academic email address or documents that prove current enrollment (school ID with an enrollment date, class schedule, transcript, or an enrollment verification letter). You must be at least 13 and enrolled in a degree- or diploma-granting program. Verification is free. The pack page currently lists GitHub Copilot Student as available to verified students (re-checked 2026-08-27); education approval and Copilot plan activation remain separate steps.
+access: "Verify your student status with GitHub Education using documents that prove current enrollment (school ID with an enrollment date, class schedule, transcript, or an enrollment verification letter); if recent applicants from your school verified with an academic email, you must also add and verify one before applying. You must be at least 13 and enrolled in a degree- or diploma-granting program. Verification is free. The pack page currently lists GitHub Copilot Student as available to verified students (re-checked 2026-11-28); education approval and Copilot plan activation remain separate steps."
 source: https://education.github.com/pack
 tags: [newcomer, student, credits, tools, by-product-company]
 maturity: established
@@ -15,7 +15,7 @@ access_region: "Global (enrolled students)"
 access_status: open
 access_account: application
 access_audience: [students]
-last_checked: "2026-08-27"
+last_checked: "2026-11-28"
 ---
 
 The GitHub Student Developer Pack is a bundle of developer tools, cloud
@@ -39,13 +39,16 @@ developers use, without spending anything.
 - Apply with proof that you're currently enrolled. GitHub's docs accept "A
   picture of your school ID with current enrollment date," "Your class
   schedule," "Your transcript," or "An affiliation or enrollment verification
-  letter" — an academic email address is simply the fastest route.
+  letter." GitHub also requires an academic email when recent applicants
+  from your school verified with one; if your application asks for it, add
+  and verify the address on your GitHub account before applying
+  (checked 2026-11-28).
 - Once approved, open the GitHub Education portal to see and claim the offers
   available to your account.
 
 ## Good to know
 
-- **Copilot Student is listed as available again (re-checked 2026-08-27).** The
+- **Copilot Student is listed as available again (re-checked 2026-11-28).** The
   Copilot entry on the pack page now reads that "GitHub Copilot Student is
   available to verified students," with "unlimited code completions and an
   allowance of GitHub AI Credits, plus limited chat and agent usage with models
@@ -68,7 +71,7 @@ developers use, without spending anything.
   a school webpage or a letter on school letterhead, explaining the policy.
   Then reapply for GitHub Education." That route matters for students at
   institutions that issue no student mail at all.
-- **Codespaces is the sturdier benefit:** the same education docs say verified
+- **Codespaces hours:** the same education docs say verified
   students get Codespaces "up to 180 core hours per month" on their personal
   accounts — see [GitHub Codespaces](opportunities/cloud-compute/github-codespaces.md).
 - GitHub's eligibility rules, verbatim: you must be "At least 13 years old" and

@@ -144,7 +144,7 @@ never uploads it. Ask your AI tool to set this up — "store my API key
 in a .env file and make sure git ignores it" — and check both files
 exist afterwards.
 
-One honest limit: this pattern protects the key **from git**. It does
+One limit: this pattern protects the key **from git**. It does
 not make a key safe inside a web page — any key placed in
 browser-delivered code (an HTML or JavaScript file people download) is
 visible to every visitor, `.env` or not. Keys belong on a server or in

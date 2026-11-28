@@ -63,7 +63,7 @@ quota, no bill — and the SQL is the same SQL. Move to a hosted service when
 more than one device has to read the same data, or when the thing you built
 has to stay up while your laptop is closed.
 
-The hub's walkthrough of that is
+Our walkthrough of that is
 [add a small SQLite database](tutorials/data-and-apis/add-a-small-sqlite-database.md),
 and it says what it costs you up front: it wants **Node 22.16 or
 newer** installed and assumes you have already saved data to a file, in

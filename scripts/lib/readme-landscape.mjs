@@ -194,9 +194,11 @@ export function renderSection(model) {
   const {recordedDateText} = require('../../plugins/lib/day-words.js');
   const site = model.siteUrl;
   const landscape = `${site}landscape`;
-  const pillarUrl = (pillar) => `${landscape}?pillar=${encodeURIComponent(pillar.key)}`;
-  const groupUrl = (pillar, group) => `${pillarUrl(pillar)}&group=${encodeURIComponent(group.key)}`;
-  const shelfUrl = (pillar, group, shelf) => `${groupUrl(pillar, group)}#${encodeURIComponent(`${pillar.key}-${shelf.key}`)}`;
+  // Each link ends in its section's own anchor (the ids are in the server
+  // HTML), so the Landscape opens on that section before its filter applies.
+  const groupQuery = (pillar, group) => `${landscape}?pillar=${encodeURIComponent(pillar.key)}&group=${encodeURIComponent(group.key)}`;
+  const groupUrl = (pillar, group) => `${groupQuery(pillar, group)}#${encodeURIComponent(`${pillar.key}-${group.key}`)}`;
+  const shelfUrl = (pillar, group, shelf) => `${groupQuery(pillar, group)}#${encodeURIComponent(`${pillar.key}-${shelf.key}`)}`;
   const total = model.pillars.reduce((sum, pillar) => sum + pillar.count, 0);
   const counts = model.pillars.map((pillar) => {
     const [one, many] = PILLAR_NOUNS[pillar.key] ?? [pillar.label.toLowerCase(), pillar.label.toLowerCase()];

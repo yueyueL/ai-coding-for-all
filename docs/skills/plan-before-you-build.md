@@ -176,7 +176,7 @@ and development-specification sequence in CMU's public
 [AI Tools for Software Development course](https://ai-developer-tools.github.io/),
 especially its [requirements project](https://ai-developer-tools.github.io/project/p1/)
 and [development-specification project](https://ai-developer-tools.github.io/project/p2).
-The examples and wording here are the hub's own.
+The examples and wording here are our own.
 
 ## Optional Stage 3 depth
 

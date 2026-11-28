@@ -20,7 +20,7 @@ access_status: open
 access_account: free
 access_audience: [anyone]
 access_account_source: "https://modal.com/docs/guide/billing"
-last_checked: "2026-08-10"
+last_checked: "2026-11-28"
 ---
 
 Modal is a hosted serverless compute platform. You write Python, declare the
@@ -32,13 +32,16 @@ isolated Sandboxes. These are metered cloud services, not local compute.
 
 The current [pricing page](https://modal.com/pricing) lists the Starter plan at
 **$0 + compute per month** and includes **$30 in monthly credits**. Starter also
-lists 3 workspace seats, 100 containers, 10-GPU concurrency, 200 deployed apps,
+lists 3 workspace seats, 250 containers, 10-GPU concurrency, 200 deployed apps,
 5 deployed cron jobs and one-day log retention.
 
 That recurring balance can fund short CPU or GPU jobs, but it is not unlimited
 free compute, cash, reserved hardware or a guaranteed amount of training. The
 workload has to fit both the credit and the current resource and concurrency
-limits.
+limits. The credit does not cover Modal's Model APIs, which are billed per
+token: the pricing FAQ says "Token usage is always billed, starting from your
+first request", a change that took effect on September 1, 2026 (checked
+2026-11-28).
 
 ## Account, payment and automatic charges
 
@@ -112,8 +115,10 @@ Retention differs by product and plan:
 - App and container logs are retained for 1 day on Starter and 30 days on
   Team, with Enterprise behavior governed separately.
 - Volume and image files persist until the user deletes them.
-- Memory snapshots are retained for 7 days; Sandbox filesystem and directory
-  snapshots normally retain for 30 days under current documentation.
+- Function and Server memory snapshots are retained for 30 days after
+  creation and Sandbox memory snapshots for 7 days; Sandbox filesystem and
+  directory snapshots are retained for 30 days after creation (both
+  configurable).
 - App, Function and container metadata can remain for the lifetime of the
   account.
 

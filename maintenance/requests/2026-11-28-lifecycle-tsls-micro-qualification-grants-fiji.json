@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-tsls-micro-qualification-grants-fiji",
+  "title": "TSLS micro-qualification grants (Fiji): the scheme page returns 'Page not found'",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. https://tsls.com.fj/micro-qualification-competency-based-training-grant-scheme/ (the homepage, cost source and two fact sources) returns TSLS's own WordPress \"Page not found – TSLS\" page with HTTP 404; https://tsls.com.fj/schemes/ also returns 404. TSLS's other pages answer this check with HTTP 403 but still send the full page, and their menu lists the scholarship schemes and, under Grants, only the Apprenticeship Scheme; the homepage links no micro-qualification scheme. https://apply.tsls.com.fj/ (200) lists no programs without a login. TSLS does not say the scheme ended, so the row moves from open to check with a dated note.",
+  "tasks": [
+    "stale-evidence:tsls-micro-qualification-grants-fiji"
+  ],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "tsls-micro-qualification-grants-fiji",
+      "to": "check",
+      "note": "The scheme's page on tsls.com.fj returned 'Page not found' (404) on 2026-11-28, and the Grants menu on TSLS's site now lists only the Apprenticeship Scheme.",
+      "expect": {
+        "lifecycle": "open"
+      },
+      "evidence": {
+        "url": "https://tsls.com.fj/micro-qualification-competency-based-training-grant-scheme/",
+        "checked": "2026-11-28"
+      }
+    }
+  ]
+}

@@ -5,8 +5,9 @@ description: "Anthropic's official hands-on Claude prompting course — free to 
 level: newcomer
 language: English
 cost: free
-cost_note: "Free to read; the exercises need an Anthropic API key, billed per token after a small, unpublished starter credit."
-access: "All 9 chapters and the answer key are free to read on GitHub with no account. Running the interactive exercises needs an Anthropic API key from console.anthropic.com. Anthropic says new users receive a small amount of free API credits but publishes no amount or short expiry; verify the issued terms rather than relying on third-party figures."
+cost_note: "Free to read; the exercises need an Anthropic API key, billed per token after free test credits for new users (amount not published)."
+cost_source: "https://platform.claude.com/docs/en/about-claude/pricing"
+access: "All 9 chapters and the answer key are free to read on GitHub with no account. Running the interactive exercises needs an Anthropic API key from console.anthropic.com. Anthropic's pricing FAQ says new users receive free credits to test the API but gives no amount or expiry; verify the issued terms rather than relying on third-party figures."
 source: https://github.com/anthropics/prompt-eng-interactive-tutorial
 tags: [newcomer, free, prompting, guides, interactive, by-product-company]
 format: interactive
@@ -22,7 +23,7 @@ free-to-view answer key. A Google Sheets version is linked from the README.
 
 ## Why it's here
 
-Prompting is the core skill this hub teaches, and this is one of the most
+Prompting is the core skill this site teaches, and this is one of the most
 complete structured courses on it — written by the company that makes
 Claude. Every lesson and the answer key can be read on GitHub without any
 account, so it is usable even with zero budget.
@@ -33,9 +34,10 @@ account, so it is usable even with zero budget.
   repository. No account or payment needed.
 - **Hands-on exercises:** create an Anthropic Console account at
   console.anthropic.com and get an API key. Anthropic's public pricing FAQ says
-  new users receive a small amount of free credits, but does not publish the
-  amount, verification method, or a 14-day expiry. Promotional credits expire
-  when stated at issue or after one year when no time is specified.
+  "New users receive free credits to test the API" (checked 2026-11-28), but
+  does not publish the amount, verification method, or a 14-day expiry.
+  Promotional credits expire when stated at issue or after one year when no
+  time is specified.
   The notebooks were written against a small older model whose API name
   reached retirement in April 2026 — swap in a current small model's
   name where the notebook sets the model, and the exercises run;

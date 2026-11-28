@@ -9,7 +9,7 @@ tags: [intermediate, free, guides]
 last_checked: "2026-09-15"
 ---
 
-The hub carries more security material than any one reader needs, and almost
+This site carries more security material than any one reader needs, and almost
 none of it is where a working developer would look while an agent is running. This is the ordered route
 through the practical part.
 

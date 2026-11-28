@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../../maintenance/change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-add-plannotator",
+  "title": "Add Plannotator",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The catalogue lists tools that make an agent plan first (Superpowers, Traycer, GitHub Spec Kit) and tools that run agents in parallel, but none for the human step in between: reading an agent's plan or diff and sending precise corrections back. Plannotator opens the plan, a document or a diff (local changes or a GitHub or GitLab pull request) in a local browser page, lets you annotate it line by line, and returns the comments to the same agent session. It is free, dual-licensed Apache-2.0 or MIT, works with ten coding agents through one installer, and released v0.29.2 to v0.29.5 between 2026-11-22 and 2026-11-26.",
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "tools/terminal-desktop-agents",
+      "row": {
+        "kind": "map-only",
+        "id": "plannotator",
+        "name": "Plannotator",
+        "homepage": "https://plannotator.ai/",
+        "summary": "Free local app that opens a coding agent's plan or diff in your browser, lets you annotate it, and sends the comments back to the same agent session.",
+        "cost": "free",
+        "costEvidence": {
+          "url": "https://plannotator.ai/",
+          "checked": "2026-11-28"
+        },
+        "lifecycle": "open",
+        "openness": "open-source",
+        "license": "Apache-2.0 OR MIT",
+        "deployment": "local",
+        "links": {
+          "documentation": "https://docs.plannotator.ai/",
+          "repository": "https://github.com/backnotprop/plannotator",
+          "changelog": "https://github.com/backnotprop/plannotator/releases"
+        },
+        "linksChecked": "2026-11-28",
+        "topics": [
+          "ai-assisted-coding",
+          "software-engineering-practice"
+        ],
+        "skills": [
+          "plan-before-you-build",
+          "ai-assisted-code-review"
+        ],
+        "facts": [
+          {
+            "kind": "benefit",
+            "value": "When the agent proposes a plan or finishes work, a local page opens where you mark up the plan, a document or the diff, including GitHub or GitLab pull requests, and your feedback goes back to the agent to act on.",
+            "url": "https://github.com/backnotprop/plannotator",
+            "checked": "2026-11-28",
+            "quote": "When the agent proposes a decision, plan, html, or finishes working, the app opens in your browser and you mark it up, comment, and send feedback directly to the agent for it to act on it."
+          },
+          {
+            "kind": "application",
+            "value": "Run curl -fsSL https://plannotator.ai/install.sh | bash (a PowerShell installer covers Windows). It installs the plannotator binary and adds hooks, skills and slash commands to the agents it finds; Claude Code and Copilot CLI also add its plugin.",
+            "url": "https://github.com/backnotprop/plannotator",
+            "checked": "2026-11-28",
+            "quote": "auto-detects your installed agents, and configures hooks, skills, and slash commands for each"
+          },
+          {
+            "kind": "prerequisite",
+            "value": "Works with Claude Code, Codex, Copilot CLI, Gemini CLI, OpenCode, Kiro, Droid, Amp, DeepSeek Harness and Pi. Depth varies: Droid gets commands only, and Codex hooks on native Windows need manual setup.",
+            "url": "https://github.com/backnotprop/plannotator",
+            "checked": "2026-11-28",
+            "quote": "Plannotator is a local, browser-based review surface for AI coding agents: Claude Code, Codex, Copilot CLI, Gemini CLI, OpenCode, Kiro, Droid, Amp, DeepSeek Harness, and Pi."
+          },
+          {
+            "kind": "commitment",
+            "value": "Review data stays on your machine by default, with no usage telemetry. Anyone holding a full share link can read it; larger shares are encrypted and expire after 7 days, and PLANNOTATOR_SHARE=disabled turns sharing off.",
+            "url": "https://plannotator.ai/",
+            "checked": "2026-11-28",
+            "quote": "Review data stays local by default; no usage telemetry or analytics"
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "agent-skills-and-plugins",
+        "madeBy": "individual"
+      },
+      "assessment": {
+        "kind": "supporting-utility",
+        "useCase": "A developer who runs a coding agent in plan mode and wants to read, annotate and correct its plan or diff in a browser before the agent continues, instead of typing corrections into the terminal. They run the installer, which wires hooks and slash commands into the agents they have, then use the automatic plan review or /plannotator-review for local changes or a pull request.",
+        "support": "The README and docs.plannotator.ai document installation, per-agent setup, updating, uninstalling and release verification (SHA256 sidecars, SLSA provenance, an opt-in attestation check). Releases are frequent: v0.29.2 (2026-11-22) to v0.29.5 (2026-11-26). It is maintained by one developer (backnotprop) under Apache-2.0 or MIT. Unsettled: a team Workspaces product is on a waitlist, so the commercial direction is not settled; the default install pipes a script from the web.",
+        "distinction": "traycer plans tasks and hands them to agents; superpowers shapes how the agent itself plans through skills; orca-ade runs several agents in separate worktrees. Plannotator is the human review step between them: a local page for annotating an agent's plan, documents or diff line by line and returning structured feedback to the same session, across ten agents.",
+        "inclusion": "A free, locally run tool with a documented installer for the main coding agents, supporting the plan-review and code-review habits the site teaches newcomers. Limits: one maintainer; integration depth depends on each agent's hook support; share links are readable by anyone holding them. This does not select Featured or a starting point.",
+        "comparedWith": [
+          "traycer",
+          "superpowers",
+          "orca-ade"
+        ],
+        "evidence": [
+          {
+            "url": "https://github.com/backnotprop/plannotator",
+            "checked": "2026-11-28",
+            "quote": "Review local changes or remote PRs. Comment on diffs, suggest code. Your comments go back to the agent."
+          },
+          {
+            "url": "https://github.com/backnotprop/plannotator",
+            "checked": "2026-11-28",
+            "quote": "Dual-licensed under Apache 2.0 or MIT at your option."
+          },
+          {
+            "url": "https://github.com/backnotprop/plannotator/releases",
+            "checked": "2026-11-28",
+            "quote": "review Forgejo and Gitea pull requests with plannotator review"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://plannotator.ai/",
+          "quote": "Runs locally | natively integrates with agents | free & open source"
+        },
+        {
+          "url": "https://github.com/backnotprop/plannotator",
+          "quote": "curl -fsSL https://plannotator.ai/install.sh | bash"
+        },
+        {
+          "url": "https://github.com/backnotprop/plannotator",
+          "quote": "Commands only, no plan interception yet."
+        },
+        {
+          "url": "https://github.com/backnotprop/plannotator",
+          "quote": "on native Windows, Codex hooks are experimental and the installer prints manual setup steps"
+        },
+        {
+          "url": "https://github.com/backnotprop/plannotator",
+          "quote": "Small shares live in the link itself. Large ones are encrypted before upload and expire after 7 days. Anyone with the full link can read it."
+        },
+        {
+          "url": "https://github.com/backnotprop/plannotator",
+          "quote": "Copyright 2025-2026 backnotprop"
+        }
+      ]
+    }
+  ]
+}

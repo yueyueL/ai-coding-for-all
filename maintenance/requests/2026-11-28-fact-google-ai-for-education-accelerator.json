@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-google-ai-for-education-accelerator",
+  "title": "Google AI for Education Accelerator: still no-cost and U.S.-only; AI training and Gemini Notebook names updated",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:google-ai-for-education-accelerator"
+  ],
+  "rationale": "Re-read on 2026-11-28. The application page still requires an institution based in the United States, government-recognized and accredited, \"only available to not-for-profit higher education institutions and public higher education systems\", with an active website, and an applicant who belongs to the organization and has authority to apply; it gives no closing date and still calls the program \"all at no-cost\". Two wordings changed: the commitment is now to use \"Google Career Certificates, Google AI training and/or Gemini education accounts\" (the fact said AI Essentials), and the overview now names Gemini Notebook (formerly NotebookLM) and describes onboarding with dedicated support and playbooks plus a community of higher-education institutions (it no longer mentions webinars). The application and benefit facts are reworded to match; cost, eligibility, deadline, region and access still hold.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "google-ai-for-education-accelerator",
+      "kind": "application",
+      "expect": "A member with authority to apply for the institution submits the live form and commits the institution to use Career Certificates, AI Essentials and/or Gemini education accounts.",
+      "value": "A member with authority to apply for the institution submits the live form and commits the institution to use Google Career Certificates, Google AI training and/or Gemini education accounts.",
+      "evidence": {
+        "url": "https://grow.google/eduapply/",
+        "checked": "2026-11-28",
+        "quote": "Committed to using Google Career Certificates, Google AI training and/or Gemini education accounts for your Organization (or system), both of which are no-cost"
+      },
+      "reason": "The form now names Google AI training instead of AI Essentials."
+    },
+    {
+      "op": "fact",
+      "id": "google-ai-for-education-accelerator",
+      "kind": "benefit",
+      "expect": "No-cost Career Certificate and AI-course licenses for students, faculty and staff; Gemini and NotebookLM through Education Fundamentals; onboarding, playbooks, webinars and a peer network.",
+      "value": "No-cost Google Career Certificates and AI training for students, faculty and staff; Gemini and Gemini Notebook through Education Fundamentals; onboarding with dedicated support and playbooks, and a community of higher-education institutions.",
+      "evidence": {
+        "url": "https://grow.google/certificates-academic-institutions/",
+        "checked": "2026-11-28",
+        "quote": "Your campus will get no-cost access to Google Career Certificates and AI training, as well as AI tools like Gemini and Gemini Notebook"
+      },
+      "reason": "NotebookLM is now Gemini Notebook, and the overview no longer mentions webinars."
+    },
+    {
+      "op": "verify",
+      "id": "google-ai-for-education-accelerator",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://grow.google/eduapply/",
+        "https://grow.google/certificates-academic-institutions/"
+      ],
+      "quotes": [
+        {
+          "url": "https://grow.google/eduapply/",
+          "quote": "Currently the accelerator is only available to not-for-profit higher education institutions and public higher education systems."
+        },
+        {
+          "url": "https://grow.google/certificates-academic-institutions/",
+          "quote": "Onboarding into the program includes dedicated support and playbooks."
+        }
+      ]
+    }
+  ]
+}

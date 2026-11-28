@@ -519,12 +519,42 @@
 
 /* GitHub-style chrome: flat surfaces separated by hairline borders. */
 html {
+  /* The navbar's room. A page that sticks a second bar under it keeps that
+     bar's room on the focused control instead, as a scroll-margin-top in the
+     page's own module (WCAG 2.4.11: the Landscape, /people, a tool page, a
+     doc page under 997px). A compare bar stuck to the foot of the screen
+     keeps its room the same way, as a scroll-margin-bottom (below). */
   scroll-padding-top: calc(var(--ifm-navbar-height) + 1rem);
   /* Infima leaves --ifm-background-color transparent in light mode. Opaque
      page paint keeps body text readable when the embedding surface is dark
      (Electron/webview chrome, forced dark UA canvas) instead of browser-default
      white — same reason sticky bars already use --hub-page-bg. */
   background-color: var(--hub-page-bg);
+}
+
+/* A compare bar at the foot of the screen (a shelf page's, the Landscape's
+   tray): while it shows, src/lib/useStickyFootPadding.ts puts data-foot-bar
+   and the bar's height (--foot-bar-room) on <html>, and a focused control in
+   <main> keeps that room below it, so Tab never stops on a row behind the bar
+   (WCAG 2.4.11). The bar's own controls keep none, so focusing one, by Tab
+   or as focus comes back from the comparison, does not move the page.
+   Not the page's scroll padding with html:has(... :focus-within) turning it
+   off in the bar, its first form: Chrome re-checked that :has() across the
+   whole document on every focus change (2026-11-28). This rule's attribute
+   changes only when the bar appears or goes.
+   Overlays above the bar (the comparison dialog, a card drawer or sheet, the
+   phone filter drawer, the Contents sheet) keep none either: the bar hides
+   nothing inside them, and a margin in their own scroll box only pushes the
+   focused control away (review, 2026-11-28). */
+html[data-foot-bar] main :focus:not([data-compare-bar] *, [data-compare-tray] *, [role='dialog'] *, dialog *, [popover] *) {
+  scroll-margin-bottom: var(--foot-bar-room, 0px);
+}
+
+/* A card's Previous and Next scroll the next entry into view without
+   focusing it (src/pages/landscape.tsx and ShelfLandscape, step()), so the
+   entry keeps the bar's room whether or not it has focus. */
+html[data-foot-bar] main details[data-landscape-id] > summary {
+  scroll-margin-bottom: var(--foot-bar-room, 0px);
 }
 
 body {
@@ -766,7 +796,7 @@ body {
 
 /* Under 997px the six groups sit three across in the header's order, in
    rows, so the titles of a row share a baseline: Start here · Tools · Learn,
-   then People · Opportunities, then Explore & project across the width, its
+   then People · Opportunities, then More across the width, its
    seven links three across too. Every link is one 44px row; a label that
    needs two lines takes them inside its row ("Companies & / organizations").
    Three across is what keeps the 27 links within one 844px phone screen (29

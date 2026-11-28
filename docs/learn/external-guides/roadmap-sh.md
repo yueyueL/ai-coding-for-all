@@ -25,8 +25,8 @@ and the classic frontend/backend/DevOps routes.
 "What do I learn next?" is the most common question beginners ask, and
 this is a free visual answer. Use it as a *map to
 orient by*, not a checklist to complete — our own
-[full path](start-here/paths/the-full-path.md) is the doing-route this
-hub recommends; roadmap.sh shows the wider territory beyond it.
+[full path](start-here/paths/the-full-path.md) is the doing-route we
+recommend; roadmap.sh shows the wider territory beyond it.
 
 ## Good to know
 
@@ -53,7 +53,7 @@ hub recommends; roadmap.sh shows the wider territory beyond it.
 
 ## Related
 
-- [The full path](start-here/paths/the-full-path.md) — this hub's
+- [The full path](start-here/paths/the-full-path.md) — our
   ordered doing-route.
 - [Long-term learning directions](handbook/grow/learning-paths.md) —
   our own map of what comes after.

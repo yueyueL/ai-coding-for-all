@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-nus-cs6101-large-language-models-2310",
+  "title": "NUS CS6101 LLMs (2310): the WING event page moved to wing.comp.nus.edu.sg",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. https://www.comp.nus.edu.sg/~kanmy/wing/event/cs6101-llm/ (the homepage, cost source and four fact sources) returns 404, as do https://www.comp.nus.edu.sg/~kanmy/wing/ and its event index. WING's site is now https://wing.comp.nus.edu.sg/ (200; \"Web IR / NLP Group (WING) @ NUS\", headed by Min-Yen Kan), and its Events list links the same page at https://wing.comp.nus.edu.sg/event/cs6101-llm/ (200), with the same abstract, date, location, slides and YouTube links. So the homepage moves there, and the four facts that cited the old page are re-sourced to the new one; each fact's text is lightly refreshed from the new page, because the fact operation re-points a fact only when its text changes. Not changed, for a person: costEvidence still names the old page (no operation re-points it without changing cost). The two CS6101 rows still declare a shared domain with each other, which stays correct on wing.comp.nus.edu.sg; the NUS SoC scholarship row's declaration naming them is now unnecessary but harmless.",
+  "tasks": [
+    "stale-evidence:nus-cs6101-large-language-models-2310"
+  ],
+  "operations": [
+    {
+      "op": "update",
+      "id": "nus-cs6101-large-language-models-2310",
+      "set": {
+        "homepage": "https://wing.comp.nus.edu.sg/event/cs6101-llm/"
+      },
+      "expect": {
+        "homepage": "https://www.comp.nus.edu.sg/~kanmy/wing/event/cs6101-llm/"
+      },
+      "evidence": {
+        "url": "https://wing.comp.nus.edu.sg/event/cs6101-llm/",
+        "checked": "2026-11-28",
+        "quote": "In Semester I of AY2023/2024, we will focus on the topics of Large Language Models (LLMs)."
+      },
+      "reason": "WING's site moved from comp.nus.edu.sg/~kanmy/wing to wing.comp.nus.edu.sg; the old event page returns 404."
+    },
+    {
+      "op": "fact",
+      "id": "nus-cs6101-large-language-models-2310",
+      "kind": "eligibility",
+      "expect": "Described as a public course: class participants nominate themselves, present materials and lead discussion. Event page lists NUS SR2/SR3 and online.",
+      "value": "WING ran it as a public course: class participants nominated themselves, presented the materials and led the discussion. The event page lists NUS SR2/SR3 and online.",
+      "evidence": {
+        "url": "https://wing.comp.nus.edu.sg/event/cs6101-llm/",
+        "checked": "2026-11-28",
+        "quote": "will be conducted as a public course, with class participants nominating themselves and presenting the materials and leading the discussion"
+      },
+      "reason": "Re-sourced from the old event page, which returns 404."
+    },
+    {
+      "op": "fact",
+      "id": "nus-cs6101-large-language-models-2310",
+      "kind": "commitment",
+      "expect": "The event page lists 14 Friday reading sessions, 16:00–18:00, plus project consultation on alternate Thursdays, 13:00–15:00.",
+      "value": "The event page lists 14 Friday reading sessions, 16:00-18:00, plus project consultations on alternate Thursdays, 13:00-15:00, building on LLM course materials from Stanford, Princeton and ETH.",
+      "evidence": {
+        "url": "https://wing.comp.nus.edu.sg/event/cs6101-llm/",
+        "checked": "2026-11-28",
+        "quote": "There will be 14 reading sessions, which will be held from 16:00 pm to 18:00 pm on Fridays."
+      },
+      "reason": "Re-sourced from the old event page, which returns 404."
+    },
+    {
+      "op": "fact",
+      "id": "nus-cs6101-large-language-models-2310",
+      "kind": "deadline",
+      "expect": "AY2023/24 Semester I historical offering. The event page dates it 6 August 2023; treat the slides and videos as a past edition.",
+      "value": "AY2023/24 Semester I offering, dated 6 August 2023 on the event page; the slides and videos are from that past edition.",
+      "evidence": {
+        "url": "https://wing.comp.nus.edu.sg/event/cs6101-llm/",
+        "checked": "2026-11-28",
+        "quote": "6 Aug, 2023"
+      },
+      "reason": "Re-sourced from the old event page, which returns 404."
+    },
+    {
+      "op": "fact",
+      "id": "nus-cs6101-large-language-models-2310",
+      "kind": "region",
+      "expect": "English. Meetings listed at NUS SR2/SR3, 13 Computing Drive, Singapore 117417, and online. Recorded lectures are on YouTube.",
+      "value": "English. The event page lists meetings at NUS SR2/SR3, 13 Computing Drive, Singapore 117417, and online; recorded lectures are on YouTube.",
+      "evidence": {
+        "url": "https://wing.comp.nus.edu.sg/event/cs6101-llm/",
+        "checked": "2026-11-28",
+        "quote": "NUS SR2 / SR3 & Online"
+      },
+      "reason": "Re-sourced from the old event page, which returns 404."
+    }
+  ]
+}

@@ -29,11 +29,11 @@ keep. Copy this table:
 ```markdown
 | Stage | Evidence I opened | Status | What it proves |
 | --- | --- | --- | --- |
-| 1. Start safely and establish ground truth |  | missing |  |
-| 2. Change and preserve |  | missing |  |
-| 3. Verify and specify |  | missing |  |
+| 1. Start safely |  | missing |  |
+| 2. Change and save |  | missing |  |
+| 3. Check and plan |  | missing |  |
 | 4. Build and document |  | missing |  |
-| 5. Observe and audit |  | missing |  |
+| 5. Feedback and review |  | missing |  |
 ```
 
 Use **present** or **missing** for the core stages. Stage 3 (optional): list
@@ -55,7 +55,7 @@ assistant's claim.
 and [your first conversation](../../tutorials/first-steps/your-first-conversation-with-an-ai.md).
 Use the recorded exchange if there is no account you can open honestly.
 
-### Stage 2 — Change and preserve
+### Stage 2 — Change and save
 
 **Find:** the unfamiliar page before and after your bounded change. Open the
 known-good version, then the changed one. Find the sentence where you recorded
@@ -70,7 +70,7 @@ two dated whole-file versions — see the
 **If missing:** redo only [Change code you didn't write](../../tutorials/basics/change-code-you-didnt-write.md)
 or [Preserve and compare a working version](../../tutorials/basics/your-first-git-commit.md).
 
-### Stage 3 — Verify and specify
+### Stage 3 — Check and plan
 
 Stage 3 (optional): list whichever of the two you did, or write "skipped". An
 invented trace is a failure; skipping is not.
@@ -108,7 +108,7 @@ then repair the [build](../../tutorials/projects/build-a-study-session-tracker.m
 or [README](../../tutorials/share/write-a-project-readme.md). Do not copy the
 example's observations into your own packet.
 
-### Stage 5 — Observe and audit
+### Stage 5 — Feedback and review
 
 **Find:** the feedback note: task, actions you observed, quote or uncertainty,
 your interpretation, and one chosen improvement.

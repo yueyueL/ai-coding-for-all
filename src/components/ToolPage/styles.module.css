@@ -448,6 +448,22 @@
   top: var(--ifm-navbar-height);
 }
 
+/* WCAG 2.4.11, Focus Not Obscured (accessibility review, 2026-11-28). The
+   tabs stick under the navbar, but the page's scroll padding clears only the
+   navbar, so Shift+Tab scrolled the previous control behind them (2 of 70
+   stops on Claude Code's page at 720x450). A control on the page that takes
+   focus keeps the tabs' room above it; the tabs' own links and menu and
+   tabindex=-1 targets keep none. As the page's scroll padding, which the
+   review proposed, the outline menu ended 94px below a phone's screen.
+   Keyed on the page's own frame, which never changes, and not on
+   html:has(the tabs) behind the hydration flag: that made Chrome restyle the
+   whole document as any page hydrated (final review, 2026-11-28; see
+   src/pages/landscape.module.css and scripts/validate-build.mjs). Before
+   hydration, when the tabs do not stick, the margin only adds room. */
+.repo :focus:not([tabindex='-1'], .tabs *) {
+  scroll-margin-top: 3.5rem;
+}
+
 .tabList {
   /* The tabs' side padding; ToolTabs sets --tab-pad when the row overflows,
      so the first tab that does not fit is cut through its middle. It
@@ -798,6 +814,8 @@
 .besideText { display: flex; flex-direction: column; min-width: 0; }
 .besideName { display: inline-flex; align-items: center; min-height: 1.5rem; font-weight: var(--hub-weight-strong); }
 .besideMeta { display: flex; flex-direction: column; font-size: var(--hub-type-meta); color: var(--hub-muted-text); }
+/* The reason every tool shown shares, said once under the heading. */
+.besideWhy { margin: -.3rem 0 .6rem; font-size: var(--hub-type-meta); color: var(--hub-muted-text); }
 .railMore a { display: inline-flex; align-items: center; gap: var(--hub-space-1); }
 
 /* "Choose tools to compare": a native disclosure over a checkbox list. */

@@ -121,7 +121,7 @@ accDescr: Start by asking whether AI use is permitted where you are. If a school
 
 - **[choosealicense.com](https://choosealicense.com/)** — the plain-language chooser, curated by GitHub: pick a license by answering what you want, then copy the official text.
 - **[Licensing a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)** — GitHub's own documentation on what no license means and where the file goes.
-- [Security basics for AI-assisted coding](handbook/practice/security-basics-for-ai-coding.md) — its "licenses and provenance, honestly" section is the short version of this page.
+- [Security basics for AI-assisted coding](handbook/practice/security-basics-for-ai-coding.md#licenses-and-provenance) — its "Licenses and provenance" section is the short version of this page.
 - [Security habits](handbook/practice/security-basics-for-ai-coding.md#practice-the-six-reflexes) — the recurring practice that keeps provenance and secrets in check.
 - [Dependency and supply-chain safety](skills/dependency-and-supply-chain-safety.md) — the drill behind the checklist item about other people's packages, including reading a package's license on the registry.
 

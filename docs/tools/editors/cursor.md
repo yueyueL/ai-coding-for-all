@@ -162,7 +162,7 @@ not include a Cursor subscription.
 ### Community and event routes
 
 These involve participation or selection, rather than a student discount code.
-The official pages were reopened on 2026-10-22; the linked Hub cards keep their
+The official pages were reopened on 2026-10-22; our linked cards keep their
 evidence and application details together.
 
 - **Attend an event:** [Cursor's community calendar](https://cursor.com/community)
@@ -252,9 +252,12 @@ other way from the marketing.
 is a randomized trial in which AI-allowed tasks took 19% longer, and its own
 page records that when AI was allowed "they mainly used Cursor with Claude 3.5
 or 3.7 Sonnet". Read it with its own limits: 16 experienced maintainers on
-mature repositories they knew well, 2025-era models rather than today's agent,
-and METR's own 2026 update reports newer tools trending toward speedups. No
-study here has measured Cursor's current agent, and a leaderboard score is not
+mature repositories they knew well, and 2025-era models rather than today's
+agent. METR's February 2026 update estimated speedups with newer tools (−18%
+for returning developers, −4% for new ones), but both confidence intervals
+cross zero, and METR calls its new data "an unreliable signal of the current
+productivity effect of AI tools". No study here has measured Cursor's
+current agent, and a leaderboard score is not
 a substitute — [making sense of benchmark numbers](handbook/grow/making-sense-of-benchmarks.md)
 says how much a score can carry.
 

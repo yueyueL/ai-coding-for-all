@@ -124,7 +124,7 @@ preview and online-editor routes above are usually better. If you want to
 try anyway:
 
 - If your phone already has a trusted plain-text editor, save the code as
-  `mypage.html` and try opening it from the phone's Files app. The hub's
+  `mypage.html` and try opening it from the phone's Files app. Our
   [phone route](start-here/paths/limited-device.md#phone-lane) names vetted
   options — Acode and
   Spck Editor for local files;

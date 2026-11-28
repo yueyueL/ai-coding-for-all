@@ -1,7 +1,7 @@
 ---
 title: What to learn by hand in the AI era
 sidebar_position: 6
-description: "The honest answer to the most-asked beginner question — which skills still need to live in your head, what you can delegate to AI from day one, and how to practice deliberately."
+description: "Which skills still need to live in your head, what you can hand to AI from day one, and how to practise deliberately."
 level: newcomer
 language: English
 cost: free

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-mistral",
+  "title": "Mistral: Free mode no longer includes API access; API keys need billing and pay-as-you-go",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Mistral's documentation on 2026-11-28. The quickstart the page cites as its source now starts: \"A Mistral account on a plan with API access — see Set up billing to add a payment method.\" Mistral's Usage and limits page says: \"Free mode includes a monthly usage budget for trying Vibe and Studio. It doesn't include API access. Creating API keys and using the API require billing activation and pay-as-you-go.\" Its Subscription page says Free mode is still the default state for new accounts and pay-as-you-go is prepaid (credits are needed before enabling it). So the API is no longer free: cost moves from free-tier to paid, and the access sentence and description say what the docs say. The Legal Center still separates EU and rest-of-world consumer terms, so access_region holds. For a person, in the same change: the page body still describes a default free API tier (\"Why it's here\", \"How to get it\" step 3, \"Free and affordable access\", \"Good to know\") and the 2026-07-25 pricing quote is out of date (https://mistral.ai/pricing/api now redirects to the docs pricing page, which lists Mistral Small 4 at $0.15 input and $0.6 output per million tokens); the row's track is provider-free-tiers, and the tags keep ai-free-tier. last_checked is left alone until the body is rewritten.",
+  "tasks": ["stale-evidence:mistral"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "mistral",
+      "set": {
+        "cost": "paid",
+        "access": "Sign in at console.mistral.ai. Free mode, the default for new accounts, includes a monthly budget for trying Vibe and Studio but no API access; creating API keys and calling the API need billing activation, pay-as-you-go and prepaid credits.",
+        "description": "A European model API, paid per token from prepaid credits. Free mode lets new accounts try Vibe and Studio, but API keys need billing and pay-as-you-go."
+      },
+      "expect": {
+        "cost": "free-tier",
+        "access": "Sign in at console.mistral.ai and create an API key — a free tier is the default. Usage and rate limits apply; a paid pay-as-you-go plan unlocks higher limits.",
+        "description": "A European model API with a free tier for text and code model access."
+      },
+      "evidence": {
+        "url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
+        "checked": "2026-11-28",
+        "quote": "Free mode includes a monthly usage budget for trying Vibe and Studio. It doesn't include API access. Creating API keys and using the API require billing activation and pay-as-you-go."
+      },
+      "reason": "Mistral's docs now say Free mode does not include API access; API keys need billing activation and prepaid pay-as-you-go."
+    }
+  ]
+}

@@ -307,4 +307,4 @@ code review, and operations; see [The Modern Software Developer](https://themode
 It also reflects the first Codex Bootcamp session's emphasis on scoping,
 context, steering, and reviewing real changes, and its later workflow and
 automation sessions: [Codex Bootcamp](https://academy.openai.com/en/public/clubs/builders-etkn1/resources/codex-bootcamp-2026-07-18).
-The task card, example, and wording are the hub's own.
+The task card, example, and wording are our own.

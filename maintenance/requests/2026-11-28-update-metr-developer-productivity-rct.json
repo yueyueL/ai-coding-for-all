@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-metr-developer-productivity-rct",
+  "title": "METR study page: describe the 2026 update as the page does, with intervals that cross zero",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read METR's February 2026 update (\"We are Changing our Developer Productivity Experiment Design\") on 2026-11-28. It says \"Our raw results show some evidence for speedup.\" and gives \"a speedup of -18% with a confidence interval between -38% and +9%\" for returning developers and \"-4%, with a confidence interval between -15% and +9%\" for new ones, and it says \"the data from our new experiment gives us an unreliable signal of the current productivity effect of AI tools.\" The page's description, which search results and llms.txt show, said the update \"reports newer tools trending toward speedups\", while the page's own body concludes \"direction unsettled, perception gap real\" and the Claude Code and benchmarks pages say the update leaves the direction unsettled. The new description states the estimates and that both intervals cross zero. The Cursor, Claude Code and benchmarks pages get the same wording by hand in the same change.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "metr-developer-productivity-rct",
+      "set": {
+        "description": "A randomized trial found experienced open-source maintainers took longer with early-2025 AI tools, despite believing the tools made them faster; METR's February 2026 update estimated speedups with newer tools, but both confidence intervals cross zero."
+      },
+      "expect": {
+        "description": "A randomized trial found experienced open-source maintainers took longer with early-2025 AI tools, despite believing the tools made them faster; METR's own 2026 update reports newer tools trending toward speedups."
+      },
+      "evidence": {
+        "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+        "checked": "2026-11-28",
+        "quote": "For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%. Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%."
+      },
+      "reason": "'Trending toward speedups' reads as a settled direction; both of METR's 2026 intervals include a slowdown, and METR calls the new data an unreliable signal."
+    }
+  ]
+}

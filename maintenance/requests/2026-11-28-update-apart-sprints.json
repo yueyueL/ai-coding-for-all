@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-apart-sprints",
+  "title": "Apart Sprints: the next sprint still starts 4 December 2026, and the index now says every sprint is free to join",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The sprints index, re-read today, lists the Threat Intelligence & Threat Modelling Hackathon on \"Dec 4 - 6, 2026\", online and in person, with sign-up open, followed by the Agent Attribution Hackathon on 11–13 December; the sprint's own page says \"Starts Dec 4, 2026\". The date is the first day of the sprint, so the row stays a cohort and the index is verified. The index now also has an FAQ that says \"Does it cost anything? No. Every Sprint is free to join, online and at local sites.\" The row's cost was unknown because no page stated whether there was a fee, so cost becomes free, with a one-line note that a project may need its own model API spend (the 23–25 October sprint page, re-read today, still budgets starter projects at up to about $120). If a reviewer would rather keep cost unknown, the cost note still has to change, because the index now says there is no fee, and the verify re-dates the cost evidence too.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "apart-sprints",
+      "set": {
+        "cost": "free",
+        "costNote": "Free to join; a project may need your own model API spend (the 23–25 October 2026 sprint budgeted up to about $120)."
+      },
+      "expect": {
+        "cost": "unknown",
+        "costNote": "The sprints index and the 23–25 October sprint page state no entry fee, and the site publishes no pricing page. The sprint page budgets roughly $10 to $120 of API spend for a starter project and lists Modal credits of $250 at the New York hub and $50 for other participants."
+      },
+      "evidence": {
+        "url": "https://apartresearch.com/sprints",
+        "checked": "2026-11-28",
+        "quote": "Every Sprint is free to join, online and at local sites."
+      },
+      "reason": "The sprints index now says joining any sprint costs nothing; a project's own API spend is the remaining cost."
+    },
+    {
+      "op": "verify",
+      "id": "apart-sprints",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://apartresearch.com/sprints"
+      ],
+      "quotes": [
+        {
+          "url": "https://apartresearch.com/sprints",
+          "quote": "Dec 4 - 6, 2026 Online and in person Threat Intelligence & Threat Modelling Hackathon"
+        }
+      ]
+    }
+  ]
+}

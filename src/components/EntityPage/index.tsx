@@ -599,12 +599,15 @@ function matches(item: ListRow, filter: Filter): boolean {
     .every((word) => text.includes(word));
 }
 
-/** The languages its learning is taught in, five named and the rest as one. */
+/** The languages its learning is taught in, five named and the rest as one.
+ * A tie goes by code-unit order, the same in Node and in every browser:
+ * localeCompare follows the reader's language (Estonian puts "zh" before
+ * "ta"), and the server's order would not survive hydration. */
 function learningLanguages(data: EntityPageData) {
   const learning = [...data.learn.groups.flatMap((group) => group.rows), ...data.learn.others];
   const counts = new Map<string, number>();
   for (const row of learning) for (const code of new Set(row.lang ?? [])) counts.set(code, (counts.get(code) ?? 0) + 1);
-  const sorted = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const sorted = [...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
   return {all: sorted, named: sorted.slice(0, 5), rest: sorted.slice(5)};
 }
 

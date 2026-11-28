@@ -2,7 +2,7 @@
 title: "Learn AI coding in your language"
 sidebar_position: 4
 sidebar_label: "In your language"
-description: "Verified free learning routes in Spanish, Portuguese, Arabic, French, Chinese and many more languages, plus honest notes where complete local-language courses remain scarce."
+description: "Verified free learning routes in Spanish, Portuguese, Arabic, French, Chinese and many more languages, plus notes where complete local-language courses remain scarce."
 level: newcomer
 language: English (linking resources in many languages)
 cost: free
@@ -27,12 +27,12 @@ quality, sign-up gates, or what to do when your language has no full course.
 
 Say that plainly, because it decides how you should read the rest of this
 page. **This site is English only.** Use one of the three routes below rather
-than assuming the hub itself has a reviewed translation:
+than assuming this site has a reviewed translation:
 
 - **Translate the page in your browser.** Chrome, Edge, and Safari
   translate a whole page in two taps, and Firefox has an add-on. This
   covers every page here rather than the fraction we had reviewed.
-  Two honest caveats: machine translation garbles code and error
+  Two caveats: machine translation garbles code and error
   messages, so **read anything in a code box in the original English**;
   and it does not fix the page's language marking, so a screen reader may
   keep pronouncing translated text with English rules.
@@ -77,8 +77,9 @@ used for its language claim.
 - **Spanish:** [UNESCO ED-004
   (map)](/landscape?q=UNESCO%20ED-004#landscape-entry-unesco-ed-004-digital-citizenship-ai) covers AI, algorithms, misinformation,
   rights, and digital citizenship in Latin American education. Enrollment is
-  open: the Spanish run began 12 October and ends 20 November 2026, and the
-  platform's course record ends enrollment on 9 November.
+  closed: the 2026 Spanish run stopped taking enrollments on 9 November and
+  ended on 20 November 2026, and UNESCO lists no later run yet (checked
+  2026-11-28).
 - **Portuguese (Brazil):** [Fundação Bradesco's AI catalog
   (map)](/landscape?q=Funda%C3%A7%C3%A3o%20Bradesco#landscape-entry-fundacao-bradesco-ai-catalog) lists 13 free online
   courses, but its learner account requires a Brazilian CPF, email, and mobile
@@ -330,7 +331,7 @@ only map records with separate language evidence enter the picker. It still
 does not guess a Chinese script when Rakyat Digital does not say whether that
 edition is Simplified or Traditional.
 
-## Kiswahili — the honest state
+## Kiswahili — the current state
 
 **Short answer:** yes for complete introductory AI material:
 Microsoft publishes full machine-translated Kiswahili editions of two

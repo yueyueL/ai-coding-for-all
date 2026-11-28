@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-aws-free-tier",
+  "title": "AWS Free Tier: most new customers no longer need a payment method to sign up",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:aws-free-tier"
+  ],
+  "rationale": "Re-read on 2026-11-28. AWS's Free Tier FAQ now answers \"Does AWS require a payment method to sign up?\" with \"No. A payment method isn't required to sign up for most new customers. In some cases, we may request additional information, such as a payment method, to verify your identity.\" The page's access sentence and description still say a valid payment method is required. The other claims still hold on the Free Tier page, the FAQ and the account-plan documentation: $100 in credits at sign-up and up to $100 more for activities, the Free plan closes after 6 months or when credits run out, data is kept 90 days after it expires, the Free plan is open to new customers only, actions such as joining AWS Organizations or a Control Tower landing zone upgrade the account to Paid, and the credits are not available in the China (ZHY, BJS) or GovCloud (US) regions. For a person, in the same change: the body bullet \"A valid payment method is required at signup.\" is prose and needs a hand edit; last_checked is not moved by this request for that reason. Also for a person: the FAQ contradicts itself on credit expiry (General Q6 says credits expire 6 months after the account is created, Free plan Q8 says 12 months); the page does not state an expiry, so nothing here depends on it.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "aws-free-tier",
+      "set": {
+        "access": "Eligible new customers choose the Free plan at account creation. It provides $100 in credits immediately and opportunities to earn up to $100 more, and closes after six months or when credits run out. AWS says most new customers can sign up without a payment method, but it may ask for one to verify your identity.",
+        "description": "AWS's six-month Free plan for new customers includes starter credits, and most sign-ups need no payment method; some account actions automatically upgrade it to paid billing."
+      },
+      "expect": {
+        "access": "Eligible new customers choose the Free plan at account creation. It provides $100 in credits immediately and opportunities to earn up to $100 more, and closes after six months or when credits run out. A valid payment method is required.",
+        "description": "AWS's six-month Free plan for new customers includes starter credits and requires a valid payment method; some account actions automatically upgrade it to paid billing."
+      },
+      "evidence": {
+        "url": "https://aws.amazon.com/free/free-tier-faqs/",
+        "checked": "2026-11-28",
+        "quote": "No. A payment method isn't required to sign up for most new customers. In some cases, we may request additional information, such as a payment method, to verify your identity."
+      },
+      "reason": "The access sentence and description said a valid payment method is required; AWS's FAQ now says most new customers need none to sign up, though AWS may ask for one to verify identity."
+    }
+  ]
+}

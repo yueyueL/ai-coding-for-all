@@ -19,7 +19,7 @@ MIT built this short course for the practical tooling that CS curricula
 skip and every tutorial silently assumes: the shell, command-line
 environments, editors, debugging and profiling, Git, and shipping code.
 The January 2026 edition runs to nine lectures, and one of them is on
-agentic coding — using AI agents in exactly the disciplined way this hub
+agentic coding — using AI agents in exactly the disciplined way this site
 teaches.
 
 ## Why it's here

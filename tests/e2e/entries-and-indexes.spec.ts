@@ -50,7 +50,13 @@ for (const width of [390, 1440]) {
     // The check date travels with the button: beside it on a laptop, under
     // it on a phone, in the site's date format.
     const checked = header.locator('[data-entry-official] ~ p, [data-entry-official] + p').first();
-    await expect(checked).toContainText('Access checked 27 Aug 2026');
+    // The date is the record's own last_checked, so a re-check moves it
+    // (2026-11-28: it was pinned to 27 Aug 2026 and broke on the re-check).
+    const raw = frontMatter(PACK).last_checked;
+    const stamp = raw instanceof Date ? raw.toISOString().slice(0, 10) : String(raw);
+    const [year, month, day] = stamp.split('-').map(Number);
+    const monthName = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][month - 1];
+    await expect(checked).toContainText(`Access checked ${day} ${monthName} ${year}`);
     // Each sentence of the record once: the age sentence moved, not copied.
     const sentence = 'You must be at least 13 and enrolled';
     expect(await page.locator('main').evaluate((main, text) => main.textContent!.split(text).length - 1, sentence)).toBe(1);

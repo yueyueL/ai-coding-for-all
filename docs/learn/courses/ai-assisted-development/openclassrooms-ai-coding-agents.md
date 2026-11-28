@@ -52,4 +52,4 @@ separate product.
   requirement stated for this course.
 - Continue with
   [Prompting and context for code](skills/prompting-and-context.md#advanced-context)
-  for a reusable workflow in this hub.
+  for a reusable workflow on this site.

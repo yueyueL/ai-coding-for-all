@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-deepagents-code",
+  "title": "Deep Agents Code: MIT dcode agent and installer unchanged; star count refreshed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the license, the repository and the Deep Agents Code docs today. The license is still MIT (cost stays free). docs.langchain.com/deepagents-code now redirects to /oss/deepagents/code/overview, which still describes dcode as an open source coding agent that works with any LLM, installs with curl -LsSf https://langch.in/dcode | bash, and lists remote sandboxes, subagents, memory, human-in-the-loop approval, skills, MCP tools and LangSmith tracing. The README still says any model that supports tool calling works, including self-hosted Ollama, vLLM or llama.cpp, still shows uv add deepagents for the library, and still says the agent can do anything its tools allow, with boundaries enforced at the tool or sandbox level. The star figure was 27,990 from August; GitHub's API gives 31,643 today (the repository page shows 31.6k), so the adoption update comes before the verify.",
+  "tasks": ["stale-evidence:deepagents-code"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "deepagents-code",
+      "set": {
+        "adoption": {"signal": "github-stars", "value": 31643, "evidence": {"url": "https://github.com/langchain-ai/deepagents", "checked": "2026-11-28"}}
+      },
+      "expect": {
+        "adoption": {"signal": "github-stars", "value": 27990, "evidence": {"url": "https://github.com/langchain-ai/deepagents", "checked": "2026-08-20"}}
+      },
+      "evidence": {
+        "url": "https://github.com/langchain-ai/deepagents",
+        "checked": "2026-11-28",
+        "quote": "Stars 31.6k stars"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "deepagents-code",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/langchain-ai/deepagents/blob/main/LICENSE",
+        "https://github.com/langchain-ai/deepagents",
+        "https://docs.langchain.com/deepagents-code"
+      ],
+      "quotes": [
+        {"url": "https://github.com/langchain-ai/deepagents/blob/main/LICENSE", "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy"},
+        {"url": "https://github.com/langchain-ai/deepagents", "quote": "The agent can do anything its tools allow."},
+        {"url": "https://docs.langchain.com/deepagents-code", "quote": "It works with any large language model and supports switching providers or models."}
+      ]
+    }
+  ]
+}

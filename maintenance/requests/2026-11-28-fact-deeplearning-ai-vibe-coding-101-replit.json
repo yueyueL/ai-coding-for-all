@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-deeplearning-ai-vibe-coding-101-replit",
+  "title": "Vibe Coding 101 with Replit: the free Replit account the course asks for is closed to new builders",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Read on 2026-11-28. The course page still says \"Anyone can join! It’s helpful to have some coding experience and some background in prompting LLMs. To complete the course you will need to signup for a free Replit account here.\" Replit no longer offers that free account to new builders: its Starter plan docs (https://docs.replit.com/billing/plans/starter-plan) say \"As of November 2026, the Starter plan is no longer available to new builders. If you’re eligible, you can try Replit with a 3-day free trial of Replit Core after signup.\", and its pricing help says \"A payment method is required to start the trial.\" The prerequisite fact repeated \"Completing it needs a free Replit account\". It now keeps the course's own words as a report of what the course says, adds what Replit offers a new builder today, and cites Replit's pricing help. The course's access line (\"Course access is free for a limited time during the DeepLearning.AI learning platform beta!\"), its length and its lessons still match the page and are not changed.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "deeplearning-ai-vibe-coding-101-replit",
+      "kind": "prerequisite",
+      "expect": "\"Anyone can join! It's helpful to have some coding experience and some background in prompting LLMs.\" Completing it needs a free Replit account.",
+      "value": "The course says anyone can join, that some coding and LLM-prompting experience helps, and that you need a free Replit account. But Replit's free Starter plan closed to new builders in November 2026: eligible new builders get a 3-day Core trial that needs a payment method.",
+      "evidence": {
+        "url": "https://docs.replit.com/help/pricing-and-plans",
+        "checked": "2026-11-28",
+        "quote": "Starter is no longer available to new builders as of November 2026 … If you’re eligible, new builders can try Replit with a 3-day free trial of Core … A payment method is required to start the trial."
+      },
+      "reason": "The course page still asks for \"a free Replit account\", which Replit no longer gives new builders; the fact said completing the course needs one."
+    }
+  ]
+}

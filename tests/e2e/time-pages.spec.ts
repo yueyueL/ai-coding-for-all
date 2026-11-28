@@ -352,7 +352,9 @@ test.describe('/closing-soon', () => {
     const cohortWords = {starts: /^Starts/, 'apply-by': /^Applications close/, ends: /^Ends/} as const;
     for (const cohort of open.filter((window) => window.lifecycle === 'cohort')) {
       const means = (cohort as {means?: keyof typeof cohortWords}).means;
-      await expect(page.locator(`[data-window="${cohort.id}"] [data-when]`)).toHaveText(means ? cohortWords[means] : /^Cohort date/);
+      // CHANGED 2026-11-28: a date its note does not explain is the "Next
+      // date" (it said "Cohort date"; review ux-8).
+      await expect(page.locator(`[data-window="${cohort.id}"] [data-when]`)).toHaveText(means ? cohortWords[means] : /^Next date/);
     }
     const afb = open.find((window) => window.id === 'afb-digital-accessibility-internships' && window.lifecycle === 'cohort');
     if (afb) await expect(page.locator(`[data-window="${afb.id}"] [data-when]`)).toHaveText(/^Applications close/);

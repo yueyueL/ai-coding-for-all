@@ -55,14 +55,17 @@ than a commercial provider. The
 include Poland's PLLuM, India's Bhashini, Qatar's Fanar and Farasa for Arabic,
 Thailand's Typhoon and Japan's Sakura AI Engine. The services
 [through a university or research institute](opportunities/model-apis/index.md#shelf-group-model-api-access-institution)
-include Poland's PCSS, Germany's KISSKI and Blablador from Forschungszentrum
-Jülich, and Portugal's IAedu, and are usually open only to members. They
+include Poland's PCSS, Germany's KISSKI, and Blablador from Forschungszentrum
+Jülich, and are usually open only to members. They
 usually ask who you are and what you are doing, and they usually do not ask for
-a card. The
+a card. That group also lists Portugal's IAedu, a free chat portal for staff,
+students, teachers and researchers at member institutions; its official pages
+mention no API (checked 2026-11-28). The
 [Public AI Inference Utility](opportunities/model-apis/index.md#shelf-entry-public-ai-inference-utility)
-is a nonprofit gateway to publicly funded open-weight models, among them
-Switzerland's Apertus and Southeast Asia's SEA-LION, free at 100 requests a
-minute with an API key.
+is a nonprofit gateway to open-weight models, among them Switzerland's
+Apertus and Southeast Asia's SEA-LION. New accounts get $2 of free starter
+credit; after that, you add a payment method and top up a wallet to pay per
+token (checked 2026-11-28).
 
 ## Choose this if...
 

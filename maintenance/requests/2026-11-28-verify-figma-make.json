@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-figma-make",
+  "title": "Figma Make: Starter credits, seat credits and terms still match",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Figma's pricing page, the Figma Make FAQs, the Manage AI credits help article, the terms of service and the Figma AI approach page on 2026-11-28. Starter still gets 150 AI credits a day up to 500 a month; Full seats still get 3,000, 3,500 or 4,250 credits a month on Professional, Organization and Enterprise. Make is still unavailable to K-12 Education users, still created from drafts, and published apps are still hosted on AWS with Cloudflare routing. Seat credits still reset monthly, do not roll over or transfer and are not money. The terms still require age 18 or older for Figma AI and exclude embargoed jurisdictions. The credits article notes that Figma recently announced updates to AI credits; the allocations it shows today are unchanged.",
+  "tasks": ["stale-evidence:figma-make"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "figma-make",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.figma.com/pricing/",
+        "https://help.figma.com/hc/en-us/articles/31722591905559-Figma-Make-FAQs",
+        "https://help.figma.com/hc/en-us/articles/35865276858647-Manage-AI-credits",
+        "https://www.figma.com/legal/tos/",
+        "https://www.figma.com/ai/our-approach/"
+      ],
+      "quotes": [
+        {"url": "https://www.figma.com/pricing/", "quote": "150 AI credits/day, up to 500 AI credits/mo"},
+        {"url": "https://help.figma.com/hc/en-us/articles/31722591905559-Figma-Make-FAQs", "quote": "Figma Make is currently not available for K-12 Education users."},
+        {"url": "https://help.figma.com/hc/en-us/articles/35865276858647-Manage-AI-credits", "quote": "Credits do not represent legal tender, currency, or stored value, and are not redeemable for monetary value."},
+        {"url": "https://www.figma.com/legal/tos/", "quote": "Customer may only use the Services if Customer is of legal age to enter into these Terms according to the applicable laws and regulations in Customer’s jurisdiction (and, in the case of Figma AI, only if 18 years old or older)."},
+        {"url": "https://www.figma.com/ai/our-approach/", "quote": "Figma AI is designed to help you work more efficiently and creatively."}
+      ]
+    }
+  ]
+}

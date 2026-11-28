@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-jetbrains-ai",
+  "title": "JetBrains AI: re-verified tiers, trial, prices and territory; FAQ-sourced and Junie Lite wording corrected",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read on 2026-11-28 the pages the JetBrains AI page's front matter cites (the AI in IDEs page and the AI Service Territory schedule) and the pages its dated sentences cite: the AI licensing and subscription docs, the install page, the custom-models docs, the Junie Lite docs and announcement, the data-collection terms and the AI store (a script page; its prices were read from the page source: AI Pro US$10/month or US$100/year, AI Ultimate US$30/month or US$300/year). Unchanged: AI Free has 3 AI credits per 30 days and cannot buy more; the trial is 30 days of AI Pro with a payment card, then AI Free; China lost the service on July 13, 2026; the territory list; the plugin is not bundled; detailed code data on non-commercial licences is collected by default, may train models and is kept one year. Corrected by hand: the old AI FAQ link now redirects to the Air in IDEs FAQ, so the quotes taken from it are replaced with current licensing, subscription and AI-page wording; the AI Free exclusions now read 'Community Editions of PyCharm and IntelliJ IDEA, as well as … PyCharm Unified when used for free' and Android Studio; Junie Lite's docs now name OpenAI GPT-6 Luna and themselves give 'available until 31 December 2026'. Dated sentences are re-dated in the same change.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "jetbrains-ai",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.jetbrains.com/ai-ides/",
+        "https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/",
+        "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+        "https://www.jetbrains.com/help/ai-assistant/jetbrains-ai-subscription.html",
+        "https://www.jetbrains.com/help/ai-assistant/installation-guide-ai-assistant.html",
+        "https://www.jetbrains.com/help/ai-assistant/use-custom-models.html",
+        "https://junie.jetbrains.com/docs/junie-lite.html",
+        "https://www.jetbrains.com/legal/docs/terms/product_data_collection/"
+      ],
+      "quotes": [
+        {
+          "url": "https://www.jetbrains.com/ai-ides/",
+          "quote": "Unlimited code completion and next edit suggestions via JetBrains AI"
+        },
+        {
+          "url": "https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/",
+          "quote": "usage of the service is only permitted in the following locations"
+        },
+        {
+          "url": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+          "quote": "AI Free Free 3 AI credits per 30-days"
+        },
+        {
+          "url": "https://www.jetbrains.com/help/ai-assistant/jetbrains-ai-subscription.html",
+          "quote": "you can sign up for a limited trial that includes 30 days of AI Pro usage"
+        },
+        {
+          "url": "https://www.jetbrains.com/help/ai-assistant/installation-guide-ai-assistant.html",
+          "quote": "The AI Assistant plugin is not bundled with JetBrains IDEs"
+        },
+        {
+          "url": "https://www.jetbrains.com/help/ai-assistant/use-custom-models.html",
+          "quote": "Local models – models that run on your machine through Ollama or LM Studio."
+        },
+        {
+          "url": "https://junie.jetbrains.com/docs/junie-lite.html",
+          "quote": "Junie Lite is available until 31 December 2026."
+        },
+        {
+          "url": "https://www.jetbrains.com/legal/docs/terms/product_data_collection/",
+          "quote": "We apply a 1-year data retention period for this data."
+        }
+      ]
+    }
+  ]
+}

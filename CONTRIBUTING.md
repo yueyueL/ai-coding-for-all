@@ -370,9 +370,9 @@ The smallest useful change is re-verifying one entry that already exists, and
 it teaches the whole workflow:
 
 1. Pick a `stale-evidence` task: `npm run hub -- worklist --area verify`
-   lists them after the deadlines, oldest evidence first. `npm run hub --
-   brief <task key>` shows the record, the pages it cites and a starting
-   change request.
+   lists them after the deadlines, the shelves in `maintenance/focus.json`
+   first, then oldest evidence first. `npm run hub -- brief <task key>`
+   shows the record, the pages it cites and a starting change request.
 2. Open each page the record cites and check the three claims that decay:
    the link still resolves, the cost still matches the provider's own
    pricing page, and the access route is still the real route in.

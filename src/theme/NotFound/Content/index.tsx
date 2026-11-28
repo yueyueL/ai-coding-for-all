@@ -4,7 +4,6 @@ import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {PageMetadata} from '@docusaurus/theme-common';
-import Comic from '@site/src/components/Comic';
 import MaterialSearch from '@site/src/components/MaterialSearch';
 import PageHeader, {PageFrame} from '@site/src/components/PageHeader';
 import TrailingArrow from '@site/src/components/TrailingArrow';
@@ -112,9 +111,10 @@ export default function NotFoundContent({className}: {className?: string}): Reac
         <PageHeader
           title={<Translate id="notFound.heading">We can’t find that page</Translate>}
           lead={
-            <Translate id="notFound.lede.v2">
-              There’s no page at this address. Most often it was mistyped or
-              guessed — nothing is wrong on your end.
+            <Translate id="notFound.lede.v3">
+              There’s no page at this address. It may have moved, or the link
+              may have a typo. Search for what you wanted, or pick a section
+              below.
             </Translate>
           }
         />
@@ -150,24 +150,9 @@ export default function NotFoundContent({className}: {className?: string}): Reac
               .
             </p>
           </div>
-          <figure className={`hub-comic-frame ${styles.comic}`}>
-            <Comic
-              src="/img/figures/dont-understand--ask-for-the-map.webp"
-              width={760}
-              height={950}
-              minWidth={768}
-              alt={translate({
-                id: 'notFound.comic.alt',
-                message:
-                  'A learner faces a towering wall of 200 lines of code while the AI robot offers a small route map.',
-              })}
-            />
-            <figcaption>
-              <Translate id="notFound.comic.caption">
-                Ask for the map before the streets.
-              </Translate>
-            </figcaption>
-          </figure>
+          {/* No comic since 2026-11-28: the one here was a wall of code from
+              "When you don't understand the code", which did not fit a
+              missing page (first-visit review, ux-7). */}
         </div>
       </PageFrame>
     </main>

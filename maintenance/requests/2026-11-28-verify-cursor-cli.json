@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-cursor-cli",
+  "title": "Cursor CLI: Cursor pricing still has a Free plan and the agent on every tier",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The Cursor pricing page, re-read today, still lists a Free plan at $0 a month (\"Limited AI usage\", \"Limited agent requests\") beside paid Plus ($8 a month), Premium ($30), Super ($100), Ultra ($200), Teams ($30+ per user) and custom Enterprise plans, and its comparison table ticks Cursor Agent on every plan, so the row's freemium cost and \"covered by the same Cursor plans\" still hold. The page now describes one usage pool shared across Cursor and Grok and says subscriptions are sold only through X Subscription Corp; the row names no price, so nothing on it changes, but the Cursor hub page's pricing may need a separate review.",
+  "tasks": ["stale-evidence:cursor-cli"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "cursor-cli",
+      "checked": "2026-11-28",
+      "urls": ["https://cursor.com/pricing"],
+      "quotes": [
+        {"url": "https://cursor.com/pricing", "quote": "Every tier includes a pool of AI usage shared across Cursor and Grok."}
+      ]
+    }
+  ]
+}

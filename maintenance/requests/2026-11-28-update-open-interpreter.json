@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-open-interpreter",
+  "title": "Open Interpreter: Apache-2.0 terminal agent unchanged; star count refreshed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the license page, the repository, the terminal docs and the sandbox page today. The license page still says the repository is Apache-2.0 (cost stays free). The docs still describe a terminal coding agent built on Codex that stays provider agnostic (OpenAI, Anthropic, a local model or others) with MCP, AGENTS.md, skills, hooks, permissions and subagents, and the README adds ACP support and Rust-native harnesses, so the benefit and prerequisite facts hold. The sandbox page still says --yolo and --dangerously-bypass-approvals-and-sandbox remove both approvals and sandboxing. The star figure was 68,078 from August; GitHub's API gives 68,985 today (the repository page shows 69.0k), so the adoption update comes before the verify. Not verified: the privacy link (openinterpreter.com/privacy) returns only a page title to a plain fetch, so linksChecked stays as it is.",
+  "tasks": ["stale-evidence:open-interpreter"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "open-interpreter",
+      "set": {
+        "adoption": {"signal": "github-stars", "value": 68985, "evidence": {"url": "https://github.com/openinterpreter/openinterpreter", "checked": "2026-11-28"}}
+      },
+      "expect": {
+        "adoption": {"signal": "github-stars", "value": 68078, "evidence": {"url": "https://github.com/openinterpreter/openinterpreter", "checked": "2026-08-20"}}
+      },
+      "evidence": {
+        "url": "https://github.com/openinterpreter/openinterpreter",
+        "checked": "2026-11-28",
+        "quote": "Stars 69.0k stars"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "open-interpreter",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.openinterpreter.com/docs/terminal/license",
+        "https://github.com/openinterpreter/openinterpreter",
+        "https://www.openinterpreter.com/docs/terminal",
+        "https://www.openinterpreter.com/docs/terminal/sandbox"
+      ],
+      "quotes": [
+        {"url": "https://www.openinterpreter.com/docs/terminal/license", "quote": "This repository is licensed under the Apache-2.0 License."},
+        {"url": "https://github.com/openinterpreter/openinterpreter", "quote": "Open Interpreter is a fork of OpenAI's Codex, with a focus on emulating the agent harness that gets the best performance out of low-cost models."},
+        {"url": "https://www.openinterpreter.com/docs/terminal", "quote": "It is built on top of Codex and stays provider agnostic, so you can plug in OpenAI, Anthropic, a local model, or anything else."},
+        {"url": "https://www.openinterpreter.com/docs/terminal/sandbox", "quote": "--yolo and --dangerously-bypass-approvals-and-sandbox remove both approval prompts and sandboxing."}
+      ]
+    }
+  ]
+}

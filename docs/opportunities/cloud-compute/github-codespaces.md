@@ -18,7 +18,7 @@ access_status: open
 access_account: free
 access_audience: [anyone]
 access_account_source: "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces"
-last_checked: "2026-08-10"
+last_checked: "2026-11-28"
 ---
 
 GitHub Codespaces provides a development VM with an editor, terminal and

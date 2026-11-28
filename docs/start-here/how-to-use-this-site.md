@@ -8,13 +8,14 @@ cost: free
 tags: [newcomer, free, guides]
 ---
 
-Start with [Find my starting point](/landscape?atlas=start) if you want
+Start with [Find my starting point](/#find-starting-point) if you want
 suggestions for your situation, or the [Landscape](/landscape) if you want the
-whole field. They are the same page, with three ways to look at it — **Start
-here**, **Browse** and **Directory** — over the same tools, learning material
-and opportunities. The Landscape is one searchable list of everything we track.
-Every card says what the thing is for, who it suits, what it costs, what device
-or access it needs, and when we last checked its official page.
+whole field. The Landscape shows every tool, learning resource and opportunity
+we track, in two views: the **Map** groups them by area, and the **List** puts
+each one on its own row. **Featured** narrows either view to the entries our
+editors highlight. Every card says what the thing is for, who it suits, what it
+costs, what device or access it needs, and when we last checked its official
+page.
 
 Some entries also have a full guide we wrote, and their cards have an
 **Our guide** button. The rest link straight to their official pages. Both
@@ -22,8 +23,8 @@ kinds are checked the same way: the difference is how much we have written,
 not a rating.
 
 If the question stopping you is whether you need to know how to code first,
-[Do I need to know how to code?](./do-i-need-to-know-how-to-code.md) is the
-honest answer.
+[Do I need to know how to code?](./do-i-need-to-know-how-to-code.md) answers
+that.
 
 Pages also share the same few labels, so you can tell at a glance whether
 something fits your level and budget.
@@ -156,3 +157,36 @@ these limits, shows how to ask an AI tool in your own language, and lists
 material written in that language from the start. The shorter
 [Language Navigator](/language-navigator) finds the same material by the
 language it is taught in, as checked at the source.
+
+## Privacy
+
+This site has no accounts, sets no cookies, runs no analytics or tracking,
+and asks no other website for anything while you read: its pages, pictures,
+fonts and search index all come from the site itself. A link to an official
+page takes you to that site, under its own rules.
+
+Your browser keeps up to three small notes for this site in its local
+storage. They never leave your browser, and we cannot see them:
+
+- `ai4se-guided-path-progress-v1`: the steps of the
+  [guided path](./paths/the-full-path.md) you have ticked as done, and the
+  step you opened last, so the path can show where to resume. Opening a step
+  of the path writes it.
+- `aicfa.mapShow`: which maps you switched to **Icons only** with their
+  **Show** switch.
+- `theme`: light or dark, once you choose one with the site's light and dark
+  switch.
+
+To clear them, delete the site data for `yueyuel.github.io` in your browser's
+settings, or read in a private window, which forgets them when you close it.
+**Clear saved progress** on the guided path removes the first one.
+
+The site is hosted on GitHub Pages. As with any web host, GitHub receives
+your IP address and browser details when your browser asks it for a page;
+[GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+covers what it does with them.
+
+To have something about you removed, such as your entry or your picture on
+[People to follow](/people), see
+[where to send it](help/report-a-problem.md#where-to-send-it): you can ask
+there in private.

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-microsoft-ability-summit",
+  "title": "Microsoft Ability Summit: the summit's site no longer resolves",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. abilitysummit.event.microsoft.com (the homepage and the FAQ that is the cost and fact source) is NXDOMAIN at 1.1.1.1, 8.8.8.8 and the event.microsoft.com name servers. Microsoft's own short link https://aka.ms/AbilitySummit still redirects to abilitysummit.event.microsoft.com/home?wt.mc_ID=MSAS2026..., which does not resolve. Microsoft's accessibility pages on www.microsoft.com answered 403 to this check, so they could not be read; a web search found no newer official page for the event. Nothing from Microsoft says the summit ended, so the row moves to check with a dated note instead of retired.",
+  "tasks": [
+    "stale-evidence:microsoft-ability-summit"
+  ],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "microsoft-ability-summit",
+      "to": "check",
+      "note": "The summit's site, abilitysummit.event.microsoft.com, did not resolve on 2026-11-28, and Microsoft's own aka.ms/AbilitySummit link still points to it.",
+      "evidence": {
+        "url": "https://abilitysummit.event.microsoft.com/",
+        "checked": "2026-11-28"
+      }
+    }
+  ]
+}

@@ -38,7 +38,7 @@ does not put a model on your computer.
    that from model search, new downloads and update checks.
 
 These are links to the maker's current instructions, checked 2026-10-22,
-with a suggested checking habit. The Hub has **not** completed a separate
+with a suggested checking habit. We have **not** completed a separate
 LM Studio setup lab or assigned it a completion time.
 
 ## Choose your next step

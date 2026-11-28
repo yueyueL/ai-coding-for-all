@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "2026-11-28-final-fact-alibaba-cloud-university-program",
+  "title": "Alibaba Cloud University Program: drop the unsupported \"no minimum\" wording",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://university.aliyun.com/ and the student page it links (https://university.aliyun.com/buycenter/) on 2026-11-28. The rules still give each verified student one ¥300 voucher every 12 months (\"每人每12个月可领取一张300元优惠券\"), valid one year from claiming (\"有效期1年，自领取之日起算\"), for selected public cloud products (\"阿里云部分公共云产品\"); the offer box adds \"部分产品只可使用代金券抵扣1次 … 具体抵扣金额以支付页面为准\". Neither page says 无门槛, sets a minimum spend or says there is none; the only 门槛 on the homepage is in a news item (\"降低AI学习门槛\"). So the benefit's \"no-minimum\" and the summary's \"no-threshold\" go, and the summary says \"every 12 months\" and \"student verification\" (the page's 学生认证). A reader no longer reads a promise the page does not make. The rest of the row still holds.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "alibaba-cloud-university-program",
+      "kind": "benefit",
+      "expect": "A ¥300 no-minimum voucher, one per student every 12 months and valid for one year from claiming, usable on selected Alibaba Cloud public cloud products (\"阿里云部分公共云产品\"), plus AI courses and hands-on experiments in the learning center.",
+      "value": "A ¥300 voucher, one per student every 12 months and valid for one year from claiming, usable on selected Alibaba Cloud public cloud products (\"阿里云部分公共云产品\"), plus AI courses and hands-on experiments in the learning center.",
+      "evidence": {
+        "url": "https://university.aliyun.com/",
+        "checked": "2026-11-28",
+        "quote": "每人每12个月可领取一张300元优惠券"
+      },
+      "reason": "The page neither sets nor waives a minimum spend (无门槛 does not appear), so \"no-minimum\" goes; the rest of the benefit still holds."
+    },
+    {
+      "op": "update",
+      "id": "alibaba-cloud-university-program",
+      "set": {
+        "summary": "Alibaba Cloud's 云工开物 programme for students at Chinese higher-education institutions, with a ¥300 voucher every 12 months after student verification."
+      },
+      "expect": {
+        "summary": "Alibaba Cloud's 云工开物 programme for students at Chinese higher-education institutions, with a ¥300 no-threshold coupon after identity verification."
+      },
+      "evidence": {
+        "url": "https://university.aliyun.com/",
+        "checked": "2026-11-28",
+        "quote": "通过学生认证的高校学生，可领取300元云工开物学生专属优惠券。"
+      },
+      "reason": "\"No-threshold\" is not on the page; the voucher comes every 12 months to students who pass student verification."
+    }
+  ]
+}

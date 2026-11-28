@@ -314,6 +314,31 @@ test.describe('addresses', () => {
     await expect.poll(() => page.evaluate(() => location.search), {timeout: 15_000}).toBe('?q=agent');
     expect(await page.evaluate(() => history.length), 'the heal pushed a history entry').toBe(start + 1);
   });
+
+  // ADDED 2026-11-28: the other old addresses the page reads. Each healed by
+  // pushing a second entry, so Back returned to the old address, which pushed
+  // the healed one again, and a reader who arrived by an old shared link
+  // could not leave the page with Back.
+  for (const [arrive, healed] of [
+    ['state=reviewed', '?coverage=site-page'],
+    ['adoption=widely-used', '?adoption=shortlist'],
+    ['coverage=map-only', '?coverage=landscape-only'],
+    ['card=claude-code', ''],
+    ['cost=not-a-cost', ''],
+    ['compare=cursor,cursor', '?compare=cursor'],
+  ] as const) {
+    test(`?${arrive} heals to "${healed}" in place, and Back leaves the page`, async ({page}) => {
+      await gotoHydrated(page, 'docs/start-here/glossary');
+      const start = await page.evaluate(() => history.length);
+      await gotoHydrated(page, `landscape?${arrive}`);
+      await expect.poll(() => page.evaluate(() => location.search), {timeout: 15_000}).toBe(healed);
+      expect(await page.evaluate(() => history.length), 'the heal pushed a history entry').toBe(start + 1);
+      await page.goBack();
+      await expect
+        .poll(() => page.evaluate(() => location.pathname), {timeout: 15_000, message: 'Back stayed on /landscape'})
+        .toMatch(/\/docs\/start-here\/glossary\/?$/);
+    });
+  }
 });
 
 test.describe('no sideways scroll', () => {

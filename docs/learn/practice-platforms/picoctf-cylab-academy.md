@@ -14,7 +14,7 @@ made_by: university
 last_checked: "2026-09-20"
 ---
 
-The best-known beginner capture-the-flag program, created by security
+A beginner capture-the-flag program, created by security
 experts at Carnegie Mellon. You learn security by solving puzzles —
 decode this, find the hidden flag, break this deliberately weak
 program — in a browser, with the official promise "No experience

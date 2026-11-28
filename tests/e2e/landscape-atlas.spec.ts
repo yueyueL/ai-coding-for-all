@@ -348,7 +348,7 @@ test.describe('one quiet fact after a name', () => {
     // day is, in the Navigator's words (src/lib/dayWords.ts), never "set
     // dates" of a programme whose applications closed; "set dates" stays
     // for a cohort without one.
-    const STATUS = /^(retired|ended|status unclear|closing|set dates|has a deadline|(?:closes|apply by|closed|starts|started|ends|ended|cohort date|cohort date passed) \d{1,2} [A-Z][a-z]{2} \d{4})$/;
+    const STATUS = /^(retired|ended|status unclear|closing|set dates|has a deadline|(?:closes|apply by|closed|starts|started|ends|ended|next date|date passed) \d{1,2} [A-Z][a-z]{2} \d{4})$/;
     let said = 0;
     for (const tool of facts.tools.filter((row) => !row.pick)) {
       const cost = tool.label.split(', ').find((word) => word in COST || word === 'Free');

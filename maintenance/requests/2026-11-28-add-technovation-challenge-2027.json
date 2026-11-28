@@ -1,0 +1,108 @@
+{
+  "$schema": "../../../../maintenance/change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-add-technovation-challenge-2027",
+  "title": "Add Technovation Challenge 2027 (global, free, ages 8-18; register by 11 March 2027)",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The global Technovation Challenge is missing; only the Japanese chapter route (technovation-girls-japan) is listed, and the watchlist item 'Technovation Girls' waits for a readable official page. On 2026-11-28 technovationchallenge.org answered the evidence checker: the submission guidelines settle the 2026-27 season (register by 11 March 2027 at 23:59 UTC, submit by 5 May 2027), divisions by age, the new Girls and Co-ed tracks, and the rule that a solution must involve coding and/or AI, with AI use disclosed and checked. The homepage says every programme and all curriculum are free for students and families. It is a free, worldwide, team-based route for young people who have not coded before, with a mentor. Caveats for the reviewer: the separate program-timeline page prints 'Registration Deadline (Students and Mentors): March 11, 2026' in one line while its timeline says October 12, 2026 to March 11, 2027; the students page still shows 2025-26 team-formation dates. The row follows the submission guidelines, which are consistent. Once merged, the watchlist item can be dropped.",
+  "tasks": [],
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "opportunities/competitions-hackathons",
+      "row": {
+        "kind": "map-only",
+        "id": "technovation-challenge-2027",
+        "name": "Technovation Challenge 2027",
+        "homepage": "https://technovationchallenge.org/",
+        "summary": "Free worldwide contest where teams aged 8 to 18 build an app or AI tool for a problem in their community; registration closes 11 March 2027.",
+        "cost": "free",
+        "costEvidence": {"url": "https://technovationchallenge.org/", "checked": "2026-11-28"},
+        "lifecycle": "deadline",
+        "lifecycleDate": "2027-03-11",
+        "lifecycleNote": "Students and mentors must register by 11 March 2027 at 23:59 UTC, the last day to formally register a team. Projects are due on 5 May 2027 at 5 p.m. PDT; judging runs from 11 May to 28 June 2027.",
+        "lifecycleEvidence": {"url": "https://technovationchallenge.org/submission-guidelines/", "checked": "2026-11-28"},
+        "links": {"documentation": "https://technovationchallenge.org/submission-guidelines/"},
+        "linksChecked": "2026-11-28",
+        "topics": ["programming-foundations", "career-and-community"],
+        "skills": ["plan-before-you-build", "evaluating-ai-outputs"],
+        "access": {
+          "region": "Worldwide, online or through local chapters, clubs and classes. Divisions follow the oldest member's age on 1 August 2027: Beginner 8-12, Junior 13-15, Senior 16-18. Teams go into a Girls or a Co-ed track by their make-up.",
+          "account": "free",
+          "audience": ["young-people", "women-and-gender-minorities"],
+          "url": "https://technovationchallenge.org/submission-guidelines/",
+          "checked": "2026-11-28"
+        },
+        "facts": [
+          {
+            "kind": "eligibility",
+            "value": "Open to participants aged 8 to 18. The Girls competition is open to all girls and to nonbinary, gender-fluid and transgender participants who want a female-identified environment; for 2027, teams are placed in a Girls or a Co-ed track by their make-up.",
+            "url": "https://technovationchallenge.org/get-involved/students/",
+            "checked": "2026-11-28",
+            "quote": "Technovation Girls is open to participants ages 8-18."
+          },
+          {
+            "kind": "region",
+            "value": "Divisions follow the oldest team member's age on 1 August 2027: Beginner 8-12, Junior 13-15 and Senior 16-18. Members under 16 on that day need parental approval on file before entering identifiable information.",
+            "url": "https://technovationchallenge.org/submission-guidelines/",
+            "checked": "2026-11-28",
+            "quote": "Beginner Division: 8-12 years old as of August 1, 2027"
+          },
+          {
+            "kind": "application",
+            "value": "Register online, or through a local chapter, club or class, as a team of 1 to 5 members; each member completes a profile. A team can ask an adult it trusts to be its mentor, who registers too.",
+            "url": "https://technovationchallenge.org/get-involved/students/",
+            "checked": "2026-11-28",
+            "quote": "You can reach out to an adult you trust and ask them to be your mentor (they'll have to register too)"
+          },
+          {
+            "kind": "commitment",
+            "value": "Teams build a working solution that uses coding and/or AI, test it with real users, and submit one video of at most 4 minutes, their code or a link, and written answers. Junior and Senior teams explain how they checked any AI-generated responses.",
+            "url": "https://technovationchallenge.org/submission-guidelines/",
+            "checked": "2026-11-28",
+            "quote": "Your solution must involve coding and/or AI to solve a real problem, be tested with real users, and work."
+          },
+          {
+            "kind": "deadline",
+            "value": "Registration for students and mentors closes on 11 March 2027 at 23:59 UTC; submissions close on 5 May 2027 at 5 p.m. PDT. Quarterfinal judging runs from 11 May to 7 June 2027, and finalists and regional honorees are announced in July 2027.",
+            "url": "https://technovationchallenge.org/submission-guidelines/",
+            "checked": "2026-11-28",
+            "quote": "Registration Deadline (Students and Mentors):… March 11, 2027 at 23:59 UTC. The last day to formally register a team"
+          },
+          {
+            "kind": "benefit",
+            "value": "Every Technovation programme and all of its curriculum are free for students and families. Participants and mentors can join locally through chapters, sites, clubs and classes.",
+            "url": "https://technovationchallenge.org/",
+            "checked": "2026-11-28",
+            "quote": "Every Technovation program and all of our curriculum are always free for students and families, made possible by donations."
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "judged-project-awards",
+        "madeBy": "nonprofit"
+      },
+      "evidence": [
+        {"url": "https://technovationchallenge.org/", "quote": "Every Technovation program and all of our curriculum are always free for students and families, made possible by donations."},
+        {"url": "https://technovationchallenge.org/", "quote": "Technovation Challenge is a global program. Participants and mentors can connect with Technovation Challenge locally through chapters, sites, clubs, and classes."},
+        {"url": "https://technovationchallenge.org/submission-guidelines/", "quote": "Registration Deadline (Students and Mentors):… March 11, 2027 at 23:59 UTC. The last day to formally register a team"},
+        {"url": "https://technovationchallenge.org/submission-guidelines/", "quote": "Submission Deadline:… May 5, 2027 at 5pm PDT"},
+        {"url": "https://technovationchallenge.org/submission-guidelines/", "quote": "Quarterfinals (Judging Round 1):… May 11 - June 7, 2027"},
+        {"url": "https://technovationchallenge.org/submission-guidelines/", "quote": "Virtual Celebration and Finalists & Regional Honorees Announcement:… July 2027"},
+        {"url": "https://technovationchallenge.org/submission-guidelines/", "quote": "Teams will be automatically placed into one of two tracks, based on team composition:… Girls… Co-ed"},
+        {"url": "https://technovationchallenge.org/submission-guidelines/", "quote": "Beginner Division: 8-12 years old as of August 1, 2027"},
+        {"url": "https://technovationchallenge.org/submission-guidelines/", "quote": "Senior Division: 16-18 as of August 1, 2027"},
+        {"url": "https://technovationchallenge.org/submission-guidelines/", "quote": "Team members who will be under 16 as of August 1st 2027, must have parental approval on file"},
+        {"url": "https://technovationchallenge.org/submission-guidelines/", "quote": "A team can have between 1-5 members."},
+        {"url": "https://technovationchallenge.org/submission-guidelines/", "quote": "Your solution must involve coding and/or AI to solve a real problem, be tested with real users, and work."},
+        {"url": "https://technovationchallenge.org/submission-guidelines/", "quote": "If you used AI, how did you double-check the AI-generated responses?"},
+        {"url": "https://technovationchallenge.org/submission-guidelines/", "quote": "One video, maximum of 4 minutes"},
+        {"url": "https://technovationchallenge.org/get-involved/students/", "quote": "Technovation Girls is open to participants ages 8-18."},
+        {"url": "https://technovationchallenge.org/get-involved/students/", "quote": "The Technovation Girls competition is free and open to all girls as well as nonbinary, gender-fluid, and transgender participants who want to be part of a female-identified environment."},
+        {"url": "https://technovationchallenge.org/get-involved/students/", "quote": "You can reach out to an adult you trust and ask them to be your mentor (they'll have to register too)"}
+      ],
+      "notDuplicateOf": [
+        {"id": "technovation-girls-japan", "reason": "That row is NPO Waffle's Japanese-language chapter route (technovation.waffle-waffle.org) with its own 6 December 2026 deadline for students in Japan; this is the global competition run by Technovation itself, open worldwide with a 11 March 2027 registration deadline."}
+      ]
+    }
+  ]
+}

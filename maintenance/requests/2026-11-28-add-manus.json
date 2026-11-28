@@ -1,0 +1,165 @@
+{
+  "$schema": "../../../../maintenance/change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-add-manus",
+  "title": "Add Manus",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Manus is a hosted general agent whose web-app mode builds and deploys full-stack sites (database, login, payments, code export) from a plain-language description; its own site compares it with Lovable and Replit, so non-programmers on the App & website builders shelf will look for it. The catalogue only cites a Manus engineering lesson, not the product. Its help centre documents a free plan with 300 credits a day, the credit rules and the separate usage billing for deployed apps; Manus 2.0 shipped on 2026-09-28.",
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "tools/app-ui-builders",
+      "row": {
+        "kind": "map-only",
+        "id": "manus",
+        "name": "Manus",
+        "homepage": "https://manus.im/",
+        "summary": "Hosted general AI agent that builds and deploys full-stack websites and apps from a description, plus research and slides, with a free plan of daily credits.",
+        "cost": "freemium",
+        "costEvidence": {
+          "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+          "checked": "2026-11-28"
+        },
+        "lifecycle": "open",
+        "openness": "proprietary",
+        "deployment": "hosted",
+        "inferenceLocation": "vendor-cloud",
+        "links": {
+          "pricing": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+          "documentation": "https://help.manus.im/en"
+        },
+        "linksChecked": "2026-11-28",
+        "topics": [
+          "web-development",
+          "ai-agents"
+        ],
+        "facts": [
+          {
+            "kind": "eligibility",
+            "value": "The Free plan gives 300 refresh credits a day, capped at 1,500 a month and usable only with Manus 2.0 lite, one task at a time and two scheduled automations. Pro starts at $20 a month for 4,000 credits.",
+            "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+            "checked": "2026-11-28",
+            "quote": "Daily Refresh Credits: 300 credits provided daily for quickly answering simple questions."
+          },
+          {
+            "kind": "benefit",
+            "value": "Describe a site or app in plain language and it writes the code with a database, backend and login, can set up Stripe payments and analytics, and lets you export the full code.",
+            "url": "https://manus.im/features/webapp",
+            "checked": "2026-11-28",
+            "quote": "Full-stack development — Describe what you want, and Manus builds production-ready code with database and backend included."
+          },
+          {
+            "kind": "prerequisite",
+            "value": "Credits pay for model tokens, cloud virtual machines and third-party APIs, so each task's cost depends on its complexity and length; tasks that fail through Manus's own fault are refunded.",
+            "url": "https://help.manus.im/en/articles/11711097-what-are-the-rules-for-credits-consumption-and-how-can-i-obtain-them",
+            "checked": "2026-11-28",
+            "quote": "The specific credits consumption for a task is determined by its complexity and duration."
+          },
+          {
+            "kind": "commitment",
+            "value": "Deployed apps run on a separate pay-as-you-go hosting balance. Sites on a manus.space address stay online after a subscription ends while the free allowance or balance lasts; custom domains need a subscription.",
+            "url": "https://help.manus.im/en/articles/13885710-how-does-webdev-billing-work",
+            "checked": "2026-11-28",
+            "quote": "Websites published on a Manus-provided domain (manus.space) can remain online without an active Manus subscription."
+          },
+          {
+            "kind": "application",
+            "value": "Use it in the browser, the Manus Studio desktop app or the mobile app. Opting out of data training is listed only on the Team plan, from $20 per seat a month.",
+            "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+            "checked": "2026-11-28",
+            "quote": "Data Training Opt-Out: Supports opting out of data training to protect privacy."
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "hosted-app-builders",
+        "madeBy": "product-company"
+      },
+      "assessment": {
+        "kind": "product",
+        "useCase": "People without coding experience, and developers prototyping quickly, who want to describe a website or web app in plain language and get a deployed full-stack result, in the same workspace they use for research and slides. They sign up on the free plan at manus.im and build in the browser, desktop or mobile app.",
+        "support": "Help-centre articles cover plans, credit rules and web-app hosting billing (the hosting article is dated September 18, 2026), product pages describe the web-app builder, and a Manus 2.0 release post is dated September 28, 2026. Unsettled: the pricing page itself renders in JavaScript, so plan details come from the help centre; the terms of service (age, governing law) could not be read; free daily credits work only with the lite model.",
+        "distinction": "lovable, bolt, replit and base44 are app builders first, and muse is Meta's hosted personal agent. Manus is a general agent whose web-app mode builds and hosts full-stack apps with database, login and payments and exports the code, while the same account also produces research, slides and automations. Its free plan refreshes credits daily instead of giving a one-off allowance.",
+        "inclusion": "A hosted agent with a documented free route and code export that non-programmers compare with dedicated app builders. Limits: proprietary and cloud-only; free daily credits are capped at 1,500 a month and limited to the lite model; deployed apps add separate usage-based hosting costs; training opt-out is a Team-plan feature. This does not select Featured or a starting point.",
+        "comparedWith": [
+          "lovable",
+          "bolt",
+          "replit",
+          "base44",
+          "muse"
+        ],
+        "evidence": [
+          {
+            "url": "https://manus.im/features/webapp",
+            "checked": "2026-11-28",
+            "quote": "Full code export, no lock-in"
+          },
+          {
+            "url": "https://manus.im/blog/introducing-manus-2-0",
+            "checked": "2026-11-28",
+            "quote": "Today, we are thrilled to introduce Manus 2.0."
+          },
+          {
+            "url": "https://help.manus.im/en/articles/11711097-what-are-the-rules-for-credits-consumption-and-how-can-i-obtain-them",
+            "checked": "2026-11-28",
+            "quote": "The monthly consumption limit for daily refresh credits for free users is set to 1,500 credits; paid users have no limit."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+          "quote": "Concurrent Tasks: Supports 1 concurrent task. Scheduled Automations: Supports 2 Scheduled Automations."
+        },
+        {
+          "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+          "quote": "Starting from $20/month (Enjoy a 17% discount with annual billing)"
+        },
+        {
+          "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+          "quote": "Monthly Credits: Starting from 4,000 credits per month"
+        },
+        {
+          "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+          "quote": "Starting from $20 per seat/month"
+        },
+        {
+          "url": "https://help.manus.im/en/articles/11711097-what-are-the-rules-for-credits-consumption-and-how-can-i-obtain-them",
+          "quote": "Daily credits can only be used for Manus 2.0 lite."
+        },
+        {
+          "url": "https://help.manus.im/en/articles/11711097-what-are-the-rules-for-credits-consumption-and-how-can-i-obtain-them",
+          "quote": "We provide a full refund of consumed credits for tasks that fail due to technical issues on our end."
+        },
+        {
+          "url": "https://help.manus.im/en/articles/13885710-how-does-webdev-billing-work",
+          "quote": "A pay-as-you-go model where you are billed for the actual resources your live application consumes."
+        },
+        {
+          "url": "https://help.manus.im/en/articles/13885710-how-does-webdev-billing-work",
+          "quote": "Websites connected to a custom domain require an active Manus subscription."
+        },
+        {
+          "url": "https://manus.im/features/webapp",
+          "quote": "Stripe integration — Manus configures Stripe sandbox, products, and subscriptions automatically."
+        },
+        {
+          "url": "https://manus.im/blog/introducing-manus-2-0",
+          "quote": "With Manus 2.0, the desktop app is upgraded to Manus Studio"
+        }
+      ],
+      "notDuplicateOf": [
+        {
+          "id": "manus-context-engineering-lessons",
+          "reason": "Same site; that row is a blog lesson about building Manus, and this row is the product."
+        },
+        {
+          "id": "manning-manuscript-reviewers",
+          "reason": "Shares letters with the name only; a publisher's reviewer programme."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-edteam-student-program",
+  "title": "EDteam Student Program: re-verified on its student and Premium pages",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://ed.team/estudiantes and https://ed.team/premium on 2026-11-28. The student page still offers 50% off to students at a school, institute or university, \"*Válido únicamente para el plan anual\"; its FAQ still says the discount cannot pay for a single course, school and institute students and minors can apply if they are active students, proof can be enrollment, a study certificate, a current-course receipt or a student card, review is manual and takes a couple of days, and the enabled coupon lasts 7 days. The Premium page still lists monthly, six-month and annual plans that unlock all courses, paths and schools, and payment methods that depend on the buyer's country. A Black Friday sale (50% off Premium for everyone, for a limited time) runs on both pages; it does not change the student program.",
+  "tasks": ["stale-evidence:edteam-student-program"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "edteam-student-program",
+      "checked": "2026-11-28",
+      "urls": ["https://ed.team/estudiantes", "https://ed.team/premium"],
+      "quotes": [
+        {"url": "https://ed.team/estudiantes", "quote": "Si eres estudiante de instituto, colegio o universidad, estudia en EDteam con 50% de descuento y #NoTeDetengas. ¡Obtén el descuento! *Válido únicamente para el plan anual"},
+        {"url": "https://ed.team/premium", "quote": "Incluido en todos los planes Premium Acceso a todos los cursos, rutas y escuelas"}
+      ]
+    }
+  ]
+}

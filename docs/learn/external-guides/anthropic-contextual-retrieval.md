@@ -27,7 +27,7 @@ judging the system from one pleasant generated answer.
 
 ## Why it's here
 
-Complete the hub's
+Complete our
 [grounded-answer tutorial](tutorials/model-backed-apps/ground-one-answer-in-evidence.md)
 first. Its known lexical miss—*visitor* versus *guest*—gives a concrete reason
 to explore semantic or hybrid retrieval. This guide then adds:

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-ai21-studio-free-trial-credit",
+  "title": "AI21 Studio trial credit: still US$10 for three months, then billing",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The usage and cost page, read today, still says \"New accounts are given a $10 credit good for three months on the AI21 platform\", usable for the APIs, the SDK and the playground, and that once it is used up or expires valid billing information is needed; it still meters by tokens and leaves cloud-host prices to AWS and Azure (request limits are on the separate rate-limits page). The account page still says an email address can belong to one organization only and that the API key comes with signing in, with no country list. The docs home and status page linked from the row still answer.",
+  "tasks": ["stale-evidence:ai21-studio-free-trial-credit"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "ai21-studio-free-trial-credit",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.ai21.com/docs/usage-cost",
+        "https://docs.ai21.com/docs/managing-your-account",
+        "https://docs.ai21.com/",
+        "https://status.ai21.com/"
+      ],
+      "quotes": [
+        {"url": "https://docs.ai21.com/docs/usage-cost", "quote": "New accounts are given a $10 credit good for three months on the AI21 platform."},
+        {"url": "https://docs.ai21.com/docs/managing-your-account", "quote": "Currently AI21 allows a given email address to belong to one organization only."},
+        {"url": "https://docs.ai21.com/", "quote": "Start building your AI solution with comprehensive guides and API references for AI21 Maestro and our Jamba Family of Open Models."},
+        {"url": "https://status.ai21.com/", "quote": "Get email notifications whenever AI21 Studio creates, updates or resolves an incident."}
+      ]
+    }
+  ]
+}

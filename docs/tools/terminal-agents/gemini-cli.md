@@ -5,7 +5,7 @@ description: "Google's open-source terminal coding agent after consumer Google l
 level: advanced
 language: English (works with prompts in many languages)
 cost: unknown
-access: "Install Gemini CLI with Node.js 20 or newer; consumer Login with Google stopped working on 2026-06-18. Google's transition notice names only paid Gemini API keys and Gemini Code Assist Standard/Enterprise organization licenses as continuing routes, and Google stopped selling new Code Assist subscriptions on 2026-10-09 (checked 2026-10-22); whether an unpaid Google AI Studio key still works is unconfirmed (checked 2026-10-22). Gemini API key: users must be 18 or older and in a supported region. Former consumer users can migrate to Antigravity CLI."
+access: "Install Gemini CLI with Node.js 20 or newer; consumer Login with Google stopped working on 2026-06-18. Google's transition notice names only paid Gemini API keys and Gemini Code Assist Standard/Enterprise organization licenses as continuing routes, and Google stopped selling new Code Assist subscriptions on 2026-10-09 (checked 2026-11-28); whether an unpaid Google AI Studio key still works is unconfirmed (checked 2026-11-28). Gemini API key: users must be 18 or older and in a supported region. Former consumer users can migrate to Antigravity CLI."
 source: "https://github.com/google-gemini/gemini-cli"
 tags: [advanced, unknown, tools, interactive, by-product-company]
 maturity: experimental
@@ -14,7 +14,7 @@ made_by: product-company
 access_account: application
 access_region: "Google Cloud and Gemini API supported regions (enterprise Code Assist licenses or paid Gemini API / Vertex AI keys)"
 access_status: open
-last_checked: "2026-10-22"
+last_checked: "2026-11-28"
 ---
 
 Gemini CLI is Google's terminal coding agent — it plans and runs multi-step
@@ -45,13 +45,13 @@ gone, and the API-key route has an 18+ terms gate.
      paid Gemini and Gemini Enterprise Agent Platform API keys" and does not
      name unpaid keys, so treat an unpaid Google AI Studio key as unconfirmed
      ([notice](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/),
-     checked 2026-10-22).
+     checked 2026-11-28).
    - **Organization access:** Gemini Code Assist Standard or Enterprise,
      provided and governed by your organization, if it already subscribes.
      Google stopped selling new subscriptions on 2026-10-09; existing ones
      can auto-renew until 2027-01-31 (annual) or 2027-12-31 (monthly)
      ([subscription notice](https://docs.cloud.google.com/gemini/docs/codeassist/sunset),
-     checked 2026-10-22).
+     checked 2026-11-28).
    - **Former consumer sign-in user:** follow Google's
      [Antigravity migration notice](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals)
      instead of retrying Login with Google.
@@ -69,21 +69,21 @@ gone, and the API-key route has an 18+ terms gate.
 
 - **Consumer Google login:** ended for Gemini CLI on **2026-06-18**, per
   Google's [deprecation notice](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals),
-  which was itself last updated 2026-10-09 (checked 2026-10-22). The
+  which was itself last updated 2026-10-09 (checked 2026-11-28). The
   [repository README](https://github.com/google-gemini/gemini-cli) now opens
   with that change and no longer advertises a personal-Google-account free
   tier, but expect other project pages to contradict it: the
   [authentication guide](https://geminicli.com/docs/get-started/authentication/)
   carries the same notice yet still says "For most users, we recommend starting
   Gemini CLI and logging in with your personal Google account" (checked
-  2026-10-22). Where they disagree, the dated deprecation notice governs; the
+  2026-11-28). Where they disagree, the dated deprecation notice governs; the
   quota table is itself partly stale (see the next bullet), and expect to meet
   the stale version first.
 - **Unpaid Gemini API key:** unconfirmed. The quota page's table still lists
   250 model requests per user per day, but the same page opens with "Unpaid
   tier and Google One users: Gemini CLI was replaced by Antigravity CLI on June
   18th, 2026", and its table still lists the ended Code Assist Individual tier
-  (checked 2026-10-22). Do not plan around that figure. If a key does work,
+  (checked 2026-11-28). Do not plan around that figure. If a key does work,
   AI Studio's 18+ age, region, and unpaid-data terms apply.
 - **A third free door:** the same page lists an express mode on Google's
   cloud platform with "90 days before you need to enable billing". Useful for
@@ -104,7 +104,7 @@ gone, and the API-key route has an 18+ terms gate.
   may read it, and no retention period is stated; EEA, Swiss and UK users get
   the paid-services terms. Source: [API
   terms](https://ai.google.dev/gemini-api/terms#unpaid-services) (checked
-  2026-10-22).
+  2026-11-28).
 - **Safety:** it runs commands and edits files. Mind the approval prompts
   and review what it proposes.
 - **Default approvals:** mutating file and shell tools request confirmation —
@@ -116,14 +116,14 @@ gone, and the API-key route has an 18+ terms gate.
   ([advisory](https://github.com/advisories/GHSA-wpqr-6v78-jr5g)). `-y` is now
   documented as deprecated in favour of `--approval-mode=yolo`. Source:
   [CLI reference](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/cli-reference.md)
-  (checked 2026-09-20).
+  (checked 2026-11-28).
 - **Sandbox:** `gemini --sandbox` adds isolation when the operating system's
   sandbox route is available. **Sandboxing is off by default.** It reduces
   impact but does not replace review. It also has to start before anything
   else runs: [CVE-2026-12537](https://nvd.nist.gov/vuln/detail/CVE-2026-12537)
   let a repository's own `.gemini/.env` reach host-level execution before
   isolation took effect, on headless CI in versions before 0.39.1 (checked
-  2026-09-20).
+  2026-11-28).
   [How tools see your codebase](handbook/understand/how-tools-see-your-codebase.md#the-same-file-in-somebody-elses-repository-is-not-a-note-to-you)
   explains the trigger, and
   [use coding agents safely](learn/use-coding-agents-safely.md#the-route-in-order)
@@ -137,7 +137,7 @@ gone, and the API-key route has an 18+ terms gate.
   says the feature "is **disabled by default**"; the
   [settings reference](https://www.geminicli.com/docs/reference/configuration/)
   lists `security.folderTrust.enabled` with a default of `true` (both checked
-  2026-09-20). Do not guess which applies to your install — run `/permissions`
+  2026-11-28). Do not guess which applies to your install — run `/permissions`
   and look. A **separate** advisory to the CVE above turned on this same switch:
   before 0.39.1, headless runs trusted the workspace automatically, and the fix
   "aligns headless mode behavior with interactive mode, requiring folders to be
@@ -155,7 +155,7 @@ gone, and the API-key route has an 18+ terms gate.
   [plan mode](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/plan-mode.md)
   and
   [policy engine](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/policy-engine.md)
-  (both checked 2026-09-20).
+  (both checked 2026-11-28).
 - **Domain check:** geminicli.com is the documentation site linked from the
   official [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli)
   repository README, so it is the project's own domain — but if a lookalike
@@ -179,7 +179,7 @@ gone, and the API-key route has an 18+ terms gate.
   It does not interfere with your own project's git history, so it complements
   a throwaway branch rather than replacing it. Source:
   [checkpointing](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/checkpointing.md)
-  (checked 2026-09-20).
+  (checked 2026-11-28).
 - Don't paste secrets; the agent can read the files you point it at.
 - Watch which identity the CLI is using so a quota surprise doesn't stop you
   mid-class.

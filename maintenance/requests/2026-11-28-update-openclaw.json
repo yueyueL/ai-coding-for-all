@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-openclaw",
+  "title": "OpenClaw: still free MIT software, star count refreshed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the OpenClaw GitHub repository, docs home and gateway security page on 2026-11-28. The README still says the project is MIT-licensed, stewarded by the OpenClaw Foundation and has no paid tier, hosted service or token, so the row stays free. The docs still describe running one Gateway process on your own machine or a server and linking your own chat channels and model providers. The check note about frequent releases still fits (v2026.11.10 is the current release). GitHub's API gives 395,326 stars today (the page shows 395.3k), up from 386,858 in August. The Discord invite link returns no readable text to a plain fetch, so linksChecked is not moved; the security page was re-read but its commitment fact was already checked on 2026-11-11 and is left as it is.",
+  "tasks": ["stale-evidence:openclaw"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "openclaw",
+      "set": {
+        "adoption": {"signal": "github-stars", "value": 395326, "evidence": {"url": "https://github.com/openclaw/openclaw", "checked": "2026-11-28"}}
+      },
+      "expect": {
+        "adoption": {"signal": "github-stars", "value": 386858, "evidence": {"url": "https://github.com/openclaw/openclaw", "checked": "2026-08-20"}}
+      },
+      "evidence": {
+        "url": "https://github.com/openclaw/openclaw",
+        "checked": "2026-11-28",
+        "quote": "Stars 395.3k stars"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "openclaw",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/openclaw/openclaw",
+        "https://docs.openclaw.ai/"
+      ],
+      "quotes": [
+        {"url": "https://github.com/openclaw/openclaw", "quote": "OpenClaw is stewarded by the OpenClaw Foundation, an independent 501(c)(3), and has no paid tier, hosted service, or token."},
+        {"url": "https://docs.openclaw.ai/", "quote": "You run a single Gateway process on your own machine (or a server), and it becomes the bridge between your messaging apps and an always-available AI assistant."}
+      ]
+    }
+  ]
+}

@@ -34,13 +34,13 @@ and production deployment.
 
 - It is more production-oriented than a first course — expect real code
   in a language you already know rather than a gentle no-code tour. If MCP
-  itself is new to you, start with the hub's own small lab below.
+  itself is new to you, start with our own small lab below.
 - Reading is completely free with no account. Running the labs means
   cloning the repo; some later modules deploy to cloud services (for
   example Azure Container Apps), which can require an account — check the
   module before you start.
 - A protocol connects an agent to real tools, so the security modules are
-  not optional reading. Pair them with the hub's
+  not optional reading. Pair them with our
   [security habits](handbook/practice/security-basics-for-ai-coding.md#practice-the-six-reflexes) skill.
 - **It has caught up with the current specification.** Checked 2026-09-20: the
   curriculum's README now states "The current protocol revision is **MCP

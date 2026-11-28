@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-pcss-ai-models-api",
+  "title": "PCSS AI Models API: still free for Polish students and scientists; facts now cite the service's own help pages",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The PCSS announcement, read today, still says the API service \"jest dedykowana społeczności akademickiej i naukowej\" and that students get a token pool renewed automatically every semester, and still lists code models such as codellama:70b and qwen3-coder:30b. It does not itself state the sign-up route or the OpenAI-style API, which the facts claimed; the service's help portal, linked from the announcement, does: \"Sign up using your institutional or organizational credentials\", a Student Space for individual students, students at no cost with a fixed number of tokens reset every academic semester, scientists at no cost with limits on request, commercial users paid through a public space, and an endpoint that \"follows the same structure as the OpenAI API\". The eligibility, application and benefit facts are re-written to those words and re-pointed to the help portal.",
+  "tasks": ["stale-evidence:pcss-ai-models-api"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "pcss-ai-models-api",
+      "kind": "eligibility",
+      "expect": "For the Polish academic community, reached with institutional credentials. The service publishes a student space explicitly.",
+      "value": "Free for students, scientists and PCSS staff; commercial users pay through a separate public space. Students must follow the academic integrity policy, and scientists must cite the service in publications.",
+      "evidence": {
+        "url": "https://help.pcss.plcloud.pl/portal/ai/",
+        "checked": "2026-11-28",
+        "quote": "Access to AI models service can be used by scientists, students, PCSS emplyees or other users."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "pcss-ai-models-api",
+      "kind": "application",
+      "expect": "No card. The token pool is renewed each semester.",
+      "value": "Sign up at the PCSS customer portal with institutional or organizational credentials, create a Student or Scientific space, activate the AI models service and copy its API key. Students and scientists pay nothing.",
+      "evidence": {
+        "url": "https://help.pcss.plcloud.pl/portal/ai/",
+        "checked": "2026-11-28",
+        "quote": "Sign up using your institutional or organizational credentials."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "pcss-ai-models-api",
+      "kind": "benefit",
+      "expect": "Unified OpenAI-compatible access to a range of hosted models, including code-specialised ones, through a single API key.",
+      "value": "One OpenAI-style API key reaches hosted LLMs, embeddings, code models (such as qwen3-coder and codellama) and specialised tools on PCSS infrastructure; students get a fixed token allowance that resets every academic semester.",
+      "evidence": {
+        "url": "https://help.pcss.plcloud.pl/portal/ai/",
+        "checked": "2026-11-28",
+        "quote": "Students No cost Fixed number of tokens per semester Reset every academic semester"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "pcss-ai-models-api",
+      "checked": "2026-11-28",
+      "urls": ["https://pcss.pl/uruchomienie-uslugi-dostepu-do-modeli-sztucznej-inteligencji-ai-przez-api/"],
+      "quotes": [
+        {"url": "https://pcss.pl/uruchomienie-uslugi-dostepu-do-modeli-sztucznej-inteligencji-ai-przez-api/", "quote": "Usługa API jest dedykowana społeczności akademickiej i naukowej. Studenci otrzymują określoną pulę tokenów, które są automatycznie odnawiane co semestr"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-llama-vscode",
+  "title": "llama.vscode: extension now installs and starts llama.cpp itself; free MIT extension unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the Marketplace listing, the repository, the license and the wiki today. The listing by ggml.ai is still labelled Free and the repository is still MIT (cost and the eligibility fact hold). The README still claims very large contexts on low-end hardware via smart context reuse, Tab to accept, chat and the Llama Agent, and still lists VRAM tiers down to \"Less than 8GB VRAM\" and CPU-only configs whose quality \"will be significantly lower\". What changed is setup: llama.cpp setup is \"Now automatic on starting llama-vscode\"; the menu's Install/Upgrade llama.cpp installs it on macOS (Homebrew) and Windows (winget), Linux users add the binaries themselves, and you then select or start an env from the menu. So the application and prerequisite facts no longer say you must run a llama.cpp server yourself. The wiki shows version 0.0.78 released 13 November 2026.",
+  "tasks": ["stale-evidence:llama-vscode"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "llama-vscode",
+      "kind": "application",
+      "expect": "Install the extension from the VS Code Marketplace, start a llama.cpp server with a FIM-capable model, and the extension connects to it locally.",
+      "value": "Install the extension from the VS Code Marketplace (also on Open VSX). It can install llama.cpp for you on macOS (Homebrew) and Windows (winget); on Linux you add the binaries yourself. Then pick an env with a FIM-capable model from the menu.",
+      "evidence": {
+        "url": "https://marketplace.visualstudio.com/items?itemName=ggml-org.llama-vscode",
+        "checked": "2026-11-28",
+        "quote": "This will install llama.cpp automatically for Mac and Windows."
+      },
+      "reason": "Setup is now automatic from the extension's menu instead of a server you start yourself."
+    },
+    {
+      "op": "fact",
+      "id": "llama-vscode",
+      "kind": "prerequisite",
+      "expect": "You must run a llama.cpp server yourself. The README lists recommended models per VRAM tier down to 'Less than 8GB VRAM', plus CPU-only configs with the caveat 'Note that the quality will be significantly lower'.",
+      "value": "The extension needs llama.cpp, which it can install and start for you on macOS and Windows. The README lists recommended models per VRAM tier down to 'Less than 8GB VRAM', plus CPU-only configs with the caveat 'Note that the quality will be significantly lower'.",
+      "evidence": {
+        "url": "https://github.com/ggml-org/llama.vscode",
+        "checked": "2026-11-28",
+        "quote": "This will install llama.cpp automatically for Mac and Windows."
+      },
+      "reason": "The README now installs llama.cpp and starts an env from the extension; the VRAM and CPU-only guidance is unchanged."
+    },
+    {
+      "op": "verify",
+      "id": "llama-vscode",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://marketplace.visualstudio.com/items?itemName=ggml-org.llama-vscode",
+        "https://github.com/ggml-org/llama.vscode",
+        "https://github.com/ggml-org/llama.vscode/blob/master/LICENSE",
+        "https://github.com/ggml-org/llama.vscode/wiki"
+      ],
+      "quotes": [
+        {"url": "https://marketplace.visualstudio.com/items?itemName=ggml-org.llama-vscode", "quote": "Local LLM-assisted text completion using llama.cpp"},
+        {"url": "https://github.com/ggml-org/llama.vscode", "quote": "Supports very large contexts even on low-end hardware via smart context reuse"},
+        {"url": "https://github.com/ggml-org/llama.vscode/blob/master/LICENSE", "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy"},
+        {"url": "https://github.com/ggml-org/llama.vscode/wiki", "quote": "Version 0.0.78 is released (13.11.2026)"}
+      ]
+    }
+  ]
+}

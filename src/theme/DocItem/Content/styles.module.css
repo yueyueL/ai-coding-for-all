@@ -102,6 +102,25 @@
   :global(html[data-has-hydrated='true']) .pageControls > :global(.copy-page-actions) > [role='group'] {
     right: 0.25rem;
   }
+
+  /* WCAG 2.4.11, Focus Not Obscured (accessibility review, 2026-11-28). The
+     row sticks under the navbar, but the page's scroll padding clears only
+     the navbar, so Shift+Tab scrolled the previous control behind it (2 of
+     70 stops on the handbook, 5 on the fellowships shelf, at 720x450). A
+     control in the article that takes focus keeps the row's room above it;
+     the row's own controls and tabindex=-1 targets keep none. As the page's
+     scroll padding, which the review proposed, focusing the outline while
+     the row was stuck scrolled the page 202px, and every anchor moved. The
+     row sticks only inside .body, its parent, so nothing outside it needs
+     the room. Keyed on .body, which never changes, and not on html:has(the
+     row) behind the hydration flag: at these widths that made Chrome
+     restyle the whole document as any page hydrated (final review,
+     2026-11-28; see src/pages/landscape.module.css and
+     scripts/validate-build.mjs). Before hydration, when the row does not
+     stick, the margin only adds room. */
+  .body :focus:not([tabindex='-1'], .pageControls *) {
+    scroll-margin-top: 3.5rem;
+  }
 }
 
 /* The page description, rendered under the title.

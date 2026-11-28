@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-pinnacle-foundation-scholarships",
+  "title": "Pinnacle Foundation Scholarships: deadline fact now leads with the 31 August 2027 close",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The application page, re-read today, is unchanged: applications \"for 2027 studies closed on 31 August 2026\", and those \"for 2028 studies will open on 1 July 2027 and close on 31 August 2027.\" The row's lifecycle (deadline 2027-08-31) and its note already match. The deadline fact said the same, but it opened with the passed 2026 closing date, so the freshness report read it as a 2026-08-31 deadline that contradicts the lifecycle. The fact now gives the 2028-studies window first and keeps the closed round as history. Eligibility, award amounts and region on the same page are unchanged, so the verify re-dates them.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "pinnacle-foundation-scholarships",
+      "kind": "deadline",
+      "expect": "Applications for 2027 studies closed on 31 August 2026. Applications for 2028 studies open on 1 July 2027 and close on 31 August 2027; the page prints no closing time or time zone.",
+      "value": "Applications for 2028 studies open on 1 July 2027 and close on 31 August 2027; the page prints no closing time or time zone. The round for 2027 studies closed on 31 August 2026.",
+      "evidence": {
+        "url": "https://thepinnaclefoundation.org/our-scholars/apply-for-a-scholarship/",
+        "checked": "2026-11-28",
+        "quote": "Applications for The Pinnacle Foundation's scholarships for 2028 studies will open on 1 July 2027 and close on 31 August 2027."
+      },
+      "reason": "Same dates, reordered so the fact leads with the window the lifecycle date names."
+    },
+    {
+      "op": "verify",
+      "id": "pinnacle-foundation-scholarships",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://thepinnaclefoundation.org/our-scholars/apply-for-a-scholarship/"
+      ],
+      "quotes": [
+        {
+          "url": "https://thepinnaclefoundation.org/our-scholars/apply-for-a-scholarship/",
+          "quote": "Applications for The Pinnacle Foundation's scholarships for 2027 studies closed on 31 August 2026."
+        }
+      ]
+    }
+  ]
+}

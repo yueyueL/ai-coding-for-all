@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-gitlab-duo",
+  "title": "GitLab Duo: credits, Agent Platform access, data use and age terms unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read all six pages the row cites today. GitLab Credits still bills usage by credits on Premium and Ultimate, lets Free-tier namespaces buy a monthly commitment pool, gives 30-day evaluation credits, resets included credits monthly without rollover, and lists promotional model rates with their own end dates (on-demand list price $1 per credit). The Agent Platform page still lists the Duo Core, Pro or Enterprise and enablement prerequisites, the Developer, Maintainer or Owner role, the editor-extension route and the self-hosted AI Gateway, and says Free-tier features need purchased credits. The Duo overview still describes agentic and non-agentic features in IDE extensions and the GitLab UI; the self-hosted page still sets minimum hardware and GPU needs; the data-usage page still says sub-processors may not train on inputs or outputs and describes chat-history, logging and prompt-cache retention; the privacy statement still requires age 13 except for Educational Licenses. All three links answered.",
+  "tasks": ["stale-evidence:gitlab-duo"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "gitlab-duo",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.gitlab.com/subscriptions/gitlab_credits/",
+        "https://docs.gitlab.com/user/duo_agent_platform/",
+        "https://docs.gitlab.com/user/gitlab_duo/",
+        "https://docs.gitlab.com/administration/gitlab_duo_self_hosted/supported_models_and_hardware_requirements/",
+        "https://docs.gitlab.com/user/gitlab_duo/data_usage/",
+        "https://about.gitlab.com/privacy/"
+      ],
+      "quotes": [
+        {"url": "https://docs.gitlab.com/subscriptions/gitlab_credits/", "quote": "Credits are valid for 30 days, and cannot be used after they expire."},
+        {"url": "https://docs.gitlab.com/user/duo_agent_platform/", "quote": "Features available on the Free tier require the purchase of GitLab Credits."},
+        {"url": "https://docs.gitlab.com/user/gitlab_duo/", "quote": "GitLab Duo features are available in IDE extensions and the GitLab UI."},
+        {"url": "https://docs.gitlab.com/administration/gitlab_duo_self_hosted/supported_models_and_hardware_requirements/", "quote": "The following hardware specifications are the minimum requirements for running GitLab Duo Self-Hosted."},
+        {"url": "https://docs.gitlab.com/user/gitlab_duo/data_usage/", "quote": "All GitLab AI model sub-processors are restricted from using model input and output to train models."},
+        {"url": "https://about.gitlab.com/privacy/", "quote": "With the exception of Educational Licenses, users must be at least 13 years of age to create an account."}
+      ]
+    }
+  ]
+}

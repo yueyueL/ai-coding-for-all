@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-mymemory-translation-api",
+  "title": "MyMemory Translation API: still 5,000 characters a day anonymously, 50,000 with an email",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:mymemory-translation-api"
+  ],
+  "rationale": "Re-read on 2026-11-28. The usage-limits page still says \"Free, anonymous usage is limited to 5000 chars/day\", that a valid email in the 'de' parameter raises it to 50000 chars/day, that whitelisted CAT tools get 150000 chars/day, and that larger volumes go to RapidAPI plans; it publishes no country list. The API specification still makes the key optional (\"Authenticates the request; matches from your private TM are returned too\").",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "mymemory-translation-api",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://mymemory.translated.net/doc/usagelimits.php",
+        "https://mymemory.translated.net/doc/spec.php"
+      ],
+      "quotes": [
+        {
+          "url": "https://mymemory.translated.net/doc/usagelimits.php",
+          "quote": "Free, anonymous usage is limited to 5000 chars/day. Provide a valid email ('de' parameter), where we can reach you in case of troubles, and enjoy 50000 chars/day."
+        },
+        {
+          "url": "https://mymemory.translated.net/doc/spec.php",
+          "quote": "Authenticates the request; matches from your private TM are returned too."
+        }
+      ]
+    }
+  ]
+}

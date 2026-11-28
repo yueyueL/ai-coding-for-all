@@ -221,8 +221,8 @@ test.describe('the Opportunity Navigator', () => {
     for (const row of own) {
       if (row.deadline) {
         // A cohort's date in its note's word ("Apply by 4 Dec", "Starts 12
-        // Oct", "Cohort date 9 Nov"), never "Starts" by default (review 2).
-        expect(row.when, 'a dated row says its date in words').toMatch(new RegExp(`^(Closes|Apply by|Starts|Ends|Cohort date) ${dayWords(row.deadline, false)}|^(Closed|Started|Ended|Cohort date passed) ${dayWords(row.deadline, true)}`));
+        // Oct", "Next date 9 Nov"), never "Starts" by default (review 2).
+        expect(row.when, 'a dated row says its date in words').toMatch(new RegExp(`^(Closes|Apply by|Starts|Ends|Next date) ${dayWords(row.deadline, false)}|^(Closed|Started|Ended|Date passed) ${dayWords(row.deadline, true)}`));
         expect(row.time, 'with its date machine-readable').toBe(row.deadline);
       }
       const permalink = row.href.replace(/^\/ai-coding-for-all/, '');
@@ -248,6 +248,30 @@ test.describe('the Opportunity Navigator', () => {
     expect(hrefs[0], 'a coding tool you use, not a plan or a sandbox').toMatch(/^\/docs\/tools\//);
     for (const href of hrefs) expect(assistive.has(href), `the start ${href} is not built for one way of working`).toBe(false);
   });
+
+  // REVIEW 2026-11-28: the day after its printed date, a window its own
+  // evidence dates Anywhere on Earth is still open, and /closing-soon said
+  // "Closes today" while this view had dropped it and its row read "Closed".
+  test('an Anywhere-on-Earth deadline is still listed, and open, the day after its date', async ({page}) => {
+    const front = JSON.parse(fs.readFileSync(path.join(process.cwd(), '.docusaurus', 'opportunity-pages', 'default', 'opportunity-front.json'), 'utf8')) as {
+      catalogue: Array<{id: string; aoe?: true; access: {status: string; deadline: string | null}}>;
+    };
+    const aoe = front.catalogue.find((offer) => offer.aoe && offer.access.status === 'deadline' && /^\d{4}-\d{2}-\d{2}/.test(offer.access.deadline ?? ''));
+    test.skip(!aoe, 'this build has no Anywhere-on-Earth deadline in the Navigator');
+    const day = aoe!.access.deadline!.slice(0, 10);
+    await pinClock(page, plusDays(day, 1));
+    await gotoHydrated(page, 'opportunity-navigator?status=apply-now');
+    const row = page.locator(`[data-by-date] li[data-offer="${aoe!.id}"]`);
+    await expect(row, 'still under "Apply by a deadline"').toHaveCount(1);
+    const when = row.locator(':scope > div [data-when] [data-deadline]');
+    await expect(when).toContainText(`Closes ${dayWords(day, false)}`);
+    await expect(when).toContainText('today · Anywhere on Earth time');
+    // A day later it has closed everywhere, and this view drops it.
+    await pinClock(page, plusDays(day, 2));
+    await gotoHydrated(page, 'opportunity-navigator?status=apply-now');
+    await expect(page.locator('[data-by-date]')).toBeVisible();
+    await expect(page.locator(`[data-by-date] li[data-offer="${aoe!.id}"]`)).toHaveCount(0);
+  });
 });
 
 // A cohort's day on the Landscape and on its shelf page, in the Navigator's
@@ -271,11 +295,14 @@ test.describe('a cohort with a day says what the day is', () => {
     throw new Error(`${id} is not on the Landscape`);
   };
   const READER_DAY = '2026-11-12';
-  const AFTER_CTD_DAY = '2027-03-25';
+  // A day after the apply-by cohort below has closed on the reader's clock.
+  const AFTER_CLOSE_DAY = '2026-12-05';
   const COHORTS = [
     // [id, what its note says the day is, passed at build, server words, words on READER_DAY]
-    // Re-read 2026-11-18: Code the Dream's Summer 2027 round closes 21 March 2027.
-    ['code-the-dream', 'apply-by', false, 'Apply by 21 Mar 2027', 'Apply by 21 Mar 2027'],
+    // 2026-11-28: Code the Dream left this table: re-read that day, 21 March 2027
+    // is its Summer 2027 last day to apply, so its row is now a deadline, not a
+    // cohort. The NeurIPS Competition Track's workshops start on 11 December.
+    ['neurips-competition-track', 'starts', false, 'Starts 11 Dec 2026', 'Starts 11 Dec'],
     ['cyberport-ccmf-hong-kong-programme', 'apply-by', false, 'Apply by 1 Dec 2026', 'Apply by 1 Dec'],
     ['school-21-uzbekistan', 'starts', false, 'Starts 30 Nov 2026', 'Starts 30 Nov'],
   ] as const;
@@ -315,26 +342,26 @@ test.describe('a cohort with a day says what the day is', () => {
     }
     // Once a cohort's day passes on the reader's clock, its card says Closed,
     // the day, and what to do now.
-    await pinClock(page, AFTER_CTD_DAY);
-    await gotoHydrated(page, `landscape?q=${encodeURIComponent('Code the Dream')}`);
+    await pinClock(page, AFTER_CLOSE_DAY);
+    await gotoHydrated(page, `landscape?q=${encodeURIComponent('Cyberport')}`);
     await expect(page.getByRole('status').first()).toHaveText(/^[\d,]+ of [\d,]+ shown/, {timeout: 20_000});
-    const entry = page.locator('details[data-landscape-id="code-the-dream"]').first();
+    const entry = page.locator('details[data-landscape-id="cyberport-ccmf-hong-kong-programme"]').first();
     await entry.locator('> summary').scrollIntoViewIfNeeded();
     await entry.locator('> summary').click();
     await expect(entry).toHaveAttribute('open', '');
     await expect(entry.locator('[class*="cardLifecycle"]').first()).toContainText(
-      'Closed 21 Mar 2027 — check the official page for the next round.',
+      'Closed 1 Dec 2026 — check the official page for the next round.',
     );
   });
 
   test('on its shelf page the tile and the card say it too', async ({page}) => {
-    await pinClock(page, AFTER_CTD_DAY);
-    const {page: shelfPage} = rowOf('code-the-dream');
-    expect(shelfPage, 'Code the Dream has a shelf page').not.toBe('');
+    await pinClock(page, AFTER_CLOSE_DAY);
+    const {page: shelfPage} = rowOf('cyberport-ccmf-hong-kong-programme');
+    expect(shelfPage, 'Cyberport CCMF has a shelf page').not.toBe('');
     // Arriving at its card the way Closing soon and the Navigator link it.
-    await gotoHydrated(page, `${shelfPage}#shelf-entry-code-the-dream`);
-    await expect(tile(page, 'code-the-dream')).toHaveAttribute('aria-label', said('Closed 21 Mar 2027'));
-    const line = page.locator('details[data-landscape-id="code-the-dream"][open] [class*="lifecycle"]').first();
-    await expect(line).toContainText('Closed 21 Mar 2027 — check the official page for what’s open now.');
+    await gotoHydrated(page, `${shelfPage}#shelf-entry-cyberport-ccmf-hong-kong-programme`);
+    await expect(tile(page, 'cyberport-ccmf-hong-kong-programme')).toHaveAttribute('aria-label', said('Closed 1 Dec 2026'));
+    const line = page.locator('details[data-landscape-id="cyberport-ccmf-hong-kong-programme"][open] [class*="lifecycle"]').first();
+    await expect(line).toContainText('Closed 1 Dec 2026 — check the official page for what’s open now.');
   });
 });

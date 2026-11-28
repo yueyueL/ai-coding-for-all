@@ -21,7 +21,7 @@ results, and can fail a CI job when a change regresses.
 
 ## Why it's here
 
-It is a low-setup bridge from the hub's one-file
+It is a low-setup bridge from our one-file
 [tiny eval](tutorials/projects/build-a-tiny-eval.md) to a maintained
 evaluation suite. You can keep tasks beside the code, compare several
 providers on the same cases, mix deterministic and model-based assertions,

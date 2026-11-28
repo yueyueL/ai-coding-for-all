@@ -103,5 +103,5 @@ Much advice online assumes fast wifi and a new machine. These do not:
 
 ## Good to know
 
-This hub is deliberately built as light, mostly-text pages, so it should
+This site is deliberately built as light, mostly-text pages, so it should
 load on slow connections. That is a design choice, not an accident.

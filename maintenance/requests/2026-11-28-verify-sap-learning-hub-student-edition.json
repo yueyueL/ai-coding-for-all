@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-sap-learning-hub-student-edition",
+  "title": "SAP Learning Hub, student edition: still free for 12 months for enrolled students and faculty",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:sap-learning-hub-student-edition"
+  ],
+  "rationale": "Re-read on 2026-11-28. The student-edition FAQ still calls it \"a free service for students and university faculty\" with the full course portfolio, two certification-exam attempts, unlimited expert-led live sessions and cloud practice systems; still requires active university enrollment at registration (an old university email is not enough); still has you create an SAP Universal ID, use a university-linked email, give institution and identity details and upload documents if asked, with verification taking up to one business day; and still gives twelve months of access, renewable free while enrolled. The linked SAP Generative AI Hub prompt course still answers (its content is marked as being updated, and current content remains available).",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "sap-learning-hub-student-edition",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://learning.sap.com/helpcenter/learninghub-student-edition",
+        "https://learning.sap.com/courses/solve-your-business-problems-using-prompts-and-llms-in-sap-generative-ai-hub"
+      ],
+      "quotes": [
+        {
+          "url": "https://learning.sap.com/helpcenter/learninghub-student-edition",
+          "quote": "SAP Learning Hub, student edition is a free service for students and university faculty, offering access to the latest SAP training resources and the chance to earn SAP certification at no cost."
+        },
+        {
+          "url": "https://learning.sap.com/courses/solve-your-business-problems-using-prompts-and-llms-in-sap-generative-ai-hub",
+          "quote": "You will learn to integrate LLMs into SAP applications using the SAP Cloud SDK for AI, configure orchestration workflows, and apply advanced prompt engineering techniques such as few-shot and meta prompting."
+        }
+      ]
+    }
+  ]
+}

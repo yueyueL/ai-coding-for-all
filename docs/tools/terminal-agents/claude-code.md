@@ -36,9 +36,8 @@ app, and on the web.
   [official quickstart](https://code.claude.com/docs/en/quickstart), then use
   [Steer a coding agent through one small change](tutorials/projects/steer-a-coding-agent-through-a-small-change.md)
   to practice planning, diff review, and independent checks. Allow 45–75
-  minutes on a computer. That Hub tutorial is **experimental**: its
-  individual tool routes still need device walkthroughs, including Claude
-  Code; it is a method to follow, not a tested Claude Code setup guide.
+  minutes on a computer. That tutorial is **experimental**: it teaches a
+  method and has not yet been walked through step by step with Claude Code.
 - **New to code or working on a phone?** Start with
   [Change code you didn't write](tutorials/basics/change-code-you-didnt-write.md)
   instead: about 30 minutes, with a no-account route. Return when you can
@@ -256,8 +255,10 @@ rollout, covering a tool it also sells, and merged pull requests count output,
 not quality. [Early-2025 AI on experienced maintainers](learn/research-evidence/metr-developer-productivity-rct.md)
 points the other way — a randomized trial in which AI-allowed tasks took 19%
 longer — but its developers mainly used Cursor with Claude 3.5 or 3.7 Sonnet,
-not Claude Code, and the authors' own 2026 update on newer tools leaves the
-direction unsettled.
+not Claude Code. METR's February 2026 update estimated speedups with newer
+tools (−18% for returning developers, −4% for new ones), but both confidence
+intervals cross zero, and METR calls its new data "an unreliable signal of the
+current productivity effect of AI tools".
 
 For what gets shipped,
 [Understanding the (In)Security of Vibe-Coded Applications](/landscape?q=Understanding%20the%20%28In%29Security%20of%20Vibe-Coded%20Applications#landscape-entry-vibe-coded-applications-insecurity)

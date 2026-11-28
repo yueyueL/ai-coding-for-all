@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-sourcery",
+  "title": "Sourcery: open-source plan contents and current paid prices",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Sourcery's pricing page, docs home, Get started page and privacy policy on 2026-11-28. Public repositories are still free forever, so the row stays freemium, but the free plan is now described as code review with security checks on every pull request rather than 'Pro features with limited scheduled scans' (nightly scans of 50 repos are a Team feature). Private repositories need Pro at $12 per developer a month billed annually ($15 monthly) or Team at $24 ($30), after a 14-day Team trial that needs no card; the privacy policy still says Code Review sends code context to third-party LLM providers. Setup is still through the GitHub app or GitLab OAuth.",
+  "tasks": ["stale-evidence:sourcery"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "sourcery",
+      "kind": "benefit",
+      "expect": "Public open-source repositories receive free Pro review features with limited scheduled security scans.",
+      "value": "Public repositories on GitHub or GitLab get free code review forever: AI reviews, PR summaries, one-click fixes, custom review rules and security checks on every pull request.",
+      "evidence": {
+        "url": "https://www.sourcery.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Install Sourcery on your public repositories on GitHub or GitLab and it reviews every pull request and checks each one for security issues."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "sourcery",
+      "kind": "commitment",
+      "expect": "Private-repository review becomes paid after the trial and routes code through Sourcery and third-party LLM providers.",
+      "value": "Private repositories need Pro at $12 per developer a month billed annually ($15 monthly) or Team at $24 ($30) after a 14-day Team trial with no card; reviews send code context through Sourcery to third-party LLM providers.",
+      "evidence": {
+        "url": "https://www.sourcery.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Pro costs $12 per seat per month instead of $15, and Team costs $24 instead of $30."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "sourcery",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.sourcery.ai/pricing",
+        "https://docs.sourcery.ai/Getting-Started/Setting-Up-Your-Account/",
+        "https://docs.sourcery.ai/",
+        "https://www.sourcery.ai/privacy"
+      ],
+      "quotes": [
+        {"url": "https://www.sourcery.ai/pricing", "quote": "Open source is free, and every paid plan starts with 14 days of Team."},
+        {"url": "https://docs.sourcery.ai/Getting-Started/Setting-Up-Your-Account/", "quote": "Install the Sourcery GitHub app on your organization."},
+        {"url": "https://docs.sourcery.ai/", "quote": "Sourcery reviews every pull request and scans your repos for security issues."},
+        {"url": "https://www.sourcery.ai/privacy", "quote": "Sourcery Code Review uses third party Large Language Models to provide its functionality and requires us to be able to send messages and code context to those models to function."}
+      ]
+    }
+  ]
+}

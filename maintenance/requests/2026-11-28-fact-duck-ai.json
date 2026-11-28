@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-duck-ai",
+  "title": "Duck.ai: current Claude model names and the unsupported countries",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read DuckDuckGo's Duck.ai help pages and the Duck.ai privacy terms on 2026-11-28. Free use with a daily limit, the Plus and Pro prices, the 18+ rule and the privacy commitments still hold. The model list changed: the free tier now has Claude Haiku 5.5, Plus adds Claude Sonnet 5.5 and Pro adds Claude Opus 5.5 (the record named older Claude versions). The terms page says Duck.ai may not be used in listed locations, and the help page names 12 unsupported countries and regions, which the record did not mention. duck.ai and duckduckgo.com/pro return only a JavaScript shell to a plain fetch, so they are not verified here.",
+  "tasks": ["stale-evidence:duck-ai"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "duck-ai",
+      "kind": "benefit",
+      "expect": "Free models are Claude 4.5 Haiku, Mistral Small 4, GPT-6 Luna, GPT-5.4 mini, gpt-oss-120b and Gemma 4 31B. Plus adds GPT-5.6 Terra and Claude Sonnet 4.6; Pro adds Claude Opus 4.8 and GPT-5.6 Sol, higher reasoning effort and twice Plus's usage limits.",
+      "value": "Free models are Claude Haiku 5.5, Mistral Small 4, GPT-6 Luna, GPT-5.4 mini, gpt-oss-120b and Gemma 4 31B. Plus adds GPT-5.6 Terra and Claude Sonnet 5.5; Pro adds Claude Opus 5.5 and GPT-5.6 Sol, higher reasoning effort and twice Plus's usage limits.",
+      "evidence": {
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai/chat-models",
+        "checked": "2026-11-28",
+        "quote": "Anthropic’s Claude Haiku 5.5, Mistral AI’s Mistral Small 4 … Subscribers on the Plus plan get access to GPT-5.6 Terra and Claude Sonnet 5.5. In addition to the Plus plan models, subscribers on the Pro plan also get Claude Opus 5.5 and GPT-5.6 Sol"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "duck-ai",
+      "kind": "region",
+      "expect": null,
+      "value": "Duck.ai is not supported in Afghanistan, Belarus, China, Cuba, Iran, Kosovo, Myanmar, North Korea, Russia, Syria, Venezuela or Yemen, because its model providers restrict where they can provide service.",
+      "evidence": {
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai/duckai-unsupported-regions",
+        "checked": "2026-11-28",
+        "quote": "As a result, Duck.ai isn't supported in the following countries and regions: Afghanistan Belarus China Cuba Iran Kosovo Myanmar North Korea Russia Syria Venezuela Yemen"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "duck-ai",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://duckduckgo.com/duckduckgo-help-pages/aichat/",
+        "https://duckduckgo.com/duckduckgo-help-pages/duckai/usage-limits",
+        "https://duckduckgo.com/duckduckgo-help-pages/get-duckduckgo/how-much-does-duckduckgo-cost",
+        "https://duckduckgo.com/duckai/privacy-terms"
+      ],
+      "quotes": [
+        {"url": "https://duckduckgo.com/duckduckgo-help-pages/aichat/", "quote": "Duck.ai is a feature that allows you to have private conversations with 3rd-party AI chat models, anonymized by us."},
+        {"url": "https://duckduckgo.com/duckduckgo-help-pages/duckai/usage-limits", "quote": "Duck.ai is free to use, but there is a daily limit on usage."},
+        {"url": "https://duckduckgo.com/duckduckgo-help-pages/get-duckduckgo/how-much-does-duckduckgo-cost", "quote": "The Plus plan costs $9.99 a month, or $99.99 a year, and includes a VPN, access to advanced AI models in Duck.ai, a Personal Information Removal service, and an Identity Theft Restoration service."},
+        {"url": "https://duckduckgo.com/duckai/privacy-terms", "quote": "Duck.ai is only intended for people who are age 18 or older."}
+      ]
+    }
+  ]
+}

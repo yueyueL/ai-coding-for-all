@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-warp",
+  "title": "Warp: Free has no included AI usage; current plan prices",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Warp's pricing page, docs home, usage and billing docs, bring-your-own-inference post, community page, status page, privacy notice and GitHub repository on 2026-11-28. Free is still $0 with the core terminal and bring-your-own inference, so the row stays freemium, but its plan comparison now shows no included monthly AI usage: Free users buy pay-as-you-go usage or use their own key. Build is $20 a month and Max $200, each including that amount of agent usage at API rates; Business starts at $50 per user a month; the FAQ says the only payment method is a credit card. The commitment fact said Free has bounded hosted AI and paid plans use credits. Shell commands still use no agent usage, the BYOK route and its 10-person limit are unchanged, and the client is still AGPL v3 (UI crates MIT). GitHub's API gives 66,157 stars today (the page shows 66.2k), up from 64,388 in August.",
+  "tasks": ["stale-evidence:warp"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "warp",
+      "set": {
+        "adoption": {"signal": "github-stars", "value": 66157, "evidence": {"url": "https://github.com/warpdotdev/warp", "checked": "2026-11-28"}}
+      },
+      "expect": {
+        "adoption": {"signal": "github-stars", "value": 64388, "evidence": {"url": "https://github.com/warpdotdev/warp", "checked": "2026-08-20"}}
+      },
+      "evidence": {
+        "url": "https://github.com/warpdotdev/warp",
+        "checked": "2026-11-28",
+        "quote": "Stars 66.2k stars"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "warp",
+      "kind": "commitment",
+      "expect": "Free hosted AI has bounded monthly usage; Build and Business use variable credits and can require top-ups.",
+      "value": "Free includes no hosted AI usage: buy pay-as-you-go usage or bring your own key. Build ($20 a month) and Max ($200) include that much agent usage at API rates; Business is $50 per user a month. Warp takes payment by credit card only.",
+      "evidence": {
+        "url": "https://www.warp.dev/pricing",
+        "checked": "2026-11-28",
+        "quote": "Additional agent usage at pay-as-you-go rates Buy additional AI usage anytime, with no subscription required … the only available payment method is by credit card."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "warp",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.warp.dev/pricing",
+        "https://docs.warp.dev/",
+        "https://github.com/warpdotdev/warp",
+        "https://www.warp.dev/blog/bring-your-own-inference-to-warp",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/credits",
+        "https://docs.warp.dev/support-and-community",
+        "https://status.warp.dev/",
+        "https://www.warp.dev/privacy"
+      ],
+      "quotes": [
+        {"url": "https://www.warp.dev/pricing", "quote": "We recommend Warp's Free plan, which includes the core terminal features plus support for bringing your own AI inference."},
+        {"url": "https://docs.warp.dev/", "quote": "With the Warp desktop terminal, you can run commands, edit code, and work with agents in a local checkout."},
+        {"url": "https://github.com/warpdotdev/warp", "quote": "The rest of the code in this repository is licensed under the AGPL v3."},
+        {"url": "https://www.warp.dev/blog/bring-your-own-inference-to-warp", "quote": "Free users can add their own API key for supported providers, including OpenAI, Anthropic, and Google, and use it to power Warp’s agent experience."},
+        {"url": "https://docs.warp.dev/support-and-community/plans-and-billing/credits", "quote": "Regular shell commands and non-AI terminal features do not consume agent usage."},
+        {"url": "https://docs.warp.dev/support-and-community", "quote": "Warp’s client is open source."},
+        {"url": "https://status.warp.dev/", "quote": "Get email notifications whenever Warp creates, updates or resolves an incident."},
+        {"url": "https://www.warp.dev/privacy", "quote": "This Privacy Notice explains how we collect, use, disclose, and otherwise process personal information in connection with our Service."}
+      ]
+    }
+  ]
+}

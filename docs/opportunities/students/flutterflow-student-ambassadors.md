@@ -15,7 +15,7 @@ access_region: "No country list stated; current ambassadors span multiple region
 access_status: open
 access_account: application
 access_audience: [students]
-last_checked: "2026-08-05"
+last_checked: "2026-11-28"
 ---
 
 FlutterFlow Student Ambassadors are enrolled university students who help peers

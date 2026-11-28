@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-gitlab-duo-cli",
+  "title": "GitLab Duo CLI: the npm install route no longer gets updates",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the GitLab Duo CLI docs page, its Set up page, the GitLab Credits page and the GitLab Duo data usage page on 2026-11-28. The CLI is still generally available as version 9.0.0 from GitLab 19.2, still offers interactive and headless modes, and administrators can still turn CLI access off on Self-Managed and Dedicated. GitLab Credits still bill usage (included credits on Premium and Ultimate, $1 per on-demand credit), so the row stays paid. One fact changed: the docs now say an npm install no longer receives updates and point to glab or the compiled binary, so the application fact drops npm. The Set up page confirms OAuth through glab or a personal access token. For a person to review: the CLI page lists 'Tier: Premium, Ultimate', while the Credits page lets Free-tier namespaces buy credits for Agent Platform features. The gitlab-lsp LICENSE and repository pages return only a JavaScript shell to a plain fetch, so they are not verified here.",
+  "tasks": ["stale-evidence:gitlab-duo-cli"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "gitlab-duo-cli",
+      "kind": "application",
+      "expect": "Install through glab, npm or the standalone binary, authenticate with OAuth or a suitable personal access token, select a project or default namespace and start interactive or headless mode. Self-Managed and Dedicated admins must leave CLI access enabled.",
+      "value": "Install through glab or the standalone binary (the npm package no longer gets updates), sign in with OAuth via glab or a personal access token, pick a project or default namespace, then run interactive or headless mode. Self-Managed and Dedicated admins must keep CLI access on.",
+      "evidence": {
+        "url": "https://docs.gitlab.com/user/gitlab_duo_cli/",
+        "checked": "2026-11-28",
+        "quote": "If you previously installed the GitLab Duo CLI through npm, it no longer receives updates."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "gitlab-duo-cli",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.gitlab.com/user/gitlab_duo_cli/",
+        "https://docs.gitlab.com/subscriptions/gitlab_credits/",
+        "https://docs.gitlab.com/user/gitlab_duo/data_usage/"
+      ],
+      "quotes": [
+        {"url": "https://docs.gitlab.com/user/gitlab_duo_cli/", "quote": "Generally available as GitLab Duo CLI 9.0.0 in GitLab 19.2."},
+        {"url": "https://docs.gitlab.com/subscriptions/gitlab_credits/", "quote": "On-demand credits are billed monthly, at the list price of $1 per credit used."},
+        {"url": "https://docs.gitlab.com/user/gitlab_duo/data_usage/", "quote": "All GitLab AI model sub-processors are restricted from using model input and output to train models."}
+      ]
+    }
+  ]
+}

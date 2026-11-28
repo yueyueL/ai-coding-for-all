@@ -24,7 +24,7 @@ people at the start.
 
 It is the friendliest first forum we know. The guidelines forbid handing
 out full solutions (helpers guide you to your own answer — the same
-[hints-not-answers habit](skills/studying-with-ai.md) this hub teaches
+[hints-not-answers habit](skills/studying-with-ai.md) this site teaches
 for AI), self-promotion is banned, and a large moderation team keeps it
 welcoming — the forum's own about page listed 11 admins and 62
 moderators at our 2026-07-25 check. It is active: the same page reported

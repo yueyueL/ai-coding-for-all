@@ -6,7 +6,7 @@ description: Courses and guides on building with AI — prompting, generative-AI
 import ShelfLandscape from '@site/src/components/ShelfLandscape';
 import coursesShelf from '@generated/materials-index/default/shelf-courses-you-can-finish.json';
 
-These teach you to build *with* AI — the core of this hub. They fit once you have
+These teach you to build *with* AI — the core of this site. They fit once you have
 a little coding under your belt and want to use AI tools well.
 
 ## Short answer
@@ -64,11 +64,11 @@ Or the Landscape topics, including entries without a local page:
 
 ## How to pick
 
-- **New to coding?** Begin with the hub's
+- **New to coding?** Begin with our
   [complete-beginner path](start-here/paths/the-full-path.md#complete-beginner-start). These
   courses assume more background than that path.
 - **Can build a small program?** Use Microsoft for breadth, then the
-  Prompt Engineering Guide and the hub's [Skills](skills/index.md) for
+  Prompt Engineering Guide and our [Skills](skills/index.md) for
   focused practice.
 - **Want structured agent-era training with completion evidence?**
   [Anthropic Academy](learn/courses/ai-assisted-development/anthropic-academy.md) —

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-zencoder",
+  "title": "Zencoder: plan prices named; pricing facts now cite the readable public pricing page",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The row's pricing and models evidence is on docs.zencoder.ai, which answered 403 to this fetch, so those pages could not be read and are not verified; the cost evidence (docs.zencoder.ai/faq/pricing) therefore keeps its old date. The public pricing page at zencoder.ai/pricing, re-read today, carries the same facts: a Free plan with bring-your-own-key support (\"All plans — including Free — support BYOK\"), Pro at $45 per user a month or $40 billed annually with 30,000 monthly credits, Pro Plus at $95 ($85) with 80,000, Pro Max at $195 ($175) with 180,000, Enterprise custom with private deployment, a 7-day Pro trial that ends after 7 days or 5,000 credits, plan credits that expire monthly and non-refundable top-ups from $20. The application, benefit and prerequisite facts now cite that page, and the benefit fact names the prices. The terms of service (last updated 15 June 2026) still say Free Accounts give limited access and may be restricted by region, country or account type, and that Free-account content may be used to train models while Trial and Paid accounts need further consent, so the eligibility, commitment and region facts hold.",
+  "tasks": ["stale-evidence:zencoder"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "zencoder",
+      "kind": "application",
+      "expect": "Install a supported IDE integration or use Zenflow, create an account and choose Free BYOK, the seven-day trial, a paid credit plan or enterprise deployment.",
+      "value": "Install a Zencoder IDE plugin or Zenflow Desktop and create an account, then use Free with your own API key, start the 7-day Pro trial, buy a paid seat, or contact sales for Enterprise private deployment.",
+      "evidence": {
+        "url": "https://zencoder.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Free trial ends after 7 days or 5,000 credits, whichever comes first."
+      },
+      "reason": "Same routes, now quoted from the readable public pricing page."
+    },
+    {
+      "op": "fact",
+      "id": "zencoder",
+      "kind": "benefit",
+      "expect": "Agents analyze repositories, edit code and coordinate integrations. Free uses limited models or supported provider keys; current paid tiers bundle 30,000 to 180,000 expiring monthly credits, with non-refundable top-ups and variable request consumption.",
+      "value": "Pro costs $45 per user a month ($40 billed annually) with 30,000 credits; Pro Plus ($95) and Pro Max ($195) include 80,000 or 180,000. Plan credits expire monthly, top-ups from $20 are non-refundable, and BYOK calls use no credits.",
+      "evidence": {
+        "url": "https://zencoder.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Plan credits expire at the end of your monthly billing period."
+      },
+      "reason": "The public pricing page names each plan's price and credits and the top-up minimum."
+    },
+    {
+      "op": "fact",
+      "id": "zencoder",
+      "kind": "prerequisite",
+      "expect": "Users supply a supported IDE or integration, repository access and either a valid provider key or sufficient Zencoder entitlement. BYOK billing and retention belong to the provider.",
+      "value": "Users need a supported IDE or Zenflow Desktop, repository access, and either plan credits or their own OpenAI, Anthropic or Gemini API key, which that provider bills.",
+      "evidence": {
+        "url": "https://zencoder.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Bring your own API key for OpenAI, Anthropic, or Gemini — doesn't consume credits."
+      },
+      "reason": "The models page (docs.zencoder.ai) answered 403; the pricing page names the supported keys."
+    },
+    {
+      "op": "verify",
+      "id": "zencoder",
+      "checked": "2026-11-28",
+      "urls": ["https://zencoder.ai/legal/terms-of-service"],
+      "quotes": [
+        {"url": "https://zencoder.ai/legal/terms-of-service", "quote": "We may restrict the availability of Free Accounts by region, country, Account type, eligibility criteria, or other factors."}
+      ]
+    }
+  ]
+}

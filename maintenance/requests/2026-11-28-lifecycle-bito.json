@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-bito",
+  "title": "Bito: pricing page lists no Free plan while its billing docs still describe one",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Bito's pricing page and its billing documentation on 2026-11-28; they disagree. The pricing page lists AI Code Reviews per seat as Team ($12 a seat a month billed annually, $15 monthly), Professional ($20 or $25, \"14-day free trial. No credit card required.\") and custom Enterprise, plus usage-based Governor and AI Architect plans that start with a free trial through sales. It lists no Free plan. The billing overview (\"Last updated 1 month ago\") still says \"Bito offers four pricing plans designed to support developers and teams of all sizes: Free Plan Team Plan Professional Plan Enterprise Plan\" and \"Bito's Free Plan is available at no cost\", with free pull-request summaries. rules.md says to quote both when official pages contradict each other and leave the price decision to a person, so this request only moves the lifecycle to check with a present-tense note. cost (freemium, sourced to the billing overview), the benefit fact and the other facts stay as they are; whether cost becomes paid is for the owner.",
+  "tasks": ["stale-evidence:bito"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "bito",
+      "to": "check",
+      "note": "Bito's pricing page lists AI code review plans from Team ($12 a seat a month billed annually, $15 monthly) to custom Enterprise, with a 14-day free trial of Professional and no Free plan. Its billing documentation still describes a Free Plan with pull-request summaries.",
+      "expect": {"lifecycle": "open"},
+      "evidence": {
+        "url": "https://bito.ai/pricing/",
+        "checked": "2026-11-28",
+        "quote": "14-day free trial. No credit card required."
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-google-stitch",
+  "title": "Stitch: Google Labs posts and experimental status unchanged; app page still unreadable",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the two Google blog posts and Google's privacy policy today. The Gemini 3 post still calls Stitch \"our experimental AI-powered design tool\", and the vibe-design post (18 March 2026) still describes the AI-native canvas, DESIGN.md import and export, the Stitch MCP server and SDK, and exports to AI Studio and Antigravity, so the lifecycle note and the benefit fact hold; neither announces general availability, a price or a quota. Not verified: the cost source. stitch.withgoogle.com now redirects to stitch.google.com, the same Stitch app, and both it and stitch.google.com/docs/faq return only the title \"Stitch - Design with AI\" to a plain fetch (a JavaScript app), so the cost evidence and its note were not re-read and stay as they are. Whether to move the homepage to stitch.google.com is left for a person.",
+  "tasks": ["stale-evidence:google-stitch"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "google-stitch",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-gemini-3/",
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-ai-ui-design/",
+        "https://policies.google.com/privacy"
+      ],
+      "quotes": [
+        {"url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-gemini-3/", "quote": "Starting today, we’re bringing the power of Gemini 3 to Stitch, our experimental AI-powered design tool."},
+        {"url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-ai-ui-design/", "quote": "Using the recently released Stitch MCP server and SDK, you can leverage Stitch’s capabilities via skills (2.4k stars) and tools."},
+        {"url": "https://policies.google.com/privacy", "quote": "When you use our services, you’re trusting us with your information."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-google-colab",
+  "title": "Google Colab: still free of charge with restricted, unguaranteed GPUs",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The Colab FAQ, read today, still says \"Colab is free of charge to use\", that in the free version \"access to expensive resources like GPUs is heavily restricted\", that resources are not \"guaranteed or unlimited\", that free notebooks \"can run for at most 12 hours\" and idle runtimes time out, that \"Colab does not publish these limits\", and that \"Google AI plan benefits are only honored in countries where Colab offers its paid option\". The page body's quotations still match. colab.research.google.com still opens the Colab app with a Google sign-in; it renders with JavaScript, so --fetch may report it as empty although a plain fetch returns its title and sign-in link.",
+  "tasks": ["stale-evidence:google-colab"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "google-colab",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://colab.research.google.com/",
+        "https://research.google.com/colaboratory/faq.html"
+      ],
+      "quotes": [
+        {"url": "https://colab.research.google.com/", "quote": "Google Colab Sign in"},
+        {"url": "https://research.google.com/colaboratory/faq.html", "quote": "In the version of Colab that is free of charge, access to expensive resources like GPUs is heavily restricted."}
+      ]
+    }
+  ]
+}

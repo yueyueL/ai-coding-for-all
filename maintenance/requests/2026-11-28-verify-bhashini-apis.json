@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-bhashini-apis",
+  "title": "Bhashini APIs: re-verified on the API documentation and onboarding guide",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read both Bhashini GitBook pages the row cites on 2026-11-28. The overview still describes ULCA models for speech recognition, translation and text to speech in Indian languages, callable alone or chained in pipelines, and still says \"Usage of these APIs shall be for the purposes of PoC only.\" with production users or integrators who charge end users told to contact the Bhashini team for the paid version. The onboarding guide still says to register at bhashini.gov.in/ulca/user/register, confirm by email, log in and generate keys under My Profile (at most 5 keys per integrator; the app name must be lower-case words with optional underscores), and that the pipeline config call needs the User ID from My Profile as well. No country restriction is published. (bhashini.gov.in, the homepage, returns only a JavaScript shell to a plain fetch; it is not cited as evidence.)",
+  "tasks": ["stale-evidence:bhashini-apis"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "bhashini-apis",
+      "checked": "2026-11-28",
+      "urls": ["https://bhashini.gitbook.io/bhashini-apis", "https://bhashini.gitbook.io/bhashini-apis/pre-requisites-and-onboarding.md"],
+      "quotes": [
+        {"url": "https://bhashini.gitbook.io/bhashini-apis", "quote": "Usage of these APIs shall be for the purposes of PoC only."},
+        {"url": "https://bhashini.gitbook.io/bhashini-apis/pre-requisites-and-onboarding.md", "quote": "Currently, one Integrator will only be able to create 5 keys."}
+      ]
+    }
+  ]
+}

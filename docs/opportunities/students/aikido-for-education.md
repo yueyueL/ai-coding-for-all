@@ -15,7 +15,7 @@ access_region: "Worldwide where account service is available"
 access_status: open
 access_account: free
 access_audience: [students, educators]
-last_checked: "2026-08-05"
+last_checked: "2026-11-28"
 ---
 
 Aikido for Education gives currently enrolled students the vendor's

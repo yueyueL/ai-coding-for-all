@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "2026-11-27-lifecycle-aiffel",
+  "title": "AIFFEL: AI Agent intake 4 recruitment now runs until 7 December 2026",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The AI Agent page, re-read today, now gives intake 4 recruitment as \"모집 기간 2026. 12. 07(월)까지\" (until Monday 7 December 2026) and moves the course to 7 December 2026 – 2 June 2027, with the in-person half in central Seoul (서울 중부권) instead of near Dangsan Station. The row's date, note, deadline fact and commitment fact move to what the page says now; eligibility, the ₩0 tuition, the training allowance and the application steps still match and are not changed.",
+  "tasks": ["deadline-passed:aiffel"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "aiffel",
+      "to": "deadline",
+      "date": "2026-12-07",
+      "expect": {"lifecycle": "deadline"},
+      "note": "The recruitment overview for AI Agent intake 4 now reads \"모집 기간 2026. 12. 07(월)까지\" (recruitment until Monday 7 December 2026), and a banner still calls intake 4 \"올해 마지막 기회\" (this year's last chance). Applications are first come, first served (the apply button reads \"선착순 지원하기\"), so places can fill before that date. Intake 4 now runs 7 December 2026 – 2 June 2027; no closing time or time zone is printed.",
+      "evidence": {
+        "url": "https://aiffel.io/ai-agent",
+        "checked": "2026-11-27",
+        "quote": "모집 기간 2026. 12. 07(월)까지"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "aiffel",
+      "kind": "deadline",
+      "expect": "The overview for AI Agent intake 4 gives recruitment as \"2026. 11. 22(일)까지\" (until Sunday 22 November 2026), first come first served; no closing time or zone is printed. Intake 4 runs 25 November 2026 to 21 May 2027.",
+      "value": "The overview for AI Agent intake 4 now gives recruitment as \"2026. 12. 07(월)까지\" (until Monday 7 December 2026), first come first served; no closing time or zone is printed. Intake 4 runs 7 December 2026 to 2 June 2027.",
+      "evidence": {
+        "url": "https://aiffel.io/ai-agent",
+        "checked": "2026-11-27",
+        "quote": "모집 기간 2026. 12. 07(월)까지 교육 기간 6개월 과정 2026. 12. 07(월) ~ 2027. 06. 02(수)"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "aiffel",
+      "kind": "commitment",
+      "expect": "Full-time: weekdays 10:00-18:00, and the page says it cannot be combined with school or a job. Hybrid, 50% live online and 50% in person near Dangsan Station, Seoul.",
+      "value": "Full-time: weekdays 10:00-18:00, and the page says it cannot be combined with school or a job. Hybrid: 50% live online (7 December 2026 to 19 February 2027), then 50% in person (22 February to 2 June 2027) in central Seoul (서울 중부권); the venue may change.",
+      "evidence": {
+        "url": "https://aiffel.io/ai-agent",
+        "checked": "2026-11-27",
+        "quote": "교육 방식 실시간 온라인 50% + 오프라인 50% 온라인: 26.12.07(월) ~ 27.02.19(금) 오프라인: 27.02.22(월) ~ 27.06.02(수) 교육 장소 서울 중부권"
+      }
+    }
+  ]
+}

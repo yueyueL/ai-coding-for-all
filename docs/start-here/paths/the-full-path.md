@@ -22,16 +22,13 @@ If you do not want to compare hundreds of resources, follow this route.
 - **Cost:** $0. Nothing on this path asks for a card.
 - **Device:** a phone and a browser are enough. There is a computer route too,
   and every core step works on either.
-- **Time:** about 5–7 hours of listed activity; 10–15 hours realistically, with
-  retries and breaks. The first figure adds up the ten step times below (last
-  counted 2026-07-28).
-- **Account:** a free chat account you can open honestly — real age, real
-  country, no invented identity — where one is available. Which one:
-  [chat assistants](tools/chat-assistants/index.md) answers that in a line —
-  use the one your existing account already unlocks, and if you are signed into
-  Google that is Gemini. Every step that uses chat also has a complete
-  recorded or no-account route, so you can start this path with no account at
-  all.
+- **Time:** about 5–7 hours of activity, or 10–15 hours with retries and
+  breaks.
+- **Account:** a free chat account opened with your real age and country,
+  where one is available. Use one you already have (signed in to Google? That
+  is Gemini); [chat assistants](tools/chat-assistants/index.md) compares the
+  rest. Every step that uses chat also has a recorded, no-account version, so
+  you can start with no account at all.
 
 How it is built:
 
@@ -45,7 +42,7 @@ The path is not a degree, credential, job guarantee, production-security
 course, or complete computer-science curriculum. It is one full first loop,
 with something to show at every step: decide what is safe, ask an AI, change
 code, keep a working version, verify it, plan a project, build it, document
-it, get feedback, and check what you can honestly claim.
+it, get feedback, and review what you made.
 
 ## Complete beginner start
 
@@ -101,7 +98,7 @@ needing a lost weekend. The schedule is not a deadline.
 
 ## Stage 1
 
-### Start safely and establish ground truth
+### Start safely and check what AI tells you
 
 <details className="guided-stage-details" open>
 <summary>What the two steps ask and leave you with</summary>
@@ -144,7 +141,7 @@ checking record names a real source of ground truth.
 
 ## Stage 2
 
-### Change code and preserve a working version
+### Change code and keep a working version
 
 <details className="guided-stage-details">
 <summary>What the two steps ask and leave you with</summary>
@@ -195,7 +192,7 @@ proficiency; record that distinction honestly.
 
 ## Stage 3
 
-### Verify code and specify what should exist
+### Check code and plan what to build
 
 <details className="guided-stage-details">
 <summary>What the two optional steps ask and leave you with</summary>
@@ -252,7 +249,7 @@ Stage 3 (optional): list whichever of the two you did, or write "skipped".
 
 ## Stage 4
 
-### Build in slices and document the evidence
+### Build step by step and write it up
 
 <details className="guided-stage-details">
 <summary>What the two steps ask and leave you with</summary>
@@ -303,7 +300,7 @@ failed check, and its README lets a stranger see both evidence and limits.
 
 ## Stage 5
 
-### Observe use and audit what you can honestly claim
+### Get feedback and review what you made
 
 <details className="guided-stage-details">
 <summary>What the two steps ask and leave you with</summary>

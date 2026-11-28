@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-codebuddy",
+  "title": "CodeBuddy: free credits, promotion, terms and region still match",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read CodeBuddy's pricing, credits, service agreement, privacy and security pages on 2026-11-28. The Free plan still gives 100 base credits a month, 5,000 completions and three automated tasks, and the limited-time promotion of 30 daily credits still has no published end date. Credits still vary by model, task and context; Pro top-ups last one month and Team top-ups six months. The 18+ rule (or a parent or guardian), Google or Apple sign-up and the global availability wording are unchanged. The homepage returns no readable text to a plain fetch, but it is not cited as evidence.",
+  "tasks": ["stale-evidence:codebuddy"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "codebuddy",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.codebuddy.ai/docs/ide/Account/pricing",
+        "https://www.codebuddy.ai/document/term",
+        "https://www.codebuddy.ai/docs/ide/Account/credits",
+        "https://www.codebuddy.ai/document/privacy-policy",
+        "https://www.codebuddy.ai/docs/ide/Support/security-privacy"
+      ],
+      "quotes": [
+        {"url": "https://www.codebuddy.ai/docs/ide/Account/pricing", "quote": "After subscribing to Pro or starting the 7-day Pro trial, the Free plan's 100 credits are no longer issued separately."},
+        {"url": "https://www.codebuddy.ai/document/term", "quote": "you are at least 18 years old or the legal minimum age in your jurisdiction (or if you are under such age, your parent or legal guardian has read and agreed to this Agreement on your behalf)"},
+        {"url": "https://www.codebuddy.ai/docs/ide/Account/credits", "quote": "Credits are the unified unit of consumption for AI operations in CodeBuddy."},
+        {"url": "https://www.codebuddy.ai/document/privacy-policy", "quote": "This Feature is available to users globally, but primarily intended for users located in the same country/region as the selected service region for optimal performance."},
+        {"url": "https://www.codebuddy.ai/docs/ide/Support/security-privacy", "quote": "CodeBuddy IDE only has the permissions granted by the user."}
+      ]
+    }
+  ]
+}

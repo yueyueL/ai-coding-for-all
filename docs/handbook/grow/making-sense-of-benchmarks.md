@@ -182,12 +182,13 @@ question: **when you meet a benchmark number, ask what happened to it
 when someone filtered the leaked and weakly-tested cases** — for any
 benchmark that matters, somebody has usually checked.
 
-Scores on well-defined tasks have risen fast. The best-known test on
-real work,
+Scores on well-defined tasks have risen fast. One test on real work,
 [METR's randomized trial](learn/research-evidence/metr-developer-productivity-rct.md),
 found experienced maintainers 19% *slower* with early-2025 tools, while
-they believed they were faster, and its 2026 follow-up could not settle
-the direction.
+they believed they were faster. METR's February 2026 update estimated
+speedups with newer tools (−18% for returning developers, −4% for new
+ones), but both confidence intervals cross zero, and METR calls its new
+data "an unreliable signal of the current productivity effect of AI tools".
 [What the research says](handbook/understand/what-the-research-says.md#speed-and-productivity-the-studies-disagree-usefully)
 keeps the dated, source-linked version. Both things are true, which is
 why one number can't settle "is this tool good?"

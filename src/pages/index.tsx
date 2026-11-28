@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 import Layout from '@theme/Layout';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Comic from '@site/src/components/Comic';
 import Icon, {type IconName} from '@site/src/components/Icon';
@@ -552,7 +553,9 @@ function indexColumns(): IndexColumn[] {
           label: group.label,
           count: group.count,
           // The Landscape, filtered to this group: it shows exactly `count`.
-          to: `/landscape?pillar=${pillar.key}&group=${group.key}`,
+          // The anchor is the group's own section, which the server HTML
+          // already holds, so the page opens on it before the filter applies.
+          to: `/landscape?pillar=${pillar.key}&group=${group.key}#${pillar.key}-${group.key}`,
         })),
         foot: door.foot,
       };
@@ -940,6 +943,9 @@ function StartingPointScenes(): ReactNode {
 
   const [defaultScene, ...otherScenes] = STARTING_POINT_SCENES;
   const hiddenScenes = folded ? STARTING_POINT_SCENES.slice(NARROW_SCENE_CARDS) : [];
+  // A plain <h2>, so the broken-anchor checker needs telling: guides link
+  // here (/#find-starting-point) for the eight situation doors.
+  useBrokenLinks().collectAnchor('find-starting-point');
 
   return (
     <section

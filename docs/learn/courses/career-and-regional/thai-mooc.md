@@ -52,6 +52,6 @@ course certificate.
 - “Free certificate” is conditional on each course's completion and score
   rules; read them before starting.
 - This route teaches programming and AI foundations. It does not teach the
-  complete AI-assisted engineering loop, so use the hub's
+  complete AI-assisted engineering loop, so use our
   [hands-on activities](learn/collections/hands-on-activities.md) for code
   review, testing, Git, and agent practice.

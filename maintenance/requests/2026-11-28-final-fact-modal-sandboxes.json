@@ -1,0 +1,23 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-final-fact-modal-sandboxes",
+  "title": "Modal Sandboxes: Starter allows 250 containers, not 100",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Modal's pricing page (https://modal.com/pricing) on 2026-11-28. The Starter card lists \"$30 / month free credits\", \"3 workspace seats included\" and \"250 containers + 10 GPU concurrency\", and the comparison table shows Containers 250 and GPU concurrency 10 for Starter. The eligibility fact (checked 2026-11-11) still says 100 containers, while the Modal page on this site (docs/opportunities/cloud-compute/modal.md) already says 250, so the site gave two numbers for the same plan. Only the container count changes; the credit, seats and GPU concurrency still match.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "modal-sandboxes",
+      "kind": "eligibility",
+      "expect": "A Modal workspace on Starter or another plan; Starter includes $30 monthly compute credits, 3 seats, 100 containers and 10-GPU concurrency.",
+      "value": "A Modal workspace on Starter or another plan; Starter includes $30 monthly compute credits, 3 seats, 250 containers and 10-GPU concurrency.",
+      "evidence": {
+        "url": "https://modal.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "250 containers + 10 GPU concurrency"
+      },
+      "reason": "Modal's pricing page now lists 250 containers on Starter."
+    }
+  ]
+}

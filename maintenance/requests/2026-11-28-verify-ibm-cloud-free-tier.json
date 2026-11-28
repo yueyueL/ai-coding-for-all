@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-ibm-cloud-free-tier",
+  "title": "IBM Cloud free tier: re-verified on its free-tier page and Lite-plan guide",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://www.ibm.com/products/cloud/free and the documentation link on 2026-11-28. The free-tier page still offers 40+ always-free Lite products with no time limit (Watson Machine Learning 20 capacity unit-hours and Watson Studio 1 authorized user among them, plus Watson API quotas); says an unused email and payment details are needed up front, with a nominal card hold (typically around USD 1.00); that Lite plans never bill while non-Lite use beyond the free tier is billed monthly; that apps sleep after 10 days without development activity and Lite instances are deleted after 30; and that the USD 200 credit lasts 30 days, is only for first-time Pay-as-you-go accounts and cannot be used with third-party offerings. No signup-country list is published. The Lite-plan guide still asks for a credit card to secure the account and verify identity and gives the $200 credit for the first 30 days. The page now also lists time-limited promo codes expiring 31 December 2026, which the row does not describe.",
+  "tasks": ["stale-evidence:ibm-cloud-free-tier"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "ibm-cloud-free-tier",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.ibm.com/products/cloud/free",
+        "https://cloud.ibm.com/docs/overview?topic=overview-tutorial-try-for-free"
+      ],
+      "quotes": [
+        {"url": "https://www.ibm.com/products/cloud/free", "quote": "Payment details are required up front, but you won’t be charged until you consume a billable service; however, there will be a nominal hold placed on your card to verify its authenticity."},
+        {"url": "https://cloud.ibm.com/docs/overview?topic=overview-tutorial-try-for-free", "quote": "You're asked to enter your credit card information to secure your account and verify your identity."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-qualcomm-5g-university-program",
+  "title": "Qualcomm 5G University Program: now only for students at universities that sign Qualcomm's agreement",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The program page, read today, no longer describes a worldwide open enrollment form. It says \"This program is open to students at universities that have signed the Qualcomm Academy University Agreement\" and, under How to Access This Program, \"This program is available exclusively to universities that sign our Qualcomm Academy University Agreement\"; a university representative emails Qualcomm Academy to offer it. The two courses (normally $495) are free through the program, and the $29 exam is free at universities that sign the agreement. The certification page still gives 30 questions in 40 minutes, a one-year window after purchase and a $29 price; it still says students and recent graduates may enroll, which conflicts with the program page, so this request follows the program page and leaves that wording to a reviewer.",
+  "tasks": ["stale-evidence:qualcomm-5g-university-program"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "qualcomm-5g-university-program",
+      "set": {
+        "summary": "Free 5G courses, a certification exam and recruiter alerts for students at universities that have signed the Qualcomm Academy University Agreement.",
+        "access.region": "Students at universities that have signed the Qualcomm Academy University Agreement; no country list is published.",
+        "access.account": "application"
+      },
+      "expect": {
+        "summary": "Worldwide student program with two free self-paced 5G courses, an optional paid certification exam and conditional recruiter visibility.",
+        "access.region": "Students around the world pursuing any degree.",
+        "access.account": "free"
+      },
+      "evidence": {
+        "url": "https://academy.qualcomm.com/course-catalog/5G-University-Program",
+        "checked": "2026-11-28",
+        "quote": "This program is available exclusively to universities that sign our Qualcomm Academy University Agreement."
+      },
+      "reason": "The program page now limits access to students at universities that sign the Qualcomm Academy University Agreement."
+    },
+    {
+      "op": "fact",
+      "id": "qualcomm-5g-university-program",
+      "kind": "eligibility",
+      "expect": "Open to students around the world pursuing any degree. The two courses are delivered in English, and Fundamentals of Cellular Communication and 5G also has Mandarin subtitles.",
+      "value": "Open only to students at universities that have signed the Qualcomm Academy University Agreement.",
+      "evidence": {
+        "url": "https://academy.qualcomm.com/course-catalog/5G-University-Program",
+        "checked": "2026-11-28",
+        "quote": "This program is open to students at universities that have signed the Qualcomm Academy University Agreement."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "qualcomm-5g-university-program",
+      "kind": "application",
+      "expect": "Complete the short online enrollment form; Qualcomm says registration takes one to two minutes and immediately returns course-registration instructions, which are also sent by email.",
+      "value": "Students cannot enroll on their own. A university representative (professor, dean, administrator or employee) emails Qualcomm Academy to offer the program to its students.",
+      "evidence": {
+        "url": "https://academy.qualcomm.com/course-catalog/5G-University-Program",
+        "checked": "2026-11-28",
+        "quote": "If you are a representative of a university (professor, dean, administrator, employee, etc) and are interested in offering this program to your students, please email us"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "qualcomm-5g-university-program",
+      "kind": "benefit",
+      "expect": "Free access to 5G Primer and Fundamentals of Cellular Communication and 5G. Passing the optional 30-question English certification exam tags the learner's internal candidate profile and alerts Qualcomm recruiters, but does not guarantee an interview or employment.",
+      "value": "Free access to 5G Primer and Fundamentals of Cellular Communication and 5G (normally $495), and the certification exam (normally $29) free at signed universities. A pass tags the student's candidate profile for Qualcomm recruiters, with no guaranteed interview.",
+      "evidence": {
+        "url": "https://academy.qualcomm.com/course-catalog/5G-University-Program",
+        "checked": "2026-11-28",
+        "quote": "While this exam normally costs $29, students may register for free at universities that sign the Qualcomm Academy University Agreement."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "qualcomm-5g-university-program",
+      "kind": "deadline",
+      "expect": "Standing enrollment form with no published cohort deadline at the 8 August check; the separate exam has a one-year completion window after purchase.",
+      "value": "No deadline is published; access depends on the student's university signing the agreement. A purchased exam must be taken within one year.",
+      "evidence": {
+        "url": "https://academy.qualcomm.com/course-catalog/5G-Introductory-Certification",
+        "checked": "2026-11-28",
+        "quote": "You will have one year from your date of purchase to complete the exam."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "qualcomm-5g-university-program",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://academy.qualcomm.com/course-catalog/5G-University-Program",
+        "https://academy.qualcomm.com/course-catalog/5G-Introductory-Certification"
+      ],
+      "quotes": [
+        {"url": "https://academy.qualcomm.com/course-catalog/5G-University-Program", "quote": "The courses ( 5G Primer and Fundamentals of Cellular Communication & 5G ) normally cost $495 per person, but students may enroll free of charge through this program."},
+        {"url": "https://academy.qualcomm.com/course-catalog/5G-Introductory-Certification", "quote": "The exam consists of 30 questions. You will have 40 minutes to complete the exam."}
+      ]
+    }
+  ]
+}

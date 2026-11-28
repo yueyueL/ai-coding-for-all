@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-languagetool-public-http-api",
+  "title": "LanguageTool public HTTP API: still keyless and free with the same per-IP limits",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The public API page, read today, still offers a service \"that anybody can use to check texts with LanguageTool\" at https://api.languagetool.org/v2/check with no key, still limits access to 20 requests per IP per minute, 75KB of text per IP per minute and 20KB per request with suggestions for up to 30 misspelled words, still allows only POST requests and no automated requests, still asks for a visible link back without rel=\"nofollow\", and still says the limits may change at any time and behavior changes without warning. No country list is published.",
+  "tasks": ["stale-evidence:languagetool-public-http-api"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "languagetool-public-http-api",
+      "checked": "2026-11-28",
+      "urls": ["https://dev.languagetool.org/public-http-api"],
+      "quotes": [
+        {"url": "https://dev.languagetool.org/public-http-api", "quote": "20 requests per IP per minute"}
+      ]
+    }
+  ]
+}

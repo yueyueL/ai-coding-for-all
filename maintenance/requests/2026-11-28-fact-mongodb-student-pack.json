@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-mongodb-student-pack",
+  "title": "MongoDB Student Pack: redeeming the $50 Atlas credit needs a credit card or PayPal",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://www.mongodb.com/students and the three linked pages on 2026-11-28. The student page's FAQ now says of the $50 Atlas credit: \"To redeem this, you'll need a valid credit card or a PayPal account linked to your Atlas account.\" The prerequisite fact did not name that payment requirement, so it now does. Everything else still holds: benefits come through the GitHub Student Developer Pack (degree- or diploma-granting program, school email or documentation, personal GitHub account, age 13+); free certification needs every course in a learning path passed; GitHub and MongoDB University emails need not match; exams can be rescheduled up to 24 hours ahead and a missed exam gets no new voucher; Atlas bills hourly, codes are single-use per organization and expire if not applied within 90 days; no country list is published. The Atlas billing docs, the privacy policy (last reviewed October 30, 2026) and the students forum still answer. Several forum posts from April to August 2026 report a 50% certification voucher instead of a free one; that is user reports, not MongoDB's own statement, so the row is unchanged on that point.",
+  "tasks": ["stale-evidence:mongodb-student-pack"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "mongodb-student-pack",
+      "kind": "prerequisite",
+      "expect": "Certification requires a completed and passed learning path and a scheduled pass/fail exam. Atlas credit requires an Atlas account and organization; deployment, data, region, and service configuration remain the learner's responsibility.",
+      "value": "Certification requires a completed and passed learning path and a scheduled pass/fail exam. Redeeming the $50 Atlas credit needs an Atlas organization and a valid credit card or PayPal account linked to the Atlas account.",
+      "evidence": {
+        "url": "https://www.mongodb.com/students",
+        "checked": "2026-11-28",
+        "quote": "To redeem this, you'll need a valid credit card or a PayPal account linked to your Atlas account."
+      },
+      "reason": "The student page now names a card or PayPal requirement for redeeming the Atlas credit."
+    },
+    {
+      "op": "verify",
+      "id": "mongodb-student-pack",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.mongodb.com/students",
+        "https://www.mongodb.com/docs/atlas/billing/",
+        "https://www.mongodb.com/legal/privacy/privacy-policy",
+        "https://www.mongodb.com/community/forums/c/academia/students/42"
+      ],
+      "quotes": [
+        {"url": "https://www.mongodb.com/students", "quote": "MongoDB student benefits, including free MongoDB certification and $50 in MongoDB Atlas credits, are available through the GitHub Student Developer Pack."},
+        {"url": "https://www.mongodb.com/docs/atlas/billing/", "quote": "Billing settings are configured at the organization level and apply to all projects within that organization."},
+        {"url": "https://www.mongodb.com/legal/privacy/privacy-policy", "quote": "This Privacy Policy was last reviewed on October 30, 2026."},
+        {"url": "https://www.mongodb.com/community/forums/c/academia/students/42", "quote": "This category is for students interested in, or participating in the MongoDB for Academia Student program including the MongoDB Student Pack and Student Spotlights."}
+      ]
+    }
+  ]
+}

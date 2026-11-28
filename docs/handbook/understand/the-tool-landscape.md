@@ -88,9 +88,9 @@ computers, on their own time. You hand one a task or an issue in plain
 language; a hosted agent then works in a sandboxed copy of your project
 and comes back with a **[pull request](start-here/glossary.md#pull-request-pr)** — a proposed set of changes for
 you to review, not code already applied. GitHub's
-[Copilot cloud agent](/landscape?q=GitHub%20Copilot%20cloud%20agent#landscape-entry-copilot-cloud-agent),
-OpenAI's [Codex](tools/terminal-agents/openai-codex.md) cloud tasks, and
-Google's [Jules](tools/terminal-agents/jules.md) work this way. Because you
+[Copilot cloud agent](/landscape?q=GitHub%20Copilot%20cloud%20agent#landscape-entry-copilot-cloud-agent)
+and OpenAI's [Codex](tools/terminal-agents/openai-codex.md) cloud tasks work
+this way. Because you
 did not watch the work happen, reviewing the diff *is* the whole
 interface — the same [read-the-diff habit](handbook/practice/verify-everything.md)
 matters even more here. [Understanding coding agents](handbook/grow/understanding-agents.md)

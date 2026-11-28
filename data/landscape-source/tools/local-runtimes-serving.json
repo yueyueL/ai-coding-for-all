@@ -169,24 +169,28 @@
       "kind": "map-only",
       "id": "bentoml",
       "name": "BentoML",
-      "homepage": "https://docs.bentoml.com/en/latest/",
-      "summary": "Apache-2.0 Python framework for packaging and serving model APIs locally, in containers, on managed BentoCloud or in a customer cloud.",
-      "cost": "freemium",
+      "homepage": "https://github.com/bentoml/BentoML",
+      "summary": "Apache-2.0 Python framework for packaging and serving model APIs locally, in containers or on infrastructure you run; its hosted BentoCloud is being phased out.",
+      "cost": "free",
       "added": "2026-07-29",
       "costEvidence": {
         "url": "https://github.com/bentoml/BentoML",
-        "checked": "2026-08-12"
+        "checked": "2026-11-28"
       },
       "links": {
-        "documentation": "https://docs.bentoml.com/en/latest/",
         "repository": "https://github.com/bentoml/BentoML",
-        "privacy": "https://docs.bentoml.com/en/latest/reference/bentoml/cli.html"
+        "community": "https://forum.modular.com/c/bento/31"
       },
       "topics": [
         "devops-deployment",
         "machine-learning"
       ],
-      "lifecycle": "open",
+      "lifecycle": "check",
+      "lifecycleNote": "BentoML's documentation site and bentoml.com did not resolve on 2026-11-28; the GitHub README has the install steps. On 16 October 2026 BentoML said on its forum that it is phasing out BentoCloud and building a lightweight open-source deployment tool.",
+      "lifecycleEvidence": {
+        "url": "https://forum.modular.com/t/bentoml-oss-status/3569",
+        "checked": "2026-11-28"
+      },
       "openness": "open-source",
       "license": "Apache-2.0",
       "deployment": "hybrid",
@@ -194,24 +198,24 @@
       "facts": [
         {
           "kind": "benefit",
-          "value": "BentoML defines model-backed API services that can run locally or in container and cloud deployments.",
-          "url": "https://docs.bentoml.com/en/latest/build-with-bentoml/services.html",
-          "checked": "2026-08-12"
+          "value": "BentoML turns a model inference script into a REST API server that runs locally, then packages it as a Docker image to deploy with Docker or Kubernetes.",
+          "url": "https://github.com/bentoml/BentoML",
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
-          "value": "Users provide models, licences, hardware or cloud infrastructure and production authentication and monitoring.",
-          "url": "https://docs.bentoml.com/en/latest/",
-          "checked": "2026-08-12"
+          "value": "BentoML needs Python 3.9 or later; you bring the models and the machines, containers or Kubernetes cluster that run them.",
+          "url": "https://github.com/bentoml/BentoML",
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
-          "value": "CLI telemetry can be disabled, while inference logging and hosted data movement depend on deployment configuration.",
-          "url": "https://docs.bentoml.com/en/latest/reference/bentoml/cli.html",
-          "checked": "2026-08-12"
+          "value": "The framework sends anonymous usage data about BentoML's internal API calls by default; the --do-not-track option or BENTOML_DO_NOT_TRACK=True turns it off.",
+          "url": "https://github.com/bentoml/BentoML",
+          "checked": "2026-11-28"
         }
       ],
-      "linksChecked": "2026-08-12",
+      "linksChecked": "2026-11-28",
       "track": "serving-engines"
     },
     {
@@ -1395,7 +1399,7 @@
       "kind": "map-only",
       "id": "foundry-local",
       "name": "Foundry Local",
-      "homepage": "https://github.com/microsoft/Foundry-Local",
+      "homepage": "https://www.foundrylocal.ai/",
       "summary": "Microsoft runtime and SDKs for downloading and running supported AI models on-device through a local service and OpenAI-compatible endpoint.",
       "cost": "free",
       "added": "2026-09-16",
@@ -1403,15 +1407,21 @@
         "url": "https://github.com/microsoft/Foundry-Local",
         "checked": "2026-09-16"
       },
-      "lifecycle": "open",
+      "lifecycle": "check",
+      "lifecycleNote": "Microsoft's GitHub repository for Foundry Local returned 404 on 2026-11-28, and the official site's GitHub, samples and releases links lead there. The SDK is still offered through pip install foundry-local-sdk, with documentation on Microsoft Learn.",
+      "lifecycleEvidence": {
+        "url": "https://www.foundrylocal.ai/",
+        "checked": "2026-11-28"
+      },
       "openness": "open-source",
       "license": "MIT",
       "deployment": "local",
       "inferenceLocation": "on-device",
       "links": {
-        "repository": "https://github.com/microsoft/Foundry-Local"
+        "repository": "https://github.com/microsoft/Foundry-Local",
+        "documentation": "https://learn.microsoft.com/en-us/azure/foundry-local/"
       },
-      "linksChecked": "2026-09-16",
+      "linksChecked": "2026-11-28",
       "topics": [
         "llm-foundations",
         "devops-deployment",
@@ -1420,9 +1430,9 @@
       "facts": [
         {
           "kind": "prerequisite",
-          "value": "Model availability and acceleration depend on the supported operating system, hardware backend and the licence attached to each downloaded model.",
-          "url": "https://github.com/microsoft/Foundry-Local",
-          "checked": "2026-09-16"
+          "value": "Foundry Local runs on Windows, macOS on Apple silicon and Linux; it uses a GPU or NPU when one is available and falls back to CPU, and each downloaded model comes with its own license terms.",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry-local/what-is-foundry-local",
+          "checked": "2026-11-28"
         }
       ],
       "track": "local-model-runners",

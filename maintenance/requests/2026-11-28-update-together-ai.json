@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-together-ai",
+  "title": "Together AI: the first credit purchase is now at least $15",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Together's credits documentation on 2026-11-28 (https://docs.together.ai/docs/billing-credits, the page's cost source): \"Together AI doesn’t currently offer free trials. To use the platform, you must purchase at least $15 of credits. Free credits on your balance don’t count toward this minimum.\" Until that purchase, the playground, API keys and teammate invites are unavailable, and \"The minimum is $15 for your organization’s first purchase and $5 after that.\" The access sentence said $5. Together's privacy page still says training is opt-in and off by default, and now says new organizations start with zero data retention (prompt storage off by default). For a person, in the same change: the page body still says the minimum is $5 (\"How to get it\" step 2, the quoted \"minimum $5 credit purchase\", and the program-credits bullet), and its 2026-07-25 price quotes may be out of date; last_checked is left alone until the body is corrected.",
+  "tasks": ["stale-evidence:together-ai"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "together-ai",
+      "set": {
+        "access": "Create an account at together.ai, buy at least $15 of prepaid credit (the first purchase; later top-ups start at $5), and generate a key. Together's docs say it does not currently offer free trials and free credits do not count toward that minimum; training on your data is opt-in, and new organizations start with zero data retention."
+      },
+      "expect": {
+        "access": "Create an account at together.ai, buy a minimum of $5 of prepaid credit, and generate a key. Together's docs state it does not currently offer free trials and that platform access requires that minimum purchase; per-token prices are low, training on your data is opt-in, and it does not store inputs or outputs by default."
+      },
+      "evidence": {
+        "url": "https://docs.together.ai/docs/billing-credits",
+        "checked": "2026-11-28",
+        "quote": "Together AI doesn’t currently offer free trials. To use the platform, you must purchase at least $15 of credits. Free credits on your balance don’t count toward this minimum."
+      },
+      "reason": "Together's credits docs now set the first purchase at $15, not $5."
+    }
+  ]
+}

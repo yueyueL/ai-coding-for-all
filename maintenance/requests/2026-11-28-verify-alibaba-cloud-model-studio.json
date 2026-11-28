@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-alibaba-cloud-model-studio",
+  "title": "Alibaba Cloud Model Studio: new users still get a free quota per model in the Singapore region",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:alibaba-cloud-model-studio"
+  ],
+  "rationale": "Re-read on 2026-11-28 (the free-quota page was last updated Nov 27, 2026). First activation of Model Studio in the Singapore region still grants a free quota, so cost stays free-tier: each model has its own quota (\"typically 1,000,000 tokens\"), valid for 90 days, for real-time inference only, and usage is billed pay-as-you-go after it runs out unless Free Quota Only is switched on. Account information must be completed before activation, and re-registering does not grant a new quota. The page also lists models whose free quota was removed, including DeepSeek, Kimi and GLM models, which are still offered. The documentation link still opens the Model Studio model service overview. The row records no amount, so nothing on it changed.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "alibaba-cloud-model-studio",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+        "https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio"
+      ],
+      "quotes": [
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+          "quote": "The free quota is valid for 90 days, starting from the date you activate Alibaba Cloud Model Studio, the model is released, or your model request is approved (whichever is later)."
+        },
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio",
+          "quote": "Access APIs for text, vision, speech, omni, and embedding models, with support for online calls, inference scheduling, and model training."
+        }
+      ]
+    }
+  ]
+}

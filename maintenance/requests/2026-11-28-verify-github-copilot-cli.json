@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-github-copilot-cli",
+  "title": "GitHub Copilot CLI: re-verified; approval, sandbox, PowerShell and voice wording corrected",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read on 2026-11-28 every page the GitHub Copilot CLI page's front matter cites (the Copilot CLI concept page, the Copilot plans page, GitHub's trade-controls page) and the pages its dated sentences cite: the plans and billing docs, the Student Developer Pack, the install page, the sandbox docs, the voice-input and allowing-tools how-tos, the research how-to, the accessibility guide and the old gh-copilot repository. Unchanged: all plans include Copilot CLI, Free needs no card and includes 2000 completions, Student has unlimited completions, org admins can disable the CLI, Node.js 22 for npm, the trust prompt and --allow-all-tools caution. Corrected by hand: the CLI-under-Free listing is on the plans page, not github.com/features/copilot; the install page now lists PowerShell with Windows PowerShell 5.1 also supported (not v6+); the approval quote changed to 'In manual approval mode…' and approvals are restored on resume; the in-session commands are '/permissions allow-all' (or '/allow-all') and '/yolo'; the sandbox page no longer calls cloud sandboxes a public preview; 'Shift+Tab' spacing; a letter key stops a long dictation and Esc cancels. Dated sentences are re-dated in the same change.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "github-copilot-cli",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli",
+        "https://github.com/features/copilot/plans",
+        "https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls",
+        "https://docs.github.com/en/copilot/get-started/plans",
+        "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+        "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli",
+        "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes",
+        "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/voice-input",
+        "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools",
+        "https://accessibility.github.com/documentation/guide/cli/"
+      ],
+      "quotes": [
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli",
+          "quote": "When you start a GitHub Copilot CLI session, you'll be asked to confirm that you trust the files in, and below, the directory from which you launched the CLI."
+        },
+        {
+          "url": "https://github.com/features/copilot/plans",
+          "quote": "Free plan supports CLI and agent mode."
+        },
+        {
+          "url": "https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls",
+          "quote": "GitHub Copilot may not be sold, exported, or re-exported to any embargoed destination"
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/get-started/plans",
+          "quote": "All plans include Copilot CLI and the Copilot app."
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+          "quote": "Copilot Free includes 2000 code completions per month and Copilot Student includes unlimited code completions."
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli",
+          "quote": "(On Windows) PowerShell. Copilot CLI can also use Windows PowerShell 5.1."
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes",
+          "quote": "Local sandboxing is turned off by default."
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/voice-input",
+          "quote": "Transcription runs entirely on your local machine. Your audio is not sent over the network."
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools",
+          "quote": "Within an interactive session, you can use the /permissions allow-all or /yolo slash commands to allow all tools without needing to restart the session."
+        },
+        {
+          "url": "https://accessibility.github.com/documentation/guide/cli/",
+          "quote": "it reduces unnecessary output, improves dialog consistency, and prevents placeholder text from being repeatedly read"
+        }
+      ]
+    }
+  ]
+}

@@ -52,7 +52,9 @@ const live = (row) => row.item.status !== 'retired' && row.item.lifecycle !== 'r
 const docs = ws.model.pages.map((page) => page.source).join('\n');
 const docsLines = docs.split('\n');
 const fixtures = fs.readdirSync(path.join(root, 'scripts/fixtures')).map((file) => fs.readFileSync(path.join(root, 'scripts/fixtures', file), 'utf8')).join('\n');
-const code = spawnSync('git', ['-C', root, 'grep', '-h', '-I', '-e', '', '--', 'src', 'plugins', 'tests', 'scripts/validate-build.mjs', 'scripts/validate-governance.mjs'], {encoding: 'utf8', maxBuffer: 256 * 1024 * 1024}).stdout;
+// maintenance/sources.json names rows (record, informs): a rename, merge or
+// removal of one is refused until it follows, so those rows are not picked.
+const code = spawnSync('git', ['-C', root, 'grep', '-h', '-I', '-e', '', '--', 'src', 'plugins', 'tests', 'scripts/validate-build.mjs', 'scripts/validate-governance.mjs', 'maintenance/sources.json'], {encoding: 'utf8', maxBuffer: 256 * 1024 * 1024}).stdout;
 const untested = (id) => !fixtures.includes(`"${id}"`) && !code.includes(`'${id}'`) && !code.includes(`"${id}"`) && !code.includes(`entry-${id}`);
 const people = JSON.parse(fs.readFileSync(path.join(root, 'data/people.json'), 'utf8')).people;
 const worksOf = new Set(people.flatMap((p) => p.works ?? []));

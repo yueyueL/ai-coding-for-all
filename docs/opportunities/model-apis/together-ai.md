@@ -6,7 +6,7 @@ level: intermediate
 language: English (prompts work in many languages)
 cost: paid
 cost_source: "https://docs.together.ai/docs/billing-credits"
-access: "Create an account at together.ai, buy a minimum of $5 of prepaid credit, and generate a key. Together's docs state it does not currently offer free trials and that platform access requires that minimum purchase; per-token prices are low, training on your data is opt-in, and it does not store inputs or outputs by default."
+access: "Create an account at together.ai, buy at least $15 of prepaid credit (the first purchase; later top-ups start at $5), and generate a key. Together's docs say it does not currently offer free trials and free credits do not count toward that minimum; training on your data is opt-in, and new organizations start with zero data retention."
 source: "https://together.ai"
 tags: [intermediate, paid, credits, tools, reading, by-product-company]
 maturity: established
@@ -22,39 +22,40 @@ last_checked: "2026-08-08"
 ---
 
 Together AI is a cloud that serves a broad catalog of **open-weight** models
-through a pay-per-token API, plus fine-tuning and rentable GPU capacity. It
-is a good route when you specifically want open models behind one API.
+through a pay-per-token API, plus fine-tuning and rentable GPU capacity.
 
 ## Why it's here
 
-It is a common choice for running open-weight models cheaply at scale, so
-learners ask about it. The honest note: there is no general free tier — you
-need a small prepaid minimum to start — but per-call prices are low and its
-data defaults are good.
+It serves many open-weight models behind one API, so learners ask about it.
+There is no free tier: you buy at least $15 of credit before you can create
+an API key (checked 2026-11-28).
 
 ## How to get it
 
 1. Register at [together.ai](https://together.ai).
-2. Buy prepaid credit — the documented minimum is $5.
+2. Buy prepaid credit: at least $15 for your organization's first purchase,
+   then $5 or more after that. Until then the playground, API keys and
+   teammate invites are unavailable.
 3. Create an API key and call the API per the
    [docs](https://docs.together.ai).
 
 ## Free and affordable access
 
 - No free tier and no self-serve free credits. Together's
-  [credits docs](https://docs.together.ai/docs/billing-credits) are blunt
-  about it: "Together AI does not currently offer free trials," "Access to
-  the Together platform requires a minimum $5 credit purchase," and
-  "Together AI is **fully prepaid**. You need a positive credit balance to
-  use the platform." At zero, "API access is suspended until you add
-  credits."
-- What you buy does keep: "prepaid balance credits in your Together.ai
+  [credits docs](https://docs.together.ai/docs/billing-credits) say:
+  "Together AI doesn’t currently offer free trials. To use the platform, you
+  must purchase at least $15 of credits. Free credits on your balance don’t
+  count toward this minimum." Together is fully prepaid: if your balance
+  reaches zero, "API access is suspended until you add credits" (checked
+  2026-11-28).
+- What you buy does keep: "prepaid balance credits in your Together AI
   account do not currently have an expiration date."
-- Pay-per-token prices are low, with smaller models cheapest — at our
-  2026-07-25 check an open 20B model listed at "$0.05" input and "$0.20"
-  output per million tokens, a 70B model at "$1.04" both ways. There are
-  also per-GPU-hour options for fine-tuning and dedicated capacity. Verify
-  on the [pricing page](https://www.together.ai/pricing).
+- Serverless API prices are per million tokens and differ by model. The
+  [pricing page](https://www.together.ai/pricing) lists gpt-oss-120B at $0.15
+  input and $0.60 output per million tokens (checked 2026-11-28). Dedicated
+  inference and GPU clusters are priced per GPU per hour, and fine-tuning per
+  million tokens processed. Prices change, so check the page before you
+  budget.
 - The [Startup Accelerator](https://www.together.ai/startup-accelerator) is a
   rolling, selection-based application for AI-native startups. Its Build,
   Scale, and Grow tiers are defined by capital raised (up to $5 million,
@@ -66,24 +67,29 @@ data defaults are good.
   remains invite-only and not widely available. It targets students doing
   research outside formal classes and describes support only as “a few
   hundred dollars.” Both programs issue product credits, not cash.
-- Program credits do **not** remove the paid access gate: the current billing
-  documentation says a minimum $5 purchased credit is still required even
-  when the account has free credits.
+- Program credits do **not** remove the paid access gate: the billing
+  documentation says the $15 minimum purchase is still required, and free
+  credits on your balance don't count toward it (checked 2026-11-28).
 
 ## Good to know
 
-- **By default it neither trains on nor stores your requests.** Together's
+- **Training is opt-in, and new organizations start with zero data
+  retention.** Together's
   [privacy and security docs](https://docs.together.ai/docs/privacy-and-security)
-  state that "Data sharing for training other models is **opt-in and not
-  enabled by default**" and that "Together does not store inputs or outputs
-  by default, i.e. it supports zero data retention (ZDR)" — with temporary
-  caching for performance unless you configure otherwise.
-- Rate limits are dynamic and scale with paid usage, so free/low-usage
-  throughput is not predictable.
+  say "Data sharing for training other models is opt-in and not enabled by
+  default" and "New organizations start with zero data retention (ZDR)
+  enabled." If an admin turns prompt storage on, Together stores prompts and
+  model responses and "may use them for product improvements" (checked
+  2026-11-28).
+- Serverless throughput is not guaranteed. Together's
+  [rate-limits page](https://docs.together.ai/docs/serverless/rate-limits)
+  says "Rate limiting may occasionally occur with high request volumes or
+  large bursts of traffic" and sends readers who need guarantees to
+  provisioned throughput (checked 2026-11-28).
 - Treat your API key like a password — see
   [security basics](handbook/practice/security-basics-for-ai-coding.md).
 
 ## Related
 
 - Overview: [Free model APIs & trial credit](opportunities/model-apis/index.md)
-- Genuinely free alternatives first: [Google AI Studio](opportunities/model-apis/google-ai-studio.md) · [Groq](opportunities/model-apis/groq.md) · [Mistral](opportunities/model-apis/mistral.md)
+- Free-tier alternatives first: [Google AI Studio](opportunities/model-apis/google-ai-studio.md) · [Groq](opportunities/model-apis/groq.md)

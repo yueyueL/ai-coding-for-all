@@ -64,14 +64,14 @@
       "added": "2026-07-31",
       "costEvidence": {
         "url": "https://baz.ai/pricing",
-        "checked": "2026-08-12"
+        "checked": "2026-11-28"
       },
       "links": {
         "documentation": "https://baz.ai/",
         "pricing": "https://baz.ai/pricing",
         "privacy": "https://baz.ai/privacy"
       },
-      "linksChecked": "2026-08-12",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-assisted-coding",
         "ai-safety-security"
@@ -86,21 +86,21 @@
       "facts": [
         {
           "kind": "benefit",
-          "value": "Pro includes standard AI code review and custom reviewers for each active developer seat.",
+          "value": "Pro costs $30 per active developer a month after a 14-day free trial and includes 50 code reviews per developer each month, then $1 per review, plus custom reviewers, the Verification Agent, integrations and dashboards.",
           "url": "https://baz.ai/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
-          "value": "Fixer, Advanced Security, Spec Reviewer and AI SRE consume metered Engineering Work Credits with configurable limits.",
+          "value": "The Fixer, Advanced Security, AI SRE and Skill Maintainer agents are billed by usage on top of the seat price, shown in dollars in Account Settings.",
           "url": "https://baz.ai/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "Cloud use connects repositories; private or self-hosted enterprise deployment requires customer infrastructure and sales terms.",
           "url": "https://baz.ai/enterprise",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         }
       ],
       "track": "hosted-review-agents"
@@ -128,7 +128,12 @@
         "ai-assisted-coding",
         "software-engineering-practice"
       ],
-      "lifecycle": "open",
+      "lifecycle": "check",
+      "lifecycleNote": "Bito's pricing page lists AI code review plans from Team ($12 a seat a month billed annually, $15 monthly) to custom Enterprise, with a 14-day free trial of Professional and no Free plan. Its billing documentation still describes a Free Plan with pull-request summaries.",
+      "lifecycleEvidence": {
+        "url": "https://bito.ai/pricing/",
+        "checked": "2026-11-28"
+      },
       "openness": "proprietary",
       "deployment": "hosted",
       "inferenceLocation": "vendor-cloud",
@@ -176,11 +181,11 @@
       "name": "CodeAnt AI",
       "homepage": "https://www.codeant.ai",
       "summary": "Hosted and enterprise-deployable agents for pull-request review, code quality, SAST, secrets, dependency, infrastructure and cloud-security analysis.",
-      "cost": "freemium",
+      "cost": "paid",
       "added": "2026-07-31",
       "costEvidence": {
         "url": "https://codeant.ai/pricing",
-        "checked": "2026-08-12"
+        "checked": "2026-11-28"
       },
       "openness": "proprietary",
       "deployment": "hybrid",
@@ -191,7 +196,7 @@
         "pricing": "https://codeant.ai/pricing",
         "privacy": "https://www.codeant.ai/privacy-policy"
       },
-      "linksChecked": "2026-08-12",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-assisted-coding",
         "software-engineering-practice",
@@ -205,39 +210,39 @@
       "facts": [
         {
           "kind": "eligibility",
-          "value": "The trial is available to new accounts; open-source and startup discounts are advertised, but public pages do not define durable eligibility or approval terms.",
+          "value": "The pricing page offers a free trial but publishes no trial length or limits, and it no longer advertises open-source or startup discounts; durable eligibility terms are not published.",
           "url": "https://codeant.ai/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
           "value": "Create an account and connect a supported SCM, IDE, CLI or CI workflow; enterprise on-premise or VPC deployment requires sales contact and a custom agreement.",
           "url": "https://docs.codeant.ai/",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
-          "value": "The 14-day trial includes 100 PR reviews and premium features; paid plans add unlimited reviews or separately scoped security, quality and pentest capabilities.",
+          "value": "AI Code Review gives line-by-line pull-request reviews and summaries on GitHub, GitLab, Bitbucket and Azure DevOps; Code Quality and Code Security add quality gates, coverage, SAST, SCA, secrets and IaC checks as separate paid modules.",
           "url": "https://codeant.ai/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "Agentic CLI review reads diffs, full files and repository context, can search related files, and needs credentials and permissions appropriate to the selected integration.",
           "url": "https://docs.codeant.ai/cli/review",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
-          "value": "Premium AI code review is advertised at US$24 per user monthly; enterprise terms, on-premise controls, pentest unlocks and other product pricing are separate.",
+          "value": "AI Code Review, Code Quality and Code Security are each US$24 per developer a month billed annually (review plus security $40); Cloud Security is $299 per cloud account a month, pentests are one-time fees and Enterprise is a custom annual contract.",
           "url": "https://codeant.ai/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "region",
           "value": "No exhaustive public country matrix is published; hosted service, SCM, model-provider, payment and export availability can still constrain use.",
           "url": "https://www.codeant.ai/terms-and-conditions",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         }
       ],
       "track": "hosted-review-agents"
@@ -252,14 +257,14 @@
       "added": "2026-07-31",
       "costEvidence": {
         "url": "https://www.cubic.dev/pricing-plans",
-        "checked": "2026-08-12"
+        "checked": "2026-11-28"
       },
       "links": {
         "documentation": "https://docs.cubic.dev/ai-review/introduction",
         "pricing": "https://www.cubic.dev/pricing-plans",
         "privacy": "https://www.cubic.dev/privacy"
       },
-      "linksChecked": "2026-11-11",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-assisted-coding",
         "software-engineering-practice"
@@ -277,25 +282,25 @@
           "kind": "eligibility",
           "value": "Starter provides 20 AI reviews monthly across a GitHub organization; public repositories are automatically free without a separate application.",
           "url": "https://www.cubic.dev/pricing-plans",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
           "value": "Sign in with GitHub, install the Cubic application and choose repositories. The attached academic sign-in shell publishes no separate program terms and is not catalogued as a benefit.",
           "url": "https://docs.cubic.dev/ai-review/introduction",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
           "value": "Cubic reviews pull requests, supplies custom agents, repository context, wikis and analytics; paid plans increase reviewed-line and scan capacity.",
           "url": "https://www.cubic.dev/pricing-plans",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
-          "value": "Cubic says code is processed in isolated short-lived sandboxes, deleted after review and not used for model training; generated findings remain advisory.",
+          "value": "Cubic says each review runs in a new isolated container, data is encrypted in transit and at rest, and its AI providers may not train on customer code; generated findings remain advisory.",
           "url": "https://docs.cubic.dev/account/privacy-security",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         }
       ],
       "track": "hosted-review-agents"
@@ -310,7 +315,7 @@
       "added": "2026-07-28",
       "costEvidence": {
         "url": "https://www.greptile.com/pricing",
-        "checked": "2026-08-10"
+        "checked": "2026-11-28"
       },
       "openness": "proprietary",
       "modelOpenness": "proprietary",
@@ -338,45 +343,45 @@
       "facts": [
         {
           "kind": "eligibility",
-          "value": "Starter is for one active developer. Separate free access for qualified noncommercial MIT or Apache open-source projects and a startup discount require review.",
+          "value": "Starter is for one active developer. Qualified non-commercial projects with an OSI-approved licence can get Greptile free, and pre-Series A startups with 20 or fewer employees and under $2M revenue in the past 12 months can apply for 500 free credits a month for 6 months.",
           "url": "https://www.greptile.com/pricing",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
           "value": "Create an account and authorize the GitHub or GitLab integration for selected repositories; enterprise self-hosting is sales-gated.",
           "url": "https://www.greptile.com/docs/introduction",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
-          "value": "Starter lists unlimited repositories and 50 credits monthly; a standard review costs one credit and a TREX review costs three.",
+          "value": "Starter is free for one developer with 50 credits a month and unlimited repositories. A Base review costs 1 credit, a Plus review 3, an Apex review 10 and a TREX run 3. Pro charges $1 per credit with no seat fees and a 14-day free trial.",
           "url": "https://www.greptile.com/pricing",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
-          "value": "Hosted review needs repository access and internet connectivity. Self-hosting requires customer Postgres, Redis, LLM access and operating infrastructure.",
+          "value": "Hosted review needs repository access and internet connectivity. Self-hosting needs your own compute for Docker Compose or Kubernetes, a PostgreSQL database with pgvector and an LLM provider; a Redis cache is recommended.",
           "url": "https://www.greptile.com/docs/security/selfhost",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
           "value": "Cloud source and embeddings are stored encrypted until access is revoked; deidentified data may improve models unless opted out, while hard deletion and backup deletion have different windows.",
           "url": "https://www.greptile.com/security",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "deadline",
-          "value": "Starter is standing. TREX remains beta; separate open-source and startup discounts can be changed or withdrawn and publish no guaranteed renewal.",
+          "value": "Starter is a standing free plan with no deadline. The changelog announced on October 16, 2026 that TREX is generally available, although the site menu still labels TREX as Beta.",
           "url": "https://www.greptile.com/changelog",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         },
         {
           "kind": "region",
           "value": "Greptile cloud data is US-hosted with cross-border processing described in its privacy notice; self-host location and provider terms are customer-controlled.",
           "url": "https://www.greptile.com/security/privacy",
-          "checked": "2026-08-10"
+          "checked": "2026-11-28"
         }
       ],
       "track": "hosted-review-agents"
@@ -391,14 +396,14 @@
       "added": "2026-07-28",
       "costEvidence": {
         "url": "https://www.sourcery.ai/pricing",
-        "checked": "2026-08-12"
+        "checked": "2026-11-28"
       },
       "links": {
         "documentation": "https://docs.sourcery.ai/",
         "pricing": "https://www.sourcery.ai/pricing",
         "privacy": "https://www.sourcery.ai/privacy"
       },
-      "linksChecked": "2026-08-12",
+      "linksChecked": "2026-11-28",
       "topics": [
         "ai-assisted-coding",
         "software-engineering-practice"
@@ -413,21 +418,21 @@
       "facts": [
         {
           "kind": "benefit",
-          "value": "Public open-source repositories receive free Pro review features with limited scheduled security scans.",
+          "value": "Public repositories on GitHub or GitLab get free code review forever: AI reviews, PR summaries, one-click fixes, custom review rules and security checks on every pull request.",
           "url": "https://www.sourcery.ai/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "Users create an account and connect GitHub, GitLab or an IDE integration.",
           "url": "https://docs.sourcery.ai/Getting-Started/Setting-Up-Your-Account/",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
-          "value": "Private-repository review becomes paid after the trial and routes code through Sourcery and third-party LLM providers.",
+          "value": "Private repositories need Pro at $12 per developer a month billed annually ($15 monthly) or Team at $24 ($30) after a 14-day Team trial with no card; reviews send code context through Sourcery to third-party LLM providers.",
           "url": "https://www.sourcery.ai/pricing",
-          "checked": "2026-08-12"
+          "checked": "2026-11-28"
         }
       ],
       "track": "hosted-review-agents"
@@ -442,7 +447,7 @@
       "added": "2026-08-16",
       "costEvidence": {
         "url": "https://kodus.io/pricing",
-        "checked": "2026-08-16"
+        "checked": "2026-11-28"
       },
       "lifecycle": "open",
       "openness": "open-source",
@@ -463,33 +468,33 @@
       "facts": [
         {
           "kind": "eligibility",
-          "value": "The Community plan is listed as free, self-hosted or hosted by Kodus, with unlimited pull requests using your own API key, up to 10 Kody Rules, 3 active plugins and Discord support.",
+          "value": "The free Community plan runs self-hosted or hosted by Kodus, with unlimited pull requests and users on your own API key, up to 10 Kody Rules and 3 active plugins. Teams costs $10 per developer a month ($8 billed annually) plus tokens, after a 14-day trial.",
           "url": "https://kodus.io/pricing",
-          "checked": "2026-08-16"
+          "checked": "2026-11-28"
         },
         {
           "kind": "application",
           "value": "Self-host with Docker Compose or Helm following the docs, or sign up for the hosted plan, then connect a GitHub, GitLab, Bitbucket or Azure Repos repository and supply a model key.",
           "url": "https://docs.kodus.io/",
-          "checked": "2026-08-16"
+          "checked": "2026-11-28"
         },
         {
           "kind": "benefit",
-          "value": "The Kody agent reviews pull requests, flags security risks and posts concrete fixes inline, and works with Claude, GPT, Gemini, Llama or any OpenAI-compatible endpoint at the provider's own list price.",
+          "value": "Kody reviews every pull request with no hourly cap on your own key, maps callers, callees and tests across linked repositories, applies rules written in plain language, and works with any OpenAI-compatible provider at its list price.",
           "url": "https://kodus.io/",
-          "checked": "2026-08-16"
+          "checked": "2026-11-28"
         },
         {
           "kind": "prerequisite",
           "value": "Users supply repository admin rights to install the integration, an LLM provider key and its token spend, and their own infrastructure if self-hosting with Docker Compose or Helm.",
           "url": "https://kodus.io/",
-          "checked": "2026-08-16"
+          "checked": "2026-11-28"
         },
         {
           "kind": "commitment",
-          "value": "Files marked enterprise edition, meaning .ee. in the filename or ee/ in the path, sit under a separate commercial licence rather than AGPL-3.0. The Teams plan is $10 per developer per month plus token costs after a 14-day trial.",
+          "value": "Files with .ee. in the name or inside an ee/ directory fall under the Kodus Enterprise Code License, not AGPL-3.0. It lets self-hosted Community users run that code unmodified for Community features, but not modify it or use Enterprise-only features.",
           "url": "https://github.com/kodustech/kodus-ai/blob/main/license.md",
-          "checked": "2026-08-16"
+          "checked": "2026-11-28"
         }
       ],
       "track": "hosted-review-agents"
@@ -748,6 +753,196 @@
         }
       ],
       "track": "hosted-review-agents"
+    },
+    {
+      "kind": "map-only",
+      "id": "claude-ship",
+      "name": "Claude Ship (Anthropic)",
+      "homepage": "https://claude.com/product/claude-ship",
+      "summary": "Anthropic's GitHub pull-request agents for Claude Team and Enterprise: Code Review finds issues, PR Steward fixes checks, Approvals applies your policy.",
+      "cost": "paid",
+      "added": "2026-11-28",
+      "costEvidence": {
+        "url": "https://code.claude.com/docs/en/claude-ship",
+        "checked": "2026-11-28"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hosted",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "documentation": "https://code.claude.com/docs/en/claude-ship",
+        "pricing": "https://claude.com/pricing"
+      },
+      "linksChecked": "2026-11-28",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "Only organizations on Claude Team or Enterprise plans with GitHub repositories; not available with Zero Data Retention, the HIPAA configuration or customer-managed keys. One developer can instead run /code-review in Claude Code on any plan.",
+          "url": "https://code.claude.com/docs/en/claude-ship",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "benefit",
+          "value": "Code Review comments on logic errors, security vulnerabilities and broken edge cases; PR Steward works on review feedback and failing checks; Claude Approvals checks pull requests against an approval policy the team writes.",
+          "url": "https://code.claude.com/docs/en/claude-ship",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "commitment",
+          "value": "Each agent is billed on tokens through the organization's usage credits, separately from the plan's included usage. Code Review is generally available; PR Steward and Claude Approvals are in public beta.",
+          "url": "https://code.claude.com/docs/en/claude-ship",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "application",
+          "value": "An Owner installs the Claude GitHub App and turns the agents on per repository, choosing a review level and spend limit. Developers run /ship in Claude Code to push a change, open the pull request and get it reviewed.",
+          "url": "https://claude.com/resources/articles/introducing-claude-ship",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Reviews run in a managed environment on Anthropic's infrastructure, not in self-hosted environments. A review by itself does not approve or block a pull request; that depends on the repository's Approvals policy.",
+          "url": "https://code.claude.com/docs/en/code-review",
+          "checked": "2026-11-28"
+        }
+      ],
+      "sharesDomainWith": [
+        "/docs/tools/terminal-agents/claude-code",
+        "map-only:anthropic-claude-for-nonprofits",
+        "map-only:anthropic-claude-for-open-source",
+        "map-only:anthropic-claude-for-startups",
+        "map-only:anthropic-claude-for-teachers",
+        "map-only:anthropic-claude-team-research-labs",
+        "map-only:claude-campus-program",
+        "map-only:claude-community-ambassadors"
+      ],
+      "track": "hosted-review-agents",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "codacy",
+      "name": "Codacy",
+      "homepage": "https://www.codacy.com/",
+      "summary": "Code quality and security platform with AI pull-request review and merge gates, free for open-source projects, plus a free local IDE and CLI scanner.",
+      "cost": "freemium",
+      "added": "2026-11-28",
+      "costEvidence": {
+        "url": "https://www.codacy.com/pricing",
+        "checked": "2026-11-28"
+      },
+      "lifecycle": "open",
+      "openness": "proprietary",
+      "deployment": "hybrid",
+      "inferenceLocation": "vendor-cloud",
+      "links": {
+        "pricing": "https://www.codacy.com/pricing",
+        "documentation": "https://docs.codacy.com/"
+      },
+      "linksChecked": "2026-11-28",
+      "topics": [
+        "software-engineering-practice",
+        "ai-safety-security"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "eligibility",
+          "value": "The Team plan is free forever for open-source projects; for other repositories it starts at $18 per developer a month billed yearly, or $21 monthly, for teams of up to 30.",
+          "url": "https://www.codacy.com/pricing",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "benefit",
+          "value": "The Team plan adds GitHub, Bitbucket and GitLab integration, cloud-hosted quality and security scans, coverage reports, and an AI reviewer with merge gates on pull requests, with coding standards across 49 languages.",
+          "url": "https://www.codacy.com/pricing",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "application",
+          "value": "The free Developer plan gives IDE plugins for VS Code, JetBrains and Cursor, a CLI and agent skills that run quality, SAST, dependency and secret scans locally and hand findings back to a coding agent to fix.",
+          "url": "https://www.codacy.com/pricing",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "The cloud platform signs you up through a GitHub, GitLab or Bitbucket account and asks for access to that Git provider during authorization.",
+          "url": "https://docs.codacy.com/getting-started/codacy-quickstart/",
+          "checked": "2026-11-28"
+        }
+      ],
+      "track": "hosted-review-agents",
+      "madeBy": "product-company"
+    },
+    {
+      "kind": "map-only",
+      "id": "open-code-review-alibaba",
+      "name": "Open Code Review (Alibaba)",
+      "homepage": "https://open-codereview.ai/",
+      "summary": "Apache-2.0 review CLI from Alibaba that sends Git changes to a model you configure and returns line-level comments, locally, in CI or in a coding agent.",
+      "cost": "free",
+      "added": "2026-11-28",
+      "costEvidence": {
+        "url": "https://github.com/alibaba/open-code-review",
+        "checked": "2026-11-28"
+      },
+      "costNote": "The tool is free. You pay for the model endpoint you configure; delegation mode uses your coding agent's own plan, limits and costs instead.",
+      "lifecycle": "open",
+      "openness": "open-source",
+      "license": "Apache-2.0",
+      "deployment": "local",
+      "inferenceLocation": "your-choice",
+      "links": {
+        "repository": "https://github.com/alibaba/open-code-review",
+        "documentation": "https://open-codereview.ai/docs",
+        "changelog": "https://github.com/alibaba/open-code-review/releases"
+      },
+      "linksChecked": "2026-11-28",
+      "topics": [
+        "software-engineering-practice",
+        "ai-assisted-coding"
+      ],
+      "skills": [
+        "ai-assisted-code-review"
+      ],
+      "facts": [
+        {
+          "kind": "benefit",
+          "value": "Reviews workspace changes, a branch, a commit range or whole files (ocr scan). Its agent can read full files and search the codebase, and built-in rules cover issues such as null pointers, thread safety, XSS and SQL injection.",
+          "url": "https://github.com/alibaba/open-code-review",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "application",
+          "value": "Install with npm install -g @alibaba-group/open-code-review, set a provider and model with ocr config, then run ocr review. Skills install with npx skills add alibaba/open-code-review; the docs cover GitHub Actions, GitLab CI, GitFlic CI and Gerrit.",
+          "url": "https://github.com/alibaba/open-code-review",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Runs on Windows, macOS or Linux and needs Git 2.41 or newer plus a model endpoint. Delegation mode skips that endpoint by letting your coding agent do the analysis, but not the agent's own sign-in, usage limits or costs.",
+          "url": "https://github.com/alibaba/open-code-review",
+          "checked": "2026-11-28"
+        },
+        {
+          "kind": "commitment",
+          "value": "Changed files are sent to the model provider you configure, so that provider's data terms apply. The benchmark comparing it with Claude Code is the project's own.",
+          "url": "https://github.com/alibaba/open-code-review",
+          "checked": "2026-11-28"
+        }
+      ],
+      "track": "hosted-review-agents",
+      "madeBy": "product-company"
     }
   ],
   "overview": [

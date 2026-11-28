@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-chatprd",
+  "title": "ChatPRD: optional profile setup, Replit export rolling out, 18+ terms; free plan unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read every page the row cites today. Pricing still says \"Start free, no card needed\": Free is $0 with 3 chats of limited length, Pro is $15/month billed $179 a year (the billing doc lists $19 monthly) and Teams $29 per seat billed $349 a year, and Pro and Teams trials need a card, so freemium holds. Three facts changed. The sign-up guide (updated 12 October 2026) now has new users pick a personal or team workspace, and role and company details are optional. The Replit page no longer names a required ChatPRD plan; it says Open in Replit is rolling out gradually and still needs a free or paid Replit account. The self-serve terms (updated 9 November 2026) require users to be at least 18 or the age of majority, which the row did not say, so it gets a prerequisite fact. The v0 availability and token rules, the billing renewal, cancellation, trial-charge and refund rules, the integrations and MCP benefit, and the English home page still match. The four links (docs, pricing, security and privacy, terms) all answered.",
+  "tasks": ["stale-evidence:chatprd"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "chatprd",
+      "kind": "eligibility",
+      "expect": "Account signup is free by email or Google; SSO is limited to Enterprise plans. Profile setup asks for name and role, with optional company details, before the learner starts chats, documents, templates or integrations.",
+      "value": "Signing up is free with an email address or a Google account; Enterprise plans can also use SSO. Setup asks you to pick a personal or team workspace, and role and company details are optional and can be changed later.",
+      "evidence": {
+        "url": "https://www.chatprd.ai/docs/how-to-sign-up",
+        "checked": "2026-11-28",
+        "quote": "Sign up with your email address or your Google account."
+      },
+      "reason": "The sign-up guide now leads with a workspace choice and marks the personal details step optional (\"You can change all of this later in Settings > Profile\")."
+    },
+    {
+      "op": "fact",
+      "id": "chatprd",
+      "kind": "commitment",
+      "expect": "Open in Replit requires an active ChatPRD Pro, Team or Enterprise plan plus a separate free or paid Replit account. It sends generated code or specifications to Replit for development and testing.",
+      "value": "Open in Replit sends generated code or specifications to Replit for development and testing, and needs a separate free or paid Replit account. ChatPRD says it is rolling out gradually and may not yet be on for a workspace.",
+      "evidence": {
+        "url": "https://www.chatprd.ai/docs/replit-integration",
+        "checked": "2026-11-28",
+        "quote": "Open in Replit is rolling out gradually."
+      },
+      "reason": "The Replit page's requirements now list the gradual rollout and a Replit account, and no longer name a required ChatPRD plan."
+    },
+    {
+      "op": "fact",
+      "id": "chatprd",
+      "kind": "prerequisite",
+      "expect": null,
+      "value": "ChatPRD's self-serve terms require users to be at least 18 years old, or the age of majority in their jurisdiction.",
+      "evidence": {
+        "url": "https://app.chatprd.ai/terms-of-service",
+        "checked": "2026-11-28",
+        "quote": "You must be at least 18 years old (or the age of majority in your jurisdiction) to use the Service."
+      },
+      "reason": "An age requirement decides whether a student can use the service; the row did not record it."
+    },
+    {
+      "op": "verify",
+      "id": "chatprd",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.chatprd.ai/pricing",
+        "https://www.chatprd.ai/product/features/integrations",
+        "https://www.chatprd.ai/docs/v0-integration",
+        "https://www.chatprd.ai/docs/managing-billing-and-subscriptions",
+        "https://www.chatprd.ai/",
+        "https://www.chatprd.ai/docs",
+        "https://www.chatprd.ai/docs/security-and-privacy",
+        "https://app.chatprd.ai/terms-of-service"
+      ],
+      "quotes": [
+        {"url": "https://www.chatprd.ai/pricing", "quote": "Start free, no card needed."},
+        {"url": "https://www.chatprd.ai/product/features/integrations", "quote": "One hosted MCP server connects Claude Code, Codex, Cursor, ChatGPT, Claude, VS Code, and Windsurf."},
+        {"url": "https://www.chatprd.ai/docs/v0-integration", "quote": "The Open in v0 feature works without connecting your V0 API token."},
+        {"url": "https://www.chatprd.ai/docs/managing-billing-and-subscriptions", "quote": "ChatPRD subscriptions are generally non-refundable."},
+        {"url": "https://www.chatprd.ai/", "quote": "Turn an idea into a spec your team can ship."},
+        {"url": "https://www.chatprd.ai/docs", "quote": "Set up ChatPRD, build reusable templates, work with the chat, and connect your tools and agents."},
+        {"url": "https://www.chatprd.ai/docs/security-and-privacy", "quote": "You own the inputs and outputs generated by ChatPRD."},
+        {"url": "https://app.chatprd.ai/terms-of-service", "quote": "You must be at least 18 years old (or the age of majority in your jurisdiction) to use the Service."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-learn-claude-code",
+  "title": "Learn Claude Code: re-verified; the hosted web app shows an older twenty-session numbering, not the twelve-lesson track",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read on 2026-11-28 every page the hub page's front matter cites (the shareAI-lab/learn-claude-code repository and its MIT LICENSE), plus the repository's CONTRIBUTING.md, .env.example, the s03 and s14 lesson READMEs and the hosted web app the repository names as its homepage (learn.shareai.run). The course a reader acts on is unchanged: the root folders are still s01_agent_loop through s17_goal_loop (the README: \"The root-level `s01_*` ... `s17_*` folders are the canonical version.\"), the licence is MIT, the quick start still installs requirements.txt and asks for ANTHROPIC_API_KEY plus MODEL_ID in .env, and the repository was last pushed on 2026-11-15. One clause of the access sentence is wrong today: it says the docs, agents and web paths keep the older twelve-lesson track. The README says only `docs/` and `agents/` do (\"These preserve the older 12-lesson version for existing readers and old links during migration.\") and that `web/` is \"generated from the root-level course\"; the hosted web app at learn.shareai.run still serves an older deployment that lists \"20 progressive sessions\" (s01 to s20, with s12 Task System and s20 Comprehensive Agent Turn), a third numbering that matches neither track. The update corrects that clause. The page prose is edited by hand in the same change: the transition-track paragraph (same correction), the dated sentence 'as the repository listed it on 2026-09-24' (re-dated: the seventeen-lesson list still matches the README's chapter table), and the scope-notes sentence, which named notes on event-bus behavior, session lifecycle and MCP OAuth, resources and polling that no longer appear in any Markdown file of the repository; it now cites CONTRIBUTING.md (\"The simplifications are intentional, so the lesson stays legible.\") and s14 (\"This chapter does not implement a real MCP transport.\"). last_checked moves with verify.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "learn-claude-code",
+      "set": {
+        "access": "Read or clone the canonical root-level s01-s17 curriculum with no course account or card. Running examples requires Python dependencies plus a learner-supplied Anthropic API key and model budget; no subscription, API quota, hosted notebook, or compute is included. The docs and agents folders keep an older twelve-lesson transition track, and the hosted web app still shows an older twenty-session numbering; do not mix either numbering with the current course."
+      },
+      "expect": {
+        "access": "Read or clone the canonical root-level s01-s17 curriculum with no course account or card. Running examples requires Python dependencies plus a learner-supplied Anthropic API key and model budget; no subscription, API quota, hosted notebook, or compute is included. The docs, agents, and web paths retain an older twelve-lesson transition track whose numbering should not be mixed with the current course."
+      },
+      "evidence": {
+        "url": "https://learn.shareai.run/en/",
+        "checked": "2026-11-28",
+        "quote": "20 progressive sessions, from a simple loop to a complete multi-agent harness"
+      },
+      "reason": "The access sentence said the web path keeps the twelve-lesson track. The repository's web/ folder is generated from the root-level course, and the hosted web app shows a third, twenty-session numbering; the README still says the older 12-lesson version lives in docs/ and agents/."
+    },
+    {
+      "op": "verify",
+      "id": "learn-claude-code",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/shareAI-lab/learn-claude-code",
+        "https://github.com/shareAI-lab/learn-claude-code/blob/main/LICENSE"
+      ],
+      "quotes": [
+        {
+          "url": "https://github.com/shareAI-lab/learn-claude-code",
+          "quote": "These preserve the older 12-lesson version for existing readers and old links during migration."
+        },
+        {
+          "url": "https://github.com/shareAI-lab/learn-claude-code/blob/main/LICENSE",
+          "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy"
+        }
+      ]
+    }
+  ]
+}

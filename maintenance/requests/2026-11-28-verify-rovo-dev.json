@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-rovo-dev",
+  "title": "Rovo Dev: standalone end-of-life notice, 3 December Code Reviewer change and $20 plan unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read every page the row cites today. Pricing still shows the end-of-life banner and Standard at $20 per developer a month with 2,000 Rovo Dev credits and $0.01 per extra credit, with a free trial (cost stays paid). The licensing FAQ still says the standalone product will reach end of life with at least 60 days' notice and a final date still to be confirmed, that Code Reviewer moves to Rovo Credits in eligible Jira/TWC subscriptions on 3 December 2026 (not the end-of-life date), that the CLI moves to the Atlassian Rovo CLI and standalone IDE features will be retired, with dates TBA. The product page still lists the CLI, Bitbucket Cloud, GitHub and VS Code routes. The Rovo data page still says third-party LLM providers do not retain or train on inputs and outputs (it now also names open Gemma, GPT-oss, Llama and Nemotron models alongside OpenAI, Anthropic and Google). The cloud terms URL now redirects to the Atlassian Customer Agreement, which still carries the export and sanctions terms. The docs and community links answered.",
+  "tasks": ["stale-evidence:rovo-dev"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "rovo-dev",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.atlassian.com/software/rovo-dev/pricing",
+        "https://www.atlassian.com/licensing/rovo-dev",
+        "https://www.atlassian.com/software/rovo-dev",
+        "https://wac-cdn.atlassian.com/software/rovo/guides/admin-guide/rovo-data-usage-privacy",
+        "https://www.atlassian.com/legal/cloud-terms-of-service",
+        "https://support.atlassian.com/rovo/docs/work-with-rovo-dev-agents/",
+        "https://community.atlassian.com/learning"
+      ],
+      "quotes": [
+        {"url": "https://www.atlassian.com/software/rovo-dev/pricing", "quote": "If a user needs more Rovo Dev credits, we will charge $0.01 per credit, per month."},
+        {"url": "https://www.atlassian.com/licensing/rovo-dev", "quote": "We’re providing at least 60 days’ notice and will confirm the final end-of-life date before any action is required."},
+        {"url": "https://www.atlassian.com/software/rovo-dev", "quote": "Rovo Dev is reaching end of life as a standalone product, while its capabilities are moving into eligible Jira subscriptions as part of our continued investment in Rovo and our focus on delivering AI where teams already work."},
+        {"url": "https://wac-cdn.atlassian.com/software/rovo/guides/admin-guide/rovo-data-usage-privacy", "quote": "The third-party LLM providers Atlassian uses do not retain your inputs and outputs, or use them to improve their services."},
+        {"url": "https://www.atlassian.com/legal/cloud-terms-of-service", "quote": "Customer must comply with all applicable export and import Laws in its access to, use of, and download of the Products or any content or records entered into the Products."},
+        {"url": "https://support.atlassian.com/rovo/docs/work-with-rovo-dev-agents/", "quote": "Rovo Dev is a powerful AI agent for developers, designed to accelerate your development work from idea to deployment."},
+        {"url": "https://community.atlassian.com/learning", "quote": "Explore our calendar of online classes taught by authorized instructors."}
+      ]
+    }
+  ]
+}

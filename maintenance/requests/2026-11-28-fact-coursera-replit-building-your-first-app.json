@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-coursera-replit-building-your-first-app",
+  "title": "Building Your First App with Replit: following along needs Replit's trial or a paid plan",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Read on 2026-11-28. The prerequisite fact quoted Replit's Starter plan docs: \"Using Plan Mode requires Core\". That sentence is no longer on the page, which now opens with \"As of November 2026, the Starter plan is no longer available to new builders. If you’re eligible, you can try Replit with a 3-day free trial of Replit Core after signup.\" Replit's pricing help adds \"A payment method is required to start the trial.\" The course page still says \"In the hands-on activity, you’ll build your own application directly in Replit, test features, make improvements, and publish a working result.\" and lists \"Use Plan Mode to review and approve AI-generated build plans\" under what you will learn. So a new learner cannot follow along on a free Replit plan: they need the trial, which asks for a payment method, or a paid plan. The fact now says that and cites Replit's pricing help. The row's Coursera facts (modules, length, Certificate experience, financial aid) still match the course page and are not changed.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "coursera-replit-building-your-first-app",
+      "kind": "prerequisite",
+      "expect": "The course builds with Plan Mode, and Replit's Starter plan docs state \"Using Plan Mode requires Core\", so following every step needs a paid Replit plan.",
+      "value": "The hands-on activities build and publish an app in Replit. Replit's free Starter plan closed to new builders in November 2026: eligible new builders get a 3-day Core trial that needs a payment method, so following along needs that trial or a paid plan.",
+      "evidence": {
+        "url": "https://docs.replit.com/help/pricing-and-plans",
+        "checked": "2026-11-28",
+        "quote": "Starter is no longer available to new builders as of November 2026 … If you’re eligible, new builders can try Replit with a 3-day free trial of Core … A payment method is required to start the trial."
+      },
+      "reason": "The quoted Plan Mode rule is gone from Replit's Starter plan docs, and the free plan the fact assumed is closed to new builders."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-vk-cloud-welcome-bonus",
+  "title": "VK Cloud Welcome Bonus: re-verified on its bonus terms, ML page and price list",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the three VK Cloud Kazakhstan pages the row cites on 2026-11-28. The bonus terms still give 24 000 тенге after registering, confirming email and phone and linking a bank card (\"Без этого бонусы не начислятся\"); the bonus is available after full account verification, is issued once to an individual, entrepreneur or organization, lasts 60 days after which unused bonuses are revoked, and pays for all VK Cloud services except licences, Marketplace products and CDN; the company may refuse it for illegitimate use. No eligibility-country list is published. The Cloud ML Platform page and the price list still answer.",
+  "tasks": ["stale-evidence:vk-cloud-welcome-bonus"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "vk-cloud-welcome-bonus",
+      "checked": "2026-11-28",
+      "urls": ["https://vkcloud.kz/bonus/", "https://vkcloud.kz/machine-learning/", "https://vkcloud.kz/pricelist/"],
+      "quotes": [
+        {"url": "https://vkcloud.kz/bonus/", "quote": "Бонус выдается на 60 дней. По истечении этого периода неизрасходованные бонусы будут отозваны"},
+        {"url": "https://vkcloud.kz/machine-learning/", "quote": "Платформа для полного цикла ML‑разработки и совместной работы Data‑команд."},
+        {"url": "https://vkcloud.kz/pricelist/", "quote": "Облачная платформа для цифровизации бизнеса в Республике Казахстан"}
+      ]
+    }
+  ]
+}

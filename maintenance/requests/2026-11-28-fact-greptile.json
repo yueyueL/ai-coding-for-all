@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-greptile",
+  "title": "Greptile: review tiers and Pro price, wider open-source offer, TREX now generally available",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The pricing page, re-read today, still says \"Starter is free for one developer and includes 50 credits per month\" with unlimited repositories, so the freemium cost holds. Changed on that page: reviews now come in tiers (Base 1 credit, Plus 3, Apex 10, TREX run 3), Pro is $1 per credit with no seat fees and a 14-day free trial, the free open-source offer now covers qualified non-commercial projects with any OSI-approved licence (not only MIT or Apache), and the startup discount gives pre-Series A startups with 20 or fewer employees and under $2M revenue 500 free credits a month for 6 months. The changelog entry of October 16, 2026 says \"TREX is generally available\", although the site menu still labels TREX as Beta; the deadline fact says both. The self-hosting page lists PostgreSQL (with pgvector) as required and Redis only as recommended, so the prerequisite fact no longer says Redis is required. The docs introduction, security page and privacy notice still match the application, commitment and region facts.",
+  "tasks": ["stale-evidence:greptile"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "greptile",
+      "kind": "eligibility",
+      "expect": "Starter is for one active developer. Separate free access for qualified noncommercial MIT or Apache open-source projects and a startup discount require review.",
+      "value": "Starter is for one active developer. Qualified non-commercial projects with an OSI-approved licence can get Greptile free, and pre-Series A startups with 20 or fewer employees and under $2M revenue in the past 12 months can apply for 500 free credits a month for 6 months.",
+      "evidence": {
+        "url": "https://www.greptile.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "Greptile is free for qualified non-commercial projects with an OSI-approved license."
+      },
+      "reason": "The open-source offer now names any OSI-approved licence, and the startup discount's terms are published."
+    },
+    {
+      "op": "fact",
+      "id": "greptile",
+      "kind": "benefit",
+      "expect": "Starter lists unlimited repositories and 50 credits monthly; a standard review costs one credit and a TREX review costs three.",
+      "value": "Starter is free for one developer with 50 credits a month and unlimited repositories. A Base review costs 1 credit, a Plus review 3, an Apex review 10 and a TREX run 3. Pro charges $1 per credit with no seat fees and a 14-day free trial.",
+      "evidence": {
+        "url": "https://www.greptile.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "Starter is free for one developer and includes 50 credits per month."
+      },
+      "reason": "The pricing FAQ now lists Base, Plus and Apex review tiers and the Pro price per credit."
+    },
+    {
+      "op": "fact",
+      "id": "greptile",
+      "kind": "deadline",
+      "expect": "Starter is standing. TREX remains beta; separate open-source and startup discounts can be changed or withdrawn and publish no guaranteed renewal.",
+      "value": "Starter is a standing free plan with no deadline. The changelog announced on October 16, 2026 that TREX is generally available, although the site menu still labels TREX as Beta.",
+      "evidence": {
+        "url": "https://www.greptile.com/changelog",
+        "checked": "2026-11-28",
+        "quote": "TREX is generally available"
+      },
+      "reason": "The changelog announces TREX general availability; the site menu still says Beta, so both are stated."
+    },
+    {
+      "op": "fact",
+      "id": "greptile",
+      "kind": "prerequisite",
+      "expect": "Hosted review needs repository access and internet connectivity. Self-hosting requires customer Postgres, Redis, LLM access and operating infrastructure.",
+      "value": "Hosted review needs repository access and internet connectivity. Self-hosting needs your own compute for Docker Compose or Kubernetes, a PostgreSQL database with pgvector and an LLM provider; a Redis cache is recommended.",
+      "evidence": {
+        "url": "https://www.greptile.com/docs/security/selfhost",
+        "checked": "2026-11-28",
+        "quote": "PostgreSQL database required"
+      },
+      "reason": "The self-hosting page requires PostgreSQL but only recommends Redis."
+    },
+    {
+      "op": "verify",
+      "id": "greptile",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.greptile.com/pricing",
+        "https://www.greptile.com/docs/introduction",
+        "https://www.greptile.com/security",
+        "https://www.greptile.com/security/privacy"
+      ],
+      "quotes": [
+        {"url": "https://www.greptile.com/pricing", "quote": "Starter is free for one developer and includes 50 credits per month."},
+        {"url": "https://www.greptile.com/docs/introduction", "quote": "Connect your code provider and enable repositories."},
+        {"url": "https://www.greptile.com/security", "quote": "Greptile stores customer code on an encrypted filesystem on our servers."},
+        {"url": "https://www.greptile.com/security/privacy", "quote": "If you are visiting our Site from outside of the United States, please note that our Site is hosted in the United States."}
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import {gzipSync} from 'node:zlib';
 import {isDeepStrictEqual} from 'node:util';
 import {auditSearchBodyProvenance} from './lib/search-body-provenance.mjs';
 import {searchTransferAdvisory} from './lib/search-transfer-advisory.mjs';
+import {wholeDocumentRestyleSelectors} from './lib/whole-document-restyle.mjs';
 
 const require = createRequire(import.meta.url);
 const lunr = require('lunr');
@@ -593,6 +594,89 @@ const HEAVY_ROUTE_CHUNKS = new Map([
         );
       }
     }
+  }
+}
+
+// No regular expression literal with a lookbehind may reach the browser.
+//
+// Safari before 16.4 (iOS 16.3 and earlier) cannot compile `(?<=…)` or
+// `(?<!…)`, so a chunk holding one as a literal fails to parse as a whole and
+// its pages never hydrate. plugins/lib/day-words.js stated the rule, and on
+// 2026-11-28 twelve route chunks still broke it (plugins/lib/access-countries.js
+// and the Landscape's face names), because nothing read the shipped bytes.
+// This parses each chunk with acorn (Docusaurus's own parser dependency, as
+// lunr above is search's) and looks only at regex tokens: a lookbehind inside
+// a string, such as a library's guarded `new RegExp('(?<=a)')` feature test,
+// cannot break the parse and is not counted.
+{
+  const acorn = require('acorn');
+  const hasLookbehind = (pattern) => {
+    let inClass = false;
+    for (let i = 0; i < pattern.length; i += 1) {
+      const char = pattern[i];
+      if (char === '\\') {
+        i += 1;
+      } else if (inClass) {
+        if (char === ']') inClass = false;
+      } else if (char === '[') {
+        inClass = true;
+      } else if (char === '(' && pattern.startsWith('?<', i + 1) && '=!'.includes(pattern[i + 3] ?? '-')) {
+        return true;
+      }
+    }
+    return false;
+  };
+  const lookbehindLiterals = (source) => {
+    const found = [];
+    const onToken = (token) => {
+      if (token.type === acorn.tokTypes.regexp && hasLookbehind(token.value.pattern)) {
+        found.push(`/${token.value.pattern}/${token.value.flags}`);
+      }
+    };
+    try {
+      acorn.parse(source, {ecmaVersion: 'latest', sourceType: 'script', onToken});
+    } catch {
+      found.length = 0;
+      acorn.parse(source, {ecmaVersion: 'latest', sourceType: 'module', onToken});
+    }
+    return found;
+  };
+  // A check that has never failed proves nothing: each of these must come out
+  // as stated, or the check is blind (or crying wolf).
+  for (const [source, want, why] of [
+    ['x.split(/(?<=[./_])(?=[^\\s./_])/)', 1, 'a lookbehind literal'],
+    ['/(?<!South[ -])Africa/i.test(s)', 1, 'a negative lookbehind literal'],
+    ["try { new RegExp('(?<=a)b') } catch (e) {}", 0, 'a lookbehind in a string'],
+    ['/(?<year>\\d{4})/.exec(s)', 0, 'a named group'],
+    ['/\\(?<=x/.test(s); /[(?<=]/.test(s)', 0, 'an escaped parenthesis, and one in a class'],
+    ['// (?<=a)\n/* /(?<!b)/ */ a = b / c / d', 0, 'comments and division'],
+  ]) {
+    const got = lookbehindLiterals(source).length;
+    if (got !== want) {
+      errors.push(`validate-build self-check: the lookbehind check found ${got} in ${why}, not ${want}`);
+    }
+  }
+  const assetsDir = path.join(buildRoot, 'assets', 'js');
+  if (fs.existsSync(assetsDir)) {
+    const files = fs.readdirSync(assetsDir).filter((file) => file.endsWith('.js')).sort();
+    let holding = 0;
+    for (const file of files) {
+      let found;
+      try {
+        found = lookbehindLiterals(fs.readFileSync(path.join(assetsDir, file), 'utf8'));
+      } catch (error) {
+        errors.push(`build/assets/js/${file}: could not be parsed to look for regex lookbehind (${error.message})`);
+        continue;
+      }
+      if (found.length === 0) continue;
+      holding += 1;
+      errors.push(
+        `build/assets/js/${file} holds a regex lookbehind, ${[...new Set(found)].join(' ')}: Safari before 16.4 ` +
+          'refuses the whole file, so its pages never hydrate there. Rewrite it without one, as ' +
+          'plugins/lib/day-words.js and plugins/lib/access-countries.js do (keep the character before in a group, or mark and split).',
+      );
+    }
+    notes.push(`regex lookbehind: ${holding === 0 ? 'none' : holding} in ${files.length} JavaScript files`);
   }
 }
 
@@ -3644,6 +3728,51 @@ function walkDocFiles(directory) {
         'built css has no local-search keyboard shortcut contrast override (see src/css/custom.css)',
       );
     }
+  }
+}
+
+// No rule may make Chrome restyle the whole document. A subject with no
+// class, id, attribute or tag (`main :focus`, `:focus:not(...)`, `*`) behind
+// a :has() or [data-has-hydrated] on <html> or <body> did: four such rules
+// restyled all ~58,000 elements of /landscape after hydration and at every
+// tile opened after a focus (final review, 2026-11-28). The rules now key on
+// each page's own wrapper class (src/pages/landscape.module.css says how).
+// Read in the BUILT css, which is what Chrome receives, after the minifier
+// has rewritten :not(a, b) and inlined the CSS modules' :global() parts.
+{
+  // Controls, run every time: what must be reported and what must not, so a
+  // reader that stopped seeing selectors cannot pass the build as clean.
+  for (const [selector, reported] of [
+    ['html:has([data-x]) main :focus:not([tabindex="-1"])', true],
+    ['html[data-has-hydrated=true] *', true],
+    ['body:has(.x) :is(.y,:hover)', true],
+    ['body:has([data-pillar-nav]) .theme-doc-sidebar-container [class*=sidebarViewport]', false],
+    ['html:not([data-has-hydrated=true]) .tileWrap:has(.tileDetails[open]) .card', false],
+    ['html[data-theme=dark] :focus', false],
+    ['.main :focus:not([tabindex="-1"])', false],
+    // <html> spelled another way (review, 2026-11-28), and the compare bar's
+    // rule, whose attribute changes only when the bar appears or goes.
+    ['.docs-doc-page:has(.x) :focus', true],
+    ['[data-theme=dark]:has(.x) :focus', true],
+    [':is(html:has(.x)) :focus', true],
+    ['html[data-foot-bar] main :focus:not([data-compare-bar] *)', false],
+  ]) {
+    if (wholeDocumentRestyleSelectors(`@media (max-width:996px){${selector}{color:red}}`).found.length !== (reported ? 1 : 0)) {
+      errors.push(`validate-build self-check: the whole-document restyle check ${reported ? 'missed' : 'reported'} \`${selector}\``);
+    }
+  }
+  const css = builtCssSource();
+  if (css) {
+    const {found, read} = wholeDocumentRestyleSelectors(css);
+    if (read < 1000) {
+      errors.push(`built css: the whole-document restyle check read only ${read} selectors — the stylesheet's format changed under it`);
+    }
+    for (const selector of found) {
+      errors.push(
+        `built css: \`${selector}\` hangs a subject with no class, id, attribute or tag on a :has() or [data-has-hydrated] on <html>/<body>, so Chrome restyles the whole document whenever that state changes — key the rule on the page's own wrapper class (see src/pages/landscape.module.css)`,
+      );
+    }
+    notes.push(`whole-document restyle: ${read} built selectors checked, ${found.length} reported`);
   }
 }
 

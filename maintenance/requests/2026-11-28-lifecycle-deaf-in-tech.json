@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-deaf-in-tech",
+  "title": "Deaf-in-Tech: deafintech.org no longer resolves",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. deafintech.org and www.deafintech.org (the homepage, cost, access and lifecycle sources and every fact source) are NXDOMAIN at 1.1.1.1 and 8.8.8.8, and the domain itself has no name servers. A web search found news coverage and an MIT Solve listing but no new official site. Nothing from the organization says its training ended, so the row stays check, with a note that says what a reader finds today.",
+  "tasks": [
+    "next-round:deaf-in-tech",
+    "stale-evidence:deaf-in-tech"
+  ],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "deaf-in-tech",
+      "to": "check",
+      "note": "deafintech.org, the site for the organization's trainings, its Power BI cohorts and the DeafLearn LMS, did not resolve on 2026-11-28, so no current intake can be confirmed.",
+      "expect": {
+        "lifecycle": "check"
+      },
+      "evidence": {
+        "url": "https://deafintech.org/",
+        "checked": "2026-11-28"
+      }
+    }
+  ]
+}

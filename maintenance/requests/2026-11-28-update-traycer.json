@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-traycer",
+  "title": "Traycer: free for individuals incl. sync; Sync $16-$20 for teams; credits now pay-as-you-go only",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the pricing page, both docs pages and the repository today. Traycer's plans changed. Free ($0, free forever) now covers your own coding agents, AI planning and task tracking, unlimited agent sessions, cloud sync and device switching, remote hosts and the mobile app, with no token metering. The only paid plan is Sync for teams at $16 per user a month billed yearly or $20 billed monthly, needed to share a Task with a whole team. Traycer Credits are optional and pay as you go ($1 each, upstream API price plus a 20% markup); neither plan includes monthly credits, bundles never expire, and legacy Lite, Pro, Ultra and Ultra+ plans keep their monthly credits. So the summary (which said sync was paid), the eligibility, benefit, prerequisite and commitment facts are rewritten; cost stays freemium. The docs home still has you install the desktop app and bring your own agents (application fact holds), and the repository is still MIT.",
+  "tasks": ["stale-evidence:traycer"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "traycer",
+      "set": {"summary": "MIT-licensed desktop app for running coding agents in parallel with shared plans; free for individuals, with paid team Sync and pay-as-you-go inference."},
+      "expect": {"summary": "MIT-licensed planning and agent interface with a free bring-your-own-agent route plus paid synchronized and hosted-inference tiers."},
+      "reason": "Cloud sync is now free for individuals; only team sharing and Traycer inference cost money."
+    },
+    {
+      "op": "fact",
+      "id": "traycer",
+      "kind": "eligibility",
+      "expect": "The free BYOA plan uses supported agent subscriptions or keys supplied by the user; hosted Traycer credits belong to paid tiers.",
+      "value": "Traycer is free for individuals who bring their own coding agents and subscriptions, with no token metering; teams that share a Task need Sync at $16 per user a month billed yearly, or $20 billed monthly.",
+      "evidence": {
+        "url": "https://traycer.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "Traycer is free for individuals, including cloud sync and switching devices."
+      },
+      "reason": "Credits are no longer tied to paid tiers, and the paid plan is now team Sync."
+    },
+    {
+      "op": "fact",
+      "id": "traycer",
+      "kind": "benefit",
+      "expect": "Traycer structures plans and implementation work, coordinates agent sessions and can synchronize artifacts across devices on paid tiers.",
+      "value": "Traycer runs coding agents side by side, each in its own worktree, with shared specs and tickets, agent-to-agent messaging, cloud sync across devices, remote hosts and a mobile app, all on the free plan.",
+      "evidence": {
+        "url": "https://traycer.ai/pricing",
+        "checked": "2026-11-28",
+        "quote": "It is a shared workspace where coding agents run side by side, each in its own worktree, with shared specs and tickets, and agents that message each other."
+      },
+      "reason": "Cross-device sync moved into the free plan."
+    },
+    {
+      "op": "fact",
+      "id": "traycer",
+      "kind": "prerequisite",
+      "expect": "BYOA users supply provider accounts, usage entitlement and repository permissions; hosted routes consume plan credits.",
+      "value": "Users of their own coding agents supply those accounts and repository permissions. Models run through the Traycer provider use optional pay-as-you-go credits ($1 each) at the upstream API price plus a 20% markup.",
+      "evidence": {
+        "url": "https://docs.traycer.ai/account/pricing",
+        "checked": "2026-11-28",
+        "quote": "Credit usage is based on the upstream API pricing for the selected supported model, plus a 20% Traycer markup."
+      },
+      "reason": "Hosted inference now uses pay-as-you-go credits, not plan credits."
+    },
+    {
+      "op": "fact",
+      "id": "traycer",
+      "kind": "commitment",
+      "expect": "Monthly hosted credits reset while purchased bundles have separate rules; privacy settings and selected providers determine prompt and analytics handling.",
+      "value": "Neither Free nor Sync includes monthly credits, and bought credit bundles never expire. Auto mode's hosted judge can use credits even in a Claude Code or Codex conversation unless you pick a specific judge model.",
+      "evidence": {
+        "url": "https://docs.traycer.ai/account/pricing",
+        "checked": "2026-11-28",
+        "quote": "Neither Free nor Sync includes monthly credits."
+      },
+      "reason": "Current plans carry no monthly credits; the docs now warn that Auto mode's judge can spend credits."
+    },
+    {
+      "op": "verify",
+      "id": "traycer",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://traycer.ai/pricing",
+        "https://docs.traycer.ai/",
+        "https://docs.traycer.ai/account/pricing",
+        "https://github.com/traycerai/traycer"
+      ],
+      "quotes": [
+        {"url": "https://traycer.ai/pricing", "quote": "Teams use Sync at $16 per user per month billed yearly, or $20 per user per month billed monthly, to share a task with the whole team."},
+        {"url": "https://docs.traycer.ai/", "quote": "Traycer is an open-source desktop app for running Claude Code, Codex, Cursor and other AI coding agents in parallel, with shared plans and code review."},
+        {"url": "https://docs.traycer.ai/account/pricing", "quote": "Bundle credits never expire."},
+        {"url": "https://github.com/traycerai/traycer", "quote": "Bring your existing provider subscriptions and run multiple agents in parallel without losing context, using shared memory across all models and providers."}
+      ]
+    }
+  ]
+}

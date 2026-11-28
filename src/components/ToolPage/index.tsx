@@ -44,6 +44,7 @@ import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {useDoc, useSidebarBreadcrumbs} from '@docusaurus/plugin-content-docs/client';
 import {ThemeClassNames} from '@docusaurus/theme-common';
 import {TRACK_LABELS} from '@site/src/lib/trackLabels';
+import {compareNamesForRender} from '@site/src/lib/landscapeFilter';
 import {kindForTrack} from '@site/src/data/toolKinds';
 import languageEndonyms from '@site/src/data/languageEndonyms.json';
 import languageLabels from '@site/src/data/languageLabels.json';
@@ -989,7 +990,7 @@ export function ToolCompare({data}: {data: ToolExperienceData}): ReactNode {
       map.set(key, group);
     }
     const own = (data.about?.track && TRACK_LABELS[data.about.track]) || '';
-    const sorted = [...map].sort((a, b) => Number(b[0] === own) - Number(a[0] === own) || a[0].localeCompare(b[0], 'en'));
+    const sorted = [...map].sort((a, b) => Number(b[0] === own) - Number(a[0] === own) || compareNamesForRender(a[0], b[0]));
     return {assistants: sorted.filter(([key, group]) => group.assistant || key === own), others: sorted.filter(([key, group]) => !group.assistant && key !== own)};
   }, [pool, data.about?.track]);
   const option = (tool: GuidedTool) => {
@@ -1132,11 +1133,21 @@ export function ToolCompare({data}: {data: ToolExperienceData}): ReactNode {
 export function BesideIt({data}: {data: ToolExperienceData}): ReactNode {
   const tools = data.tools.slice(0, 3);
   if (!tools.length) return null;
+  // One reason shared by every tool shown is said once, under the heading:
+  // "Paired with Claude Code by our editors" three times over crowded out
+  // the cost (first-visit review 2026-11-27, ux-9).
+  const whys = tools.map((tool) => (tool.why ? whyText(tool.why, data.label) : null));
+  const shared = whys[0] && whys.every((why) => why === whys[0]) ? whys[0] : null;
   return (
     <section className={styles.railBlock} aria-labelledby="tool-beside" data-tool-beside="">
       <h2 id="tool-beside" className={styles.railTitle}>
         Beside {data.label}
       </h2>
+      {shared ? (
+        <p className={styles.besideWhy} data-tool-beside-why="">
+          {shared}
+        </p>
+      ) : null}
       <ul className={styles.beside}>
         {tools.map((tool) => (
           <li key={tool.id}>
@@ -1147,7 +1158,7 @@ export function BesideIt({data}: {data: ToolExperienceData}): ReactNode {
               </Link>
               <span className={styles.besideMeta}>
                 {tool.cost ? <CostLabel cost={tool.cost} /> : null}
-                {tool.why ? <span>{whyText(tool.why, data.label)}</span> : null}
+                {tool.why && !shared ? <span>{whyText(tool.why, data.label)}</span> : null}
               </span>
             </span>
           </li>
@@ -1166,10 +1177,14 @@ export function BesideIt({data}: {data: ToolExperienceData}): ReactNode {
 // ---------------------------------------------------------------------------
 // The second rail: try first, languages, people, ideas
 
+// A tie goes by code-unit order, the same in Node and in every browser (see
+// learningLanguages in src/components/EntityPage).
 function languageCounts(items: ConnectedItem[]): {code: string; count: number}[] {
   const counts = new Map<string, number>();
   for (const item of items) for (const code of new Set(item.languageCodes ?? [])) counts.set(code, (counts.get(code) ?? 0) + 1);
-  return [...counts].map(([code, count]) => ({code, count})).sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
+  return [...counts]
+    .map(([code, count]) => ({code, count}))
+    .sort((a, b) => b.count - a.count || (a.code < b.code ? -1 : a.code > b.code ? 1 : 0));
 }
 
 /** "Learn it in your language": GitHub's Languages bar, over the learning

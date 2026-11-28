@@ -1,7 +1,7 @@
 ---
 title: What the research actually says
 sidebar_position: 6
-description: The vetted evidence on AI-assisted development — speed, agents, quality, security, learning, and trust — with every claim linked to its source and honest gaps marked.
+description: The vetted evidence on AI-assisted development — speed, agents, quality, security, learning, and trust — with every claim linked to its source and gaps marked.
 level: newcomer
 language: English
 cost: free
@@ -10,7 +10,7 @@ last_checked: "2026-08-27"
 ---
 
 Does AI coding actually make people faster, or better, or worse? The
-honest answer is: the studies disagree, and the disagreements are
+short answer is: the studies disagree, and the disagreements are
 informative. This chapter reports what carefully-run studies found, with
 the exact citation for every claim. **Each claim was checked at its
 source; where the check date matters, it is shown beside the claim.**
@@ -41,7 +41,7 @@ quickest way to see what that one result cannot tell you before you repeat it.
   open-source and enterprise contexts." Note that this paper pools *two*
   outcomes, not one: the second is learning, it came out null, and it is
   reported in the learning section below rather than left out. Two
-  honest limits: its search window ends in 2025, so it covers
+  limits: its search window ends in 2025, so it covers
   completion- and chat-style assistance rather than agents, and it is a
   preprint with no stated journal venue. Read the rest of this section
   as the spread that average is hiding.
@@ -255,7 +255,7 @@ disputes this" actually looks like from the inside.
 - **What separates them is the whole lesson.** Different languages,
   different tasks, different assistants, different populations,
   different definitions of the bugs being counted. Neither study is
-  sloppy and neither refutes the other. The honest position today is
+  sloppy and neither refutes the other. The position today is
   that AI assistance *can* lead people to ship insecure code, and
   whether it does so in your setting is not something the literature can
   yet tell you — which is an argument for checking, not for relaxing.
@@ -387,8 +387,8 @@ this site teaches.
   **Then the finding that matters most for this site:** "Offering access
   to LLMs to students from low human development index countries
   increased their exam participation rate on average." The average effect
-  and the effect on the students this hub is built for point in opposite
-  directions. Two honest limits: the abstract gives no numeric effect
+  and the effect on the students this site is built for point in opposite
+  directions. Two limits: the abstract gives no numeric effect
   size, so none is quoted here, and the intervention was *advertising*
   access rather than requiring use — which is closer to how this site
   works than to a classroom mandate.
@@ -492,9 +492,9 @@ this site teaches.
   adoption case, not new empirical evidence; its research content leans
   on the 2025 DORA report cited above. If you find its figures quoted
   somewhere, check whether they are findings or inputs to a worked
-  example before you repeat them. Re-checked 2026-09-23: the landing
-  page still sends you to a Google Cloud form, though the PDF itself
-  also opens from a direct link. We have not yet read it in full for this page, so no finding from it is quoted here; the one figure we traced from it is rejected below. Re-check 2026-11.
+  example before you repeat them. Re-checked 2026-11-28: the landing
+  page still sends you to a Google Cloud form (on 2026-09-23 the PDF
+  itself also opened from a direct link). We have not yet read it in full for this page, so no finding from it is quoted here; the one figure we traced from it is rejected below.
 
 ## Field reports: one project at a time
 
@@ -533,10 +533,12 @@ confirm the numbers there — it does not mean the claim is false. Two
 items are deferred and one number is rejected:
 
 - **GitClear's 2026 report, *The Maintainability Gap*** — its page on
-  gitclear.com returns HTTP 403 to us, and no official PDF is reachable,
-  so none of the figures circulating from it appear here. The 2025
-  report above *was* reachable and is cited. Re-checked 2026-09-23: still
-  unavailable; re-check 2026-11.
+  gitclear.com summarizes it, but the report itself is behind a form that
+  asks for a business email, so we have not read it and none of the
+  figures circulating from it appear here. The 2025 report above *was*
+  reachable and is cited. Re-checked 2026-11-28: the page, which returned
+  HTTP 403 to us on 2026-09-23, now loads; the report is still behind the
+  form.
 - **Dell'Acqua et al., *Navigating the Jagged Technological
   Frontier*** — the field experiment with BCG consultants that gave the
   field the phrase "jagged frontier," and the natural citation for the
@@ -545,7 +547,7 @@ items are deferred and one number is rejected:
   Both hosts we can reach for it — hbs.edu and SSRN — refuse automated
   fetches, so we have not read the paper at the source and quote no
   figure from it. It is knowledge work, not software engineering, in any
-  case. Re-checked 2026-09-23: still unavailable; re-check 2026-11.
+  case. Re-checked 2026-11-28: still unavailable.
 - **Rejected, not deferred: "35–40% on greenfield, 10% or less on
   brownfield."** This split is quoted inside the DORA ROI report as
   "research analyzing tens of thousands of engineers," and its footnote

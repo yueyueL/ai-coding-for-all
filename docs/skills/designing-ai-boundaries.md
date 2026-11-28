@@ -167,7 +167,7 @@ changes, not become a promise to defend.
 
 ## Worked example
 
-Take the hub's study-session tracker brief:
+Take our study-session tracker brief:
 
 > As a student finishing a study session, I want to record one completed
 > session, so that I can see today's progress without counting notes.
@@ -300,7 +300,7 @@ These free primary sources were checked 2026-07-27:
 - [Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml)
   — Google's engineering guide starts with a product that works without
   machine learning, then recommends a simple baseline and separately testable
-  infrastructure. The hub's [vetted entry](../learn/external-guides/google-rules-of-machine-learning.md)
+  infrastructure. Our [vetted entry](../learn/external-guides/google-rules-of-machine-learning.md)
   explains where this older ML guidance transfers to LLM apps—and where it
   does not.
 - [Building Effective AI Agents](https://www.anthropic.com/engineering/building-effective-agents)

@@ -1,0 +1,150 @@
+{
+  "$schema": "../../../../maintenance/change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-add-codex-github-action",
+  "title": "Add Codex GitHub Action (OpenAI)",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The issue-to-PR track lists the official GitHub Actions for Anthropic's agent (Claude Code GitHub Actions) and Google's (run-gemini-cli) but not OpenAI's. openai/codex-action runs Codex from a workflow, for example to review every new pull request, and documents how it limits the agent's privileges on the runner. It is Apache-2.0 and maintained (v1.14 on 2026-11-16). The 2026-09-25 discovery pass verified it but held it for capacity; the README and changelog were re-read today.",
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "tools/remote-background-agents",
+      "row": {
+        "kind": "map-only",
+        "id": "codex-github-action",
+        "name": "Codex GitHub Action (OpenAI)",
+        "homepage": "https://github.com/openai/codex-action",
+        "summary": "Apache-2.0 GitHub Action from OpenAI that runs Codex in your workflows, for example to review each pull request, using an OpenAI or Azure OpenAI API key.",
+        "cost": "paid",
+        "costEvidence": {
+          "url": "https://github.com/openai/codex-action",
+          "checked": "2026-11-28"
+        },
+        "openness": "open-source",
+        "license": "Apache-2.0",
+        "deployment": "hosted",
+        "inferenceLocation": "vendor-cloud",
+        "lifecycle": "open",
+        "links": {
+          "repository": "https://github.com/openai/codex-action",
+          "security": "https://github.com/openai/codex-action/blob/main/docs/security.md",
+          "changelog": "https://github.com/openai/codex-action/blob/main/CHANGELOG.md"
+        },
+        "linksChecked": "2026-11-28",
+        "topics": [
+          "ai-agents",
+          "ai-assisted-coding",
+          "devops-deployment"
+        ],
+        "skills": [
+          "ai-assisted-code-review",
+          "designing-ai-boundaries"
+        ],
+        "facts": [
+          {
+            "kind": "prerequisite",
+            "value": "You supply an API key for your provider, such as OPENAI_API_KEY or an Azure OpenAI key, as a GitHub Actions secret. The action is free; model use is billed to that key.",
+            "url": "https://github.com/openai/codex-action",
+            "checked": "2026-11-28",
+            "quote": "Users must provide an API key for their chosen provider"
+          },
+          {
+            "kind": "benefit",
+            "value": "Installs the Codex CLI and runs codex exec with your prompt on any workflow event. The README's example reviews each new pull request and posts Codex's final message as a comment.",
+            "url": "https://github.com/openai/codex-action",
+            "checked": "2026-11-28",
+            "quote": "This action handles installing the Codex CLI and configuring it with a secure proxy to the Responses API."
+          },
+          {
+            "kind": "application",
+            "value": "Add a step using openai/codex-action@v1 after actions/checkout, pass the key from secrets and a prompt or prompt file, and choose a permission profile such as :workspace or :read-only for file and network access.",
+            "url": "https://github.com/openai/codex-action",
+            "checked": "2026-11-28",
+            "quote": "Run this action after actions/checkout@v5 so Codex has access to your repository contents."
+          },
+          {
+            "kind": "commitment",
+            "value": "By default it removes the runner user's sudo access before Codex starts, and only users with write access, plus users or bots you list, can trigger it. GitHub-hosted Windows runners support only the unsafe mode.",
+            "url": "https://github.com/openai/codex-action",
+            "checked": "2026-11-28",
+            "quote": "On Linux and macOS runners, the action revokes the default user’s sudo access before invoking Codex."
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "issue-to-pr-agents",
+        "madeBy": "product-company"
+      },
+      "assessment": {
+        "kind": "plugin",
+        "useCase": "Teams that already pay for OpenAI or Azure OpenAI API access and want Codex to review pull requests, triage issues or run scheduled tasks inside their own GitHub Actions workflows, with control over the prompt, model and the agent's permissions on the runner.",
+        "support": "The README documents every input, permission profiles, safety strategies, operating-system limits and Azure setup, with a security page and a dated changelog (v1.14 on 2026-11-16, v1.13 on 2026-10-05). It is maintained in OpenAI's GitHub organisation. Unsettled: versions are published as tags without GitHub release entries; actual cost depends on API usage per run.",
+        "distinction": "claude-code-github-actions and run-gemini-cli run Anthropic's and Google's agents in workflows the same way, and github-agentic-workflows-gh-aw is GitHub's own framework. This is OpenAI's official route for teams standardised on OpenAI or Azure OpenAI models, with explicit privilege dropping and Codex permission profiles.",
+        "inclusion": "Completes the set of official coding-agent GitHub Actions already listed, so readers can compare them like for like. Limits: a paid API key is required; Windows runners have no sandbox; the action's own security page warns about protecting the key on shared runners. This does not select Featured or a starting point.",
+        "comparedWith": [
+          "claude-code-github-actions",
+          "run-gemini-cli",
+          "github-agentic-workflows-gh-aw"
+        ],
+        "evidence": [
+          {
+            "url": "https://github.com/openai/codex-action",
+            "checked": "2026-11-28",
+            "quote": "Run Codex from a GitHub Actions workflow while keeping tight control over the privileges available to Codex."
+          },
+          {
+            "url": "https://github.com/openai/codex-action/blob/main/CHANGELOG.md",
+            "checked": "2026-11-28",
+            "quote": "prevent Codex output from being interpreted as GitHub Actions workflow commands"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/openai/codex-action",
+          "quote": "here is an example of how you can build your own code review workflow"
+        },
+        {
+          "url": "https://github.com/openai/codex-action",
+          "quote": "List of GitHub usernames who can trigger the action in addition to those who have write access to the repo."
+        },
+        {
+          "url": "https://github.com/openai/codex-action",
+          "quote": "GitHub-hosted Windows runners lack a supported sandbox."
+        },
+        {
+          "url": "https://github.com/openai/codex-action",
+          "quote": "Use :read-only for read-only workflows"
+        },
+        {
+          "url": "https://github.com/openai/codex-action",
+          "quote": "To configure the Action to use OpenAI models hosted on Azure"
+        }
+      ],
+      "notDuplicateOf": [
+        {
+          "id": "openai-codex",
+          "reason": "The Codex coding agent itself (CLI, app and cloud); this row is the separate GitHub Action that runs it inside a workflow."
+        },
+        {
+          "id": "openai-symphony",
+          "reason": "Same GitHub organisation; Symphony is a different OpenAI project for orchestrating agent work."
+        },
+        {
+          "id": "openai-codex-for-students",
+          "reason": "A student offer for Codex, not a tool."
+        },
+        {
+          "id": "openai-codex-ambassadors",
+          "reason": "A community programme, not a tool."
+        },
+        {
+          "id": "openai-codex-meetups",
+          "reason": "Community events, not a tool."
+        }
+      ]
+    }
+  ]
+}

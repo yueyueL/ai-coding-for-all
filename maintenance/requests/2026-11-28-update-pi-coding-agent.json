@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-pi-coding-agent",
+  "title": "Pi: installer script is now the main route; star count refreshed; other facts unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Every page the row cites was re-read today. pi.dev now announces Pi 1.0 and still describes a minimal, extensible harness with four modes (interactive, print/JSON, RPC, SDK), session trees, compaction, skills, prompt templates and extensions, and 15+ providers including Ollama. The repository README now leads with the pi.dev installer (\"The installer pins all dependencies and updates Pi with pi update\"), keeps npm with --ignore-scripts as the alternative, requires Node.js 22.19 or newer and adds a Nix route, so the application fact is rewritten; it still says Pi has no built-in permission system and runs with the launching user's rights. The LICENSE is still MIT and CONTRIBUTING still auto-closes issues and PRs from new contributors until maintainers review them. The adoption figure is refreshed from 94,153 to 124,240 GitHub stars (the repository page shows 124.2k; the exact count is from GitHub's repository API).",
+  "tasks": ["stale-evidence:pi-coding-agent"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "pi-coding-agent",
+      "set": {
+        "adoption": {
+          "signal": "github-stars",
+          "value": 124240,
+          "evidence": {"url": "https://github.com/earendil-works/pi", "checked": "2026-11-28"}
+        }
+      },
+      "expect": {
+        "adoption": {
+          "signal": "github-stars",
+          "value": 94153,
+          "evidence": {"url": "https://github.com/earendil-works/pi", "checked": "2026-08-20"}
+        }
+      },
+      "evidence": {
+        "url": "https://github.com/earendil-works/pi",
+        "checked": "2026-11-28",
+        "quote": "Stars 124.2k stars"
+      },
+      "reason": "The star count was last read on 2026-08-20; the repository now shows 124.2k."
+    },
+    {
+      "op": "fact",
+      "id": "pi-coding-agent",
+      "kind": "application",
+      "expect": "Install @earendil-works/pi-coding-agent from npm with ignore-scripts, or build from the GitHub source archive. No product account is required.",
+      "value": "Install with the official pi.dev script, which pins dependencies and updates with pi update, or with npm using --ignore-scripts (Node.js 22.19 or newer); Nix builds from source. No product account is required.",
+      "evidence": {
+        "url": "https://github.com/earendil-works/pi",
+        "checked": "2026-11-28",
+        "quote": "The installer pins all dependencies and updates Pi with pi update."
+      },
+      "reason": "The README now leads with the pinned installer script and states the Node.js minimum."
+    },
+    {
+      "op": "verify",
+      "id": "pi-coding-agent",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/earendil-works/pi/blob/main/LICENSE",
+        "https://pi.dev/",
+        "https://github.com/earendil-works/pi",
+        "https://github.com/earendil-works/pi/blob/main/CONTRIBUTING.md"
+      ],
+      "quotes": [
+        {"url": "https://github.com/earendil-works/pi/blob/main/LICENSE", "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software"},
+        {"url": "https://pi.dev/", "quote": "Four modes: interactive, print/JSON, RPC, and SDK."},
+        {"url": "https://github.com/earendil-works/pi", "quote": "Pi does not include a built-in permission system for restricting filesystem, process, network, or credential access."},
+        {"url": "https://github.com/earendil-works/pi/blob/main/CONTRIBUTING.md", "quote": "All issues and PRs from new contributors are auto-closed by default."}
+      ]
+    }
+  ]
+}

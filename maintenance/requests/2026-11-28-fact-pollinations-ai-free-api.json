@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-pollinations-ai-free-api",
+  "title": "Pollinations.AI: the free Classic API is now one request per 45 seconds per IP; keys come from enter.pollinations.ai",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://github.com/pollinations/pollinations/blob/master/APIDOCS.md on 2026-11-28. It now documents the \"Pollinations Classic API\": \"Free · no signup · rate-limited.\" Free requests are anonymous and limited per IP: images and text one at a time, at least 45 seconds apart, text at most 100 replies a day (reset 00:00 UTC), and 402 Payment Required beyond that; text runs GPT-6 Luna; every image is a JPEG with a small Pollinations logo; it is best effort with no uptime guarantee. The Seed and Flower tiers, the 15/5/3-second limits, auth.pollinations.ai, bearer-token and referrer authentication and the audio endpoint are gone from the page: own keys now come from enter.pollinations.ai (every image, text, audio and video model, no logo, no per-IP limit; free credits from quests, then top-ups). The summary and the benefit, commitment, application and prerequisite facts now say what the page says. The repository is still MIT-licensed (GitHub API, 2026-11-28). Still true: no account is needed for the Classic API and no country list is published. pollinations.ai itself returns only a JavaScript shell to a plain fetch and is not cited.",
+  "tasks": ["stale-evidence:pollinations-ai-free-api"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "pollinations-ai-free-api",
+      "set": {"summary": "Open-source (MIT) generation service whose free Classic API answers text and image requests with no signup, one at a time per IP, 45 seconds apart."},
+      "expect": {"summary": "Open-source (MIT) generation service with text, image and audio HTTP APIs that can be called anonymously at one request every 15 seconds."},
+      "evidence": {
+        "url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md",
+        "checked": "2026-11-28",
+        "quote": "Free requests are anonymous and limited per IP address: Limit Images One at a time, at least 45 seconds apart Text One at a time, at least 45 seconds apart."
+      },
+      "reason": "The API docs now give a 45-second per-IP limit for the free Classic API, which covers text and images."
+    },
+    {
+      "op": "fact",
+      "id": "pollinations-ai-free-api",
+      "kind": "benefit",
+      "expect": "Text, image and audio endpoints are callable with no account; back-end applications can instead send a bearer token, and web apps are authenticated by referrer.",
+      "value": "The Classic API's image and text endpoints need no signup or key; text runs GPT-6 Luna. A key from enter.pollinations.ai adds every image, text, audio and video model, images without a logo and no per-IP limit.",
+      "evidence": {
+        "url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md",
+        "checked": "2026-11-28",
+        "quote": "Use your own key on enter.pollinations.ai : no per-IP limit, every model, no logo."
+      },
+      "reason": "The docs now split a free Classic API (text and images) from keyed access at enter.pollinations.ai."
+    },
+    {
+      "op": "fact",
+      "id": "pollinations-ai-free-api",
+      "kind": "commitment",
+      "expect": "Documented tiers: Anonymous one request every 15 seconds, Seed (free registration) one every 5 seconds, Flower (paid) one every 3 seconds.",
+      "value": "Free requests are anonymous and limited per IP: one image or text request at a time, at least 45 seconds apart, and at most 100 text replies a day; beyond that the API returns 402 Payment Required. It is best effort, with no uptime guarantee.",
+      "evidence": {
+        "url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md",
+        "checked": "2026-11-28",
+        "quote": "At most 100 replies a day, reset at 00:00 UTC"
+      },
+      "reason": "The Seed and Flower tiers are no longer documented; the free limits changed."
+    },
+    {
+      "op": "fact",
+      "id": "pollinations-ai-free-api",
+      "kind": "application",
+      "expect": "Register at auth.pollinations.ai to move from the anonymous tier to the Seed tier and obtain a token.",
+      "value": "No signup is needed for the Classic API. For your own key, every model and no per-IP limit, sign up at enter.pollinations.ai, which starts with free credits from quests and then top-ups.",
+      "evidence": {
+        "url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md",
+        "checked": "2026-11-28",
+        "quote": "Start with free credits from quests and top up when you need it."
+      },
+      "reason": "Keys now come from enter.pollinations.ai; auth.pollinations.ai and the Seed tier are no longer documented."
+    },
+    {
+      "op": "fact",
+      "id": "pollinations-ai-free-api",
+      "kind": "prerequisite",
+      "expect": "The docs state that free-tier images may include watermarks and that registration removes them and raises limits.",
+      "value": "Every Classic API image is a JPEG with a small Pollinations logo in the corner; your own enter.pollinations.ai key gives images without the logo.",
+      "evidence": {
+        "url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md",
+        "checked": "2026-11-28",
+        "quote": "Every image is a JPEG with a small Pollinations logo in the corner."
+      },
+      "reason": "The docs now say every free image carries the logo, and a key removes it."
+    },
+    {
+      "op": "verify",
+      "id": "pollinations-ai-free-api",
+      "checked": "2026-11-28",
+      "urls": ["https://github.com/pollinations/pollinations/blob/master/APIDOCS.md"],
+      "quotes": [
+        {"url": "https://github.com/pollinations/pollinations/blob/master/APIDOCS.md", "quote": "Free · no signup · rate-limited."}
+      ]
+    }
+  ]
+}

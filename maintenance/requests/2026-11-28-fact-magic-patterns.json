@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-magic-patterns",
+  "title": "Magic Patterns: free tier no longer states 250 credits; Starter $20 and Business $100",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the row's pages today. The credits guide was rewritten for shared workspace credit pools (from 13 November 2026); it still says paid plans come with monthly credits and that people fall back to monthly free credits, so freemium holds, but neither it nor the pricing page states a number of free credits any more, so the benefit fact no longer says 250. The pricing page says the Free tier needs no card and includes monthly free credits, and that paid plans are priced by credits, not seats: Starter $20 a month for 1,000 credits and Business $100 a month for 5,000 (annual billing 15% off), with rollover and on-demand usage. The benefit fact now cites the pricing page. The introduction and privacy links answered, and the summary still holds.",
+  "tasks": ["stale-evidence:magic-patterns"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "magic-patterns",
+      "kind": "benefit",
+      "expect": "Free workspaces include 250 monthly generation credits; paid plans add features and capacity.",
+      "value": "The Free tier needs no card and includes monthly free credits; no number is published. Paid plans are priced by credits, not seats: Starter costs $20 a month for 1,000 credits and Business $100 a month for 5,000.",
+      "evidence": {
+        "url": "https://www.magicpatterns.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "The Free tier needs no card and includes a free credit allotment so you can build before you ever pay."
+      },
+      "reason": "The 250-credit figure no longer appears on the credits guide or the pricing page; the pricing page now gives the paid tiers and the card-free free tier."
+    },
+    {
+      "op": "verify",
+      "id": "magic-patterns",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.magicpatterns.com/docs/documentation/get-started/credits-and-billing",
+        "https://www.magicpatterns.com/docs/documentation/get-started/introduction",
+        "https://www.magicpatterns.com/docs/documentation/legal/privacy"
+      ],
+      "quotes": [
+        {"url": "https://www.magicpatterns.com/docs/documentation/get-started/credits-and-billing", "quote": "Paid plans come with monthly credits for the workspace, which you use when the AI generates or changes a design."},
+        {"url": "https://www.magicpatterns.com/docs/documentation/get-started/introduction", "quote": "Plan on one canvas, compare variants side by side, and hand the winner off to code."},
+        {"url": "https://www.magicpatterns.com/docs/documentation/legal/privacy", "quote": "We do not rent, sell or trade your personal information."}
+      ]
+    }
+  ]
+}

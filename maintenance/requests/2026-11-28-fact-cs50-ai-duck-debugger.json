@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-cs50-ai-duck-debugger",
+  "title": "CS50.ai: docs, GitHub login and codespace duck still hold; prerequisite fact matched to the docs",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the pages today. cs50.ai still shows \"CS50's adaptation of ChatGPT for students and teachers\" with a GitHub-icon Log In button and nothing else (the page is under 400 characters, so the quote checker may call it empty; the raw HTML was read). The CS50 docs still describe the duck at cs50.ai and in VS Code for CS50 at cs50.dev, the tutor-style design, and the academic-honesty rule, but they no longer say the tool can be wrong or does not replace course materials, so the prerequisite fact now states the rule the page gives. The ddb50.vsix repository still describes the ChatGPT duck that signs in to cs50.ai with a codespace GitHub token. Not verified: the row's cost source, the Visual Studio Marketplace listing CS50.ddb50, is still labelled Free but now says \"This virtual duck does not have, by design, any form of AI functionality\", so it no longer backs the cost of CS50.ai, and no CS50 page read today states a price; a person should choose the cost source.",
+  "tasks": ["stale-evidence:cs50-ai-duck-debugger"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "cs50-ai-duck-debugger",
+      "kind": "prerequisite",
+      "expect": "The tool can be wrong and does not replace course materials, testing or independent reasoning. It provides neither a course credential nor permission to use other answer-generating tools where a course forbids them.",
+      "value": "In CS50's courses, using AI software other than CS50's own that suggests or completes answers or code is academically dishonest unless a course explicitly allows it; the CS50 Duck itself is allowed.",
+      "evidence": {
+        "url": "https://cs50.readthedocs.io/cs50.ai/",
+        "checked": "2026-11-28",
+        "quote": "But it is reasonable to use CS50's own AI-based software, including the CS50 Duck in cs50.ai and cs50.dev."
+      },
+      "reason": "The cited docs page states the academic-honesty rule but no longer says the tool can be wrong or does not replace course materials."
+    },
+    {
+      "op": "verify",
+      "id": "cs50-ai-duck-debugger",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://cs50.ai/",
+        "https://cs50.readthedocs.io/cs50.ai/",
+        "https://github.com/cs50/ddb50.vsix"
+      ],
+      "quotes": [
+        {"url": "https://cs50.ai/", "quote": "CS50's adaptation of ChatGPT for students and teachers"},
+        {"url": "https://cs50.readthedocs.io/cs50.ai/", "quote": "CS50.ai is designed to behave more like a good tutor, leading students toward answers rather than spoiling them outright."},
+        {"url": "https://github.com/cs50/ddb50.vsix", "quote": "The ddb50 extension leverages ChatGPT to provide a conversational coding experience, further enriching the practice of rubber duck debugging."}
+      ]
+    }
+  ]
+}

@@ -22,8 +22,10 @@ interface MaterialSearchProps {
  * Things a reader might type, each one a search that returns something: a
  * language, who you are, a constraint, a tool. Links (2026-11-11): they were
  * a sentence ("Try “Python”, “student”, …") a reader had to retype.
+ * CHANGED 2026-11-28: "student offers", not "student": the bare word opened
+ * on single-provider offers and put the student guide 65th (review ux-2).
  */
-const EXAMPLES = ['Python', 'student', 'slow connection', 'Cursor'];
+const EXAMPLES = ['Python', 'student offers', 'slow connection', 'Cursor'];
 
 /**
  * A plain GET form for the existing local search page. It works without a

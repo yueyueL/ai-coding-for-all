@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "2026-11-28-final-fact-tencent-cloud-campus",
+  "title": "Tencent Cloud Campus: student-rate purchases, and verification only for mainland residents",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://cloud.tencent.com/act/campus on 2026-11-28, with the rules behind its \"购买规则 >\" and \"活动规则 >\" links. The page ships those rules in its embedded page data, and the hub's quote check reads only visible text, so it will not find the two quotes taken from them: open the dialogs in a browser. (1) Cost label: the benefit fact listed only free items, so the row printed \"Free for students\", but the page sells the headline items at student prices: one server (\"限购1台，完成学生认证可获在本页面优惠购买的资格\", \"云服务器三选一\"), Tencent Cloud BI and a TDSQL-C database. Only 云开发 is free, for up to 6 months, and the monthly AI quota (\"AI 产品每月均享有一定次数的免费调用额度\") sits in its own section with no student condition. The benefit now names the student-rate purchases first and the AI quota separately, so the label becomes \"Student discount\". (2) Eligibility: the current rules of all four offers (活动时间 \"长期有效\") say \"学生认证目前覆盖全国高等学校（除港澳台）在读大学生 … 目前仅支持二代身份证的大陆居民用户完成验证，港澳台及外籍用户暂不支持验证\". The row said only \"student authentication\" and \"domestic Chinese campus offer\", so an international student at a mainland university would read it as open to them. The eligibility fact and access.region now say who can verify, and access.countries records China.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "tencent-cloud-campus",
+      "kind": "benefit",
+      "expect": "After student verification: up to 6 months of free 云开发 (cloud development, personal edition), a monthly free calling quota for image tagging, face detection and OCR, and an online course center with cloud courses.",
+      "value": "After student verification: student-rate purchases of one of three servers, a TDSQL-C MySQL database and Tencent Cloud BI, and up to 6 months of free 云开发 (cloud development). Separately: monthly free AI quotas (image tagging, face detection, OCR) and an online course center.",
+      "evidence": {
+        "url": "https://cloud.tencent.com/act/campus",
+        "checked": "2026-11-28",
+        "quote": "限购1台，完成学生认证可获在本页面优惠购买的资格"
+      },
+      "reason": "The page sells the servers, BI and database at student rates; only 云开发 is free, and the AI quota is not tied to student verification."
+    },
+    {
+      "op": "fact",
+      "id": "tencent-cloud-campus",
+      "kind": "eligibility",
+      "expect": "Students must complete student authentication (\"完成学生认证\"). Most items are limited to one per verified student (\"限购1台\").",
+      "value": "Students at mainland Chinese higher-education institutions who pass Tencent Cloud student verification, which is currently only available to mainland residents with a second-generation ID card (not Hong Kong, Macau, Taiwan or foreign users). Most items: one per student (\"限购1台\").",
+      "evidence": {
+        "url": "https://cloud.tencent.com/act/campus",
+        "checked": "2026-11-28",
+        "quote": "目前仅支持二代身份证的大陆居民用户完成验证，港澳台及外籍用户暂不支持验证"
+      },
+      "reason": "The rules of every current offer limit verification to mainland residents with a second-generation ID card; the fact said only \"student authentication\". The quote is in the rules dialog, not in the visible text."
+    },
+    {
+      "op": "update",
+      "id": "tencent-cloud-campus",
+      "set": {
+        "access.region": "Students at mainland Chinese higher-education institutions who pass Tencent Cloud student verification, which currently accepts only mainland residents with a second-generation ID card (not Hong Kong, Macau, Taiwan or foreign users).",
+        "access.countries": ["China"]
+      },
+      "expect": {
+        "access.region": "Tencent Cloud's domestic Chinese campus offer; student authentication is required."
+      },
+      "evidence": {
+        "url": "https://cloud.tencent.com/act/campus",
+        "checked": "2026-11-28",
+        "quote": "学生认证目前覆盖全国高等学校（除港澳台）在读大学生"
+      },
+      "reason": "Same rule: students at mainland institutions only, and only mainland residents can verify. The quote is in the rules dialog, not in the visible text."
+    }
+  ]
+}

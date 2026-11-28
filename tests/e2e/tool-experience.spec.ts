@@ -153,11 +153,11 @@ test('a tool whose record states no limit gets no "Who can use it" block', async
   // Round 3: "trade controls" is a place limit (plugins/lib/tool-limits.js),
   // so the countries GitHub's trade-controls page names reach the header,
   // the whole sentence as the record has it.
-  await expect(page.locator('[data-tool-limits] [data-limit="terms"]').nth(1)).toHaveText(/^GitHub's trade-controls page says Copilot may not be sold or exported without authorization to Cuba, Iran, North Korea, Russia, Belarus, or the Crimea\/Sevastopol, Donetsk and Luhansk regions of Ukraine, and that this list can change \(checked 2026-10-22\)\.$/);
+  await expect(page.locator('[data-tool-limits] [data-limit="terms"]').nth(1)).toHaveText(/^GitHub's trade-controls page says Copilot may not be sold or exported without authorization to Cuba, Iran, North Korea, Russia, Belarus, or the Crimea\/Sevastopol, Donetsk and Luhansk regions of Ukraine, and that this list can change \(checked \d{4}-\d{2}-\d{2}\)\.$/);
   // With no region shown, an age sentence keeps its country clause: Replit's
   // "U.S. sanctions clause" is quoted with its age (critique fix 1).
   await gotoHydrated(page, 'docs/tools/app-builders/replit');
-  await expect(page.locator('[data-tool-limits] [data-limit="terms"]')).toHaveText(/^Replit's terms require you to be at least 13, .*a U\.S\. sanctions clause, .*\(checked 2026-10-22\)\.$/);
+  await expect(page.locator('[data-tool-limits] [data-limit="terms"]')).toHaveText(/^Replit's terms require you to be at least 13, .*a U\.S\. sanctions clause, .*\(checked \d{4}-\d{2}-\d{2}\)\.$/);
   // A long sentence beside a region is cut at a clause, never paraphrased:
   // "…" says the record goes on.
   await gotoHydrated(page, 'docs/tools/chat-assistants/gemini');
@@ -461,6 +461,18 @@ test('a reader sees similar tools beside every tab and chooses what to compare',
   const beside = page.locator('[data-tool-rail] [data-tool-beside]');
   await expect(beside).toBeVisible();
   await expect(beside.locator('li')).toHaveCount(3);
+  // A reason every tool shown shares is said once, under the heading, not on
+  // each row (first-visit review 2026-11-27, ux-9: "Paired with Claude Code by
+  // our editors" three times over crowded out the cost).
+  const generated = join(process.cwd(), '.docusaurus', 'tool-experiences', 'default');
+  const own = (JSON.parse(readFileSync(join(generated, 'manifest.json'), 'utf8')) as {module: string; href?: string | null}[])
+    .find((tool) => tool.href === '/docs/tools/terminal-agents/claude-code')!;
+  const shown = (JSON.parse(readFileSync(join(generated, own.module), 'utf8')) as {tools: {why?: {via?: string}}[]}).tools.slice(0, 3);
+  const said = beside.locator('[data-tool-beside-why]');
+  // An editors' pairing is worded by the page's own tool alone, whatever the
+  // track: three of them are one reason.
+  if (shown.every((tool) => tool.why?.via === 'explore')) await expect(said).toHaveText('Paired with Claude Code by our editors');
+  if (await said.count()) await expect(beside.getByText((await said.innerText()).trim(), {exact: true}), 'said once, not on each row').toHaveCount(1);
   await beside.locator('[data-tool-compare-all]').click();
   await expect(page.locator('#tool-related')).toBeVisible();
   // Compare takes the page's width: the rail steps out.

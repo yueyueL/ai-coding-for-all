@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-kimi-code-cli",
+  "title": "Kimi Code CLI: licence, install route and membership prices still match",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the Kimi Code GitHub README, LICENSE and SECURITY.md, the Kimi Code CLI docs home and Kimi's membership pricing details on 2026-11-28. The CLI is still MIT, installs from code.kimi.com with no Node.js (Windows needs Git for Windows), and first launch still asks for /login with Kimi Code OAuth or a Moonshot Open Platform API key; other compatible providers still work. It still offers MCP, coder/explore/plan subagents and ACP for Zed and JetBrains. Moonshot-hosted use still needs a paid membership from Plus at $19 a month to Ultra at $199 a month; new plans keep a rolling 5-hour Kimi Code limit with no weekly limit, while legacy plans keep both.",
+  "tasks": ["stale-evidence:kimi-code-cli"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "kimi-code-cli",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/MoonshotAI/kimi-code",
+        "https://github.com/MoonshotAI/kimi-code/blob/main/LICENSE",
+        "https://www.kimi.ai/help/membership/membership-pricing",
+        "https://moonshotai.github.io/kimi-code/en/",
+        "https://github.com/MoonshotAI/kimi-code/blob/main/SECURITY.md"
+      ],
+      "quotes": [
+        {"url": "https://github.com/MoonshotAI/kimi-code", "quote": "On first launch, run /login inside Kimi Code CLI and choose either Kimi Code OAuth or a Moonshot AI Open Platform API key."},
+        {"url": "https://github.com/MoonshotAI/kimi-code/blob/main/LICENSE", "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy"},
+        {"url": "https://www.kimi.ai/help/membership/membership-pricing", "quote": "New plans with Kimi Code access retain the rolling 5-hour limit and have no weekly limit."},
+        {"url": "https://moonshotai.github.io/kimi-code/en/", "quote": "Single-binary install with millisecond startup — no Node.js, no PATH gymnastics."},
+        {"url": "https://github.com/MoonshotAI/kimi-code/blob/main/SECURITY.md", "quote": "Currently, Kimi Code only provides security support for the latest released version."}
+      ]
+    }
+  ]
+}

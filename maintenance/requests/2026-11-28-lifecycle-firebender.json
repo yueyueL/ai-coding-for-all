@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-firebender",
+  "title": "Firebender: the plugin product ended on October 31, 2026",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Firebender's homepage on 2026-11-28. It is now a shutdown notice: 'Firebender's plugin coding agent product ended October 31, 2026.' Every docs.firebender.com page the row cites (pricing, BYOK, Business usage pricing, IDEs, security, changelog) now redirects to that notice, and the terms and privacy URLs show the same page. Monthly subscribers could use it until October 31 and annual subscribers get automatic prorated refunds. The notice suggests Codex, Claude Code or OpenCode as other tools, but names no successor product, so no replacedBy is set. The row has no Featured mark; plan shows whether retiring removes any overview slot or starting point.",
+  "tasks": ["stale-evidence:firebender"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "firebender",
+      "to": "retired",
+      "note": "Firebender's JetBrains plugin coding agent ended on October 31, 2026, and its docs now redirect to a shutdown notice. Annual subscribers receive automatic prorated refunds.",
+      "expect": {"lifecycle": "open"},
+      "evidence": {
+        "url": "https://firebender.com/",
+        "checked": "2026-11-28",
+        "quote": "Firebender’s plugin coding agent product ended October 31, 2026"
+      }
+    }
+  ]
+}

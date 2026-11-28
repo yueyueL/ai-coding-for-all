@@ -32,7 +32,7 @@ Free certificates are rare — most "free course" platforms charge for
 the paper. atingi's official support pages state plainly that
 completion certificates are free of charge, which makes it one of the
 few places a zero-budget learner can build a *documented* record. Its
-multilingual catalog also serves readers this hub's English-first
+multilingual catalog also serves readers our English-first
 resources reach least.
 
 ## Good to know

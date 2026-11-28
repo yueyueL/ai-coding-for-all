@@ -52,7 +52,7 @@ AI coding help comes in three levels.
 
 **Autocomplete** finishes lines as you type inside a code editor, like
 predictive text for code. [GitHub Copilot](tools/editors/github-copilot.md)
-is a well-known example — check its entry for how to access it, including
+is one example — check its entry for how to access it, including
 the free tier and the student route.
 
 **Chat** is the conversation from the example above: you ask in plain

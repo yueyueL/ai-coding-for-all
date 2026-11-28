@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-tabby",
+  "title": "Tabby: TabbyML's website no longer presents Tabby, and the project has gone quiet",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read TabbyML's website, Tabby's docs and the GitHub repository on 2026-11-28. www.tabbyml.com (the row's homepage) now offers a different service (\"We inspect your runs to find the failure patterns, propose changes, and deliver the improvements.\"), tabby.tabbyml.com/ redirects there, and www.tabbyml.com/pricing (the cost source and pricing link) answers 404. Tabby's docs are still online: the welcome page says \"Tabby is an open-source, self-hosted AI coding assistant\", and the license page says \"community license is free and can be used by anyone. Team and Enterprise licenses are paid and offer additional features.\" On GitHub the repository is not archived; the latest release is v0.32.0 (25 January 2026, marked Latest), and the commit history's newest entry is \"Commits on Jun 30, 2026\" (a revert); the GitHub API also gives pushed_at 2026-06-30. So: the lifecycle moves to check with a note in the project's own terms (no push since June 30, 2026), which withholds it from previews; the homepage moves from the unrelated TabbyML site to Tabby's own docs welcome page; the dead pricing link is removed; cost stays freemium (costNote is refused on a freemium row, and no operation re-points costEvidence without changing cost, so it still names the dead pricing page: left for a person); the eligibility fact now says what the license page says (free for anyone, not only a small team); and the benefit fact, which cited the TabbyML homepage, now quotes the docs. Left for the owner: Tabby is the suggested starting point for the self-hosting need on this shelf and holds an overview slot.",
+  "tasks": [
+    "stale-evidence:tabby"
+  ],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "tabby",
+      "to": "check",
+      "note": "TabbyML's website now offers an agent-improvement service and no longer presents Tabby. Tabby's docs still describe the free Community license; the last release is v0.32.0 (January 25, 2026), and the repository has had no push since June 30, 2026.",
+      "expect": {
+        "lifecycle": "open"
+      },
+      "evidence": {
+        "url": "https://github.com/TabbyML/tabby/commits/main",
+        "checked": "2026-11-28",
+        "quote": "Commits on Jun 30, 2026"
+      }
+    },
+    {
+      "op": "update",
+      "id": "tabby",
+      "set": {
+        "homepage": "https://tabby.tabbyml.com/docs/welcome/"
+      },
+      "unset": [
+        "links.pricing"
+      ],
+      "expect": {
+        "homepage": "https://www.tabbyml.com/",
+        "links.pricing": "https://www.tabbyml.com/pricing"
+      },
+      "evidence": {
+        "url": "https://tabby.tabbyml.com/docs/welcome/",
+        "checked": "2026-11-28",
+        "quote": "Tabby is an open-source, self-hosted AI coding assistant."
+      },
+      "reason": "www.tabbyml.com now presents an unrelated service and its pricing page answers 404; Tabby's own docs remain."
+    },
+    {
+      "op": "fact",
+      "id": "tabby",
+      "kind": "eligibility",
+      "expect": "Community edition is free for a small self-hosted team; paid Team and Enterprise routes add capacity and controls.",
+      "value": "The Community license is free for anyone to self-host; paid Team and Enterprise licenses add features.",
+      "evidence": {
+        "url": "https://tabby.tabbyml.com/docs/administration/license/",
+        "checked": "2026-11-28",
+        "quote": "community license is free and can be used by anyone. Team and Enterprise licenses are paid and offer additional features."
+      },
+      "reason": "The license page says the community license can be used by anyone; it sets no small-team limit."
+    },
+    {
+      "op": "fact",
+      "id": "tabby",
+      "kind": "benefit",
+      "expect": "Tabby provides code completion and chat with central model, repository and user-group administration.",
+      "value": "Tabby lets a team run its own LLM-powered code completion server, with IDE extensions, chat and central administration of models, repositories and users.",
+      "evidence": {
+        "url": "https://tabby.tabbyml.com/docs/welcome/",
+        "checked": "2026-11-28",
+        "quote": "With Tabby, every team can set up its own LLM-powered code completion server with ease."
+      },
+      "reason": "The fact cited www.tabbyml.com, which no longer describes Tabby."
+    }
+  ]
+}

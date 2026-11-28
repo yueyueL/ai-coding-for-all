@@ -21,7 +21,7 @@ runtime itself.
 
 ## Why it's here
 
-The hub's [Data & APIs track](tutorials/data-and-apis/build-a-tiny-json-api.md)
+Our [Data & APIs track](tutorials/data-and-apis/build-a-tiny-json-api.md)
 builds a small JSON API that runs on Node, so this is the reference you
 return to when you need to confirm exactly how a built-in module works
 rather than trusting an AI's guess. It is free, needs no account, and is

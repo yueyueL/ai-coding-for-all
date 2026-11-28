@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-ovhcloud-ai-endpoints-free-trial",
+  "title": "OVHcloud AI Endpoints: still a US$200 one-month first-project credit; playground needs no sign-up",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:ovhcloud-ai-endpoints-free-trial"
+  ],
+  "rationale": "Re-read on 2026-11-28. The Free AI API page still offers \"Public Cloud free trial : Launch your first project today with US$ 200 free credit\", still limits the trial to a first-time Public Cloud project for new or existing customers who have not created one before, still says the voucher needs \"a valid payment method saved in their OVHcloud customer account\" and is valid for one (1) month once activated, and still restricts it to Public Cloud services bought directly from OVHcloud in all available Public Cloud regions, excluding free offers and free betas. The AI Endpoints catalogue page still lets you \"Compare and test open-weight models ... no sign-up required\" and move to production on the same OpenAI-compatible API. For a person: the summary's \"two requests per minute\" for anonymous use is not stated on either page; the FAQ now says only that anonymous playground use is limited to \"a set number\" of requests per minute, per IP and per model.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "ovhcloud-ai-endpoints-free-trial",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.ovhcloud.com/en/public-cloud/free-ai-api/",
+        "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/"
+      ],
+      "quotes": [
+        {
+          "url": "https://www.ovhcloud.com/en/public-cloud/free-ai-api/",
+          "quote": "To use this voucher, the holder must have a valid payment method saved in their OVHcloud customer account."
+        },
+        {
+          "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
+          "quote": "Compare and test open-weight models for text, code, voice and vision, no sign-up required."
+        }
+      ]
+    }
+  ]
+}

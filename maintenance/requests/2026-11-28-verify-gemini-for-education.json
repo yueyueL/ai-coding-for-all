@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-gemini-for-education",
+  "title": "Gemini for Education: still no cost for qualifying institutions; limits table and eligibility re-read",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:gemini-for-education"
+  ],
+  "rationale": "Re-read on 2026-11-28. The Gemini for Education page still says an institution can get it at no cost by signing up for Education Fundamentals, even with a different primary productivity suite, by enabling only the Gemini app, and that students under 18 get a distinct experience with extra guardrails. Google's Workspace for Education qualifications page still requires government-recognized, accredited schools delivering instruction (higher education must award degrees). The education limits table still gives the core service all ages, Pro, Thinking and Fast, a 32 thousand context window, 1 Deep Research report per 4 hours, Audio Overviews and Workspace connections (Canvas and Gems as general features), with 18+ for Google AI Pro for Education, and still says school chats and files are not reviewed by humans or used to improve generative AI models. The June 2025 Workspace Updates post (all ages) still stands; the web app is still in more than 70 languages and over 230 countries and territories; Gemini certifications are still free and valid for 3 years; Education Fundamentals is still at no cost; and the Gemini FAQ the privacy link redirects to still says submissions are not reviewed by humans or used to train models.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "gemini-for-education",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://edu.google.com/ai/gemini-for-education/",
+        "https://support.google.com/a/answer/134628?hl=en",
+        "https://support.google.com/gemini/answer/14620100?co=DASHER._Family%3DEducation&hl=en",
+        "https://workspaceupdates.googleblog.com/2025/06/the-gemini-app-is-now-available-for-all-google-workspace-for-education-users.html",
+        "https://support.google.com/gemini/answer/13575153?hl=en",
+        "https://edu.google.com/learning-center/certifications/",
+        "https://edu.google.com/workspace-for-education/editions/education-fundamentals/",
+        "https://support.google.com/a/answer/14130944?co=DASHER._Family%3DEducation&hl=en-GB"
+      ],
+      "quotes": [
+        {
+          "url": "https://edu.google.com/ai/gemini-for-education/",
+          "quote": "Your institution can get Gemini for Education at no cost by signing up for Google for Education Fundamentals, even if you use a different primary productivity suite."
+        },
+        {
+          "url": "https://support.google.com/a/answer/134628?hl=en",
+          "quote": "K–12 and higher institutions must be government-recognized, accredited schools delivering instruction to students."
+        },
+        {
+          "url": "https://support.google.com/gemini/answer/14620100?co=DASHER._Family%3DEducation&hl=en",
+          "quote": "When you use Gemini Apps with a school Google Account, your chats and uploaded files in Gemini Apps won’t be reviewed by human reviewers or otherwise used to improve generative AI models."
+        },
+        {
+          "url": "https://workspaceupdates.googleblog.com/2025/06/the-gemini-app-is-now-available-for-all-google-workspace-for-education-users.html",
+          "quote": "We are expanding support for the Gemini app for Google Workspace for Education users of all ages"
+        },
+        {
+          "url": "https://support.google.com/gemini/answer/13575153?hl=en",
+          "quote": "The Gemini web app is currently available in more than 70 languages and over 230 countries and territories."
+        },
+        {
+          "url": "https://edu.google.com/learning-center/certifications/",
+          "quote": "Distinguish yourself with Gemini certification."
+        },
+        {
+          "url": "https://edu.google.com/workspace-for-education/editions/education-fundamentals/",
+          "quote": "Google Workspace for Education Fundamentals is a suite of secure and easy-to-use tools, with AI-driven features to create more personalized and engaging learning experiences provided at no cost."
+        },
+        {
+          "url": "https://support.google.com/a/answer/14130944?co=DASHER._Family%3DEducation&hl=en-GB",
+          "quote": "Submissions aren't reviewed by human reviewers or otherwise used to train generative AI models."
+        }
+      ]
+    }
+  ]
+}

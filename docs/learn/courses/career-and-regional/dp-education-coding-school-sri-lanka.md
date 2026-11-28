@@ -59,6 +59,6 @@ are designed mainly for children.
   request-a-campus form; opening hours, available equipment, and attendance
   costs are not published, so contact a centre before travelling.
 - This teaches coding foundations rather than AI-assisted development.
-  Continue with the hub's
+  Continue with our
   [first AI conversation](tutorials/first-steps/your-first-conversation-with-an-ai.md)
   once you can explain one project without the video.

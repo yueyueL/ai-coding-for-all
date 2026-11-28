@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "id": "2026-11-28-rename-hostinger-horizons",
+  "title": "Hostinger Horizons is now Hostinger AI Builder",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read Hostinger's pages on 2026-11-28. Every Horizons address now answers 301 to its AI Builder equivalent: /horizons to /ai-builder, /horizons/pricing to /ai-builder/pricing, the Horizons help collection to /support/ai-builder/ and the Horizons hosting-requirements article to the AI Builder one. The AI Builder page's FAQ says Hostinger AI Builder \"evolved from merging our website builder and Horizons into a single builder with two modes – Manual for drag-and-drop editing, and Agentic for vibe coding.\" That is the provider saying the product this row describes continues under a new name, so the row is renamed (the old name stays as \"(formerly Hostinger Horizons)\"; the id stays), and its homepage, documentation and pricing links move to the canonical AI Builder pages. Cost stays freemium: the AI Builder FAQ says \"both building modes can be tested for free, no card required\" (250 free credits for Agentic mode), while the pricing page lists only paid plans (Premium, Unlimited, Cloud Startup; \"All plans are paid upfront.\"). The free trial goes into the application fact; costEvidence still names the old Horizons pricing address, which now redirects to that paid-only pricing page, and no operation can re-point it without changing cost (costNote is refused on a freemium row), so that is left for a person. The five facts named Horizons or cited its retired pages; each now quotes the current AI Builder page, its hosting-requirements article or its pricing FAQ. The old prerequisite (exported code cannot be re-imported) is not on any current page and is replaced by the code-download condition. After apply, README's generated landscape section still shows the old name and URL until npm run readme:landscape is run.",
+  "tasks": [
+    "stale-evidence:hostinger-horizons"
+  ],
+  "operations": [
+    {
+      "op": "rename",
+      "id": "hostinger-horizons",
+      "name": "Hostinger AI Builder",
+      "reason": "Hostinger merged Horizons and its website builder into Hostinger AI Builder; every Horizons page now redirects to AI Builder."
+    },
+    {
+      "op": "update",
+      "id": "hostinger-horizons",
+      "set": {
+        "homepage": "https://www.hostinger.com/ai-builder",
+        "summary": "Hosted AI builder for websites and web apps, with chat-based and drag-and-drop modes, an integrated backend, Hostinger hosting and code export.",
+        "links.documentation": "https://www.hostinger.com/support/ai-builder/",
+        "links.pricing": "https://www.hostinger.com/ai-builder/pricing"
+      },
+      "expect": {
+        "homepage": "https://www.hostinger.com/horizons",
+        "summary": "Hosted AI web-app builder with managed backend, authentication, integrations, deployment, code export and plan-metered prompt credits.",
+        "links.documentation": "https://www.hostinger.com/support/collections/11587877-hostinger-horizons",
+        "links.pricing": "https://www.hostinger.com/horizons/pricing"
+      },
+      "evidence": {
+        "url": "https://www.hostinger.com/ai-builder",
+        "checked": "2026-11-28",
+        "quote": "It’s evolved from merging our website builder and Horizons into a single builder with two modes – Manual for drag-and-drop editing, and Agentic for vibe coding."
+      },
+      "reason": "Every Horizons address now redirects to the AI Builder page that replaced it."
+    },
+    {
+      "op": "fact",
+      "id": "hostinger-horizons",
+      "kind": "eligibility",
+      "expect": "A Hostinger account and compatible hosting are needed for ongoing creation and publication; the limited trial does not include live hosting.",
+      "value": "Creating, publishing or exporting a project needs an active Web, Cloud or Agency hosting plan, which includes AI Builder; VPS hosting is not compatible.",
+      "evidence": {
+        "url": "https://www.hostinger.com/support/hostinger-ai-builder-hosting-requirements/",
+        "checked": "2026-11-28",
+        "quote": "You need one of the following active plans to create, publish, or export a Hostinger AI Builder project"
+      },
+      "reason": "The Horizons hosting-requirements article now redirects to the AI Builder one, which names the compatible plans."
+    },
+    {
+      "op": "fact",
+      "id": "hostinger-horizons",
+      "kind": "application",
+      "expect": "Start a Horizons project, describe the app, iterate within the plan credit allowance and publish through Hostinger hosting.",
+      "value": "Describe a website or web app in chat (Agentic mode) or edit it with drag and drop (Manual mode), then publish it on a Hostinger hosting plan; both modes can be tried free with no card.",
+      "evidence": {
+        "url": "https://www.hostinger.com/ai-builder",
+        "checked": "2026-11-28",
+        "quote": "Yes – both building modes can be tested for free, no card required."
+      },
+      "reason": "Horizons projects are now AI Builder projects with two building modes, both of which can be tried free."
+    },
+    {
+      "op": "fact",
+      "id": "hostinger-horizons",
+      "kind": "benefit",
+      "expect": "The managed workflow can generate full-stack pages, authentication, databases and integrations and can export source code.",
+      "value": "Builds websites and web apps with an integrated backend for data, user accounts, files and email, and connects services such as Stripe and Google AdSense.",
+      "evidence": {
+        "url": "https://www.hostinger.com/ai-builder",
+        "checked": "2026-11-28",
+        "quote": "Integrated backend Add data, user accounts, files, and email."
+      },
+      "reason": "The fact cited the retired Horizons page; code download is now the prerequisite fact."
+    },
+    {
+      "op": "fact",
+      "id": "hostinger-horizons",
+      "kind": "commitment",
+      "expect": "Horizons and hosting are separate entitlements; editing stops when Horizons expires and hosting lapse can affect the deployed app or data.",
+      "value": "AI Builder comes with the hosting plan: a project goes offline as soon as the plan expires, and its data is deleted if the plan is canceled, refunded or not renewed in time.",
+      "evidence": {
+        "url": "https://www.hostinger.com/support/hostinger-ai-builder-hosting-requirements/",
+        "checked": "2026-11-28",
+        "quote": "Your project becomes unavailable immediately if your hosting plan expires, until you renew it."
+      },
+      "reason": "AI Builder is included with the hosting plan rather than sold as a separate Horizons entitlement."
+    },
+    {
+      "op": "fact",
+      "id": "hostinger-horizons",
+      "kind": "prerequisite",
+      "expect": "Exported source can be hosted elsewhere but cannot be re-imported into Horizons for continued editing.",
+      "value": "Downloading the code needs a paid plan and works in Agentic mode; a project started in Manual mode must switch to Agentic mode first.",
+      "evidence": {
+        "url": "https://www.hostinger.com/ai-builder/pricing",
+        "checked": "2026-11-28",
+        "quote": "With any paid Hostinger AI Builder plan, you can download the code whenever you need – currently, this is available in Agentic mode."
+      },
+      "reason": "The re-import limit is not on any current page; the pricing FAQ states when code can be downloaded."
+    }
+  ]
+}

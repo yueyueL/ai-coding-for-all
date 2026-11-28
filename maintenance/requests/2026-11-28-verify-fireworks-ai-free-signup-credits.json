@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-fireworks-ai-free-signup-credits",
+  "title": "Fireworks AI free signup credits: the billing FAQ still documents the $1 starter credit",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Fireworks' pages on 2026-11-28. The credits FAQ still describes \"your $1 starter credit\" and answers \"What happens when I finish my $1 credit?\": without a payment method the account is suspended until one is added; with one, add credits to continue. The cost FAQ still says Fireworks uses a usage-based pre-paid billing system, charged per token for serverless inference, per GPU time for on-demand deployments and per training token or GPU hour for training. The prepaid-billing announcement still says usage pauses at a $0 balance when auto reload is off. The privacy link still answers. Not verified, for a person: https://fireworks.ai/pricing (the cost evidence and the eligibility, application and deadline facts) has been redesigned and no longer mentions the $1 credit at all, so those items need re-sourcing to the FAQ or rewording; and https://fireworks.ai/terms-of-service (access, prerequisite and region) now serves a compressed PDF that a plain fetch cannot read as text.",
+  "tasks": ["stale-evidence:fireworks-ai-free-signup-credits"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "fireworks-ai-free-signup-credits",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit",
+        "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost",
+        "https://fireworks.ai/blog/billing-migration-to-prepaid",
+        "https://fireworks.ai/privacy-policy"
+      ],
+      "quotes": [
+        {"url": "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit", "quote": "What happens when I finish my $1 credit? When you finish your $1 credit, the following occurs:"},
+        {"url": "https://docs.fireworks.ai/faq-new/billing-pricing/how-much-does-fireworks-cost", "quote": "Fireworks AI uses a usage-based pre-paid billing system."},
+        {"url": "https://fireworks.ai/blog/billing-migration-to-prepaid", "quote": "If your balance reaches $0 and auto reload is off, usage pauses until you add more credits."},
+        {"url": "https://fireworks.ai/privacy-policy", "quote": "This Privacy Notice explains how Fireworks., and its affiliates and subsidiaries"}
+      ]
+    }
+  ]
+}

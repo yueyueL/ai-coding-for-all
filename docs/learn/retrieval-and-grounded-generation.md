@@ -20,7 +20,7 @@ source → permission → version → extract → chunk → index → retrieve �
 Extraction is the step a tidy example skips. The tutorial below starts from
 text; PDFs, Office files and scanned pages have to be turned into it first,
 and reading order, tables and columns are where a corpus quietly loses the
-passage you will later fail to retrieve. The hub maps that layer as
+passage you will later fail to retrieve. We map that layer as
 [context ingestion and parsing](/landscape#tools-context-ingestion-parsing);
 [Docling](/landscape?q=Docling#landscape-entry-docling) is the one to look at
 first when your sources are PDFs.
@@ -46,7 +46,7 @@ citation does not prove support.
 | What does a bounded institutional RAG case study look like? | [NIST NCCoE Chatbot](https://www.nccoe.nist.gov/projects/nccoe-chatbot) and [IR 8579 initial public draft](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8579.ipd.pdf) | A system grounded in a defined NIST publication corpus, with architecture and evaluation discussion; the project page still described comment review at the checked date |
 | How can lexical, embedding, contextual, and reranked retrieval fit together? | [Anthropic: Contextual Retrieval](learn/external-guides/anthropic-contextual-retrieval.md) | A detailed vendor engineering recipe and retrieval-failure measurements |
 | What security problems arrive with vectors and shared knowledge bases? | [OWASP LLM Top 10](learn/external-guides/owasp-llm-top-10.md), especially LLM08 | Source validation, access control, poisoning, cross-context leakage, and monitoring |
-| How do I try embeddings without sending text to a hosted embedding API? | [Ollama embed API](https://docs.ollama.com/api/embed) after the hub's [first local model setup](tutorials/setup/ollama-first-local-model.md) | A local numeric embedding route; hardware and model download still matter |
+| How do I try embeddings without sending text to a hosted embedding API? | [Ollama embed API](https://docs.ollama.com/api/embed) after our [first local model setup](tutorials/setup/ollama-first-local-model.md) | A local numeric embedding route; hardware and model download still matter |
 | How does RAG appear inside a larger agent curriculum? | [Microsoft AI Agents for Beginners](learn/courses/ai-assisted-development/microsoft-ai-agents-for-beginners.md) | An official multilingual agentic-RAG lesson; reading is free, while running its main samples usually needs Microsoft Foundry/Azure |
 | How can an agent explore beyond one top-k result list? | Jason Liu's [Beyond Chunks](https://jxnl.co/writing/2025/08/27/facets-context-engineering/) | A practitioner argument for returning source metadata, counts, categories, and useful refinement paths so a later tool call can search more deliberately |
 | Is there a hosted free experiment for embedding and reranking? | [Cohere](opportunities/model-apis/cohere.md) | A free evaluation key with documented Embed and Rerank limits; it is not permitted for production, and trial inputs are not a private-data route |
@@ -95,7 +95,7 @@ Choose storage from the measured problem:
 | Private text needs local embeddings | [Ollama embed API](https://docs.ollama.com/api/embed) | Text can stay on the machine during embedding; verify every other network and telemetry path separately |
 
 These are starting options, not a leaderboard, and they are not the whole
-layer: if a measured problem sends you past the four rows above, the hub maps
+layer: if a measured problem sends you past the four rows above, we map
 [retrieval and vector stores](/landscape#tools-retrieval-vector-stores) with
 the official evidence and check date available for each entry. SQLite FTS5 is
 enough for many

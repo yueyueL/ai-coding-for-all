@@ -114,6 +114,7 @@ these are open worldwide.
 | South Africa (and 1 more elsewhere) | [CodeYourFuture](opportunities/bootcamps/codeyourfuture.md) | Bootcamp for one group | Cohort |
 | South Africa (Cape Town) | [AWS Skills Center Cape Town](opportunities/free-training/aws-skills-center-cape-town.md) | Live classes | Open — virtual classes offered |
 | South Africa, Kenya, Nigeria | [Google Hustle Academy](opportunities/free-training/google-hustle-academy.md) | Funded programme | Open (2026 round) |
+| South Africa | [WeThinkCode_ software development academy (South Africa)](opportunities/bootcamps/index.md#shelf-entry-wethinkcode-software-development-academy) | Bootcamp | Open |
 | South Africa | [YES × Microsoft AI Skills Initiative](opportunities/free-training/index.md#shelf-entry-yes-microsoft-ai-skills-south-africa) | Funded programme | Open |
 | South Sudan | [DISK — digital skills programme (South Sudan)](opportunities/free-training/index.md#shelf-entry-disk-digital-skills-south-sudan) | Funded programme | Check |
 | Sudan | [Sudanese Learning Hub — Cisco Network Academy (Sadagaat)](opportunities/free-training/index.md#shelf-entry-sadagaat-sudanese-learning-hub-cisco) | Funded programme | Open |
@@ -177,7 +178,7 @@ check the partner before planning around it. And it is aimed at adults who are
 | Bangladesh | [IsDB-BISEW IT Scholarship Programme](opportunities/bootcamps/index.md#shelf-entry-isdb-bisew-it-scholarship-programme) | Bootcamp | Deadline 15 Dec 2026 |
 | Brunei | [AITI Digital Upskilling Training Programme (Brunei)](opportunities/free-training/index.md#shelf-entry-aiti-digital-upskilling-brunei) | Funded programme | Open |
 | Cambodia | [MoEYS: AI programming with Scratch (Cambodia)](learn/courses/career-and-regional/moeys-khmer-scratch-ai.md) | Open course or platform | Open — free 45-hour Khmer Scratch-and-AI course; account and learner-role prerequisites |
-| Fiji | [TSLS Micro Qualification Grants (Fiji)](opportunities/free-training/index.md#shelf-entry-tsls-micro-qualification-grants-fiji) | Help paying for a course | Open |
+| Fiji | [TSLS Micro Qualification Grants (Fiji)](opportunities/free-training/index.md#shelf-entry-tsls-micro-qualification-grants-fiji) | Help paying for a course | Check |
 | India | [Bharat AI Initiative by HCL GUVI and OpenAI](opportunities/free-training/index.md#shelf-entry-bharat-ai-initiative-hcl-guvi-openai) | Funded programme | Check |
 | India | [ICT Academy Learnathon 2026](opportunities/free-training/index.md#shelf-entry-ict-academy-learnathon-2026) | Funded programme | Check |
 | India | [NavGurukul School of Programming](opportunities/bootcamps/index.md#shelf-entry-navgurukul-school-of-programming) | Bootcamp for one group | Open |
@@ -215,7 +216,7 @@ check the partner before planning around it. And it is aimed at adults who are
 | Singapore | [AI Apprenticeship Programme, AIAP (AI Singapore)](opportunities/bootcamps/index.md#shelf-entry-ai-singapore-ai-apprenticeship-programme) | Apprenticeships | Deadline 29 Nov 2026 |
 | Singapore | [AI Singapore AIxTech](opportunities/free-training/index.md#shelf-entry-ai-singapore-aixtech) | Funded programme | Open |
 | South Korea | [AI·SW Maestro (AI·SW마에스트로)](opportunities/free-training/index.md#shelf-entry-ai-sw-maestro) | Funded programme | Check |
-| South Korea | [AIFFEL (모두의연구소)](opportunities/bootcamps/index.md#shelf-entry-aiffel) | Bootcamp | Deadline 22 Nov 2026 |
+| South Korea | [AIFFEL (모두의연구소)](opportunities/bootcamps/index.md#shelf-entry-aiffel) | Bootcamp | Deadline 7 Dec 2026 |
 | South Korea | [K-Digital Training](opportunities/free-training/index.md#shelf-entry-korea-k-digital-training) | Funded programme | Open |
 | Sri Lanka | [DP Education Coding School (Sri Lanka)](learn/courses/career-and-regional/dp-education-coding-school-sri-lanka.md) | Open course or platform | Open — free Sinhala coding lessons, viewable from anywhere |
 | Taiwan | [AIS3 新型態資安暑期課程 (AIS3 summer school)](opportunities/free-training/index.md#shelf-entry-ais3-taiwan-summer-school) | Short school | Cohort |
@@ -339,7 +340,7 @@ for the cohort you want.
 | United States | [Ada Developers Academy](opportunities/bootcamps/index.md#shelf-entry-ada-developers-academy) | Bootcamp | Open |
 | United States | [Aspiritech Academy](opportunities/bootcamps/index.md#shelf-entry-aspiritech-academy) | Bootcamp for one group | Check |
 | United States | [auticon Training Institute](opportunities/bootcamps/index.md#shelf-entry-auticon-training-institute) | Bootcamp for one group | Check |
-| United States | [Code the Dream](opportunities/bootcamps/index.md#shelf-entry-code-the-dream) | Bootcamp | Cohort |
+| United States | [Code the Dream](opportunities/bootcamps/index.md#shelf-entry-code-the-dream) | Bootcamp | Deadline 21 Mar 2027 |
 | United States | [Emergent Works TECK](opportunities/bootcamps/index.md#shelf-entry-emergent-works-teck) | Bootcamp for one group | Open |
 | United States | [Justice Through Code](opportunities/bootcamps/index.md#shelf-entry-justice-through-code) | Bootcamp for one group | Check |
 | United States | [Merit America](opportunities/bootcamps/index.md#shelf-entry-merit-america) | Bootcamp | Open |

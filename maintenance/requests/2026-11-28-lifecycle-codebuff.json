@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-codebuff",
+  "title": "Codebuff: shutting down on 1 December 2026, new purchases closed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The Codebuff pricing page, re-read today, says \"Codebuff is shutting down on December 1, 2026, so new purchases are closed\"; its $100, $200 and $500 monthly plans are marked Closed, and it points readers to Freebuff (freebuff.com), which it calls free. The GitHub repository the row links (CodebuffAI/codebuff) now redirects to CodebuffAI/freebuff, \"The free coding agent\". The row becomes closing, dated the provider's shutdown day. Freebuff is not in the catalogue, so no successor is named; after 1 December a person can retire the row and decide whether Freebuff merits its own review. The cost evidence is not re-stamped: the page no longer shows a free tier, and new purchases are closed.",
+  "tasks": ["stale-evidence:codebuff"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "codebuff",
+      "to": "closing",
+      "date": "2026-12-01",
+      "note": "Codebuff shuts down on December 1, 2026, and new purchases are already closed. The pricing page points to Freebuff (freebuff.com), which it says is free; the GitHub repository now redirects to CodebuffAI/freebuff.",
+      "expect": {"lifecycle": "open"},
+      "evidence": {
+        "url": "https://www.codebuff.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "Codebuff is shutting down on December 1, 2026, so new purchases are closed."
+      }
+    }
+  ]
+}

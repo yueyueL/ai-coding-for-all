@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "2026-11-27-lifecycle-indesiahack-2026",
+  "title": "IndesIAhack 2026: registration closed early, and no later edition is announced",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The homepage, re-read today, says registration for the 25–27 November 2026 edition closed earlier than planned because of high demand (\"Inscripciones cerradas antes de lo previsto por la alta demanda\") and announces no later edition. The passed window becomes 'check' with a present-tense note, the deadline fact is rewritten to say registration is closed, and the summary drops its stale \"register by 23 Nov 2026\".",
+  "tasks": ["deadline-passed:indesiahack-2026"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "indesiahack-2026",
+      "to": "check",
+      "expect": {"lifecycle": "deadline"},
+      "note": "Registration for the 2026 edition (25–27 November 2026 at ETSIT UPM, Madrid) is closed: the homepage says it closed earlier than planned because of high demand. No later edition is announced.",
+      "evidence": {
+        "url": "https://indesiahack.org/",
+        "checked": "2026-11-27",
+        "quote": "Inscripciones cerradas antes de lo previsto por la alta demanda."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "indesiahack-2026",
+      "kind": "deadline",
+      "expect": "Registration runs 26 October to 23 November 2026; registering in advance does not guarantee a place.",
+      "value": "Registration for the 2026 edition is closed; the homepage says it closed earlier than planned because of high demand, and that students who registered confirm their place in person on the first day.",
+      "evidence": {
+        "url": "https://indesiahack.org/",
+        "checked": "2026-11-27",
+        "quote": "Inscripciones cerradas antes de lo previsto por la alta demanda. Si ya te has inscrito, la plaza se confirma presencialmente el primer día."
+      }
+    },
+    {
+      "op": "update",
+      "id": "indesiahack-2026",
+      "set": {"summary": "Free three-day industrial-AI hackathon in Madrid for adult students enrolled in Spain, on five company challenges with cash prizes."},
+      "expect": {"summary": "Free three-day industrial-AI hackathon in Madrid for adult students enrolled in Spain, on five company challenges with cash prizes; register by 23 Nov 2026."},
+      "evidence": {
+        "url": "https://indesiahack.org/",
+        "checked": "2026-11-27",
+        "quote": "Inscripciones cerradas por alta demanda"
+      }
+    }
+  ]
+}

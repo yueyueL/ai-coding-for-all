@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-cubic",
+  "title": "Cubic: privacy page no longer says code is deleted after review; free tiers and plans unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the pricing page, the two docs pages and the privacy policy today. Pricing still offers Starter free with 20 PR reviews a month and says cubic is free for public repositories (connect one to get reviews); paid plans are Team $30, Pro $79 and Max $160 per developer a month billed yearly, with 40k, 80k and 160k reviewed lines, so freemium, the eligibility and the benefit facts hold. The introduction still has you sign up and install the cubic GitHub App on chosen repositories (GitHub only), with a 7-day trial and no card. The privacy and security page still describes a new isolated container per review, encryption in transit and at rest, and no model training by its AI providers, but it no longer says the sandboxes are short-lived or that code is deleted after review, so the commitment fact drops that claim. All three links answered.",
+  "tasks": ["stale-evidence:cubic"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "cubic",
+      "kind": "commitment",
+      "expect": "Cubic says code is processed in isolated short-lived sandboxes, deleted after review and not used for model training; generated findings remain advisory.",
+      "value": "Cubic says each review runs in a new isolated container, data is encrypted in transit and at rest, and its AI providers may not train on customer code; generated findings remain advisory.",
+      "evidence": {
+        "url": "https://docs.cubic.dev/account/privacy-security",
+        "checked": "2026-11-28",
+        "quote": "Isolated sandbox – A new isolated container is launched."
+      },
+      "reason": "The privacy and security page no longer states that sandboxes are short-lived or that code is deleted after review."
+    },
+    {
+      "op": "verify",
+      "id": "cubic",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.cubic.dev/pricing-plans",
+        "https://docs.cubic.dev/ai-review/introduction",
+        "https://www.cubic.dev/privacy"
+      ],
+      "quotes": [
+        {"url": "https://www.cubic.dev/pricing-plans", "quote": "Yes, cubic is free for public repositories."},
+        {"url": "https://docs.cubic.dev/ai-review/introduction", "quote": "This will guide you through installing the cubic GitHub App on the repositories you want to analyze."},
+        {"url": "https://www.cubic.dev/privacy", "quote": "Complete details on each type of Personal Data collected are provided in the dedicated sections of this privacy policy or by specific explanation texts displayed prior to the Data collection."}
+      ]
+    }
+  ]
+}

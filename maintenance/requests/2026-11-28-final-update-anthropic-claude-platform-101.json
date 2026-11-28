@@ -1,0 +1,39 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-final-update-anthropic-claude-platform-101",
+  "title": "Claude Platform 101: the course page no longer promises a small free credit",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read both pages on 2026-11-28. The course page (https://academy.claude.com/courses/claude-platform-101) no longer says new Console accounts get \"a small amount of free credit to test the API\" (checked 2026-10-22). It now says: \"Before your first API call, check that you have credit on the Billing page in the Claude Console. If you have none, add credit there.\" It still shows \"Start course\" beside \"Sign in to save progress\". Anthropic's pricing FAQ (https://platform.claude.com/docs/en/about-claude/pricing) says \"New users receive free credits to test the API\" and gives no amount. The application fact now says what the course page says, and the costNote drops \"small\", as on the Anthropic API page on this site. The costNote update re-points costEvidence from https://academy.claude.com/ (checked 2026-10-22) to the pricing page, the page that describes the credit. The cost stays free.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "anthropic-claude-platform-101",
+      "set": {
+        "costNote": "The course is free; its code demos need a Claude Console account and API key, billed per token after free test credits for new users."
+      },
+      "expect": {
+        "costNote": "The course is free; its code demos need a Claude Console account and API key, billed per token after a small starter credit."
+      },
+      "evidence": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checked": "2026-11-28",
+        "quote": "New users receive free credits to test the API."
+      },
+      "reason": "Anthropic's pricing FAQ says new users receive free credits to test the API and gives no amount; \"small\" is not in the source."
+    },
+    {
+      "op": "fact",
+      "id": "anthropic-claude-platform-101",
+      "kind": "application",
+      "expect": "Start from the course page; signing in only saves progress. The page notes that new Console accounts get \"a small amount of free credit to test the API\", after which credit is added under Settings > Billing.",
+      "value": "Start from the course page; signing in only saves progress. The page says to check for credit on the Console's Billing page before the first API call and to add credit there if there is none.",
+      "evidence": {
+        "url": "https://academy.claude.com/courses/claude-platform-101",
+        "checked": "2026-11-28",
+        "quote": "Before your first API call, check that you have credit on the Billing page … If you have none, add credit there."
+      },
+      "reason": "The course page no longer mentions a small free credit; it tells learners to check for credit on the Billing page and add it there if there is none."
+    }
+  ]
+}

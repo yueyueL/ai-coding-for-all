@@ -11,7 +11,7 @@ format: reading
 made_by: university
 tags: [intermediate, free, courses, university-courses, guides, by-university, reading]
 maturity: experimental
-last_checked: "2026-08-29"
+last_checked: "2026-11-28"
 ---
 
 CMU 17-316/616 treats AI-assisted development as a complete software
@@ -31,14 +31,14 @@ with human judgment and defend what they accepted.
 ## Good to know
 
 - The public materials opened without an account when re-checked on
-  2026-07-25. This entry is for those materials, not CMU enrollment or
+  2026-11-28. This entry is for those materials, not CMU enrollment or
   academic credit.
 - **What is published is the Fall 2025 offering** — the schedule runs
   25 August to 5 December 2025. That is fine for a lifecycle map, which
   is how we recommend using it, but do not expect a live semester or
   the newest tool coverage.
 - Activities assume you can already code, set up development tools, and
-  work in a team. Complete beginners should use this hub's
+  work in a team. Complete beginners should use our
   [development lifecycle](handbook/understand/the-ai-assisted-development-lifecycle.md)
   and [project tutorials](tutorials/projects/index.md) first.
 - Some slides use specific commercial tools. Learn the process—specify,
@@ -47,7 +47,7 @@ with human judgment and defend what they accepted.
   current project. You do not need to copy the full semester.
 
 Two of the 24 slide decks — *15 – Making the LLM Obey* and *16 – Backend
-Discussion* — return 404 on the public site, checked 2026-08-29. Every other
+Discussion* — return 404 on the public site, checked 2026-11-28. Every other
 deck, and every assignment handout, downloads normally. Nothing on our side can
 fix an upstream file; you are not doing it wrong.
 

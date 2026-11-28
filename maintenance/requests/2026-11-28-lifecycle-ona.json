@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-ona",
+  "title": "Ona: new customer signup is closed and Ona points new users to Codex",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Ona's documentation home, re-read today, now opens with \"New customer signup is closed. Existing customers and new members joining existing organizations can continue using Ona. Thank you for your interest; get started with Codex.\" The billing guide says \"Ona Cloud is retired\" (only past invoices remain downloadable), and the pricing address still redirects to a contact-sales form. The row stays (the provider has not said the product ended), but its lifecycle becomes check with that note, so readers are not sent to a signup that no longer exists; a reviewer may prefer retiring it with replacedBy openai-codex. The eligibility, application, benefit and commitment facts described the retired self-serve Core plan (from $20 a month, 100 members, seven-day deletion of inactive Core environments), which the current pages no longer mention; they now quote the documentation home, the contact-sales page and the terms of service (\"Company does not currently use Customer Content to train proprietary AI models\"). The cost stays paid.",
+  "tasks": ["stale-evidence:ona"],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "ona",
+      "to": "check",
+      "note": "Ona is part of OpenAI. New customer signup is closed: only existing customers and new members of existing organizations can use it, and Ona points new users to Codex. The pricing page opens a contact-sales form.",
+      "expect": {"lifecycle": "open"},
+      "evidence": {
+        "url": "https://ona.com/docs/ona/getting-started",
+        "checked": "2026-11-28",
+        "quote": "New customer signup is closed."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "ona",
+      "kind": "eligibility",
+      "expect": "Self-serve organizations start on Core, which the pricing page lists from $20 a month with a monthly credit allocation that does not roll over; Enterprise is quoted separately. There is no free plan.",
+      "value": "New customer signup is closed. Existing customers, and new members joining an existing organization, can keep using Ona; Ona points new users to Codex.",
+      "evidence": {
+        "url": "https://ona.com/docs/ona/getting-started",
+        "checked": "2026-11-28",
+        "quote": "Existing customers and new members joining existing organizations can continue using Ona."
+      },
+      "reason": "Self-serve Core is gone; new customers can no longer sign up."
+    },
+    {
+      "op": "fact",
+      "id": "ona",
+      "kind": "application",
+      "expect": "Create an organization, connect a repository, define a dev container or automation and start an interactive or background agent session.",
+      "value": "In an existing organization, create a project with Dev Containers and Automations, then start an interactive session or run background agents on a schedule, on pull request events or from your issue tracker.",
+      "evidence": {
+        "url": "https://ona.com/docs/ona/getting-started",
+        "checked": "2026-11-28",
+        "quote": "Start a single interactive session, or run fleets of agents in the background on a schedule, on pull request events, or from your issue tracker."
+      },
+      "reason": "New organizations can no longer be created; the steps apply to existing organizations."
+    },
+    {
+      "op": "fact",
+      "id": "ona",
+      "kind": "benefit",
+      "expect": "Core supports up to 100 members, parallel environments, shared policies and agent work; Enterprise adds private VPC, audit controls, SSO, SLAs and dedicated support.",
+      "value": "Agents work in ephemeral, policy-enforced environments that connect to your repositories, tools and enterprise stack, and run in Ona's cloud or your own VPC.",
+      "evidence": {
+        "url": "https://ona.com/pricing/",
+        "checked": "2026-11-28",
+        "quote": "Flexible deployment: Run Ona in our cloud or your VPC, whatever your compliance requires."
+      },
+      "reason": "The pricing address now shows a contact-sales page; the Core plan is no longer offered."
+    },
+    {
+      "op": "fact",
+      "id": "ona",
+      "kind": "commitment",
+      "expect": "Hosted environments process and store code, conversations and outputs. Customers manage repository rights, secrets and restricted data; inactive Core environments are auto-deleted after seven days.",
+      "value": "Ona copies and uses customer content, including in hosted environments, to run the service and does not currently use it to train its own AI models. Customers remain responsible for user access and for checking every output.",
+      "evidence": {
+        "url": "https://ona.com/legal/terms-of-service",
+        "checked": "2026-11-28",
+        "quote": "Company does not currently use Customer Content to train proprietary AI models."
+      },
+      "reason": "The terms no longer mention Core environments or a seven-day deletion; they state the training and output-review terms."
+    }
+  ]
+}

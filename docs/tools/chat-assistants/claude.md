@@ -106,7 +106,7 @@ whichever is higher" in its
 <summary>Educator, open-source, research and organization programs</summary>
 
 Check the program that matches your situation before buying an individual
-plan. Each Hub card keeps the official application, eligibility and latest
+plan. Each of our cards keeps the official application, eligibility and latest
 recorded evidence together.
 
 - **US K-12 educator:** [Claude for Teachers](opportunities/educators.md#shelf-entry-anthropic-claude-for-teachers)
@@ -164,10 +164,11 @@ Generated code needs testing and review like any other assistant's output.
   maker's terminal agent, for when you want it to edit files and run commands
   instead of chatting; the free plan does not include it.
 - From your own code: [Anthropic API](opportunities/model-apis/anthropic-api.md)
-  — separately metered developer usage. Free and Pro do not include the
-  [monthly API credit](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans)
-  available on eligible Max and Team plans; claiming it requires linking a
-  Console organization (checked 2026-10-22).
+  — separately metered developer usage. Free, Pro and Enterprise do not
+  include the
+  [monthly API credit](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)
+  that Max, Ultra and Team plans include; claiming it requires linking a
+  Console organization (checked 2026-11-28).
 - Handbook: [verify everything](handbook/practice/verify-everything.md)
 - Skill: [prompting and context](skills/prompting-and-context.md)
 - Setup: [your first conversation with an AI](tutorials/first-steps/your-first-conversation-with-an-ai.md)

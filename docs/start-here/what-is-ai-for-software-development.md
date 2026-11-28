@@ -9,8 +9,8 @@ tags: [newcomer, free, guides]
 ---
 
 An AI assistant is a program you talk to in ordinary language. You type a
-[prompt](./glossary.md#prompt) — a question or request; it types back. The well-known ones — [ChatGPT](tools/chat-assistants/chatgpt.md), Google
-Gemini, [Claude](tools/chat-assistants/claude.md) — can chat about anything, and that includes reading,
+[prompt](./glossary.md#prompt) — a question or request; it types back. Assistants such as [ChatGPT](tools/chat-assistants/chatgpt.md),
+[Gemini](tools/chat-assistants/gemini.md) and [Claude](tools/chat-assistants/claude.md) can chat about anything, and that includes reading,
 writing, and explaining computer code.
 
 ## What actually changed

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-mistral-vibe-cli",
+  "title": "Mistral Vibe CLI: licence, install route and usage docs still match",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the Vibe CLI install quickstart, the GitHub repository and releases page, the Work with the CLI docs and Mistral's help article on training data on 2026-11-28. The CLI is still Apache-2.0 open source, manual install still needs Python 3.12 or later, and hosted models still need a Mistral sign-in or an API key, while local models and other providers' keys also work. The usage docs still cover agents with approval modes, skills, MCP, resumable sessions, programmatic mode and trusted folders. Releases continue (v3.1.5 on 24 November 2026).",
+  "tasks": ["stale-evidence:mistral-vibe-cli"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "mistral-vibe-cli",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli",
+        "https://github.com/mistralai/mistral-vibe",
+        "https://docs.mistral.ai/vibe/code/cli/work-with-cli",
+        "https://github.com/mistralai/mistral-vibe/releases",
+        "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models"
+      ],
+      "quotes": [
+        {"url": "https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli", "quote": "Python 3.12 or later (for manual install)."},
+        {"url": "https://github.com/mistralai/mistral-vibe", "quote": "Mistral Vibe is an open-source coding agent for your terminal."},
+        {"url": "https://docs.mistral.ai/vibe/code/cli/work-with-cli", "quote": "Vibe stores trusted folders in ~/.vibe/trusted_folders.toml."},
+        {"url": "https://github.com/mistralai/mistral-vibe/releases", "quote": "Releases · mistralai/mistral-vibe"},
+        {"url": "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models", "quote": "Enterprise customers are opted out of training by default."}
+      ]
+    }
+  ]
+}

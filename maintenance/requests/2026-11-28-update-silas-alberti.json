@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-silas-alberti",
+  "title": "Silas Alberti: name Devin Desktop (formerly Windsurf) in his role",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Read Cognition's Devin Desktop page on 2026-11-28; it says \"Devin Desktop is the new name for Windsurf.\" Every docs page already calls the editor 'Devin Desktop (formerly Windsurf)', but this person's role still said Cognition 'builds Devin and Windsurf'. Only the product name in the role changes; his title (SVP of Research, from the Berkeley RDI agenda in his evidence) is not re-verified here, and his checked date and evidence are unchanged.",
+  "operations": [
+    {
+      "op": "update",
+      "person": "silas-alberti",
+      "set": {
+        "role": "SVP of Research at Cognition, which builds Devin and Devin Desktop (formerly Windsurf)"
+      },
+      "expect": {
+        "role": "SVP of Research at Cognition, which builds Devin and Windsurf"
+      },
+      "evidence": {
+        "url": "https://devin.ai/desktop",
+        "checked": "2026-11-28",
+        "quote": "Devin Desktop is the new name for Windsurf."
+      },
+      "reason": "The product was renamed; the person record should use the name the rest of the site uses."
+    }
+  ]
+}

@@ -382,11 +382,11 @@ export const DirectionFork = React.memo(function DirectionFork({headingId}: {hea
                 <p className={styles.branchWant}>{direction.capability}</p>
               </div>
               <div className={styles.branchCell}>
-                <span className={styles.branchLabel}>First next action</span>
+                <span className={styles.branchLabel}>Start with</span>
                 <p className={styles.branchFirst}>{direction.firstAction}</p>
               </div>
               <div className={styles.branchCell}>
-                <span className={styles.branchLabel}>Evidence of progress</span>
+                <span className={styles.branchLabel}>Signs of progress</span>
                 <p className={styles.branchEvidence}>
                   {direction.evidence.charAt(0).toUpperCase() + direction.evidence.slice(1)}
                 </p>
@@ -626,7 +626,7 @@ export const TopicLadder = React.memo(function TopicLadder({
                             was left out). */}
                         {rung.marked > rung.named.length ? (
                           <p className={styles.rungMarked}>
-                            {`${rung.named.length} of ${n(rung.marked)} featured entries and starting points here`}
+                            {`${rung.named.length} of ${n(rung.marked)} featured or suggested entries shown`}
                           </p>
                         ) : null}
                       </>

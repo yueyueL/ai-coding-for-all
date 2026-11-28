@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "id": "2026-11-28-add-mit-6-s950-agency-with-ai",
+  "title": "Add MIT 6.S950 Agency with AI (Fall 2026)",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Learning discovery for the owner's priority, agentic software engineering. Read on 2026-11-28: MIT EECS's Fall 2026 undergraduate class 6.S950, taught by Shen Shen, teaches students to use agentic AI tools in applied machine-learning projects and to judge what to delegate, verify or keep: spec-driven development ('vibe or spec'), the abstraction ladder of programming, context management, harness engineering, multi-agent work, outsourced data, AI as generator and judge, and evals as experimental design. The public site embeds slides for each lecture given so far (ten of twelve on 2026-11-28) and publishes nine detailed lab handouts; Lab 5, for example, has students read a small agent's harness from the course's public GitHub repository, run it on a local Ollama model and work with Claude. Enrollment was limited to MIT students, with no listeners, and we found no recordings, so the row says what an outside reader can use. Level advanced: three MIT prerequisites (machine learning, programming, algorithms) are strictly enforced. It complements the software-engineering classes on the AI-assisted coding route (CMU 17-214, UT Austin CS 378, Stanford CS146S) with an applied-ML angle. Not Featured and not a suggested start: first offering, still in progress.",
+  "tasks": [],
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "resources/university-class-materials",
+      "row": {
+        "kind": "map-only",
+        "id": "mit-6-s950-agency-with-ai",
+        "name": "6.S950 Agency with AI: Effective AI Use in Applied Machine-Learning Projects (MIT)",
+        "homepage": "https://agencyai.mit.edu/",
+        "summary": "Fall 2026 MIT class on working with coding agents in applied ML projects: spec-driven work, harness engineering and evals, with public slides and labs.",
+        "cost": "free",
+        "costEvidence": {
+          "url": "https://agencyai.mit.edu/",
+          "checked": "2026-11-28"
+        },
+        "costNote": "Slides, lab handouts and the lab repository are public; labs pair a local Ollama model with Claude, which you supply yourself.",
+        "lifecycle": "open",
+        "scope": "course",
+        "level": "advanced",
+        "topics": [
+          "ai-assisted-coding",
+          "ai-agents",
+          "ai-evaluation"
+        ],
+        "skills": [
+          "plan-before-you-build",
+          "designing-ai-boundaries",
+          "evaluating-ai-outputs"
+        ],
+        "languageCodes": [
+          "en"
+        ],
+        "languageEvidence": {
+          "url": "https://agencyai.mit.edu/syllabus/",
+          "checked": "2026-11-28"
+        },
+        "facts": [
+          {
+            "kind": "benefit",
+            "value": "Lecture pages embed slides (ten of twelve so far) and all nine lab handouts are public, in four modules: framing and reading; build and the harness (vibe or spec, the abstraction ladder, the harness, multi-agent work); data and evaluation; reflection and writing.",
+            "url": "https://agencyai.mit.edu/",
+            "checked": "2026-11-28",
+            "quote": "Module 1: framing & reading … Module 2: build & the harness Lec 3: vibe or spec … Module 3: data & evaluation … Module 4: reflection & writing"
+          },
+          {
+            "kind": "prerequisite",
+            "value": "MIT's 6.390 Introduction to Machine Learning, 6.101 Fundamentals of Programming and 6.121 Introduction to Algorithms, strictly enforced.",
+            "url": "https://agencyai.mit.edu/",
+            "checked": "2026-11-28",
+            "quote": "Prereqs: 6.390 Introduction to Machine Learning … 6.101 Fundamentals of Programming … 6.121 Introduction to Algorithms … strictly enforced"
+          },
+          {
+            "kind": "eligibility",
+            "value": "Enrollment was limited to MIT students and is closed, with no listeners or cross-registration; outside readers can use the public lecture and lab pages, and we found no recordings linked.",
+            "url": "https://agencyai.mit.edu/",
+            "checked": "2026-11-28",
+            "quote": "Sign-up is closed, and every student offered a seat has been notified. No listener registration and no cross-registration, due to capacity constraints."
+          },
+          {
+            "kind": "application",
+            "value": "Labs are hands-on: Lab 5 has you read a small agent's harness from the course's public GitHub repository, run it with qwen3:1.7b on Ollama, then work with Claude to catch or prevent a failure and swap the model and harness.",
+            "url": "https://agencyai.mit.edu/lab5/",
+            "checked": "2026-11-28",
+            "quote": "You and your Claude will then help Baby Anigans catch or prevent a failure like this … Follow the guide and use qwen3:1.7b with Ollama."
+          },
+          {
+            "kind": "commitment",
+            "value": "Undergraduate class, 12 units: a lecture on Tuesdays and a lab on Thursdays, a semester-long project, and a personal portfolio of reusable AI workflows built along the way.",
+            "url": "https://agencyai.mit.edu/",
+            "checked": "2026-11-28",
+            "quote": "Level and units: U, 12 units … Schedule: Lectures Tuesday 2:30-4pm in 37-212, labs Thursday 2:30-4pm in 32-044 … A personal portfolio of reusable AI workflows accumulates alongside the project."
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "lectures-and-assignments",
+        "madeBy": "university"
+      },
+      "evidence": [
+        {
+          "url": "https://agencyai.mit.edu/",
+          "quote": "Examines the effective use of agentic AI tools in applied machine-learning work, such as a UROP or MEng project."
+        },
+        {
+          "url": "https://agencyai.mit.edu/",
+          "quote": "Introduces good agentic-AI practices such as spec-driven development, context management, and harness engineering"
+        },
+        {
+          "url": "https://agencyai.mit.edu/syllabus/",
+          "quote": "We follow an applied-ML project through reading, building, data and evaluation, and writing. Each module asks how to do that work well with AI."
+        }
+      ],
+      "notDuplicateOf": [
+        {
+          "id": "mit-6-5940-tinyml-and-efficient-ai-computing",
+          "reason": "A different MIT class: 6.5940 is about efficient deep learning on small devices, not about working with AI agents."
+        }
+      ]
+    }
+  ]
+}

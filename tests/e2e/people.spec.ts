@@ -766,6 +766,44 @@ test.describe('a row', () => {
     }
   });
 
+  // A touch tablet (accessibility review, 2026-11-28): a finger's follow link
+  // is 44px from the row's top, and the name's line was about 36px, so the
+  // line under the name ran under the link on most rows (54 of the first 60
+  // at 768×1024 on the live site). The phone hides the link; a mouse's is
+  // 28px.
+  test('on a touch tablet the follow link leaves the line under the name uncovered', async ({browser, baseURL}) => {
+    const context = await browser.newContext({baseURL, viewport: {width: 768, height: 1024}, isMobile: true, hasTouch: true});
+    const page = await context.newPage();
+    try {
+      await gotoHydrated(page, 'people?start=everyone');
+      await settled(page);
+      const rows = await page.evaluate(() => {
+        let checked = 0;
+        const covered: string[] = [];
+        for (const row of [...document.querySelectorAll('details[data-person-id]')].slice(0, 60)) {
+          const actions = row.parentElement?.querySelector(':scope > [data-row-actions]');
+          const line = row.querySelector(':scope > summary > :is([data-row-reason], [data-row-role])');
+          if (!actions || !line || actions.getClientRects().length === 0) continue;
+          checked += 1;
+          const link = actions.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(line);
+          const overlaps = [...range.getClientRects()].some(
+            (box) =>
+              Math.min(link.right, box.right) - Math.max(link.left, box.left) > 2 &&
+              Math.min(link.bottom, box.bottom) - Math.max(link.top, box.top) > 2,
+          );
+          if (overlaps) covered.push(row.getAttribute('data-person-id')!);
+        }
+        return {checked, covered};
+      });
+      expect(rows.checked, 'rows with their follow link beside the name').toBeGreaterThan(40);
+      expect(rows.covered, 'rows whose follow link covers the line under the name').toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+
   test('the A–Z strip lands a letter right under the header', async ({page}) => {
     for (const viewport of [{width: 1440, height: 900}, {width: 390, height: 844}]) {
       await page.setViewportSize(viewport);
@@ -782,6 +820,25 @@ test.describe('a row', () => {
         }, {message: `${viewport.width}px: M sits under the header`})
         .toBeLessThanOrEqual(2);
     }
+  });
+
+  // The strip does not stay pinned, the letters do: each pinned letter is a
+  // link back to the strip, so one tap from deep in the list reaches every
+  // letter (first-visit review 2026-11-27, ux-11: at J, about 60,000px down a
+  // phone, S was a long scroll either way).
+  test('a pinned letter goes back to the A–Z strip', async ({page}) => {
+    await page.setViewportSize({width: 390, height: 844});
+    await gotoHydrated(page, 'people?start=everyone');
+    await settled(page);
+    const strip = page.locator('nav[aria-label="Jump to a letter"]');
+    await strip.locator('a[href="#people-letter-M"]').click();
+    await expect(strip).not.toBeInViewport();
+    const back = page.getByRole('link', {name: 'M: back to the A–Z letters', exact: true});
+    await expect(back).toHaveAttribute('href', '#people-everyone');
+    await back.click();
+    await expect(strip).toBeInViewport();
+    await strip.locator('a[href="#people-letter-S"]').click();
+    await expect(page.locator('#people-letter-S')).toBeInViewport();
   });
 
   test('a Similar link lands even when a filter hides its target', async ({page}) => {

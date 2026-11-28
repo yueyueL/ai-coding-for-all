@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-khanmigo-for-teachers",
+  "title": "Khanmigo for Teachers: now offered in more than 180 countries and territories, not 44",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The Khanmigo FAQ, read today, still says \"To access Khanmigo for Teachers, you must be an educator who is 18 years or older and lives in one of these countries or territories\", and still restricts learner access to under-18s whose parents give them access or whose district is partnered. Its country link now goes to a Khan Academy blog post updated 4 December 2025: \"Khanmigo for Teachers is now available in more than 180 countries and territories, with 30+ additional experimental languages added\", except Cuba, Iran, North Korea, Syria and Russia-controlled Crimea, Donetsk and Luhansk. The record's 44-country list and English-only note are out of date. The cited teachers URL now redirects to Khan Academy for Teachers, which still says \"No paywalls. No ads.\", so the free cost holds.",
+  "tasks": ["stale-evidence:khanmigo-for-teachers"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "khanmigo-for-teachers",
+      "set": {"access.region": "Available in more than 180 countries and territories; not in Cuba, Iran, North Korea, Syria or the Russia-controlled Crimea, Donetsk and Luhansk regions of Ukraine."},
+      "expect": {"access.region": "44 listed countries and territories."},
+      "evidence": {
+        "url": "https://blog.khanacademy.org/teachers-in-44-countries-now-get-free-access-to-khanmigo-in-english-thanks-to-microsoft-support/",
+        "checked": "2026-11-28",
+        "quote": "Khanmigo for Teachers is now available in more than 180 countries and territories"
+      },
+      "reason": "The country list the Khanmigo FAQ links to now names more than 180 countries and territories, with five exclusions."
+    },
+    {
+      "op": "fact",
+      "id": "khanmigo-for-teachers",
+      "kind": "region",
+      "expect": "44 listed countries and territories.",
+      "value": "Available in more than 180 countries and territories, with 30+ experimental languages besides English; not in Cuba, Iran, North Korea, Syria or the Russia-controlled Crimea, Donetsk and Luhansk regions of Ukraine.",
+      "evidence": {
+        "url": "https://blog.khanacademy.org/teachers-in-44-countries-now-get-free-access-to-khanmigo-in-english-thanks-to-microsoft-support/",
+        "checked": "2026-11-28",
+        "quote": "Currently, access is not available in Cuba, Iran, the Democratic People’s Republic of Korea, Syria, or Russia-controlled territories in the Crimea, Donetsk, and Luhansk regions of Ukraine."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "khanmigo-for-teachers",
+      "kind": "eligibility",
+      "expect": "Educators aged 18 or older living in one of 44 listed countries or territories; English-language interface. Learner access is separate and restricted to under-18s via a parent or a partnered school district.",
+      "value": "Educators aged 18 or older who live in a country or territory where Khanmigo for Teachers is offered. Learner access is separate and restricted to under-18s via a parent or a partnered school district.",
+      "evidence": {
+        "url": "https://www.khanmigo.ai/",
+        "checked": "2026-11-28",
+        "quote": "To access Khanmigo for Teachers, you must be an educator who is 18 years or older and lives in one of these countries or territories."
+      }
+    },
+    {
+      "op": "verify",
+      "id": "khanmigo-for-teachers",
+      "checked": "2026-11-28",
+      "urls": ["https://www.khanmigo.ai/teachers"],
+      "quotes": [
+        {"url": "https://www.khanmigo.ai/teachers", "quote": "No paywalls. No ads. Just powerful free learning tools built for classrooms like yours."}
+      ]
+    }
+  ]
+}

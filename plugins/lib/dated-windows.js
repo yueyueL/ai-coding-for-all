@@ -586,7 +586,7 @@ function icsEvent(window, site) {
   const next = addDays(window.date, 1).replace(/-/g, '');
   const stamp = `${(window.checked ?? window.date).replace(/-/g, '')}T000000Z`;
   const what =
-    window.lifecycle === 'cohort' ? 'Cohort date' : window.lifecycle === 'closing' ? 'Service closes' : 'Closes';
+    window.lifecycle === 'cohort' ? 'Next date' : window.lifecycle === 'closing' ? 'Service closes' : 'Closes';
   const description = [
     // The note speaks in the present tense of the day it was read, so it says
     // which day: a calendar keeps the event long after "is open" stopped

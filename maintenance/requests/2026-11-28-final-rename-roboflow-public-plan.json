@@ -1,0 +1,16 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-final-rename-roboflow-public-plan",
+  "title": "Roboflow: name the row after the plan that exists, the Free Tier",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Roboflow's pricing page (https://roboflow.com/pricing) on 2026-11-28. The $0 plan is listed as \"For Individuals and Startups / Free Tier / $0\" with \"10 credits included a month\", and the FAQ says: \"The Free Tier is $0 and includes 10 credits a month, private projects, model weights download, and unlimited admin seats.\" The words \"Public plan\" no longer appear on the page. The row's summary and facts already describe the Free Tier (corrected earlier today), but its name, the card title, still names the retired Public plan. The rename keeps the id (roboflow-public-plan) and every link, and keeps the old name as \"(formerly Roboflow Public plan)\" for readers who search it. The track, provider-free-tiers, still fits: a $0 plan with 10 credits each month is a standing allowance. A rename carries no evidence block, so the quote is here. After apply, README.md's generated landscape section still prints the old name as a logo alt text until npm run readme:landscape runs.",
+  "operations": [
+    {
+      "op": "rename",
+      "id": "roboflow-public-plan",
+      "name": "Roboflow Free Tier",
+      "reason": "Roboflow's pricing page no longer lists a Public plan; its $0 plan is now called the Free Tier (checked 2026-11-28)."
+    }
+  ]
+}

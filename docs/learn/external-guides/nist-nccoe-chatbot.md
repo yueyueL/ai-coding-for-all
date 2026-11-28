@@ -47,7 +47,7 @@ defined document family. Read it to ask:
 - what a useful evaluation can measure;
 - which limitations remain even when the publisher controls the sources.
 
-It complements the hub's tiny synthetic fixture with a real institutional
+It complements our tiny synthetic fixture with a real institutional
 case without pretending the two have the same scale or assurance.
 
 ## What to question
@@ -92,4 +92,4 @@ choices. Do not import a component until you can name the failure it repairs.
 - [Public data and APIs for real projects](learn/collections/public-data-and-apis-for-projects.md)
   — source provenance, permission, freshness, and receipts before AI is added.
 - [What the research says](handbook/understand/what-the-research-says.md) —
-  how this hub separates a primary source, a case study, and a general claim.
+  how we separate a primary source, a case study, and a general claim.

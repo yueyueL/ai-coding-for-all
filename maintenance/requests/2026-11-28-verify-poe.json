@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-poe",
+  "title": "Poe: paid point plans beside limited free use and per-bot privacy shields unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Poe's subscription page, re-read today, still sells point-based plans (from 10 thousand points a day up to 8.25 million points a month, billed yearly or monthly; this fetch showed prices in Australian dollars, localized by region) that let subscribers \"Send and receive far more messages\" than free use, so the freemium cost holds. The privacy center (last updated 30 April 2026) still says every bot or app carries a privacy shield showing how it handles chats, and that half-shield third-party bots may use chats for training, so the prerequisite fact holds. The poe.com homepage answered 403 to this fetch; it is not cited as evidence.",
+  "tasks": ["stale-evidence:poe"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "poe",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://poe.com/subscription_plans",
+        "https://poe.com/pages/privacy-center"
+      ],
+      "quotes": [
+        {"url": "https://poe.com/subscription_plans", "quote": "All Poe subscription plans allow you to: Send and receive far more messages"},
+        {"url": "https://poe.com/pages/privacy-center", "quote": "Every bot or app has a privacy shield icon that indicates how it will handle your chats."}
+      ]
+    }
+  ]
+}

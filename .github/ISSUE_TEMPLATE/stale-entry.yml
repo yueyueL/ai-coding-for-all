@@ -47,11 +47,11 @@ body:
   - type: input
     id: checked
     attributes:
-      label: Date and region
-      description: When you looked, and from which country. Free tiers and program availability differ by country and change weekly.
+      label: Date you checked (and, optionally, your country)
+      description: When you looked. Free tiers and program availability differ by country and change weekly, so your country helps, but this issue is public beside your GitHub account; leave it out if you prefer.
       placeholder: 2026-07-25, Kenya
     validations:
-      required: true
+      required: false
   - type: dropdown
     id: impact
     attributes:

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-netlify-ai-gateway-free-plan",
+  "title": "Netlify AI Gateway Free plan: still 300 credits a month with a hard limit",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The credit-based plans page, read today, still gives the Free plan \"300 credits/month with credit hard limit\", still charges AI inference through AI Gateway at 180 credits per $1 USD and says \"Production deploys consume 15 credits\". The AI Gateway overview still says the gateway works on credit-based plans including Free, needs at least one production deploy, provides keys for Anthropic, OpenAI, Google Gemini and OpenRouter client libraries, and that \"Netlify does not override these keys\" when you set your own. The security and privacy page linked from the row still answers.",
+  "tasks": ["stale-evidence:netlify-ai-gateway-free-plan"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "netlify-ai-gateway-free-plan",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+        "https://docs.netlify.com/build/ai-gateway/overview/",
+        "https://docs.netlify.com/build/build-with-ai/security-and-privacy-for-ai-features/"
+      ],
+      "quotes": [
+        {"url": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/", "quote": "Production deploys consume 15 credits."},
+        {"url": "https://docs.netlify.com/build/ai-gateway/overview/", "quote": "Netlify does not override these keys."},
+        {"url": "https://docs.netlify.com/build/build-with-ai/security-and-privacy-for-ai-features/", "quote": "Netlify’s AI features exclusively use third-party providers for inference."}
+      ]
+    }
+  ]
+}

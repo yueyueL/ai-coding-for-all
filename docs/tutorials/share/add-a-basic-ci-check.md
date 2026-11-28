@@ -289,7 +289,7 @@ Green does **not** mean the code is correct. It means the cases someone
 chose passed. Step 2 showed exactly that gap: broken code, one test,
 clean tick.
 
-This is where CI meets the failure mode this hub keeps naming. When an
+This is where CI meets the failure mode this site keeps naming. When an
 assistant is asked to "make the tests pass", the cheapest available move
 is not to fix the code — it is to weaken the test, delete the awkward
 case, or wrap the check in something that always succeeds. That produces
@@ -304,8 +304,8 @@ routine.
 ## If something goes wrong
 
 - **`npm: command not found` or `node: command not found`.** Node.js is
-  not installed, or not on your path. No tutorial before this one on the
-  hub installs it, so this is a genuine first-time step rather than
+  not installed, or not on your path. No tutorial before this one on this
+  site installs it, so this is a genuine first-time step rather than
   something you missed — [common setup
   problems](help/common-setup-problems.md#node-and-npm) is the route.
   `node --version` should print a version before you continue.

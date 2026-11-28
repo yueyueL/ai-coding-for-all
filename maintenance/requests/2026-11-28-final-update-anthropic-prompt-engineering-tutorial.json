@@ -1,0 +1,28 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-final-update-anthropic-prompt-engineering-tutorial",
+  "title": "Anthropic prompt engineering tutorial: the new-user API credit has no published size",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read Anthropic's pricing page (https://platform.claude.com/docs/en/about-claude/pricing) on 2026-11-28. Its FAQ answers \"Are there free tiers or trials?\" with \"New users receive free credits to test the API.\" It gives no amount and no expiry, and does not call the credit small. The page's cost_note (\"a small, unpublished starter credit\") and access sentence (\"Anthropic says new users receive a small amount of free API credits\") now say only what the FAQ says, as the Anthropic API page on this site does since earlier today. Because cost_note is sourced from the pricing page, the update adds cost_source with that URL. In the same change, by hand: the body's \"Hands-on exercises\" bullet still attributes \"a small amount of free credits\" to the pricing FAQ, which does not say that. last_checked stays: the rest of the page was not re-read.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "anthropic-prompt-engineering-tutorial",
+      "set": {
+        "cost_note": "Free to read; the exercises need an Anthropic API key, billed per token after free test credits for new users (amount not published).",
+        "access": "All 9 chapters and the answer key are free to read on GitHub with no account. Running the interactive exercises needs an Anthropic API key from console.anthropic.com. Anthropic's pricing FAQ says new users receive free credits to test the API but gives no amount or expiry; verify the issued terms rather than relying on third-party figures."
+      },
+      "expect": {
+        "cost_note": "Free to read; the exercises need an Anthropic API key, billed per token after a small, unpublished starter credit.",
+        "access": "All 9 chapters and the answer key are free to read on GitHub with no account. Running the interactive exercises needs an Anthropic API key from console.anthropic.com. Anthropic says new users receive a small amount of free API credits but publishes no amount or short expiry; verify the issued terms rather than relying on third-party figures."
+      },
+      "evidence": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checked": "2026-11-28",
+        "quote": "Are there free tiers or trials? New users receive free credits to test the API."
+      },
+      "reason": "Anthropic's pricing FAQ says new users receive free credits to test the API and gives no amount or expiry; \"small\" is not in the source."
+    }
+  ]
+}

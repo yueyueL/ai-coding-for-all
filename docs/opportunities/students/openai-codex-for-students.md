@@ -16,7 +16,7 @@ access_countries: [United States, Canada]
 access_status: open
 access_account: application
 access_audience: [students]
-last_checked: "2026-11-11"
+last_checked: "2026-11-28"
 ---
 
 Codex for Students gives eligible university students **US$100, or 2,500

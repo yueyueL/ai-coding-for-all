@@ -13,7 +13,8 @@ export const SHARDS = 4;
 // 2026-10-27: entity-pages, whose entity-makers.json landscape-card-words
 // reads for the cards' "Made by").
 // scripts/test-ci-e2e-artifact.mjs checks tests/e2e against this list.
-export const GENERATED = ['materials-index', 'explore-pages', 'explore-details', 'time-pages', 'tool-experiences', 'entity-pages'];
+// opportunity-pages since 2026-11-28: the Navigator's Anywhere-on-Earth browser test reads its catalogue.
+export const GENERATED = ['materials-index', 'explore-pages', 'explore-details', 'time-pages', 'tool-experiences', 'entity-pages', 'opportunity-pages'];
 const GENERATED_JSON = new RegExp(`^\\.docusaurus/(?:${GENERATED.join('|')})/default/[^/]+\\.json$`);
 const MANIFEST = 'ci-e2e-manifest.json';
 const CONTROL = 'ci-e2e-plan.json';

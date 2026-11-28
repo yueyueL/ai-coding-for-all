@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import {test, expect, type Page} from '@playwright/test';
 import {gotoHydrated} from './helpers';
 
@@ -382,14 +384,15 @@ for (const [width, height] of [
 
   // LOW, and a WCAG 2.4.11 failure: with the compare tray open, Tab landed on
   // tiles entirely behind it (24 of 60 focus stops at 390, 5 at 1440). While
-  // the tray is shown the page's scroll padding is its height.
+  // the tray is shown a focused tile keeps the tray's height below it
+  // (src/lib/useStickyFootPadding.ts, since 2026-11-28 as scroll-margin-bottom).
   test(`${width}px: with the compare tray open, no tile Tab reaches is behind the tray`, async ({page}) => {
     await page.setViewportSize({width, height});
     await gotoHydrated(page, 'landscape?compare=cursor,zed');
     const tray = page.locator('[data-compare-tray]');
     await expect(tray).toBeVisible();
     await expect
-      .poll(() => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0))
+      .poll(() => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--foot-bar-room')) || 0))
       .toBeGreaterThan(0);
     await page.locator('main details[data-landscape-id] > summary').first().focus();
     const hidden: string[] = [];
@@ -563,6 +566,37 @@ test('Side by side: an entry with our guide is named with a link to it', async (
   expect(await headers.count()).toBeGreaterThanOrEqual(3);
   expect(linked.length, 'each compared guide is linked from its column').toBe(3);
   for (const href of linked) expect(href).toMatch(/\/docs\/tools\//);
+});
+
+// ADDED 2026-11-28: ?compare= ids were never checked against the catalogue.
+// A retired id (a comparison shared before a rename or a merge) or an unknown
+// one was left out of the tray's list and the table, yet counted in "N
+// selected", toward the cap of four and for the Compare button, and only
+// "Clear selection" could remove it. A retired id is forwarded to the row
+// that replaced it, as a #landscape-entry- address is, and the address heals
+// without a history step.
+test('a retired ?compare= id is forwarded, an unknown one dropped, and only what the tray lists is counted', async ({page}) => {
+  test.slow(); // /landscape hydrates slowly under load
+  const aliases =
+    (
+      JSON.parse(
+        fs.readFileSync(path.join(process.cwd(), '.docusaurus', 'materials-index', 'default', 'retired-aliases.json'), 'utf8'),
+      ) as {landscape?: Record<string, string>}
+    ).landscape ?? {};
+  const forward = Object.entries(aliases).find(([, live]) => live !== 'claude-code');
+  test.skip(!forward, 'no retired Landscape row id is registered');
+  const [old, live] = forward!;
+  await gotoHydrated(page, 'docs/start-here/glossary');
+  const start = await page.evaluate(() => history.length);
+  await gotoHydrated(page, `landscape?compare=${old},not-a-row,claude-code`);
+  const tray = page.locator('[data-compare-tray]');
+  await expect(tray.locator('li')).toHaveCount(2);
+  await expect(tray.locator('p').first()).toHaveText(/^2 selected/);
+  await expect(tray.getByRole('button', {name: 'Compare', exact: true})).toBeEnabled();
+  await expect
+    .poll(() => page.evaluate(() => new URLSearchParams(location.search).get('compare')), {timeout: 15_000})
+    .toBe(`${live},claude-code`);
+  expect(await page.evaluate(() => history.length), 'the heal pushed a history entry').toBe(start + 1);
 });
 
 // Added 2026-11-19. The dialog sat under the navbar (its title covered), and

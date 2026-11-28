@@ -9,7 +9,7 @@ tags: [newcomer, free, student, guides, careers]
 ---
 
 Choose this path if you are learning programming or computer science in a
-formal course. Your syllabus remains the main curriculum; the hub helps you
+formal course. Your syllabus remains the main curriculum; this site helps you
 use AI without letting it replace the work your course is designed to teach.
 
 **Device:** a computer for coursework; a phone is enough for reading — for
@@ -68,9 +68,9 @@ This page protects your coursework; [the full path](./the-full-path.md)
 carries the same road through building, verifying, and sharing a project
 of your own. If you have already changed a working page, preserved the
 before-and-after versions, and proved you could restore the known-good
-one, continue core at **Stage 4, Build in slices and document the evidence**.
+one, continue core at **Stage 4, Build step by step and write it up**.
 Otherwise begin at **Stage 2,
-Change code and preserve a working version**. Use the gate rather than the page
+Change code and keep a working version**. Use the gate rather than the page
 title: skip any activity
 whose artifact you can open and explain, and do any one your course has
 not yet made concrete.

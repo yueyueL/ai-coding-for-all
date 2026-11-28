@@ -24,7 +24,7 @@ explanations and worked samples you can adapt.
 ## Why it's here
 
 Prompting is the skill that decides how much value you get from every AI
-tool in this hub, and this is one of the most complete free places to
+tool you use, and this is one of the most complete free places to
 learn it. Because it is open source — MIT-licensed, with an "Edit this
 page" link straight to the repository — and actively maintained, it keeps
 pace with a field that changes monthly, something printed books and

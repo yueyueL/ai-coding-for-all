@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "2026-11-28-lifecycle-replit-learn",
+  "title": "Replit Learn: learn.replit.com and its lessons return 404; stop listing it on the Replit tool page",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. https://learn.replit.com/ (the homepage and cost source), the AI Foundations lessons 1 and 7 and the Enterprise Foundations lesson all return 404, and https://replit.com/learn redirects to learn.replit.com/, which returns 404. No page from Replit says the course moved or ended, so the row is not retired: the lifecycle note now says what a reader finds. The row carries about: [\"replit\"], so it shows under \"Learn it\" on the Replit tool page; it is disconnected until the course returns. For a person: Replit's documentation now has a separate Learn section (https://docs.replit.com/learn redirects to docs.replit.com/learn/foundations/what-is-an-app, 200) with foundations guides such as \"What is an app?\", \"Introduction to AI\" and \"Vibe coding 101\"; Replit does not say it replaces learn.replit.com, so whether to re-point this row there (and reconnect it) is the owner's call.",
+  "tasks": [
+    "stale-evidence:replit-learn"
+  ],
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "replit-learn",
+      "to": "check",
+      "note": "learn.replit.com and its lesson pages returned 404 on 2026-11-28, and replit.com/learn redirects there.",
+      "expect": {
+        "lifecycle": "check"
+      },
+      "evidence": {
+        "url": "https://learn.replit.com/",
+        "checked": "2026-11-28"
+      }
+    },
+    {
+      "op": "disconnect",
+      "relation": "about",
+      "from": "replit-learn",
+      "to": "replit",
+      "reason": "learn.replit.com and its lessons return 404 (checked 2026-11-28), so the Replit tool page should not list it under 'Learn it' until the course returns."
+    }
+  ]
+}

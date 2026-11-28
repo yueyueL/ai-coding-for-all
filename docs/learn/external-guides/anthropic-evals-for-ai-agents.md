@@ -6,7 +6,7 @@ level: advanced
 language: English
 cost: free
 cost_note: "Free to read; model-graded evals and repeated agent trials are paid API calls."
-access: "Read the complete Anthropic Engineering article free in a browser with no account. The method and examples are free; implementing model-based graders or repeated agent trials can consume paid model API usage, so begin with the hub's deterministic tiny-eval lab."
+access: "Read the complete Anthropic Engineering article free in a browser with no account. The method and examples are free; implementing model-based graders or repeated agent trials can consume paid model API usage, so begin with our deterministic tiny-eval lab."
 source: "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
 format: reading
 made_by: product-company
@@ -24,7 +24,7 @@ maintenance.
 
 ## Why it's here
 
-The hub's [tiny eval](tutorials/projects/build-a-tiny-eval.md) teaches the
+Our [tiny eval](tutorials/projects/build-a-tiny-eval.md) teaches the
 mechanism in one deterministic file. This guide shows what changes when the
 thing under test is a real agent:
 

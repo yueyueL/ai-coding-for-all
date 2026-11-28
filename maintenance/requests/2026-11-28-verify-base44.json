@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-base44",
+  "title": "Base44: billing guide still lists a credit-limited Free plan beside paid plans",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Base44's billing and plans guide, re-read today, still describes a Free plan (\"Access all of Base44's core features at no cost\") with 25 message credits and 100 integration credits a month, up to 5 message credits a day and up to 5 apps, beside paid Starter, Builder, Pro and Elite plans and the Business and Enterprise governance plans, so the freemium cost and the summary's credit-limited Free workspace still hold. The site footer still reads \"Wix.com Ltd.\"",
+  "tasks": ["stale-evidence:base44"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "base44",
+      "checked": "2026-11-28",
+      "urls": ["https://docs.base44.com/Account-and-billing/Billing-and-plans"],
+      "quotes": [
+        {"url": "https://docs.base44.com/Account-and-billing/Billing-and-plans", "quote": "Access all of Base44’s core features at no cost and see what it can do."}
+      ]
+    }
+  ]
+}

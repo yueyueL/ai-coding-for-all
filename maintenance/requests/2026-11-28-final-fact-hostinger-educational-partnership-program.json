@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "2026-11-28-final-fact-hostinger-educational-partnership-program",
+  "title": "Hostinger Educational Partnership Program: the page does not say which products student coupon codes cover",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read https://www.hostinger.com/educational-partnership on 2026-11-28. Step 3 says approved partners get \"exclusive coupon codes for your students\", and the page promises \"exclusive discounts for your students\". The products students \"may work with\" (web and WordPress hosting, the AI Website Builder, Hostinger AI Builder, VPS hosting, Web Apps Hosting, self-hosted n8n, one-click OpenClaw, domains and Hostinger Email) are listed in a separate FAQ answer, and no sentence says which of them the coupon codes discount. The commitment fact joined the two into a claim the page does not make. It now says what the page says: students of approved partners get coupon-code discounts, not free service, and the products the codes cover are not stated. No application fee is mentioned on the page. The benefit fact (\"student-facing discounts across eligible Hostinger products\") already makes no product claim and stays.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "hostinger-educational-partnership-program",
+      "kind": "commitment",
+      "expect": "No application fee is published. Students get exclusive discounts on paid Hostinger products such as web hosting, the AI Website Builder and Hostinger AI Builder, not free service.",
+      "value": "No application fee is published. Students of approved partners get exclusive coupon-code discounts, not free service; the page does not say which Hostinger products the codes cover.",
+      "evidence": {
+        "url": "https://www.hostinger.com/educational-partnership",
+        "checked": "2026-11-28",
+        "quote": "You'll get unique tracking links, exclusive coupon codes for your students, and access to a full commission dashboard so you can monitor everything in one place."
+      },
+      "reason": "The page lists products students may use and, separately, coupon codes for students; it does not say which products the codes cover."
+    }
+  ]
+}

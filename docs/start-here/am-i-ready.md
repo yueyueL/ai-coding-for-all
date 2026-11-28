@@ -34,7 +34,7 @@ first — it explains what these tools are and why they make mistakes.
 - You have seen a page you made actually run in a browser.
 - You can say in one sentence what a [prompt](start-here/glossary.md#prompt) is.
 
-**If yes:** pick your next tool from the [job table](tools/index.md#pick-the-job) — it names the guide for each job and the cheapest honest way to start.
+**If yes:** pick your next tool from the [job table](tools/index.md#pick-the-job) — it names the guide for each job and the cheapest way to start.
 
 **If not:** [your first conversation with an AI](tutorials/first-steps/your-first-conversation-with-an-ai.md)
 covers exactly the missing pieces — a full back-and-forth plus its

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-foundry-local",
+  "title": "Foundry Local: Microsoft's GitHub repository is gone; point the row at foundrylocal.ai and Microsoft Learn",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Checked on 2026-11-28. https://github.com/microsoft/Foundry-Local (the homepage, repository link, cost source and the prerequisite fact's source) returns 404 on the web, and GitHub's API answers \"Not Found\" for microsoft/Foundry-Local; other Microsoft repositories load. Microsoft's own Foundry Local site, https://www.foundrylocal.ai/, answers 200 (\"Use native SDKs to download, cache, load, and call optimized local models on-device.\"), and its documentation link, https://learn.microsoft.com/en-us/azure/foundry-local/, answers 200. The SDK is still released: PyPI lists foundry-local-sdk 2.5.0, uploaded 2026-11-17, with license expression MIT, and the site footer still reads \"MIT License\". So: the homepage moves to foundrylocal.ai, the Microsoft Learn documentation is added, the prerequisite fact is re-sourced to Microsoft Learn's overview, and the lifecycle moves to check with a note saying what a reader finds (a version-churn style note, so the row stays in previews). Not changed, for a person: links.repository still names the dead GitHub URL, because an open-source row must keep a repository link (row-rules); whether openness stays open-source if the repository does not come back is the owner's call. costEvidence still names the GitHub URL: no operation re-points it without changing cost (free). The row keeps its slot in the Local runtimes overview; that is an editorial choice left to the owner.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "foundry-local",
+      "set": {
+        "homepage": "https://www.foundrylocal.ai/",
+        "links.documentation": "https://learn.microsoft.com/en-us/azure/foundry-local/"
+      },
+      "expect": {
+        "homepage": "https://github.com/microsoft/Foundry-Local"
+      },
+      "evidence": {
+        "url": "https://www.foundrylocal.ai/",
+        "checked": "2026-11-28",
+        "quote": "Use native SDKs to download, cache, load, and call optimized local models on-device."
+      },
+      "reason": "github.com/microsoft/Foundry-Local returns 404 on the web and from GitHub's API; Microsoft's Foundry Local site and its Microsoft Learn documentation are live."
+    },
+    {
+      "op": "fact",
+      "id": "foundry-local",
+      "kind": "prerequisite",
+      "expect": "Model availability and acceleration depend on the supported operating system, hardware backend and the licence attached to each downloaded model.",
+      "value": "Foundry Local runs on Windows, macOS on Apple silicon and Linux; it uses a GPU or NPU when one is available and falls back to CPU, and each downloaded model comes with its own license terms.",
+      "evidence": {
+        "url": "https://learn.microsoft.com/en-us/azure/foundry-local/what-is-foundry-local",
+        "checked": "2026-11-28",
+        "quote": "Foundry Local supports Windows, macOS (Apple silicon), and Linux."
+      },
+      "reason": "The fact cited the GitHub repository, which returns 404; Microsoft Learn states the platforms, hardware fallback and license terms."
+    },
+    {
+      "op": "lifecycle",
+      "id": "foundry-local",
+      "to": "check",
+      "note": "Microsoft's GitHub repository for Foundry Local returned 404 on 2026-11-28, and the official site's GitHub, samples and releases links lead there. The SDK is still offered through pip install foundry-local-sdk, with documentation on Microsoft Learn.",
+      "expect": {
+        "lifecycle": "open"
+      },
+      "evidence": {
+        "url": "https://www.foundrylocal.ai/",
+        "checked": "2026-11-28",
+        "quote": "pip install foundry-local-sdk"
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-gemini-notebook",
+  "title": "Gemini Notebook: free limits are now compute-based; Gemini Apps notebooks sync both ways",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The plans page, re-read today, still says \"Sign up at no charge by using your gmail account\" and still lists 100 notebooks and 50 sources per notebook without a plan, with daily quotas resetting after 24 hours and monthly ones after 30 days, so the freemium cost and the prerequisite fact hold. The Learn about Gemini Notebook page still gives the age-of-consent, supported-territory, admin-enablement, all-ages Workspace for Education and no-training-unless-feedback statements. Changed: the plans page no longer lists 50 chats a day, 3 audio and 3 video overviews a day, 10 quizzes a day or 10 Deep Research runs a month; the usage-limits page now describes compute-based limits that refresh every 5 hours up to a weekly limit, with AI Plus at two times and AI Pro at four times the standard limits. The Gemini Apps notebooks page now says notebooks can be created and edited in both apps and sync, and no longer says in-app creation needs a personal account; in the European Economic Area the connection is made by hand.",
+  "tasks": ["stale-evidence:gemini-notebook"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "gemini-notebook",
+      "kind": "deadline",
+      "expect": "Standing service with no enrollment deadline. Standard limits currently include 50 chats/day, 3 audio and 3 video overviews/day, 10 quizzes/day and 10 Deep Research runs/month; Google labels all quotas subject to change.",
+      "value": "Standing service with no enrollment deadline. Usage limits are compute-based: without a plan they refresh every 5 hours up to a weekly limit, AI Plus doubles them and AI Pro quadruples them; Google says limits may change.",
+      "evidence": {
+        "url": "https://support.google.com/gemininotebook/answer/17670842?hl=en",
+        "checked": "2026-11-28",
+        "quote": "If you’ve hit your usage limits, you can come back later as the quota refreshes every 5 hours until you reach your weekly limit, or upgrade Gemini Notebook to get higher AI limits."
+      },
+      "reason": "The per-feature daily and monthly quotas are gone from the plans page; Google's usage-limits page now describes compute-based limits."
+    },
+    {
+      "op": "fact",
+      "id": "gemini-notebook",
+      "kind": "application",
+      "expect": "Open notebook.google.com and sign in. Standard access is free with Gmail; qualifying Workspace and Education licences also work. Notebooks created in Gemini Apps and Gemini Notebook synchronize, but in-app notebook creation currently requires a personal account.",
+      "value": "Sign in at notebook.google.com, or use notebooks inside the Gemini web and mobile apps once Gemini Notebook is connected; changes sync between the two. In the European Economic Area you connect it by hand, and the feature is still rolling out.",
+      "evidence": {
+        "url": "https://support.google.com/gemini/answer/16972047?hl=en",
+        "checked": "2026-11-28",
+        "quote": "You can create and edit notebooks in both Gemini Apps and Gemini Notebook."
+      },
+      "reason": "The Gemini Apps page no longer restricts in-app notebook creation to personal accounts and now describes the connection, sync and rollout."
+    },
+    {
+      "op": "verify",
+      "id": "gemini-notebook",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://support.google.com/gemininotebook/answer/16213268?hl=en",
+        "https://support.google.com/gemininotebook/answer/16164461"
+      ],
+      "quotes": [
+        {"url": "https://support.google.com/gemininotebook/answer/16213268?hl=en", "quote": "Sign up at no charge by using your gmail account."},
+        {"url": "https://support.google.com/gemininotebook/answer/16164461", "quote": "For Workspace for Education users, Gemini Notebook is available to users of all ages."}
+      ]
+    }
+  ]
+}

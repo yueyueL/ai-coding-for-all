@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "id": "2026-11-28-add-anthropic-ai-native-sdlc-playbook",
+  "title": "Add Anthropic Academy's The AI-native SDLC playbook and connect it to Claude Code",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Learning discovery for the owner's priority, AI-native development. Read on 2026-11-28: Anthropic Academy lists 29 courses, and this one is not yet in the catalogue. 'The AI-native SDLC playbook' is a free 14-lesson course (about 1.5 hours, no completion badge) that walks through six stages of the software development lifecycle with Claude Code: capture intent in a version-controlled intent.md, turn it into requirements and design, build from plan mode with CLAUDE.md, skills, parallel sessions and subagents, test with feedback loops and continuous evals in CI, deploy with AI in the pull-request review loop and hooks as approval gates, and close the loop on production metrics. It is specifically about Claude Code, so `about: [\"claude-code\"]` puts it on Claude Code's 'Learn it' list. The course says it is written for engineering, platform and security leads in organizations that already use Claude Code, especially large regulated enterprises, so the level is advanced; it fills the team-process step after Claude Code 101 and Claude Code in Action. The lessons are also published in German, Spanish, French, Japanese, Korean and Simplified and Traditional Chinese (checked on the Japanese course page and one lesson in each language). Not Featured and not a suggested start.",
+  "tasks": [],
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "resources/courses-you-can-finish",
+      "row": {
+        "kind": "map-only",
+        "id": "anthropic-ai-native-sdlc-playbook",
+        "name": "The AI-native SDLC playbook (Anthropic Academy)",
+        "homepage": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+        "summary": "Anthropic's free course for leads whose teams use Claude Code: plays for each SDLC stage, from intent files and evals in CI to hooks as approval gates.",
+        "cost": "free",
+        "costEvidence": {
+          "url": "https://academy.claude.com/",
+          "checked": "2026-11-28"
+        },
+        "costNote": "Free; the plays assume your organization already uses Claude Code and that you can change its Git repository and CI pipeline.",
+        "lifecycle": "open",
+        "scope": "course",
+        "level": "advanced",
+        "topics": [
+          "ai-assisted-coding",
+          "software-engineering-practice",
+          "devops-deployment"
+        ],
+        "skills": [
+          "plan-before-you-build",
+          "ai-assisted-code-review",
+          "designing-ai-boundaries"
+        ],
+        "about": [
+          "claude-code"
+        ],
+        "languageCodes": [
+          "en",
+          "de",
+          "es",
+          "fr",
+          "ja",
+          "ko",
+          "zh-Hans",
+          "zh-Hant"
+        ],
+        "languageEvidence": {
+          "url": "https://academy.claude.com/ja/courses/ai-native-sdlc-playbook",
+          "checked": "2026-11-28"
+        },
+        "facts": [
+          {
+            "kind": "benefit",
+            "value": "Lessons for six stages (plan, design, build, test, deploy, maintain): intent.md, plan mode, CLAUDE.md, skills, parallel sessions and subagents, feedback loops, continuous evals in CI, AI pull-request review, hooks as approval gates and CI/CD.",
+            "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+            "checked": "2026-11-28",
+            "quote": "Identify what changes at each of the six stages between a traditional and an AI-native SDLC, and choose a first play from the dependency graph"
+          },
+          {
+            "kind": "eligibility",
+            "value": "Written for engineering, platform and security leads whose organization already uses Claude Code, especially large and regulated enterprises; anyone can open the lessons.",
+            "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+            "checked": "2026-11-28",
+            "quote": "This course is for engineering, platform, and security leads whose organization already uses Claude Code and whose approval gates, reviews, and handoffs still run at human speed. It is written for large enterprises, and especially regulated ones"
+          },
+          {
+            "kind": "prerequisite",
+            "value": "Daily comfort with Claude Code, plus a Git repository and CI pipeline you are allowed to change; each play lists its own prerequisites.",
+            "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+            "checked": "2026-11-28",
+            "quote": "To run the plays, you should be comfortable working in Claude Code day to day, and have a Git repository and CI pipeline you are allowed to change."
+          },
+          {
+            "kind": "commitment",
+            "value": "Listed as 14 lessons and 1.5 hours with no completion badge; signing in saves progress, and the same playbook is also published as one page on the Claude blog.",
+            "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+            "checked": "2026-11-28",
+            "quote": "14 lessons … 1.5 hr … No completion badge Start course … Sign in to save progress"
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "product-courses",
+        "madeBy": "product-company"
+      },
+      "evidence": [
+        {
+          "url": "https://academy.claude.com/",
+          "quote": "Free courses on Claude and AI, from Anthropic."
+        },
+        {
+          "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+          "quote": "You can also read the full playbook as a single page on the Claude blog"
+        },
+        {
+          "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+          "quote": "Choose whether a piece of institutional knowledge belongs in CLAUDE.md, a skill, or a hook"
+        },
+        {
+          "url": "https://academy.claude.com/ja/courses/ai-native-sdlc-playbook",
+          "quote": "AIネイティブSDLCプレイブック"
+        }
+      ],
+      "notDuplicateOf": [
+        {
+          "id": "anthropic-ai-fluency-for-builders",
+          "reason": "Another Anthropic Academy course: AI Fluency for builders is about working with AI in general; this one is about running a team's SDLC with Claude Code."
+        },
+        {
+          "id": "ai-native-dev",
+          "reason": "Shares the words 'AI native' only: that row is The AI Native Dev podcast from Tessl, not this Anthropic course."
+        }
+      ]
+    }
+  ]
+}

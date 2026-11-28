@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-eclipse-theia-ide",
+  "title": "Eclipse Theia IDE: sources re-read; trial and release facts now cite the pages that state them",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Every page the row cites was re-read today. The homepage still presents \"The AI-native, open-source IDE for cloud and desktop\" with desktop downloads, an online trial and an experimental Docker image; the AI guide still says Theia AI features \"are currently disabled by default\" and that API keys go in settings or environment variables; the platform README still gives EPL-2.0 with a GPL-2.0 Classpath-exception secondary licence. The getting-started page no longer mentions the 30-minute online trial, which the homepage states, so the application fact now cites the homepage; the deadline fact's monthly-release claim now cites the releases page (\"Eclipse Theia follows a monthly release cycle\", with a community release every three months). Latest release is 1.77; the lifecycle note's dated v1.74.1 sentence is left as written.",
+  "tasks": ["stale-evidence:eclipse-theia-ide"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "eclipse-theia-ide",
+      "kind": "application",
+      "expect": "Download a desktop build or run the documented browser or Docker route. The hosted online trial is direct but limited to 30 minutes per session.",
+      "value": "Download a desktop build, try the IDE online, or host it with the experimental Docker image. The online trial needs no install but is limited to 30 minutes per session.",
+      "evidence": {
+        "url": "https://theia-ide.org/",
+        "checked": "2026-11-28",
+        "quote": "The online test version is limited to 30 minutes per session and hosted via Theia.cloud."
+      },
+      "reason": "The 30-minute limit is now stated on the homepage, not the getting-started page."
+    },
+    {
+      "op": "fact",
+      "id": "eclipse-theia-ide",
+      "kind": "deadline",
+      "expect": "Downloads and source are standing. The hosted trial expires after each 30-minute session, and monthly releases require current security maintenance.",
+      "value": "Downloads and source are standing, with no deadline. Eclipse Theia follows a monthly release cycle and adds a community release every three months with extra focus on stability.",
+      "evidence": {
+        "url": "https://theia-ide.org/releases/",
+        "checked": "2026-11-28",
+        "quote": "Eclipse Theia follows a monthly release cycle."
+      },
+      "reason": "The release cadence is stated on the releases page; the 30-minute trial stays in the application fact."
+    },
+    {
+      "op": "verify",
+      "id": "eclipse-theia-ide",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://theia-ide.org/",
+        "https://theia-ide.org/docs/user_getting_started/",
+        "https://theia-ide.org/docs/user_ai/",
+        "https://github.com/eclipse-theia/theia"
+      ],
+      "quotes": [
+        {"url": "https://theia-ide.org/", "quote": "The AI-native, open-source IDE for cloud and desktop."},
+        {"url": "https://theia-ide.org/docs/user_getting_started/", "quote": "The Theia IDE is a modern and open IDE for cloud and desktop."},
+        {"url": "https://theia-ide.org/docs/user_ai/", "quote": "Theia AI features within the Theia IDE are currently disabled by default."},
+        {"url": "https://github.com/eclipse-theia/theia", "quote": "(Secondary) GNU General Public License, version 2 with the GNU Classpath Exception"}
+      ]
+    }
+  ]
+}

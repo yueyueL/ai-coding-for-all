@@ -91,4 +91,4 @@ credit balance or general free inference allowance.
   plans are billed separately from the API, and
   [Codex CLI](tools/terminal-agents/openai-codex.md), which runs on either a
   ChatGPT sign-in or your own API key.
-- Free-tier alternatives first: [Google AI Studio](opportunities/model-apis/google-ai-studio.md) · [Groq](opportunities/model-apis/groq.md) · [Mistral](opportunities/model-apis/mistral.md)
+- Free-tier alternatives first: [Google AI Studio](opportunities/model-apis/google-ai-studio.md) · [Groq](opportunities/model-apis/groq.md)

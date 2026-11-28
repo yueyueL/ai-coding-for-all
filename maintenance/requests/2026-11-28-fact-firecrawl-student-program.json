@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-firecrawl-student-program",
+  "title": "Firecrawl Student Program: the code now needs a quick ID check, once per student",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the five pages the row cites on 2026-11-28. The student page's steps are now: sign up with your educational email, enter the coupon code in Settings → Billing, \"Complete a quick ID check. Each student can redeem the program once.\", and the 10,000 credits are added when the check passes; \"No credit card.\" The application fact did not mention the ID check or the one-time limit, so it now does. Still true: verified students get 10,000 free credits; eligibility is a valid academic email, enrollment in a college, university or accredited program, and educational or personal use; the page lists no countries or schools. The pricing page still says credits are shared across all endpoints with per-endpoint rates, the terms (revised October 7, 2026) still forbid use in violation of laws or contractual provisions, and the privacy policy and docs still answer. The FAQ answers (rollover, high school and bootcamp students, startup use) are not in the page's HTML, so they were not read.",
+  "tasks": ["stale-evidence:firecrawl-student-program"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "firecrawl-student-program",
+      "kind": "application",
+      "expect": "Create a hosted Firecrawl account with the educational email and redeem the published student code in Settings and Billing.",
+      "value": "Create a hosted Firecrawl account with the educational email, redeem the published student code in Settings and Billing, then complete a quick ID check. Each student can redeem the program once; no credit card is needed.",
+      "evidence": {
+        "url": "https://www.firecrawl.dev/student-program",
+        "checked": "2026-11-28",
+        "quote": "Complete a quick ID check. Each student can redeem the program once."
+      },
+      "reason": "The student page now adds an ID check and a one-time limit to the redemption steps."
+    },
+    {
+      "op": "verify",
+      "id": "firecrawl-student-program",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://www.firecrawl.dev/student-program",
+        "https://www.firecrawl.dev/privacy-policy",
+        "https://www.firecrawl.dev/terms-of-service",
+        "https://www.firecrawl.dev/pricing",
+        "https://docs.firecrawl.dev/"
+      ],
+      "quotes": [
+        {"url": "https://www.firecrawl.dev/student-program", "quote": "Students with a valid academic email address. Enrolled in a college, university, or accredited program. Using credits for educational or personal projects."},
+        {"url": "https://www.firecrawl.dev/privacy-policy", "quote": "This is a privacy policy and the reason we have it is to tell you how we collect, manage, store, and use your information."},
+        {"url": "https://www.firecrawl.dev/terms-of-service", "quote": "Use the Services for any unlawful activities or in violation of any laws, regulations, or contractual provisions"},
+        {"url": "https://www.firecrawl.dev/pricing", "quote": "Credits are shared across all endpoints"},
+        {"url": "https://docs.firecrawl.dev/", "quote": "Firecrawl Docs home page"}
+      ]
+    }
+  ]
+}

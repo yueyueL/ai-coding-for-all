@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "id": "2026-11-27-update-talos-fellowship",
+  "title": "Talos Fellowship: still closes 6 December 2026; stipend amount and work-rights rule now stated",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "The fellowship page, read today, still says \"Applications close on 6 December 2026\" and gives the same Spring 2027 timeline (decisions by 4 February 2027, training 24 February - 10 April 2027). Its FAQ now states the placement pay (\"a monthly stipend of about €3,000\", which \"We may adjust ... for higher living costs\") where the benefit fact says \"amount not stated\", and, although the \"Apply now if\" list still names the right to work in the EU or UK, the FAQ says \"If you do not want a placement, you do not need the right to work in Europe\" and \"a link to Europe is essential for admission\", so the eligibility fact and the access line say the work-rights rule is the placement's (a reviewer who reads the page differently can drop those two operations).",
+  "tasks": [
+    "closing-soon:talos-fellowship"
+  ],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "talos-fellowship",
+      "kind": "benefit",
+      "expect": "Every fellow does the training, a published assignment and the summit; the top three assignments win up to EUR 750 each. An optional 6-month placement at a European think tank or government institution comes with a stipend (amount not stated).",
+      "value": "Every fellow does the training, a published assignment and the summit; the top three assignments win up to EUR 750 each. An optional 6-month placement at a European think tank or government institution pays about EUR 3,000 a month, which may be adjusted for living costs.",
+      "evidence": {
+        "url": "https://www.talosnetwork.org/talos-fellowship",
+        "checked": "2026-11-27",
+        "quote": "Fellows who take a placement receive a monthly stipend of about … 3,000."
+      }
+    },
+    {
+      "op": "fact",
+      "id": "talos-fellowship",
+      "kind": "eligibility",
+      "expect": "For recent graduates and professionals a few years into their careers who want a career in European AI policy, not research. You need the right to work in the EU or UK (or a clear path to it) and a foothold in AI governance through work, study or projects.",
+      "value": "For recent graduates and early-career professionals who want a career in European AI policy, not research, and have a foothold in AI governance. A link to Europe is essential; the right to work in the EU or UK (or a clear path to it) is needed only for the optional placement.",
+      "evidence": {
+        "url": "https://www.talosnetwork.org/talos-fellowship",
+        "checked": "2026-11-27",
+        "quote": "If you do not want a placement, you do not need the right to work in Europe."
+      }
+    },
+    {
+      "op": "update",
+      "id": "talos-fellowship",
+      "set": {
+        "access.region": "Recent graduates and early-career professionals aiming at European AI policy. A link to Europe is essential; applicants outside Europe are generally not accepted. The optional placement needs EU or UK work rights, or a clear path to them."
+      },
+      "expect": {
+        "access.region": "People with the right to work in the EU or UK, or a clear path to getting it; for recent graduates and professionals a few years into their careers who want to work in European AI policy."
+      },
+      "evidence": {
+        "url": "https://www.talosnetwork.org/talos-fellowship",
+        "checked": "2026-11-27",
+        "quote": "We focus on European AI policy, so a link to Europe is essential for admission."
+      },
+      "reason": "The FAQ ties the EU or UK work-rights requirement to the optional placement and requires a link to Europe for admission."
+    },
+    {
+      "op": "verify",
+      "id": "talos-fellowship",
+      "checked": "2026-11-27",
+      "urls": [
+        "https://www.talosnetwork.org/talos-fellowship"
+      ],
+      "quotes": [
+        {
+          "url": "https://www.talosnetwork.org/talos-fellowship",
+          "quote": "Applications close on 6 December 2026."
+        }
+      ]
+    }
+  ]
+}

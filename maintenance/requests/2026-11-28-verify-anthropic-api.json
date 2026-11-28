@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-anthropic-api",
+  "title": "Anthropic API: re-verified on the Console, pricing and supported-regions pages",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read every page the front matter cites on 2026-11-28. https://platform.claude.com is still the Claude Console sign-in (\"Build on the Claude Platform\"). The pricing page (cost and account source) still answers \"Are there free tiers or trials? New users receive free credits to test the API.\" with no amount, says billing is on actual monthly usage in USD, and that \"Major credit cards are accepted for standard accounts\" while Enterprise customers can arrange invoicing and other payment methods. The Supported Regions Policy (now effective Nov 12, 2026) still limits all products, the API included, to the listed countries and regions. For a person: the pricing FAQ no longer says the new-user credit is \"small\" (the description and the body's \"small introductory credit\" use that word); the amount is still unpublished. The body's newest dated sentence is (checked 2026-11-28), so last_checked can move.",
+  "tasks": ["stale-evidence:anthropic-api"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "anthropic-api",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://platform.claude.com",
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://www.anthropic.com/supported-countries"
+      ],
+      "quotes": [
+        {"url": "https://platform.claude.com", "quote": "Build on the Claude Platform Create agents and applications with frontier Claude models and managed agent infrastructure."},
+        {"url": "https://platform.claude.com/docs/en/about-claude/pricing", "quote": "Are there free tiers or trials? New users receive free credits to test the API."},
+        {"url": "https://www.anthropic.com/supported-countries", "quote": "Any country or region not listed is unsupported."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "2026-11-28-final-update-qualcomm-5g-university-program",
+  "title": "Qualcomm 5G University Program: courses and exam are free for its students, so cost is free",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the program page and the certification page on 2026-11-28. The program \"is open to students at universities that have signed the Qualcomm Academy University Agreement\". Its two courses \"normally cost $495 per person, but students may enroll free of charge through this program\", and \"While this exam normally costs $29, students may register for free at universities that sign the Qualcomm Academy University Agreement.\" So the courses and the certification exam are both free for the only students the program serves. Cost \"free-tier\" (shown as \"Free, with paid extras\") told a reader there was something to pay; the discover playbook keeps free-tier for when a certificate, grading or higher limits cost money. The commitment fact no longer prints \"$29\" as if a student pays it; the benefit fact keeps both list prices and says they are waived. The certification page still lists \"Price : $29\" for the stand-alone exam and still says the courses are free \"for students and recent graduates\", which differs from the program page; this request follows the program page, as the row already does, and leaves that difference to a reviewer.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "qualcomm-5g-university-program",
+      "kind": "commitment",
+      "expect": "Training is online and self-paced. The optional $29 exam is online, has a 40-minute limit after launch, must be completed within one year of purchase and provides a certificate after a passing result.",
+      "value": "Training is online and self-paced. The optional certification exam is online, has a 40-minute limit after launch, must be completed within one year of purchase and provides a certificate after a passing result.",
+      "evidence": {
+        "url": "https://academy.qualcomm.com/course-catalog/5G-Introductory-Certification",
+        "checked": "2026-11-28",
+        "quote": "The exam consists of 30 questions. You will have 40 minutes to complete the exam."
+      },
+      "reason": "The exam is free for students at signed universities, the only students the program serves; the list price stays in the benefit fact."
+    },
+    {
+      "op": "update",
+      "id": "qualcomm-5g-university-program",
+      "set": {"cost": "free"},
+      "expect": {"cost": "free-tier"},
+      "evidence": {
+        "url": "https://academy.qualcomm.com/course-catalog/5G-University-Program",
+        "checked": "2026-11-28",
+        "quote": "The courses … normally cost $495 per person, but students may enroll free of charge through this program … While this exam normally costs $29, students may register for free at universities that sign the Qualcomm Academy University Agreement."
+      },
+      "reason": "For eligible students both the courses and the certification exam are free, so nothing in the program costs them money."
+    }
+  ]
+}

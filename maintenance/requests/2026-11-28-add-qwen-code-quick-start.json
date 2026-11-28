@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "id": "2026-11-28-add-qwen-code-quick-start",
+  "title": "Add the Qwen team's Qwen Code Quick Start and connect it to Qwen Code",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Answers learning-gap:qwen-code: no course, guide or tutorial in the catalogue was about Qwen Code. Read on 2026-11-28: the Qwen team publishes a Getting Started tutorial on the official Qwen Code docs site (dated 13 July 2026, last updated 3 November 2026) that takes a new user from installation to a first task, with a video demo for each step: install by script (Windows, macOS, Linux) or npm, connect a model provider (it recommends Alibaba Cloud Model Studio and shows ~/.qwen/settings.json), describe a task in natural language, install Skills, and use the VS Code extension. We found no official Qwen Code course from Alibaba Cloud; DataCamp's tutorial is third-party. The tutorial is free to read, but it has you paste an API key from a model provider, and the tool row already says the Qwen OAuth free tier ended, so the cost note says the provider's terms apply. The same tutorial is published in Chinese, Japanese, Korean, German, French, Russian and Brazilian Portuguese (each locale URL answered on 2026-11-28 with a translated title). Level newcomer: written for people new to Qwen Code, with one-line installs and natural-language tasks. Not Featured and not a suggested start.",
+  "tasks": [
+    "learning-gap:qwen-code"
+  ],
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "resources/single-lessons-and-material",
+      "row": {
+        "kind": "map-only",
+        "id": "qwen-code-quick-start",
+        "name": "Qwen Code Quick Start: From Installation to Your First AI Coding Task (Qwen Team)",
+        "homepage": "https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/getting-started/",
+        "summary": "The Qwen team's quick start for Qwen Code, with a video per step: install it, connect a model provider, run a first task, add Skills and use VS Code.",
+        "cost": "free",
+        "costEvidence": {
+          "url": "https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/getting-started/",
+          "checked": "2026-11-28"
+        },
+        "costNote": "Free to read; the steps have you paste an API key from Alibaba Cloud Model Studio, whose account and billing terms apply.",
+        "lifecycle": "open",
+        "scope": "single",
+        "level": "newcomer",
+        "topics": [
+          "ai-assisted-coding",
+          "ai-agents"
+        ],
+        "skills": [
+          "prompting-and-context"
+        ],
+        "about": [
+          "qwen-code"
+        ],
+        "languageCodes": [
+          "en",
+          "zh-Hans",
+          "ja",
+          "ko",
+          "de",
+          "fr",
+          "ru",
+          "pt-BR"
+        ],
+        "languageEvidence": {
+          "url": "https://qwenlm.github.io/qwen-code-docs/zh/blog/quickstart/getting-started/",
+          "checked": "2026-11-28"
+        },
+        "facts": [
+          {
+            "kind": "benefit",
+            "value": "Five short sections, each with a video demo: install by script or npm, connect a model provider (or edit ~/.qwen/settings.json), start a first task in natural language, install Skills, and use the VS Code extension.",
+            "url": "https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/getting-started/",
+            "checked": "2026-11-28",
+            "quote": "this guide walks you through everything from scratch: installation, configuration, conversation, and extensions — four steps to get the full workflow running. Each step includes a video demo, so just follow along."
+          },
+          {
+            "kind": "prerequisite",
+            "value": "Install commands cover Windows, macOS and Linux; you then need an API key from a model provider, and the guide recommends Alibaba Cloud's Model Studio (Bailian).",
+            "url": "https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/getting-started/",
+            "checked": "2026-11-28",
+            "quote": "Qwen Code supports one-click installation via a script, covering Windows, macOS, and Linux … We recommend using Alibaba Cloud’s Model Studio (Bailian) platform. Go to Alibaba Cloud Model Studio to get your API Key"
+          },
+          {
+            "kind": "commitment",
+            "value": "A single tutorial page by the Qwen Team, dated 13 July 2026 and last updated 3 November 2026; it links to follow-on posts on real-world cases, advanced usage and showcase videos.",
+            "url": "https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/getting-started/",
+            "checked": "2026-11-28",
+            "quote": "Qwen Team July 13, 2026 … Real-World Cases — See actual use cases and tutorials Advanced Usage — Skills, Bailian CLI, and other advanced features … Last updated on November 3, 2026"
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "written-lessons",
+        "madeBy": "product-company"
+      },
+      "evidence": [
+        {
+          "url": "https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/getting-started/",
+          "quote": "Just describe what you want to do in natural language."
+        },
+        {
+          "url": "https://qwenlm.github.io/qwen-code-docs/en/blog/quickstart/getting-started/",
+          "quote": "If you prefer working inside an editor, Qwen Code offers a VS Code extension."
+        },
+        {
+          "url": "https://qwenlm.github.io/qwen-code-docs/zh/blog/quickstart/getting-started/",
+          "quote": "Qwen Code 快速入门"
+        }
+      ],
+      "notDuplicateOf": [
+        {
+          "id": "qwen-code",
+          "reason": "That is the Qwen Code tool card; this row is one tutorial about using it, from the same team."
+        }
+      ]
+    }
+  ]
+}

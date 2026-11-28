@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-datacamp-github-student-benefit",
+  "title": "DataCamp GitHub Student Benefit: still three months free with an active Student Developer Pack",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "The DataCamp help article (updated 15 October 2026), read today, still requires an active GitHub Student Developer Pack, no earlier activation and no paid DataCamp plan, says \"No payment or credit card is required for activation\", gives three months of full access, keeps progress afterwards, and says early upgrades forfeit the unused time. The Student Developer Pack page still lists the DataCamp offer with no closing date or country list, and GitHub's docs still require a degree- or diploma-granting program, proof of status, a personal account and age 13 or older.",
+  "tasks": ["stale-evidence:datacamp-github-student-benefit"],
+  "operations": [
+    {
+      "op": "verify",
+      "id": "datacamp-github-student-benefit",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://support.datacamp.com/en-us/articles/17598830-how-to-get-3-months-of-free-access-to-datacamp-with-github-student-benefits",
+        "https://education.github.com/pack",
+        "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+      ],
+      "quotes": [
+        {"url": "https://support.datacamp.com/en-us/articles/17598830-how-to-get-3-months-of-free-access-to-datacamp-with-github-student-benefits", "quote": "No payment or credit card is required for activation."},
+        {"url": "https://education.github.com/pack", "quote": "DataCamp has partnered with GitHub Education to offer three months of free access when you sign up for a DataCamp subscription with your GitHub student account."},
+        {"url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student", "quote": "Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool."}
+      ]
+    }
+  ]
+}

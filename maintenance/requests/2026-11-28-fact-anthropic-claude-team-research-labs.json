@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-anthropic-claude-team-research-labs",
+  "title": "Claude Team plan for scientists: API credit amounts and the current Max, Ultra and Team article",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Read on 2026-11-28. Anthropic's help article is now \"Monthly API credits for Max, Ultra, and Team plans\"; the address the fact cited (https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans) answers with a 301 redirect to https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans. The article says \"Available on Max, Ultra, and Team plans, including discounted Team plans. Free, Pro, and Enterprise plans aren't eligible.\" and lists \"Discounted Team plans (Nonprofit, Scientists) $20 USD per Standard seat and $100 USD per Premium seat\", with \"credits for all seats ... pooled into one monthly balance, capped at $500.\" The rest of the fact still holds: \"Seven days on the plan.\", \"To claim your credit, you link a Claude Console organization to your plan.\", \"Unused credits expire at the end of each billing cycle.\", and the credits do not apply to \"Interactive Claude Code in the terminal, IDE, desktop, or web\" or \"Extra usage in Claude, Claude Code, or Claude Cowork\". The fact now cites the current address and gives the per-seat amounts the article publishes for this plan. The row's other facts cite other pages, were not re-read here and keep their dates.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "anthropic-claude-team-research-labs",
+      "kind": "prerequisite",
+      "expect": "Monthly API credits require a separate Console organization link after seven eligible plan days. Team credits pool up to $500/month and expire each cycle; they do not cover interactive Claude Code or extra chat usage.",
+      "value": "Discounted Team plans for scientists get monthly API credits of $20 per Standard seat and $100 per Premium seat, pooled up to $500, after seven days on the plan and a Console organization link. Credits expire each cycle and do not cover interactive Claude Code or extra usage.",
+      "evidence": {
+        "url": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans",
+        "checked": "2026-11-28",
+        "quote": "Available on Max, Ultra, and Team plans, including discounted Team plans … Discounted Team plans (Nonprofit, Scientists) $20 USD per Standard seat and $100 USD per Premium seat* *On Team plans, credits for all seats are pooled into one monthly balance, capped at $500."
+      },
+      "reason": "The article was renamed for Max, Ultra and Team plans and moved to a new address; it now publishes the credit per seat for discounted Team plans for scientists."
+    }
+  ]
+}

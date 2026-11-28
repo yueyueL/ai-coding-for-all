@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yueyuel.github.io/ai-coding-for-all/maintenance/sources.schema.json",
+  "title": "Monitoring sources",
+  "description": "The places maintenance agents watch, to find changes and new things early (maintenance/sources.json). Internal research intelligence, never shown on the site. A source is a lead, never evidence: a change quotes the provider's own page in a change request. Discovery value (role, priority) is separate from authority (trust): an unofficial person can be a priority 1 discovery source. Broad discovery, strict verification: a source is judged over time on its verified finds, and individual posts are filtered rather than whole sources excluded. scripts/validate-sources.mjs enforces this schema and the rules it cannot say: unique ids and urls, real dates no later than tomorrow, an official X handle verified from a page off X, and every record or informs id naming a live row (or person:<id>, a person). maintenance/playbooks/monitor.md says how to use, evaluate and change the list.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "updated",
+    "sources"
+  ],
+  "properties": {
+    "$comment": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "updated": {
+      "type": "string",
+      "description": "The day the list was last edited (YYYY-MM-DD).",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "url",
+        "kind",
+        "covers",
+        "use",
+        "role",
+        "priority",
+        "trust",
+        "language",
+        "region",
+        "checked"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Lower-case kebab-case. Never a row id or a person id: a rename, merge or removal of a record is refused while a file still names it.",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "url": {
+          "type": "string",
+          "description": "The page or channel. https only.",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 300
+        },
+        "kind": {
+          "enum": [
+            "x-account",
+            "social-account",
+            "forum",
+            "github-repo",
+            "github-org",
+            "github-list",
+            "release-notes",
+            "blog",
+            "docs",
+            "course-page",
+            "course-catalogue",
+            "newsletter",
+            "podcast",
+            "video-channel",
+            "research-feed",
+            "community",
+            "aggregator",
+            "opportunity-source"
+          ]
+        },
+        "covers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "tools",
+              "models",
+              "learning",
+              "opportunities",
+              "research",
+              "community"
+            ]
+          }
+        },
+        "use": {
+          "type": "string",
+          "description": "What to look for, and where to confirm it when the source is not the page to cite.",
+          "minLength": 20,
+          "maxLength": 400
+        },
+        "role": {
+          "description": "discovery: read on its cadence to find new things early (a person, a curator, a forum, a list, a changelog where releases first appear). confirmation: the provider's own page, read to confirm and cite a fact when a task needs it.",
+          "enum": [
+            "discovery",
+            "confirmation"
+          ]
+        },
+        "priority": {
+          "description": "How often to read it, from its discovery value. 1: every run (daily). 2: weekly. 3: monthly, or when a task needs it.",
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "trust": {
+          "description": "Authority, not value. official: the provider's own channel. person, community, aggregator: leads only, whatever their priority.",
+          "enum": [
+            "official",
+            "person",
+            "community",
+            "aggregator"
+          ]
+        },
+        "access": {
+          "description": "How an agent reads it. open (the default): a plain fetch or feed works. x: read on X itself, through X's own publicly accessible pages or an agent's authorised native X access and search; an agent that can do neither reads the feed, if any, or skips the source and says so. Never sign in for this, use a third-party X viewer, or get round an access restriction. login: it needs a login, so read it only through its feed, or skip it.",
+          "enum": [
+            "open",
+            "x",
+            "login"
+          ]
+        },
+        "feed": {
+          "type": "string",
+          "description": "A machine-readable feed or open API to poll when the url is not one (RSS, Atom, JSON, Telegram's t.me/s/ preview). npm run sources:activity reads it.",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 300
+        },
+        "language": {
+          "type": "array",
+          "description": "ISO 639-1 codes of the languages the source is written in.",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          }
+        },
+        "region": {
+          "description": "Who the source mostly serves. A new region is added here in the same reviewed change.",
+          "enum": [
+            "global",
+            "Africa",
+            "Brazil",
+            "China",
+            "Europe",
+            "France",
+            "Germany",
+            "India",
+            "Indonesia",
+            "Japan",
+            "Latin America",
+            "MENA",
+            "Saudi Arabia",
+            "Singapore",
+            "South Korea",
+            "Southeast Asia",
+            "Spain",
+            "Taiwan",
+            "United States",
+            "Vietnam"
+          ]
+        },
+        "verifiedFrom": {
+          "type": "string",
+          "description": "A page off X that links this channel: the provider's own page for an official account (required for an official X account), or a person's own page when they have one.",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 300
+        },
+        "checked": {
+          "$ref": "#/$defs/date",
+          "description": "The day the url (and verifiedFrom) last loaded and was confirmed (YYYY-MM-DD)."
+        },
+        "status": {
+          "description": "active (the default): read on its cadence. probation: on trial since statusSince, read at least weekly so the trial yields evidence, then promoted or removed. candidate: promising but not yet evaluated, typically an account only an agent with X access can judge; not read on a cadence until it is evaluated.",
+          "enum": [
+            "active",
+            "probation",
+            "candidate"
+          ]
+        },
+        "statusSince": {
+          "$ref": "#/$defs/date",
+          "description": "The day the source entered its current status. Required for probation and candidate."
+        },
+        "lastPost": {
+          "$ref": "#/$defs/date",
+          "description": "The newest dated item seen when it was last checked."
+        },
+        "cadence": {
+          "description": "How often it posts, as observed when it was last checked.",
+          "enum": [
+            "daily",
+            "several-weekly",
+            "weekly",
+            "monthly",
+            "irregular",
+            "unknown"
+          ]
+        },
+        "lastUseful": {
+          "$ref": "#/$defs/date",
+          "description": "The last day a lead from it became an accepted change, or a reported lead a person acted on."
+        },
+        "finds": {
+          "type": "integer",
+          "description": "Unique, relevant discoveries credited to this source that were then confirmed on the provider's own page (a catalogue change, or a lead a person acted on). The weekly upkeep adds to it from the reports; sources are judged on it over time."
+        },
+        "evaluation": {
+          "type": "string",
+          "description": "Why it is here: what was read when it was added or last re-evaluated, with dated examples of what it surfaced.",
+          "minLength": 20,
+          "maxLength": 500
+        },
+        "record": {
+          "type": "string",
+          "description": "The row this source is, or is the main evidence for; person:<id> for a person.",
+          "pattern": "^(?:person:)?[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "informs": {
+          "type": "array",
+          "description": "Other rows a change here may affect.",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 600
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "x-account"
+              },
+              "trust": {
+                "const": "official"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "verifiedFrom"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "probation"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "statusSince"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "candidate"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "statusSince"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

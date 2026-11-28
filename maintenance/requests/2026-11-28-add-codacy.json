@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../../maintenance/change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-28-add-codacy",
+  "title": "Add Codacy",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "A code quality and security platform that pairs static analysis and coverage across 49 languages with an AI reviewer and merge gates for pull requests. Its Team plan is free forever for open-source projects, and its Developer plan (IDE plugins for VS Code, JetBrains and Cursor, a CLI and agent skills) is free for individuals, so a reader can check AI-written code locally or on every pull request without paying. The 2026-09-25 discovery pass verified it but did not land it for capacity; the pricing and docs were re-read today.",
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "tools/code-review",
+      "row": {
+        "kind": "map-only",
+        "id": "codacy",
+        "name": "Codacy",
+        "homepage": "https://www.codacy.com/",
+        "summary": "Code quality and security platform with AI pull-request review and merge gates, free for open-source projects, plus a free local IDE and CLI scanner.",
+        "cost": "freemium",
+        "costEvidence": {
+          "url": "https://www.codacy.com/pricing",
+          "checked": "2026-11-28"
+        },
+        "lifecycle": "open",
+        "openness": "proprietary",
+        "deployment": "hybrid",
+        "inferenceLocation": "vendor-cloud",
+        "links": {
+          "pricing": "https://www.codacy.com/pricing",
+          "documentation": "https://docs.codacy.com/"
+        },
+        "linksChecked": "2026-11-28",
+        "topics": [
+          "software-engineering-practice",
+          "ai-safety-security"
+        ],
+        "skills": [
+          "ai-assisted-code-review"
+        ],
+        "facts": [
+          {
+            "kind": "eligibility",
+            "value": "The Team plan is free forever for open-source projects; for other repositories it starts at $18 per developer a month billed yearly, or $21 monthly, for teams of up to 30.",
+            "url": "https://www.codacy.com/pricing",
+            "checked": "2026-11-28",
+            "quote": "Free forever for open-source projects"
+          },
+          {
+            "kind": "benefit",
+            "value": "The Team plan adds GitHub, Bitbucket and GitLab integration, cloud-hosted quality and security scans, coverage reports, and an AI reviewer with merge gates on pull requests, with coding standards across 49 languages.",
+            "url": "https://www.codacy.com/pricing",
+            "checked": "2026-11-28",
+            "quote": "AI Reviewer & Merge Gates for Pull Requests"
+          },
+          {
+            "kind": "application",
+            "value": "The free Developer plan gives IDE plugins for VS Code, JetBrains and Cursor, a CLI and agent skills that run quality, SAST, dependency and secret scans locally and hand findings back to a coding agent to fix.",
+            "url": "https://www.codacy.com/pricing",
+            "checked": "2026-11-28",
+            "quote": "Local Quality and Security Scans (SAST, SCA, Secrets)"
+          },
+          {
+            "kind": "prerequisite",
+            "value": "The cloud platform signs you up through a GitHub, GitLab or Bitbucket account and asks for access to that Git provider during authorization.",
+            "url": "https://docs.codacy.com/getting-started/codacy-quickstart/",
+            "checked": "2026-11-28",
+            "quote": "Sign up with a Git provider such as GitHub, GitLab, or Bitbucket."
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "hosted-review-agents",
+        "madeBy": "product-company"
+      },
+      "assessment": {
+        "kind": "product",
+        "useCase": "Open-source maintainers and small teams who want quality, security and AI review checks on every pull request, and individuals who want the same scans locally while a coding agent writes code. They sign up with GitHub, GitLab or Bitbucket and add a repository, or install the free IDE plugin or CLI.",
+        "support": "Documented at docs.codacy.com (quickstart, Git integrations, local analysis, Guardrails IDE setup, a self-hosted edition and release notes). The pricing page read on 2026-11-28 lists the free Developer plan, the Team plan free for open-source projects, and paid Team and Business plans. Unsettled: exactly which AI reviewer limits apply to open-source repositories on the free Team plan, and how code sent for AI review is retained, were not checked in detail.",
+        "distinction": "sonarqube and deepsource, on the Security shelf, also run static quality gates; coderabbit and codeant-ai are AI review services. Codacy combines a static quality and coverage platform with an AI reviewer and merge gates, makes that Team plan free for open-source projects, and gives individuals a free local scanner in the IDE and CLI that passes findings back to a coding agent.",
+        "inclusion": "An established code quality service with a documented free route for open-source projects and a free local plugin, which suits readers learning to check AI-written code before and after it reaches a pull request. Limits: private team repositories are paid (from $18 per developer a month, yearly), and AI review runs in the vendor's cloud. This does not select Featured or a starting point.",
+        "comparedWith": [
+          "sonarqube",
+          "deepsource",
+          "coderabbit",
+          "codeant-ai"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.codacy.com/pricing",
+            "checked": "2026-11-28",
+            "quote": "Agent, CLI and IDE plugins for local analysis, with real-time feedback and agent handoff for auto-fixes"
+          },
+          {
+            "url": "https://www.codacy.com/pricing",
+            "checked": "2026-11-28",
+            "quote": "IDE integration with VSCode, Jetbrains and Cursor"
+          },
+          {
+            "url": "https://docs.codacy.com/getting-started/codacy-quickstart/",
+            "checked": "2026-11-28",
+            "quote": "Codacy is an automated code quality and coverage platform that analyzes your source code and identifies issues as you go"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.codacy.com/pricing",
+          "quote": "Free forever $0"
+        },
+        {
+          "url": "https://www.codacy.com/pricing",
+          "quote": "Starting at $18 Per dev/mth Starting at $21 Per dev/mth"
+        },
+        {
+          "url": "https://www.codacy.com/pricing",
+          "quote": "For teams up to 30 devs protecting their apps from inception to product"
+        },
+        {
+          "url": "https://www.codacy.com/pricing",
+          "quote": "GitHub, Bitbucket & GitLab Integration"
+        },
+        {
+          "url": "https://www.codacy.com/pricing",
+          "quote": "Shared Coding Standards across 49 languages"
+        },
+        {
+          "url": "https://www.codacy.com/pricing",
+          "quote": "Coverage Reports & Merge Policies"
+        },
+        {
+          "url": "https://www.codacy.com/pricing",
+          "quote": "Agent Handoff for Auto-Fixing Issues"
+        },
+        {
+          "url": "https://docs.codacy.com/getting-started/codacy-quickstart/",
+          "quote": "Codacy will request access to your Git provider during the authorization flow."
+        }
+      ]
+    }
+  ]
+}

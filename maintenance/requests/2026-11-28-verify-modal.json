@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-modal",
+  "title": "Modal: Starter is still $0 with $30 of monthly compute, and a payment method is still required",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:modal"
+  ],
+  "rationale": "Re-read on 2026-11-28. The pricing page still lists \"Starter: $0 + compute / month\" with \"Included compute $30 / month\", up to 3 seats, GPU concurrency 10, 200 deployed apps, 5 deployed crons, 1-day log retention, and region selection at 1.15-1.75x base prices; its FAQ says \"Starter has no monthly fee and includes $30 of compute (GPUs, CPUs, Memory) per month.\" The billing guide still says workspaces are billed monthly, are auto-charged at the end of each cycle and incrementally when usage first crosses thresholds, and \"you must have a payment method on file in order to use Modal.\" The front matter (cost, access, region, account) still holds. For a person, page prose that changed and needs a hand edit: the Starter container limit is now 250 (the page says 100); the pricing FAQ adds that Model API tokens are billed from the first request and are not covered by the $30 (\"This took effect September 1, 2026\"); and the security guide now keeps Function and Server memory snapshots 30 days (Sandbox memory snapshots 7 days), where the page says memory snapshots are kept 7 days. The academics page (up to $10k of credits) and the startup page (a one-time grant by funding stage) still match.",
+  "operations": [
+    {
+      "op": "verify",
+      "id": "modal",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://modal.com/pricing",
+        "https://modal.com/docs/guide/billing"
+      ],
+      "quotes": [
+        {
+          "url": "https://modal.com/pricing",
+          "quote": "Starter has no monthly fee and includes $30 of compute (GPUs, CPUs, Memory) per month."
+        },
+        {
+          "url": "https://modal.com/docs/guide/billing",
+          "quote": "Note that you must have a payment method on file in order to use Modal."
+        }
+      ]
+    }
+  ]
+}

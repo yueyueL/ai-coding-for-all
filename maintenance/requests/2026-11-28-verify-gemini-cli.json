@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-gemini-cli",
+  "title": "Gemini CLI: re-verified access routes, notices, quota page and security docs",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read on 2026-11-28 the repository the Gemini CLI page's front matter cites and every page its dated sentences cite: Google's transition post, the Code Assist subscription notice (updated 2026-11-10, same dates), the consumer deprecation notice (still last updated 2026-10-09), the installation, authentication and quota pages, the Gemini API terms and regions (now served from aistudio.google.com; read from the page source), the CLI reference, plan-mode, policy-engine and checkpointing docs, the Trusted Folders guide and settings reference, the GHSA-wpqr-6v78-jr5g advisory and the CVE-2026-12537 record (read through NVD's API; the NVD page is a script shell). Unchanged: consumer Login with Google ended 2026-06-18; paid API keys and existing Code Assist Standard/Enterprise licenses continue; no new Code Assist sales since 2026-10-09, renewals to 2027-01-31 (annual) and 2027-12-31 (monthly); Node.js 20+; the quota page still contradicts itself on an unpaid key; the auth guide still recommends a personal Google account; folder-trust defaults still disagree. The README now says 'No free tier or Google AI plans', which agrees with the page. The access sentence's two dates are re-stamped with update; the page's dated sentences are re-dated by hand in the same change. The two Google documentation pages are cited with ?hl=en because they otherwise serve machine-translated variants at random.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "gemini-cli",
+      "set": {
+        "access": "Install Gemini CLI with Node.js 20 or newer; consumer Login with Google stopped working on 2026-06-18. Google's transition notice names only paid Gemini API keys and Gemini Code Assist Standard/Enterprise organization licenses as continuing routes, and Google stopped selling new Code Assist subscriptions on 2026-10-09 (checked 2026-11-28); whether an unpaid Google AI Studio key still works is unconfirmed (checked 2026-11-28). Gemini API key: users must be 18 or older and in a supported region. Former consumer users can migrate to Antigravity CLI."
+      },
+      "expect": {
+        "access": "Install Gemini CLI with Node.js 20 or newer; consumer Login with Google stopped working on 2026-06-18. Google's transition notice names only paid Gemini API keys and Gemini Code Assist Standard/Enterprise organization licenses as continuing routes, and Google stopped selling new Code Assist subscriptions on 2026-10-09 (checked 2026-10-22); whether an unpaid Google AI Studio key still works is unconfirmed (checked 2026-10-22). Gemini API key: users must be 18 or older and in a supported region. Former consumer users can migrate to Antigravity CLI."
+      },
+      "evidence": {
+        "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset?hl=en",
+        "checked": "2026-11-28",
+        "quote": "Starting October 9, 2026, you can no longer purchase new Gemini Code Assist Standard or Enterprise subscriptions."
+      },
+      "reason": "Re-dates the access sentence: the transition post still names only paid API keys and Code Assist Standard/Enterprise licenses, and the subscription notice still gives October 9, 2026."
+    },
+    {
+      "op": "verify",
+      "id": "gemini-cli",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/google-gemini/gemini-cli",
+        "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+        "https://docs.cloud.google.com/gemini/docs/codeassist/sunset?hl=en",
+        "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals?hl=en",
+        "https://geminicli.com/docs/get-started/installation/",
+        "https://geminicli.com/docs/get-started/authentication/",
+        "https://geminicli.com/docs/resources/quota-and-pricing/",
+        "https://www.geminicli.com/docs/cli/trusted-folders/",
+        "https://www.geminicli.com/docs/reference/configuration/",
+        "https://github.com/advisories/GHSA-wpqr-6v78-jr5g"
+      ],
+      "quotes": [
+        {
+          "url": "https://github.com/google-gemini/gemini-cli",
+          "quote": "No free tier or Google AI plans: Free individual access and Google AI Pro / Ultra (Google One) moved to Antigravity CLI on June 18, 2026"
+        },
+        {
+          "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+          "quote": "Gemini CLI will remain accessible via paid Gemini and Gemini Enterprise Agent Platform API keys."
+        },
+        {
+          "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset?hl=en",
+          "quote": "If you have an annual subscription, you can continue to auto-renew your subscription until January 31, 2027."
+        },
+        {
+          "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals?hl=en",
+          "quote": "As part of the deprecation, you can no longer use the Login with Google option to access the IDE extensions or Gemini CLI."
+        },
+        {
+          "url": "https://geminicli.com/docs/get-started/installation/",
+          "quote": "Runtime: Node.js 20.0.0+"
+        },
+        {
+          "url": "https://geminicli.com/docs/get-started/authentication/",
+          "quote": "For most users, we recommend starting Gemini CLI and logging in with your personal Google account."
+        },
+        {
+          "url": "https://geminicli.com/docs/resources/quota-and-pricing/",
+          "quote": "Unpaid tier and Google One users: Gemini CLI was replaced by Antigravity CLI on June 18th, 2026."
+        },
+        {
+          "url": "https://www.geminicli.com/docs/cli/trusted-folders/",
+          "quote": "The Trusted Folders feature is disabled by default."
+        },
+        {
+          "url": "https://www.geminicli.com/docs/reference/configuration/",
+          "quote": "security.folderTrust.enabled (boolean): Description: Setting to track whether Folder trust is enabled. Default: true"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-wpqr-6v78-jr5g",
+          "quote": "aligns headless mode behavior with interactive mode, requiring folders to be explicitly trusted before configuration files (such as .env) are processed"
+        }
+      ]
+    }
+  ]
+}

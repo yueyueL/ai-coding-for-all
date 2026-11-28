@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-openai-codex",
+  "title": "OpenAI Codex CLI: re-verified; plan page, models, image guide and supported countries unchanged",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read on 2026-11-28 every page the OpenAI Codex CLI page's front matter cites (the openai/codex repository, the Codex pricing page, OpenAI's supported-countries article) plus the pages its dated sentences cite (models, image generation) and the CLI, authentication, sandboxing and advanced-configuration docs. Nothing a reader acts on changed: Free ($0) and Go ($8) list GPT-6 Luna only in the desktop app, Plus ($20) is the first personal plan with the CLI, IDE extension, web and iOS, Pro is $100/$200/$500, API keys carry no cloud features, the CLI is Apache-2.0, `--oss` still supports Ollama or LM Studio, and the GPT-5.5 retirement guidance still names GPT-6.1 Sol (Plus and up) and GPT-6 Luna (Free/Go, desktop app). The access sentence's date is re-stamped with update; the page's four '(checked 2026-10-22)' sentences are re-dated by hand in the same change, and last_checked moves with verify.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "openai-codex",
+      "set": {
+        "access": "Install the Apache-2.0 CLI, run `codex`, and sign in with a ChatGPT plan from Plus up or use a paid API key; the configuration docs also describe `--oss` for a local model served by Ollama or LM Studio. The plan page now lists Codex for Free and Go only in the desktop app (checked 2026-11-28)."
+      },
+      "expect": {
+        "access": "Install the Apache-2.0 CLI, run `codex`, and sign in with a ChatGPT plan from Plus up or use a paid API key; the configuration docs also describe `--oss` for a local model served by Ollama or LM Studio. The plan page now lists Codex for Free and Go only in the desktop app (checked 2026-10-22)."
+      },
+      "evidence": {
+        "url": "https://learn.chatgpt.com/docs/pricing",
+        "checked": "2026-11-28",
+        "quote": "Free Explore Codex capabilities on quick coding tasks. $0/month Get Free GPT-6 Luna at Standard speed in the desktop app, subject to rollout"
+      },
+      "reason": "Re-dates the access sentence: the plan page still lists Codex for Free and Go only in the desktop app, and the CLI from Plus up."
+    },
+    {
+      "op": "verify",
+      "id": "openai-codex",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/openai/codex",
+        "https://learn.chatgpt.com/docs/pricing",
+        "https://help.openai.com/en/articles/7947663-chatgpt-supported-countries",
+        "https://learn.chatgpt.com/docs/models",
+        "https://learn.chatgpt.com/docs/image-generation"
+      ],
+      "quotes": [
+        {
+          "url": "https://github.com/openai/codex",
+          "quote": "This repository is licensed under the Apache-2.0 License."
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/pricing",
+          "quote": "Plus Power a few focused coding sessions each week. $20/month Get Plus Codex on the web, in the CLI, in the IDE extension, and on iOS"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/7947663-chatgpt-supported-countries",
+          "quote": "We provide below a list of the countries and territories in which we currently support access to ChatGPT on web and mobile, and to the OpenAI API."
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/models",
+          "quote": "On Plus, Pro, Business, Enterprise, and Edu plans, choose GPT-6.1 Sol (gpt-6.1-sol) when available. On Free and Go plans, choose GPT-6 Luna (gpt-6-luna) in the desktop app when available."
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/image-generation",
+          "quote": "Describe the image in an interactive session or include $imagegen to invoke the image generation skill explicitly."
+        }
+      ]
+    }
+  ]
+}

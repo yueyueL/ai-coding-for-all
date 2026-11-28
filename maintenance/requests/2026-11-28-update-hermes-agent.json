@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-hermes-agent",
+  "title": "Hermes Agent: install routes, backends and Nous Portal free tier updated; star count refreshed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Every page the row cites was re-read today. The homepage still says \"Hermes Agent is free and open source under the MIT license\" and that model providers and optional hosted services have their own pricing; it now offers Hermes Desktop for macOS 12+ and Windows 10/11 (Microsoft Store or .exe) with Linux on the terminal installer, and lists Nous Portal plans: Free ($0, pay as you go), Plus $20, Super $100 and Ultra $200 a month, so the commitment fact no longer calls the Portal a paid subscription. The README now says Android/Termux installs come from a signed APT repository, not the installer script, and lists six built-in terminal backends (local, Docker, SSH, Modal, Daytona, Vercel Sandbox) with Singularity as a plugin; messaging still covers Telegram, Discord, Slack, WhatsApp and Signal. The LICENSE is still MIT and the security guide still describes Docker/Modal container isolation as a separate boundary. The adoption figure is refreshed from 233,286 to 266,554 GitHub stars (the page shows 266.6k; the exact count is from GitHub's repository API).",
+  "tasks": ["stale-evidence:hermes-agent"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "hermes-agent",
+      "set": {
+        "adoption": {
+          "signal": "github-stars",
+          "value": 266554,
+          "evidence": {"url": "https://github.com/NousResearch/hermes-agent", "checked": "2026-11-28"}
+        }
+      },
+      "expect": {
+        "adoption": {
+          "signal": "github-stars",
+          "value": 233286,
+          "evidence": {"url": "https://github.com/NousResearch/hermes-agent", "checked": "2026-08-20"}
+        }
+      },
+      "evidence": {
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "checked": "2026-11-28",
+        "quote": "Stars 266.6k stars"
+      },
+      "reason": "The star count was last read on 2026-08-20; the repository now shows 266.6k."
+    },
+    {
+      "op": "fact",
+      "id": "hermes-agent",
+      "kind": "application",
+      "expect": "Linux, macOS, WSL2 and Termux use the official install.sh; native Windows uses the official install.ps1. Desktop builds are published for macOS 12+, Windows 10/11 and Linux. No product account is required for the software itself.",
+      "value": "Install Hermes Desktop on macOS 12+ or Windows 10/11 (Microsoft Store or .exe), or use the terminal installer, the route for Linux; deploying a hosted agent through Nous Portal is optional. The software itself needs no account.",
+      "evidence": {
+        "url": "https://hermes-agent.nousresearch.com/",
+        "checked": "2026-11-28",
+        "quote": "Download Hermes Desktop for macOS or Windows, or use the terminal installation command above."
+      },
+      "reason": "The homepage lists desktop builds for macOS and Windows only, Linux via the terminal, and an optional cloud deployment; Termux no longer uses install.sh."
+    },
+    {
+      "op": "fact",
+      "id": "hermes-agent",
+      "kind": "eligibility",
+      "expect": "Anyone may install the MIT-licensed CLI, desktop apps or Termux extra. Useful runs need a supported OS plus credentials for at least one listed model provider, or a local endpoint.",
+      "value": "Anyone may install the MIT-licensed CLI, the desktop apps or the Android (Termux) package. Useful runs need credentials for at least one model provider, such as Nous Portal, OpenRouter or OpenAI, or your own endpoint.",
+      "evidence": {
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "checked": "2026-11-28",
+        "quote": "A signed APT repository is available for aarch64 devices, with a stable channel (tagged releases) and a prerelease canary channel."
+      },
+      "reason": "Termux installs now come from a signed APT repository."
+    },
+    {
+      "op": "fact",
+      "id": "hermes-agent",
+      "kind": "benefit",
+      "expect": "The CLI and gateway provide a TUI, skills, memory, cron, subagents and messaging on Telegram, Discord, Slack, WhatsApp, Signal and email. Terminal backends include local, Docker, SSH, Singularity, Modal, Daytona and Vercel Sandbox.",
+      "value": "The CLI and gateway provide a TUI, skills, memory, cron, subagents and messaging on Telegram, Discord, Slack, WhatsApp, Signal and the CLI. Six terminal backends are built in (local, Docker, SSH, Modal, Daytona, Vercel Sandbox), with Singularity as a plugin.",
+      "evidence": {
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "checked": "2026-11-28",
+        "quote": "Six built-in terminal backends — local, Docker, SSH, Modal, Daytona, and Vercel Sandbox — plus plugin backends such as Singularity/Apptainer."
+      },
+      "reason": "Singularity moved to a plugin backend."
+    },
+    {
+      "op": "fact",
+      "id": "hermes-agent",
+      "kind": "commitment",
+      "expect": "MIT covers the harness only. Prompts, files and tool output go to the selected model and any enabled gateway or MCP server. Optional Nous Portal login is a separate paid subscription.",
+      "value": "MIT covers the software only; model providers and optional hosted services bill separately. Nous Portal, also optional, has a free pay-as-you-go tier and Plus ($20), Super ($100) and Ultra ($200) monthly plans.",
+      "evidence": {
+        "url": "https://hermes-agent.nousresearch.com/",
+        "checked": "2026-11-28",
+        "quote": "Model providers and optional hosted services have their own pricing."
+      },
+      "reason": "Nous Portal now has a free tier, and its plan prices are published on the homepage."
+    },
+    {
+      "op": "verify",
+      "id": "hermes-agent",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/NousResearch/hermes-agent/blob/main/LICENSE",
+        "https://hermes-agent.nousresearch.com/",
+        "https://hermes-agent.nousresearch.com/docs/user-guide/security"
+      ],
+      "quotes": [
+        {"url": "https://github.com/NousResearch/hermes-agent/blob/main/LICENSE", "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy"},
+        {"url": "https://hermes-agent.nousresearch.com/", "quote": "Hermes Agent is free and open source under the MIT license."},
+        {"url": "https://hermes-agent.nousresearch.com/docs/user-guide/security", "quote": "Container isolation — Docker/Modal (and the Singularity plugin) sandboxing with hardened settings"}
+      ]
+    }
+  ]
+}

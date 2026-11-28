@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "2026-11-28-update-crush",
+  "title": "Crush: FSL-1.1-MIT terminal agent unchanged; star count refreshed",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the license file and the repository today. LICENSE.md is still the Functional Source License, Version 1.1, MIT Future License (FSL-1.1-MIT), so the row's source-available licence and free cost hold. The README still describes a terminal coding agent wired into your LLM of choice, with many providers or your own OpenAI- or Anthropic-compatible API, MCP extensions and installs for macOS, Linux, Windows, Android and the BSDs, so the summary holds. The star figure was 27,515 from August; GitHub's API gives 29,218 today (the repository page shows 29.2k), so the adoption update comes before the verify. (GitHub briefly answered 503 to the license page earlier today; a later read succeeded.)",
+  "tasks": ["stale-evidence:crush"],
+  "operations": [
+    {
+      "op": "update",
+      "id": "crush",
+      "set": {
+        "adoption": {"signal": "github-stars", "value": 29218, "evidence": {"url": "https://github.com/charmbracelet/crush", "checked": "2026-11-28"}}
+      },
+      "expect": {
+        "adoption": {"signal": "github-stars", "value": 27515, "evidence": {"url": "https://github.com/charmbracelet/crush", "checked": "2026-08-20"}}
+      },
+      "evidence": {
+        "url": "https://github.com/charmbracelet/crush",
+        "checked": "2026-11-28",
+        "quote": "Stars 29.2k stars"
+      }
+    },
+    {
+      "op": "verify",
+      "id": "crush",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/charmbracelet/crush/blob/main/LICENSE.md",
+        "https://github.com/charmbracelet/crush"
+      ],
+      "quotes": [
+        {"url": "https://github.com/charmbracelet/crush/blob/main/LICENSE.md", "quote": "Functional Source License, Version 1.1, MIT Future License"},
+        {"url": "https://github.com/charmbracelet/crush", "quote": "Your tools, your code, and your workflows, wired into your LLM of choice."}
+      ]
+    }
+  ]
+}

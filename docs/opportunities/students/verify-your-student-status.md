@@ -59,7 +59,7 @@ distinction and Free-tier setup.
 
 ## Not a student? You still have routes
 
-Plenty on this hub needs no verification at all:
+Plenty on this site needs no verification at all:
 [GitHub Copilot](tools/editors/github-copilot.md)'s free tier,
 [Google AI Studio](opportunities/model-apis/google-ai-studio.md)'s free API key,
 and [Coursera Financial Aid](opportunities/free-training/coursera-financial-aid.md),

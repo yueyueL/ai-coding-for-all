@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-roboflow-public-plan",
+  "title": "Roboflow: the free plan is now a $0 Free Tier with 10 monthly credits and private projects",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "tasks": [
+    "stale-evidence:roboflow-public-plan"
+  ],
+  "rationale": "Re-read the pricing page on 2026-11-28. Roboflow no longer lists a Public plan. Its free plan is now the \"Free Tier\": \"The Free Tier is $0 and includes 10 credits a month, private projects, model weights download, and unlimited admin seats\" (the row said 15 credits, up to 2 users, and all data public on Universe). It still \"does not require a credit card\", and all plans still include hosted model inference. Data handling changed in both directions: \"Every Core plan, including the $0 Free Tier, keeps projects private unless you publish them to Roboflow Universe\", but new workspaces allow data licensing and model training on private projects by default, and an admin can turn that off free in Settings. The benefit and commitment facts and the summary are corrected; the application, region and cost still hold. For a person: the row's name, \"Roboflow Public plan\", names a plan that no longer exists; renaming it (for example to \"Roboflow Free Tier\") is a rename operation and is left out of this request. The page also says students and researchers with an academic email can apply for a separate Research plan.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "roboflow-public-plan",
+      "kind": "benefit",
+      "expect": "The Public plan includes 15 credits per month, serverless hosted API access and cloud hosted deployment, for up to 2 users with community support.",
+      "value": "The $0 Free Tier includes 10 credits a month (the page says enough to train about 30 models or run 80,000 inferences), private projects, model weights download and unlimited admin seats.",
+      "evidence": {
+        "url": "https://roboflow.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "The Free Tier is $0 and includes 10 credits a month, private projects, model weights download, and unlimited admin seats."
+      },
+      "reason": "The Public plan is gone; the Free Tier gives 10 credits a month, not 15, with unlimited admin seats."
+    },
+    {
+      "op": "fact",
+      "id": "roboflow-public-plan",
+      "kind": "commitment",
+      "expect": "All data and models on the Public plan are open source on Roboflow Universe, so work done on the free plan is public.",
+      "value": "Free Tier projects stay private unless you publish them to Roboflow Universe, but new workspaces allow data licensing and model training on private projects by default; an admin can turn that off free in Settings.",
+      "evidence": {
+        "url": "https://roboflow.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "Every Core plan, including the $0 Free Tier, keeps projects private unless you publish them to Roboflow Universe."
+      },
+      "reason": "Free-plan work is no longer public by default; the default data-licensing setting replaces it as the thing to watch."
+    },
+    {
+      "op": "update",
+      "id": "roboflow-public-plan",
+      "set": {
+        "summary": "Computer-vision platform whose $0 Free Tier needs no credit card and includes 10 monthly credits for training and hosted inference."
+      },
+      "expect": {
+        "summary": "Computer-vision platform whose free Public plan needs no credit card and includes hosted inference API access."
+      },
+      "evidence": {
+        "url": "https://roboflow.com/pricing",
+        "checked": "2026-11-28",
+        "quote": "Do I need a credit card to use Roboflow? No. The Free Tier is $0 and does not require a credit card."
+      },
+      "reason": "The summary named the retired Public plan."
+    },
+    {
+      "op": "verify",
+      "id": "roboflow-public-plan",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://roboflow.com/pricing"
+      ],
+      "quotes": [
+        {
+          "url": "https://roboflow.com/pricing",
+          "quote": "The Free Tier is $0 and does not require a credit card."
+        }
+      ]
+    }
+  ]
+}

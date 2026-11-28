@@ -30,6 +30,7 @@ import {addDays, CHANGE_REQUEST_VERSION, evidenceBlocks, localToday, openWorkspa
 import {ASSESSMENT_FIELDS, TOOL_KINDS} from './change-requests/intake.mjs';
 import {exploreSection as readExploreSection} from './change-requests/explore-sections.mjs';
 import {compareText} from './relationship-health.mjs';
+import {activeSetAside} from './maintenance-memory.mjs';
 
 const require = createRequire(import.meta.url);
 const {accountIdentity} = require('../../plugins/lib/url-identity.js');
@@ -85,9 +86,60 @@ function liveRows(model) {
   return model.rows.filter((row) => row.state === 'live');
 }
 
-/** Every task in `area` ("all" for every area), highest priority first. */
-export function worklist(root, {area = 'all', today = null, limit = Infinity, pending} = {}) {
+// Every kind of task the worklist raises; a task's key is `<kind>:<id>`.
+// `hub set-aside` refuses a key whose kind is not here, so a typo cannot
+// hide nothing in silence.
+export const TASK_KINDS = Object.freeze([
+  'deadline-passed', 'date-passed', 'cohort-date-is-end', 'cohort-is-deadline', 'closing-soon', 'next-round',
+  'status-unsettled', 'stale-evidence', 'person-stale', 'watch-due', 'link-gone',
+  'about-missing', 'works-missing', 'about-by-name', 'about-unnamed', 'page-unlinked',
+  'learning-gap', 'audience-gap',
+]);
+
+export const FOCUS_FILE = 'maintenance/focus.json';
+
+/**
+ * The focus tier (maintenance/focus.json): the shelves this site is most
+ * about, and the Learning rows that carry one of its topics or skills. A
+ * missing file is no focus at all; a file that names no list is an error.
+ */
+export function readFocus(root) {
+  const file = path.join(root, FOCUS_FILE);
+  if (!fs.existsSync(file)) return {shelves: [], learning: {pillar: null, topics: [], skills: []}};
+  const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const list = (value, where) => {
+    if (value === undefined) return [];
+    if (!Array.isArray(value) || value.some((entry) => typeof entry !== 'string')) throw new Error(`${FOCUS_FILE}: ${where} must be a list of keys`);
+    return value;
+  };
+  return {
+    shelves: list(doc.shelves, 'shelves'),
+    learning: {pillar: typeof doc.learning?.pillar === 'string' ? doc.learning.pillar : null, topics: list(doc.learning?.topics, 'learning.topics'), skills: list(doc.learning?.skills, 'learning.skills')},
+  };
+}
+
+/** The ids of the rows in focus: on a focus shelf, or a Learning row with a
+ * focus topic or skill. */
+export function focusRowIds(model, focus) {
+  const shelves = new Set(focus.shelves);
+  const topics = new Set(focus.learning.topics);
+  const skills = new Set(focus.learning.skills);
+  const ids = new Set();
+  for (const row of model.rows) {
+    const learning = row.pillar === focus.learning.pillar
+      && ((row.item.topics ?? []).some((topic) => topics.has(topic)) || (row.item.skills ?? []).some((skill) => skills.has(skill)));
+    if (shelves.has(row.placement) || learning) ids.add(row.id);
+  }
+  return ids;
+}
+
+/** Every task in `area` ("all" for every area), highest priority first.
+ * `pending` (pendingFromBodies) and `setAside` (the set-aside file's
+ * entries) keep tasks out; `focus` defaults to maintenance/focus.json. */
+export function worklist(root, {area = 'all', today = null, limit = Infinity, pending, setAside = [], focus = readFocus(root)} = {}) {
   const model = loadHubModel(root);
+  const focusShelves = new Set(focus.shelves);
+  const inFocus = focusRowIds(model, focus);
   // "Has it passed?" is asked of the real clock (scripts/lib/deadline-clock.mjs:
   // UTC floor, never a day early); `today` is the reader's calendar date for
   // the "how long ago" questions. A test pins both with `today`.
@@ -175,7 +227,10 @@ export function worklist(root, {area = 'all', today = null, limit = Infinity, pe
       const oldest = row.kind === 'hub' ? page?.fm.last_checked ?? null : oldestCheck(item);
       if (oldest && oldest <= addDays(today, -STALE_DAYS)) {
         const consequential = CONSEQUENTIAL_SHELVES.has(row.shelf) || ['deadline', 'closing', 'cohort'].includes(lifecycle);
-        task({...base, area: 'verify', kind: 'stale-evidence', priority: consequential ? 2 : 3, sortKey: oldest,
+        // A focus shelf's tools change their plans and prices often, and they
+        // are what most readers come for: as urgent as a money shelf.
+        const central = focusShelves.has(row.placement);
+        task({...base, area: 'verify', kind: 'stale-evidence', priority: consequential || central ? 2 : 3, sortKey: oldest,
           question: `${row.name}: evidence last read ${oldest}. Do the cost, access route and facts still match the official pages?`,
           facts: {oldestCheck: oldest, cost: row.kind === 'hub' ? page?.fm.cost : item.cost},
           suggested: {op: 'verify', id: row.id, checked: CHECKED, urls: row.kind === 'hub'
@@ -298,11 +353,19 @@ export function worklist(root, {area = 'all', today = null, limit = Infinity, pe
   }
 
   const skippedKeys = pending?.tasks ?? new Map();
-  const keyed = tasks.map((t) => ({key: `${t.kind}:${t.id ?? t.facts?.person ?? slug(t.name)}`, ...t}));
+  const asideKeys = activeSetAside(setAside, today);
+  const keyed = tasks.map((t) => ({key: `${t.kind}:${t.id ?? t.facts?.person ?? slug(t.name)}`, ...t, focus: Boolean(t.id && inFocus.has(t.id))}));
   const seen = new Set();
   const unique = keyed.filter((t) => !seen.has(t.key) && seen.add(t.key));
-  const open = unique.filter((t) => !skippedKeys.has(t.key));
-  open.sort((a, b) => a.priority - b.priority || compareText(a.sortKey, b.sortKey) || compareText(a.key, b.key));
+  const unclaimed = unique.filter((t) => !skippedKeys.has(t.key));
+  // Set aside only what no pull request already holds back: each task is
+  // counted once, under the first reason it is out.
+  const aside = unclaimed.filter((t) => asideKeys.has(t.key));
+  const open = unclaimed.filter((t) => !asideKeys.has(t.key));
+  // Within one priority a focus task comes first, except priority 1: a
+  // deadline is a deadline whatever the shelf, and those keep their date
+  // order (AGENTS.md: the worklist puts deadlines first).
+  open.sort((a, b) => a.priority - b.priority || (a.priority > 1 ? Number(b.focus) - Number(a.focus) : 0) || compareText(a.sortKey, b.sortKey) || compareText(a.key, b.key));
   const counts = {};
   for (const t of open) counts[t.kind] = (counts[t.kind] ?? 0) + 1;
   return {
@@ -310,7 +373,8 @@ export function worklist(root, {area = 'all', today = null, limit = Infinity, pe
     today,
     area,
     counts,
-    skipped: unique.length - open.length,
+    skipped: unique.length - unclaimed.length,
+    setAside: aside.map((t) => asideKeys.get(t.key)).sort((a, b) => compareText(a.key, b.key)),
     total: open.length,
     tasks: open.slice(0, limit).map(({sortKey, ...rest}) => rest),
   };

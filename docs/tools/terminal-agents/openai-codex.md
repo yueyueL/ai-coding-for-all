@@ -6,7 +6,7 @@ level: advanced
 language: English (works with prompts in many languages)
 cost: freemium
 cost_source: "https://learn.chatgpt.com/docs/pricing"
-access: "Install the Apache-2.0 CLI, run `codex`, and sign in with a ChatGPT plan from Plus up or use a paid API key; the configuration docs also describe `--oss` for a local model served by Ollama or LM Studio. The plan page now lists Codex for Free and Go only in the desktop app (checked 2026-10-22)."
+access: "Install the Apache-2.0 CLI, run `codex`, and sign in with a ChatGPT plan from Plus up or use a paid API key; the configuration docs also describe `--oss` for a local model served by Ollama or LM Studio. The plan page now lists Codex for Free and Go only in the desktop app (checked 2026-11-28)."
 source: "https://github.com/openai/codex"
 tags: [advanced, freemium, tools, ai-free-tier, interactive, by-product-company]
 maturity: established
@@ -17,7 +17,7 @@ access_region_source: "https://help.openai.com/en/articles/7947663-chatgpt-suppo
 access_status: open
 access_account: free
 access_account_source: "https://learn.chatgpt.com/docs/pricing"
-last_checked: "2026-10-22"
+last_checked: "2026-11-28"
 ---
 
 Codex CLI is OpenAI's Apache-2.0 coding agent for the terminal. It reads a
@@ -51,7 +51,7 @@ account and workspace controls attached to it.
 - **Included ChatGPT access:** the [current plan page](https://learn.chatgpt.com/docs/pricing)
   lists Free and Go for GPT-6 Luna in the desktop app, subject to rollout.
   Plus is the first personal plan listing the CLI, editor extension, web
-  and iOS. Check the actual client you intend to use (checked 2026-10-22).
+  and iOS. Check the actual client you intend to use (checked 2026-11-28).
 - **API key:** local Codex work uses separately billed API usage, outside
   included ChatGPT allowances. This does not include cloud integrations
   such as GitHub review or Slack. Read the
@@ -72,7 +72,7 @@ account and workspace controls attached to it.
 The plan page lists Free at $0, Go at $8 and Plus at $20 per month; Pro has
 $100, $200 and $500 monthly options. Business, Enterprise and Edu packaging
 is separate. These are listed USD prices, not a quota guarantee
-(checked 2026-10-22).
+(checked 2026-11-28).
 
 The student offer is $100 / 2,500 ChatGPT credits, one grant per eligible
 student, expiring after 12 months. Enrollment **and residency** must be in
@@ -104,7 +104,7 @@ sandbox boundaries; approval without a sandbox is a different choice.
 
 ## Learn it
 
-- **Try one small change:** the Hub's
+- **Try one small change:** our
   [guided coding-agent task](tutorials/projects/steer-a-coding-agent-through-a-small-change.md)
   walks through scoping, reviewing and checking a change. Its opening facts
   state the device, time, product access and experimental testing status.
@@ -138,7 +138,7 @@ saved models, custom agents and scripts that still select `gpt-5.5` using
 the [current models page](https://learn.chatgpt.com/docs/models). API-key
 sessions were not affected. The page names GPT-6.1 Sol for Plus and higher,
 and GPT-6 Luna in the desktop app on Free/Go; availability still depends on
-the client and workspace (checked 2026-10-22).
+the client and workspace (checked 2026-11-28).
 
 The guide's established status reflects a sustained release history, not a
 promise that every feature is stable. The 10 September check recorded plugin
@@ -154,7 +154,7 @@ Codex can generate images as well as code. Describe the asset in an
 interactive session or name `$imagegen`; attach a reference to edit an
 existing image. The official
 [image-generation guide](https://learn.chatgpt.com/docs/image-generation)
-covers app, CLI and editor-extension routes (checked 2026-10-22).
+covers app, CLI and editor-extension routes (checked 2026-11-28).
 
 Start with one asset, such as a website illustration. Specify its purpose,
 dimensions, style and what an edit must preserve. Review it at actual display

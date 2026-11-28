@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "2026-11-28-fact-codecompanion-nvim",
+  "title": "CodeCompanion.nvim: now needs Neovim 0.12 or later; Apache-2.0 plugin otherwise unchanged",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "Re-read the license, the installation page, the docs home and the repository today. The license is still Apache-2.0 (cost stays free). The installation page (v20.3.0) now requires Neovim 0.12 or later, curl and plenary.nvim; an API key, a Tree-sitter yaml parser, ripgrep and a few other tools are listed as optional, and :checkhealth codecompanion still checks them, so the eligibility and prerequisite facts move from Neovim 0.11.0 to 0.12. The vim.pack, lazy.nvim and Packer snippets still install it with plenary.nvim and nvim-treesitter (the application fact holds). The docs home still lists the chat buffer, inline edits, several chats, slash commands, code reviews, images and PDFs, ACP agents and MCP servers, and the same thirteen built-in LLM adapters, so the benefit and commitment facts hold. The repository link answered.",
+  "tasks": ["stale-evidence:codecompanion-nvim"],
+  "operations": [
+    {
+      "op": "fact",
+      "id": "codecompanion-nvim",
+      "kind": "eligibility",
+      "expect": "Anyone running Neovim 0.11.0 or greater can install the Apache-2.0 plugin from a package manager. The docs list an API key for your chosen LLM as optional, since local adapters such as Ollama need none.",
+      "value": "Anyone running Neovim 0.12 or later can install the Apache-2.0 plugin from a package manager. The docs list an API key for your chosen LLM as optional, since local adapters such as Ollama need none.",
+      "evidence": {
+        "url": "https://codecompanion.olimorris.dev/installation",
+        "checked": "2026-11-28",
+        "quote": "Neovim 0.12 or later"
+      },
+      "reason": "The installation requirements now name Neovim 0.12 or later."
+    },
+    {
+      "op": "fact",
+      "id": "codecompanion-nvim",
+      "kind": "prerequisite",
+      "expect": "Users supply Neovim 0.11.0 or greater, the plenary and treesitter dependencies, a yaml parser for markdown prompts in the prompt library, and either provider credentials or a local Ollama server.",
+      "value": "Users supply Neovim 0.12 or later, curl and plenary.nvim, plus provider credentials or a local Ollama server. A Tree-sitter yaml parser for prompt-library markdown and skills, ripgrep and a few other tools are optional.",
+      "evidence": {
+        "url": "https://codecompanion.olimorris.dev/installation",
+        "checked": "2026-11-28",
+        "quote": "Neovim 0.12 or later curl plenary.nvim"
+      },
+      "reason": "The requirements list changed: Neovim 0.12, curl and plenary.nvim are required, and the yaml parser is listed as optional."
+    },
+    {
+      "op": "verify",
+      "id": "codecompanion-nvim",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/olimorris/codecompanion.nvim/blob/main/LICENSE",
+        "https://codecompanion.olimorris.dev/installation",
+        "https://codecompanion.olimorris.dev/",
+        "https://github.com/olimorris/codecompanion.nvim"
+      ],
+      "quotes": [
+        {"url": "https://github.com/olimorris/codecompanion.nvim/blob/main/LICENSE", "quote": "Version 2.0, January 2004"},
+        {"url": "https://codecompanion.olimorris.dev/installation", "quote": "To check them: :checkhealth codecompanion"},
+        {"url": "https://codecompanion.olimorris.dev/", "quote": "CodeCompanion lets you code with LLMs and agents in Neovim."},
+        {"url": "https://github.com/olimorris/codecompanion.nvim", "quote": "Apache-2.0 license"}
+      ]
+    }
+  ]
+}

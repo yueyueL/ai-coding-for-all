@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "id": "2026-11-28-add-wethinkcode-software-development-academy",
+  "title": "Add WeThinkCode_ (tuition-free 16-month software development academy, South Africa, ages 17-35)",
+  "actor": {"kind": "human", "name": "maintainer, directing an AI coding agent"},
+  "rationale": "A tuition-free, full-time route into software development for young South Africans who have no prior education or coding experience, with a selection bootcamp instead of CVs and an internship placement at the end. It is missing from the bootcamps shelf (no mention of WeThinkCode anywhere in data/ or docs/). WeThinkCode_ is a registered non-profit; its own news page calls it 'an African tuition-free tech academy', and its enrol page gives the ages (17-35), the residence and permit rules for foreign applicants, the 1-hour online assessment and 6-day selection bootcamp, the 16-month curriculum (Python, then Java, brownfield work and an elective) and March or September intakes at TVET colleges. Since August 2025 it has been integrating Meta's AI developer tools into the curriculum. Caveats for the reviewer: the enrol page says training is 16 months but asks applicants to be able to study full time for two years (and describes a three-year period including a year of work placement); both are recorded. The application site (apply.wethinkcode.co.za) is a JavaScript page that could not be read, so no closing date is recorded and the lifecycle is open. The duplicate check's POSSIBLE matches (a Microsoft YES programme, two University of Pretoria courses, a person) are unrelated.",
+  "tasks": [],
+  "operations": [
+    {
+      "op": "add",
+      "shelf": "opportunities/bootcamps-apprenticeships",
+      "row": {
+        "kind": "map-only",
+        "id": "wethinkcode-software-development-academy",
+        "name": "WeThinkCode_ software development academy (South Africa)",
+        "homepage": "https://wethinkcode.co.za/",
+        "summary": "Tuition-free 16-month full-time software development training in South Africa for ages 17 to 35, with no prior coding or education required.",
+        "cost": "free",
+        "costEvidence": {"url": "https://wethinkcode.co.za/free-genai-entry-course-launches-in-sa/", "checked": "2026-11-28"},
+        "lifecycle": "open",
+        "lifecycleNote": "The enrol page invites applications through a 1-hour online assessment and names no closing date; TVET-college intakes start in March or September. The application site itself could not be read.",
+        "links": {"documentation": "https://wethinkcode.co.za/enrol/"},
+        "linksChecked": "2026-11-28",
+        "topics": ["programming-foundations", "software-engineering-practice", "career-and-community"],
+        "access": {
+          "region": "Ages 17 to 35, able to study full time on a campus in South Africa. Foreign applicants need permanent residency, asylum-seeker status or a valid work permit for the three-year study and placement period.",
+          "countries": ["South Africa"],
+          "account": "application",
+          "audience": ["young-people"],
+          "url": "https://wethinkcode.co.za/enrol/",
+          "checked": "2026-11-28"
+        },
+        "facts": [
+          {
+            "kind": "eligibility",
+            "value": "Anyone aged 17 to 35 who can study full time for two years at a campus in South Africa may apply; no prior education or coding experience is required. Foreign applicants need permanent residency, asylum-seeker status or a work permit covering three years.",
+            "url": "https://wethinkcode.co.za/enrol/",
+            "checked": "2026-11-28",
+            "quote": "We invite anyone between the ages of 17 and 35, who is able to study full-time for two years at one of our campuses in South Africa to apply."
+          },
+          {
+            "kind": "application",
+            "value": "Apply on the website and take the 1-hour entrance assessment online (stable internet needed) or on a campus assessment day. Shortlisted applicants then attend a 6-day selection bootcamp of individual and team problems, open to people who have never coded.",
+            "url": "https://wethinkcode.co.za/enrol/",
+            "checked": "2026-11-28",
+            "quote": "The assessment takes 1 hour to complete and requires stable internet connection."
+          },
+          {
+            "kind": "commitment",
+            "value": "16 months of full-time, on-campus training at one of five campuses in Gauteng, Western Cape and KwaZulu-Natal: programming fundamentals in Python and then Java, work on an existing codebase, and an elective (Automation QA, Mobile Application Development or Systems Integration).",
+            "url": "https://wethinkcode.co.za/enrol/",
+            "checked": "2026-11-28",
+            "quote": "Students enrolled in the academy undergo 16 months of full-time, on-campus training at one of our 5 campus locations in Gauteng, Western Cape and KwaZulu-Natal"
+          },
+          {
+            "kind": "benefit",
+            "value": "Training is tuition-free, and WeThinkCode_ places students on internships at the end of the training to help them find a first permanent job. Since August 2025 the curriculum has been integrating Meta's AI developer tools and modules.",
+            "url": "https://wethinkcode.co.za/free-genai-entry-course-launches-in-sa/",
+            "checked": "2026-11-28",
+            "quote": "WeThinkCode_, an African tuition-free tech academy, has launched a generative AI (GenAI) non-technical course."
+          },
+          {
+            "kind": "region",
+            "value": "Campuses in Johannesburg, Cape Town and Durban, plus public TVET colleges, where students can enrol in March or September. WeThinkCode_ is a registered non-profit company and public benefit organisation.",
+            "url": "https://wethinkcode.co.za/enrol/",
+            "checked": "2026-11-28",
+            "quote": "With TVETs, you can now enroll in WeThinkCode_ in March or September."
+          },
+          {
+            "kind": "prerequisite",
+            "value": "No prior coding experience is needed; the academy says it focuses on youth with no prior coding experience. The online assessment needs a stable internet connection.",
+            "url": "https://wethinkcode.co.za/",
+            "checked": "2026-11-28",
+            "quote": "We specifically focus on offering opportunities to youth with no prior coding experience."
+          }
+        ],
+        "sharesDomainWith": "auto",
+        "track": "job-bootcamps",
+        "madeBy": "nonprofit"
+      },
+      "evidence": [
+        {"url": "https://wethinkcode.co.za/", "quote": "WeThinkCode_ recruits young people that show a high aptitude for a career in software development."},
+        {"url": "https://wethinkcode.co.za/", "quote": "We specifically focus on offering opportunities to youth with no prior coding experience."},
+        {"url": "https://wethinkcode.co.za/enrol/", "quote": "We invite anyone between the ages of 17 and 35, who is able to study full-time for two years at one of our campuses in South Africa to apply."},
+        {"url": "https://wethinkcode.co.za/enrol/", "quote": "No prior education or coding experience is required."},
+        {"url": "https://wethinkcode.co.za/enrol/", "quote": "WeThinkCode_ is able to accept foreign applicants with permanent residency in South Africa; asylum seeker visa status or a valid work permit for the three year period, including two years of study and one year of work placement at a host employer."},
+        {"url": "https://wethinkcode.co.za/enrol/", "quote": "Apply on our website by filling in your personal details and take our entrance assessment online or book to use our campus facilities on an allocated assessment day."},
+        {"url": "https://wethinkcode.co.za/enrol/", "quote": "The assessment takes 1 hour to complete and requires stable internet connection."},
+        {"url": "https://wethinkcode.co.za/enrol/", "quote": "The bootcamp is a 6 day selection process."},
+        {"url": "https://wethinkcode.co.za/enrol/", "quote": "Students enrolled in the academy undergo 16 months of full-time, on-campus training at one of our 5 campus locations in Gauteng, Western Cape and KwaZulu-Natal"},
+        {"url": "https://wethinkcode.co.za/enrol/", "quote": "This starts off in Python and transitions to Java."},
+        {"url": "https://wethinkcode.co.za/enrol/", "quote": "Currently we offer Automation QA, Mobile Application Development and Systems Integration."},
+        {"url": "https://wethinkcode.co.za/enrol/", "quote": "we make it our responsibility to place students on internships at the end of the training"},
+        {"url": "https://wethinkcode.co.za/enrol/", "quote": "With TVETs, you can now enroll in WeThinkCode_ in March or September."},
+        {"url": "https://wethinkcode.co.za/free-genai-entry-course-launches-in-sa/", "quote": "WeThinkCode_, an African tuition-free tech academy, has launched a generative AI (GenAI) non-technical course."},
+        {"url": "https://wethinkcode.co.za/wethinkcode_-partners-with-meta-to-pilot-integration-of-meta-ai-tools-into-curriculum/", "quote": "Since launching in August 2025, WeThinkCode_ has been integrating Meta’s developer tools and AI modules into its software development training model."},
+        {"url": "https://wethinkcode.co.za/about-us/", "quote": "WeThinkCode_ is a registered non-profit company (NPC) and public benefit organisation (PBO)"},
+        {"url": "https://wethinkcode.co.za/about-us/", "quote": "extending its footprint to Cape Town (2018) and Durban (2021)"}
+      ]
+    }
+  ]
+}

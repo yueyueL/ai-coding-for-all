@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "2026-11-28-correct-chatprd",
+  "title": "ChatPRD: Open in Replit needs a Replit account, and Replit has no free plan for new builders",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Read on 2026-11-28. ChatPRD's Replit integration page (\"Last updated Oct 12, 2026\") still lists under Requirements: \"Open in Replit is rolling out gradually. If you do not see Replit in the Open in menu, it is not on for your workspace yet\" and \"Replit account (free or paid)\". Replit no longer gives new builders a free account: its Starter plan docs (https://docs.replit.com/billing/plans/starter-plan) say \"As of November 2026, the Starter plan is no longer available to new builders. If you’re eligible, you can try Replit with a 3-day free trial of Replit Core after signup.\", and its pricing help says \"A payment method is required to start the trial.\" The commitment fact told readers the integration works with a free Replit account, which is no longer true for anyone without an existing Starter account. It now cites Replit's pricing help, which states both the Starter closure and the payment-method rule, and keeps ChatPRD's rollout note, attributed to ChatPRD. The request id is not 2026-11-28-fact-chatprd because that id is already taken by today's earlier, applied ChatPRD request, whose other facts are unchanged here.",
+  "operations": [
+    {
+      "op": "fact",
+      "id": "chatprd",
+      "kind": "commitment",
+      "expect": "Open in Replit sends generated code or specifications to Replit for development and testing, and needs a separate free or paid Replit account. ChatPRD says it is rolling out gradually and may not yet be on for a workspace.",
+      "value": "Open in Replit sends generated code or specifications to Replit and needs a separate Replit account; ChatPRD is rolling it out gradually. Replit's free Starter plan closed to new builders in November 2026: eligible new builders get a 3-day Core trial that needs a payment method.",
+      "evidence": {
+        "url": "https://docs.replit.com/help/pricing-and-plans",
+        "checked": "2026-11-28",
+        "quote": "Starter is no longer available to new builders as of November 2026 … If you’re eligible, new builders can try Replit with a 3-day free trial of Core … A payment method is required to start the trial."
+      },
+      "reason": "ChatPRD's page still says \"Replit account (free or paid)\", but Replit closed its free Starter plan to new builders in November 2026, so a reader who signs up for Replit now cannot use a free account."
+    }
+  ]
+}

@@ -60,7 +60,7 @@ Learn what AI-assisted development is before you commit to a tool.
   — browser versus server, requests and JSON, validation, and why secrets
   can never live in browser code.
 - [What the research actually says](handbook/understand/what-the-research-says.md)
-  — the honest, dated, source-linked findings on productivity, learning,
+  — dated, source-linked findings on productivity, learning,
   and code quality.
 - [How tools see your codebase](handbook/understand/how-tools-see-your-codebase.md)
   — how an editor or agent indexes and retrieves your project, what

@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "id": "2026-11-28-verify-goose",
+  "title": "goose: README now says over 85 providers; three permission modes; old docs address redirects",
+  "actor": {
+    "kind": "human",
+    "name": "maintainer, directing an AI coding agent"
+  },
+  "rationale": "Re-read on 2026-11-28 every page the goose page's front matter cites (the aaif-goose/goose repository, the providers page, the quickstart) and the pages its dated sentences cite: installation, anonymous usage data, permission modes, tool permissions, configuration files, the Developer extension, isolated development environments, the extension allowlist, prompt-injection detection and adversary mode, plus the session-management page and the old block.github.io/goose address. Changed: the README no longer says 'works with 15+ providers'; it says goose can 'connect to over 85 providers' or load local models directly without a separate model server (access sentence updated here, prose by hand). The permissions page lists three modes (Completely Autonomous, Manual Approval, Smart Approval); Chat Only is gone, and GOOSE_MODE takes auto, approve or smart_approve, default auto. block.github.io/goose now shows a 'goose has moved' page that redirects to goose-docs.ai, and old deep links answer 404 with a script that forwards browsers. Unchanged: Apache-2.0, AAIF stewardship, $10 Tetrate first-run credit, opt-in telemetry that excludes conversations and code, Autonomous mode by default, shell rated high risk, no built-in sandbox, allowlist limits installs only, prompt-injection detection off by default (SECURITY_PROMPT_ENABLED default false), adversary mode fails open. Dated sentences are re-dated in the same change.",
+  "operations": [
+    {
+      "op": "update",
+      "id": "goose",
+      "set": {
+        "access": "Goose is free and open-source (Apache-2.0) with no Goose account for the tool itself. Install the desktop app or the CLI, then pick one model provider on first run — the README says it can connect to over 85 providers or load local models directly, without a separate model server, so a $0 offline route exists if your machine can hold the model. Hosted providers bill you directly."
+      },
+      "expect": {
+        "access": "Goose is free and open-source (Apache-2.0) with no Goose account for the tool itself. Install the desktop app or the CLI, then pick one model provider on first run — the README says it \\\"works with 15+ providers\\\" and the providers page lists more, including a local runner, so a $0 offline route exists if your machine can hold the model. Hosted providers bill you directly."
+      },
+      "evidence": {
+        "url": "https://github.com/aaif-goose/goose",
+        "checked": "2026-11-28",
+        "quote": "Load local models directly inside goose, without a separate model server, or connect to over 85 providers"
+      },
+      "reason": "The access sentence quoted a README line ('works with 15+ providers') that the README no longer carries."
+    },
+    {
+      "op": "verify",
+      "id": "goose",
+      "checked": "2026-11-28",
+      "urls": [
+        "https://github.com/aaif-goose/goose",
+        "https://goose-docs.ai/docs/getting-started/providers/",
+        "https://goose-docs.ai/docs/quickstart/",
+        "https://goose-docs.ai/docs/getting-started/installation/",
+        "https://goose-docs.ai/docs/guides/usage-data",
+        "https://goose-docs.ai/docs/guides/managing-tools/goose-permissions",
+        "https://goose-docs.ai/docs/guides/managing-tools/tool-permissions",
+        "https://goose-docs.ai/docs/guides/config-files",
+        "https://goose-docs.ai/docs/mcp/developer-mcp",
+        "https://goose-docs.ai/docs/tutorials/isolated-development-environments",
+        "https://goose-docs.ai/docs/guides/allowlist",
+        "https://goose-docs.ai/docs/guides/security/prompt-injection-detection",
+        "https://goose-docs.ai/docs/guides/security/adversary-mode"
+      ],
+      "quotes": [
+        {
+          "url": "https://github.com/aaif-goose/goose",
+          "quote": "goose is part of the Agentic AI Foundation (AAIF) at the Linux Foundation."
+        },
+        {
+          "url": "https://goose-docs.ai/docs/getting-started/providers/",
+          "quote": "You'll receive $10 in free credits the first time you automatically authenticate with Tetrate through goose."
+        },
+        {
+          "url": "https://goose-docs.ai/docs/quickstart/",
+          "quote": "On first use, you'll be prompted to configure your preferred provider."
+        },
+        {
+          "url": "https://goose-docs.ai/docs/getting-started/installation/",
+          "quote": "brew install --cask block-goose"
+        },
+        {
+          "url": "https://goose-docs.ai/docs/guides/usage-data",
+          "quote": "Collected usage data doesn't include your conversations, code, tool arguments, error messages, or any personal data."
+        },
+        {
+          "url": "https://goose-docs.ai/docs/guides/managing-tools/goose-permissions",
+          "quote": "Autonomous Mode is applied by default."
+        },
+        {
+          "url": "https://goose-docs.ai/docs/guides/managing-tools/tool-permissions",
+          "quote": "Never Allow Tool cannot be used"
+        },
+        {
+          "url": "https://goose-docs.ai/docs/guides/config-files",
+          "quote": "GOOSE_MODE Tool execution behavior \"auto\", \"approve\", \"smart_approve\" \"auto\""
+        },
+        {
+          "url": "https://goose-docs.ai/docs/mcp/developer-mcp",
+          "quote": "Can run any system command with your user privileges"
+        },
+        {
+          "url": "https://goose-docs.ai/docs/tutorials/isolated-development-environments",
+          "quote": "This guide shows you how to set up isolated development environments using the Container Use MCP with goose."
+        },
+        {
+          "url": "https://goose-docs.ai/docs/guides/allowlist",
+          "quote": "If this environment variable is not set, no allowlist restrictions are applied."
+        },
+        {
+          "url": "https://goose-docs.ai/docs/guides/security/prompt-injection-detection",
+          "quote": "These checks provide a safeguard, not a guarantee."
+        },
+        {
+          "url": "https://goose-docs.ai/docs/guides/security/adversary-mode",
+          "quote": "If the reviewer fails for any reason, the tool call is allowed through (fail-open)"
+        }
+      ]
+    }
+  ]
+}
