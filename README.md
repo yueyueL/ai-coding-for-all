@@ -2,45 +2,38 @@
 
 [![Deploy](https://github.com/yueyueL/ai-coding-for-all/actions/workflows/deploy.yml/badge.svg)](https://github.com/yueyueL/ai-coding-for-all/actions/workflows/deploy.yml)
 
-**Live site:** [yueyuel.github.io/ai-coding-for-all](https://yueyuel.github.io/ai-coding-for-all/)
+A free guide to learning and building software with AI.
 
-**Start with a situation, then the map:**
-[Find my starting point](https://yueyuel.github.io/ai-coding-for-all/landscape?atlas=start)
-opens the Landscape on its Start here tab. [The Landscape](https://yueyuel.github.io/ai-coding-for-all/landscape)
-organizes the field's tools, learning resources, and opportunities in one
-checkable view — Browse it as a map or read it as a Directory; nothing is
-ranked. If you want a learning sequence instead,
-[the guided path](https://yueyuel.github.io/ai-coding-for-all/docs/start-here/paths/the-full-path)
-takes you from a first AI conversation to a project you built, checked,
-explained, and shared.
+It maps the tools, courses and opportunities that are out there. Each one is checked against its official page, and the guide says plainly what it costs.
 
-AI Coding for All is a **trusted AI coding atlas**. Its backbone is a
-source-checked map of what exists, plus a starting-point navigator so a reader
-can enter by situation instead of shopping a catalog. The rest of the site
-adds local explanations, tutorials, skills, and a free guided route through
-that field.
+**Visit the site:** [yueyuel.github.io/ai-coding-for-all](https://yueyuel.github.io/ai-coding-for-all/)
 
-The project serves the people tech usually leaves out —
-those from non-technical backgrounds, the Global South, people who can't pay,
-and underrepresented communities. It serves all levels, from complete
-newcomers to working developers, not beginners only. Published facts are
-source-checked against official pages and dated; inclusion is coverage, not a
-ranking or endorsement.
+## Who it's for
 
-## What's inside
+It's for anyone who wants to code with AI, whether you're trying it for the first time or already use it at work. We especially have in mind the people tech often leaves out. That includes people without a technical background, people in the Global South, people who can't pay for subscriptions, and underrepresented communities.
 
-- **Landscape** — the canonical atlas of tools, learning resources, and opportunities: Start here, Browse, or Directory, with standard cards, a compare tray, typed official links, dated evidence, editors’ picks marked, and no paid placement.
-- **Start Here** — one five-stage guided path, plus four entrance routes for complete beginners, CS students, working developers, and people with limited devices or connectivity.
-- **Handbook** — durable explanations of how AI-assisted development works and how to use it safely.
-- **Tutorials** — free walkthroughs we wrote ourselves, each with a visible result and troubleshooting steps.
-- **Skills** — transferable practices such as prompting, studying with AI, asking for help, and code review.
-- **Activities** — one site-wide chooser for short experiments, repeated practice, complete projects, and team challenges, matched by time, device, and result.
-- **Tools** — work surfaces, engineering tools, AI application infrastructure, and services for shipping and running software, including hosting and deployment.
-- **Resources** — learning, reference, evidence, documentation, and practice material.
-- **Opportunities** — access programs, training pathways, fellowships, funding, competitions, and communities.
-- **People** — people who publish about building software with AI: who they are, where to follow them, and the pages that show their work.
-- **Closing soon** and **Recently added** — every deadline and start date on the Landscape in date order, each with a calendar file, and the month of additions up to the newest one; both generated from the catalog at build (`plugins/time-pages.js`), with a "What's new" strip on the homepage.
-- **Help** — routes for errors, setup problems, lost access, human support, and outdated information.
+## Where to start
+
+- **Not sure where to begin?** [Find your starting point](https://yueyuel.github.io/ai-coding-for-all/landscape?atlas=start). Start from your situation instead of a long list.
+- **Want to see everything?** [Browse the Landscape](https://yueyuel.github.io/ai-coding-for-all/landscape). Every tool, course and opportunity is on one page.
+- **Want a step-by-step route?** [Follow the guided path](https://yueyuel.github.io/ai-coding-for-all/docs/start-here/paths/the-full-path). It takes you from your first chat with an AI to a project you built and shared, and you never have to pay for anything along the way.
+
+## What's on the site
+
+- **Start here:** the guided path, tutorials, skills like prompting and code review, a handbook, and help for when something goes wrong.
+- **Tools:** help with choosing an AI editor, coding agent or model, plus hosting and everyday developer tools.
+- **Learn:** courses, guides and practice material, including resources [in your own language](https://yueyuel.github.io/ai-coding-for-all/language-navigator).
+- **People:** people who publish about building software with AI, plus communities and forums.
+- **Opportunities:** student offers, free access programs, fellowships, funding and competitions, with a list of [deadlines closing soon](https://yueyuel.github.io/ai-coding-for-all/closing-soon).
+- **Explore:** overviews of the field, a page for each company or group behind the entries, and [what's new](https://yueyuel.github.io/ai-coding-for-all/new).
+
+## How we keep it accurate
+
+- Every fact comes from the provider's own page, and each entry shows the date we last checked it.
+- Costs are labeled with one of six labels: free, free tier, freemium, student, paid, or unknown. "Unknown" means the official page doesn't make the cost clear.
+- Nothing is ranked, and nobody pays to be listed. Being listed is not a recommendation.
+
+[How we verify what's here](https://yueyuel.github.io/ai-coding-for-all/docs/start-here/how-we-verify) has the details.
 
 ## The landscape at a glance
 
@@ -2981,248 +2974,58 @@ Nothing here is ranked: logos are in A–Z order by name. Entries without a logo
 
 <!-- landscape-at-a-glance:end -->
 
-## Find things fast
+## Run it locally
 
-**Browse by level** on the live site:
-[Newcomer](https://yueyuel.github.io/ai-coding-for-all/docs/tags/newcomer) ·
-[Intermediate](https://yueyuel.github.io/ai-coding-for-all/docs/tags/intermediate) ·
-[Advanced](https://yueyuel.github.io/ai-coding-for-all/docs/tags/advanced)
-
-**Cost is never inferred.** Local explanatory pages and Landscape cards use
-the same six evidence states:
-
-| Label | Meaning |
-| --- | --- |
-| `free` | Completely free to use — no payment, ever. |
-| `free-tier` | A genuinely usable free tier, with paid plans above it. |
-| `freemium` | Free to start; important features cost money. |
-| `student` | Free or heavily discounted for verified students or teachers. |
-| `paid` | Costs money — the entry explains the cheapest legitimate way in. |
-| `unknown` | The official source did not make the cost clear at the recorded check. |
-
-Every non-free local explanatory page documents its affordable access route —
-the concrete, legitimate, cheapest way to use it.
-
-The five-stage guided path never requires a paid entry. Local guides can
-include a small number of explicitly marked **Paid reference** tools when
-omitting a category-defining product would make comparison misleading; each
-must explain the exception and name a free alternative. The Landscape lists
-paid products whenever they are part of the field. Being listed is not a
-recommendation to buy them.
-
-## How the site is built
-
-A static [Docusaurus](https://docusaurus.io/) 3 site (TypeScript, English
-only), deployed to GitHub Pages by GitHub Actions. Every page derives from
-canonical data, so one record change shows up everywhere it is relevant:
-
-| Where | What |
-| --- | --- |
-| `data/landscape-source/<pillar>/<shelf>.json` | Tools, learning resources and opportunities: the Landscape's rows |
-| `data/people.json`, `data/entities.json` | People (/people) and organizations (/made-by) |
-| `docs/` | Guides, tutorials and handbook chapters; a hub row's facts live in its page's front matter |
-| `plugins/`, `src/` | The Docusaurus plugins and React components that turn the data into pages |
-| `scripts/` | The `hub` maintenance CLI, generators, validators and audits |
-| `tests/e2e/` | The Playwright browser suite (Chromium and WebKit) |
-| `maintenance/` | The maintenance guide, rules, playbooks and change-request schema |
-| `.github/workflows/` | CI on pull requests, deploy on `main`, and the scheduled content reports |
-
-Generated files are never edited by hand: `data/landscape.json`,
-`data/mention-index.json`, `src/data/*Counts*.json` and the country tables.
-`npm run hub -- model` prints the whole content model.
-
-## Local development
-
-Requires Node.js >= 22 (see `.nvmrc`) and Python >= 3.10. Python executes the
-hub's reference automation tutorial tests; it installs no packages.
+You need Node.js 22 or newer. Python 3.10 or newer is used only for the tutorial tests.
 
 ```bash
-npm install                    # install dependencies
-npm start                      # dev server at http://localhost:3000/ai-coding-for-all/
-npm run build                  # production build (also validates links and tags)
-npm run serve                  # serve the production build locally
-npm run hub -- help            # the maintenance CLI: worklist, change requests, checks
-npm run validate:content       # check page front matter — NOT landscape entries
-npm run landscape:generate     # rebuild data/landscape.json from the source shelves
-npm run readme:landscape       # redraw this README's landscape section from the records
-npm run validate:landscape     # check landscape entries: schema, vocabulary, identity
-npm run landscape:find -- termux             # locate one canonical shelf row
-npm run landscape:diff -- --base=HEAD~1      # inspect source-level map changes
-npm run typecheck              # TypeScript check
-npm run check                  # run the static, unit, build, and output gates
-npm run test:e2e               # run the real-browser acceptance suite
-npm run check:release          # what deploy runs: check, then the browser suite
-npm run freshness              # list stale last_checked dates, passed deadlines, and status conflicts
+npm install
+npm start        # opens http://localhost:3000/ai-coding-for-all/
+npm run build    # production build
+npm run check    # every check; takes about 16 minutes
 ```
 
-Editing a catalog entry? Use the change-request interface
-(`npm run hub -- new …`, described in [`maintenance/README.md`](maintenance/README.md)):
-it edits the canonical files, regenerates, validates and rolls back on any
-failure. To check by hand, the command you want is **`npm run
-validate:landscape`**, after `npm run landscape:generate`. `validate:content`
-checks page front matter and will happily exit 0 on a landscape entry the
-catalog would reject. The data format is written up in
-[`data/landscape-source/README.md`](data/landscape-source/README.md).
+The site is built with [Docusaurus](https://docusaurus.io/). It goes live on GitHub Pages whenever `main` changes and the tests pass. Most pages are built from the records in `data/`, so a change to one record shows up everywhere that record appears.
 
-`npm run check` is the automated gate (about 16 minutes; it deletes `build/`
-first): it validates content, typechecks, runs the JavaScript and Python
-tutorial examples, builds the English site with `onBrokenLinks` and
-`onBrokenAnchors` set to `throw`, and then inspects the built HTML. It ends
-with one headless-Chromium run of the multilingual search holdout; it does not
-run the Playwright suite, and static HTML cannot show you that a card opens,
-that focus lands where it should, or that a wide diagram is still legible.
+| Folder | What's there |
+| --- | --- |
+| `data/` | The records: tools, courses, opportunities, people and organizations |
+| `docs/` | Guides, tutorials and handbook pages |
+| `src/`, `plugins/` | The site's code |
+| `scripts/` | The `hub` command and the checks |
+| `tests/e2e/` | Browser tests |
+| `maintenance/` | How to look after the site |
 
-So deploys run **`npm run check`, then the browser suite** against the build
-that check just produced (`.github/workflows/deploy.yml`), and a failing
-browser test keeps the previous site live. `npm run check:release` runs the
-same two things locally. It runs the browser suite with `CI=1` on purpose —
-that stops Playwright reusing a `docusaurus serve` you left running, which
-could be holding an older build than the one being assessed. Two checks have
-never been done and cannot be replaced by Chrome's accessibility tree: a
-complete course walk with a desktop screen reader, and one with a phone screen
-reader (see the accessibility checklist in CONTRIBUTING.md).
+Some files are generated, so please don't edit them by hand. They are `data/landscape.json`, `data/mention-index.json`, `src/data/*Counts*.json` and the landscape section of this README.
 
-**Nothing in `npm run check` depends on today's date.** Checks that become
-true by time passing run in scheduled workflows that email the maintainer when
-they fail, once switched on with the repository variable `SCHEDULED_REPORTS`
-(see `maintenance/README.md`): a deadline that has gone by, every morning in
-`.github/workflows/deadlines.yml` (`node scripts/audit-stale-deadlines.mjs`);
-a verification older than 90 days, dead canonical URLs and whether the public
-site serves `main`, weekly in `.github/workflows/freshness.yml`
-(`node scripts/freshness-report.mjs --fetch --strict`, plus the negative
-controls proving each auditor can still fail). A third, monthly job checks
-every reader-visible external link (`.github/workflows/external-links.yml`);
-it is advisory and never fails, so read its run summary. After the page loads,
-Landscape tiles and cards, shelf-page cards, entry pages and the Opportunity
-Navigator mark a passed date on the reader's own clock; a reader without
-JavaScript sees the recorded date and note. /closing-soon works the same way:
-the build lists every dated window, passed or not, and only the reader's clock
-sorts them into this week, next week, later and recently closed. CI prints
-passed dates on a pull request as an advisory, without failing it.
+## Updating content
 
-## Maintaining the site: people and AI agents
+Please don't edit the JSON files directly. Every content change goes through a small change request, and people and AI agents follow the same steps:
 
-The site is designed to be maintained by people and by AI agents alike —
-Claude Code, Codex, ChatGPT, Grok or any other — with the same commands and
-the same rules. [`AGENTS.md`](AGENTS.md) is the entry point for every agent,
-and the short version for people:
+1. Run `npm run hub -- worklist` to see what needs attention, such as passed deadlines or entries due for a re-check.
+2. Write a change request. Then run `npm run hub -- plan <file> --fetch` and `npm run hub -- apply <file> --fetch`. These check your quotes against the official pages and update the files. If anything fails, they undo every change.
+3. Open a pull request. A maintainer reviews it, and once it's merged and the tests pass, the site updates.
 
-1. **Find work.** `npm run hub -- worklist` lists what needs doing: passed
-   deadlines, stale evidence, dead links, missing relationships, gaps.
-   `npm run hub -- brief <task>` gives one task with everything it needs.
-2. **Change content through a change request.** A small JSON file, checked
-   with `npm run hub -- plan <file> --fetch` (which looks for every quote on
-   its official page) and written with `npm run hub -- apply <file> --fetch`,
-   which regenerates, validates, and puts every byte back if anything fails.
-   Renames, merges, removals and page moves rewrite every reference and keep
-   old links forwarding.
-3. **Open a pull request.** The receipt `apply --receipt receipt.json` writes
-   holds its body; commit the request with the change, except one that removes
-   personal data (AGENTS.md, step 5). CI runs
-   `npm run check` and the browser suite; a maintainer reviews and merges;
-   merging to `main` deploys.
+The full guide is [maintenance/README.md](maintenance/README.md). AI agents should start with [AGENTS.md](AGENTS.md).
 
-Code changes and bug fixes follow the same path: a branch, a test that shows
-the problem, the fix, the checks, a pull request. The guide is
-[`maintenance/README.md`](maintenance/README.md); the rules every change must
-meet are [`maintenance/rules.md`](maintenance/rules.md); the playbooks for
-verifying, connecting, discovering, restructuring, fixing and reviewing, and
-for the unattended daily routine and watching sources, are in
-[`maintenance/playbooks/`](maintenance/playbooks/).
+## Contributing
 
-## Conventions that are not obvious
+Help is welcome. You could fix an out-of-date entry, report an accessibility bug, suggest a resource we're missing, or improve the code. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Most of what breaks a change here is not in the linter. These are the rules
-that cost someone an afternoon before they were written down.
-
-- **Internal links in `docs/` are bare content-root paths** — `skills/prompting-and-context.md`, not `/docs/skills/…` and not `../skills/…`. This began as an i18n requirement (relative links to a translated page broke the localized builds) and stays as the convention: it is stable under moves and would be required again if a locale ever returns. Older files still contain `./sibling.md`; that mixture is intentional. Fix a link when it is broken or when you are already editing that line, never in a bulk sweep.
-- **No custom heading ids.** `## Foo {#foo}` fails the build; write `## Foo`. Entry pages carry no body `# H1` either — the title comes from front matter.
-- **A new gate is unvalidated until it has run against a tree you already know is good.** A gate written to catch a problem has only ever seen the broken tree that motivated it, and provenance bugs are invisible from inside the check that has them. Writing one staleness guard on 2026-08-19 produced three false failures in a row, each of which would have hard-redded a clean tree: it compared mtimes when the tooling rewrites those files byte-identically; it counted the two retired tombstones the plugin drops, so a correct tree read 2737 against 2735; and it keyed hub rows as `id ?? permalink` when the source carries only a permalink and the plugin synthesizes the id, for 276 phantom differences. The general rule underneath: **a check that compares two derived views is only as good as the proof that both views are derived the same way** — which in practice means the key expression on each side must be character-identical, and say so in a comment. Run every new gate twice, once against a tree you know is clean and once against one you have deliberately broken.
-- **`last_checked` is a promise, not a timestamp.** Move it only after someone (a person, or an agent whose change request quotes each page) has read the provider's own page that day and confirmed the URL, the cost label, and the access route.
-- **Source-check before you author.** Every fact in an entry comes from the provider's official page, checked while writing. Where that page does not answer, use `unknown` only where the schema permits it; otherwise omit the claim and say so in the pull request. Source checking establishes provenance, not product quality.
-- **Never invent a quotation.** Quote only text you fetched, and cite the page that actually contains it. Two fabricated quotes have been caught here; one of them made a safety warning weaker than the real wording.
-- **Tutorial status is a promise.** Untested core steps stay outside `docs/`.
-  A partially walked device or tool route may publish only as
-  `tutorial_status: experimental`, with the exact unverified boundary stated at
-  the top. `established` requires a clean-state, real-device walkthrough of the
-  routes the page claims.
-- **No dated prices or quota numbers in Handbook chapters or Skills.** Those pages explain the *shape* of costs and stay durable; specific figures belong in Tools and Opportunities entries, next to a `last_checked` date.
-- **American spelling** throughout.
-- **Working notes stay out of the repository.** `/research`, `/hub-planning`
-  and raw audit evidence are gitignored; only Markdown summaries at the top of
-  `audits/` are tracked. Nothing in the build depends on any of them.
-
-[CONTRIBUTING.md](./CONTRIBUTING.md) has the rest: the front-matter schema,
-the first-contribution path, the tutorial gate, and the bar a change is
-reviewed against.
+- **Found a problem, or want to suggest something?** Use one of the [issue forms](https://github.com/yueyueL/ai-coding-for-all/issues/new/choose).
+- **Found a security problem?** Please don't open an issue. [SECURITY.md](SECURITY.md) explains how to report it privately.
 
 ## Languages
 
-**English only, deliberately.** The site shipped partial Kiswahili and
-Simplified Chinese locales under a fallback-only model — a handful of reviewed
-pages per locale, everything else served in English behind a notice. That was
-the worst of both worlds: the pages telling a reader where to go were
-translated while most of the pages they pointed at were not, and maintaining it
-cost a per-locale search index, a translation-drift validator, a Lunr-analyzer
-workaround, and a standing review debt.
-
-Readers are now pointed at browser translation, which covers every page
-instead of the reviewed fraction, plus the site's own
-"ask an AI tool in your language" skill. The honest caveats (machine
-translation mangles code blocks, and does not fix the page's `lang` marking for
-screen readers) are stated on the pages that give the advice.
-
-That does not make the external catalog English-only. Entries with verified
-translated or non-English learning content carry exact `language_codes`, and
-the [Learning Language Navigator](https://yueyuel.github.io/ai-coding-for-all/language-navigator)
-filters those facts separately from vague claims such as “multilingual” or
-“accepts prompts in many languages.”
-
-`docs/` links already use the bare content-root paths a locale build requires;
-CONTRIBUTING.md ("Languages") says what bringing a locale back would take.
+The site is in English, and your browser's translate button works on every page. We also list courses and guides in many other languages. To find them, use [Learn in your language](https://yueyuel.github.io/ai-coding-for-all/language-navigator).
 
 ## Accessibility
 
-WCAG 2.1 AA is the target. Concretely:
-
-- Semantic HTML and headings in order
-- Full keyboard navigation with visible focus
-- AA color contrast in both light and dark mode
-- Alt text required on all images
-- Reduced-motion support
-- System fonts and no heavy assets — mobile-first and light by design, so the site works on cheap devices and slow connections
-
-Accessibility problems are among the most valuable reports we get. Use
-[the accessibility issue form](https://github.com/yueyueL/ai-coding-for-all/issues/new?template=accessibility-problem.yml),
-or send one the way the site's
-[report a problem](./docs/help/report-a-problem.md) page describes.
-
-## Contributing and reporting problems
-
-Contributions are very welcome — new entries, accessibility fixes, and
-reports of anything stale or broken. Start with
-[CONTRIBUTING.md](./CONTRIBUTING.md) and please read our
-[Code of Conduct](./CODE_OF_CONDUCT.md).
-
-- **Something is wrong or missing:** open an issue with
-  [one of the forms](https://github.com/yueyueL/ai-coding-for-all/issues/new/choose)
-  (a stale or wrong entry, an accessibility problem, or a resource to
-  suggest). [Report a problem](./docs/help/report-a-problem.md) shows the six
-  lines a maintainer needs.
-- **A security problem:** never in an issue. [SECURITY.md](./SECURITY.md)
-  gives the private route.
-- **A change:** a pull request from a branch. Content changes go through a
-  change request ([`maintenance/README.md`](maintenance/README.md)).
+We aim for WCAG 2.1 AA. Pages are kept light so they work on older phones and slow connections. If something doesn't work for you, please tell us with the [accessibility form](https://github.com/yueyueL/ai-coding-for-all/issues/new?template=accessibility-problem.yml).
 
 ## License
 
-- **Code** is licensed under the [MIT License](./LICENSE).
-- **Content** (everything under `docs/`) and the original editorial
-  figures under `static/img/figures/` are additionally licensed under
-  [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-- **Third-party logos and marks** under `static/logos/` identify their owners.
-  They remain the property of those owners and are not covered by either
-  repository license; provenance is recorded in `data/logos-manifest.json`.
-- **People's avatars** under `static/people-avatars/` remain the copyright of
-  their owners and are not covered by either repository license; how they are
-  chosen and removed is in `data/people-avatars/README.md`.
+- The code is under the [MIT License](LICENSE).
+- The content in `docs/` and the figures in `static/img/figures/` are also available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Logos in `static/logos/` belong to their owners, and neither license covers them. Where each logo came from is recorded in `data/logos-manifest.json`.
+- Avatars in `static/people-avatars/` also belong to their owners, and neither license covers them. How they are chosen and removed is in [data/people-avatars/README.md](data/people-avatars/README.md).
