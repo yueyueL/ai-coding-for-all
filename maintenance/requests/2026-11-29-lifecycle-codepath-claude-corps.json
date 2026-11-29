@@ -1,0 +1,37 @@
+{
+  "$schema": "../change-request.schema.json",
+  "version": 1,
+  "id": "2026-11-29-lifecycle-codepath-claude-corps",
+  "title": "Correct the Claude Corps cohort 3 application deadline",
+  "actor": {
+    "kind": "agent",
+    "name": "Codex cloud maintenance pilot"
+  },
+  "rationale": "The fellowship application now gives February 28, 2027 as the cohort 3 deadline. CodePath confirms the same date at https://www.codepath.org/claude-corps. The catalogue lists January 31.",
+  "operations": [
+    {
+      "op": "lifecycle",
+      "id": "codepath-claude-corps",
+      "to": "deadline",
+      "date": "2027-02-28",
+      "note": "Apply by February 28, 2027 for cohort 3. Applications are reviewed on a rolling basis. The cohort starts in late August 2027. Applicants available before September 2027 may be considered for an earlier cohort. The posting gives no closing time or time zone.",
+      "evidence": {
+        "url": "https://job-boards.greenhouse.io/claudecorps/jobs/4402649009",
+        "checked": "2026-11-29",
+        "quote": "late August 2027 … deadline of February 28, 2027 … prior to September 2027 … considered for an earlier cohort"
+      }
+    },
+    {
+      "op": "fact",
+      "id": "codepath-claude-corps",
+      "kind": "deadline",
+      "expect": "Applications for the third cohort, which starts in late August 2027, are reviewed on a rolling basis with a deadline of 31 January 2027 for consideration; the posting gives no time zone.",
+      "value": "Applications for cohort 3 are reviewed on a rolling basis through February 28, 2027. The cohort starts in late August 2027. The posting gives no closing time or time zone.",
+      "evidence": {
+        "url": "https://job-boards.greenhouse.io/claudecorps/jobs/4402649009",
+        "checked": "2026-11-29",
+        "quote": "Applications are reviewed on a rolling basis, with a deadline of February 28, 2027 for consideration."
+      }
+    }
+  ]
+}
