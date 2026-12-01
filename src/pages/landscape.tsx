@@ -2293,27 +2293,11 @@ const Tile = memo(function Tile({
   );
 });
 
-/**
- * WHAT A PREVIEW MAY SHOW BEFORE THE READER'S CLOCK IS KNOWN. A dated window
- * (a deadline, a closing service) counts as open on the server, on the first
- * paint and without JavaScript, and the reader's clock withdraws the ones
- * that have passed after mount.
- *
- * CHANGED 2026-11-11 (whole-site round, audit/landscape.md problem 3). Until
- * then a dated window was withheld until the clock was known, so every
- * dated Featured entry and overview name joined its preview AFTER hydration:
- * the Opportunities pillar grew by 131px on a phone and 238px on a desktop
- * under a reader who was already in it, and a tap could land on the row that
- * slid under the finger. The server still invents no date: each such name
- * now prints its day with the year ("closes 30 Nov 2026", quietFact), so a
- * reader without JavaScript can judge it, and a page built today moves
- * nothing when it hydrates. A cohort, a closed call and an unclear status
- * stay out of previews as before (previewAvailable).
- */
-const NO_CLOCK_DAY = '1970-01-02';
-
+/** Dated previews use the build's UTC day on the first paint. The reader's
+ * clock updates cached pages after mount. Expired rows stay in the complete
+ * shelf. */
 function inPreview(item: LandscapeItem, today: string | null, pillar: string): boolean {
-  return previewAvailable(item, today ?? NO_CLOCK_DAY, pillar);
+  return previewAvailable(item, today ?? ATLAS.asOf, pillar);
 }
 
 /** One shelf's entries in one row-major grid: its Featured entries lead,
@@ -2612,6 +2596,7 @@ const SHELF_REFS: {key: string; anchor: string; label: string; pillar: string; p
 /** The build-time layout: the field map's proportions and each shelf's box
  * in its group's plate at 2, 3, 4 and 5 name-columns. */
 const ATLAS = rawAtlas as {
+  asOf: string;
   tracks: number[];
   field: FieldLayout;
   plates: Record<string, Record<string, number[][]>>;

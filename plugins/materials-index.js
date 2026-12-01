@@ -22,6 +22,7 @@ const {buildLandscapeSearchIndex} = require('./lib/landscape-search-index');
 const {officialLearningIds} = require('./lib/learning-query-metadata');
 const {encodeCatalogueTransport} = require('./lib/catalogue-transport');
 const {buildAtlasLayout} = require('./lib/plate-layout');
+const {deadlineFloorIso} = require('../scripts/lib/deadline-clock.mjs');
 // The lifecycles whose date is the window (a deadline, a closing service) or
 // its start (a cohort): the ones /closing-soon lists.
 const {DATED_LIFECYCLES, isoDay} = require('./lib/window-dates');
@@ -1311,14 +1312,11 @@ module.exports = function materialsIndexPlugin(context) {
             'landscape',
           )),
         ),
-        // {tracks, field, plates}: the Landscape's layout, decided here from
-        // entry counts (plugins/lib/plate-layout.js) — the field map's
-        // proportions and where each shelf's box sits in its group's plate at
-        // each width — so the browser measures nothing and nothing moves
-        // when the page hydrates.
+        // The plate placements and the day used to select dated previews
+        // on the first paint. The reader's clock takes over after mount.
         actions.createData(
           'landscape-atlas.json',
-          JSON.stringify(buildAtlasLayout(landscapeSlim)),
+          JSON.stringify({...buildAtlasLayout(landscapeSlim), asOf: deadlineFloorIso()}),
         ),
         actions.createData(
           'landscape-facts.json',
