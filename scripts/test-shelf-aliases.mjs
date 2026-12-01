@@ -160,35 +160,35 @@ const PILLARS = ['tools', 'resources', 'opportunities'];
     '/docs/learn/courses': ['cs50x', 'data-mining-with-weka'],
   });
   assert.equal(homes.get('kaggle-learn'), '/docs/learn/where-to-learn');
-  const base = '/preview/';
+  const base = '/ai-coding-for-all/';
   const go = (hash, pathname, aliases) => rowHomeRedirect({hash, pathname, base, homes, aliases});
   // The measured case: the row left the courses shelf for learning-platforms.
   assert.equal(
-    go('#shelf-entry-academia-portugal-digital', '/preview/docs/learn/courses'),
-    '/preview/docs/learn/where-to-learn#shelf-entry-academia-portugal-digital',
+    go('#shelf-entry-academia-portugal-digital', '/ai-coding-for-all/docs/learn/courses'),
+    '/ai-coding-for-all/docs/learn/where-to-learn#shelf-entry-academia-portugal-digital',
   );
   // Never to the page the reader is on — that would reload forever — with or
   // without a trailing slash.
-  assert.equal(go('#shelf-entry-cs50x', '/preview/docs/learn/courses'), null);
-  assert.equal(go('#shelf-entry-cs50x', '/preview/docs/learn/courses/'), null);
+  assert.equal(go('#shelf-entry-cs50x', '/ai-coding-for-all/docs/learn/courses'), null);
+  assert.equal(go('#shelf-entry-cs50x', '/ai-coding-for-all/docs/learn/courses/'), null);
   // A retired id goes to its SUCCESSOR's home, under the successor's anchor.
   assert.equal(
-    go('#shelf-entry-advanced-data-mining-with-weka', '/preview/docs/tools', {
+    go('#shelf-entry-advanced-data-mining-with-weka', '/ai-coding-for-all/docs/tools', {
       'advanced-data-mining-with-weka': 'data-mining-with-weka',
     }),
-    '/preview/docs/learn/courses#shelf-entry-data-mining-with-weka',
+    '/ai-coding-for-all/docs/learn/courses#shelf-entry-data-mining-with-weka',
   );
   // Nothing known, nothing to do; and only #shelf-entry- is a row address.
-  assert.equal(go('#shelf-entry-never-heard-of-it', '/preview/docs/tools'), null);
-  assert.equal(go('#shelf-entry-', '/preview/docs/tools'), null);
-  assert.equal(go('#shelf-group-x-y', '/preview/docs/tools'), null);
-  assert.equal(go('#shelf-entry-%E0%A4%A', '/preview/docs/tools'), null);
-  assert.equal(go('#shelf-entry-constructor', '/preview/docs/tools', {}), null);
+  assert.equal(go('#shelf-entry-never-heard-of-it', '/ai-coding-for-all/docs/tools'), null);
+  assert.equal(go('#shelf-entry-', '/ai-coding-for-all/docs/tools'), null);
+  assert.equal(go('#shelf-group-x-y', '/ai-coding-for-all/docs/tools'), null);
+  assert.equal(go('#shelf-entry-%E0%A4%A', '/ai-coding-for-all/docs/tools'), null);
+  assert.equal(go('#shelf-entry-constructor', '/ai-coding-for-all/docs/tools', {}), null);
   const removed = {'removed-reference': {reason: 'Outside the directory scope.'}, cs50x: {reason: 'Stale removal metadata.'}};
   assert.equal(rowHomeRedirect({hash: '#shelf-entry-removed-reference', pathname: '/docs/tools', base, homes, removed}),
-    '/preview/landscape#landscape-entry-removed-reference', 'a removed row without a successor reaches its explanation');
+    '/ai-coding-for-all/landscape#landscape-entry-removed-reference', 'a removed row without a successor reaches its explanation');
   assert.equal(rowHomeRedirect({hash: '#shelf-entry-cs50x', pathname: '/docs/tools', base, homes, removed}),
-    '/preview/docs/learn/courses#shelf-entry-cs50x', 'live homes take precedence over stale removal metadata');
+    '/ai-coding-for-all/docs/learn/courses#shelf-entry-cs50x', 'live homes take precedence over stale removal metadata');
   assert.equal(rowHomeRedirect({hash: '#shelf-entry-unknown', pathname: '/docs/tools', base, homes, removed}), null, 'unknown IDs do not invent removal notices');
   // A root baseUrl joins without a double slash.
   assert.equal(
@@ -215,27 +215,27 @@ const PILLARS = ['tools', 'resources', 'opportunities'];
     'agent-memory': '/docs/tools/ai-stack/building-blocks',
     agent: '/docs/x',
   };
-  const base = '/preview/';
+  const base = '/ai-coding-for-all/';
   const go = (hash, pathname, aliases) => shelfGroupRedirect({hash, pathname, base, pages, aliases});
-  const old = '/preview/docs/tools/technical-inventory';
+  const old = '/ai-coding-for-all/docs/tools/technical-inventory';
   // The measured case: technical-inventory stopped mounting its shelves.
   assert.equal(
     go('#shelf-group-foundation-models-open-weights', old),
-    '/preview/docs/tools/ai-stack/models#shelf-group-foundation-models-open-weights',
+    '/ai-coding-for-all/docs/tools/ai-stack/models#shelf-group-foundation-models-open-weights',
   );
   // Longest key first: 'agent-memory-files' is agent-memory's group, not agent's.
   assert.equal(
     go('#shelf-group-agent-memory-files', old),
-    '/preview/docs/tools/ai-stack/building-blocks#shelf-group-agent-memory-files',
+    '/ai-coding-for-all/docs/tools/ai-stack/building-blocks#shelf-group-agent-memory-files',
   );
   // A retired key goes to its successor's page; that page rewrites the hash.
   assert.equal(
     go('#shelf-group-model-hubs-registries', old, {'model-hubs': 'foundation-models'}),
-    '/preview/docs/tools/ai-stack/models#shelf-group-model-hubs-registries',
+    '/ai-coding-for-all/docs/tools/ai-stack/models#shelf-group-model-hubs-registries',
   );
   // Never to the page the reader is on, never for an unknown shelf, a bare
   // key with no group, a broken escape, or another prefix.
-  assert.equal(go('#shelf-group-foundation-models-x', '/preview/docs/tools/ai-stack/models/'), null);
+  assert.equal(go('#shelf-group-foundation-models-x', '/ai-coding-for-all/docs/tools/ai-stack/models/'), null);
   assert.equal(go('#shelf-group-no-such-shelf-x', old), null);
   assert.equal(go('#shelf-group-foundation-models-', old), null);
   assert.equal(go('#shelf-group-%E0%A4%A', old), null);

@@ -33,7 +33,7 @@ const PUBLIC_REPO = true;
 const REPO_URL = 'https://github.com/yueyueL/ai-coding-for-all';
 // The site's path under its host; the navbar's lit rules are matched
 // against full pathnames, so they need it too.
-const BASE_URL = '/';
+const BASE_URL = '/ai-coding-for-all/';
 
 const config: Config = {
   title: 'AI Coding for All',
@@ -45,7 +45,7 @@ const config: Config = {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
   },
 
-  url: 'https://aicodingforall.org',
+  url: 'https://yueyuel.github.io',
   baseUrl: BASE_URL,
 
   // GitHub pages deployment config.

@@ -181,7 +181,7 @@ This works for Claude Code, Codex, ChatGPT or Grok with repository access, a sch
 
 Set these once, when the repository goes public, before the site is announced:
 
-- **Pages:** In Settings → Pages, set the source to GitHub Actions and the custom domain to `aicodingforall.org`. Select **Enforce HTTPS** once GitHub has issued the certificate. The workflow publishes at the domain root and verifies that the public HTTPS site serves the new revision. [GitHub Pages custom domain settings](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+- **Pages:** Settings → Pages → Source: GitHub Actions. Deploy publishes the build with `actions/deploy-pages`.
 - **Private vulnerability reporting:** Settings → Advanced Security (in older layouts, Code security) → Private vulnerability reporting → Enable, or `gh api -X PUT repos/yueyueL/ai-coding-for-all/private-vulnerability-reporting`. `SECURITY.md`, `CODE_OF_CONDUCT.md`, the issue chooser and Report a problem (security reports, and listed people asking privately for removal) all send people to `/security/advisories/new`: it is their only private route. To confirm, `gh api repos/yueyueL/ai-coding-for-all/private-vulnerability-reporting` prints `{"enabled":true}`. A maintainer always sees a form at that address, so opening it yourself proves nothing.
 
 ### Turning on automated maintenance

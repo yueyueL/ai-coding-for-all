@@ -13,7 +13,9 @@ import {SUBJECTS, carriedHref, subjectOf} from '../../src/data/siteNav';
  * soon); a course's trail began "Resources", the docs folder's name.
  */
 
+const BASE = '/ai-coding-for-all';
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const endsWith = (to: string) => new RegExp(`${escape(BASE + to)}$`);
 
 /** Every page that opens with a tab row: its subject, and the current tab
  * ("" where the page is in the subject but under no tab) with the
@@ -88,7 +90,7 @@ test.describe('the tab row', () => {
         // A tab may carry the reader's answers (CHANGED 2026-11-12: a group
         // page's group rides to Closing soon as ?for=), as siteNav says.
         const [path, query = ''] = route.split('?');
-        await expect(nav.getByRole('link', {name: tab.label, exact: true})).toHaveAttribute('href', carriedHref(tab, `/${path!.replace(/\/+$/, '')}`, query));
+        await expect(nav.getByRole('link', {name: tab.label, exact: true})).toHaveAttribute('href', endsWith(carriedHref(tab, `/${path!.replace(/\/+$/, '')}`, query)));
       }
       const marked = nav.locator('[aria-current]');
       if (current) {
@@ -334,7 +336,7 @@ test.describe('the breadcrumb on a docs page', () => {
       for (const [index, [label, to]] of crumbs.entries()) {
         const crumb = items.nth(index + 1);
         await expect(crumb, `/${route}: crumb ${index + 1}`).toHaveText(label);
-        if (to) await expect(crumb.getByRole('link')).toHaveAttribute('href', to);
+        if (to) await expect(crumb.getByRole('link')).toHaveAttribute('href', endsWith(to));
       }
       // The structured data says the same trail.
       const names = await page.evaluate(() => {
@@ -350,12 +352,12 @@ test.describe('the breadcrumb on a docs page', () => {
     for (const index of ['docs/opportunities/communities', 'docs/learn/forums-qa']) {
       await gotoHydrated(page, index);
       // The first page under the index, from its own sidebar.
-      const child = page.getByRole('navigation', {name: 'Docs sidebar'}).locator(`a[href^="/${index}/"]`).first();
+      const child = page.getByRole('navigation', {name: 'Docs sidebar'}).locator(`a[href^="${BASE}/${index}/"]`).first();
       await child.click();
-      await expect(page).toHaveURL(new RegExp(`/${escape(index)}/.+`));
+      await expect(page).toHaveURL(new RegExp(`${escape(`${BASE}/${index}`)}/.+`));
       const items = page.locator('nav[aria-label="Breadcrumbs"] .breadcrumbs__item');
       await expect(items.nth(1)).toHaveText('People');
-      await expect(items.nth(1).getByRole('link')).toHaveAttribute('href', '/people');
+      await expect(items.nth(1).getByRole('link')).toHaveAttribute('href', endsWith('/people'));
       await expect(page.locator('.navbar__inner .navbar__link--active')).toHaveText(['People']);
     }
   });

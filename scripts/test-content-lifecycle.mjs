@@ -223,7 +223,7 @@ check('a renamed page lives at its new address, its old one forwards there, and 
 check('a removed page forwards to its replacement, and no page links the old address', () => {
   const redirect = [`${guideRemoved.permalink.replace(/^\/docs/, 'docs')}.html`, `${guideRemoved.permalink.replace(/^\/docs/, 'docs')}/index.html`].find((rel) => fs.existsSync(path.join(build, rel)));
   assert.ok(redirect && read(redirect).includes('/docs/handbook'), 'the old address forwards');
-  assert.ok(!grepBuild(`href="${guideRemoved.permalink}"`).length, 'no built page links it');
+  assert.ok(!grepBuild(`href="/ai-coding-for-all${guideRemoved.permalink}"`).length, 'no built page links it');
 });
 
 run('npm', ['run', '-s', 'validate:build'], 'validate:build (every page, every link)');

@@ -1,7 +1,7 @@
 // Docs pages are MDX, so they are code. An `import` or `export` in a page
 // runs in Node when Docusaurus builds it (in CI on a pull request, and in the
 // deploy build after merge), and JSX such as <script>, onError={…} or
-// href="javascript:…" is served to every reader on the aicodingforall.org
+// href="javascript:…" is served to every reader on the yueyuel.github.io
 // origin, which the owner's other Pages sites share. Once the repository is
 // public, a fork's pull request that reads like a typo fix in a guide could
 // carry one such line through green CI. The hub cannot write one (its

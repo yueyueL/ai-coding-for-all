@@ -337,7 +337,7 @@ and installs no packages.
 
 ```bash
 npm install
-npm start          # dev server at http://localhost:3000/
+npm start          # dev server at http://localhost:3000/ai-coding-for-all/
 npm run check      # content, typecheck, tutorial examples, English build, inspection
 npm run test:e2e   # browser behavior and responsive-layout acceptance tests
 ```

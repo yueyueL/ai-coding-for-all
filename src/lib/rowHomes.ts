@@ -31,7 +31,7 @@ const trimSlash = (value: string): string => (value.length > 1 ? value.replace(/
  *
  * `aliases` is the retired-id map ({oldId: liveId}): a retired row forwards to
  * its successor's home, under the successor's anchor. `base` is the site's
- * baseUrl; the homes are site paths without it.
+ * baseUrl ('/ai-coding-for-all/'); the homes are site paths without it.
  * Null when the id has no home, or when its home IS this page — the anchor
  * missed here for some other reason, and a reload would loop.
  */

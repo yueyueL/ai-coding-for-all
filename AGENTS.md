@@ -1,6 +1,6 @@
 # Instructions for AI agents working in this repository
 
-AI Coding for All (<https://aicodingforall.org/>) is a static Docusaurus site. Its content is canonical data in `data/` (plus front matter in `docs/`), and validators in `scripts/` check it. Every page derives from that data. These instructions apply to every agent, whatever model or tool runs it (Claude Code, Codex, ChatGPT, Grok or another) and whenever it runs. A person working by hand follows the same rules.
+AI Coding for All (<https://yueyuel.github.io/ai-coding-for-all/>) is a static Docusaurus site. Its content is canonical data in `data/` (plus front matter in `docs/`), and validators in `scripts/` check it. Every page derives from that data. These instructions apply to every agent, whatever model or tool runs it (Claude Code, Codex, ChatGPT, Grok or another) and whenever it runs. A person working by hand follows the same rules.
 
 ## Start here
 

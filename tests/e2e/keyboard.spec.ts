@@ -97,7 +97,7 @@ test.describe('a route change says the new page, once', () => {
     const before = await page.title();
     await recordAnnouncements(page);
     await page.evaluate(() => {
-      window.history.pushState({}, '', '/docs/no-such-page');
+      window.history.pushState({}, '', '/ai-coding-for-all/docs/no-such-page');
       window.dispatchEvent(new PopStateEvent('popstate'));
     });
     await expect(page.getByRole('heading', {level: 1})).toContainText(/can.t find/);

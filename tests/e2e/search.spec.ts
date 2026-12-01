@@ -25,13 +25,16 @@ test('searching an exact product name surfaces it in the top results', async ({p
   ).toBe(true);
 });
 
-test('homepage links use the custom domain root', async ({page}) => {
+test('internal links on the homepage keep the base-path prefix', async ({page}) => {
+  // GitHub Pages serves the site under /ai-coding-for-all/; a link
+  // written without the prefix 404s in production while working in dev.
   await page.goto('');
-  const stale = await page.locator('a[href]').evaluateAll((links) =>
-    links.map((link) => link.getAttribute('href')!)
-      .filter((href) => /^(?:https?:\/\/yueyuel\.github\.io)?\/ai-coding-for-all(?:[/#?]|$)/i.test(href)),
+  const bad = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('a[href^="/"]'))
+      .map((a) => a.getAttribute('href')!)
+      .filter((h) => !h.startsWith('/ai-coding-for-all/')),
   );
-  expect(stale).toEqual([]);
+  expect(bad).toEqual([]);
 });
 
 // The index URL carries a cache stamp (search-index.json?_=5af0da81), which a

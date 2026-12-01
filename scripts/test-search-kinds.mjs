@@ -19,7 +19,7 @@ import fs from 'node:fs';
 const require = createRequire(import.meta.url);
 const {COURSE_SHELVES, COMMUNITY_SHELVES} = require('../plugins/lib/search-kinds.js');
 
-const base = '/';
+const base = '/ai-coding-for-all/';
 
 // A term is the whole query less a question.
 assert.equal(termOfQuery('what is an agent?'), 'agent');
