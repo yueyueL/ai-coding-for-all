@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://aicodingforall.org/maintenance/change-request.schema.json",
+  "$id": "https://yueyuel.github.io/ai-coding-for-all/maintenance/change-request.schema.json",
   "title": "Hub change request",
   "description": "One reviewable change to the site's canonical data — rows, people, organizations — written by a person or any AI agent and applied only by `npm run hub -- apply`. This schema is the shape; scripts/lib/change-requests/ enforces it plus the rules a schema cannot say (no blind overwrites, evidence dates never move backwards, unattended agents quote every page they cite, duplicates are refused, a rename or removal rewrites every reference). Read maintenance/README.md first.",
   "type": "object",

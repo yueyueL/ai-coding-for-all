@@ -1,5 +1,9 @@
 import {test, expect} from '@playwright/test';
 
+const BASE = '/ai-coding-for-all';
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const endsWith = (to: string) => new RegExp(`${escape(BASE + to)}$`);
+
 test.describe('the short addresses a reader guesses', () => {
   // data/redirects.json, 2026-11-11: the plain word for a subject or one of
   // its tabs opens that page. /tools moved from /landscape to the chooser.
@@ -18,7 +22,7 @@ test.describe('the short addresses a reader guesses', () => {
     test.setTimeout(120_000);
     for (const [from, to] of SHORT) {
       await page.goto(from);
-      await expect(page, `/${from}`).toHaveURL(to);
+      await expect(page, `/${from}`).toHaveURL(endsWith(to));
       await expect(page.locator('main h1'), `/${from}`).toBeVisible();
     }
   });
@@ -50,7 +54,7 @@ test.describe('the removed Updates feed', () => {
     test.setTimeout(240_000);
     for (const [from, to] of OLD) {
       await page.goto(from);
-      await expect(page, `/${from}`).toHaveURL(to);
+      await expect(page, `/${from}`).toHaveURL(endsWith(to));
       await expect(page.locator('h1').first(), `/${from}`).toBeVisible();
     }
   });

@@ -93,6 +93,10 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .nvmrc
-      # The same public HTTPS URL the post-deploy smoke check uses.
+      # url + baseUrl from docusaurus.config.ts. No npm ci: the script is
+      # Node built-ins only, on purpose.
       - name: Compare the live revision with this checkout
-        run: node scripts/smoke-deployment.mjs --attempts=1
+        run: |
+          node scripts/smoke-deployment.mjs \
+            --base=https://yueyuel.github.io/ai-coding-for-all \
+            --attempts=1

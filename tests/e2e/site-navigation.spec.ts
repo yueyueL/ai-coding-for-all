@@ -19,9 +19,11 @@ import {FOOTER_COLUMNS, SHORTCUTS, SUBJECTS} from '../../src/data/siteNav';
  * addresses in short-addresses.spec.ts.
  */
 
+const BASE = '/ai-coding-for-all';
 const HEADER = ['Start here', 'Tools', 'Learn', 'People', 'Opportunities', 'Explore', 'Landscape'];
 const REPOSITORY = 'https://github.com/yueyueL/ai-coding-for-all';
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const endsWith = (to: string) => new RegExp(`${escape(BASE + to)}$`);
 
 test.describe('the header', () => {
   test('seven plain links, each to its front door, and no menu to open', async ({page}) => {
@@ -31,7 +33,7 @@ test.describe('the header', () => {
     await expect(links).toHaveText(HEADER);
     expect(SUBJECTS.map((subject) => subject.label)).toEqual(HEADER);
     for (const subject of SUBJECTS) {
-      await expect(links.filter({hasText: new RegExp(`^${subject.label}$`)})).toHaveAttribute('href', subject.to);
+      await expect(links.filter({hasText: new RegExp(`^${subject.label}$`)})).toHaveAttribute('href', endsWith(subject.to));
     }
     await expect(page.locator('.navbar__inner .dropdown'), 'Browse and its panel are gone').toHaveCount(0);
     await expect(page.locator('.navbar__inner').getByRole('button', {name: 'Browse'})).toHaveCount(0);
@@ -186,7 +188,7 @@ test.describe('the phone drawer', () => {
           await gotoHydrated(page, route);
           const drawer = await openDrawer(page);
           const start = drawer.getByRole('link', {name: 'Start here', exact: true});
-          await expect(start).toHaveAttribute('href', SUBJECTS[0]!.to);
+          await expect(start).toHaveAttribute('href', endsWith(SUBJECTS[0]!.to));
           await expect(start).toHaveAccessibleDescription('New to coding? The free guided path');
           const boxes = drawer.getByRole('list', {name: 'Subjects'}).getByRole('link');
           await expect(boxes).toHaveText(['Tools', 'Learn', 'People', 'Opportunities', 'Explore', 'Landscape']);
@@ -278,7 +280,7 @@ test.describe('the footer', () => {
       const links = columns.nth(index).locator('.footer__link-item');
       await expect(links, column.title).toHaveText(column.links.map((link) => link.label));
       for (const link of column.links) {
-        await expect(links.filter({hasText: new RegExp(`^${escape(link.label)}$`)})).toHaveAttribute('href', link.to);
+        await expect(links.filter({hasText: new RegExp(`^${escape(link.label)}$`)})).toHaveAttribute('href', endsWith(link.to));
       }
     }
     // The public repository is linked from the legal line, not as a footer
@@ -287,7 +289,7 @@ test.describe('the footer', () => {
     await expect(footer.locator('.hub-footer-legal').getByRole('link', {name: 'Source code on GitHub', exact: true})).toHaveAttribute('href', REPOSITORY);
     // And the Privacy section: what the site keeps in the browser and what
     // its host receives (privacy review, 2026-11-28).
-    await expect(footer.locator('.hub-footer-legal').getByRole('link', {name: 'Privacy', exact: true})).toHaveAttribute('href', '/docs/start-here/how-to-use-this-site#privacy');
+    await expect(footer.locator('.hub-footer-legal').getByRole('link', {name: 'Privacy', exact: true})).toHaveAttribute('href', endsWith('/docs/start-here/how-to-use-this-site#privacy'));
     // Words a reader looks for, in the column they would look in.
     await expect(columns.nth(3).getByRole('link', {name: 'Communities', exact: true})).toHaveAttribute('href', /\/docs\/opportunities\/communities$/);
     await expect(columns.nth(5).getByRole('link', {name: 'Our pages by tag', exact: true})).toHaveAttribute('href', /\/materials$/);

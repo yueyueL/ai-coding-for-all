@@ -948,7 +948,7 @@ test.describe('learning-map routes', () => {
       const promised = Number(((await link.textContent()) ?? '').match(/^(\d[\d,]*)/)?.[1]?.replace(/,/g, '') ?? -1);
       expect(promised).toBeGreaterThan(0);
       const href = (await link.getAttribute('href')) ?? '';
-      await gotoHydrated(page, href);
+      await gotoHydrated(page, href.replace(/^\/ai-coding-for-all\//, ''));
       const shown = Number(((await page.locator('[role="status"]').first().textContent()) ?? '').match(/^(\d[\d,]*)/)?.[1]?.replace(/,/g, '') ?? -1);
       expect(shown, `${href} promised ${promised} and shows ${shown}`).toBe(promised);
     }
@@ -962,7 +962,7 @@ test.describe('learning-map routes', () => {
       const promised = Number(((await link.textContent()) ?? '').match(/\((\d[\d,]*)\)/)?.[1]?.replace(/,/g, '') ?? -1);
       expect(promised).toBeGreaterThan(0);
       const href = (await link.getAttribute('href')) ?? '';
-      await gotoHydrated(page, href);
+      await gotoHydrated(page, href.replace(/^\/ai-coding-for-all\//, ''));
       const shown = Number(((await page.locator('[role="status"]').first().textContent()) ?? '').match(/^(\d[\d,]*)/)?.[1]?.replace(/,/g, '') ?? -1);
       expect(shown, `${href} promised ${promised} and shows ${shown}`).toBe(promised);
     }

@@ -381,7 +381,7 @@ test.describe('one selection', () => {
     await input.fill('cursor');
     await page.keyboard.press('ArrowUp');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL('/landscape?q=cursor');
+    await expect(page).toHaveURL(/\/ai-coding-for-all\/landscape\?q=cursor$/);
     await expect(page.locator('h1')).not.toHaveText(/Page not found/i);
   });
 });

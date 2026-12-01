@@ -104,7 +104,7 @@ assert.ok(personLine('x '.repeat(80)).length <= 81 && personLine('x '.repeat(80)
 // --- Glossary definitions -----------------------------------------------------
 assert.equal(shortDefinition('One. Two.'), 'One. Two.');
 assert.ok(shortDefinition(`${'word '.repeat(60)}end.`).endsWith('…'));
-const base = '/';
+const base = '/ai-coding-for-all/';
 const docs = [[], [
   {i: 2, t: 'Agent', u: `${base}docs/start-here/glossary`, h: '#agent', p: 1},
   {i: 3, t: 'The terms', u: `${base}docs/start-here/glossary`, h: '#the-terms', p: 1},

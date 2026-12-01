@@ -177,8 +177,7 @@ storage. They never leave your browser, and we cannot see them:
 - `theme`: light or dark, once you choose one with the site's light and dark
   switch.
 
-Your browser saves these settings and your progress separately for each site
-address. To clear them, delete the site data for `aicodingforall.org` in your browser's
+To clear them, delete the site data for `yueyuel.github.io` in your browser's
 settings, or read in a private window, which forgets them when you close it.
 **Clear saved progress** on the guided path removes the first one.
 

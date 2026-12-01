@@ -127,9 +127,9 @@ test('the Landscape row is an ordinary way on, with the arrow every internal lin
   await expect(last.locator('svg')).toHaveCount(1);
   // A real link under the site's base, so a middle click works too
   // (review 2026-11-12: the row pushed a bare /landscape and opened the 404).
-  await expect(last.getByRole('link')).toHaveAttribute('href', '/landscape?q=cursor');
+  await expect(last.getByRole('link')).toHaveAttribute('href', '/ai-coding-for-all/landscape?q=cursor');
   await last.click();
-  await expect(page).toHaveURL('/landscape?q=cursor');
+  await expect(page).toHaveURL(/\/ai-coding-for-all\/landscape\?q=cursor$/);
   await expect(page.locator('h1')).not.toHaveText(/Page not found/i);
   await expect(page.locator('h1')).toHaveText(/landscape/i);
 });

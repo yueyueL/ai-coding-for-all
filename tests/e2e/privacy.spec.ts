@@ -68,7 +68,7 @@ for (const route of ROUTES) {
 test('the footer links the Privacy section, and it names every key the site may store', async ({page}) => {
   await gotoHydrated(page, 'closing-soon');
   const link = page.locator('footer .hub-footer-legal').getByRole('link', {name: 'Privacy', exact: true});
-  await expect(link).toHaveAttribute('href', '/docs/start-here/how-to-use-this-site#privacy');
+  await expect(link).toHaveAttribute('href', /\/ai-coding-for-all\/docs\/start-here\/how-to-use-this-site#privacy$/);
   await link.click();
   await expect(page).toHaveURL(/\/docs\/start-here\/how-to-use-this-site#privacy$/);
   const heading = page.getByRole('heading', {name: 'Privacy', level: 2});

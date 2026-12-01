@@ -574,7 +574,7 @@ test('a deep link into a shelf lands on an anchor that survives hydration', asyn
 
   for (const href of sample) {
     const [route, fragment] = href.split('#');
-    await gotoHydrated(page, route);
+    await gotoHydrated(page, route.replace(/^\/ai-coding-for-all\//, ''));
     const found = await page.locator(`[id="${fragment}"]`).count();
     expect(found, `${href} points at an anchor that is not on the hydrated page`).toBeGreaterThan(0);
     // No return trip to /learning: `links` was read before the loop, and
@@ -594,7 +594,7 @@ test('the three maps point at each other from shared metadata', async ({page}) =
   // ...and the link lands somewhere with people on it, rather than at a
   // parameter the other map ignores.
   const href = await toPeople.getAttribute('href');
-  await gotoHydrated(page, href!);
+  await gotoHydrated(page, href!.replace(/^\/ai-coding-for-all\//, ''));
   // People to follow's list header (a phone's bar carries the same count).
   const peopleStatus = await page.locator('[role="status"][data-people-count]').textContent();
   expect(Number((peopleStatus ?? '').match(/^(\d+)/)?.[1] ?? 0)).toBeGreaterThan(0);

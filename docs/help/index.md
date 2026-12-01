@@ -51,11 +51,9 @@ below.
 
 If the dead link is on **this site**, start with
 [Report a problem](./report-a-problem.md). It says what to include and
-[where to send it](./report-a-problem.md#where-to-send-it). GitHub Pages forwards
-bookmarks from `yueyuel.github.io/ai-coding-for-all` to `aicodingforall.org`.
-If you have an older bookmark with `democratizing-ai4se-hub`, open
-`https://aicodingforall.org` with the same path after that name, including
-any filters or section anchor.
+[where to send it](./report-a-problem.md#where-to-send-it). An old bookmark may use the site's former address, which
+had `democratizing-ai4se-hub` where this one has `ai-coding-for-all`; replace
+that part and the rest of the link still works.
 
 If the dead link pointed at **somebody else's site** — a course, a
 provider's pricing page, a program — that is a real problem with an entry

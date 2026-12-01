@@ -143,7 +143,7 @@ test('organization pins are every editor pick with its reason, never a popularit
       // And when that reason was reviewed, the record's day (refinement fix
       // 4: the Navigator printed it for the same pick, this page did not).
       // (One of our own pages is keyed by its address in the record.)
-      const href = (await pin.locator('a').first().getAttribute('href'))!.replace(/[#?].*$/, '');
+      const href = (await pin.locator('a').first().getAttribute('href'))!.replace(/^\/ai-coding-for-all/, '').replace(/[#?].*$/, '');
       const day = reviewedOn(id!) ?? reviewedOn(href);
       expect(day, `${slug}: ${id}'s record dates its reason`).toBeTruthy();
       const reviewed = pin.locator('[data-org-reviewed] time');

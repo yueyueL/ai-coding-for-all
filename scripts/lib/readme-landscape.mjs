@@ -61,7 +61,7 @@ function siteUrlFrom(config) {
   const url = config.match(/^\s*url:\s*'([^']+)'/m)?.[1];
   const base = config.match(/^\s*baseUrl:\s*'([^']+)'/m)?.[1] ?? config.match(/^const BASE_URL = '([^']+)'/m)?.[1];
   if (!url || !base) throw new Error('docusaurus.config.ts: no url and baseUrl to link the README to');
-  return new URL(base, url).href;
+  return `${url.replace(/\/$/, '')}/${base.replace(/^\/|\/$/g, '')}/`;
 }
 
 /** Everything the section is made from, read from the repository. */
