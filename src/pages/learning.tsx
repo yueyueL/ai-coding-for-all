@@ -1159,6 +1159,16 @@ export default function LearningPage(): React.ReactElement {
       `${learningHref}${learningSearchFromState({...EMPTY_LEARNING_QUERY, topic, level}, 'shelf')}`,
     [learningHref],
   );
+  // Keep the two shared filters without sending Learning-only fields to Landscape.
+  const landscapeForTopic = (topic: string) => {
+    const shared = {
+      ...EMPTY_LEARNING_QUERY,
+      topic,
+      level: LEVEL_ORDER.includes(query.level) ? query.level : '',
+      cost: COST_ORDER.includes(query.cost) ? query.cost : '',
+    };
+    return '/landscape' + learningSearchFromState(shared, 'shelf');
+  };
   const openPlace = useCallback(
     (next: LearningQuery, anchor: string, event: React.MouseEvent) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -2000,7 +2010,7 @@ export default function LearningPage(): React.ReactElement {
                   {' · '}
                 </>
               ) : null}
-              <Link to={`/landscape?topic=${encodeURIComponent(query.topic)}`}>
+              <Link to={landscapeForTopic(query.topic)}>
                 see it on the Landscape
               </Link>
             </p>
@@ -2224,7 +2234,7 @@ export default function LearningPage(): React.ReactElement {
                             {n(peopleCount)} people publishing about this
                           </Link>
                           {' · '}
-                          <Link to={`/landscape?topic=${group.key}`}>see it on the Landscape</Link>
+                          <Link to={landscapeForTopic(group.key)}>see it on the Landscape</Link>
                           {/* Adjacency, not a recommendation: labels that land
                               on the same entry far more often than chance
                               (lift 1.5, 15 rows, at most two — published in
