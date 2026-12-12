@@ -52,6 +52,25 @@ for (const [path, minChars] of ROUTES) {
     const response = await page.goto(path, {waitUntil: 'domcontentloaded'});
     expect(response?.status(), `/${path} must serve 200`).toBe(200);
 
+    if (path === 'new') {
+      // A month with a few busy days can put most additions in native
+      // disclosures. Verify the initial links, then read the full list.
+      const recent = JSON.parse(readFileSync(
+        join(process.cwd(), '.docusaurus', 'time-pages', 'default', 'recently-added.json'), 'utf8',
+      )) as {items: Array<{id: string; added: string}>};
+      const days = page.locator('main section[aria-labelledby^="added-"]');
+      await expect(days).toHaveCount(new Set(recent.items.map((item) => item.added)).size);
+      for (const day of await days.all()) {
+        await expect(day.locator('[data-added] a[href]').first()).toBeVisible();
+      }
+      for (const summary of await days.locator('details > summary').all()) {
+        await summary.click();
+      }
+      const rows = page.locator('main [data-added]:has(a[href]:visible)');
+      expect(await rows.evaluateAll((items) => items.map((item) => item.getAttribute('data-added'))))
+        .toEqual(recent.items.map((item) => item.id));
+    }
+
     const text = (await page.locator('main').innerText()).trim();
     expect(
       text.length,

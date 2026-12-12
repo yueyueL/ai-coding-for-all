@@ -160,8 +160,8 @@ test.describe('the Opportunity Navigator', () => {
 
   test('"apply before a deadline" is one list, soonest first, with no pick and nothing folded', async ({page}) => {
     // The earliest deadline among the routes the page lists (verified free
-    // or low-cost access, as its own filter keeps them): every dated route is
-    // still ahead that day, and the first one closes on it.
+    // or low-cost access). Cohorts can start on that same day and sort
+    // before a closing offer, so check the wording on a deadline row.
     const deadlines = navigator
       .filter((row) => row.access && row.cost && row.cost !== 'paid' && row.cost !== 'unknown')
       .map((row) => (row.access!.status === 'deadline' ? /^\s*(\d{4}-\d{2}-\d{2})/.exec(row.access!.deadline ?? '')?.[1] : null))
@@ -189,8 +189,9 @@ test.describe('the Opportunity Navigator', () => {
     const dated = days.filter((day): day is string => Boolean(day));
     expect(dated, 'soonest first').toEqual([...dated].sort());
     expect(days.slice(dated.length).every((day) => !day), 'a deadline with no day comes after every dated one').toBe(true);
-    expect(dated[0], 'nothing already closed, and the first closes today').toBe(today);
-    await expect(rows.first()).toContainText('closes today');
+    expect(dated[0], 'nothing already closed, and the first date is today').toBe(today);
+    const due = results.locator(`li[data-status="deadline"][data-deadline="${today}"]`);
+    await expect(due.first()).toContainText('closes today');
   });
 
   // CHANGED (discovery round, 2026-10-30): the say-once header line is gone
@@ -299,12 +300,11 @@ test.describe('a cohort with a day says what the day is', () => {
   const AFTER_CLOSE_DAY = '2026-12-05';
   const COHORTS = [
     // [id, what its note says the day is, passed at build, server words, words on READER_DAY]
-    // 2026-11-28: Code the Dream left this table: re-read that day, 21 March 2027
-    // is its Summer 2027 last day to apply, so its row is now a deadline, not a
-    // cohort. The NeurIPS Competition Track's workshops start on 11 December.
-    ['neurips-competition-track', 'starts', false, 'Starts 11 Dec 2026', 'Starts 11 Dec'],
-    ['cyberport-ccmf-hong-kong-programme', 'apply-by', false, 'Apply by 1 Dec 2026', 'Apply by 1 Dec'],
-    ['school-21-uzbekistan', 'starts', false, 'Starts 30 Nov 2026', 'Starts 30 Nov'],
+    // The 12 December catalogue snapshot is after all three dates. The
+    // pinned November reader still sees them as upcoming.
+    ['neurips-competition-track', 'starts', true, 'Started 11 Dec 2026', 'Starts 11 Dec'],
+    ['cyberport-ccmf-hong-kong-programme', 'apply-by', true, 'Closed 1 Dec 2026', 'Apply by 1 Dec'],
+    ['school-21-uzbekistan', 'starts', true, 'Started 30 Nov 2026', 'Starts 30 Nov'],
   ] as const;
   const tile = (page: Page, id: string) => page.locator(`details[data-landscape-id="${id}"] > summary`).first();
   const said = (words: string) => new RegExp(`, ${escapeRegExp(words)}, `);
