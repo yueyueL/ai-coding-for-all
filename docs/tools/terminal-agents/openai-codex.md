@@ -51,7 +51,8 @@ account and workspace controls attached to it.
 - **Included ChatGPT access:** the [current plan page](https://learn.chatgpt.com/docs/pricing)
   lists Free and Go for GPT-6 Luna in the desktop app, subject to rollout.
   Plus is the first personal plan listing the CLI, editor extension, web
-  and iOS. Check the actual client you intend to use (checked 2026-11-28).
+  and iOS. Its model options include GPT-6.3 Astra, GPT-6.2 Sol and GPT-6 Luna
+  (checked 2026-12-12). Check the picker in the workspace you plan to use.
 - **API key:** local Codex work uses separately billed API usage, outside
   included ChatGPT allowances. This does not include cloud integrations
   such as GitHub review or Slack. Read the
@@ -104,6 +105,17 @@ sandbox boundaries; approval without a sandbox is a different choice.
 
 ## Learn it
 
+- **Review a page on two screens.** The
+  [responsive design walkthrough](https://learn.chatgpt.com/use-cases/frontend-designs)
+  uses a reference image, the project's own styles and Playwright. Try one
+  task, such as finding a free course. Ask for a phone and a desktop
+  screenshot before and after the change. Check that you can reach the same
+  result using only the keyboard.
+- **Choose a model for the task.** In the CLI, type `/model` to see your
+  options. The [model guide](https://learn.chatgpt.com/docs/models) suggests
+  GPT-6.2 Sol for everyday coding. If GPT-6.3 Astra is available, try
+  Persistent mode for work with several steps, such as tracing a bug,
+  fixing it and running the regression test (checked 2026-12-12).
 - **Try one small change:** our
   [guided coding-agent task](tutorials/projects/steer-a-coding-agent-through-a-small-change.md)
   walks through scoping, reviewing and checking a change. Its opening facts
@@ -136,9 +148,7 @@ sandbox boundaries; approval without a sandbox is a different choice.
 GPT-5.5 retired from Codex with ChatGPT sign-in on 14 October 2026. Update
 saved models, custom agents and scripts that still select `gpt-5.5` using
 the [current models page](https://learn.chatgpt.com/docs/models). API-key
-sessions were not affected. The page names GPT-6.1 Sol for Plus and higher,
-and GPT-6 Luna in the desktop app on Free/Go; availability still depends on
-the client and workspace (checked 2026-11-28).
+sessions were not affected.
 
 The guide's established status reflects a sustained release history, not a
 promise that every feature is stable. The 10 September check recorded plugin
