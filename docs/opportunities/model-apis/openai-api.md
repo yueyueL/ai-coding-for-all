@@ -38,8 +38,8 @@ credit balance or general free inference allowance.
    [supported-country list](https://developers.openai.com/api/docs/supported-countries).
 2. Create an API organization and a standard key, admin key or supported
    workload identity. Keep long-lived keys server-side and out of source code.
-3. Add prepaid credit after checking the
-   [current model prices](https://developers.openai.com/api/docs/pricing), then
+3. Check your API credit balance first. If you need to prepay, review the
+   [current model prices](https://developers.openai.com/api/docs/pricing). Then
    set organization and project rate, usage and spend controls.
 
 ## Free and affordable access
@@ -50,7 +50,18 @@ credit balance or general free inference allowance.
   Researcher Access and grant programs keep their own eligibility, review and
   award terms; there is no standing generally usable free inference tier for
   normal new accounts.
-- ChatGPT subscriptions, usage limits and billing are separate from API usage.
+- **Already paying for ChatGPT?** Check the
+  [API credit benefit](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions)
+  before you pay again. Eligible Pro and Business subscriptions qualify
+  after seven paid days. Plus and trial subscriptions are excluded.
+  The person claiming must own both the subscription or workspace and
+  the receiving API organization, using the same email address.
+- In ChatGPT billing, check the organization ID and the amount before
+  confirming. A full month on Pro includes $100, $200 or $500 in API
+  credits, matching the tier. On monthly Business plans, paid Standard
+  seats contribute $20 each and Premium seats $100 each, up to $500
+  for the workspace. The first grant is prorated. Unused credits expire
+  at the end of the billing cycle. API limits still apply (checked 2026-12-12).
 
 ## Capabilities and limits
 
