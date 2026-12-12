@@ -88,20 +88,52 @@
   column-gap: 1.25rem;
 }
 
+.jumpLinks {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: var(--hub-space-2);
+}
+
 .jumpBrowse {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.25rem;
-  min-height: 32px;
+  min-height: 44px;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--hub-border);
+  border-radius: 6px;
   font-size: var(--hub-text-sm);
   font-weight: 600;
-  white-space: nowrap;
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
-/* Folded journeys: the list is already next, so the jump has nothing to do. */
-:global(html[data-learning-arrival]) .jumpBrowse,
-.main[data-journeys-folded] .jumpBrowse {
+.jumpBrowse:hover,
+.jumpBrowse:focus-visible {
+  background: var(--hub-accent-muted);
+}
+
+.jumpBrowse:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .jumpLinks {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jumpBrowse {
+    padding-inline: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* A filtered arrival already starts at the catalogue. */
+:global(html[data-learning-arrival]) .jumpLinks,
+.main[data-journeys-folded] .jumpLinks {
   display: none;
 }
 
@@ -167,8 +199,7 @@
 
 
 @media (max-width: 700px) and (pointer: coarse) {
-  .about > summary,
-  .jumpBrowse {
+  .about > summary {
     min-height: 44px;
   }
 }

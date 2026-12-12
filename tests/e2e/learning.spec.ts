@@ -1318,6 +1318,31 @@ const guidedPath = JSON.parse(
   contracts: Record<string, {time: string; result: string}>;
 };
 
+test('phone readers can jump straight to the path or a topic without passing the places list', async ({page}) => {
+  await page.setViewportSize({width: 360, height: 800});
+  await gotoHydrated(page, 'learning');
+  const jumps = page.getByRole('navigation', {name: 'On the Learning map'});
+  await expect(jumps.getByRole('link')).toHaveCount(4);
+  for (const link of await jumps.getByRole('link').all()) {
+    const box = await link.boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(360);
+  }
+
+  for (const [name, id] of [['Beginner path', 'start-here-title'], ['By topic', 'next-by-topic-title']]) {
+    const jump = jumps.getByRole('link', {name, exact: true});
+    await jump.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#' + id)).toBeFocused();
+    await expect(page.locator('#' + id)).toBeInViewport();
+  }
+
+  await gotoHydrated(page, 'learning?kind=books');
+  await expect(jumps).toBeHidden();
+  await expect(page.locator('main [data-map-name]').first()).toBeInViewport();
+});
+
 test('the journeys come first: the full path, stage by stage, then the catalogue', async ({page}) => {
   await page.setViewportSize({width: 1440, height: 900});
   await gotoHydrated(page, 'learning');
