@@ -1114,6 +1114,21 @@ test('a card names the guides that link it, on one quiet line after the way out'
   await expect(quietCard).not.toContainText('Mentioned in:');
 });
 
+test('topic links keep cost and level when moving from Learning to Landscape', async ({page}) => {
+  await page.setViewportSize({width: 360, height: 800});
+  const filters = 'topic=programming-foundations&level=newcomer&cost=free';
+  await gotoHydrated(page, 'learning?by=topic&kind=courses-you-can-finish&' + filters);
+  const links = page.locator('main a[href*="/landscape?topic=programming-foundations"]');
+  // Both the topic summary and the group heading, without the Learning-only kind.
+  await expect(links).toHaveCount(2);
+  for (const link of await links.all()) {
+    expect(await link.getAttribute('href')).toMatch(/\/landscape\?topic=programming-foundations&level=newcomer&cost=free$/);
+  }
+  await links.first().click();
+  await expect(page.locator('#landscape-level')).toHaveValue('newcomer');
+  await expect(page.locator('#landscape-cost')).toHaveValue('free');
+});
+
 // A topic asked for by name. /landscape's "Things to learn from on this" sends
 // a reader here as ?topic=<key> on the default Kind axis, and until
 // 2026-09-18 they got a filtered list and nothing else: the ordered route the
