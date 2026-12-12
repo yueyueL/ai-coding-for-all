@@ -126,15 +126,10 @@ function Hero(): ReactNode {
           <h1 className={styles.title}>
             <Translate id="home.title.v3">Find what you need to build software with AI</Translate>
           </h1>
-          {/* What the catalogue holds, how it is kept, and who it is for.
-              The barriers are named concretely rather than as "people tech
-              usually leaves out", which reads as a label for the reader
-              instead of a promise to them. */}
           <p className={styles.sub}>
-            <Translate id="home.tagline.v4">
-              Tools, courses, people, communities and opportunities — each
-              checked at its official source and dated. Free to use, whether
-              or not you can code, pay, or rely on a fast connection.
+            <Translate id="home.tagline.v5">
+              Compare tools, courses and funding by cost and access. Check
+              the source and review date on each listing.
             </Translate>
           </p>
           <p className={styles.pathLine}>
@@ -143,6 +138,14 @@ function Hero(): ReactNode {
             </Link>
           </p>
           <HomeSearch />
+          <div className={styles.shortcuts} data-home-shortcuts="">
+            <Link to="/learning?kind=courses-you-can-finish&level=newcomer&cost=free">
+              <Translate id="home.shortcuts.courses">Free beginner lessons</Translate>
+            </Link>
+            <Link to="/opportunity-navigator/for/students">
+              <Translate id="home.shortcuts.students">Student benefits</Translate>
+            </Link>
+          </div>
         </div>
         <StartWords />
         <Promises />
@@ -189,8 +192,8 @@ function HomeSearch(): ReactNode {
  *   route through the whole path. Not "works on a phone" for the whole site:
  *   the Landscape's own HTML is 669 KB gzip, before its scripts.
  * Not links: they are not destinations. One quiet row closing the hero,
- * under both columns; hidden below 600px, where the sentence above already
- * says all three in words.
+ * under both columns. Hidden below 600px to leave space for the search
+ * and shortcuts.
  */
 function Promises(): ReactNode {
   const promises: Array<{icon: IconName; text: ReactNode}> = [
