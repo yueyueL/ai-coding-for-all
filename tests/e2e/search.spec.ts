@@ -176,6 +176,45 @@ test('title results are actionable before full text finishes, and selection canc
   } finally { release(); }
 });
 
+test('clearing a failed search restores the destinations and accepts a new query', async ({page}) => {
+  await page.route(INITIAL_TRANSPORT, (route) => route.fulfill({status: 503}), {times: 1});
+  await gotoHydrated(page, '');
+  const input = page.locator('input.navbar__search-input');
+  await input.fill('ChatGPT');
+  const error = page.locator('[data-search-error]');
+  await expect(error).toBeVisible();
+  const status = page.locator('[data-search-announcer]');
+  await expect(status).toContainText('Search did not load');
+
+  await page.getByRole('button', {name: 'Clear the search'}).click();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue('');
+  await expect(error).toHaveCount(0);
+  await expect(status).toBeEmpty();
+  await expect(page.locator('[data-search-destinations]')).toBeVisible();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('[data-search-destination]').first()).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await input.fill('Python');
+  await expect(page.getByRole('option').first()).toBeVisible();
+});
+
+test('deleting a query removes its full text retry', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.route(BODY_TRANSPORT, (route) => route.fulfill({status: 503}), {times: 1});
+  await gotoHydrated(page, '');
+  const input = page.locator('input.navbar__search-input');
+  await input.fill('ChatGPT');
+  const retry = page.getByRole('button', {name: 'Retry full text', exact: true});
+  await expect(retry).toBeVisible();
+  const status = page.locator('[data-search-announcer]');
+  await expect(status).toContainText('Full page text did not load');
+  await input.fill('');
+  await expect(retry).toHaveCount(0);
+  await expect(status).toBeEmpty();
+  await expect(page.locator('[data-search-destinations]')).toBeVisible();
+});
+
 test('a failed initial download can retry without losing query or reloading', async ({page}) => {
   let attempts = 0;
   await page.route(INITIAL_TRANSPORT, async (route) => {
@@ -364,6 +403,7 @@ test('the empty box lists the header subjects and downloads no index', async ({p
   const input = page.locator('input.navbar__search-input');
   await input.focus();
   const destinations = page.locator('[data-search-destination]');
+  await expect(input).toHaveAttribute('aria-describedby', 'navbar-search-cost');
   await expect(destinations).toHaveText([/^Start here/, /^Tools/, /^Learn/, /^People/, /^Opportunities/, /^Explore/, /^Landscape/]);
   await page.keyboard.press('ArrowDown');
   await expect(destinations.first()).toBeFocused();
@@ -372,6 +412,7 @@ test('the empty box lists the header subjects and downloads no index', async ({p
   await page.keyboard.press('Escape');
   await expect(input).toBeFocused();
   await expect(destinations, 'Escape puts the list away, focus stays in the box').toHaveCount(0);
+  await expect(input).not.toHaveAttribute('aria-describedby', 'navbar-search-cost');
   await page.waitForTimeout(500);
   expect(fetched, 'listing places downloaded nothing').toEqual([]);
   await page.keyboard.type('p');
