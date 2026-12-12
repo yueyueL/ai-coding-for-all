@@ -49,6 +49,14 @@ for (const width of [1280, 360]) {
     await page.goForward();
     await expect(page.locator('#landscape-level')).toHaveValue('newcomer');
     await expect(page.locator('details[data-landscape-id]')).toHaveCount(count);
+
+    await page.locator('[data-landscape-filter-chip="level"]').press('Enter');
+    await expect(page.locator('#landscape-q')).toBeFocused();
+    await expect(page.locator('#landscape-level')).toHaveValue('all');
+    await expect(page.locator('#landscape-cost')).toHaveValue('freemium');
+    await page.getByRole('button', {name: 'Clear all filters', exact: true}).press('Space');
+    await expect(page.locator('#landscape-q')).toBeFocused();
+    await expect(page.locator('#landscape-cost')).toHaveValue('all');
   });
 }
 

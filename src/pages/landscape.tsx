@@ -4556,6 +4556,12 @@ export default function LandscapePage(): ReactNode {
   );
   const compareRows = compareFieldRows(compareCards);
 
+  // The activated control disappears. Give keyboard users a visible place
+  // to continue without opening the phone keyboard on a pointer tap.
+  const clearFromButton = (event: React.MouseEvent, clear: () => void) => {
+    clear();
+    if (event.detail === 0) document.getElementById('landscape-q')?.focus();
+  };
   const clearAllFilters = () => {
     setQuery('');
     setPillar('all');
@@ -5321,7 +5327,7 @@ export default function LandscapePage(): ReactNode {
                       type="button"
                       data-landscape-filter-chip={active.key}
                       className={styles.chip}
-                      onClick={active.clear}>
+                      onClick={(event) => clearFromButton(event, active.clear)}>
                       <span className={styles.chipAxis}>{active.axis}</span>
                       <span>{active.value}</span>
                       <span className={styles.chipX} aria-hidden="true">
@@ -5340,7 +5346,7 @@ export default function LandscapePage(): ReactNode {
                     <button
                       type="button"
                       className={styles.chipClear}
-                      onClick={clearAllFilters}>
+                      onClick={(event) => clearFromButton(event, clearAllFilters)}>
                       <Translate id="landscape.filter.clearAll">
                         Clear all filters
                       </Translate>
@@ -5899,7 +5905,7 @@ export default function LandscapePage(): ReactNode {
                 )}
               </p>
               <p className={styles.emptyActions}>
-                <button type="button" className={styles.emptyClear} onClick={clearAllFilters}>
+                <button type="button" className={styles.emptyClear} onClick={(event) => clearFromButton(event, clearAllFilters)}>
                   <Translate id="landscape.empty.clear">Clear filters</Translate>
                 </button>
                 {query.trim() !== '' ? (
