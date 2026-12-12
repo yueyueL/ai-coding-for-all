@@ -303,3 +303,15 @@
     padding-top: var(--hub-space-2);
   }
 }
+
+/* At 320px with 200% text, the page gutter and the card inset leave too
+   little room for words like “Conversational”. Keep just the inner inset. */
+@container pulse (max-width: 14rem) {
+  .box {
+    margin-inline: calc(-1 * var(--hub-gutter));
+  }
+
+  .cell {
+    padding-inline: var(--hub-space-2);
+  }
+}

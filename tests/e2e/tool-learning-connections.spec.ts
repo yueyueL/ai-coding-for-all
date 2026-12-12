@@ -1,5 +1,18 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import {test, expect} from '@playwright/test';
 import {gotoHydrated} from './helpers';
+
+// The guide and the filtered map must agree with every connection in the
+// learning index, including new ones added by catalogue maintenance.
+const index = JSON.parse(fs.readFileSync(
+  path.join(process.cwd(), '.docusaurus', 'materials-index', 'default', 'learning-index.json'),
+  'utf8',
+)) as {items: Array<{id: string; aboutRows?: Array<{id: string}>}>};
+const codexIds = index.items
+  .filter((item) => item.aboutRows?.some((row) => row.id === 'openai-codex'))
+  .map((item) => item.id)
+  .sort();
 
 for (const width of [360, 1280]) {
   test(`Codex exposes its specific course, its lab boundary and all connected resources (${width}px)`, async ({page}) => {
@@ -28,11 +41,12 @@ for (const width of [360, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
     // The Learn tab lists every connected item, then one door to the map
     // (2026-11-11: it counts "catalogue resources", which the map lists).
-    // CHANGED 2026-11-12: eight since the content round connected another
-    // resource to Codex (data/landscape.json, about: openai-codex).
-    await learn.getByRole('link', {name: 'The 8 catalogue resources about Codex'}).click();
+    expect(codexIds).toContain('openai-harness-aware-plugin-evals');
+    await learn.getByRole('link', {name: `The ${codexIds.length} catalogue resources about Codex`}).click();
     await expect(page).toHaveURL(/\/learning\?about=openai-codex$/);
-    await expect(page.locator('details[data-learn-id]')).toHaveCount(8);
+    const tiles = page.locator('details[data-learn-id]');
+    await expect(tiles).toHaveCount(codexIds.length);
+    expect(await tiles.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-learn-id')).sort())).toEqual(codexIds);
   });
 }
 

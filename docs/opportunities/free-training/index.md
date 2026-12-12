@@ -58,9 +58,9 @@ places side by side:
 - [Africa](learn/collections/free-training-in-your-country.md#africa): 27 programmes
 - [Middle East](learn/collections/free-training-in-your-country.md#middle-east-and-arabic-language-routes): 6 programmes
 - [Asia and the Pacific](learn/collections/free-training-in-your-country.md#asia): 41 programmes
-- [Latin America and the Caribbean](learn/collections/free-training-in-your-country.md#latin-america): 32 programmes
+- [Latin America and the Caribbean](learn/collections/free-training-in-your-country.md#latin-america): 33 programmes
 - [Europe and North America](learn/collections/free-training-in-your-country.md#europe-and-north-america): 20 programmes
-- No country list: 67 of the 189 entries on this shelf name no eligible country — some are open worldwide, some publish only a region; they are in the complete shelf below.
+- No country list: 67 of the 190 entries on this shelf name no eligible country — some are open worldwide, some publish only a region; they are in the complete shelf below.
 
 {/* COUNTRY-COUNTS:END sponsored-training */}
 
