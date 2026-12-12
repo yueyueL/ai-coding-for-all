@@ -82,9 +82,12 @@ for your account (checked 2026-10-20).
   [Back to School offer](opportunities/students/index.md#shelf-entry-chatgpt-back-to-school-2026)
   had a 31 October 2026 claim deadline, which has passed; no new claim window
   is announced. Periods already claimed continue, then renew at the paid price.
-- **ChatGPT and the API have separate billing.** A subscription does not
-  include API usage. Use the [OpenAI API entry](opportunities/model-apis/openai-api.md)
-  when your own application needs to call a model.
+- **Building an app that calls the API?** API usage is billed separately.
+  Eligible Pro and Business owners can
+  [claim API credits](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions)
+  after seven paid days. Plus and free trials are excluded. Check the
+  [OpenAI API entry](opportunities/model-apis/openai-api.md) before buying
+  credit (checked 2026-12-12).
 - **Repository work has its own setup.** [Codex](tools/terminal-agents/openai-codex.md)
   explains app, CLI and editor routes, included allowances and separately
   billed options. A Free ChatGPT account does not establish that every Codex

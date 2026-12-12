@@ -1114,6 +1114,21 @@ test('a card names the guides that link it, on one quiet line after the way out'
   await expect(quietCard).not.toContainText('Mentioned in:');
 });
 
+test('topic links keep cost and level when moving from Learning to Landscape', async ({page}) => {
+  await page.setViewportSize({width: 360, height: 800});
+  const filters = 'topic=programming-foundations&level=newcomer&cost=free';
+  await gotoHydrated(page, 'learning?by=topic&kind=courses-you-can-finish&' + filters);
+  const links = page.locator('main a[href*="/landscape?topic=programming-foundations"]');
+  // Both the topic summary and the group heading, without the Learning-only kind.
+  await expect(links).toHaveCount(2);
+  for (const link of await links.all()) {
+    expect(await link.getAttribute('href')).toMatch(/\/landscape\?topic=programming-foundations&level=newcomer&cost=free$/);
+  }
+  await links.first().click();
+  await expect(page.locator('#landscape-level')).toHaveValue('newcomer');
+  await expect(page.locator('#landscape-cost')).toHaveValue('free');
+});
+
 // A topic asked for by name. /landscape's "Things to learn from on this" sends
 // a reader here as ?topic=<key> on the default Kind axis, and until
 // 2026-09-18 they got a filtered list and nothing else: the ordered route the
@@ -1317,6 +1332,31 @@ const guidedPath = JSON.parse(
   titles: Record<string, string>;
   contracts: Record<string, {time: string; result: string}>;
 };
+
+test('phone readers can jump straight to the path or a topic without passing the places list', async ({page}) => {
+  await page.setViewportSize({width: 360, height: 800});
+  await gotoHydrated(page, 'learning');
+  const jumps = page.getByRole('navigation', {name: 'On the Learning map'});
+  await expect(jumps.getByRole('link')).toHaveCount(4);
+  for (const link of await jumps.getByRole('link').all()) {
+    const box = await link.boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(360);
+  }
+
+  for (const [name, id] of [['Beginner path', 'start-here-title'], ['By topic', 'next-by-topic-title']]) {
+    const jump = jumps.getByRole('link', {name, exact: true});
+    await jump.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#' + id)).toBeFocused();
+    await expect(page.locator('#' + id)).toBeInViewport();
+  }
+
+  await gotoHydrated(page, 'learning?kind=books');
+  await expect(jumps).toBeHidden();
+  await expect(page.locator('main [data-map-name]').first()).toBeInViewport();
+});
 
 test('the journeys come first: the full path, stage by stage, then the catalogue', async ({page}) => {
   await page.setViewportSize({width: 1440, height: 900});

@@ -358,7 +358,7 @@ function SearchBar({handleSearchBarToggle}: Props): ReactNode {
     announceTimer.current = window.setTimeout(() => {
       setAnnouncement('');
       announceTimer.current = window.setTimeout(() => {
-        setAnnouncement(text);
+        setAnnouncement(searchBarRef.current?.value.trim() ? text : '');
         announceTimer.current = undefined;
       }, 100);
     }, delay);
@@ -832,6 +832,16 @@ function SearchBar({handleSearchBarToggle}: Props): ReactNode {
     [handleSearchBarToggle],
   );
 
+  const clearSearchFeedback = useCallback(() => {
+    if (announceTimer.current !== undefined) {
+      window.clearTimeout(announceTimer.current);
+      announceTimer.current = undefined;
+    }
+    setAnnouncement('');
+    void cancelSearchDownload(versionUrl, searchContext, 'navbar');
+    setBodyLoading(false);
+  }, [versionUrl, searchContext]);
+
   const onInputChange = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
       setInputValue(event.target.value);
@@ -839,17 +849,11 @@ function SearchBar({handleSearchBarToggle}: Props): ReactNode {
       arrowChose.current = false;
       if (event.target.value) {
         void loadIndex();
-      } else if (announceTimer.current !== undefined) {
-        window.clearTimeout(announceTimer.current);
-        announceTimer.current = undefined;
-        setAnnouncement('');
-      }
-      if (!event.target.value) {
-        void cancelSearchDownload(versionUrl, searchContext, 'navbar');
-        setBodyLoading(false);
+      } else {
+        clearSearchFeedback();
       }
     },
-    [loadIndex, versionUrl, searchContext],
+    [loadIndex, clearSearchFeedback],
   );
 
   // A character being composed (Chinese, Japanese, Korean input) is typing
@@ -1000,8 +1004,7 @@ function SearchBar({handleSearchBarToggle}: Props): ReactNode {
   }, []);
 
   const onClearSearch = useCallback(() => {
-    void cancelSearchDownload(versionUrl, searchContext, 'navbar');
-    setBodyLoading(false);
+    clearSearchFeedback();
     const params = new URLSearchParams(location.search);
     params.delete(SEARCH_PARAM_HIGHLIGHT);
     const paramsStr = params.toString();
@@ -1018,19 +1021,22 @@ function SearchBar({handleSearchBarToggle}: Props): ReactNode {
     // The ✕ goes away with the text, so a reader who pressed it would be left
     // on <body>. Back into the box, ready for the next search.
     searchBarRef.current?.focus();
-  }, [location.pathname, location.search, location.hash, history, versionUrl, searchContext]);
+  }, [location.pathname, location.search, location.hash, history, clearSearchFeedback]);
 
-  const loadingNote = loading && focused && inputValue !== '';
+  const hasQuery = inputValue.trim() !== '';
+  const loadingNote = loading && focused && hasQuery;
+  const showDestinations = focused && inputValue === '' && !destinationsDismissed;
   // Before anything is typed, what the first search will cost: shown, and
   // the box's description, the moment the reader is in it — never only once
   // the download has begun (newcomer judge S2).
   const costText =
-    focused && inputValue === '' && !loading && !indexReady[searchContext]
+    showDestinations && !loading && !indexReady[searchContext]
       ? firstSearchText(sizes?.[searchContext])
       : null;
   const costId = 'navbar-search-cost';
-  const showDestinations = focused && inputValue === '' && !destinationsDismissed;
-  const hasBodyRetry = loadError && Boolean(indexReady[searchContext]);
+  // A download may fail after the reader clears the field.
+  const showLoadError = loadError && focused && hasQuery;
+  const hasBodyRetry = showLoadError && Boolean(indexReady[searchContext]);
   const hasScopeAction = focused && (Boolean(sectionLabel) || hasBodyRetry);
   // The hidden glyphs the dropdown copies; client-only, once a search starts.
   const needGlyphs = loading || Object.keys(indexReady).length > 0;
@@ -1178,7 +1184,7 @@ function SearchBar({handleSearchBarToggle}: Props): ReactNode {
             searchBarRef.current?.focus();
             retrySuggestions.current?.();
           }}><Translate id="search.bar.retryFullText">Retry full text</Translate></button> : null}
-          {inputValue.trim() !== '' ? (
+          {hasQuery ? (
             <a href={resultsPath(inputValue.trim())} data-search-all-results onMouseDown={(event) => { if (event.button === 0) event.preventDefault(); }}>
               <Translate id="search.bar.allResults">All results</Translate>
             </a>
@@ -1234,7 +1240,7 @@ function SearchBar({handleSearchBarToggle}: Props): ReactNode {
           {loadingSearchText(sizes?.[searchContext])}
         </p>
       ) : null}
-      {loadError && focused && !indexReady[searchContext] ? (
+      {showLoadError && !indexReady[searchContext] ? (
         <p className={styles.loadingNote} role="status" data-search-error>
           <Translate id="search.bar.didNotFinish">Search did not finish.</Translate>{' '}
           <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => {

@@ -1159,6 +1159,16 @@ export default function LearningPage(): React.ReactElement {
       `${learningHref}${learningSearchFromState({...EMPTY_LEARNING_QUERY, topic, level}, 'shelf')}`,
     [learningHref],
   );
+  // Keep the two shared filters without sending Learning-only fields to Landscape.
+  const landscapeForTopic = (topic: string) => {
+    const shared = {
+      ...EMPTY_LEARNING_QUERY,
+      topic,
+      level: LEVEL_ORDER.includes(query.level) ? query.level : '',
+      cost: COST_ORDER.includes(query.cost) ? query.cost : '',
+    };
+    return '/landscape' + learningSearchFromState(shared, 'shelf');
+  };
   const openPlace = useCallback(
     (next: LearningQuery, anchor: string, event: React.MouseEvent) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -1463,26 +1473,19 @@ export default function LearningPage(): React.ReactElement {
         <PageHeader
           className={`${styles.header} ${styles.mapHeader}`}
           title="The Learning map"
-          lead={
-            <>
-              Where to start, what to learn next, and {n(summary.total)} courses, lessons, books
-              and places to practice to choose from.
-            </>
-          }
+          lead="Find courses, lessons, books and places to practice."
           meta={
             <>
-              {/* One secondary action under the lead — the way past the
-                  journeys, for a reader who came for the list (a plain anchor,
-                  so it works without JavaScript) — and the page's notes. The
-                  other two maps are in those notes and in every page's navbar;
-                  beside the jump they hid it among links that leave the page
-                  (refinement 2026-10-26, critique fix 7). */}
               <div className={styles.leadRow}>
-                <a className={styles.jumpBrowse} href="#learning-browse" data-jump-browse="">
-                  Browse all {n(summary.total)}
-                  <span aria-hidden="true"> ↓</span>
-                </a>
-                <a className={styles.jumpBrowse} href="#where-to-learn">Where to learn</a>
+                <nav className={styles.jumpLinks} aria-label="On the Learning map">
+                  <a className={styles.jumpBrowse} href="#start-here-title">Beginner path</a>
+                  <a className={styles.jumpBrowse} href="#where-to-learn">Where to learn</a>
+                  <a className={styles.jumpBrowse} href="#next-by-topic-title">By topic</a>
+                  <a className={styles.jumpBrowse} href="#learning-browse" data-jump-browse="">
+                    Browse all {n(summary.total)}
+                    <span aria-hidden="true"> ↓</span>
+                  </a>
+                </nav>
                 {/* Always in the HTML, hidden: the arrival mark on <html> shows it in
                     the first paint, and React keeps it from there. In the jump's
                     place on the lead's row (the jump is hidden while folded), so
@@ -1592,7 +1595,7 @@ export default function LearningPage(): React.ReactElement {
             <div className={styles.journeyHead}>
               <div className={styles.journeyIntro}>
                 <p className={styles.kicker}>Already on your way</p>
-                <Heading as="h2" id="next-by-topic-title" className={styles.journeyTitle}>
+                <Heading as="h2" id="next-by-topic-title" className={styles.journeyTitle} tabIndex={-1}>
                   What to learn next, by topic
                 </Heading>
                 <p className={styles.journeyLead}>
@@ -2000,7 +2003,7 @@ export default function LearningPage(): React.ReactElement {
                   {' · '}
                 </>
               ) : null}
-              <Link to={`/landscape?topic=${encodeURIComponent(query.topic)}`}>
+              <Link to={landscapeForTopic(query.topic)}>
                 see it on the Landscape
               </Link>
             </p>
@@ -2224,7 +2227,7 @@ export default function LearningPage(): React.ReactElement {
                             {n(peopleCount)} people publishing about this
                           </Link>
                           {' · '}
-                          <Link to={`/landscape?topic=${group.key}`}>see it on the Landscape</Link>
+                          <Link to={landscapeForTopic(group.key)}>see it on the Landscape</Link>
                           {/* Adjacency, not a recommendation: labels that land
                               on the same entry far more often than chance
                               (lift 1.5, 15 rows, at most two — published in

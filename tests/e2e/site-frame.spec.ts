@@ -241,6 +241,24 @@ test.describe("the homepage's first screen", () => {
     });
   }
 
+  test('the phone homepage opens free beginner courses and student opportunities directly', async ({page}) => {
+    await page.setViewportSize({width: 360, height: 800});
+    await gotoHydrated(page, '');
+    const shortcuts = page.locator('main [data-home-shortcuts]');
+    const courses = shortcuts.getByRole('link', {name: 'Free beginner lessons'});
+    const benefits = shortcuts.getByRole('link', {name: 'Student benefits'});
+    for (const link of [courses, benefits]) {
+      await expect(link).toBeInViewport();
+      expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    }
+    await expect(benefits).toHaveAttribute('href', /\/opportunity-navigator\/for\/students$/);
+    await courses.click();
+    await expect(page.locator('#learning-kind')).toHaveValue('courses-you-can-finish');
+    await expect(page.locator('#learning-level')).toHaveValue('newcomer');
+    await expect(page.locator('#learning-cost')).toHaveValue('free');
+    await expect(page.locator('main [data-map-name]').first()).toBeVisible();
+  });
+
   // The field shows its whole placeholder wherever the hero has two columns
   // (review round 2: an even split cut it to "…and opportu…" at 997-1099px).
   // 982 is 997 less a classic scrollbar.
