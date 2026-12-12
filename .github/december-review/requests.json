@@ -1,0 +1,1194 @@
+[
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-lifecycle-ai-singapore-ai-apprenticeship-programme",
+    "title": "Close the November AI Singapore application window",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "The application window has passed. AI Singapore gives a quarter for the next intake without an exact deadline. The bootcamp text also invites applications after they closed.",
+    "operations": [
+      {
+        "op": "lifecycle",
+        "id": "ai-singapore-ai-apprenticeship-programme",
+        "to": "check",
+        "note": "Batch 26 applications closed November 29, 2026. The next application window opens in the first quarter of 2027.",
+        "evidence": {
+          "url": "https://aiap.sg/apprenticeship/",
+          "checked": "2026-12-12",
+          "quote": "AIAP Batch 26 … 29 Nov 2026 … Next Intake Opens … Q1 2027"
+        },
+        "expect": {
+          "lifecycle": "deadline"
+        }
+      },
+      {
+        "op": "fact",
+        "id": "ai-singapore-ai-apprenticeship-programme",
+        "kind": "region",
+        "expect": "Singaporean fresh graduates of 2025 or 2026 who have not started a first full-time job can apply instead for the free three-week Fresh Graduate AI Bootcamp (2–23 December 2026); meeting the mark in its capstone leads to an offer for Batch 25, starting 25 January 2027.",
+        "value": "The Fresh Graduate AI Bootcamp is for Singaporean fresh graduates. Applications are closed.",
+        "evidence": {
+          "url": "https://aiap.sg/apprenticeship/",
+          "checked": "2026-12-12",
+          "quote": "FAB is only open to Singaporean … fresh graduates … Application for FAB is now closed."
+        }
+      }
+    ],
+    "tasks": [
+      "deadline-passed:ai-singapore-ai-apprenticeship-programme"
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-lifecycle-bunny-net-hopstart",
+    "title": "Update the HopStart application window for cohort six",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "The listing still invites applications for the fifth cohort. The provider gives a new window and a March 2027 announcement.",
+    "operations": [
+      {
+        "op": "lifecycle",
+        "id": "bunny-net-hopstart",
+        "to": "deadline",
+        "date": "2027-02-28",
+        "note": "Applications reopen January 4 and close February 28, 2027.",
+        "evidence": {
+          "url": "https://bunny.net/HopStart/",
+          "checked": "2026-12-12",
+          "quote": "Apply between January 4 and February 28 … March 2027."
+        },
+        "expect": {
+          "lifecycle": "deadline"
+        }
+      },
+      {
+        "op": "fact",
+        "id": "bunny-net-hopstart",
+        "kind": "deadline",
+        "expect": "Fifth-cohort applications run from 1 October through 30 November 2026, and the three selected teams will be announced in December 2026. HopStart reopens every quarter.",
+        "value": "The sixth cohort closes February 28, 2027. Results are due in March 2027.",
+        "evidence": {
+          "url": "https://bunny.net/HopStart/",
+          "checked": "2026-12-12",
+          "quote": "February 28 … sixth cohort. They’ll be announced in March 2027."
+        }
+      }
+    ],
+    "tasks": [
+      "deadline-passed:bunny-net-hopstart"
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-lifecycle-pursuit-ai-native-program",
+    "title": "List Pursuit’s spring 2027 application and launch dates",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "The programme now accepts applications for the spring cohort and no longer lists the old session date.",
+    "operations": [
+      {
+        "op": "lifecycle",
+        "id": "pursuit-ai-native-program",
+        "to": "deadline",
+        "date": "2027-03-05",
+        "note": "Applications for the spring 2027 cohort close March 5.",
+        "evidence": {
+          "quote": "Applications close Mar 5 … Spring 2027",
+          "url": "https://www.pursuit.org/ai-native-program",
+          "checked": "2026-12-12"
+        },
+        "expect": {
+          "lifecycle": "deadline"
+        }
+      },
+      {
+        "op": "fact",
+        "id": "pursuit-ai-native-program",
+        "kind": "application",
+        "expect": "Create an account on Pursuit's platform, attend an in-person info session, submit the online application, then a hands-on workshop if invited, before an admissions decision. The last info session listed is Tuesday 1 December 2026 at 5 p.m.; sign up by starting an application.",
+        "value": "Create an account, attend an information session and apply online. A workshop follows by invitation.",
+        "evidence": {
+          "quote": "Create an account … info session … online application … workshop (by invitation)",
+          "url": "https://www.pursuit.org/ai-native-program",
+          "checked": "2026-12-12"
+        }
+      },
+      {
+        "op": "fact",
+        "id": "pursuit-ai-native-program",
+        "kind": "deadline",
+        "expect": "Winter 2027 cohort: \"Application Deadline: December 4, 2026\" and \"Launch Date: January 9, 2027\"; no closing time or time zone is printed. The page says admissions are rolling.",
+        "value": "The cohort launches April 5, 2027. Apply by March 5, 2027.",
+        "evidence": {
+          "quote": "April 5, 2027 … Deadline: March 5, 2027",
+          "url": "https://www.pursuit.org/ai-native-program",
+          "checked": "2026-12-12"
+        }
+      }
+    ],
+    "tasks": [
+      "deadline-passed:pursuit-ai-native-program"
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-add-corfo-conversational-ai-diploma-2026",
+    "title": "Add Diploma in Conversational AI Development (CORFO Chile)",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "A cofunded diploma with live classes, distinct from Talento Digital. The fee and technical prerequisites matter even for scholarship recipients.",
+    "operations": [
+      {
+        "op": "add",
+        "shelf": "opportunities/sponsored-training",
+        "row": {
+          "kind": "map-only",
+          "id": "corfo-conversational-ai-diploma-2026",
+          "name": "Diploma in Conversational AI Development (CORFO Chile)",
+          "homepage": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+          "summary": "Universidad del Desarrollo offers 388 places on a 140-hour online conversational AI diploma. Enrolment costs CLP 190,000.",
+          "cost": "paid",
+          "costEvidence": {
+            "url": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+            "checked": "2026-12-12"
+          },
+          "topics": [
+            "ai-agents",
+            "web-development"
+          ],
+          "track": "funded-programmes",
+          "facts": [
+            {
+              "kind": "eligibility",
+              "value": "Applicants must be at least 18 and Chilean or permanent residents.",
+              "url": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+              "checked": "2026-12-12",
+              "quote": "18 años … chileno(a) … permanencia definitiva"
+            },
+            {
+              "kind": "prerequisite",
+              "value": "A relevant qualification or at least three years of programming experience is required. Check the further technical requirements on the call.",
+              "url": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+              "checked": "2026-12-12",
+              "quote": "título … informática … programación … 3 años"
+            },
+            {
+              "kind": "deadline",
+              "value": "The call closes December 15, 2026 at 15:00.",
+              "url": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+              "checked": "2026-12-12",
+              "quote": "15/12/2026 a las 15:00"
+            }
+          ],
+          "sharesDomainWith": "auto",
+          "lifecycle": "deadline",
+          "access": {
+            "region": "Chile. Applicants must be Chilean or permanent residents and at least 18.",
+            "account": "application",
+            "url": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+            "checked": "2026-12-12",
+            "countries": [
+              "Chile"
+            ]
+          },
+          "lifecycleDate": "2026-12-15",
+          "lifecycleNote": "Applications close December 15, 2026 at 15:00. The notice does not specify a time zone.",
+          "lifecycleEvidence": {
+            "url": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+            "checked": "2026-12-12"
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+            "quote": "140 horas … 388 becarios … Universidad del Desarrollo … Matrícula: … $190.000.- … Online"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-fact-gemini-in-android-studio",
+    "title": "Flag Android Studio’s Gemini provider change",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "After December 17, the old provider setting is removed while the built-in agent remains usable with local models. No retirement or price change is implied.",
+    "operations": [
+      {
+        "op": "fact",
+        "id": "gemini-in-android-studio",
+        "kind": "application",
+        "expect": null,
+        "value": "Google is moving Gemini users to the Antigravity agent. After December 17, 2026 the built-in agent loses its Gemini provider setting. It still supports local models.",
+        "evidence": {
+          "checked": "2026-12-12",
+          "url": "https://developer.android.com/studio/gemini/get-started",
+          "quote": "upgraded to the Antigravity agent … After December 17, 2026 … Gemini model provider will be removed … built-in agent for local models"
+        }
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-lifecycle-ai-for-science-master-s-at-aims-south-africa",
+    "title": "Record the application deadline for the final AIMS AI for Science cohort",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "The new admissions notice and application instructions agree on March 8. The FAQ still refers to the 2026 cohort. The earlier deadline was left in a separate fact too.",
+    "operations": [
+      {
+        "op": "lifecycle",
+        "id": "ai-for-science-master-s-at-aims-south-africa",
+        "to": "deadline",
+        "date": "2027-03-08",
+        "note": "Applications for the final September 2027 cohort open January 4. The first round closes March 8, 2027 at 11:59 PM SAST.",
+        "evidence": {
+          "url": "https://ai.aims.ac.za/",
+          "checked": "2026-12-12",
+          "quote": "final September 2027 cohort … Applications open on Monday 4 January 2027 … first round … 11:59 PM SAST on 8 March 2027"
+        },
+        "expect": {
+          "lifecycle": "check"
+        }
+      },
+      {
+        "op": "fact",
+        "id": "ai-for-science-master-s-at-aims-south-africa",
+        "kind": "deadline",
+        "expect": "The only published window closed at 11:59 PM SAST on 6 March 2026, though the homepage still invites applications for the September 2026 cohort. No later window is announced; email ai-admissions@aims.ac.za before preparing an application.",
+        "value": "Upload the documents to apply.aims.ac.za before 11:59 PM on March 8, 2027.",
+        "evidence": {
+          "url": "https://ai.aims.ac.za/apply",
+          "checked": "2026-12-12",
+          "quote": "Register at apply.aims.ac.za … upload the following documents there before 11:59 PM on 8 March 2027"
+        }
+      }
+    ],
+    "tasks": [
+      "next-round:ai-for-science-master-s-at-aims-south-africa"
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-add-oswald-intro-to-agentic-programming",
+    "title": "Add Introduction to Agentic Programming (Florian Oswald)",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "Gives first-time programmers a data analysis route through coding agents and verification exercises.",
+    "operations": [
+      {
+        "op": "add",
+        "shelf": "resources/courses-you-can-finish",
+        "row": {
+          "kind": "map-only",
+          "id": "oswald-intro-to-agentic-programming",
+          "name": "Introduction to Agentic Programming (Florian Oswald)",
+          "homepage": "https://floswald.github.io/AgenticProgramming/",
+          "summary": "Use OpenCode with a free model quota for Python and R research, query data with DuckDB and check the code with unit tests.",
+          "cost": "free-tier",
+          "costEvidence": {
+            "url": "https://floswald.github.io/AgenticProgramming/",
+            "checked": "2026-12-12"
+          },
+          "topics": [
+            "programming-foundations",
+            "ai-assisted-coding",
+            "data-and-sql"
+          ],
+          "track": "live-courses",
+          "facts": [
+            {
+              "kind": "prerequisite",
+              "value": "No programming experience is required.",
+              "url": "https://floswald.github.io/AgenticProgramming/",
+              "checked": "2026-12-12",
+              "quote": "This course assumes no prior programming experience."
+            },
+            {
+              "kind": "application",
+              "value": "Set up a shell, an API key and OpenCode before the first session.",
+              "url": "https://floswald.github.io/AgenticProgramming/00-prework.html",
+              "checked": "2026-12-12",
+              "quote": "working terminal (shell) … API key … opencode … provider"
+            }
+          ],
+          "sharesDomainWith": "auto",
+          "scope": "course",
+          "level": "newcomer",
+          "madeBy": "individual",
+          "about": [
+            "opencode"
+          ]
+        },
+        "evidence": [
+          {
+            "url": "https://floswald.github.io/AgenticProgramming/",
+            "quote": "Python and R … OpenCode … free-tier model provider … DuckDB … unit tests"
+          },
+          {
+            "url": "https://floswald.github.io/AgenticProgramming/00-prework.html",
+            "quote": "Get a free LLM API key … Install OpenCode"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-add-idaho-building-apps-with-ai",
+    "title": "Add Building Apps with AI (University of Idaho)",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "Students progress from writing a specification to deployment and reviewing agent code. The handout includes a fallback when a tool runs out of credit.",
+    "operations": [
+      {
+        "op": "add",
+        "shelf": "resources/courses-you-can-finish",
+        "row": {
+          "kind": "map-only",
+          "id": "idaho-building-apps-with-ai",
+          "name": "Building Apps with AI (University of Idaho)",
+          "homepage": "https://boyu-zhang-uoi.github.io/building-apps-with-ai/",
+          "summary": "Build five projects, review agent code and deploy a web app. The course shows how to switch tools when free quotas run out.",
+          "cost": "free-tier",
+          "costEvidence": {
+            "url": "https://boyu-zhang-uoi.github.io/building-apps-with-ai/",
+            "checked": "2026-12-12"
+          },
+          "topics": [
+            "ai-assisted-coding",
+            "web-development",
+            "software-engineering-practice"
+          ],
+          "track": "project-paths",
+          "facts": [
+            {
+              "kind": "prerequisite",
+              "value": "Complete one programming course first.",
+              "url": "https://boyu-zhang-uoi.github.io/building-apps-with-ai/",
+              "checked": "2026-12-12",
+              "quote": "taken one programming course"
+            },
+            {
+              "kind": "commitment",
+              "value": "Two 75-minute studios each week cover five projects.",
+              "url": "https://boyu-zhang-uoi.github.io/building-apps-with-ai/",
+              "checked": "2026-12-12",
+              "quote": "Two 75-minute studios a week … five projects"
+            }
+          ],
+          "sharesDomainWith": "auto",
+          "scope": "course",
+          "level": "intermediate",
+          "madeBy": "university"
+        },
+        "evidence": [
+          {
+            "url": "https://boyu-zhang-uoi.github.io/building-apps-with-ai/",
+            "quote": "Pull Requests & Agent Code … $0 budget … deployed web app"
+          },
+          {
+            "url": "https://boyu-zhang-uoi.github.io/building-apps-with-ai/TOOLS.html",
+            "quote": "Every layer has a primary free tool and two fallbacks."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-add-openai-harness-aware-plugin-evals",
+    "title": "Add Harness-aware evaluation of plugins (OpenAI Cookbook)",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "Shows how changing the client around a plugin can change the outcome of the same evaluation. Learners can replay results before spending anything.",
+    "operations": [
+      {
+        "op": "add",
+        "shelf": "resources/single-lessons-and-material",
+        "row": {
+          "kind": "map-only",
+          "id": "openai-harness-aware-plugin-evals",
+          "name": "Harness-aware evaluation of plugins (OpenAI Cookbook)",
+          "homepage": "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals",
+          "summary": "Compare direct plugin tests with a standalone MCP loop and Codex using five synthetic cases and recorded results.",
+          "cost": "free",
+          "costEvidence": {
+            "url": "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals",
+            "checked": "2026-12-12"
+          },
+          "topics": [
+            "ai-evaluation",
+            "mcp-and-tools",
+            "ai-agents"
+          ],
+          "track": "runnable-notebooks",
+          "facts": [
+            {
+              "kind": "prerequisite",
+              "value": "Install uv and Node.js with npm.",
+              "url": "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals",
+              "checked": "2026-12-12",
+              "quote": "needs uv … Node.js with npm"
+            },
+            {
+              "kind": "benefit",
+              "value": "The notebook runs without a charge.",
+              "url": "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals",
+              "checked": "2026-12-12",
+              "quote": "costs nothing to run"
+            }
+          ],
+          "sharesDomainWith": "auto",
+          "scope": "single",
+          "level": "advanced",
+          "madeBy": "product-company",
+          "about": [
+            "openai-codex"
+          ],
+          "costNote": "Running the notebook as supplied is free. Live model calls need an API key and incur charges."
+        },
+        "evidence": [
+          {
+            "url": "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals",
+            "quote": "Direct tool tests … loop over MCP … Codex … five evaluation cases … paid model calls"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-add-google-antigravity-ui-testing-codelab",
+    "title": "Add Automated UI Testing with Antigravity (Google Codelabs)",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "Works through the same interface using both browser automation and a reusable testing skill.",
+    "operations": [
+      {
+        "op": "add",
+        "shelf": "resources/single-lessons-and-material",
+        "row": {
+          "kind": "map-only",
+          "id": "google-antigravity-ui-testing-codelab",
+          "name": "Automated UI Testing with Antigravity (Google Codelabs)",
+          "homepage": "https://codelabs.developers.google.com/agentic-ui-automation-with-antigravity",
+          "summary": "Test a demo with a Playwright skill and the Antigravity browser agent. Sign in with Google to use the free quota.",
+          "cost": "free-tier",
+          "costEvidence": {
+            "url": "https://codelabs.developers.google.com/agentic-ui-automation-with-antigravity",
+            "checked": "2026-12-12"
+          },
+          "topics": [
+            "ai-assisted-coding",
+            "web-development",
+            "software-engineering-practice"
+          ],
+          "track": "exercises-and-assignments",
+          "facts": [
+            {
+              "kind": "prerequisite",
+              "value": "Install Chrome, Node.js, Antigravity CLI and Git on Linux, WSL or macOS.",
+              "url": "https://codelabs.developers.google.com/agentic-ui-automation-with-antigravity",
+              "checked": "2026-12-12",
+              "quote": "Chrome browser … Node.js … Antigravity CLI … Git … Linux (or WSL) or macOS"
+            }
+          ],
+          "sharesDomainWith": "auto",
+          "scope": "single",
+          "level": "intermediate",
+          "madeBy": "product-company",
+          "about": [
+            "google-antigravity"
+          ]
+        },
+        "evidence": [
+          {
+            "url": "https://codelabs.developers.google.com/agentic-ui-automation-with-antigravity",
+            "quote": "Playwright with a skill … built-in browser agent … Google Sign-In … free quota"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-add-chrome-devtools-agent-context-comments",
+    "title": "Add Review a page with agent context comments (Chrome for Developers)",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "Demonstrates how to point an agent at one DOM element and inspect its CSS instead of describing a whole screen.",
+    "operations": [
+      {
+        "op": "add",
+        "shelf": "resources/single-lessons-and-material",
+        "row": {
+          "kind": "map-only",
+          "id": "chrome-devtools-agent-context-comments",
+          "name": "Review a page with agent context comments (Chrome for Developers)",
+          "homepage": "https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
+          "summary": "Select a misaligned button in DevTools and send a comment to a coding agent to fix the page.",
+          "cost": "unknown",
+          "costEvidence": {
+            "url": "https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
+            "checked": "2026-12-12"
+          },
+          "topics": [
+            "web-development",
+            "ai-assisted-coding"
+          ],
+          "track": "written-lessons",
+          "facts": [
+            {
+              "kind": "prerequisite",
+              "value": "Install Chrome DevTools for agents and use Chrome 159 or later.",
+              "url": "https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
+              "checked": "2026-12-12",
+              "quote": "install Chrome DevTools for agents … Use Chrome 159 or later."
+            }
+          ],
+          "sharesDomainWith": "auto",
+          "scope": "single",
+          "level": "intermediate",
+          "madeBy": "product-company",
+          "about": [
+            "chrome-devtools-mcp"
+          ],
+          "costNote": "The article is public. Running the exercise requires a compatible coding agent with its own access terms."
+        },
+        "evidence": [
+          {
+            "url": "https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
+            "quote": "comment on a button … agent update the page … looks misaligned"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-add-ncsu-agentic-coding-with-claude",
+    "title": "Add Agentic Coding with Claude (NC State Libraries)",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "The captioned demonstration and a second dataset let readers practise checking the agent’s output.",
+    "operations": [
+      {
+        "op": "add",
+        "shelf": "resources/single-lessons-and-material",
+        "row": {
+          "kind": "map-only",
+          "id": "ncsu-agentic-coding-with-claude",
+          "name": "Agentic Coding with Claude (NC State Libraries)",
+          "homepage": "https://ncsu-libraries.github.io/agentic-coding-with-claude/",
+          "summary": "Study the worked example from a 90-minute Claude Code workshop or use a qualifying account to analyse bookings and café sales.",
+          "cost": "paid",
+          "costEvidence": {
+            "url": "https://ncsu-libraries.github.io/agentic-coding-with-claude/",
+            "checked": "2026-12-12"
+          },
+          "topics": [
+            "ai-assisted-coding",
+            "data-and-sql"
+          ],
+          "track": "exercises-and-assignments",
+          "facts": [
+            {
+              "kind": "prerequisite",
+              "value": "Use a Claude Pro, Max, Team or Enterprise plan, or a Console account to follow along.",
+              "url": "https://ncsu-libraries.github.io/agentic-coding-with-claude/",
+              "checked": "2026-12-12",
+              "quote": "Claude Pro, Max, Team or Enterprise plan, or a Console account"
+            }
+          ],
+          "sharesDomainWith": "auto",
+          "scope": "single",
+          "level": "newcomer",
+          "madeBy": "university",
+          "about": [
+            "claude-code"
+          ]
+        },
+        "evidence": [
+          {
+            "url": "https://ncsu-libraries.github.io/agentic-coding-with-claude/",
+            "quote": "90 minutes … Claude Code … Study-room bookings … Campus café sales"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-add-tinyfish-student-program",
+    "title": "Add TinyFish Student Program",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "Separates open student participation from domain-limited automatic credit. The service terms add a minimum age.",
+    "operations": [
+      {
+        "op": "add",
+        "shelf": "opportunities/student-programmes",
+        "row": {
+          "kind": "map-only",
+          "id": "tinyfish-student-program",
+          "name": "TinyFish Student Program",
+          "homepage": "https://www.tinyfish.ai/students",
+          "summary": "Students can build web agents with TinyFish. A supported school email unlocks a one-time $35 wallet credit.",
+          "cost": "free-tier",
+          "costEvidence": {
+            "url": "https://www.tinyfish.ai/blog/tinyfish-student-program",
+            "checked": "2026-12-12"
+          },
+          "topics": [
+            "ai-agents",
+            "web-development"
+          ],
+          "track": "cloud-credits",
+          "facts": [
+            {
+              "kind": "benefit",
+              "value": "Sign up with an eligible academic email address to receive $35 in wallet credit.",
+              "url": "https://www.tinyfish.ai/students",
+              "checked": "2026-12-12",
+              "quote": "$35 in your wallet at signup, with an eligible academic email address"
+            },
+            {
+              "kind": "eligibility",
+              "value": "Users must be at least 18 and legally able to enter a contract.",
+              "url": "https://www.tinyfish.ai/terms",
+              "checked": "2026-12-12",
+              "quote": "form legally binding contracts … at least 18 years of age"
+            },
+            {
+              "kind": "commitment",
+              "value": "Unless the offer specifies a different period, promotional credit expires 12 months after the grant.",
+              "url": "https://www.tinyfish.ai/terms",
+              "checked": "2026-12-12",
+              "quote": "expires 12 months after it is granted"
+            }
+          ],
+          "sharesDomainWith": "auto",
+          "lifecycle": "open",
+          "access": {
+            "region": "Enrolled students worldwide who meet the age and contract requirements.",
+            "account": "free",
+            "audience": [
+              "students"
+            ],
+            "url": "https://www.tinyfish.ai/students",
+            "checked": "2026-12-12"
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://www.tinyfish.ai/students",
+            "quote": "currently enrolled student … anywhere in the world"
+          },
+          {
+            "url": "https://www.tinyfish.ai/blog/tinyfish-student-program",
+            "quote": "Student Program is a free, global community … school email"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-add-new-relic-for-students",
+    "title": "Add New Relic for Students",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "Lets learners monitor the applications they deploy. The current support route is important because self-service registration is unavailable.",
+    "operations": [
+      {
+        "op": "add",
+        "shelf": "opportunities/student-programmes",
+        "row": {
+          "kind": "map-only",
+          "id": "new-relic-for-students",
+          "name": "New Relic for Students",
+          "homepage": "https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/student-program/",
+          "summary": "Students and early-career learners can monitor applications for two years, with 500 GB of data ingestion per month.",
+          "cost": "free-tier",
+          "costEvidence": {
+            "url": "https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/student-program/",
+            "checked": "2026-12-12"
+          },
+          "topics": [
+            "devops-deployment",
+            "software-engineering-practice"
+          ],
+          "track": "student-tool-plans",
+          "facts": [
+            {
+              "kind": "benefit",
+              "value": "The two-year account includes 500 GB of data ingestion each month.",
+              "url": "https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/student-program/",
+              "checked": "2026-12-12",
+              "quote": "free access … two years … 500GB of data ingest per month"
+            },
+            {
+              "kind": "application",
+              "value": "Request the account through support.",
+              "url": "https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/student-program/",
+              "checked": "2026-12-12",
+              "quote": "file a support case"
+            }
+          ],
+          "sharesDomainWith": "auto",
+          "lifecycle": "open",
+          "access": {
+            "region": "Includes accredited colleges in the student’s country of residence, bootcamps and early-career online learners.",
+            "account": "application",
+            "url": "https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/student-program/",
+            "checked": "2026-12-12"
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/student-program/",
+            "quote": "accredited university or college … bootcamp … Early career technologists … online learning platforms"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-add-aicd-global-hackathon-2027",
+    "title": "Add Global Hackathon 2027 (AI Community Days)",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "A team can apply with an idea before building, without a required sponsor stack.",
+    "operations": [
+      {
+        "op": "add",
+        "shelf": "opportunities/competitions-hackathons",
+        "row": {
+          "kind": "map-only",
+          "id": "aicd-global-hackathon-2027",
+          "name": "Global Hackathon 2027 (AI Community Days)",
+          "homepage": "https://aicommunitydays.ai/hackathon",
+          "summary": "Build an app with a human-controlled agent in an online team of two to five. Apply as a team with an idea.",
+          "cost": "free",
+          "costEvidence": {
+            "url": "https://aicommunitydays.ai/hackathon",
+            "checked": "2026-12-12"
+          },
+          "topics": [
+            "ai-agents",
+            "career-and-community"
+          ],
+          "track": "build-hackathons",
+          "facts": [
+            {
+              "kind": "deadline",
+              "value": "Apply as a team by 23:59 Paris time on January 5, 2027.",
+              "url": "https://aicommunitydays.ai/hackathon",
+              "checked": "2026-12-12",
+              "quote": "5 Jan 2027, 23:59 Paris … teams closes"
+            }
+          ],
+          "sharesDomainWith": "auto",
+          "lifecycle": "deadline",
+          "access": {
+            "region": "Worldwide. Teams represent the country where most members live.",
+            "account": "application",
+            "audience": [
+              "anyone"
+            ],
+            "url": "https://aicommunitydays.ai/hackathon",
+            "checked": "2026-12-12"
+          },
+          "lifecycleDate": "2027-01-05",
+          "lifecycleNote": "The call for teams closes January 5, 2027 at 23:59 Paris time.",
+          "lifecycleEvidence": {
+            "url": "https://aicommunitydays.ai/hackathon",
+            "checked": "2026-12-12"
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://aicommunitydays.ai/hackathon",
+            "quote": "worldwide … Anyone … No fee … 2 to 5 … country where most … AI agent … person in control"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-add-forgehacks-december-2026",
+    "title": "Add ForgeHacks December 2026",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "A short student event that accepts solo projects and publishes explicit participation rules for minors.",
+    "operations": [
+      {
+        "op": "add",
+        "shelf": "opportunities/competitions-hackathons",
+        "row": {
+          "kind": "map-only",
+          "id": "forgehacks-december-2026",
+          "name": "ForgeHacks December 2026",
+          "homepage": "https://forgehacks-december-2026.devpost.com/rules",
+          "summary": "Students can submit an AI project alone or in a group of up to four. Participants under 18 need permission from a parent or guardian.",
+          "cost": "free",
+          "costEvidence": {
+            "url": "https://forgehacks-december-2026.devpost.com/rules",
+            "checked": "2026-12-12"
+          },
+          "topics": [
+            "ai-assisted-coding",
+            "career-and-community"
+          ],
+          "track": "build-hackathons",
+          "facts": [
+            {
+              "kind": "eligibility",
+              "value": "Participants must be 13 or meet the local consent age. Participants under 18 need parental or guardian permission.",
+              "url": "https://forgehacks-december-2026.devpost.com/rules",
+              "checked": "2026-12-12",
+              "quote": "13 … legal age of consent … under 18 … permission"
+            },
+            {
+              "kind": "deadline",
+              "value": "Submissions close at noon Eastern time on December 27, 2026.",
+              "url": "https://forgehacks-december-2026.devpost.com/rules",
+              "checked": "2026-12-12",
+              "quote": "December 27, 2026, 12:00 PM ET"
+            }
+          ],
+          "sharesDomainWith": "auto",
+          "lifecycle": "deadline",
+          "access": {
+            "region": "High school and university students worldwide, subject to legal and organizer exclusions.",
+            "account": "application",
+            "audience": [
+              "students"
+            ],
+            "url": "https://forgehacks-december-2026.devpost.com/rules",
+            "checked": "2026-12-12"
+          },
+          "lifecycleDate": "2026-12-27",
+          "lifecycleNote": "Submit by noon Eastern time on December 27, 2026.",
+          "lifecycleEvidence": {
+            "url": "https://forgehacks-december-2026.devpost.com/rules",
+            "checked": "2026-12-12"
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://forgehacks-december-2026.devpost.com/rules",
+            "quote": "NO ENTRY FEE … students … worldwide … Teams of 1 to 4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-lifecycle-psf-grants-program",
+    "title": "Reopen the PSF grant calendar for 2027 Python events",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "The new PSF call replaces the expired pool, window and application instructions. The event dates differ from the application period.",
+    "operations": [
+      {
+        "op": "lifecycle",
+        "id": "psf-grants-program",
+        "to": "deadline",
+        "date": "2027-01-04",
+        "note": "The new application window runs from December 14, 2026 through January 4, 2027.",
+        "evidence": {
+          "url": "https://www.python.org/psf/grants/",
+          "checked": "2026-12-12",
+          "quote": "December 14, 2026 – January 4, 2027"
+        },
+        "expect": {
+          "lifecycle": "check"
+        }
+      },
+      {
+        "op": "update",
+        "id": "psf-grants-program",
+        "set": {
+          "summary": "Python Software Foundation funding for Python conferences and workshops, with a US$125,000 budget for the upcoming round."
+        },
+        "expect": {
+          "summary": "Limited 2026 PSF round with a US$90,000 pool for eligible Python conferences and workshops held Dec 2026–Apr 2027; requests closed Aug 25 AoE."
+        },
+        "evidence": {
+          "url": "https://www.python.org/psf/grants/",
+          "checked": "2026-12-12",
+          "quote": "Conferences and Workshops … $125,000 USD"
+        }
+      },
+      {
+        "op": "fact",
+        "id": "psf-grants-program",
+        "kind": "eligibility",
+        "expect": "For virtual, hybrid or in-person conferences with at least 60% Python programming and workshops with at least six instructional hours per day, scheduled Dec 1, 2026–Apr 30, 2027. Personal travel, hackathons, swag, prizes and non-Python activity are excluded.",
+        "value": "Conferences need at least 60% Python content. Workshops need at least six hours of instruction per day.",
+        "evidence": {
+          "url": "https://pyfound.blogspot.com/2026/12/psf-grants-program-funding-round-2027-1.html",
+          "checked": "2026-12-12",
+          "quote": "60% Python content … 6 hours per day of instruction"
+        }
+      },
+      {
+        "op": "fact",
+        "id": "psf-grants-program",
+        "kind": "application",
+        "expect": "The 2026 round took applications Aug 4–25 AoE on a psfmember.org form (free account); that phase is over. It asked for event site, amount, budget, attendance, Code of Conduct and reporting route, plus schedule and sponsors for conferences or mentors and curriculum for workshops.",
+        "value": "Sign in at psfmember.org and use the PSF grant gateway to submit through Good Grants.",
+        "evidence": {
+          "url": "https://pyfound.blogspot.com/2026/12/psf-grants-program-funding-round-2027-1.html",
+          "checked": "2026-12-12",
+          "quote": "Good Grants … psfmember.org … Submit Application"
+        }
+      },
+      {
+        "op": "fact",
+        "id": "psf-grants-program",
+        "kind": "benefit",
+        "expect": "The round has a US$90,000 total pool. Conference requests are capped at US$2,000 and workshops at US$1,500, with guidance of up to US$15 per attendee-day or US$25 per student-day; the PSF may award only part of an eligible request.",
+        "value": "Applications are capped at US$2,000 for a conference and US$1,500 for a workshop.",
+        "evidence": {
+          "url": "https://pyfound.blogspot.com/2026/12/psf-grants-program-funding-round-2027-1.html",
+          "checked": "2026-12-12",
+          "quote": "Conference … $2,000 USD … Workshop … $1,500 USD"
+        }
+      },
+      {
+        "op": "fact",
+        "id": "psf-grants-program",
+        "kind": "deadline",
+        "expect": "The application phase closed Aug 25, 2026 Anywhere on Earth; the posted schedule had review to Sep 11 and decisions on Sep 14. The page says future rounds will be announced on the PSF Blog; none is announced. The 2026 round covered events held Dec 1, 2026–Apr 30, 2027.",
+        "value": "Apply by January 4, 2027 for events from May 1 through September 30, 2027. Events in March and April receive second priority.",
+        "evidence": {
+          "url": "https://www.python.org/psf/grants/",
+          "checked": "2026-12-12",
+          "quote": "January 4, 2027 … May 1 … September 30 … March 1 … April 30 … second priority"
+        }
+      }
+    ],
+    "tasks": [
+      "next-round:psf-grants-program"
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-lifecycle-eurohpc-ai-factories-access",
+    "title": "Correct current EuroHPC AI Factories GPU availability and cutoffs",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "The October note lists unavailable systems that have since changed and past AI for Science cutoffs. These two calls publish separate availability lists. Omission from an exclusion list does not guarantee capacity.",
+    "operations": [
+      {
+        "op": "lifecycle",
+        "id": "eurohpc-ai-factories-access",
+        "to": "open",
+        "note": "Fast Lane currently excludes MareNostrum5 ACC, Jupiter Booster, Arrhenius GPU, MeluXina GPU and Discoverer GPU. Check capacity before choosing a system.",
+        "evidence": {
+          "url": "https://www.eurohpc-ju.europa.eu/fast-lane-access-ai-factories_en",
+          "checked": "2026-12-12",
+          "quote": "MareNostrum5 ACC, Jupiter Booster, Arrhenius GPU, MeluXina GPU and Discoverer GPU are currently unavailable for Fast Lane Access"
+        },
+        "expect": {
+          "lifecycle": "open"
+        }
+      },
+      {
+        "op": "fact",
+        "id": "eurohpc-ai-factories-access",
+        "kind": "deadline",
+        "expect": "Large Scale reads Status Open, with predefined cut-offs at 10:00 CET; the next listed are 30 October, 13 and 30 November and 15 December 2026, and 4 January 2027. Access follows within 10 working days of a cut-off for proposals that pass review.",
+        "value": "Large Scale lists December 15, 2026 and January 4, 2027 cutoffs at 10:00 CET. Leonardo Booster and LUMI-G are unavailable for new allocations.",
+        "evidence": {
+          "url": "https://www.eurohpc-ju.europa.eu/large-scale-access-ai-factories_en",
+          "checked": "2026-12-12",
+          "quote": "15 Dec 2026, 10:00 / 4 Jan 2027, 10:00 … (CET) … Leonardo Booster and LUMI-G are unavailable for new allocations"
+        }
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-lifecycle-kamilimu-kenya-mentorship",
+    "title": "Show the January deadline for KamiLimu applications in Kenya",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "The existing mentorship entry still says no form is available. The next intake now has a closing date. The matching watchlist entry also needs review.",
+    "operations": [
+      {
+        "op": "lifecycle",
+        "id": "kamilimu-kenya-mentorship",
+        "to": "deadline",
+        "date": "2027-01-30",
+        "note": "Applications for Cohort 11 are open through January 30, 2027.",
+        "evidence": {
+          "url": "https://www.kamilimu.org/apply",
+          "checked": "2026-12-12",
+          "quote": "The Cohort 11 application cycle for undergraduate tech students at Kenyan universities is now open and runs until January 30th, 2027."
+        },
+        "expect": {
+          "lifecycle": "cohort"
+        }
+      }
+    ],
+    "tasks": [
+      "watch-due:kamilimu-kenya"
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-update-google-ai-student-offer",
+    "title": "Correct the regional exclusions for the Google AI student offer",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "The listing also excludes Albania, Bolivia and Canada. The current terms list three exclusions and still require the offered plan to be supported where the institution is located.",
+    "operations": [
+      {
+        "op": "update",
+        "id": "google-ai-student-offer",
+        "set": {
+          "access.region": "The plan must be supported in the country or region of your institution. Hong Kong, Macau and Tunisia are excluded."
+        },
+        "expect": {
+          "access.region": "Institution countries: supported plan markets except Albania, Bolivia, Canada, Hong Kong, Macau and Tunisia. US Pro and other-region Plus offers differ."
+        },
+        "evidence": {
+          "url": "https://one.google.com/offer/studentoffer8?g1_landing_page=0",
+          "checked": "2026-12-12",
+          "quote": "higher education institution … where the subscription plan included in your Offer is supported (except for Hong Kong, Macau, and Tunisia)."
+        }
+      },
+      {
+        "op": "fact",
+        "id": "google-ai-student-offer",
+        "kind": "region",
+        "expect": "Eligibility follows the institution country/region, not a recorded citizenship or residence rule. Institutions in Albania, Bolivia, Canada, Hong Kong, Macau and Tunisia are excluded; other institutions still need a supported plan market.",
+        "value": "Students need an institution in a supported market. Hong Kong, Macau and Tunisia are excluded.",
+        "evidence": {
+          "url": "https://support.google.com/googleone/answer/17422238?hl=en",
+          "checked": "2026-12-12",
+          "quote": "higher education institution … where Google AI Plus and Google AI Pro are supported (excluding Hong Kong, Macau, and Tunisia)."
+        }
+      }
+    ]
+  },
+  {
+    "$schema": "../change-request.schema.json",
+    "version": 1,
+    "id": "2026-12-12-lifecycle-talos-fellowship",
+    "title": "Mark the spring 2027 Talos Fellowship application window as closed",
+    "actor": {
+      "kind": "agent",
+      "name": "Codex cloud maintenance",
+      "model": "GPT-6"
+    },
+    "rationale": "Talos confirms that the spring application window has closed. The existing timeline still matches the published dates, so it stays available for applicants.",
+    "operations": [
+      {
+        "op": "lifecycle",
+        "id": "talos-fellowship",
+        "to": "check",
+        "note": "Applications for the spring 2027 cohort closed December 6, 2026. Talos expects to make final decisions by February 4, 2027.",
+        "evidence": {
+          "url": "https://www.talosnetwork.org/talos-fellowship",
+          "checked": "2026-12-12",
+          "quote": "Applications for the Spring 2027 cohort closed on 6 December 2026 … By 4 Feb 2027 … Final decisions on applications."
+        },
+        "expect": {
+          "lifecycle": "deadline"
+        }
+      }
+    ],
+    "tasks": [
+      "deadline-passed:talos-fellowship"
+    ]
+  }
+]

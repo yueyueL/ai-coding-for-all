@@ -1,0 +1,50 @@
+name: Catalogue review for 12 December
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '.github/december-review/**'
+      - '.github/workflows/december-review.yml'
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  review:
+    if: github.event.pull_request.draft && github.head_ref == 'fix/2026-12-12-hub-review' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.sha == 'e2becbc85e3e4852a0d71d644e48347b3f2cff85'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Read the approved review inputs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: proposed
+          persist-credentials: false
+          sparse-checkout: .github/december-review
+      - name: Check out only the agreed main revision for the hub
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: source
+          ref: e2becbc85e3e4852a0d71d644e48347b3f2cff85
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version-file: source/.nvmrc
+      - name: Install the locked dependencies
+        working-directory: source
+        run: npm ci --ignore-scripts
+      - name: Load pending tasks
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run -s hub -- pending --out "$RUNNER_TEMP/pending.json"
+      - name: Run the repository hub on independently sourced proposals
+        working-directory: source
+        run: node ../proposed/.github/december-review/check.mjs
+      - name: Save the receipt and patch
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: catalogue-review
+          path: ${{ runner.temp }}/review-output
+          retention-days: 3
+          if-no-files-found: error
