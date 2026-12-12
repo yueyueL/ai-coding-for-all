@@ -86,7 +86,7 @@ for your account (checked 2026-10-20).
   Eligible Pro and Business owners can
   [claim API credits](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions)
   after seven paid days. Plus and free trials are excluded. Check the
-  [OpenAI API guide](opportunities/model-apis/openai-api.md) before buying
+  [OpenAI API entry](opportunities/model-apis/openai-api.md) before buying
   credit (checked 2026-12-12).
 - **Repository work has its own setup.** [Codex](tools/terminal-agents/openai-codex.md)
   explains app, CLI and editor routes, included allowances and separately
