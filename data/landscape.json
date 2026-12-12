@@ -76346,6 +76346,82 @@
               ],
               "track": "product-courses",
               "madeBy": "product-company"
+            },
+            {
+              "kind": "map-only",
+              "id": "oswald-intro-to-agentic-programming",
+              "name": "Introduction to Agentic Programming (Florian Oswald)",
+              "homepage": "https://floswald.github.io/AgenticProgramming/",
+              "summary": "Use OpenCode with a free model quota for Python and R research, query data with DuckDB and check the code with unit tests.",
+              "cost": "free-tier",
+              "added": "2026-12-12",
+              "costEvidence": {
+                "url": "https://floswald.github.io/AgenticProgramming/",
+                "checked": "2026-12-12"
+              },
+              "scope": "course",
+              "level": "newcomer",
+              "topics": [
+                "programming-foundations",
+                "ai-assisted-coding",
+                "data-and-sql"
+              ],
+              "about": [
+                "opencode"
+              ],
+              "facts": [
+                {
+                  "kind": "prerequisite",
+                  "value": "No programming experience is required.",
+                  "url": "https://floswald.github.io/AgenticProgramming/",
+                  "checked": "2026-12-12"
+                },
+                {
+                  "kind": "application",
+                  "value": "Set up a shell, an API key and OpenCode before the first session.",
+                  "url": "https://floswald.github.io/AgenticProgramming/00-prework.html",
+                  "checked": "2026-12-12"
+                }
+              ],
+              "track": "live-courses",
+              "madeBy": "individual"
+            },
+            {
+              "kind": "map-only",
+              "id": "idaho-building-apps-with-ai",
+              "name": "Building Apps with AI (University of Idaho)",
+              "homepage": "https://boyu-zhang-uoi.github.io/building-apps-with-ai/",
+              "summary": "Build five projects, review agent code and deploy a web app. The course shows how to switch tools when free quotas run out.",
+              "cost": "free-tier",
+              "added": "2026-12-12",
+              "costEvidence": {
+                "url": "https://boyu-zhang-uoi.github.io/building-apps-with-ai/",
+                "checked": "2026-12-12"
+              },
+              "scope": "course",
+              "level": "intermediate",
+              "topics": [
+                "ai-assisted-coding",
+                "web-development",
+                "software-engineering-practice"
+              ],
+              "facts": [
+                {
+                  "kind": "prerequisite",
+                  "value": "Complete one programming course first.",
+                  "url": "https://boyu-zhang-uoi.github.io/building-apps-with-ai/",
+                  "checked": "2026-12-12"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "Two 75-minute studios each week cover five projects.",
+                  "url": "https://boyu-zhang-uoi.github.io/building-apps-with-ai/",
+                  "checked": "2026-12-12"
+                }
+              ],
+              "sharesDomainWith": "map-only:idaho-cs-4741-natural-language-processing",
+              "track": "project-paths",
+              "madeBy": "university"
             }
           ],
           "overview": [
@@ -99725,6 +99801,128 @@
               ],
               "track": "written-lessons",
               "madeBy": "product-company"
+            },
+            {
+              "kind": "map-only",
+              "id": "openai-harness-aware-plugin-evals",
+              "name": "Harness-aware evaluation of plugins (OpenAI Cookbook)",
+              "homepage": "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals",
+              "summary": "Compare direct plugin tests with a standalone MCP loop and Codex using five synthetic cases and recorded results.",
+              "cost": "free",
+              "added": "2026-12-12",
+              "costEvidence": {
+                "url": "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals",
+                "checked": "2026-12-12"
+              },
+              "costNote": "Running the notebook as supplied is free. Live model calls need an API key and incur charges.",
+              "scope": "single",
+              "level": "advanced",
+              "topics": [
+                "ai-evaluation",
+                "mcp-and-tools",
+                "ai-agents"
+              ],
+              "about": [
+                "openai-codex"
+              ],
+              "facts": [
+                {
+                  "kind": "prerequisite",
+                  "value": "Install uv and Node.js with npm.",
+                  "url": "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals",
+                  "checked": "2026-12-12"
+                },
+                {
+                  "kind": "benefit",
+                  "value": "The notebook runs without a charge.",
+                  "url": "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals",
+                  "checked": "2026-12-12"
+                }
+              ],
+              "sharesDomainWith": [
+                "/docs/opportunities/competitions-hackathons/openai-hackathon-support",
+                "/docs/opportunities/fellowships-mentorships/openai-codex-ambassadors",
+                "/docs/opportunities/funding-grants/openai-codex-for-open-source",
+                "/docs/opportunities/students/openai-codex-for-students",
+                "map-only:gpt-model",
+                "map-only:openai-agents-sdk",
+                "map-only:openai-api-docs",
+                "map-only:openai-building-agents-track",
+                "map-only:openai-codex-meetups",
+                "map-only:openai-cookbook-run-gpt-oss-locally-with-ollama"
+              ],
+              "track": "runnable-notebooks",
+              "madeBy": "product-company"
+            },
+            {
+              "kind": "map-only",
+              "id": "chrome-devtools-agent-context-comments",
+              "name": "Review a page with agent context comments (Chrome for Developers)",
+              "homepage": "https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
+              "summary": "Select a misaligned button in DevTools and send a comment to a coding agent to fix the page.",
+              "cost": "unknown",
+              "added": "2026-12-12",
+              "costEvidence": {
+                "url": "https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
+                "checked": "2026-12-12"
+              },
+              "costNote": "The article is public. Running the exercise requires a compatible coding agent with its own access terms.",
+              "scope": "single",
+              "level": "intermediate",
+              "topics": [
+                "web-development",
+                "ai-assisted-coding"
+              ],
+              "about": [
+                "chrome-devtools-mcp"
+              ],
+              "facts": [
+                {
+                  "kind": "prerequisite",
+                  "value": "Install Chrome DevTools for agents and use Chrome 159 or later.",
+                  "url": "https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
+                  "checked": "2026-12-12"
+                }
+              ],
+              "sharesDomainWith": [
+                "map-only:chrome-built-in-ai",
+                "map-only:chrome-devtools-debug-javascript",
+                "map-only:lighthouse"
+              ],
+              "track": "written-lessons",
+              "madeBy": "product-company"
+            },
+            {
+              "kind": "map-only",
+              "id": "ncsu-agentic-coding-with-claude",
+              "name": "Agentic Coding with Claude (NC State Libraries)",
+              "homepage": "https://ncsu-libraries.github.io/agentic-coding-with-claude/",
+              "summary": "Study the worked example from a 90-minute Claude Code workshop or use a qualifying account to analyse bookings and café sales.",
+              "cost": "paid",
+              "added": "2026-12-12",
+              "costEvidence": {
+                "url": "https://ncsu-libraries.github.io/agentic-coding-with-claude/",
+                "checked": "2026-12-12"
+              },
+              "scope": "single",
+              "level": "newcomer",
+              "topics": [
+                "ai-assisted-coding",
+                "data-and-sql"
+              ],
+              "about": [
+                "claude-code"
+              ],
+              "facts": [
+                {
+                  "kind": "prerequisite",
+                  "value": "Use a Claude Pro, Max, Team or Enterprise plan, or a Console account to follow along.",
+                  "url": "https://ncsu-libraries.github.io/agentic-coding-with-claude/",
+                  "checked": "2026-12-12"
+                }
+              ],
+              "track": "exercises-and-assignments",
+              "madeBy": "university"
             }
           ],
           "overview": [
@@ -191385,7 +191583,7 @@
                 "checked": "2026-10-16"
               },
               "lifecycle": "open",
-              "lifecycleNote": "Re-read 16 October 2026: all four modes read Status Open. Playground and Fast Lane take applications at any time; Large Scale and AI for Science are continuously open with cut-offs; AI for Science's next two are 30 October and 11 December 2026 at 10:00 CET. MareNostrum and LUMI-G are currently unavailable for new Large Scale allocations, and MareNostrum5 ACC and JUPITER Booster for Fast Lane.",
+              "lifecycleNote": "Fast Lane currently excludes MareNostrum5 ACC, Jupiter Booster, Arrhenius GPU, MeluXina GPU and Discoverer GPU. Check capacity before choosing a system.",
               "deployment": "hosted",
               "inferenceLocation": "n/a",
               "links": {
@@ -191441,9 +191639,9 @@
                 },
                 {
                   "kind": "deadline",
-                  "value": "Large Scale reads Status Open, with predefined cut-offs at 10:00 CET; the next listed are 30 October, 13 and 30 November and 15 December 2026, and 4 January 2027. Access follows within 10 working days of a cut-off for proposals that pass review.",
+                  "value": "Large Scale lists December 15, 2026 and January 4, 2027 cutoffs at 10:00 CET. Leonardo Booster and LUMI-G are unavailable for new allocations.",
                   "url": "https://www.eurohpc-ju.europa.eu/large-scale-access-ai-factories_en",
-                  "checked": "2026-10-16"
+                  "checked": "2026-12-12"
                 },
                 {
                   "kind": "region",
@@ -197167,6 +197365,93 @@
               ],
               "track": "student-tool-plans",
               "madeBy": "product-company"
+            },
+            {
+              "kind": "map-only",
+              "id": "tinyfish-student-program",
+              "name": "TinyFish Student Program",
+              "homepage": "https://www.tinyfish.ai/students",
+              "summary": "Students can build web agents with TinyFish. A supported school email unlocks a one-time $35 wallet credit.",
+              "cost": "free-tier",
+              "added": "2026-12-12",
+              "costEvidence": {
+                "url": "https://www.tinyfish.ai/blog/tinyfish-student-program",
+                "checked": "2026-12-12"
+              },
+              "lifecycle": "open",
+              "topics": [
+                "ai-agents",
+                "web-development"
+              ],
+              "access": {
+                "region": "Enrolled students worldwide who meet the age and contract requirements.",
+                "account": "free",
+                "audience": [
+                  "students"
+                ],
+                "url": "https://www.tinyfish.ai/students",
+                "checked": "2026-12-12"
+              },
+              "facts": [
+                {
+                  "kind": "benefit",
+                  "value": "Sign up with an eligible academic email address to receive $35 in wallet credit.",
+                  "url": "https://www.tinyfish.ai/students",
+                  "checked": "2026-12-12"
+                },
+                {
+                  "kind": "eligibility",
+                  "value": "Users must be at least 18 and legally able to enter a contract.",
+                  "url": "https://www.tinyfish.ai/terms",
+                  "checked": "2026-12-12"
+                },
+                {
+                  "kind": "commitment",
+                  "value": "Unless the offer specifies a different period, promotional credit expires 12 months after the grant.",
+                  "url": "https://www.tinyfish.ai/terms",
+                  "checked": "2026-12-12"
+                }
+              ],
+              "track": "cloud-credits"
+            },
+            {
+              "kind": "map-only",
+              "id": "new-relic-for-students",
+              "name": "New Relic for Students",
+              "homepage": "https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/student-program/",
+              "summary": "Students and early-career learners can monitor applications for two years, with 500 GB of data ingestion per month.",
+              "cost": "free-tier",
+              "added": "2026-12-12",
+              "costEvidence": {
+                "url": "https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/student-program/",
+                "checked": "2026-12-12"
+              },
+              "lifecycle": "open",
+              "topics": [
+                "devops-deployment",
+                "software-engineering-practice"
+              ],
+              "access": {
+                "region": "Includes accredited colleges in the student’s country of residence, bootcamps and early-career online learners.",
+                "account": "application",
+                "url": "https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/student-program/",
+                "checked": "2026-12-12"
+              },
+              "facts": [
+                {
+                  "kind": "benefit",
+                  "value": "The two-year account includes 500 GB of data ingestion each month.",
+                  "url": "https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/student-program/",
+                  "checked": "2026-12-12"
+                },
+                {
+                  "kind": "application",
+                  "value": "Request the account through support.",
+                  "url": "https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/student-program/",
+                  "checked": "2026-12-12"
+                }
+              ],
+              "track": "student-tool-plans"
             }
           ],
           "overview": [
@@ -207122,11 +207407,11 @@
                 "checked": "2026-11-27"
               },
               "lifecycle": "deadline",
-              "lifecycleDate": "2026-11-30",
-              "lifecycleNote": "Applications for the fifth cohort are open until 30 November 2026; three teams will be announced in December 2026. HopStart reopens every quarter.",
+              "lifecycleDate": "2027-02-28",
+              "lifecycleNote": "Applications reopen January 4 and close February 28, 2027.",
               "lifecycleEvidence": {
                 "url": "https://bunny.net/HopStart/",
-                "checked": "2026-11-27"
+                "checked": "2026-12-12"
               },
               "topics": [
                 "devops-deployment",
@@ -207156,9 +207441,9 @@
                 },
                 {
                   "kind": "deadline",
-                  "value": "Fifth-cohort applications run from 1 October through 30 November 2026, and the three selected teams will be announced in December 2026. HopStart reopens every quarter.",
+                  "value": "The sixth cohort closes February 28, 2027. Results are due in March 2027.",
                   "url": "https://bunny.net/HopStart/",
-                  "checked": "2026-11-27"
+                  "checked": "2026-12-12"
                 },
                 {
                   "kind": "application",
@@ -219756,6 +220041,60 @@
                 }
               ],
               "track": "public-sector-and-business-training"
+            },
+            {
+              "kind": "map-only",
+              "id": "corfo-conversational-ai-diploma-2026",
+              "name": "Diploma in Conversational AI Development (CORFO Chile)",
+              "homepage": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+              "summary": "Universidad del Desarrollo offers 388 places on a 140-hour online conversational AI diploma. Enrolment costs CLP 190,000.",
+              "cost": "paid",
+              "added": "2026-12-12",
+              "costEvidence": {
+                "url": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+                "checked": "2026-12-12"
+              },
+              "lifecycle": "deadline",
+              "lifecycleDate": "2026-12-15",
+              "lifecycleNote": "Applications close December 15, 2026 at 15:00. The notice does not specify a time zone.",
+              "lifecycleEvidence": {
+                "url": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+                "checked": "2026-12-12"
+              },
+              "topics": [
+                "ai-agents",
+                "web-development"
+              ],
+              "access": {
+                "region": "Chile. Applicants must be Chilean or permanent residents and at least 18.",
+                "countries": [
+                  "Chile"
+                ],
+                "account": "application",
+                "url": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+                "checked": "2026-12-12"
+              },
+              "facts": [
+                {
+                  "kind": "eligibility",
+                  "value": "Applicants must be at least 18 and Chilean or permanent residents.",
+                  "url": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+                  "checked": "2026-12-12"
+                },
+                {
+                  "kind": "prerequisite",
+                  "value": "A relevant qualification or at least three years of programming experience is required. Check the further technical requirements on the call.",
+                  "url": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+                  "checked": "2026-12-12"
+                },
+                {
+                  "kind": "deadline",
+                  "value": "The call closes December 15, 2026 at 15:00.",
+                  "url": "https://www.corfo.gob.cl/sites/becascapitalhumano/convocatoria/inteligencia-artificial-2026",
+                  "checked": "2026-12-12"
+                }
+              ],
+              "track": "funded-programmes"
             }
           ],
           "overview": [
@@ -225796,11 +226135,11 @@
                 "checked": "2026-11-27"
               },
               "lifecycle": "deadline",
-              "lifecycleDate": "2026-12-04",
-              "lifecycleNote": "Winter 2027 applications are open and close 4 December 2026; no closing time is published. The cohort launches 9 January 2027, and applicants attend an in-person info session before applying (the last one listed is 1 December).",
+              "lifecycleDate": "2027-03-05",
+              "lifecycleNote": "Applications for the spring 2027 cohort close March 5.",
               "lifecycleEvidence": {
                 "url": "https://www.pursuit.org/ai-native-program",
-                "checked": "2026-11-27"
+                "checked": "2026-12-12"
               },
               "topics": [
                 "ai-assisted-coding",
@@ -225829,9 +226168,9 @@
                 },
                 {
                   "kind": "application",
-                  "value": "Create an account on Pursuit's platform, attend an in-person info session, submit the online application, then a hands-on workshop if invited, before an admissions decision. The last info session listed is Tuesday 1 December 2026 at 5 p.m.; sign up by starting an application.",
+                  "value": "Create an account, attend an information session and apply online. A workshop follows by invitation.",
                   "url": "https://www.pursuit.org/ai-native-program",
-                  "checked": "2026-11-27"
+                  "checked": "2026-12-12"
                 },
                 {
                   "kind": "commitment",
@@ -225853,9 +226192,9 @@
                 },
                 {
                   "kind": "deadline",
-                  "value": "Winter 2027 cohort: \"Application Deadline: December 4, 2026\" and \"Launch Date: January 9, 2027\"; no closing time or time zone is printed. The page says admissions are rolling.",
+                  "value": "The cohort launches April 5, 2027. Apply by March 5, 2027.",
                   "url": "https://www.pursuit.org/ai-native-program",
-                  "checked": "2026-11-27"
+                  "checked": "2026-12-12"
                 },
                 {
                   "kind": "region",
@@ -227189,11 +227528,12 @@
                 "url": "https://ai.aims.ac.za/faq",
                 "checked": "2026-10-22"
               },
-              "lifecycle": "check",
-              "lifecycleNote": "The only 2026 application window closed at 11:59 PM SAST on 6 March 2026, and the fourth edition began in September 2026. No later window is announced, although the homepage still shows 2026 wording; confirm with admissions.",
+              "lifecycle": "deadline",
+              "lifecycleDate": "2027-03-08",
+              "lifecycleNote": "Applications for the final September 2027 cohort open January 4. The first round closes March 8, 2027 at 11:59 PM SAST.",
               "lifecycleEvidence": {
-                "url": "https://ai.aims.ac.za/faq",
-                "checked": "2026-10-22"
+                "url": "https://ai.aims.ac.za/",
+                "checked": "2026-12-12"
               },
               "topics": [
                 "machine-learning",
@@ -227214,9 +227554,9 @@
                 },
                 {
                   "kind": "deadline",
-                  "value": "The only published window closed at 11:59 PM SAST on 6 March 2026, though the homepage still invites applications for the September 2026 cohort. No later window is announced; email ai-admissions@aims.ac.za before preparing an application.",
-                  "url": "https://ai.aims.ac.za/faq",
-                  "checked": "2026-10-22"
+                  "value": "Upload the documents to apply.aims.ac.za before 11:59 PM on March 8, 2027.",
+                  "url": "https://ai.aims.ac.za/apply",
+                  "checked": "2026-12-12"
                 }
               ],
               "track": "masters-scholarships"
@@ -227627,18 +227967,19 @@
               "id": "psf-grants-program",
               "name": "PSF Grants Program",
               "homepage": "https://www.python.org/psf/grants/",
-              "summary": "Limited 2026 PSF round with a US$90,000 pool for eligible Python conferences and workshops held Dec 2026–Apr 2027; requests closed Aug 25 AoE.",
+              "summary": "Python Software Foundation funding for Python conferences and workshops, with a US$125,000 budget for the upcoming round.",
               "cost": "free",
               "added": "2026-08-01",
               "costEvidence": {
                 "url": "https://www.python.org/psf/grants/",
                 "checked": "2026-10-22"
               },
-              "lifecycle": "check",
-              "lifecycleNote": "Applications for the limited 2026 funding round closed on 25 August 2026 (AoE); the next round has not been announced. The grants page still describes the 2026 round and says future rounds will be announced on the PSF Blog as possible.",
+              "lifecycle": "deadline",
+              "lifecycleDate": "2027-01-04",
+              "lifecycleNote": "The new application window runs from December 14, 2026 through January 4, 2027.",
               "lifecycleEvidence": {
                 "url": "https://www.python.org/psf/grants/",
-                "checked": "2026-10-22"
+                "checked": "2026-12-12"
               },
               "links": {
                 "documentation": "https://www.python.org/psf/grants/faq/",
@@ -227652,21 +227993,21 @@
               "facts": [
                 {
                   "kind": "eligibility",
-                  "value": "For virtual, hybrid or in-person conferences with at least 60% Python programming and workshops with at least six instructional hours per day, scheduled Dec 1, 2026–Apr 30, 2027. Personal travel, hackathons, swag, prizes and non-Python activity are excluded.",
-                  "url": "https://www.python.org/psf/grants/",
-                  "checked": "2026-10-22"
+                  "value": "Conferences need at least 60% Python content. Workshops need at least six hours of instruction per day.",
+                  "url": "https://pyfound.blogspot.com/2026/12/psf-grants-program-funding-round-2027-1.html",
+                  "checked": "2026-12-12"
                 },
                 {
                   "kind": "application",
-                  "value": "The 2026 round took applications Aug 4–25 AoE on a psfmember.org form (free account); that phase is over. It asked for event site, amount, budget, attendance, Code of Conduct and reporting route, plus schedule and sponsors for conferences or mentors and curriculum for workshops.",
-                  "url": "https://www.python.org/psf/grants/",
-                  "checked": "2026-10-22"
+                  "value": "Sign in at psfmember.org and use the PSF grant gateway to submit through Good Grants.",
+                  "url": "https://pyfound.blogspot.com/2026/12/psf-grants-program-funding-round-2027-1.html",
+                  "checked": "2026-12-12"
                 },
                 {
                   "kind": "benefit",
-                  "value": "The round has a US$90,000 total pool. Conference requests are capped at US$2,000 and workshops at US$1,500, with guidance of up to US$15 per attendee-day or US$25 per student-day; the PSF may award only part of an eligible request.",
-                  "url": "https://www.python.org/psf/grants/",
-                  "checked": "2026-10-22"
+                  "value": "Applications are capped at US$2,000 for a conference and US$1,500 for a workshop.",
+                  "url": "https://pyfound.blogspot.com/2026/12/psf-grants-program-funding-round-2027-1.html",
+                  "checked": "2026-12-12"
                 },
                 {
                   "kind": "prerequisite",
@@ -227682,9 +228023,9 @@
                 },
                 {
                   "kind": "deadline",
-                  "value": "The application phase closed Aug 25, 2026 Anywhere on Earth; the posted schedule had review to Sep 11 and decisions on Sep 14. The page says future rounds will be announced on the PSF Blog; none is announced. The 2026 round covered events held Dec 1, 2026–Apr 30, 2027.",
+                  "value": "Apply by January 4, 2027 for events from May 1 through September 30, 2027. Events in March and April receive second priority.",
                   "url": "https://www.python.org/psf/grants/",
-                  "checked": "2026-10-22"
+                  "checked": "2026-12-12"
                 },
                 {
                   "kind": "region",
@@ -239523,11 +239864,12 @@
                 "url": "https://www.kamilimu.org/apply",
                 "checked": "2026-11-11"
               },
-              "lifecycle": "cohort",
-              "lifecycleNote": "Not open yet (checked 11 November 2026). The apply page still reads \"2026 Application Cycle Closed\" and says the next cycle will open in October 2026, which has passed; its FAQ says cycles open at the start of November and close in late January or early February. No application form is linked yet.",
+              "lifecycle": "deadline",
+              "lifecycleDate": "2027-01-30",
+              "lifecycleNote": "Applications for Cohort 11 are open through January 30, 2027.",
               "lifecycleEvidence": {
                 "url": "https://www.kamilimu.org/apply",
-                "checked": "2026-11-11"
+                "checked": "2026-12-12"
               },
               "topics": [
                 "career-and-community",
@@ -246614,6 +246956,48 @@
                 }
               ],
               "track": "programming-contests"
+            },
+            {
+              "kind": "map-only",
+              "id": "aicd-global-hackathon-2027",
+              "name": "Global Hackathon 2027 (AI Community Days)",
+              "homepage": "https://aicommunitydays.ai/hackathon",
+              "summary": "Build an app with a human-controlled agent in an online team of two to five. Apply as a team with an idea.",
+              "cost": "free",
+              "added": "2026-12-12",
+              "costEvidence": {
+                "url": "https://aicommunitydays.ai/hackathon",
+                "checked": "2026-12-12"
+              },
+              "lifecycle": "deadline",
+              "lifecycleDate": "2027-01-05",
+              "lifecycleNote": "The call for teams closes January 5, 2027 at 23:59 Paris time.",
+              "lifecycleEvidence": {
+                "url": "https://aicommunitydays.ai/hackathon",
+                "checked": "2026-12-12"
+              },
+              "topics": [
+                "ai-agents",
+                "career-and-community"
+              ],
+              "access": {
+                "region": "Worldwide. Teams represent the country where most members live.",
+                "account": "application",
+                "audience": [
+                  "anyone"
+                ],
+                "url": "https://aicommunitydays.ai/hackathon",
+                "checked": "2026-12-12"
+              },
+              "facts": [
+                {
+                  "kind": "deadline",
+                  "value": "Apply as a team by 23:59 Paris time on January 5, 2027.",
+                  "url": "https://aicommunitydays.ai/hackathon",
+                  "checked": "2026-12-12"
+                }
+              ],
+              "track": "build-hackathons"
             }
           ],
           "overview": [

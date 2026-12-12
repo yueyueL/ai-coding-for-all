@@ -252,6 +252,7 @@ check the partner before planning around it. And it is aimed at adults who are
 | Brazilian public-service focus; several programs are open to anyone | [Capacita GOV.BR Artificial Intelligence Programs](opportunities/free-training/brazil-capacita-govbr-ai-programs.md) | Learning platform | Standing role-based catalog with current EV.G enroll/start links |
 | Brazil | [KODIE Academy — Inteligência Artificial para Desenvolvedores](opportunities/free-training/index.md#shelf-entry-kodie-academy-ia-para-desenvolvedores) | Funded programme | Check |
 | Brazil | [Programadores do Amanhã](opportunities/bootcamps/index.md#shelf-entry-programadores-do-amanha) | Bootcamp for one group | Check |
+| Chile | [Diploma in Conversational AI Development (CORFO Chile)](opportunities/free-training/index.md#shelf-entry-corfo-conversational-ai-diploma-2026) | Funded programme | Deadline 15 Dec 2026 |
 | Colombia, Mexico, Peru | [Generation bootcamps (Mexico, Colombia & Lima)](opportunities/bootcamps/generation-bootcamps.md) | Bootcamp | Cohort |
 | Colombia | [AvanzaTEC (MinTIC Colombia)](opportunities/free-training/index.md#shelf-entry-avanzatec-mintic-colombia) | Learning platform | Check |
 | Colombia | [Crece con Google Colombia (Colnodo)](opportunities/free-training/index.md#shelf-entry-crece-con-google-colombia) | Funded programme | Open |
@@ -345,7 +346,7 @@ for the cohort you want.
 | United States | [Justice Through Code](opportunities/bootcamps/index.md#shelf-entry-justice-through-code) | Bootcamp for one group | Check |
 | United States | [Merit America](opportunities/bootcamps/index.md#shelf-entry-merit-america) | Bootcamp | Open |
 | United States | [Per Scholas](opportunities/bootcamps/per-scholas.md) | Bootcamp | Cohort |
-| United States | [Pursuit AI-Native Program](opportunities/bootcamps/index.md#shelf-entry-pursuit-ai-native-program) | Bootcamp | Deadline 4 Dec 2026 |
+| United States | [Pursuit AI-Native Program](opportunities/bootcamps/index.md#shelf-entry-pursuit-ai-native-program) | Bootcamp | Deadline 5 Mar 2027 |
 | United States | [Resilient Coders](opportunities/bootcamps/index.md#shelf-entry-resilient-coders) | Bootcamp for one group | Check |
 | United States | [SEO Tech Developer](opportunities/bootcamps/index.md#shelf-entry-seo-tech-developer) | Bootcamp | Check |
 | United States | [Specialisterne USA Academy](opportunities/bootcamps/index.md#shelf-entry-specialisterne-usa-academy) | Bootcamp for one group | Open |
